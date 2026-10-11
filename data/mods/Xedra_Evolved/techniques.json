@@ -107,5 +107,45 @@
     "description": "A slap of the wings.",
     "attack_vectors": [ "vector_salamander_wing_slap" ],
     "flat_bonuses": [ { "stat": "damage", "type": "heat", "scaling-stat": "gramarye", "scale": 1 }, { "stat": "movecost", "scale": 20 } ]
+  },
+  {
+    "type": "technique",
+    "id": "ROOTING_IMPALE",
+    "name": "Rooted Strike",
+    "melee_allowed": true,
+    "skill_requirements": [ { "name": "melee", "level": 4 } ],
+    "crit_tec": true,
+    "messages": [ "You pierce straight through %s", "<npcname> pierces through %s" ],
+    "condition": {
+      "and": [
+        { "not": { "npc_has_effect": "downed" } },
+        { "or": [ { "not": { "npc_has_flag": "FLIES" } }, { "npc_has_flag": "DISABLE_FLIGHT" } ] }
+      ]
+    },
+    "description": "Attack target and another one behind it, crit only, min 4 melee",
+    "attack_vectors": [ "vector_null" ]
+  }
+
+  {
+    "type": "technique",
+    "id": "SWEEP",
+    "name": "Sweep Attack",
+    "melee_allowed": true,
+    "skill_requirements": [ { "name": "melee", "level": 3 } ],
+    "//condition": "Humanoids of similar size and no flying",
+    "condition": {
+      "and": [
+        { "math": [ "u_val('size') + 1 >= n_val('size')" ] },
+        { "math": [ "n_val('size') != 1" ] },
+        { "not": { "npc_has_effect": "downed" } },
+        { "or": [ { "npc_bodytype": "human" }, { "npc_bodytype": "angel" } ] },
+        { "or": [ { "not": { "npc_has_flag": "FLIES" } }, { "npc_has_flag": "DISABLE_FLIGHT" } ] }
+      ]
+    },
+    "condition_desc": "* Only works on a <info>non-downed humanoid</info> target of <info>similar or smaller</info> size incapable of flight",
+    "down_dur": 2,
+    "messages": [ "You sweep %s", "<npcname> sweeps %s" ],
+    "description": "Down 2 turns, min 3 melee",
+    "attack_vectors": [ "vector_null" ]
   }
 ]

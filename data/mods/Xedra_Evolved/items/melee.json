@@ -640,5 +640,26 @@
     "qualities": [ [ "HAMMER", 1 ] ],
     "category": "weapons",
     "melee_damage": { "bash": 70 }
+  },
+  {
+    "type": "ITEM",
+    "id": "mt_scythe_war",
+    "name": { "str": "autu war scythe" },
+    "description": "The scythe is a tool of the harvest.  This is a weapon of harvesting.  A fullered damascened blade sits atop this pole with multiple handles allowing for a variety of grips.  The Damascening shows fields of strange grains across the curve of the blade.  Past where the top grip would be on a normal scythe, this weapon boasts a spike and extra handles that allow it to be impaled into a downed foe.",
+    "weight": "3013 g",
+    "volume": "3250 ml",
+    "longest_side": "150 cm",
+    "price": "160 USD",
+    "price_postapoc": "25 USD",
+    "to_hit": { "grip": "weapon", "length": "long", "surface": "line", "balance": "good" },
+    "material": [ "moon_tears" ],
+    "symbol": "/",
+    "color": "light_gray",
+    "techniques": [ "SPIN", "WBLOCK_1", "SWEEP" ],
+    "qualities": [ [ "CUT", 1 ] ],
+    "flags": [ "DURABLE_MELEE", "NONCONDUCTIVE", "POLEARM", "SHEATH_SPEAR", "REACH_ATTACK", "ALWAYS_TWOHAND" ],
+    "faults": [ { "fault_group": "handle_long", "weight_mult": 4 }, { "fault_group": "blade_general" } ],
+    "weapon_category": [ "HOOKING_WEAPONRY", "POLEARMS" ],
+    "melee_damage": { "bash": 17, "cut": 42 }
   }
 ]
