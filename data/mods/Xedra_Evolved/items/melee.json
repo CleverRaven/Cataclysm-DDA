@@ -655,7 +655,7 @@
     "material": [ "moon_tears" ],
     "symbol": "/",
     "color": "light_gray",
-    "techniques": [ "SPIN", "WBLOCK_1", "SWEEP" ],
+    "techniques": [ "SPIN", "WBLOCK_1", "SWEEP", "ROOTING_IMPALE" ],
     "qualities": [ [ "CUT", 1 ] ],
     "flags": [ "DURABLE_MELEE", "NONCONDUCTIVE", "POLEARM", "SHEATH_SPEAR", "REACH_ATTACK", "ALWAYS_TWOHAND" ],
     "faults": [ { "fault_group": "handle_long", "weight_mult": 4 }, { "fault_group": "blade_general" } ],

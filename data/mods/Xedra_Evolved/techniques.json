@@ -115,17 +115,17 @@
     "melee_allowed": true,
     "skill_requirements": [ { "name": "melee", "level": 4 } ],
     "crit_tec": true,
-    "messages": [ "You pierce straight through %s", "<npcname> pierces through %s" ],
+    "messages": [ "You stab downwards into the %s", "<npcname> stabs downwards into the %s" ],
     "condition": {
       "and": [
         { "not": { "npc_has_effect": "downed" } },
         { "or": [ { "not": { "npc_has_flag": "FLIES" } }, { "npc_has_flag": "DISABLE_FLIGHT" } ] }
       ]
     },
-    "description": "Attack target and another one behind it, crit only, min 4 melee",
+    "description": "Impale a downed target into the ground, crit only, min 4 melee",
+    "mult_bonuses": [ { "stat": "damage", "type": "stab", "scaling-stat": "str", "scale": 4 } ],
     "attack_vectors": [ "vector_null" ]
-  }
-
+  },
   {
     "type": "technique",
     "id": "SWEEP",
