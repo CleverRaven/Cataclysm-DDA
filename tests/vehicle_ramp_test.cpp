@@ -162,7 +162,7 @@ static void ramp_transition_angled( const vproto_id &veh_id, const units::angle 
             REQUIRE( here.ter( here.get_bub( pos ) ) );
         }
         for( const vpart_reference &vp : veh.get_all_parts() ) {
-            if( vp.info().location != vpart_location_structure ) {
+            if( !vp.info().is_structure() ) {
                 continue;
             }
             const point_rel_ms &pmount = vp.mount_pos();
