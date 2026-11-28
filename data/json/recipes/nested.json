@@ -409,17 +409,17 @@
     "subcategory": "CSC_ARMOR_OTHER",
     "name": "tail sleeves",
     "description": "Recipes related to tailoring tail sleeves, for mutated anatomy",
-    "nested_category_data": [ 
-	  "tail_sleeve", 
-	  "tail_sleeve_leather", 
-	  "tail_sleeve_kevlar", 
-	  "xl_tail_sleeve", 
-	  "xl_tail_sleeve_leather", 
-	  "xl_tail_sleeve_kevlar", 
-	  "xs_tail_sleeve", 
-	  "xs_tail_sleeve_leather", 
-	  "xs_tail_sleeve_kevlar" 
-	]
+    "nested_category_data": [
+      "tail_sleeve",
+      "tail_sleeve_leather",
+      "tail_sleeve_kevlar",
+      "xl_tail_sleeve",
+      "xl_tail_sleeve_leather",
+      "xl_tail_sleeve_kevlar",
+      "xs_tail_sleeve",
+      "xs_tail_sleeve_leather",
+      "xs_tail_sleeve_kevlar"
+    ]
   },
   {
     "id": "nested_chitin_helmets",
