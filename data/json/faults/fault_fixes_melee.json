@@ -130,7 +130,7 @@
     "mod_degradation": -100,
     "requirements": [ { "components": [ [ [ "thread", 6 ] ] ] }, { "qualities": [ { "id": "SEW", "level": 1 } ] } ]
   },
-{
+  {
     "type": "fault_fix",
     "id": "mend_snapped_line",
     "name": "Replace the broken rope.",
@@ -141,7 +141,7 @@
     "mod_degradation": -100,
     "requirements": [ { "components": [ [ [ "rope_30", 1 ] ] ] } ]
   },
-{
+  {
     "type": "fault_fix",
     "id": "mend_missing_weight",
     "name": "Replace the striking head.",
