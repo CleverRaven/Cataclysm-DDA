@@ -6038,7 +6038,7 @@
     "desc": [
       "Some alien mind reached out and touched yours with the finesse and gentleness of a sledgehammer.  Your head throbs like it'll explode, and it's hard to think."
     ],
-    "apply_message": "You feel a sudden, violent sensation of vertigo as your head is flooded with noise and sensation.",
+    "apply_message": "You feel a sudden, violent sensation of vertigo as your head is flooded with noise and indescribable thoughts.",
     "rating": "bad",
     "base_mods": {
       "vomit_chance": [ 250 ],
