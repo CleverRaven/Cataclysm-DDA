@@ -193,31 +193,13 @@
     "type": "ITEM",
     "subtypes": [ "ARMOR" ],
     "name": { "str_sp": "cut-resistant tail sleeve" },
-	"copy-from": "tail_sleeve",
-	"description": "A long sleeve made out of cut-resistant fabric.  Will protect your tail from scrapes, but restricts its ability to move somewhat, moreso if you have a thinner tail.",
+    "copy-from": "tail_sleeve",
+    "description": "A long sleeve made out of cut-resistant fabric.  Will protect your tail from scrapes, but restricts its ability to move somewhat, moreso if you have a thinner tail.",
     "material": [ "kevlar" ],
-	"armor": [
-      {
-        "encumbrance": 20,
-        "coverage": 80,
-		"covers": [
-          "tail_long",
-		  "tail_rat",
-		  "tail_bovine",
-		  "tail_fluffy"
-        ]
-      },
-      {
-        "encumbrance": 12,
-        "coverage": 80,
-        "covers": [
-          "tail_thick",
-		  "tail_raptor",
-		  "tail_scorpion",
-		  "tail_club"
-        ]
-	  }
-	]
+    "armor": [
+      { "encumbrance": 20, "coverage": 80, "covers": [ "tail_long", "tail_rat", "tail_bovine", "tail_fluffy" ] },
+      { "encumbrance": 12, "coverage": 80, "covers": [ "tail_thick", "tail_raptor", "tail_scorpion", "tail_club" ] }
+    ]
   },
   {
     "id": "xl_tail_sleeve_kevlar",
