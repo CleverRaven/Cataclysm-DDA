@@ -5,6 +5,7 @@
 #include <map>
 #include <memory>
 #include <string_view>
+#include <unordered_set>     
 
 #include "calendar.h"
 #include "character.h"
