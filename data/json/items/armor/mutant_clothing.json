@@ -145,30 +145,12 @@
     "color": "brown",
     "warmth": 25,
     "material_thickness": 1.0,
-	"extend": { "flags": [ "OUTER" ] },
+    "extend": { "flags": [ "OUTER" ] },
     "delete": { "flags": [ "SKINTIGHT" ] },
-	"armor": [
-      {
-        "encumbrance": 40,
-        "coverage": 80,
-		 "covers": [
-          "tail_long",
-		  "tail_rat",
-		  "tail_bovine",
-		  "tail_fluffy"
-        ]
-      },
-      {
-        "encumbrance": 25,
-        "coverage": 80,
-        "covers": [
-          "tail_thick",
-		  "tail_raptor",
-		  "tail_scorpion",
-		  "tail_club"
-        ]
-	  }
-	]
+    "armor": [
+      { "encumbrance": 40, "coverage": 80, "covers": [ "tail_long", "tail_rat", "tail_bovine", "tail_fluffy" ] },
+      { "encumbrance": 25, "coverage": 80, "covers": [ "tail_thick", "tail_raptor", "tail_scorpion", "tail_club" ] }
+    ]
   },
   {
     "id": "xl_tail_sleeve_leather",
