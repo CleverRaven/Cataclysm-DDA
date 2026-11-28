@@ -108,35 +108,12 @@
     "color": "dark_gray",
     "warmth": 10,
     "material_thickness": 0.2,
-    "flags": [
-      "VARSIZE",
-      "SKINTIGHT",
-      "MUTATED_ANATOMY_ONLY",
-	  "ALLOWS_NATURAL_ATTACKS"
-    ],
-	"//": "possibly split into separate item for thick tails and similar, once you can find a way to circumvent similar_bodypart and prevent long tails + similar from wearing it",
-	"//1": "proportionally more encumbrance than similar normal limb clothes, since tails have many more joints than limbs and thus suffer from restricting/stiff material more",
+    "flags": [ "VARSIZE", "SKINTIGHT", "MUTATED_ANATOMY_ONLY", "ALLOWS_NATURAL_ATTACKS" ],
+    "//": "possibly split into separate item for thick tails and similar, once you can find a way to circumvent similar_bodypart and prevent long tails + similar from wearing it",
+    "//1": "proportionally more encumbrance than similar normal limb clothes, since tails have many more joints than limbs and thus suffer from restricting/stiff material more",
     "armor": [
-      {
-        "encumbrance": 8,
-        "coverage": 80,
-        "covers": [
-          "tail_long",
-		  "tail_rat",
-		  "tail_bovine",
-		  "tail_fluffy"
-        ]
-	  },
-      {
-        "encumbrance": 4,
-        "coverage": 80,
-        "covers": [
-          "tail_thick",
-		  "tail_raptor",
-		  "tail_scorpion",
-		  "tail_club"
-        ]
-	  }
+      { "encumbrance": 8, "coverage": 80, "covers": [ "tail_long", "tail_rat", "tail_bovine", "tail_fluffy" ] },
+      { "encumbrance": 4, "coverage": 80, "covers": [ "tail_thick", "tail_raptor", "tail_scorpion", "tail_club" ] }
     ]
   },
   {
