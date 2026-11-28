@@ -65,9 +65,9 @@
   },
   {
     "result": "xl_tail_sleeve_leather",
-	"type": "recipe",
-	"copy-from": "tail_sleeve_leather",
-	"time": "4 h",
+    "type": "recipe",
+    "copy-from": "tail_sleeve_leather",
+    "time": "4 h",
     "byproducts": [ [ "leather", 2 ], [ "scrap_leather", 5 ] ],
     "using": [ [ "tailoring_leather_patchwork", 6 ] ]
   },
