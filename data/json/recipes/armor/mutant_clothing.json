@@ -35,10 +35,10 @@
   },
   {
     "result": "xl_tail_sleeve",
-	"type": "recipe",
-	"copy-from": "tail_sleeve",
-	"time": "1 h",
-	"byproducts": [ [ "scrap_cotton", 5 ] ],
+    "type": "recipe",
+    "copy-from": "tail_sleeve",
+    "time": "1 h",
+    "byproducts": [ [ "scrap_cotton", 5 ] ],
     "using": [ [ "tailoring_cotton_patchwork", 2 ] ]
   },
   {
