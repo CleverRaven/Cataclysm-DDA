@@ -438,7 +438,6 @@
     "description": "The %1$s is cracked.",
     "melee_damage_mod": [ { "damage_id": "bash", "multiply": 0.8 } ]
   },
-
   {
     "type": "fault",
     "id": "fault_fraying_line",
