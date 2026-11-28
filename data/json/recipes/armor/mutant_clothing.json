@@ -94,9 +94,9 @@
   },
   {
     "result": "xl_tail_sleeve_kevlar",
-	"type": "recipe",
-	"copy-from": "tail_sleeve_kevlar",
-	"time": "4 h",
+    "type": "recipe",
+    "copy-from": "tail_sleeve_kevlar",
+    "time": "4 h",
     "using": [ [ "tailoring_kevlar_fabric", 6 ] ]
   },
   {
