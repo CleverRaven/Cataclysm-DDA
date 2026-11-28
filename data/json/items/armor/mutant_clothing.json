@@ -25,6 +25,239 @@
       }
     ],
     "melee_damage": { "bash": 8 },
-    "flags": [ "MUTATED_ANATOMY_ONLY", "DURABLE_MELEE" ]
+    "flags": [ "MUTATED_ANATOMY_ONLY", "DURABLE_MELEE", "ALLOWS_NATURAL_ATTACKS" ]
+  },
+  {
+    "id": "stockings_tent_arms",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str_sp": "tentacle sleeves (set)" },
+    "description": "Long cotton tubes sized to fit over tentacles and help protect them from the cold.",
+    "weight": "360 g",
+    "volume": "1500 ml",
+    "price": "4 USD",
+    "price_postapoc": "2 USD 50 cent",
+    "material": [ "cotton" ],
+    "symbol": "[",
+    "looks_like": "arm_warmers",
+    "color": "dark_gray",
+    "warmth": 10,
+    "material_thickness": 0.2,
+    "flags": [ "VARSIZE", "SKINTIGHT", "OVERSIZE", "MUTATED_ANATOMY_ONLY", "ALLOWS_NATURAL_ATTACKS" ],
+    "armor": [
+      {
+        "encumbrance": 10,
+        "coverage": 75,
+        "covers": [
+          "arm_tentacle_l",
+          "arm_tentacle_r",
+          "arm_tentacle_l_2",
+          "arm_tentacle_r_2",
+          "arm_tentacle_l_3",
+          "arm_tentacle_r_3",
+          "arm_tentacle_l_4",
+          "arm_tentacle_r_4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stockings_tent_legs",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str_sp": "tentacle stockings (pair)" },
+    "description": "Six long cotton tubes sized to fit over tentacles and help protect them from the cold.",
+    "weight": "300 g",
+    "volume": "1500 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD 50 cent",
+    "material": [ "cotton" ],
+    "symbol": "[",
+    "looks_like": "leg_warmers",
+    "color": "dark_gray",
+    "warmth": 10,
+    "material_thickness": 0.1,
+    "flags": [ "VARSIZE", "SKINTIGHT", "OVERSIZE", "MUTATED_ANATOMY_ONLY" ],
+    "armor": [
+      {
+        "encumbrance": 8,
+        "coverage": 100,
+        "covers": [
+          "tentacle_lower_front_l",
+          "tentacle_lower_middle_l",
+          "tentacle_lower_rear_l",
+          "tentacle_lower_front_r",
+          "tentacle_lower_middle_r",
+          "tentacle_lower_rear_r"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tail_sleeve",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str_sp": "tail sleeve" },
+    "description": "A long cotton sleeve made to fit over a tail, if you have one.  It's tailored to your own particular anatomy, and will provide a modest amount of warmth.",
+    "weight": "360 g",
+    "volume": "500 ml",
+    "price_postapoc": "2 USD 50 cent",
+    "material": [ "cotton" ],
+    "symbol": "[",
+    "looks_like": "arm_warmers",
+    "color": "dark_gray",
+    "warmth": 10,
+    "material_thickness": 0.2,
+    "flags": [
+      "VARSIZE",
+      "SKINTIGHT",
+      "MUTATED_ANATOMY_ONLY",
+	  "ALLOWS_NATURAL_ATTACKS"
+    ],
+	"//": "possibly split into separate item for thick tails and similar, once you can find a way to circumvent similar_bodypart and prevent long tails + similar from wearing it",
+	"//1": "proportionally more encumbrance than similar normal limb clothes, since tails have many more joints than limbs and thus suffer from restricting/stiff material more",
+    "armor": [
+      {
+        "encumbrance": 8,
+        "coverage": 80,
+        "covers": [
+          "tail_long",
+		  "tail_rat",
+		  "tail_bovine",
+		  "tail_fluffy"
+        ]
+	  },
+      {
+        "encumbrance": 4,
+        "coverage": 80,
+        "covers": [
+          "tail_thick",
+		  "tail_raptor",
+		  "tail_scorpion",
+		  "tail_club"
+        ]
+	  }
+    ]
+  },
+  {
+    "id": "xl_tail_sleeve",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str": "tail sleeve" },
+    "copy-from": "tail_sleeve",
+    "proportional": { "weight": 1.125, "volume": 1.13, "price": 1.25 },
+    "extend": { "flags": [ "OVERSIZE", "PREFIX_XL" ] }
+  },
+  {
+    "id": "xs_tail_sleeve",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str": "tail sleeve" },
+    "copy-from": "tail_sleeve",
+    "proportional": { "weight": 0.75, "volume": 0.75, "price": 0.5 },
+    "extend": { "flags": [ "UNDERSIZE", "PREFIX_XS" ] }
+  },
+  {
+    "id": "tail_sleeve_leather",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str_sp": "leather tail sleeve" },
+	"copy-from": "tail_sleeve",
+	"description": "A long sleeve made out of leather.  Will protect your tail from scrapes, but the stiffness of the material greatly restricts the tail's natural range of motion, moreso with thinner tails.",
+    "material": [ "leather" ],
+    "color": "brown",
+    "warmth": 25,
+    "material_thickness": 1.0,
+	"extend": { "flags": [ "OUTER" ] },
+    "delete": { "flags": [ "SKINTIGHT" ] },
+	"armor": [
+      {
+        "encumbrance": 40,
+        "coverage": 80,
+		 "covers": [
+          "tail_long",
+		  "tail_rat",
+		  "tail_bovine",
+		  "tail_fluffy"
+        ]
+      },
+      {
+        "encumbrance": 25,
+        "coverage": 80,
+        "covers": [
+          "tail_thick",
+		  "tail_raptor",
+		  "tail_scorpion",
+		  "tail_club"
+        ]
+	  }
+	]
+  },
+  {
+    "id": "xl_tail_sleeve_leather",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str": "leather tail sleeve" },
+    "copy-from": "tail_sleeve_leather",
+    "proportional": { "weight": 1.125, "volume": 1.13, "price": 1.25 },
+    "extend": { "flags": [ "OVERSIZE", "PREFIX_XL" ] }
+  },
+  {
+    "id": "xs_tail_sleeve_leather",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str": "leather tail sleeve" },
+    "copy-from": "tail_sleeve_leather",
+    "proportional": { "weight": 0.75, "volume": 0.75, "price": 0.5 },
+    "extend": { "flags": [ "UNDERSIZE", "PREFIX_XS" ] }
+  },
+  {
+    "id": "tail_sleeve_kevlar",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str_sp": "cut-resistant tail sleeve" },
+	"copy-from": "tail_sleeve",
+	"description": "A long sleeve made out of cut-resistant fabric.  Will protect your tail from scrapes, but restricts its ability to move somewhat, moreso if you have a thinner tail.",
+    "material": [ "kevlar" ],
+	"armor": [
+      {
+        "encumbrance": 20,
+        "coverage": 80,
+		"covers": [
+          "tail_long",
+		  "tail_rat",
+		  "tail_bovine",
+		  "tail_fluffy"
+        ]
+      },
+      {
+        "encumbrance": 12,
+        "coverage": 80,
+        "covers": [
+          "tail_thick",
+		  "tail_raptor",
+		  "tail_scorpion",
+		  "tail_club"
+        ]
+	  }
+	]
+  },
+  {
+    "id": "xl_tail_sleeve_kevlar",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str": "cut-resistant tail sleeve" },
+    "copy-from": "tail_sleeve_kevlar",
+    "proportional": { "weight": 1.125, "volume": 1.13, "price": 1.25 },
+    "extend": { "flags": [ "OVERSIZE", "PREFIX_XL" ] }
+  },
+  {
+    "id": "xs_tail_sleeve_kevlar",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str": "cut-resistant tail sleeve" },
+    "copy-from": "tail_sleeve_kevlar",
+    "proportional": { "weight": 0.75, "volume": 0.75, "price": 0.5 },
+    "extend": { "flags": [ "UNDERSIZE", "PREFIX_XS" ] }
   }
 ]

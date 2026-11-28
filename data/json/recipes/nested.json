@@ -402,6 +402,26 @@
     "nested_category_data": [ "nested_cotton_trenchcoat", "nested_fur_trenchcoat", "nested_leather_trenchcoat", "nested_faux_fur_trenchcoat" ]
   },
   {
+    "id": "nested_tail_sleeves",
+    "type": "nested_category",
+    "activity_level": "LIGHT_EXERCISE",
+    "category": "CC_ARMOR",
+    "subcategory": "CSC_ARMOR_OTHER",
+    "name": "tail sleeves",
+    "description": "Recipes related to tailoring tail sleeves, for mutated anatomy",
+    "nested_category_data": [ 
+	  "tail_sleeve", 
+	  "tail_sleeve_leather", 
+	  "tail_sleeve_kevlar", 
+	  "xl_tail_sleeve", 
+	  "xl_tail_sleeve_leather", 
+	  "xl_tail_sleeve_kevlar", 
+	  "xs_tail_sleeve", 
+	  "xs_tail_sleeve_leather", 
+	  "xs_tail_sleeve_kevlar" 
+	]
+  },
+  {
     "id": "nested_chitin_helmets",
     "type": "nested_category",
     "activity_level": "LIGHT_EXERCISE",

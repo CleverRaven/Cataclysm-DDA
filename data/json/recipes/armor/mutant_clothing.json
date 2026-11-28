@@ -19,5 +19,91 @@
     "time": "1 s",
     "components": [ [ [ "horseshoe", 2 ] ] ],
     "flags": [ "BLIND_EASY" ]
+  },
+  {
+    "result": "tail_sleeve",
+    "type": "recipe",
+    "activity_level": "LIGHT_EXERCISE",
+    "category": "CC_*",
+    "subcategory": "CSC_*_NESTED",
+    "skill_used": "tailor",
+    "difficulty": 1,
+    "time": "45 m",
+    "autolearn": true,
+    "byproducts": [ [ "scrap_cotton", 3 ] ],
+    "using": [ [ "tailoring_cotton_patchwork", 1 ] ]
+  },
+  {
+    "result": "xl_tail_sleeve",
+	"type": "recipe",
+	"copy-from": "tail_sleeve",
+	"time": "1 h",
+	"byproducts": [ [ "scrap_cotton", 5 ] ],
+    "using": [ [ "tailoring_cotton_patchwork", 2 ] ]
+  },
+  {
+    "result": "xs_tail_sleeve",
+	"type": "recipe",
+	"copy-from": "tail_sleeve",
+	"time": "30 m",
+	"byproducts": [ [ "scrap_cotton", 2 ] ],
+    "using": [ [ "tailoring_cotton_patchwork", 1 ] ]
+  },
+  {
+    "result": "tail_sleeve_leather",
+    "type": "recipe",
+    "activity_level": "LIGHT_EXERCISE",
+    "category": "CC_*",
+    "subcategory": "CSC_*_NESTED",
+    "skill_used": "tailor",
+    "difficulty": 3,
+    "time": "3 h",
+    "autolearn": true,
+    "byproducts": [ [ "leather", 2 ], [ "scrap_leather", 5 ] ],
+    "using": [ [ "tailoring_leather_patchwork", 4 ] ],
+    "proficiencies": [ { "proficiency": "prof_leatherworking_basic" }, { "proficiency": "prof_leatherworking" } ]
+  },
+  {
+    "result": "xl_tail_sleeve_leather",
+	"type": "recipe",
+	"copy-from": "tail_sleeve_leather",
+	"time": "4 h",
+    "byproducts": [ [ "leather", 2 ], [ "scrap_leather", 5 ] ],
+    "using": [ [ "tailoring_leather_patchwork", 6 ] ]
+  },
+  {
+    "result": "xs_tail_sleeve_leather",
+	"type": "recipe",
+	"copy-from": "tail_sleeve_leather",
+	"time": "2 h 15 m",
+    "byproducts": [ [ "leather", 1 ], [ "scrap_leather", 3 ] ],
+    "using": [ [ "tailoring_leather_patchwork", 3 ] ]
+  },
+  {
+    "result": "tail_sleeve_kevlar",
+    "type": "recipe",
+    "activity_level": "LIGHT_EXERCISE",
+    "category": "CC_*",
+    "subcategory": "CSC_*_NESTED",
+    "skill_used": "tailor",
+    "difficulty": 3,
+    "time": "3 h",
+    "autolearn": true,
+    "using": [ [ "tailoring_kevlar_fabric", 4 ] ],
+    "proficiencies": [ { "proficiency": "prof_polymerworking" } ]
+  },
+  {
+    "result": "xl_tail_sleeve_kevlar",
+	"type": "recipe",
+	"copy-from": "tail_sleeve_kevlar",
+	"time": "4 h",
+    "using": [ [ "tailoring_kevlar_fabric", 6 ] ]
+  },
+  {
+    "result": "xs_tail_sleeve_kevlar",
+	"type": "recipe",
+	"copy-from": "tail_sleeve_kevlar",
+	"time": "3 h",
+    "using": [ [ "tailoring_kevlar_fabric", 3 ] ]
   }
 ]
