@@ -77,7 +77,7 @@
     "volume": "800 ml",
     "price": "45 USD",
     "price_postapoc": "8 USD",
-    "to_hit": { "grip": "none", "length": "long", "surface": "point", "balance": "uneven" },
+    "to_hit": { "grip": "bad", "length": "long", "surface": "point", "balance": "clumsy" },
     "material": [ "cotton", "steel" ],
     "symbol": "{",
     "color": "brown",
