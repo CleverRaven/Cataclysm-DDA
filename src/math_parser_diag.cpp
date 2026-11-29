@@ -226,8 +226,7 @@ double charge_count_eval( const_dialogue const &d, char scope,
     return d.const_actor( is_beta( scope ) )->charges_of( itype_id( params[0].str( d ) ) );
 }
 
-time_duration rot_timer_eval( const_dialogue const &d, char scope,
-                              std::vector<diag_value> const &params, diag_kwargs const & /* kwargs */ )
+time_duration rot_timer_eval( const_dialogue const &d, char scope)
 {
     item_location const *it = d.const_actor( is_beta( scope ) )->get_const_item();
     if( it == nullptr ) {
