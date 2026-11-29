@@ -233,7 +233,7 @@ double rot_timer_eval( const_dialogue const &d, char scope,
     if( it == nullptr ) {
         throw math::runtime_error( "subject of rot_timer_eval() must be an item" );
     } else {
-        return to_seconds<double>(( *it )->get_rot() );
+        return to_seconds<double>( ( *it )->get_rot() );
     }
 }
 
