@@ -71,7 +71,7 @@
     "category": "weapons",
     "subtypes": [ "ARMOR" ],
     "name": { "str": "meteor hammer" },
-    "description": "A length of rope attached to a small shaped piece of metal. One side is coiled around your non-dominant hand, letting you whip the weight out at your foes.",
+    "description": "A length of rope attached to a small shaped piece of metal.  One side is coiled around your non-dominant hand, letting you whip the weight out at your foes.",
     "weight": "580 g",
     "longest_side": "23 cm",
     "volume": "800 ml",
