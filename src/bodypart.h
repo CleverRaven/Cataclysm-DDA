@@ -521,7 +521,7 @@ class bodypart
         std::optional<wound_severity> get_bleeding_wound_severity() const;
         bool has_fixable_wound() const;
         wound *get_wound( wound_type_id wd_id );
-        void remove_wound( wound wd );
+        void remove_wound( const wound &wd );
         void remove_wound( wound_type_id wd );
         void remove_all_wounds();
         void remove_all_wounds_of_type( wound_type_id wd );

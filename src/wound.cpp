@@ -1,10 +1,10 @@
 #include "wound.h"
 
 #include <algorithm>
-#include <limits>
 #include <map>
 #include <memory>
 #include <set>
+#include <unordered_set>
 
 #include "bodypart.h"
 #include "character.h"
@@ -23,10 +23,15 @@ enum class bp_type;
 
 static const efftype_id effect_narcosis( "narcosis" );
 
+static const flag_id json_flag_MAIN_TIMER( "MAIN_TIMER" );
+static const flag_id json_flag_NATURAL_HEALING( "NATURAL_HEALING" );
+
 static const json_character_flag json_flag_PAIN_IMMUNE( "PAIN_IMMUNE" );
 
 static const vitamin_id vitamin_blood( "blood" );
 static const vitamin_id vitamin_redcells( "redcells" );
+
+static std::map<wound_type_progress_timer_id, wound_type_progress_timer> wound_timer_storage;
 
 void wound_type::load( const JsonObject &jo, const std::string_view & )
 {
@@ -34,8 +39,6 @@ void wound_type::load( const JsonObject &jo, const std::string_view & )
     mandatory( jo, was_loaded, "name", name_ );
     mandatory( jo, was_loaded, "description", description_ );
     optional( jo, was_loaded, "pain", pain_, std::make_pair( 0, 0 ) );
-    optional( jo, was_loaded, "healing_time", healing_time_,
-              std::make_pair( calendar::INDEFINITELY_LONG_DURATION, calendar::INDEFINITELY_LONG_DURATION ) );
 
     optional( jo, was_loaded, "damage_types", damage_types );
     optional( jo, was_loaded, "damage_required", damage_required );
@@ -60,18 +63,16 @@ void wound_type::load( const JsonObject &jo, const std::string_view & )
 wound::wound( wound_type_id wd, const Character *who, bodypart_str_id bp,
               dealt_damage_instance &ddi ):
     type( wd ),
-    healing_time( wd->evaluate_healing_time() ),
     pain( wd->evaluate_pain( who, bp ) ),
     hp_damage( ddi.total_damage() ),
-    wound_progress_timer( wd->evaluate_progress_timer() )
+    progress_timer( wd->assign_progress_timers() )
 {}
 
 wound::wound( wound_type_id wd, const Character *who, bodypart_str_id bp, int hp_damage ):
     type( wd ),
-    healing_time( wd->evaluate_healing_time() ),
     pain( wd->evaluate_pain( who, bp ) ),
     hp_damage( hp_damage ),
-    wound_progress_timer( wd->evaluate_progress_timer() )
+    progress_timer( wd->assign_progress_timers() )
 {}
 
 namespace
@@ -111,7 +112,25 @@ void wound_type::check_consistency()
 
 void wound_type::check() const
 {
+    if( !progress_timer.empty() ) {
 
+        std::unordered_set<wound_type_progress_timer_id> ids;
+        for( const wound_type_progress_timer &wtpt : progress_timer ) {
+            if( !ids.insert( wtpt.id ).second ) {
+                debugmsg( R"(in wound %s, "progress_timer" with id "%s" appears more than once.  Use "id" field to manually assign a unique id to one of the timers)",
+                          id.str(), wtpt.id );
+            }
+        }
+
+        int main_amounts = 0;
+        for( const wound_type_progress_timer &wtpt : progress_timer ) {
+            main_amounts += wtpt.has_flag( json_flag_MAIN_TIMER );
+        }
+        if( main_amounts > 1 ) {
+            debugmsg( R"(in wound %s, more than one progress_timer has "main": true.  There should be exactly one)",
+                      id.str() );
+        }
+    }
 }
 
 const std::vector<wound_type> &wound_type::get_all()
@@ -127,6 +146,27 @@ void wound_type::finalize_all()
 void wound_type::finalize()
 {
     _is_bleeding_wound = assign_bleeding_wound();
+
+    if( !progress_timer.empty() ) {
+        for( wound_type_progress_timer &wtpt : progress_timer ) {
+            if( wtpt.id == "null" ) {
+                std::string id_suffix;
+                if( wtpt.to_wound.has_value() ) {
+                    id_suffix = "to_" + wtpt.to_wound->str();
+                } else {
+                    id_suffix = "to_none";
+                }
+
+                wtpt.id = wound_type_progress_timer_id( id.str() + "_" + id_suffix );
+            }
+
+            wound_timer_storage.emplace( wtpt.id, wtpt );
+        }
+
+        if( progress_timer.size() == 1 && !progress_timer.front().has_flag( json_flag_MAIN_TIMER ) ) {
+            progress_timer.front().flags.emplace( json_flag_MAIN_TIMER );
+        }
+    }
 }
 
 namespace
@@ -290,11 +330,29 @@ void wound_proficiency::deserialize( const JsonObject &jo )
     optional( jo, false, "is_mandatory", is_mandatory, false );
 }
 
+time_duration wound_type_progress_timer::evaluate_time() const
+{
+    return rng( time.first, time.second );
+}
+
+std::string wound_type_progress_timer::get_message() const
+{
+    return message.translated();
+}
+
+bool wound_type_progress_timer::has_flag( flag_id fl ) const
+{
+    return flags.count( fl ) > 0;
+}
+
 void wound_type_progress_timer::deserialize( const JsonObject &jo )
 {
-    mandatory( jo, false, "id", id );
+    optional( jo, false, "id", id, "none" );
+    optional( jo, false, "to_wound", to_wound );
     mandatory( jo, false, "time", time );
+    optional( jo, false, "chance", chance, numeric_bound_reader<int> { 0, 100 }, 100 );
     optional( jo, false, "message", message );
+    optional( jo, false, "flags", flags );
 }
 
 void wound_mod_values::deserialize( const JsonObject &jo )
@@ -309,8 +367,8 @@ void wound_mod_values::deserialize( const JsonObject &jo )
 
 void wound_periodic_message::deserialize( const JsonObject &jo )
 {
-    mandatory( jo, false, "message", message );
-    mandatory( jo, false, "rate", rate );
+    optional( jo, false, "message", message );
+    optional( jo, false, "rate", rate, calendar::INDEFINITELY_LONG_DURATION );
 }
 
 void wound_fix::load( const JsonObject &jo, const std::string_view & )
@@ -438,24 +496,26 @@ int wound_type::evaluate_pain( const Character *who, bodypart_str_id bp ) const
     return ret;
 }
 
-time_duration wound_type::evaluate_healing_time() const
+std::vector<wound_progress_timer> wound_type::assign_progress_timers() const
 {
-    return rng( healing_time_.first, healing_time_.second );
-}
+    std::vector<wound_progress_timer> ret;
 
-std::optional<std::pair<wound_type_id, time_duration>> wound_type::evaluate_progress_timer() const
-{
-    if( progress_timer.has_value() ) {
-        return std::make_pair( progress_timer->id, rng( progress_timer->time.first,
-                               progress_timer->time.second ) );
-    } else {
-        return std::nullopt;
+    for( const wound_type_progress_timer &wtpg : progress_timer ) {
+        wound_progress_timer wpt;
+        wpt.id = wtpg.id;
+        wpt.duration = wtpg.evaluate_time();
+        ret.emplace_back( wpt );
     }
-}
 
-std::string wound_type::get_progress_timer_message() const
-{
-    return progress_timer->message.translated();
+    // in the future, i imagine we can tell the game "check progress timer with flag X, and progress it instantly"
+    // for some of the eoc stuff, for example, sorting will allow us to not hit a wrong timer for this
+    // it may be completely unnecessary tho
+    std::sort( ret.begin(), ret.end(),
+    []( const wound_progress_timer & wpt_a, const wound_progress_timer & wpt_b ) {
+        return wpt_a.duration > wpt_b.duration;
+    } );
+
+    return ret;
 }
 
 int wound_type::get_limit() const
@@ -548,13 +608,32 @@ bool wound_type::can_be_applied( const Character *who, const bp_wounds &pt_wd,
     return true;
 }
 
+wound_type_progress_timer wound_progress_timer::get_type() const
+{
+    return wound_timer_storage.find( id )->second;
+}
+
+void wound_progress_timer::serialize( JsonOut &jsout ) const
+{
+    jsout.start_object();
+    jsout.member( "id", id );
+    jsout.member( "duration", duration );
+    jsout.member( "progress", progress );
+    jsout.end_object();
+}
+
+void wound_progress_timer::deserialize( const JsonObject &jsin )
+{
+    jsin.read( "id", id );
+    jsin.read( "duration", duration );
+    jsin.read( "progress", progress );
+}
+
 void wound::serialize( JsonOut &jsout ) const
 {
     jsout.start_object();
     jsout.member( "type", type );
-    jsout.member( "healing_time", healing_time );
-    jsout.member( "healing_progress", healing_progress );
-    jsout.member( "wound_progress_timer", wound_progress_timer );
+    jsout.member( "progress_timer", progress_timer );
     jsout.member( "pain", pain );
     jsout.member( "hp_damage", hp_damage );
     jsout.end_object();
@@ -563,16 +642,26 @@ void wound::serialize( JsonOut &jsout ) const
 void wound::deserialize( const JsonObject &jsin )
 {
     jsin.read( "type", type );
-    jsin.read( "healing_time", healing_time );
-    jsin.read( "healing_progress", healing_progress );
-    jsin.read( "wound_progress_timer", wound_progress_timer );
+
+    // migration, remove in 0.L
+    if( jsin.has_array( "wound_progress_timer" ) ) {
+        wound_progress_timer dummy;
+        dummy.id = "null";
+        dummy.duration = 0_seconds;
+        progress_timer.emplace_back( dummy );
+    }
+    jsin.read( "progress_timer", progress_timer );
     jsin.read( "hp_damage", hp_damage );
     jsin.read( "pain", pain );
 }
 
 float wound::healing_percentage() const
 {
-    return healing_progress / to_seconds<float>( healing_time );
+    if( get_healing_time() == calendar::INDEFINITELY_LONG_DURATION ) {
+        return 0.f;
+    }
+
+    return get_healing_progress() / to_seconds<float>( get_healing_time() );
 }
 
 void wound::mod_pain( const int mod )
@@ -598,12 +687,28 @@ int wound::get_pain_raw() const
 
 time_duration wound::get_healing_time() const
 {
-    return healing_time;
+    if( !progress_timer.empty() ) {
+        return get_main_timer().duration;
+    }
+
+    return calendar::INDEFINITELY_LONG_DURATION;
 }
 
 float wound::get_healing_progress() const
 {
-    return healing_progress;
+    if( !progress_timer.empty() ) {
+        return get_main_timer().progress;
+    }
+
+    return 0.f;
+}
+
+wound_progress_timer wound::get_main_timer() const
+{
+    return *std::find_if( progress_timer.begin(),
+    progress_timer.end(), []( const wound_progress_timer & wpt ) {
+        return wpt.get_type().has_flag( json_flag_MAIN_TIMER );
+    } );
 }
 
 int wound::get_hp_damage() const
@@ -616,35 +721,39 @@ float wound::get_armor_penalty( const damage_type_id &dt ) const
     return type->armor_penalty.find( dt )->second * ( 1.f - healing_percentage() );
 }
 
-wound_update_ret wound::update_wound( const Character *who, const time_duration time_passed )
+wound_update_return wound::update_wound( const Character *who, const time_duration time_passed )
 {
-    if( healing_time == calendar::INDEFINITELY_LONG_DURATION && !wound_progress_timer ) {
-        return wound_update_ret::DO_NOTHING;
+    wound_update_return ret;
+    if( progress_timer.empty() ) {
+        return ret;
     }
 
-    const float time = to_seconds<float>( time_passed );
+    for( wound_progress_timer &timer : progress_timer ) {
+        float time_passed_val = to_seconds<float>( time_passed );
+        const wound_type_progress_timer timer_type = timer.get_type();
+        if( timer_type.has_flag( json_flag_NATURAL_HEALING ) ) {
+            time_passed_val *= get_wound_healing_modifier( who );
+        }
+        timer.progress += time_passed_val;
+        const float dur = to_seconds<float>( timer.duration );
+        if( timer.progress >= dur ) {
 
-    healing_progress += time * get_wound_healing_modifier( who );
+            add_msg_debug( debugmode::DF_WOUNDS,
+                           "%s: wound %s reached it's duration for timer %s (%.0f / %.0f)",
+                           who->name, type.str(), timer.id, timer.progress, dur );
 
-    // Some saves have uninitialized healing_progress, so it can be all sorts of bananas values
-    // < 0 won't ever heal, and anything that doesn't fit in time_duration (int) causes UB when
-    // doing the conversion
-    // Feel free to remove after 0.K
-    if( healing_progress < 0 ||
-        healing_progress >= static_cast<float>( std::numeric_limits<int>::max() ) ) {
-        debugmsg( "Wound '%s' has invalid healing progress?", type->id.str() );
-        return wound_update_ret::REMOVE;
+            if( x_in_y( 100, timer_type.chance ) ) {
+                ret.delete_wound = true;
+                ret.progress_to_wound = timer_type.to_wound;
+                ret.message = timer_type.get_message();
+            } else {
+                timer.progress = 0.f;
+                timer.duration = timer_type.evaluate_time();
+            }
+        }
     }
 
-    const time_duration heal_progress = time_duration::from_seconds( healing_progress );
-
-    if( wound_progress_timer && wound_progress_timer->second <= heal_progress ) {
-        return wound_update_ret::ADVANCE;
-    } else if( heal_progress >= healing_time ) {
-        return wound_update_ret::REMOVE;
-    }
-
-    return wound_update_ret::DO_NOTHING;
+    return ret;
 }
 
 bool wound::treatable_by( const Character &c ) const
@@ -659,7 +768,7 @@ float wound::get_wound_healing_modifier( const Character *who ) const
     float mod = 1.f;
 
     // -200 health is 0.5x to healing, +200 is 1.5x
-    mod = mod + std::clamp( who->get_lifestyle() / 400.f, -0.5f, 0.5f );
+    mod += std::clamp( who->get_lifestyle() / 400.f, -0.5f, 0.5f );
 
     mod = who->enchantment_cache->modify_value( enchant_vals::mod::REGEN_WOUND, mod );
 

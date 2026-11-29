@@ -9,7 +9,7 @@
     "damage_types": [ "bash" ],
     "damage_required": [ 1, 10 ],
     "pain": [ 1, 2 ],
-    "healing_time": [ "2 days", "4 days" ],
+    "progress_timer": [ { "//": "removes wound", "time": [ "2 days", "4 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
     "wound_progression": [ { "id": "bruise_medium", "chance": 50 } ],
     "limb_scores": [
       { "score": "manip", "mod": 0.05 },
@@ -37,11 +37,14 @@
     "damage_required": [ 10, 14 ],
     "pain": [ 5, 8 ],
     "wound_progression": [ { "id": "bruise_bad", "chance": 70 } ],
-    "progress_timer": {
-      "id": "bruise_small",
-      "time": [ "48 hours", "84 hours" ],
-      "message": "The bruising on your %s is faint now, and will soon disappear."
-    },
+    "progress_timer": [
+      {
+        "to_wound": "bruise_small",
+        "time": [ "2 days", "3 days 12 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The bruising on your %s is faint now, and will soon disappear."
+      }
+    ],
     "limb_scores": [
       { "score": "manip", "mod": 0.1 },
       { "score": "block", "mod": 0.1 },
@@ -68,11 +71,14 @@
     "damage_required": [ 15, 25 ],
     "pain": [ 10, 15 ],
     "wound_progression": [ { "id": "bruise_terrible", "chance": 70 }, { "id": "bleeding_laceration_medium", "chance": 50 } ],
-    "progress_timer": {
-      "id": "bruise_medium",
-      "time": [ "60 hours", "96 hours" ],
-      "message": "The heavy bruising on your %s has lessened in color, and is no longer as painful."
-    },
+    "progress_timer": [
+      {
+        "to_wound": "bruise_medium",
+        "time": [ "2 days 12 hours", "4 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The heavy bruising on your %s has lessened in color, and is no longer as painful."
+      }
+    ],
     "limb_scores": [
       { "score": "manip", "mod": 0.2 },
       { "score": "block", "mod": 0.2 },
@@ -99,11 +105,14 @@
     "damage_required": [ 26, 34 ],
     "pain": [ 16, 21 ],
     "wound_progression": [ { "id": "bone_fractured", "chance": 50 }, { "id": "bleeding_laceration_bad", "chance": 80 } ],
-    "progress_timer": {
-      "id": "bruise_bad",
-      "time": [ "3 days", "108 hours" ],
-      "message": "It still hurts quite a bit, but the color on your %s has faded and the pain lessened somewhat."
-    },
+    "progress_timer": [
+      {
+        "to_wound": "bruise_bad",
+        "time": [ "3 days", "4 days 12 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "It still hurts quite a bit, but the color on your %s has faded and the pain lessened somewhat."
+      }
+    ],
     "limb_scores": [
       { "score": "manip", "mod": 0.3 },
       { "score": "block", "mod": 0.3 },
@@ -241,7 +250,7 @@
     "description": "Your broken bone has been set professionally, and all that remains is the long road to recovery.",
     "weight": 0,
     "limit": 2,
-    "healing_time": [ "30 days", "45 days" ],
+    "progress_timer": [ { "//": "removes wound", "time": [ "30 days", "45 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
     "wound_progression": [ { "id": "bone_broken", "chance": 100 } ]
   },
   {
@@ -254,11 +263,14 @@
     "limit": 2,
     "pain": [ 45, 50 ],
     "wound_progression": [ { "id": "bone_broken", "chance": 100 } ],
-    "progress_timer": {
-      "id": "bone_broken_healed_partial",
-      "time": [ "30 days", "45 days" ],
-      "message": "Your %s broken bone has healed as well as it's going to."
-    }
+    "progress_timer": [
+      {
+        "to_wound": "bone_broken_healed_partial",
+        "time": [ "30 days", "45 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "Your %s broken bone has healed as well as it's going to."
+      }
+    ]
   },
   {
     "id": "bone_broken_healing_bad",
@@ -268,11 +280,14 @@
     "description": "Your broken bone has been set by a lunatic without proper medical training, and once healed will still have severely inadequate function without surgical intervention.",
     "pain": [ 50, 56 ],
     "wound_progression": [ { "id": "bone_broken", "chance": 100 } ],
-    "progress_timer": {
-      "id": "bone_broken_healed_bad",
-      "time": [ "30 days", "45 days" ],
-      "message": "Your %s broken bone finished healing, but the pain and poor function hasn't gone away."
-    }
+    "progress_timer": [
+      {
+        "to_wound": "bone_broken_healed_bad",
+        "time": [ "30 days", "45 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "Your %s broken bone finished healing, but the pain and poor function hasn't gone away."
+      }
+    ]
   },
   {
     "id": "bone_broken_healed_partial",
@@ -320,7 +335,7 @@
     "description": "That drug you took is resetting and healing your bone.  You can tell because of how badly it hurts.",
     "pain": [ 30, 50 ],
     "//": "Remember that Locutus applies that and Locutus speeds wound healing by 50x, so it actually heals in 14 hours to 21 hours",
-    "healing_time": [ "30 days", "45 days" ],
+    "progress_timer": [ { "//": "removes wound", "time": [ "30 days", "45 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
     "mod_values": [ { "type": "PAIN", "rate": "30 seconds", "amount": 1, "cap_min": 0, "cap_max": 350 } ],
     "limb_scores": [
       { "score": "manip", "mod": 0.7 },
@@ -340,7 +355,7 @@
     "description": "Your fractured bone is splinted, and just needs time to heal.",
     "weight": 0,
     "limit": 2,
-    "healing_time": [ "15 days", "20 days" ],
+    "progress_timer": [ { "//": "removes wound", "time": [ "15 days", "20 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
     "wound_progression": [ { "id": "bone_fractured", "chance": 100 } ]
   },
   {
@@ -351,7 +366,7 @@
     "description": "Your skin has been torn open, but the bleeding has stopped.  It's still dirty and needs to be cleaned out.",
     "weight": 0,
     "mod_values": [  ],
-    "periodic_message": { "message": "", "rate": "999 hours" },
+    "periodic_message": {  },
     "wound_progression": [ { "id": "bleeding_laceration_medium", "chance": 40 } ]
   },
   {
@@ -362,7 +377,7 @@
     "description": "Your skin has been ripped open, but you've managed to staunch the bleeding.  It's still dirty and needs to be cleaned out.",
     "weight": 0,
     "mod_values": [  ],
-    "periodic_message": { "message": "", "rate": "999 hours" },
+    "periodic_message": {  },
     "wound_progression": [ { "id": "bleeding_laceration_bad", "chance": 45 } ]
   },
   {
@@ -371,7 +386,7 @@
     "type": "wound",
     "name": { "str": "clean torn skin" },
     "description": "Your skin has been torn open, but the bleeding has stopped and the wound is clean.",
-    "healing_time": [ "3 days", "5 days" ]
+    "progress_timer": [ { "//": "removes wound", "time": [ "3 days", "5 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ]
   },
   {
     "id": "clean_laceration_bad",
@@ -379,11 +394,14 @@
     "type": "wound",
     "name": { "str": "clean badly torn skin" },
     "description": "Your skin has been ripped open, but the bleeding has stopped and the wound is clean.",
-    "progress_timer": {
-      "id": "clean_laceration_medium",
-      "time": [ "60 hours", "108 hours" ],
-      "message": "The badly torn skin on your %s has started to close up, though a bandage would still help it heal."
-    }
+    "progress_timer": [
+      {
+        "to_wound": "clean_laceration_medium",
+        "time": [ "2 days 12 hours", "4 days 12 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The badly torn skin on your %s has started to close up, though a bandage would still help it heal."
+      }
+    ]
   },
   {
     "id": "bandaged_laceration_medium",
@@ -391,7 +409,13 @@
     "type": "wound",
     "name": { "str": "bandaged torn skin" },
     "description": "Your torn skin has been cleaned and bandaged.  All that's left is to wait for it to heal.",
-    "healing_time": [ "60 hours", "108 hours" ]
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "2 days 12 hours", "4 days 12 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
   },
   {
     "id": "bandaged_laceration_bad",
@@ -399,11 +423,14 @@
     "type": "wound",
     "name": { "str": "bandaged badly torn skin" },
     "description": "Your ripped skin has been cleaned and bandaged.  All that's left is to wait for it to heal.",
-    "progress_timer": {
-      "id": "bandaged_laceration_old_medium",
-      "time": [ "48 hours", "84 hours" ],
-      "message": "The badly torn skin on your %s has started to close up, but the dressing has grown old and is in need of replacing."
-    }
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_laceration_old_medium",
+        "time": [ "2 days", "3 days 12 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The badly torn skin on your %s has started to close up, but the dressing has grown old and is in need of replacing."
+      }
+    ]
   },
   {
     "id": "bandaged_laceration_old_medium",

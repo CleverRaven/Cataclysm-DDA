@@ -1231,7 +1231,7 @@ bool bodypart::has_fixable_wound() const
 wound *bodypart::get_wound( const wound_type_id wd_id )
 {
     // picks the first one; maybe not desired?
-    auto it = std::find_if( wounds.begin(), wounds.end(), [wd_id]( wound wd ) {
+    auto it = std::find_if( wounds.begin(), wounds.end(), [wd_id]( const wound & wd ) {
         return wd.type == wd_id;
     } );
 
@@ -1242,7 +1242,7 @@ wound *bodypart::get_wound( const wound_type_id wd_id )
     return &*it;
 }
 
-void bodypart::remove_wound( const wound wd )
+void bodypart::remove_wound( const wound &wd )
 {
     const auto it = std::find( wounds.begin(), wounds.end(), wd );
     if( it != wounds.end() ) {
@@ -1274,30 +1274,19 @@ void bodypart::remove_all_wounds_of_type( const wound_type_id wd )
 
 void bodypart::update_wounds( const Character &who, time_duration time_passed )
 {
-    std::vector<wound> new_wounds;
-    new_wounds.reserve( wounds.size() );
+    for( std::vector<wound>::iterator it = wounds.begin(); it != wounds.end(); ++it ) {
+        const wound_update_return ret = it->update_wound( &who, time_passed );
 
-    for( std::vector<wound>::iterator it = wounds.begin(); it != wounds.end(); ) {
-        const wound_update_ret ret = it->update_wound( &who, time_passed );
-
-        switch( ret ) {
-            case wound_update_ret::ADVANCE:
-                // todo: carry over the time difference into a new wound, when time_passed will vary
-                who.add_msg_if_player(
-                    m_bad, string_format( it->type->get_progress_timer_message(), body_part_name( id ) ) );
-                new_wounds.emplace_back( it->wound_progress_timer.value().first, &who, id, it->get_hp_damage() );
-                it = wounds.erase( it );
-                break;
-            case wound_update_ret::REMOVE:
-                it = wounds.erase( it );
-                break;
-            default:
-                ++it;
+        if( ret.progress_to_wound.has_value() ) {
+            wound new_wound( *ret.progress_to_wound, &who, id, it->get_hp_damage() );
+            add_wound( new_wound );
         }
-    }
 
-    for( const wound &new_wd : new_wounds ) {
-        add_wound( new_wd );
+        who.add_msg_if_player( string_format( ret.message, body_part_name( id ) ) );
+
+        if( ret.delete_wound ) {
+            it = wounds.erase( it );
+        }
     }
 }
 
@@ -1309,7 +1298,7 @@ bool bodypart::is_within_wound_limit_for_bp( wound_type_id wound_id ) const
 
     const std::vector present_wounds = get_wounds();
     const int amount = std::count_if( present_wounds.begin(),
-    present_wounds.end(), [wound_id]( wound wd ) {
+    present_wounds.end(), [wound_id]( const wound & wd ) {
         return wd.type == wound_id;
     } );
 
