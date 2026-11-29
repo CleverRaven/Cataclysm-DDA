@@ -1544,7 +1544,6 @@
       {
         "if": "u_is_avatar",
         "then": [
-          { "message": "U are an avatar", "type": "headshot" },
           { "u_add_effect": "blind", "duration": 0 },
           { "u_add_effect": "effect_temporary_levitation", "duration": 0 },
           {
@@ -1554,6 +1553,8 @@
             "fail_message": "You experience brief vertigo, but nothing dangerous seems to happen.",
             "success_message": "Your surroundings warp and fold before reforming into a hellish landscape."
           },
+          "next_weather",
+          { "custom_light_level": 35, "length": "9999 hours", "key": "gozu_hell_stay" },
           {
             "if": { "u_is_on_terrain": "t_open_air" },
             "then": [
@@ -1567,10 +1568,7 @@
             ]
           }
         ],
-        "else": [
-          { "u_die": { "remove_corpse": true, "supress_message": true } },
-          { "message": "U are not an avatar", "type": "headshot" }
-        ]
+        "else": [ { "u_die": { "remove_corpse": true, "supress_message": true } } ]
       }
     ]
   }

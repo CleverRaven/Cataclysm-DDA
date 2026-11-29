@@ -3858,7 +3858,7 @@
         "values": [
           {
             "value": "SPEED",
-            "add": { "math": [ "xedra_chron_spell_calc( u_spell_level('xedra_chronomancer_chronal_acceleration'), 5, 0 )" ] }
+            "add": { "math": [ "xedra_chron_spell_calc( u_spell_level('xedra_chronomancer_chronal_acceleration'), 3, 0 )" ] }
           },
           {
             "value": "MAX_MANA",
@@ -4034,6 +4034,15 @@
     "name": [ "" ],
     "desc": [ "" ],
     "flags": [ "SUNBURN", "SUNBURN_SUPERNATURAL" ]
+  },
+  {
+    "type": "effect_type",
+    "id": "effect_vampire_burn_to_death_in_sunlight_remover",
+    "//": "Hidden effect because the burn effect persists for 10 seconds or so after gaining any anti-sun protection.",
+    "name": [ "" ],
+    "desc": [ "" ],
+    "removes_effects": [ "effect_vampire_burn_to_death_in_sunlight" ],
+    "blocks_effects": [ "effect_vampire_burn_to_death_in_sunlight" ]
   },
   {
     "type": "effect_type",

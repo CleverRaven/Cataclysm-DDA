@@ -12,16 +12,16 @@
     "severity": "MAJOR",
     "wound_progression": [ { "id": "bleeding_stab_medium", "chance": 70 } ],
     "limb_scores": [
-      { "score": "manip", "value": 0.1 },
-      { "score": "block", "value": 0.1 },
-      { "score": "grip", "value": 0.1 },
-      { "score": "lift", "value": 0.1 },
-      { "score": "block", "value": 0.1 },
-      { "score": "swim", "value": 0.1 },
-      { "score": "crawl", "value": 0.1 },
-      { "score": "balance", "value": 0.05 },
-      { "score": "footing", "value": 0.05 },
-      { "score": "move_speed", "value": 0 }
+      { "score": "manip", "mod": 0.1 },
+      { "score": "block", "mod": 0.1 },
+      { "score": "grip", "mod": 0.1 },
+      { "score": "lift", "mod": 0.1 },
+      { "score": "block", "mod": 0.1 },
+      { "score": "swim", "mod": 0.1 },
+      { "score": "crawl", "mod": 0.1 },
+      { "score": "balance", "mod": 0.05 },
+      { "score": "footing", "mod": 0.05 },
+      { "score": "move_speed", "mod": 0 }
     ],
     "mod_values": [
       { "type": "BLEED", "rate": "5 seconds" },
@@ -45,16 +45,16 @@
     "severity": "MAJOR",
     "wound_progression": [ { "id": "bleeding_stab_bad", "chance": 70 } ],
     "limb_scores": [
-      { "score": "manip", "value": 0.2 },
-      { "score": "block", "value": 0.2 },
-      { "score": "grip", "value": 0.2 },
-      { "score": "lift", "value": 0.2 },
-      { "score": "block", "value": 0.2 },
-      { "score": "swim", "value": 0.2 },
-      { "score": "crawl", "value": 0.2 },
-      { "score": "balance", "value": 0.15 },
-      { "score": "footing", "value": 0.15 },
-      { "score": "move_speed", "value": 0.15 }
+      { "score": "manip", "mod": 0.2 },
+      { "score": "block", "mod": 0.2 },
+      { "score": "grip", "mod": 0.2 },
+      { "score": "lift", "mod": 0.2 },
+      { "score": "block", "mod": 0.2 },
+      { "score": "swim", "mod": 0.2 },
+      { "score": "crawl", "mod": 0.2 },
+      { "score": "balance", "mod": 0.15 },
+      { "score": "footing", "mod": 0.15 },
+      { "score": "move_speed", "mod": 0.15 }
     ],
     "mod_values": [
       { "type": "BLEED", "rate": "3 seconds" },
@@ -78,16 +78,16 @@
     "severity": "CRITICAL",
     "wound_progression": [ { "id": "bleeding_stab_terrible", "chance": 70 } ],
     "limb_scores": [
-      { "score": "manip", "value": 0.35 },
-      { "score": "block", "value": 0.35 },
-      { "score": "grip", "value": 0.35 },
-      { "score": "lift", "value": 0.35 },
-      { "score": "block", "value": 0.35 },
-      { "score": "swim", "value": 0.35 },
-      { "score": "crawl", "value": 0.35 },
-      { "score": "balance", "value": 0.2 },
-      { "score": "footing", "value": 0.2 },
-      { "score": "move_speed", "value": 0.2 }
+      { "score": "manip", "mod": 0.35 },
+      { "score": "block", "mod": 0.35 },
+      { "score": "grip", "mod": 0.35 },
+      { "score": "lift", "mod": 0.35 },
+      { "score": "block", "mod": 0.35 },
+      { "score": "swim", "mod": 0.35 },
+      { "score": "crawl", "mod": 0.35 },
+      { "score": "balance", "mod": 0.2 },
+      { "score": "footing", "mod": 0.2 },
+      { "score": "move_speed", "mod": 0.2 }
     ],
     "mod_values": [
       { "type": "BLEED", "rate": "2 seconds" },
@@ -111,16 +111,16 @@
     "pain": [ 26, 36 ],
     "severity": "CRITICAL",
     "limb_scores": [
-      { "score": "manip", "value": 0.5 },
-      { "score": "block", "value": 0.5 },
-      { "score": "grip", "value": 0.5 },
-      { "score": "lift", "value": 0.5 },
-      { "score": "block", "value": 0.5 },
-      { "score": "swim", "value": 0.5 },
-      { "score": "crawl", "value": 0.5 },
-      { "score": "balance", "value": 0.5 },
-      { "score": "footing", "value": 0.5 },
-      { "score": "move_speed", "value": 0.5 }
+      { "score": "manip", "mod": 0.5 },
+      { "score": "block", "mod": 0.5 },
+      { "score": "grip", "mod": 0.5 },
+      { "score": "lift", "mod": 0.5 },
+      { "score": "block", "mod": 0.5 },
+      { "score": "swim", "mod": 0.5 },
+      { "score": "crawl", "mod": 0.5 },
+      { "score": "balance", "mod": 0.5 },
+      { "score": "footing", "mod": 0.5 },
+      { "score": "move_speed", "mod": 0.5 }
     ],
     "mod_values": [
       { "type": "BLEED", "rate": "1 seconds" },
@@ -174,6 +174,74 @@
     "weight": 0,
     "mod_values": [  ],
     "periodic_message": { "message": "", "rate": "999 hours" },
+    "wound_progression": [ { "id": "bleeding_stab_terrible", "chance": 100 } ]
+  },
+  {
+    "id": "emergency_stab_small",
+    "copy-from": "bleeding_stab_small",
+    "type": "wound",
+    "name": { "str": "puncture" },
+    "description": "The emergency bandage is applying pressure, the bleeding should stop soon.  The site of the injury is still dirty.",
+    "weight": 0,
+    "mod_values": [
+      { "type": "BLEED", "rate": "7 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -2 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -2 }
+    ],
+    "periodic_message": { "message": "", "rate": "999 hours" },
+    "progress_timer": { "id": "stab_small", "time": [ "2 minutes", "2 minutes" ], "message": "Your puncture on your %s stops bleeding." },
+    "wound_progression": [ { "id": "bleeding_stab_small", "chance": 100 } ]
+  },
+  {
+    "id": "emergency_stab_medium",
+    "copy-from": "bleeding_stab_medium",
+    "type": "wound",
+    "name": { "str": "deep puncture" },
+    "description": "The emergency bandage is applying pressure, it should stop bleeding before it becomes too much of a problem.  The site of the injury is still dirty.",
+    "weight": 0,
+    "mod_values": [
+      { "type": "BLEED", "rate": "6 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -6 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -6 }
+    ],
+    "periodic_message": { "message": "You can see the bandage over your wound growing a deeper red slowly.", "rate": "1 minutes" },
+    "progress_timer": {
+      "id": "stab_medium",
+      "time": [ "2 minutes", "2 minutes" ],
+      "message": "Your deep puncture on your %s stops bleeding."
+    },
+    "wound_progression": [ { "id": "bleeding_stab_medium", "chance": 100 } ]
+  },
+  {
+    "id": "emergency_stab_bad",
+    "copy-from": "bleeding_stab_bad",
+    "type": "wound",
+    "name": { "str": "stab" },
+    "description": "The emergency bandage is applying pressure, you'll still lose a significant amount of blood.  If it isn't properly cleaned out after it stops bleeding, sepsis is likely to kill you instead.",
+    "weight": 0,
+    "mod_values": [
+      { "type": "BLEED", "rate": "2 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -14 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -14 }
+    ],
+    "periodic_message": { "message": "Blood pours from the gash even under the emergency bandage.", "rate": "1 minutes" },
+    "progress_timer": { "id": "stab_bad", "time": [ "6 minutes", "6 minutes" ], "message": "Your stab on your %s stops bleeding." },
+    "wound_progression": [ { "id": "bleeding_stab_bad", "chance": 100 } ]
+  },
+  {
+    "id": "emergency_stab_terrible",
+    "copy-from": "bleeding_stab_terrible",
+    "type": "wound",
+    "name": { "str": "impalement" },
+    "description": "The emergency bandage is applying pressure, you're in fatal danger of bleeding out without a saline infusion.  You'll need to thoroughly clean it after it stops bleeding.",
+    "weight": 0,
+    "mod_values": [
+      { "type": "BLEED", "rate": "1 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -20 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -20 }
+    ],
+    "periodic_message": { "message": "Blood flows like a river from your impaled limb even under the emergency bandage", "rate": "30 seconds" },
+    "progress_timer": { "id": "stab_terrible", "time": [ "9 minutes", "9 minutes" ], "message": "Your impaled %s stops bleeding." },
     "wound_progression": [ { "id": "bleeding_stab_terrible", "chance": 100 } ]
   },
   {
