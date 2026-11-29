@@ -18,6 +18,22 @@
   },
   {
     "type": "effect_on_condition",
+    "id": "EOC_CHANGELING_SPRING_REMOVE_ROT",
+    "effect": [
+      {
+        "u_run_inv_eocs": "manual",
+        "search_data": [ { "category": "food" } ],
+        "true_eocs": [
+          {
+            "id": "EOC_CHANGELING_SPRING_REMOVE_ROT_true",
+            "effect": [ { "math": [ "_rot_val = n_rot_timer()" ] }, { "u_message": "Rot timer is <context_val:rot_val> seconds." } ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
     "id": "EOC_CHANGELING_SPRING_SUMMON_FLOWER_WARRIORS",
     "effect": [
       {
