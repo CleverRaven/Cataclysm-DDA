@@ -238,7 +238,7 @@ double rot_timer_eval( const_dialogue const &d, char scope,
 }
 
 void rot_timer_ass( double val, dialogue &d, char scope,
-                 std::vector<diag_value> const & /* params */, diag_kwargs const & /* kwargs */ )
+                    std::vector<diag_value> const & /* params */, diag_kwargs const & /* kwargs */ )
 {
     item_location const *it = d.const_actor( is_beta( scope ) )->get_const_item();
     if( it == nullptr ) {
