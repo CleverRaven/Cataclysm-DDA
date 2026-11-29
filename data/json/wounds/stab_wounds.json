@@ -3,7 +3,7 @@
     "id": "bleeding_stab_small",
     "type": "wound",
     "name": { "str": "bleeding puncture" },
-    "description": "You have been punctured, and it's left a superficial hole in your skin.  It's currently dripping blood.",
+    "description": "You have been punctured, and it's left a hole in your skin.  It's currently bleeding.",
     "weight": 50,
     "limit": 8,
     "damage_types": [ "stab" ],
@@ -137,7 +137,7 @@
     "copy-from": "bleeding_stab_small",
     "type": "wound",
     "name": { "str": "puncture" },
-    "description": "You have been punctured, and it's left a superficial hole in your skin.  While you've managed to stop the bleeding, the site is still dirty and an infection risk.",
+    "description": "You have been punctured, and it's left a hole in your skin.  While you've managed to stop the bleeding, the site is still dirty and an infection risk.",
     "weight": 0,
     "mod_values": [  ],
     "periodic_message": { "message": "", "rate": "999 hours" },
@@ -181,7 +181,7 @@
     "copy-from": "stab_small",
     "type": "wound",
     "name": { "str": "clean puncture" },
-    "description": "You have been punctured, and it's left a superficial hole in your skin.  The wound is clean and bleeding has stopped, and all that's left is to bandage it and wait for it to heal.",
+    "description": "You have been punctured, and it's left a hole in your skin.  The wound is clean and bleeding has stopped, and all that's left is to bandage it and wait for it to heal.",
     "healing_time": [ "3 days", "5 days" ]
   },
   {
