@@ -244,7 +244,7 @@ void rot_timer_ass( double val, dialogue &d, char scope,
     if( it == nullptr ) {
         throw math::runtime_error( "subject of rot_timer_ass() must be an item" );
     } else {
-        d.const_actor( is_beta( scope ) )->set_rot( time_duration::from_seconds( val ) );
+        d.actor( is_beta( scope ) )->set_rot( time_duration::from_seconds( val ) );
     }
 }
 
