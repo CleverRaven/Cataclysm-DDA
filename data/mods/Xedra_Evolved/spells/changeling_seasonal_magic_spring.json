@@ -144,7 +144,7 @@
     "id": "changeling_spring_remove_rot_spell",
     "type": "SPELL",
     "name": "Eternally Blossoming",
-    "description": "With the overflowing vitality of spring, you can return a fading or rotten item of food to pristine health, as though it were an apple freshly picked from the tree.  The glamour <color_yellow>costs much more mana</color> in the fall.",
+    "description": "With the overflowing vitality of spring, you can return a fading or rotten item of food to pristine health, as though it were an apple freshly picked from the tree.  The glamour <color_red>cannot affect</color> junk food, and it <color_yellow>costs much more mana</color> in the fall.",
     "message": "",
     "flags": [ "VERBAL", "SOMATIC", "NO_LEGS" ],
     "magic_type": "xe_fey_seasonal_magick_spring",
