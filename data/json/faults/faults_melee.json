@@ -465,7 +465,7 @@
     "fault_type": "mechanical_damage",
     "name": { "str": "Missing weight" },
     "degradation_mod": 100,
-    "description": "The part of the rope that held the weight has broken, and the weight has gone sailing off somewhere. You'll probably never find it.",
+    "description": "The part of the rope that held the weight has broken, and the weight has gone sailing off somewhere.  You'll probably never find it.",
     "melee_damage_mod": [ { "damage_id": "bash", "multiply": 0.1 } ]
   }
 ]
