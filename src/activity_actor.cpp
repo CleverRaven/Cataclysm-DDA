@@ -13150,14 +13150,14 @@ void heat_activity_actor::finish( player_activity &act, Character &p )
                 cold_item.remove_item();
             }
             if( copy.made_of( phase_id::LIQUID ) ) {
-                liquid_handler::handle_all_liquid( copy, PICKUP_RANGE );
+                liquid_handler::handle_liquid( liquid_wrapper( copy ), std::nullopt, PICKUP_RANGE );
             } else {
                 p.i_add_or_drop( copy );
             }
         } else {
             cold_item->heat_up();
             if( cold_item.get_item()->made_of( phase_id::LIQUID ) ) {
-                liquid_handler::handle_all_liquid( *cold_item, PICKUP_RANGE );
+                liquid_handler::handle_liquid( liquid_wrapper( *cold_item ), std::nullopt, PICKUP_RANGE );
             } else {
                 p.i_add_or_drop( *cold_item );
                 cold_item.remove_item();
