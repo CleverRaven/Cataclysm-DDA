@@ -140,7 +140,7 @@
     "subtypes": [ "ARMOR" ],
     "name": { "str_sp": "leather tail sleeve" },
     "copy-from": "tail_sleeve",
-    "description": "A long sleeve made out of leather.  Will protect your tail from scrapes, but the stiffness of the material greatly restricts the tail's natural range of motion, moreso with thinner tails.",
+    "description": "A long sleeve made out of leather.  Will protect your tail from scrapes, but the stiffness of the material greatly restricts the tail's natural range of motion, more so with thinner tails.",
     "material": [ "leather" ],
     "color": "brown",
     "price_postapoc": "3 USD",
@@ -177,7 +177,7 @@
     "subtypes": [ "ARMOR" ],
     "name": { "str_sp": "cut-resistant tail sleeve" },
     "copy-from": "tail_sleeve",
-    "description": "A long sleeve made out of cut-resistant fabric.  Will protect your tail from scrapes, but restricts its ability to move somewhat, moreso if you have a thinner tail.",
+    "description": "A long sleeve made out of cut-resistant fabric.  Will protect your tail from scrapes, but restricts its ability to move somewhat, more so if you have a thinner tail.",
     "price_postapoc": "2 USD 50 cent",
     "material": [ "kevlar" ],
     "armor": [
