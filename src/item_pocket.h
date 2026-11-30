@@ -308,7 +308,8 @@ class item_pocket
         bool spill_contents( map *here, const tripoint_bub_ms &pos );
         void on_pickup( Character &guy, item *avoid = nullptr );
         void on_contents_changed();
-        void handle_liquid_or_spill( Character &guy, const item *avoid = nullptr );
+        // @return true if all handle_liquid returned true
+        bool handle_liquid_or_spill( Character &guy, const item *avoid = nullptr );
         void clear_items();
         bool has_item( const item &it ) const;
         item *get_item_with( const std::function<bool( const item & )> &filter );

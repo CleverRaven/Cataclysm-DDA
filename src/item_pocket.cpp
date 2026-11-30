@@ -847,25 +847,15 @@ static void npc_handle_liquid( Character &guy, item &liquid, const item *avoid )
     }
 }
 
-void item_pocket::handle_liquid_or_spill( Character &guy, const item *avoid )
+bool item_pocket::handle_liquid_or_spill( Character &guy, const item *avoid )
 {
     for( auto iter = contents.begin(); iter != contents.end(); ) {
         if( iter->made_of( phase_id::LIQUID ) ) {
-            if( guy.is_npc() ) {
-                npc_handle_liquid( guy, *iter, avoid );
-            } else {
-                liquid_dest_opt liquid_target;
-                while( iter->charges > 0 && liquid_handler::handle_liquid( *iter, liquid_target, avoid, 1 ) ) {
-                    // Reset so the next iteration re-prompts for a target,
-                    // matching consume_liquid (handle_liquid.cpp).
-                    liquid_target.dest_opt = LD_NULL;
-                }
+            if( !liquid_handler::handle_liquid( liquid_wrapper(
+                                                    item_location( guy, &*iter ) ), std::nullopt, 1 ) ) {
+                return false;
             }
-            if( iter->charges == 0 ) {
-                iter = contents.erase( iter );
-            } else {
-                return;
-            }
+            iter++; // liquid handling takes care of source liquid
         } else {
             item i_copy( *iter );
             guy.i_add_or_drop( i_copy, 1, avoid, &*iter );
@@ -874,6 +864,7 @@ void item_pocket::handle_liquid_or_spill( Character &guy, const item *avoid )
                                    get_name() );
         }
     }
+    return true;
 }
 
 bool item_pocket::use_amount( item_location &parent, const itype_id &it, int &quantity,
