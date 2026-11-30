@@ -13,6 +13,7 @@
 #include "activity_actor_definitions.h"
 #include "activity_handlers.h"
 #include "activity_type.h"
+#include "ascii_art.h"
 #include "auto_pickup.h"
 #include "avatar.h"
 #include "basecamp.h"
@@ -4366,6 +4367,9 @@ static void pick_random_portrait( npc *guy )
 
 void npc::ensure_portrait_valid()
 {
+    if( !get_option<bool>( "USE_TILES" ) && ascii_art_id( portrait_filename.str() ).is_valid() ) {
+        return;
+    }
     if( !portrait_filename.is_valid() ) {
         DebugLog( D_INFO, DC_ALL ) << disp_name() << " invalid portrait " << portrait_filename.c_str();
         if( idz.is_valid() && idz->unique_portrait_filename.is_valid() ) {
