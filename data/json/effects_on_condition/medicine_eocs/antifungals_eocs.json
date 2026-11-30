@@ -30,7 +30,7 @@
         "if": { "math": [ "u_effect_intensity('fungus') >= 3" ] },
         "then": [
           {
-            "u_message": "The antifungal pill calms the fungal infection, but can't reduce it.  You'll need something intended to truly kill it;  a vision of strange triffids briefly flash across your vision.",
+            "u_message": "The antifungal pill calms the fungal infection, but can't reduce it.  You'll need something intended to truly kill it; a vision of strange triffids briefly flash across your vision.",
             "type": "mixed"
           },
           { "u_add_effect": "fungus", "intensity": 3, "duration": "PERMANENT" }
