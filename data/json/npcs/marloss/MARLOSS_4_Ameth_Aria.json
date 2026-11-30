@@ -38,6 +38,7 @@
       { "trait": "MYOPIC" },
       { "trait": "MARLOSS" },
       { "trait": "MYCUS_FRIEND" },
+      { "group": "Hair_Brown" },
       { "group": "Appearance_Irish" }
     ],
     "skills": [ { "skill": "speech", "bonus": { "rng": [ 0, 3 ] } }, { "skill": "cooking", "bonus": { "rng": [ 0, 3 ] } } ]
