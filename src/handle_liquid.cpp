@@ -631,8 +631,6 @@ bool handle_liquid( const liquid_wrapper &source, const std::optional<liquid_des
     } else {
         fill_liquid_activity_actor liquid_act( source, found_destination, dest_container_search_radius );
         liquid_act.handle_liquid( player_character );
-        player_character.assign_activity( fill_liquid_activity_actor( source, found_destination,
-                                          dest_container_search_radius ) );
     }
     return true;
 }
