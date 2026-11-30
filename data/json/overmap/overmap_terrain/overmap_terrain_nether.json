@@ -1,7 +1,7 @@
 [
   {
     "type": "overmap_terrain",
-    "id": [ "nether_glass_impassable", "nether_glass_breach" ],
+    "id": [ "nether_glass_impassable" ],
     "vision_levels": "always_full",
     "name": "abyss",
     "sym": " ",
