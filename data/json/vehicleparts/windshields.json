@@ -81,7 +81,9 @@
     "name": { "str": "window" },
     "description": "A small sheet of glass that lets you see outside the vehicle.",
     "copy-from": "windshield",
-    "delete": { "flags": [ "OBSTACLE" ] }
+    "location": "window",
+    "delete": { "flags": [ "OBSTACLE" ] },
+    "extend": { "flags": [ "DISPLAY_SECONDARY" ] }
   },
   {
     "id": "reinforced_windshield",

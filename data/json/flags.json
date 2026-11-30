@@ -3059,6 +3059,12 @@
     "info": "A hole can be dug here."
   },
   {
+    "id": "DISPLAY_SECONDARY",
+    "type": "json_flag",
+    "//": "Vehicle part flag to indicate that a part should be drawn in addition to a primary part",
+    "name": "Secondary Display"
+  },
+  {
     "id": "EASY_DECONSTRUCT",
     "type": "json_flag",
     "//": "Terrain / Furniture flag used in Construction pre_flags field",

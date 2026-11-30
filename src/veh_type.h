@@ -365,6 +365,8 @@ class vpart_info
         int z_order() const;
         // @returns list_order for the part - the lowest list_order of any locations
         int list_order() const;
+        // @returns if the part requests to be drawn as a secondary part (over the primary part drawn)
+        bool display_secondary() const;
 
         /** Returns whether or not the vehicle this part installed requires something to control */
         bool has_control_req() const;

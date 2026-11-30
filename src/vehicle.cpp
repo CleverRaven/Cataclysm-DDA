@@ -3593,12 +3593,14 @@ int vehicle::index_of_part( const vehicle_part *part, bool include_removed ) con
  * displayed for the given square. Returns -1 if there are no parts in that
  * square.
  * @param dp The local coordinate.
+ * @param secondary If we're drawing secondary parts, or primary parts
+ *        primary parts are drawn under secondary parts, but both are drawn
  * @param below_roof Include parts below roof.
  * @param roof Include roof parts.
  * @return The index of the part that will be displayed.
  */
-int vehicle::part_displayed_at( const point_rel_ms &dp, bool include_fake, bool below_roof,
-                                bool roof ) const
+int vehicle::part_displayed_at( const point_rel_ms &dp, bool secondary, bool include_fake,
+                                bool below_roof, bool roof ) const
 {
     std::vector<int> parts_in_square = parts_at_relative( dp, true, include_fake );
 
@@ -3620,6 +3622,10 @@ int vehicle::part_displayed_at( const point_rel_ms &dp, bool include_fake, bool 
         int test_index = parts_in_square[index];
         const vehicle_part &vp = parts.at( test_index );
         if( !vp.is_real_or_active_fake() ) {
+            continue;
+        }
+        // skip secondary parts if we're not drawing secondary, or primary if we are
+        if( secondary ^ vp.info().display_secondary() ) {
             continue;
         }
         int test_z_order = vp.info().z_order();

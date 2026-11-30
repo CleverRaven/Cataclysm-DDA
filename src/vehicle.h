@@ -1476,7 +1476,7 @@ class vehicle
 
         // Seek a vehicle part which obstructs tile with given coordinates relative to vehicle position
         int part_at( const point_rel_ms &dp ) const;
-        int part_displayed_at( const point_rel_ms &dp, bool include_fake = false,
+        int part_displayed_at( const point_rel_ms &dp, bool secondary, bool include_fake = false,
                                bool below_roof = true, bool roof = true ) const;
         int roof_at_part( int p ) const;
 
@@ -1493,6 +1493,16 @@ class vehicle
         vpart_display get_display_of_tile( const point_rel_ms &dp, bool rotate = true,
                                            bool include_fake = true,
                                            bool below_roof = true, bool roof = true ) const;
+        // Same as above, but...
+        // @returns std::nullopt if no secondary part to display
+        std::optional<vpart_display> get_secondary_display_of_tile( const point_rel_ms &dp,
+                bool rotate = true,
+                bool include_fake = true,
+                bool below_roof = true, bool roof = true ) const;
+    private:
+        vpart_display get_display_of_part( const vehicle_part &vp, const point_rel_ms &dp,
+                                           bool rotate = true ) const;
+    public:
 
         // Get all printable fuel types
         std::vector<itype_id> get_printable_fuel_types( map &here ) const;

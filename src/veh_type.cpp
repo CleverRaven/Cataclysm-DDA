@@ -1129,6 +1129,11 @@ int vpart_info::list_order() const
     return ret;
 }
 
+bool vpart_info::display_secondary() const
+{
+    return has_flag( "DISPLAY_SECONDARY" );
+}
+
 requirement_data vpart_info::install_requirements() const
 {
     return requirement_data( install_reqs );
