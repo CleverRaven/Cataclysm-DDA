@@ -2,8 +2,8 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstddef>
 #include <imgui/imgui_internal.h>
-#include <stddef.h>
 #include <optional>
 #include <string>
 #include <unordered_set>
