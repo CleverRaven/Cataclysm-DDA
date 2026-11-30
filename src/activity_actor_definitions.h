@@ -1966,6 +1966,7 @@ class close_tile_activity_actor : public activity_actor
 class consume_activity_actor : public activity_actor
 {
     private:
+        liquid_wrapper consume_liquid;
         item_location consume_location;
         item consume_item;
         bool was_canceled = false;
@@ -1987,6 +1988,12 @@ class consume_activity_actor : public activity_actor
 
         explicit consume_activity_actor( const item &consume_item, bool reprompt_consume_menu = false ) :
             consume_item( consume_item ), reprompt_consume_menu( reprompt_consume_menu ) {}
+
+        //explicitly copies the item from the liquid_wrapper but decrements the wrapper item's charges
+        explicit consume_activity_actor( const liquid_wrapper &consume_liquid,
+                                         bool reprompt_consume_menu = false ) :
+            consume_liquid( consume_liquid ), reprompt_consume_menu( reprompt_consume_menu ) {
+        }
 
         const item_location &location() const {
             return consume_location;

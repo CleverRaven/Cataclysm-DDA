@@ -6287,6 +6287,8 @@ void consume_activity_actor::start( player_activity &act, Character &guy )
 
     if( consume_location ) {
         will_eat( *consume_location );
+    } else if( !!consume_liquid ) {
+        will_eat( *consume_liquid.get_item() );
     } else if( !consume_item.is_null() ) {
         will_eat( consume_item );
     } else {
@@ -6306,6 +6308,7 @@ void consume_activity_actor::finish( player_activity &act, Character &who )
     act.interruptable = false;
 
     item_location consume_loc = consume_location;
+    bool using_liquid_wrapper = !!consume_liquid;
 
     // food that changed hands, was claimed or serves no need is left uneaten
     if( !was_canceled && consume_loc && who.is_npc() && !who.as_npc()->may_eat_from( consume_loc ) ) {
@@ -6314,13 +6317,21 @@ void consume_activity_actor::finish( player_activity &act, Character &who )
     if( !was_canceled ) {
         if( consume_loc ) {
             who.consume( consume_loc, /*force=*/true );
+        } else if( !!consume_liquid ) {
+            item *consume_liquid_item = consume_liquid.get_item();
+            who.consume( *consume_liquid_item, /*force=*/true );
+            if( consume_liquid_item->charges > 0 ) {
+                liquid_handler::handle_liquid( consume_liquid );
+            }
         } else if( !consume_item.is_null() ) {
             who.consume( consume_item, /*force=*/true );
         } else {
             debugmsg( "Item location/name to be consumed should not be null." );
         }
+    } else if( !!consume_liquid ) {
+        liquid_handler::handle_liquid( consume_liquid );
+        return;
     }
-
     /*
     At this point, this consume_activity_actor may have been cancelled
     and a new activity (e.g. firstaid_activity_actor) assigned.
