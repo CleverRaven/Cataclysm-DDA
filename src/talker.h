@@ -921,6 +921,7 @@ class talker: virtual public const_talker
         virtual void set_npc_anger( int ) {}
         virtual void set_all_parts_hp_cur( int ) {}
         virtual void set_degradation( int ) {}
+        virtual void set_rot( time_duration ) {}
         virtual void die( map * ) {}
         virtual void set_fault( const fault_id &, bool, const Character * ) {};
         virtual void set_random_fault_of_type( const std::string &, bool, const Character * ) {};
