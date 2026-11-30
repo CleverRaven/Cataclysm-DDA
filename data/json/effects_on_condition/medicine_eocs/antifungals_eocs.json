@@ -37,12 +37,21 @@
         ],
         "else": {
           "if": { "math": [ "u_effect_intensity('fungus') == 1" ] },
-          "then": [ { "u_lose_effect": "fungus" }, { "u_message": "The initial effect of the antifungal pills wipe the fungal infection from your body.", "type": "good" } ],
+          "then": [
+            { "u_lose_effect": "fungus" },
+            {
+              "u_message": "The initial effect of the antifungal pills wipe the fungal infection from your body.",
+              "type": "good"
+            }
+          ],
           "else": {
             "if": { "math": [ "u_effect_intensity('fungus') < 2" ] },
             "then": [
               { "u_add_effect": "fungus", "intensity": { "math": [ "u_effect_intensity('fungus') == 1" ] }, "duration": "PERMANENT" },
-              { "u_message": "The fungal infection is slightly quelled by the initial effect of the antifungal pills.", "type": "good" }
+              {
+                "u_message": "The fungal infection is slightly quelled by the initial effect of the antifungal pills.",
+                "type": "good"
+              }
             ]
           }
         }
