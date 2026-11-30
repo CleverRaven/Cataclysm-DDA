@@ -22,7 +22,7 @@
     "condition": {
       "and": [
         { "u_has_effect": "fungus" },
-        { "x_in_y_chance": { "x": 1, "y": { "math": [ "2 * u_effect_intensity('fungus') + 1" ] } } }
+        { "x_in_y_chance": { "x": 2, "y": { "math": [ "2 * u_effect_intensity('fungus') + 1" ] } } }
       ]
     },
     "effect": [
@@ -74,7 +74,7 @@
       {
         "if": {
           "and": [
-            { "x_in_y_chance": { "x": 1, "y": { "math": [ "u_effect_intensity('fungus') + 1" ] } } },
+            { "x_in_y_chance": { "x": 4, "y": { "math": [ "u_effect_intensity('fungus') + 1" ] } } },
             { "math": [ "u_effect_intensity('fungus') > 2" ] }
           ]
         },
