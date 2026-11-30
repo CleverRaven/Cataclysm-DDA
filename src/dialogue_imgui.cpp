@@ -171,7 +171,8 @@ static void print_ASCII_portrait( const ascii_art_id &art_id )
         const std::vector<std::string> &picture = art_id.obj().picture;
         for( size_t i = 0; i < picture.size(); i++ ) {
             if( utf8_width( remove_color_tags( picture[i] ) ) > ascii_portrait_max_width ) {
-                art += trim_by_length( picture[i], ascii_portrait_max_width ); // 28 columns max width when implemented
+                art += trim_by_length( picture[i],
+                                       ascii_portrait_max_width ); // 28 columns max width when implemented
             } else {
                 art += picture[i];
             }
