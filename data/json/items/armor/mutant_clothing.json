@@ -99,7 +99,7 @@
     "subtypes": [ "ARMOR" ],
     "name": { "str_sp": "tail sleeve" },
     "description": "A long cotton sleeve made to fit over a tail, if you have one.  It's tailored to your own particular anatomy, and will provide a modest amount of warmth.",
-    "weight": "360 g",
+    "weight": "250 g",
     "volume": "500 ml",
     "price_postapoc": "20 cent",
     "material": [ "cotton" ],
@@ -142,6 +142,7 @@
     "copy-from": "tail_sleeve",
     "description": "A long sleeve made out of leather.  Will protect your tail from scrapes, but the stiffness of the material greatly restricts the tail's natural range of motion, more so with thinner tails.",
     "material": [ "leather" ],
+    "weight": "550 g",
     "color": "brown",
     "price_postapoc": "3 USD",
     "warmth": 25,
@@ -180,6 +181,7 @@
     "description": "A long sleeve made out of cut-resistant fabric.  Will protect your tail from scrapes, but restricts its ability to move somewhat, more so if you have a thinner tail.",
     "price_postapoc": "2 USD 50 cent",
     "material": [ "kevlar" ],
+    "weight": "700 g",
     "armor": [
       { "encumbrance": 20, "coverage": 80, "covers": [ "tail_long", "tail_rat", "tail_bovine", "tail_fluffy" ] },
       { "encumbrance": 12, "coverage": 80, "covers": [ "tail_thick", "tail_raptor", "tail_scorpion", "tail_club" ] }
