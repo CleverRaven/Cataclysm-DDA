@@ -233,12 +233,12 @@ double rot_timer_eval( const_dialogue const &d, char scope,
     if( it == nullptr ) {
         throw math::runtime_error( "subject of rot_timer_eval() must be an item" );
     } else {
-        return to_seconds<double>(( *it )->get_rot() );
+        return to_seconds<double>( ( *it )->get_rot() );
     }
 }
 
 void rot_timer_ass( double val, dialogue &d, char scope,
-                 std::vector<diag_value> const & /* params */, diag_kwargs const & /* kwargs */ )
+                    std::vector<diag_value> const & /* params */, diag_kwargs const & /* kwargs */ )
 {
     item_location const *it = d.const_actor( is_beta( scope ) )->get_const_item();
     if( it == nullptr ) {
