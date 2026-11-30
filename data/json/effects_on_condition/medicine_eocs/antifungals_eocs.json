@@ -74,7 +74,7 @@
       {
         "if": {
           "and": [
-            { "x_in_y_chance": { "x": 4, "y": { "math": [ "u_effect_intensity('fungus') + 1" ] } } },
+            { "x_in_y_chance": { "x": 2, "y": { "math": [ "u_effect_intensity('fungus') + 1" ] } } },
             { "math": [ "u_effect_intensity('fungus') > 2" ] }
           ]
         },
