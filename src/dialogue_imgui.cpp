@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <imgui/imgui_internal.h>
+#include <stddef.h>
 #include <optional>
 #include <string>
 #include <unordered_set>
@@ -20,6 +21,7 @@
 #include "talker.h"
 #include "text.h"
 #include "translation.h"
+#include "type_id.h"
 #include "ui_manager.h"
 
 #if defined(TILES)
@@ -168,8 +170,8 @@ static void print_ASCII_portrait( const ascii_art_id &art_id )
     if( art_id.is_valid() ) {
         const std::vector<std::string> &picture = art_id.obj().picture;
         for( size_t i = 0; i < picture.size(); i++ ) {
-            if( utf8_width( remove_color_tags( picture[i] ) ) > 28 ) {
-                art += trim_by_length( picture[i], 28 ); // 28 columns max width
+            if( utf8_width( remove_color_tags( picture[i] ) ) > ascii_portrait_max_width ) {
+                art += trim_by_length( picture[i], ascii_portrait_max_width ); // 28 columns max width when implemented
             } else {
                 art += picture[i];
             }
@@ -202,8 +204,7 @@ static void print_ASCII_portrait( const ascii_art_id &art_id )
 
 float dialogue_imgui_impl::sidebar_width() const
 {
-    const int num_characters_line_in_ASCII_portrait = 28; // Known fact
-    const int num_characters_width = num_characters_line_in_ASCII_portrait + 4; // Add some padding
+    const int num_characters_width = ascii_portrait_max_width + 4; // Add some padding
     // Portraits are supposed to be 128x128. The extra size is to account for borders and any small padding cases we may have overlooked etc
 #ifdef TILES
     const float min_width = std::max( portrait_tilecontext->get_tile_width() + border_size() * 4,
@@ -309,7 +310,6 @@ void dialogue_imgui_impl::draw_dialogue_sidebar() const
     ImGuiChildFlags child_flags = ImGuiChildFlags_Borders;
     ImVec2 child_size = {sidebar_width(), ImGui::GetWindowHeight() - ( border_size() * 2 )};
     if( ImGui::BeginChild( "##DIALOGUE_SIDEBAR", child_size, child_flags ) ) {
-        const ascii_art_id portrait_ascii = conversation->ascii_portrait_id();
 #ifdef TILES
         std::optional<character_portrait_id> portrait = conversation->portrait_or_nullopt();
         if( get_option<bool>( "USE_TILES" ) && portrait.has_value() && portrait.value().is_valid() ) {
@@ -320,10 +320,10 @@ void dialogue_imgui_impl::draw_dialogue_sidebar() const
             // We can pass a dummy tripoint because portrait drawing doesn't need or use that information.
             cataimgui::draw_texture( portrait.value(), tripoint_bub_ms() );
         } else {
-            print_ASCII_portrait( portrait_ascii );
+            print_ASCII_portrait( conversation->ascii_portrait_id() );
         }
 #else
-        print_ASCII_portrait( portrait_ascii );
+        print_ASCII_portrait( conversation->ascii_portrait_id() );
 #endif
 
         // Name of who we're talking to (in big letter)
