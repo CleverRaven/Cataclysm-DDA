@@ -27,7 +27,7 @@
     },
     "effect": [
       {
-        "if": { "math": [ "u_effect_intensity('fungus') >= 2" ] },
+        "if": { "math": [ "u_effect_intensity('fungus') >= 3" ] },
         "then": [
           {
             "u_message": "The fungal infection is calmed, but not removed.  You'll need something intended for this specific infection.",
