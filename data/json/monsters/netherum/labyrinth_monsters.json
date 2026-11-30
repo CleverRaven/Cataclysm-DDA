@@ -142,7 +142,7 @@
     "id": "mon_nl_bronze_fleshborg_1_2",
     "type": "MONSTER",
     "name": { "str": "bronze-plated figure" },
-    "description": "This creature is covered head to toe in armor of an alien design - fine, burnished bronze shaped into a harsh-angled plate over twinkling mail.  Its facial features are masked by a asymetrical helmet with an angled eyeslit.  Only its hands and feet are unarmored - naught but potruding bones fastened together with metal straps, fleshy tendrils, and tangled wires.  It moves wildly, but not like a zombie; more like some theme-park animatronic gone haywire.",
+    "description": "This creature is covered head to toe in armor of an alien design - fine, burnished bronze shaped into a harsh-angled plate over twinkling mail.  Its facial features are masked by a asymmetrical helmet with an angled eye slit.  Only its hands and feet are unarmored - naught but protruding bones fastened together with metal straps, fleshy tendrils, and tangled wires.  It moves wildly, but not like a zombie; more like some theme-park animatronic gone haywire.",
     "default_faction": "nether_hate_humans",
     "volume": "120 L",
     "weight": "200 kg",
