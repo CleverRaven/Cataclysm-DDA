@@ -314,7 +314,12 @@ static const fault_id fault_fail_to_feed( "fault_fail_to_feed" );
 static const flag_id json_flag_ALWAYS_AIMED( "ALWAYS_AIMED" );
 static const flag_id json_flag_NO_RELOAD( "NO_RELOAD" );
 
+static const furn_str_id furn_f_compost_empty( "f_compost_empty" );
+static const furn_str_id furn_f_compost_full( "f_compost_full" );
 static const furn_str_id furn_f_crate_o( "f_crate_o" );
+static const furn_str_id furn_f_fvat_empty( "f_fvat_empty" );
+static const furn_str_id furn_f_fvat_wood_empty( "f_fvat_wood_empty" );
+static const furn_str_id furn_f_fvat_wood_full( "f_fvat_wood_full" );
 static const furn_str_id furn_f_gunsafe_mj( "f_gunsafe_mj" );
 static const furn_str_id furn_f_gunsafe_ml( "f_gunsafe_ml" );
 static const furn_str_id furn_f_kiln_empty( "f_kiln_empty" );
@@ -6765,13 +6770,18 @@ std::unique_ptr<activity_actor> unload_activity_actor::deserialize( JsonValue &j
 
 void fill_liquid_activity_actor::reprompt( player_activity &act, Character & )
 {
-    act.set_to_null();
+    //act.set_to_null();
     if( source.source_item_was_new() ) {
         liquid_handler::handle_liquid( source, std::nullopt, dest_container_search_radius );
     }
 }
 
 void fill_liquid_activity_actor::do_turn( player_activity &act, Character &who )
+{
+    handle_liquid( who );
+}
+
+void fill_liquid_activity_actor::handle_liquid( Character &who )
 {
     try {
         // 1. Gather the source item.
@@ -6816,7 +6826,7 @@ void fill_liquid_activity_actor::do_turn( player_activity &act, Character &who )
                         here.veh_at( *source.as_vehicle_part )->vehicle().fuel_left( here, liquid.typeId(),
                                 ( veh ? match_vp : return_true<const vehicle_part &> ) ) <= 0 ) {
                         // there is no liquid to transfer at source, cancel activity
-                        act.set_to_null();
+                        //act.set_to_null();
                         return;
                     }
                     who.pour_into( vpr, liquid_copy );
@@ -6844,7 +6854,7 @@ void fill_liquid_activity_actor::do_turn( player_activity &act, Character &who )
         const int removed_charges = original_charges - liquid_copy.charges;
         if( removed_charges == 0 ) {
             // Nothing has been transferred, target must be full.
-            reprompt( act, who );
+            reprompt();
             return;
         }
 
@@ -6861,7 +6871,7 @@ void fill_liquid_activity_actor::do_turn( player_activity &act, Character &who )
                 const vehicle_part &pt = source_veh.part( vp_index );
                 if( pt.is_leaking() && !pt.ammo_remaining() ) {
                     // leaky tank spilled while we were transferring; source liquid gone
-                    act.set_to_null();
+                    //act.set_to_null();
                     return;
                 }
                 source_veh.drain( here, vp_index, removed_charges );
@@ -6871,7 +6881,7 @@ void fill_liquid_activity_actor::do_turn( player_activity &act, Character &who )
                 // many charges are actually left for the next time we come
                 // around this loop.
                 if( !liquid.charges ) {
-                    act.set_to_null();
+                    //act.set_to_null();
                 }
 
                 break;
@@ -6904,7 +6914,7 @@ void fill_liquid_activity_actor::do_turn( player_activity &act, Character &who )
                             }
                         }
                     }
-                    act.set_to_null();
+                    //act.set_to_null();
                 }
                 break;
             }
@@ -6915,25 +6925,25 @@ void fill_liquid_activity_actor::do_turn( player_activity &act, Character &who )
                 // liquid source charges handled in monexamine::milk_source
                 liquid.charges -= removed_charges;
                 if( liquid.charges == 0 ) {
-                    act.set_to_null();
+                    //act.set_to_null();
                 }
                 break;
             case liquid_source_type::NEW_ITEM:
                 liquid.charges -= removed_charges;
                 if( liquid.charges == 0 ) {
-                    act.set_to_null();
+                    //act.set_to_null();
                 }
                 break;
         }
 
         if( removed_charges < original_charges ) {
             // Transferred less than the available charges -> target must be full
-            reprompt( act, who );
+            reprompt();
         }
 
     } catch( const std::runtime_error &err ) {
         debugmsg( "error in activity data: \"%s\"", err.what() );
-        act.set_to_null();
+        //act.set_to_null();
         return;
     }
 }

@@ -2148,9 +2148,13 @@ class unload_activity_actor : public activity_actor
         static std::unique_ptr<activity_actor> deserialize( JsonValue &jsin );
 };
 
-// moving a liquid from a source to a destination
-// see handle_liquid.cpp
-// TODO: this should take more than one turn
+/**
+* moving a liquid from a source to a destination
+* see handle_liquid.cpp
+* TODO: this activity is effectively unused; once we have better activity queueing,
+* it needs to handle liquids on a per-turn basis instead of instantaneously;
+* construct an actor and call actor.handle_liquid() directly
+*/
 class fill_liquid_activity_actor : public activity_actor
 {
     private:
@@ -2172,9 +2176,10 @@ class fill_liquid_activity_actor : public activity_actor
 
         void start( player_activity &, Character & ) override {};
         void do_turn( player_activity &act, Character &who ) override;
+        void handle_liquid( Character &who );
         void finish( player_activity &, Character & ) override;
 
-        void reprompt( player_activity &act, Character & );
+        void reprompt();
 
         std::unique_ptr<activity_actor> clone() const override {
             return std::make_unique<fill_liquid_activity_actor>( *this );

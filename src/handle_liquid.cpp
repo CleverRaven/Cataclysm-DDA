@@ -460,9 +460,9 @@ static bool get_liquid_destination( const liquid_wrapper &source, liquid_dest_op
         }
         // Sometimes the cont parameter is omitted, but the liquid is still within a container that counts
         // as valid target for the liquid. So check for that.
-        if( cont == liquid_item || ( !cont->empty() && target.item_loc.has_item( *liquid_item ) ) ) {        
-        //if( cont == source || ( !cont->empty() && target.item_loc.has_item( liquid ) ) ) {
-        //if( cont == liquid_item || ( !cont->empty() && cont->has_item( *liquid_item ) ) ) {
+        if( cont == liquid_item || ( !cont->empty() && target.item_loc.has_item( *liquid_item ) ) ) {
+            //if( cont == source || ( !cont->empty() && target.item_loc.has_item( liquid ) ) ) {
+            //if( cont == liquid_item || ( !cont->empty() && cont->has_item( *liquid_item ) ) ) {
             add_msg( m_info, _( "That's the same container!" ) );
             return; // The user has intended to do something, but mistyped.
         }
@@ -576,7 +576,7 @@ static bool get_liquid_destination( const liquid_wrapper &source, liquid_dest_op
                                target.dest_opt, source.source_item_was_new() );
 }
 
-static bool check_liquid( item &liquid )
+static bool check_liquid( const item &liquid )
 {
     if( !liquid.made_of_from_type( phase_id::LIQUID ) ) {
         dbg( D_ERROR ) << "game:handle_liquid: Tried to handle_liquid a non-liquid!";
@@ -629,6 +629,8 @@ bool handle_liquid( const liquid_wrapper &source, const std::optional<liquid_des
     if( found_destination.dest_opt == LD_CONSUME ) {
         player_character.assign_activity( consume_activity_actor( source ) );
     } else {
+        fill_liquid_activity_actor liquid_act( source, found_destination, dest_container_search_radius );
+        liquid_act.handle_liquid( player_character );
         player_character.assign_activity( fill_liquid_activity_actor( source, found_destination,
                                           dest_container_search_radius ) );
     }
