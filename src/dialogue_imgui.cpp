@@ -9,8 +9,8 @@
 #include <vector>
 
 #include "ascii_art.h"
-#include "catacharset.h"
 #include "cata_imgui.h"
+#include "catacharset.h"
 #include "debug.h"
 #include "dialogue.h"
 #include "imgui/imgui.h"
@@ -179,10 +179,10 @@ static void print_ASCII_portrait( const ascii_art_id &art_id )
         }
     } else {
         // This is a masterpiece, especially with the double backslashes to escape it. Anybody who disagrees is automatically sentenced to 10 months of converting windows to Dear ImGui.
-        // -` "The Greatest" CDDA
+        // -Renech "The Greatest" CDDA
         art = string_format(
                   "|--------------------------|\n"
-                  "|           _____          |\n"
+                  "|           _____   -Renech|\n"
                   "|          /     \\         |\n"
                   "|         | 0  0 |         |\n"
                   "|          \\ -  /          |\n"

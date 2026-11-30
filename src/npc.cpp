@@ -13,7 +13,6 @@
 #include "activity_actor_definitions.h"
 #include "activity_handlers.h"
 #include "activity_type.h"
-#include "ascii_art.h"
 #include "auto_pickup.h"
 #include "avatar.h"
 #include "basecamp.h"
