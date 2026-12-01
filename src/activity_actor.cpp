@@ -6687,12 +6687,14 @@ void unload_activity_actor::unload( Character &who, item_location &target )
 
             for( item *contained : it.all_items_top( ptype, true ) ) {
                 int old_charges = contained->charges;
-                const bool consumed = who.add_or_drop_with_msg( *contained, true, &it, contained );
+                item_location contained_loc( target, contained );
+                const bool consumed = who.add_or_drop_with_msg( contained_loc, true, &it, contained );
                 if( consumed || contained->charges != old_charges ) {
                     changed = true;
                     handler.unseal_pocket_containing( item_location( target, contained ) );
                 }
-                if( consumed ) {
+                // handle_liquid handles removal
+                if( consumed && !contained->made_of( phase_id::LIQUID ) ) {
                     target.remove_item( *contained );
                 }
             }
@@ -6719,10 +6721,14 @@ void unload_activity_actor::unload( Character &who, item_location &target )
         if( contained->ammo_type() == ammo_plutonium ) {
             contained->charges /= PLUTONIUM_CHARGES;
         }
-        if( who.add_or_drop_with_msg( *contained, true, &it, contained.get_item() ) ) {
-            qty += contained->charges;
-            remove_contained.push_back( contained );
-            actually_unloaded = true;
+        if( who.add_or_drop_with_msg( contained, true, &it, contained.get_item() ) ) {
+            if( !contained->made_of_from_type( phase_id::LIQUID ) ) {
+                qty += contained->charges;
+                remove_contained.push_back( contained );
+                actually_unloaded = true;
+            } else {
+                return VisitResponse::ABORT;
+            }
         }
 
         return VisitResponse::SKIP;
