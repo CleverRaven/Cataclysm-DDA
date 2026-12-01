@@ -196,8 +196,7 @@
           ]
         }
       }
-    ],
-    "false_effect": [ { "u_message": "The antifungal pills keep the fungal infection at bay.", "type": "mixed" } ]
+    ]
   },
   {
     "type": "effect_on_condition",
