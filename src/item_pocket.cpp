@@ -824,29 +824,6 @@ void item_pocket::casings_handle( const std::function<bool( item & )> &func )
     }
 }
 
-// NPCs can't answer liquid prompt; leftovers stay in the pocket
-static void npc_handle_liquid( Character &guy, item &liquid, const item *avoid )
-{
-    while( liquid.charges > 0 ) {
-        item_location container = guy.carried_container_for( liquid, avoid );
-        const int before = liquid.charges;
-        // pour_into may succeed and move nothing
-        if( !container || !guy.pour_into( container, liquid, true, true ) ||
-            liquid.charges == before ) {
-            break;
-        }
-        container.make_active();
-        guy.mod_moves( -100 );
-    }
-    while( liquid.charges > 0 && guy.wants_to_consume_now( liquid ) ) {
-        const time_duration consume_time = guy.get_consume_time( liquid );
-        if( guy.consume( liquid ) == trinary::NONE ) {
-            return;
-        }
-        guy.mod_moves( -to_moves<int>( consume_time ) );
-    }
-}
-
 bool item_pocket::handle_liquid_or_spill( Character &guy, const item *avoid )
 {
     for( auto iter = contents.begin(); iter != contents.end(); ) {

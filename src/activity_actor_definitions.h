@@ -2182,9 +2182,10 @@ class fill_liquid_activity_actor : public activity_actor
         }
 
         void start( player_activity &, Character & ) override {};
-        void do_turn( player_activity &act, Character &who ) override;
+        void do_turn( player_activity &, Character &who ) override;
         void handle_liquid( Character &who );
-        void finish( player_activity &, Character & ) override;
+        void finish( player_activity &, Character & ) override {};
+        void finish();
 
         void reprompt();
 
@@ -2544,8 +2545,8 @@ class milk_activity_actor : public activity_actor
         time_duration time_per_unit;
         tripoint_abs_ms monster_coords;
         liquid_dest_opt target;
-        bool milking_tie; // was the monster tied due to milking.
-        int turns_until_next_unit;
+        bool milking_tie = true; // was the monster tied due to milking.
+        int turns_until_next_unit = 0;
 };
 
 class shearing_activity_actor : public activity_actor

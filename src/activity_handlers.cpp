@@ -57,12 +57,6 @@ static const ammotype ammo_battery( "battery" );
 static const flag_id json_flag_IRREMOVABLE( "IRREMOVABLE" );
 static const flag_id json_flag_PSEUDO( "PSEUDO" );
 
-static const furn_str_id furn_f_compost_empty( "f_compost_empty" );
-static const furn_str_id furn_f_compost_full( "f_compost_full" );
-static const furn_str_id furn_f_fvat_empty( "f_fvat_empty" );
-static const furn_str_id furn_f_fvat_wood_empty( "f_fvat_wood_empty" );
-static const furn_str_id furn_f_fvat_wood_full( "f_fvat_wood_full" );
-
 static const itype_id itype_battery( "battery" );
 static const itype_id itype_pseudo_magazine( "pseudo_magazine" );
 static const itype_id itype_pseudo_magazine_mod( "pseudo_magazine_mod" );
@@ -71,7 +65,6 @@ using namespace activity_handlers;
 
 const std::map< activity_id, std::function<void( player_activity *, Character * )> >
 activity_handlers::do_turn_functions = {
-    { ACT_FILL_LIQUID, fill_liquid_do_turn },
     { ACT_TRAVELLING, travel_do_turn }
 };
 

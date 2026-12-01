@@ -55,21 +55,21 @@ struct liquid_wrapper {
     explicit liquid_wrapper( const tripoint_abs_ms &infinite_liquid_pos,
                              item &infinite_liquid ) :
         type( liquid_source_type::INFINITE_MAP ),
-        as_infinite_terrain( infinite_liquid_pos ),
         liquid_source_item( std::make_shared<item>( infinite_liquid ) ),
+        as_infinite_terrain( infinite_liquid_pos ),
         source_item_new( false ) {
         validate();
     };
     explicit liquid_wrapper( const vpart_reference &vpr ) : type( liquid_source_type::VEHICLE ),
-        as_vehicle_part( vpr.pos_abs() ), vp_index( vpr.part_index() ),
         liquid_source_item( std::make_shared<item>( vpr.part().get_base().only_item() ) ),
+        as_vehicle_part( vpr.pos_abs() ), vp_index( vpr.part_index() ),
         source_item_new( false ) {
         validate();
     };
     explicit liquid_wrapper( monster &monster_source,
                              item &monster_liquid ) : type( liquid_source_type::MONSTER ),
-        as_monster( monster_source.pos_abs() ),
         liquid_source_item( std::make_shared<item>( monster_liquid ) ),
+        as_monster( monster_source.pos_abs() ),
         source_item_new( true ) {
         validate();
     };

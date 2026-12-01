@@ -6317,7 +6317,7 @@ void consume_activity_actor::finish( player_activity &act, Character &who )
     if( !was_canceled ) {
         if( consume_loc ) {
             who.consume( consume_loc, /*force=*/true );
-        } else if( !!consume_liquid ) {
+        } else if( using_liquid_wrapper ) {
             item *consume_liquid_item = consume_liquid.get_item();
             who.consume( *consume_liquid_item, /*force=*/true );
             if( consume_liquid_item->charges > 0 ) {
@@ -6328,7 +6328,7 @@ void consume_activity_actor::finish( player_activity &act, Character &who )
         } else {
             debugmsg( "Item location/name to be consumed should not be null." );
         }
-    } else if( !!consume_liquid ) {
+    } else if( using_liquid_wrapper ) {
         liquid_handler::handle_liquid( consume_liquid );
         return;
     }
@@ -6369,6 +6369,7 @@ void consume_activity_actor::serialize( JsonOut &jsout ) const
     jsout.start_object();
 
     jsout.member( "consume_location", consume_location );
+    jsout.member( "consume_liquid", consume_liquid );
     jsout.member( "consume_item", consume_item );
     jsout.member( "canceled", was_canceled );
     jsout.member( "reprompt_consume_menu", reprompt_consume_menu );
@@ -6384,6 +6385,7 @@ std::unique_ptr<activity_actor> consume_activity_actor::deserialize( JsonValue &
     JsonObject data = jsin.get_object();
 
     data.read( "consume_location", actor.consume_location );
+    data.read( "consume_liquid", actor.consume_liquid );
     data.read( "consume_item", actor.consume_item );
     data.read( "canceled", actor.was_canceled );
     if( data.has_member( "reprompt_consume_menu" ) ) {
@@ -6785,7 +6787,7 @@ std::unique_ptr<activity_actor> unload_activity_actor::deserialize( JsonValue &j
     return actor.clone();
 }
 
-void fill_liquid_activity_actor::reprompt( player_activity &act, Character & )
+void fill_liquid_activity_actor::reprompt()
 {
     //act.set_to_null();
     if( source.source_item_was_new() ) {
@@ -6793,7 +6795,7 @@ void fill_liquid_activity_actor::reprompt( player_activity &act, Character & )
     }
 }
 
-void fill_liquid_activity_actor::do_turn( player_activity &act, Character &who )
+void fill_liquid_activity_actor::do_turn( player_activity &, Character &who )
 {
     handle_liquid( who );
 }
@@ -6818,7 +6820,6 @@ void fill_liquid_activity_actor::handle_liquid( Character &who )
         item liquid_copy = liquid;
         static const units::volume volume_per_second = units::from_liter( 4.0F / 6.0F );
         const int charges_per_second = std::max( 1, liquid.charges_per_volume( volume_per_second ) );
-        const int charges_transferred = std::min( charges_per_second, liquid.charges );
         const int original_charges = liquid.charges;
         if( liquid.has_temperature() && units::to_joule_per_gram( liquid.specific_energy ) < 0 ) {
             liquid.set_item_temperature( std::max( get_weather().get_temperature( who.pos_bub() ),
@@ -6865,6 +6866,9 @@ void fill_liquid_activity_actor::handle_liquid( Character &who )
                     who.add_msg_if_player( _( "You pour %1$s onto the ground." ), liquid.tname() );
                     liquid_copy.charges = 0;
                 }
+                break;
+            default:
+                debugmsg( "invalid liquid destination provided to fill_liquid_activity_actor" );
                 break;
         }
 
@@ -6939,17 +6943,15 @@ void fill_liquid_activity_actor::handle_liquid( Character &who )
                 // nothing, the liquid source is infinite
                 break;
             case liquid_source_type::MONSTER:
+            case liquid_source_type::NEW_ITEM:
                 // liquid source charges handled in monexamine::milk_source
                 liquid.charges -= removed_charges;
                 if( liquid.charges == 0 ) {
                     //act.set_to_null();
                 }
                 break;
-            case liquid_source_type::NEW_ITEM:
-                liquid.charges -= removed_charges;
-                if( liquid.charges == 0 ) {
-                    //act.set_to_null();
-                }
+            default:
+                debugmsg( "invalid liquid wrapper provided to fill_liquid_activity_actor" );
                 break;
         }
 
@@ -6963,14 +6965,15 @@ void fill_liquid_activity_actor::handle_liquid( Character &who )
         //act.set_to_null();
         return;
     }
+    finish();
 }
 
-void fill_liquid_activity_actor::finish( player_activity &, Character & )
+void fill_liquid_activity_actor::finish()
 {
     item_location &dest_loc = destination.item_loc;
     if( dest_loc != item_location::nowhere ) {
-        if( ( ( destination.dest_opt == LD_ITEM &&
-                dest_loc->is_watertight_container() ) || destination.dest_opt == LD_KEG ) ) {
+        if( ( destination.dest_opt == LD_ITEM &&
+              dest_loc->is_watertight_container() ) || destination.dest_opt == LD_KEG ) {
             //dest_loc->unset_flag(flag_id(json_flag_FROM_FROZEN_LIQUID));
             if( dest_loc.where() == item_location::type::container ) {
                 dest_loc.parent_item().on_contents_changed();
@@ -6988,6 +6991,7 @@ void fill_liquid_activity_actor::serialize( JsonOut &jsout ) const
 
     jsout.member( "source", source );
     jsout.member( "destination", destination );
+    jsout.member( "dest_container_search_radius", dest_container_search_radius );
 
     jsout.end_object();
 }
@@ -7000,6 +7004,7 @@ std::unique_ptr<activity_actor> fill_liquid_activity_actor::deserialize( JsonVal
 
     data.read( "source", actor.source );
     data.read( "destination", actor.destination );
+    data.read( "dest_container_search_radius", actor.dest_container_search_radius );
 
     return actor.clone();
 }
