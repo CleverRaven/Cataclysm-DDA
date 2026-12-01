@@ -433,6 +433,32 @@
   },
   {
     "type": "effect_on_condition",
+    "id": "EOC_ARVORE_RESTORE_ROT_FRUITS",
+    "effect": [
+      {
+        "u_run_inv_eocs": "manual",
+        "search_data": [ { "material": "fruit" }, { "material": "veggy" } ],
+        "true_eocs": [
+          {
+            "id": "EOC_ARVORE_RESTORE_ROT_FRUITS_true",
+            "effect": [
+              { "math": [ "_rot_val = n_rot_timer()" ] },
+              { "u_message": "Rot timer is <context_val:rot_val> seconds.", "type": "debug" },
+              { "math": [ "n_rot_timer() = 0" ] },
+              { "math": [ "_rot_val = n_rot_timer()" ] },
+              { "u_message": "Rot timer is now <context_val:rot_val> seconds.", "type": "debug" },
+              {
+                "u_message": "A greenish glow surrounds the <npc_name> as all signs of rot are wiped away.",
+                "type": "info"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
     "id": "EOC_GROWING_WOOD_WALLS_SELECTOR",
     "effect": [
       {

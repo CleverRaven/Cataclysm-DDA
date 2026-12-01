@@ -18,6 +18,38 @@
   },
   {
     "type": "effect_on_condition",
+    "id": "EOC_CHANGELING_SPRING_REMOVE_ROT",
+    "effect": [
+      {
+        "u_run_inv_eocs": "manual",
+        "search_data": [
+          { "material": "veggy" },
+          { "material": "fruit" },
+          { "material": "flesh" },
+          { "material": "dairy" },
+          { "material": "cheese" }
+        ],
+        "true_eocs": [
+          {
+            "id": "EOC_CHANGELING_SPRING_REMOVE_ROT_true",
+            "effect": [
+              { "math": [ "_rot_val = n_rot_timer()" ] },
+              { "u_message": "Rot timer is <context_val:rot_val> seconds.", "type": "debug" },
+              { "math": [ "n_rot_timer() = 0" ] },
+              { "math": [ "_rot_val = n_rot_timer()" ] },
+              { "u_message": "Rot timer is now <context_val:rot_val> seconds.", "type": "debug" },
+              {
+                "u_message": "Ephemeral blossoms fall around your <npc_name> as all signs of rot are wiped away.",
+                "type": "info"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
     "id": "EOC_CHANGELING_SPRING_SUMMON_FLOWER_WARRIORS",
     "effect": [
       {
