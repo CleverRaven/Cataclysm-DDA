@@ -10,7 +10,7 @@
     "type": "mapgen",
     "update_mapgen_id": "mx_crownedones",
     "object": {
-      "place_monsters": [ { "monster": "GROUP_CROWNEDONES", "x": [ 0, 20 ], "y": [ 0, 20 ], "repeat": [ 4, 8 ], "density": 0.1 } ]
+      "place_monsters": [ { "monster": "GROUP_CROWNEDONES", "x": [ 0, 20 ], "y": [ 0, 20 ], "repeat": [ 3, 6 ], "density": 0.1 } ]
     }
   }
 ]
