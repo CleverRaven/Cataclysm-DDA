@@ -123,6 +123,11 @@
   },
   {
     "type": "monstergroup",
+    "id": "GROUP_CROWNEDONES",
+    "monsters": [ { "monster": "mon_nether_crowned" } ]
+  },
+  {
+    "type": "monstergroup",
     "id": "GROUP_NETHER_CORPSE",
     "default": "mon_gracke",
     "monsters": [
