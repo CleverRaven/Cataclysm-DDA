@@ -452,9 +452,9 @@
     "id": "partial_bionic_wound_broken_cyberframe",
     "type": "wound",
     "name": { "str_sp": "mangled cyberframe" },
-    "description": "Part of your core cyberframe has sustained significant damage.  Your external armor plating is all but useless!<color_light_red>  Your last bits of internal shielding remain intact, but a significant hit could breach your biological core, quickly leading to </color><color_red> your death.</color>",
+    "description": "A piece of armored plating and part of your core cyberframe has sustained significant damage.  <color_light_red>  Your last bits of internal shielding remain intact, but, depending upon the state of your other plating, a significant or well-placed hit could breach your biological core, quickly leading to </color><color_red> your death.</color>",
     "weight": 1,
-    "damage_required": [ 1, 9999 ],
+    "damage_required": [ 10, 9999 ],
     "damage_types": [ "cut", "bash", "stab", "bullet", "pure" ],
     "wound_progression": [ { "id": "partial_bionic_wound_core_breach", "chance": 100 } ],
     "severity": "CRITICAL",
@@ -467,7 +467,7 @@
       { "score": "night_vis", "mod": 0.9 },
       { "score": "reaction", "mod": 0.9 }
     ],
-    "armor_penalty": { "bash": 30, "cut": 30, "bullet": 25, "stab": 30, "cold": 30, "heat": 30 },
+    "armor_penalty": { "bash": 10, "cut": 10, "bullet": 8, "stab": 10, "cold": 10, "heat": 10 },
     "whitelist_body_part_types": [ "head", "torso", "sensor" ],
     "whitelist_bp_with_flag": [ "PARTIAL_BIONIC_LIMB" ]
   },
