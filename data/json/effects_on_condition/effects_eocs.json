@@ -177,6 +177,7 @@
     "condition": {
       "and": [
         { "math": [ "u_effect_intensity('fungus') <= 3" ] },
+        { "math": [ "u_effect_intensity('fungus') > 0" ] },
         { "u_has_effect": "antifungal" },
         { "x_in_y_chance": { "x": 1, "y": 4 } }
       ]
@@ -196,8 +197,7 @@
           ]
         }
       }
-    ],
-    "false_effect": [ { "u_message": "The antifungal pills keep the fungal infection at bay.", "type": "mixed" } ]
+    ]
   },
   {
     "type": "effect_on_condition",
