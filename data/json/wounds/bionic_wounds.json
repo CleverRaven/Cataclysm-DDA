@@ -84,7 +84,7 @@
   {
     "id": "bionic_wound_zapped_wire",
     "type": "wound",
-    "name": "zapped wiring harness",
+    "name": { "str_sp": "zapped wires" },
     "description": "An internal wiring harness is malfunctioning because of some electrical discharge.  It should quickly return to normal, but additional damage may cause serious malfunctions.",
     "weight": 50,
     "damage_types": [ "electric" ],
@@ -136,7 +136,7 @@
   {
     "id": "bionic_wound_zapped_hydraulics",
     "type": "wound",
-    "name": "zapped hydraulics",
+    "name": { "str_sp": "zapped hydraulics" },
     "description": "An internal hydraulics system is malfunctioning because of some electrical discharge.  They should quickly return to normal, but additional damage may cause serious malfunctions.",
     "weight": 50,
     "damage_types": [ "electric" ],
@@ -150,7 +150,7 @@
   {
     "id": "bionic_wound_overheat_wire",
     "type": "wound",
-    "name": "overheating wiring harness",
+    "name": { "str_sp": "overheating wires" },
     "description": "Some of your internal wiring is overheating.  It should quickly return to normal, but additional damage may cause serious malfunctions.",
     "weight": 50,
     "damage_types": [ "heat" ],
@@ -202,7 +202,7 @@
   {
     "id": "bionic_wound_overheat_hydraulics",
     "type": "wound",
-    "name": "overheating hydraulics",
+    "name": { "str_sp": "overheating hydraulics" },
     "description": "Some internal hydraulics are overheating.  They should quickly return to normal, but additional damage may cause serious malfunctions.",
     "weight": 50,
     "damage_types": [ "heat" ],
@@ -216,7 +216,7 @@
   {
     "id": "bionic_wound_cold_hydraulics",
     "type": "wound",
-    "name": "freezing hydraulics",
+    "name": { "str_sp": "freezing hydraulics" },
     "description": "Some of your internal fluids have started to crystalize from cold damage.  They should quickly return to normal, but additional damage may cause serious malfunctions.",
     "weight": 50,
     "damage_types": [ "cold" ],
