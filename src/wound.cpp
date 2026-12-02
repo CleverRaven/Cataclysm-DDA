@@ -641,6 +641,7 @@ void wound::serialize( JsonOut &jsout ) const
 
 void wound::deserialize( const JsonObject &jsin )
 {
+    jsin.allow_omitted_members();
     jsin.read( "type", type );
 
     // migration, remove in 0.L
