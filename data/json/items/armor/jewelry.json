@@ -1434,7 +1434,7 @@
     "volume": "100 ml",
     "//": "far more expensive than gold watches, around $100,000 for most platinum watches ",
     "price": "100 kUSD",
-    "price_postapoc": "10 USD",
+    "price_postapoc": "1 USD",
     "material": [ "platinum" ],
     "symbol": "[",
     "color": "white",
