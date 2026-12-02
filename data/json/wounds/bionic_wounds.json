@@ -90,7 +90,7 @@
     "damage_types": [ "electric" ],
     "wound_progression": [ { "id": "bionic_wound_wire", "chance": 100 } ],
     "damage_required": [ 1, 10 ],
-    "healing_time": [ "30 seconds", "2 minutes" ],
+    "healing_time": [ "50 seconds", "100 seconds" ],
     "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
@@ -103,7 +103,7 @@
     "damage_types": [ "electric" ],
     "wound_progression": [ { "id": "bionic_wound_circuit", "chance": 100 } ],
     "damage_required": [ 1, 10 ],
-    "healing_time": [ "30 seconds", "2 minutes" ],
+    "healing_time": [ "50 seconds", "100 seconds" ],
     "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
@@ -116,7 +116,7 @@
     "damage_types": [ "electric" ],
     "wound_progression": [ { "id": "bionic_wound_actuator", "chance": 100 } ],
     "damage_required": [ 1, 10 ],
-    "healing_time": [ "30 seconds", "2 minutes" ],
+    "healing_time": [ "50 seconds", "100 seconds" ],
     "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
@@ -129,7 +129,7 @@
     "damage_types": [ "electric" ],
     "wound_progression": [ { "id": "bionic_wound_sensor", "chance": 100 } ],
     "damage_required": [ 1, 10 ],
-    "healing_time": [ "30 seconds", "2 minutes" ],
+    "healing_time": [ "50 seconds", "100 seconds" ],
     "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
@@ -142,7 +142,7 @@
     "damage_types": [ "electric" ],
     "wound_progression": [ { "id": "bionic_wound_hydraulics", "chance": 100 } ],
     "damage_required": [ 1, 10 ],
-    "healing_time": [ "30 seconds", "2 minutes" ],
+    "healing_time": [ "50 seconds", "100 seconds" ],
     "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
     "blacklist_body_part_types": [ "sensor" ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
@@ -156,7 +156,7 @@
     "damage_types": [ "heat" ],
     "wound_progression": [ { "id": "bionic_wound_wire", "chance": 100 } ],
     "damage_required": [ 1, 10 ],
-    "healing_time": [ "1 minutes", "10 minutes" ],
+    "healing_time": [ "190 seconds", "470 seconds" ],
     "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
@@ -169,7 +169,7 @@
     "damage_types": [ "heat" ],
     "wound_progression": [ { "id": "bionic_wound_circuit", "chance": 100 } ],
     "damage_required": [ 1, 10 ],
-    "healing_time": [ "1 minutes", "10 minutes" ],
+    "healing_time": [ "190 seconds", "470 seconds" ],
     "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
@@ -182,7 +182,7 @@
     "damage_types": [ "heat" ],
     "wound_progression": [ { "id": "bionic_wound_actuator", "chance": 100 } ],
     "damage_required": [ 1, 10 ],
-    "healing_time": [ "1 minutes", "10 minutes" ],
+    "healing_time": [ "190 seconds", "470 seconds" ],
     "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
@@ -195,7 +195,7 @@
     "damage_types": [ "heat" ],
     "wound_progression": [ { "id": "bionic_wound_sensor", "chance": 100 } ],
     "damage_required": [ 1, 10 ],
-    "healing_time": [ "1 minutes", "10 minutes" ],
+    "healing_time": [ "190 seconds", "470 seconds" ],
     "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
@@ -208,7 +208,7 @@
     "damage_types": [ "heat" ],
     "wound_progression": [ { "id": "bionic_wound_hydraulics", "chance": 100 } ],
     "damage_required": [ 1, 10 ],
-    "healing_time": [ "1 minutes", "10 minutes" ],
+    "healing_time": [ "190 seconds", "470 seconds" ],
     "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
     "blacklist_body_part_types": [ "sensor" ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
@@ -222,7 +222,7 @@
     "damage_types": [ "cold" ],
     "wound_progression": [ { "id": "bionic_wound_hydraulics", "chance": 100 } ],
     "damage_required": [ 1, 10 ],
-    "healing_time": [ "1 minutes", "10 minutes" ],
+    "healing_time": [ "190 seconds", "470 seconds" ],
     "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
     "blacklist_body_part_types": [ "sensor" ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
@@ -236,7 +236,7 @@
     "damage_types": [ "cold" ],
     "wound_progression": [ { "id": "bionic_wound_actuator", "chance": 100 } ],
     "damage_required": [ 1, 10 ],
-    "healing_time": [ "1 minutes", "10 minutes" ],
+    "healing_time": [ "190 seconds", "470 seconds" ],
     "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
