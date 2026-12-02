@@ -234,16 +234,7 @@ Labyrinth expansion: sprawling buildings, raised walkways, and transitions to-an
 Sci-fi horrors from imagined wars.
 Add Marloss evangelists.
 Marloss Evangelists
-Make the aircraft carrier spawn in the ocean
-Labyrinth scribble-scrabbles - CBMs with legs!
-Add sandstalkers to Gozu Hell
-Typos, grammar, punctuation and misc fixes
-Labyrinth monsters: crawling fleshborg, rusted fleshborg, cyberbone crawler, cyber-homunculus, hunchbacked homunculus, and hulking homunculus
-Adds the fifth Marloss evangelist.
-New Plastic Containers
-labyrinth protein bars and protein shakes
-Actually place marloss evangelist npc's inside the collective center.
-Bleed control kits
+Labyrinth monsters: Fleshborg edition
 
 
 ## Interface:
@@ -418,7 +409,6 @@ New Crafting System for Isolation Protocol
 Aftershock: Give UICA a military Aerodyne (potentially very stealable?)
 Aftershock: Pirate faction & Integrate them with  Smuggler scenario
 [Xedra Evolved] Rework elemental fae passive spell XP gain
-[MoM] MoM headache wounds use multipliers for limb scores, backlash is a headache
 
 ## Balance:
 Fitness bands and smart watches are more common, while pocket watches and game watches are rarer.
@@ -705,18 +695,6 @@ NPCs fetch construction components from containers and spread over construction 
 Fix dragged furniture deleting every second item
 Wounds with only progress timer doesn't get updated
 Allow mutations to destroy all conflicting bionics
-Prevent division by zero in medical UI speed summary
-[Xedra Evolved] Fix Sylph electrical resistance
-[Xedra Evolved] Fix `The Cunning Book of Home and Hearth` learning EoC
-[XE] Being burned by sunlight cancels mist form.
-Fix the segfault on examining the prepper's computer.
-ImGui dialogue screens can use double newline to space text
-[XE] Fix the churning vampire blood mixture not turning into its completed version.
-[Xedra Evolved] Fix `The Cunning Book of Home and Hearth` learning EoC
-Fixing some bugs from #89640
-Fixed a crash during autosave when processing off-bubble active tools
-fix 0.5 L jarred pickled Veggies not being sealed
-Preserve .template in character preset names
 Stop non mycus from auto eating mycus comestibles
 Monsters no longer discount terrain movement penalties when stumbling
 
