@@ -172,6 +172,35 @@
   },
   {
     "type": "effect_on_condition",
+    "id": "EOC_FUNGUS_LESSEN",
+    "recurrence": [ "8 hours", "12 hours" ],
+    "condition": {
+      "and": [
+        { "math": [ "u_effect_intensity('fungus') <= 3" ] },
+        { "math": [ "u_effect_intensity('fungus') > 0" ] },
+        { "u_has_effect": "antifungal" },
+        { "x_in_y_chance": { "x": 1, "y": 4 } }
+      ]
+    },
+    "effect": [
+      {
+        "if": { "math": [ "u_effect_intensity('fungus') == 1" ] },
+        "then": [
+          { "u_lose_effect": "fungus" },
+          { "u_message": "The antifungal pills finally wipe the fungal infection from your body.", "type": "good" }
+        ],
+        "else": {
+          "if": { "math": [ "u_effect_intensity('fungus') < 2" ] },
+          "then": [
+            { "u_add_effect": "fungus", "intensity": { "math": [ "u_effect_intensity('fungus') == 1" ] }, "duration": "PERMANENT" },
+            { "u_message": "The fungal infection is slightly quelled by the antifungal pills.", "type": "good" }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
     "id": "EOC_FUNGUS_EFFECT_HAPPY",
     "recurrence": [
       { "math": [ "3600 + u_effect_intensity('fungus') * 3600" ] },

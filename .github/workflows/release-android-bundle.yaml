@@ -34,7 +34,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install gettext
+          sudo apt-get install gettext python3 glslang-tools
 
       - name: Build Android bundle
         working-directory: ./android
