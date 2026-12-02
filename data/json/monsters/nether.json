@@ -2656,7 +2656,7 @@
     "id": "mon_nether_crowned",
     "type": "MONSTER",
     "name": { "str": "crowned one" },
-    "description": "A bipedal creature the size and build of an adult gorilla, walking on its knuckles and covered in a coat of silver fur.  Instead of a head, a massive trapezoidal obelisk of some sort of metal sits atop its shoulders, featureless apart from a circular indent on the front.  The air ripples slightly around the object's edges.",
+    "description": "A bipedal creature the size and build of an adult gorilla, walking on its knuckles and covered in a coat of silver fur.  Instead of a head, a massive trapezoidal obelisk of some sort of stone sits atop its shoulders, featureless apart from a circular indent on the front.  The air ripples slightly around the obelisk's edges.",
     "species": "NETHER",
     "diff": 4,
     "hp": 300,
