@@ -90,7 +90,7 @@
         "                        "
       ],
       "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ],
-      "palettes": [ "cave_surface_palette" ]
+      "terrain": { "%": "t_rock", "|": "t_rock" }
     }
   },
   {
@@ -127,7 +127,7 @@
         "                        "
       ],
       "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ],
-      "palettes": [ "cave_surface_palette" ]
+      "terrain": { "%": "t_rock", "|": "t_rock" }
     }
   },
   {
@@ -163,7 +163,7 @@
         "                        "
       ],
       "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ],
-      "terrain": { "|": "t_rock", "%": [ [ "t_soil", 1 ], [ "t_rock", 1 ] ] }
+      "terrain": { "%": "t_rock", "|": "t_rock" }
     }
   },
   {
@@ -215,7 +215,7 @@
     "om_terrain": "standing_stones_gozu_hell",
     "weight": 750,
     "object": {
-      "predecessor_mapgen": "forest",
+      "predecessor_mapgen": "gozu_hell_terrain",
       "rows": [
         "                        ",
         "               ,,,      ",
