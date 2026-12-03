@@ -528,7 +528,7 @@ class bodypart
         void update_wounds( const Character &who, time_duration time_passed );
 
         float advance_wounds( const Character &who, float dt_seconds,
-                              const wound_timer_filter &filter, const std::optional<size_t> wound_idx = std::nullopt,
+                              const wound_timer_filter &filter, std::optional<size_t> wound_idx = std::nullopt,
                               bool is_passive = false );
 
         // checks if amount of specific wounds on bodypart is not higher than `limit`
