@@ -941,8 +941,8 @@ class talker: virtual public const_talker
         virtual std::vector<item *> items_with( const std::function<bool( const item & )> & ) {
             return {};
         }
-        virtual float mod_wounds(float, const wound_timer_filter&, int,
-            const std::optional<bodypart_id>&) {
+        virtual float mod_wounds( float, const wound_timer_filter &, int,
+                                  const std::optional<bodypart_id> & ) {
             return 0.f;
         }
 };

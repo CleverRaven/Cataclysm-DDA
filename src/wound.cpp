@@ -148,7 +148,7 @@ void wound_type::check() const
     }
 }
 
-void wound_type::deserialize(const JsonObject& jo)
+void wound_type::deserialize( const JsonObject &jo )
 {
     optional( jo, was_loaded, "flags", flags );
 }
@@ -740,11 +740,11 @@ void wound::deserialize( const JsonObject &jsin )
 float wound::healing_percentage() const
 {
     const time_duration heal_time = get_healing_time();
-    if (heal_time == calendar::INDEFINITELY_LONG_DURATION || heal_time <= 0_seconds) {
+    if( heal_time == calendar::INDEFINITELY_LONG_DURATION || heal_time <= 0_seconds ) {
         return 0.f;
     }
 
-    return get_healing_progress() / to_seconds<float>(heal_time);
+    return get_healing_progress() / to_seconds<float>( heal_time );
 }
 
 void wound::mod_pain( const int mod )
@@ -770,7 +770,7 @@ int wound::get_pain_raw() const
 
 time_duration wound::get_healing_time() const
 {
-    if (const wound_progress_timer* main = get_main_timer()) {
+    if( const wound_progress_timer *main = get_main_timer() ) {
         return main->duration;
     }
     return calendar::INDEFINITELY_LONG_DURATION;
@@ -778,19 +778,19 @@ time_duration wound::get_healing_time() const
 
 float wound::get_healing_progress() const
 {
-    if (const wound_progress_timer* main = get_main_timer()) {
+    if( const wound_progress_timer *main = get_main_timer() ) {
         return main->progress;
     }
     return 0.f;
 }
 
 //Done so things can have other timers. Once a wound is allowed to have timers without a MAIN_TIMER (clotting, infection idk) "no main timer" is a normal state.
-const wound_progress_timer* wound::get_main_timer() const
+const wound_progress_timer *wound::get_main_timer() const
 {
-    const auto it = std::find_if(progress_timer.begin(), progress_timer.end(),
-        [](const wound_progress_timer& wpt) {
-            return wpt.get_type().has_flag(json_flag_MAIN_TIMER);
-        });
+    const auto it = std::find_if( progress_timer.begin(), progress_timer.end(),
+    []( const wound_progress_timer & wpt ) {
+        return wpt.get_type().has_flag( json_flag_MAIN_TIMER );
+    } );
     return it != progress_timer.end() ? &*it : nullptr;
 }
 
@@ -833,10 +833,10 @@ wound_advance_result wound::advance_timers( const Character *who, float dt_secon
         }
 
         float step_dt = dt_seconds;
-        if (is_passive && timer_type.has_flag(json_flag_NATURAL_HEALING)) {
-            step_dt *= get_wound_healing_modifier(who);
+        if( is_passive && timer_type.has_flag( json_flag_NATURAL_HEALING ) ) {
+            step_dt *= get_wound_healing_modifier( who );
         }
-        if (step_dt == 0.f) {
+        if( step_dt == 0.f ) {
             continue;
         }
         const float dur = to_seconds<float>( timer.duration );
@@ -926,7 +926,7 @@ bool wound::matches_filter( const wound_timer_filter &filter ) const
         return false;
     }
     for( const wound_progress_timer &timer : progress_timer ) {
-        if (timer.duration == calendar::INDEFINITELY_LONG_DURATION) {
+        if( timer.duration == calendar::INDEFINITELY_LONG_DURATION ) {
             continue;
         }
         if( filter.matches_timer( timer.get_type() ) ) {

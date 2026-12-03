@@ -296,7 +296,7 @@ class wound
             return type == wd.type && get_main_timer().progress == wd.get_main_timer().progress;
         }
 
-        bool operator==(const wound& wd) const {
+        bool operator==( const wound &wd ) const {
             return type == wd.type && get_healing_progress() == wd.get_healing_progress();
         }
 
