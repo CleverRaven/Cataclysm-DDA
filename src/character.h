@@ -987,7 +987,7 @@ class Character : public Creature, public visitable
         void update_cached_mutations();
         /** Adds this specific wound to bodypart. 'force' bypasses all conditional checks and applies the wound directly */
         void apply_wound( bodypart_id bp, wound_type_id wd, dealt_damage_instance &ddi );
-        void apply_wound( bodypart_id bp, wound wd, dealt_damage_instance &ddi );
+        void apply_wound( bodypart_id bp, const wound &wd, dealt_damage_instance &ddi );
         /** Updates the status of wounds character has, and applies variety of effects they cause*/
         void update_wounds( time_duration time_passed );
         void remove_all_wounds();

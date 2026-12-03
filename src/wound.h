@@ -277,7 +277,7 @@ class wound
         // update the wound healing progress
         wound_update_return update_wound( const Character *who, time_duration time_passed );
         wound_advance_result advance_timers( const Character *who, float dt_seconds,
-                                             const wound_timer_filter &filter, const bool is_passive );
+                                             const wound_timer_filter &filter, bool is_passive );
 
         bool treatable_by( const Character &c ) const;
 
@@ -290,10 +290,6 @@ class wound
             hp_damage += wd.hp_damage;
 
             return *this;
-        }
-
-        bool operator==( const wound &wd ) const {
-            return type == wd.type && get_main_timer().progress == wd.get_main_timer().progress;
         }
 
         bool operator==( const wound &wd ) const {

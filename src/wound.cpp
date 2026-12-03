@@ -59,6 +59,7 @@ void wound_type::load( const JsonObject &jo, const std::string_view & )
     optional( jo, was_loaded, "whitelist_body_part_types", whitelist_body_part_types );
     optional( jo, was_loaded, "blacklist_bp_with_flag", blacklist_bp_with_flag );
     optional( jo, was_loaded, "blacklist_body_part_types", blacklist_body_part_types );
+    optional( jo, was_loaded, "flags", flags );
 }
 
 wound::wound( wound_type_id wd, const Character *who, bodypart_str_id bp,
@@ -146,11 +147,6 @@ void wound_type::check() const
                       id.str() );
         }
     }
-}
-
-void wound_type::deserialize( const JsonObject &jo )
-{
-    optional( jo, was_loaded, "flags", flags );
 }
 
 const std::vector<wound_type> &wound_type::get_all()
