@@ -1514,7 +1514,7 @@ int talker_character_const::climate_control_str_chill() const
 }
 
 float talker_character::mod_wounds( const float dt_seconds, const wound_timer_filter &filter,
-                                    const int max_targets, const std::optional<bodypart_id> &bp )
+                                    const int max_targets, const std::optional<std::vector<bodypart_id>> &bp )
 {
     return me_chr->mod_wounds( dt_seconds, filter, max_targets, bp );
 }

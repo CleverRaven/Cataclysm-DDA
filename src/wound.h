@@ -20,6 +20,7 @@
 class Character;
 class JsonObject;
 class JsonOut;
+class wound_type;
 enum class bp_type;
 struct bp_wounds;
 struct dealt_damage_instance;

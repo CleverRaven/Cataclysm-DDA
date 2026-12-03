@@ -942,7 +942,7 @@ class talker: virtual public const_talker
             return {};
         }
         virtual float mod_wounds( float, const wound_timer_filter &, int,
-                                  const std::optional<bodypart_id> & ) {
+                                  const std::optional<std::vector<bodypart_id>> & ) {
             return 0.f;
         }
 };

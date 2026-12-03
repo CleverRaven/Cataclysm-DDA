@@ -1,5 +1,5 @@
 #include "wound.h"
-
+#include <stddef.h>
 #include <algorithm>
 #include <map>
 #include <memory>
@@ -18,6 +18,7 @@
 #include "options.h"
 #include "pimpl.h"
 #include "rng.h"
+#include "string_formatter.h"
 
 enum class bp_type;
 

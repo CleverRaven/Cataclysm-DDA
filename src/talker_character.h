@@ -339,7 +339,7 @@ class talker_character: virtual public talker
         std::vector<item *> items_with( const std::function<bool( const item & )> &filter ) override;
         void ensure_portrait_valid() override;
         float mod_wounds( float dt_seconds, const wound_timer_filter &filter, int max_targets,
-                          const std::optional<bodypart_id> &bp ) override;
+                          const std::optional<std::vector<bodypart_id>> &bp ) override;
 
     private:
         Character *me_chr{};

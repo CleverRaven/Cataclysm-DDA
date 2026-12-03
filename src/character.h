@@ -1291,7 +1291,7 @@ class Character : public Creature, public visitable
                                 int fat_to_max_hp = 0 );
         float mod_wounds( float dt_seconds, const wound_timer_filter &filter,
                           int max_targets = 0,
-                          const std::optional<bodypart_id> &bp = std::nullopt );
+                          const std::optional<std::vector<bodypart_id>> &bp = std::nullopt );
         /** Returns true if the player has stealthy movement */
         bool is_stealthy() const;
         /** Returns true if the current martial art works with the player's current weapon */
