@@ -2604,7 +2604,7 @@ void Character::apply_wound( bodypart_id bp, wound_type_id wd, dealt_damage_inst
     morale->on_stat_change( "perceived_pain", get_perceived_pain() );
 }
 
-void Character::apply_wound( bodypart_id bp, wound wd, dealt_damage_instance &ddi )
+void Character::apply_wound( bodypart_id bp, const wound &wd, dealt_damage_instance &ddi )
 {
     bodypart &body_bp = body.at( bp.id() );
     body_bp.add_or_worsen_wound( wd, this, ddi );
