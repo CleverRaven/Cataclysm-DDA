@@ -1323,7 +1323,9 @@
             { "compare_string": [ "teleport_dilated_gateway", { "context_val": "spell" } ] }
           ]
         },
-        { "math": [ "u_vitamin('vitamin_psionic_drain') >= 150" ] }
+        {
+          "or": [ { "math": [ "u_vitamin('vitamin_psionic_drain') >= 150" ] }, { "u_has_trait": "PSI_TORRENTIAL_CHANNELING_active" } ]
+        }
       ]
     },
     "effect": [
