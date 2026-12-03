@@ -140,7 +140,7 @@
     "description": "You have been punctured, and it's left a hole in your skin.  While you've managed to stop the bleeding, the site is still dirty and an infection risk.",
     "weight": 0,
     "mod_values": [  ],
-    "periodic_message": { "message": "", "rate": "999 hours" },
+    "periodic_message": {  },
     "wound_progression": [ { "id": "bleeding_stab_medium", "chance": 100 } ]
   },
   {
@@ -151,7 +151,7 @@
     "description": "You have been punctured, and it's pierced down to the muscle.  While you've managed to stop the bleeding, the site is still dirty and an infection risk.",
     "weight": 0,
     "mod_values": [  ],
-    "periodic_message": { "message": "", "rate": "999 hours" },
+    "periodic_message": {  },
     "wound_progression": [ { "id": "bleeding_stab_medium", "chance": 100 } ]
   },
   {
@@ -162,7 +162,7 @@
     "description": "You have been stabbed by a significantly sized sharp object, but it's no longer bleeding.  The site is still dirty and at risk of developing sepsis.",
     "weight": 0,
     "mod_values": [  ],
-    "periodic_message": { "message": "", "rate": "999 hours" },
+    "periodic_message": {  },
     "wound_progression": [ { "id": "bleeding_stab_bad", "chance": 100 } ]
   },
   {
@@ -173,7 +173,7 @@
     "description": "You have been impaled by a large object.  While you're no longer losing blood, sepsis will kill you instead if it's not cleaned.",
     "weight": 0,
     "mod_values": [  ],
-    "periodic_message": { "message": "", "rate": "999 hours" },
+    "periodic_message": {  },
     "wound_progression": [ { "id": "bleeding_stab_terrible", "chance": 100 } ]
   },
   {
@@ -189,7 +189,13 @@
       { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -2 }
     ],
     "periodic_message": { "message": "", "rate": "999 hours" },
-    "progress_timer": { "id": "stab_small", "time": [ "2 minutes", "2 minutes" ], "message": "Your puncture on your %s stops bleeding." },
+    "progress_timer": [
+      {
+        "to_wound": "stab_small",
+        "time": [ "2 minutes", "2 minutes" ],
+        "message": "Your puncture on your %s stops bleeding."
+      }
+    ],
     "wound_progression": [ { "id": "bleeding_stab_small", "chance": 100 } ]
   },
   {
@@ -205,11 +211,13 @@
       { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -6 }
     ],
     "periodic_message": { "message": "You can see the bandage over your wound growing a deeper red slowly.", "rate": "1 minutes" },
-    "progress_timer": {
-      "id": "stab_medium",
-      "time": [ "2 minutes", "2 minutes" ],
-      "message": "Your deep puncture on your %s stops bleeding."
-    },
+    "progress_timer": [
+      {
+        "to_wound": "stab_medium",
+        "time": [ "2 minutes", "2 minutes" ],
+        "message": "Your deep puncture on your %s stops bleeding."
+      }
+    ],
     "wound_progression": [ { "id": "bleeding_stab_medium", "chance": 100 } ]
   },
   {
@@ -225,7 +233,7 @@
       { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -14 }
     ],
     "periodic_message": { "message": "Blood pours from the gash even under the emergency bandage.", "rate": "1 minutes" },
-    "progress_timer": { "id": "stab_bad", "time": [ "6 minutes", "6 minutes" ], "message": "Your stab on your %s stops bleeding." },
+    "progress_timer": [ { "to_wound": "stab_bad", "time": [ "6 minutes", "6 minutes" ], "message": "Your stab on your %s stops bleeding." } ],
     "wound_progression": [ { "id": "bleeding_stab_bad", "chance": 100 } ]
   },
   {
@@ -241,7 +249,7 @@
       { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -20 }
     ],
     "periodic_message": { "message": "Blood flows like a river from your impaled limb even under the emergency bandage", "rate": "30 seconds" },
-    "progress_timer": { "id": "stab_terrible", "time": [ "9 minutes", "9 minutes" ], "message": "Your impaled %s stops bleeding." },
+    "progress_timer": [ { "to_wound": "stab_terrible", "time": [ "9 minutes", "9 minutes" ], "message": "Your impaled %s stops bleeding." } ],
     "wound_progression": [ { "id": "bleeding_stab_terrible", "chance": 100 } ]
   },
   {
@@ -250,7 +258,7 @@
     "type": "wound",
     "name": { "str": "clean puncture" },
     "description": "You have been punctured, and it's left a hole in your skin.  The wound is clean and bleeding has stopped, and all that's left is to bandage it and wait for it to heal.",
-    "healing_time": [ "3 days", "5 days" ]
+    "progress_timer": [ { "//": "removes wound", "time": [ "3 days", "5 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ]
   },
   {
     "id": "clean_stab_medium",
@@ -258,7 +266,7 @@
     "type": "wound",
     "name": { "str": "clean deep puncture" },
     "description": "You have been punctured, and it's pierced down to the muscle.  The wound is clean and bleeding has stopped, and all that's left is to bandage it and wait for it to heal.",
-    "healing_time": [ "3 days", "5 days" ]
+    "progress_timer": [ { "//": "removes wound", "time": [ "3 days", "5 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ]
   },
   {
     "id": "clean_stab_bad",
@@ -266,7 +274,7 @@
     "type": "wound",
     "name": { "str": "clean stab" },
     "description": "You have been stabbed by a significantly sized sharp object.  The wound is clean and bleeding has stopped, and all that's left is to bandage it and wait for it to heal.",
-    "healing_time": [ "5 days", "9 days" ]
+    "progress_timer": [ { "//": "removes wound", "time": [ "5 days", "9 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ]
   },
   {
     "id": "clean_stab_terrible",
@@ -281,7 +289,7 @@
     "type": "wound",
     "name": { "str": "bandaged puncture" },
     "description": "You've done all you can for the puncture, and can only wait for it to heal.",
-    "healing_time": [ "1 days", "2 days" ]
+    "progress_timer": [ { "//": "removes wound", "time": [ "1 days", "2 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ]
   },
   {
     "id": "bandaged_stab_medium",
@@ -289,11 +297,14 @@
     "type": "wound",
     "name": { "str": "bandaged deep puncture" },
     "description": "You've done all you can for the deep puncture, and can only wait for it to heal.",
-    "progress_timer": {
-      "id": "bandaged_stab_old_small",
-      "time": [ "24 hours", "48 hours" ],
-      "message": "The deep puncture on your %s looks less serious, but the dressing is old and in need of changing."
-    }
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_stab_old_small",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The deep puncture on your %s looks less serious, but the dressing is old and in need of changing."
+      }
+    ]
   },
   {
     "id": "bandaged_stab_bad",
@@ -301,11 +312,14 @@
     "type": "wound",
     "name": { "str": "bandaged stab" },
     "description": "You've done all you can for the stab, and can only wait for it to heal.",
-    "progress_timer": {
-      "id": "bandaged_stab_old_medium",
-      "time": [ "48 hours", "72 hours" ],
-      "message": "The stab on your %s looks less serious, but the dressing is old and in need of changing."
-    }
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_stab_old_medium",
+        "time": [ "2 days", "3 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The stab on your %s looks less serious, but the dressing is old and in need of changing."
+      }
+    ]
   },
   {
     "id": "bandaged_stab_terrible",
@@ -313,11 +327,14 @@
     "type": "wound",
     "name": { "str": "bandaged impalement" },
     "description": "Through what can only be described as a medical miracle, you have survived having one of your limbs impaled through.  All that remains is to walk the long road to recovery.",
-    "progress_timer": {
-      "id": "bandaged_stab_old_bad",
-      "time": [ "72 hours", "96 hours" ],
-      "message": "Your impaled %s has begun to close, but the dressing is old and in need of changing."
-    }
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_stab_old_bad",
+        "time": [ "3 days", "4 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "Your impaled %s has begun to close, but the dressing is old and in need of changing."
+      }
+    ]
   },
   {
     "id": "bandaged_stab_old_small",
