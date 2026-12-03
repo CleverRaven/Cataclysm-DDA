@@ -1512,3 +1512,9 @@ int talker_character_const::climate_control_str_chill() const
 {
     return me_chr_const->climate_control_strength().second;
 }
+
+float talker_character::mod_wounds( const float dt_seconds, const wound_timer_filter &filter,
+                                    const int max_targets, const std::optional<bodypart_id> &bp )
+{
+    return me_chr->mod_wounds( dt_seconds, filter, max_targets, bp );
+}

@@ -512,7 +512,7 @@ class bodypart
         void add_or_worsen_wound( const wound &wd, const Character *who, dealt_damage_instance &ddi );
 
         void add_wound( const wound &wd );
-        void add_wound( wound_type_id wd, const Character &who, int damage );
+        void add_wound( wound_type_id wd, const Character &who, float damage );
         void add_wound( wound_type_id wd, const Character &who, dealt_damage_instance &ddi );
         bool has_wounds() const;
         bool has_wound( wound_type_id wd ) const;
@@ -526,6 +526,10 @@ class bodypart
         void remove_all_wounds();
         void remove_all_wounds_of_type( wound_type_id wd );
         void update_wounds( const Character &who, time_duration time_passed );
+
+        float advance_wounds( const Character &who, const float dt_seconds,
+                              const wound_timer_filter &filter, const std::optional<size_t> wound_idx = std::nullopt,
+                              const bool is_passive = false );
 
         // checks if amount of specific wounds on bodypart is not higher than `limit`
         // return false if more than limit

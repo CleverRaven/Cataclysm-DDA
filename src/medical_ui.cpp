@@ -212,7 +212,8 @@ void medical_ui::print_debug_wound_info( const Character &you, const bodypart_id
                                           wd.get_pain_raw() ) );
             ImGui::TableNextColumn();
             // damage
-            cataimgui::draw_colored_text( string_format( "%d (raw %d)", wd.get_hp_damage(), wd.hp_damage ) );
+            cataimgui::draw_colored_text( string_format( "%.1f (raw %.1f)", wd.get_hp_damage(),
+                                          wd.hp_damage ) );
             ImGui::TableNextColumn();
             // mics
             cataimgui::draw_colored_text( "[hover]" );

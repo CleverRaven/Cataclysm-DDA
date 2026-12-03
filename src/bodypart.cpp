@@ -1172,7 +1172,7 @@ void bodypart::add_wound( const wound &wd )
     wounds.emplace_back( wd );
 }
 
-void bodypart::add_wound( const wound_type_id wd, const Character &who, int damage )
+void bodypart::add_wound( const wound_type_id wd, const Character &who, float damage )
 {
     wounds.emplace_back( wd, &who, id, damage );
 }
@@ -1274,20 +1274,45 @@ void bodypart::remove_all_wounds_of_type( const wound_type_id wd )
 
 void bodypart::update_wounds( const Character &who, time_duration time_passed )
 {
-    for( std::vector<wound>::iterator it = wounds.begin(); it != wounds.end(); ++it ) {
-        const wound_update_return ret = it->update_wound( &who, time_passed );
+    advance_wounds( who, to_seconds<float>( time_passed ),
+                    wound_timer_filter{}, std::nullopt, /*is_passive=*/true );
+}
 
-        if( ret.progress_to_wound.has_value() ) {
-            wound new_wound( *ret.progress_to_wound, &who, id, it->get_hp_damage() );
-            add_wound( new_wound );
+float bodypart::advance_wounds( const Character &who, const float dt_seconds,
+                                const wound_timer_filter &filter,
+                                const std::optional<size_t> wound_idx,
+                                const bool is_passive )
+{
+    if( wounds.empty() || ( wound_idx.has_value() && *wound_idx >= wounds.size() ) ) {
+        return 0.f;
+    }
+
+    const size_t first = wound_idx.value_or( 0 );
+    const size_t last = wound_idx.has_value() ? *wound_idx + 1 : wounds.size();
+
+    float total_used = 0.f;
+    std::vector<wound> to_add;
+
+    for( size_t i = last; i > first; ) {
+        --i;
+        const wound_advance_result res = wounds[i].advance_timers( &who, dt_seconds, filter, is_passive );
+        total_used += res.seconds_used;
+
+        if( res.update.progress_to_wound.has_value() ) {
+            to_add.emplace_back( *res.update.progress_to_wound, &who, id, wounds[i].get_hp_damage() );
         }
-
-        who.add_msg_if_player( string_format( ret.message, body_part_name( id ) ) );
-
-        if( ret.delete_wound ) {
-            it = wounds.erase( it );
+        if( !res.update.message.empty() ) {
+            who.add_msg_if_player( string_format( res.update.message, body_part_name( id ) ) );
+        }
+        if( res.update.delete_wound ) {
+            wounds.erase( wounds.begin() + i );
         }
     }
+
+    for( const wound &new_wound : to_add ) {
+        add_wound( new_wound );
+    }
+    return total_used;
 }
 
 bool bodypart::is_within_wound_limit_for_bp( wound_type_id wound_id ) const
