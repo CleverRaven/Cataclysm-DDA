@@ -245,6 +245,70 @@
   },
   {
     "type": "ITEM",
+    "id": "skull_humanoid",
+    "subtypes": [ "MILLING", "COMESTIBLE" ],
+    "name": { "str": "humanoid skull" },
+    "description": {
+      "str": "The skull of something that looks very similar to a human being. Carrying this around probably isn't going to win you any friends.",
+      "//~": "NO_I18N"
+    },
+    "copy-from": "skull_abstract",
+    "comestible_type": "FOOD",
+    "//": "Values set to match human bone, adjusted for weight.",
+    "vitamins": [ [ "calcium", "88234 mg" ], [ "meat_allergen", 1 ], [ "human_flesh_vitamin", 1 ] ],
+    "into": "meal_bone",
+    "recipe": "meal_bone_mill_1_4",
+    "variant_type": "generic",
+    "variants": [
+      {
+        "id": "skull_humanoid_neanderthal",
+        "name": { "str": "humanoid skull" },
+        "description": "A skull, longer and flatter than a human skull, with a prominent nose ridge, recessed chin, and thickened jaw."
+      },
+      {
+        "id": "skull_humanoid_denisovan",
+        "name": { "str": "humanoid skull" },
+        "description": "A skull with extremely thick brow ridges and a flattened cranium.",
+        "append": true
+      }
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "skull_inhuman",
+    "subtypes": [ "MILLING", "COMESTIBLE" ],
+    "name": { "str": "inhuman skull" },
+    "description": {
+      "str": "The skull of something that looks almost but not like a human being. Carrying this around probably isn't going to win you any friends.",
+      "//~": "NO_I18N"
+    },
+    "copy-from": "skull_abstract",
+    "comestible_type": "FOOD",
+    "//": "Values set to match human bone, adjusted for weight.",
+    "vitamins": [ [ "calcium", "88234 mg" ], [ "meat_allergen", 1 ], [ "human_flesh_vitamin", 1 ] ],
+    "into": "meal_bone",
+    "recipe": "meal_bone_mill_1_4",
+    "variant_type": "generic",
+    "variants": [
+      {
+        "id": "skull_inhuman_carnivorous",
+        "name": { "str": "inhuman skull" },
+        "description": "A skull that looks almost exactly like a human skull, until you take a closer look and notice the lengthened canines and that it has carnassials instead of molars."
+      },
+      {
+        "id": "skull_inhuman_third_eye",
+        "name": { "str": "inhuman skull" },
+        "description": "A human skull, but with a third eye socket in the center of the forehead."
+      },
+      {
+        "id": "skull_inhuman_horns",
+        "name": { "str": "inhuman skull" },
+        "description": "A human skull, but with a pair of small pointed horns above and offset from each eye."
+      }
+    ]
+  },
+  {
+    "type": "ITEM",
     "subtypes": [ "MILLING", "COMESTIBLE" ],
     "id": "skull_human_tainted",
     "name": { "str": "tainted human skull" },

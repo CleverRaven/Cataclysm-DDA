@@ -43,5 +43,61 @@
         "|": [ [ "f_null", 200 ], [ "f_boulder_small", 6 ], "f_boulder_medium", "f_boulder_large" ]
       }
     }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "mx_gozu_hell_wanderer_corpse",
+    "object": {
+      "rows": [
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "            1           ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "flags": [ "ALLOW_TERRAIN_UNDER_OTHER_DATA" ],
+      "nested": { "1": { "chunks": [ "corpse_gozu_hell_wanderer" ] } }
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "corpse_gozu_hell_wanderer",
+    "object": {
+      "mapgensize": [ 1, 1 ],
+      "place_items": [
+        {
+          "item": {
+            "subtype": "collection",
+            "entries": [
+              { "item": "bone_human", "count": [ 10, 30 ] },
+              { "group": "gozu_hell_map_extra_corpse_skulls", "prob": 100 },
+              { "group": "gozu_hell_map_extra_corpse_gear", "prob": 100 }
+            ]
+          },
+          "x": 0,
+          "y": 0,
+          "chance": 100
+        }
+      ]
+    }
   }
 ]

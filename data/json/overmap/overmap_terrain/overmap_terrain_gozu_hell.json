@@ -8,6 +8,7 @@
     "color": "yellow",
     "see_cost": "none",
     "flags": [ "NO_ROTATE" ],
+    "extras": "default_gozu_hell_map_extras",
     "spawns": { "group": "GROUP_GOZU_HELL", "population": [ 0, 1 ], "chance": 3 }
   },
   {
