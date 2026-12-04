@@ -2,7 +2,7 @@
   {
     "id": "MISSION_ROBOFAC_INTERCOM_3_ADVICE_DANGERS_MOM_PREMONITION",
     "type": "talk_topic",
-    "dynamic_line": "&The voice on the intercom begin speaking but you lose track of it almost immediately as your senses are overwhelmed by an almost palpable sense of threat.  Every nerve is screaming at you that you are in terrible danger until you can separate your psychic senses from your mundane senses and return your attention to the voice, but by that point it has stopped speaking.  All you heard was \"unable to approach\", \"toxic compounds\", and \"other dangers\".",
+    "dynamic_line": "&The voice on the intercom begin speaking but you lose track of it almost immediately as your senses are overwhelmed by an almost palpable feeling of threat.  Every nerve is screaming at you that you are in terrible danger until you can separate your psychic senses from your mundane senses and return your attention to the voice, but by that point it has stopped speaking.  All you heard was \"unable to approach\", \"toxic compounds\", and \"other dangers\".",
     "responses": [
       {
         "text": "I'm sorry, could you repeat that?",
