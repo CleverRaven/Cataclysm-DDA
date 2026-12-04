@@ -202,12 +202,12 @@
         "time_in_future": [
           {
             "math": [
-              "3600 - min( ( ( (u_spell_level('vita_concentrated_healing') + u_spell_level('vita_concentrated_healing_knack') ) * 30) * psionic_power_modifiers()), 1800) "
+              "3600 - min( ( ( (u_spell_level('vita_concentrated_healing') + u_spell_level('vita_concentrated_healing_knack') ) * 120) * psionic_power_modifiers()), 900) "
             ]
           },
           {
             "math": [
-              "3600 - min( ( ( (u_spell_level('vita_concentrated_healing') + u_spell_level('vita_concentrated_healing_knack') ) * 90) * psionic_power_modifiers()), 2700) "
+              "3600 - min( ( ( (u_spell_level('vita_concentrated_healing') + u_spell_level('vita_concentrated_healing_knack') ) * 30) * psionic_power_modifiers()), 1800) "
             ]
           }
         ]
@@ -239,12 +239,12 @@
         "time_in_future": [
           {
             "math": [
-              "3600 - min( ( ( (u_spell_level('vita_concentrated_healing') + u_spell_level('vita_concentrated_healing_knack') ) * 15) * psionic_power_modifiers()), 300) "
+              "3600 - min( ( ( (u_spell_level('vita_concentrated_healing') + u_spell_level('vita_concentrated_healing_knack') ) * 120) * psionic_power_modifiers()), 900) "
             ]
           },
           {
             "math": [
-              "3600 - min( ( ( (u_spell_level('vita_concentrated_healing') + u_spell_level('vita_concentrated_healing_knack') ) * 45) * psionic_power_modifiers()), 900) "
+              "3600 - min( ( ( (u_spell_level('vita_concentrated_healing') + u_spell_level('vita_concentrated_healing_knack') ) * 30) * psionic_power_modifiers()), 1800) "
             ]
           }
         ]
