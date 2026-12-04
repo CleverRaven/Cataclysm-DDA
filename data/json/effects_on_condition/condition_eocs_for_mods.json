@@ -12,5 +12,19 @@
     "id": "EOC_CONDITION_MOM_TELEPORT_IMMUNITY",
     "condition": { "not": { "mod_is_loaded": "mindovermatter" } },
     "effect": [  ]
+  },
+  {
+    "//": "These EoCs are all overridden in mods",
+    "type": "effect_on_condition",
+    "id": "EOC_CONDITION_MOM_PREMONITION_COLLAPSED_TOWER",
+    "condition": { "mod_is_loaded": "mindovermatter" },
+    "effect": [  ]
+  },
+  {
+    "//": "These EoCs are all overridden in mods",
+    "type": "effect_on_condition",
+    "id": "EOC_CONDITION_MOM_NO_PREMONITION_OR_VANILLA_COLLAPSED_TOWER",
+    "condition": { "not": { "mod_is_loaded": "mindovermatter" } },
+    "effect": [  ]
   }
 ]
