@@ -304,6 +304,21 @@
         "id": "skull_inhuman_horns",
         "name": { "str": "inhuman skull" },
         "description": "A human skull, but with a pair of small pointed horns above and offset from each eye."
+      },
+      {
+        "id": "skull_inhuman_bone_crest",
+        "name": { "str": "inhuman skull" },
+        "description": "A human skull, but greatly elongated.  The back part of the skull expands outward into a horizontal fan of bone, like a crest extending 20 cm away from the main body."
+      },
+      {
+        "id": "skull_inhuman_black",
+        "name": { "str": "inhuman skull" },
+        "description": "A human skull, but obsidian black in color."
+      },
+      {
+        "id": "skull_inhuman_posthuman",
+        "name": { "str": "inhuman skull" },
+        "description": "A human-like skull, but with greatly enlarged eye sockets, a narrow jaw, and a small nasal cavity below a large cranium.  All of its teeth are flat."
       }
     ]
   },
