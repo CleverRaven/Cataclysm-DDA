@@ -2542,6 +2542,10 @@ talk_effect_fun_t::func f_mod_wounds( const JsonObject &jo, std::string_view mem
     wound_timer_filter filter;
     optional( jo, false, "whitelist_timer_flags", filter.whitelist_timer_flags );
     optional( jo, false, "excluded_wound_flags", filter.excluded_wound_flags );
+    optional( jo, false, "whitelist_bp_types", filter.whitelist_bp_types );
+    optional( jo, false, "blacklist_bp_types", filter.blacklist_bp_types );
+    optional( jo, false, "whitelist_bp_flags", filter.whitelist_bp_flags );
+    optional( jo, false, "blacklist_bp_flags", filter.blacklist_bp_flags );
 
     std::optional<std::vector<str_or_var>> target_parts;
     if( jo.has_array( "target_part" ) ) {

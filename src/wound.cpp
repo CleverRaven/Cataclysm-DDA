@@ -1,5 +1,5 @@
 #include "wound.h"
-#include <stddef.h>
+#include <cstddef>
 #include <algorithm>
 #include <map>
 #include <memory>
@@ -911,14 +911,44 @@ bool wound_timer_filter::matches_timer( const wound_type_progress_timer &timer_t
     }
     return false;
 }
-
-bool wound::matches_filter( const wound_timer_filter &filter ) const
+bool wound_timer_filter::matches_bodypart( const bodypart_id &bp ) const
 {
-    for( const flag_id &fl : filter.excluded_wound_flags ) {
-        if( type->has_flag( fl ) ) {
+
+    for( const bp_type &bpt : blacklist_bp_types ) {
+        if( bp->has_type( bpt ) ) {
             return false;
         }
     }
+    if( !whitelist_bp_types.empty() ) {
+        const bool matched = std::any_of( whitelist_bp_types.begin(), whitelist_bp_types.end(),
+        [&bp]( const bp_type & bpt ) {
+            return bp->has_type( bpt );
+        } );
+        if( !matched ) {
+            return false;
+        }
+    }
+
+    for( const json_character_flag &fl : blacklist_bp_flags ) {
+        if( bp->has_flag( fl ) ) {
+            return false;
+        }
+    }
+    if( !whitelist_bp_flags.empty() ) {
+        const bool matched = std::any_of( whitelist_bp_flags.begin(), whitelist_bp_flags.end(),
+        [&bp]( const json_character_flag & fl ) {
+            return bp->has_flag( fl );
+        } );
+        if( !matched ) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+bool wound::matches_filter( const wound_timer_filter &filter ) const
+{
     if( !filter.matches_wound( *type ) ) {
         return false;
     }

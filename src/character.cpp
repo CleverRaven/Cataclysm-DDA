@@ -8563,28 +8563,31 @@ bool compare_wound_index_desc( const wound_target &a, const wound_target &b )
 float Character::mod_wounds( const float dt_seconds, const wound_timer_filter &filter,
                              const int max_targets, const std::optional<std::vector<bodypart_id>> &bp )
 {
-    if( dt_seconds == 0.f ) {
+    if( dt_seconds == 0.f || ( bp.has_value() && bp->empty() ) ) {
         return 0.f;
     }
-
-    std::vector<bodypart_id> parts;
-    for( const bodypart_id &part_id : get_all_body_parts() ) {
-        if( !bps || std::find( bps->begin(), bps->end(), part_id ) != bps->end() ) {
-            parts.push_back( part_id );
+    auto matches_bp = [&]( const bodypart_id & part_id ) {
+        if( bp.has_value() &&
+            std::find( bp->begin(), bp->end(), part_id ) == bp->end() ) {
+            return false;
         }
-    }
+        return filter.matches_bodypart( part_id );
+    };
 
     if( max_targets <= 0 ) {
         float total_used = 0.f;
-        for( const bodypart_id &part_id : parts ) {
+        for( const bodypart_id &part_id : get_all_body_parts() ) {
+            if( !matches_bp( part_id ) ) {
+                continue;
+            }
             total_used += get_part( part_id )->advance_wounds( *this, dt_seconds, filter );
         }
         return total_used;
     }
 
     std::vector<wound_target> candidates;
-    for( const bodypart_id &part_id : parts ) {
-        if( bp.has_value() && std::find( bp->begin(), bp->end(), part_id ) == bp->end() ) {
+    for( const bodypart_id &part_id : get_all_body_parts() ) {
+        if( !matches_bp( part_id ) ) {
             continue;
         }
         bodypart *part = get_part( part_id );
