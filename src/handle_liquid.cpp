@@ -576,7 +576,7 @@ static bool get_liquid_destination( const liquid_wrapper &source, liquid_dest_op
                                target.dest_opt, source.source_item_was_new() );
 }
 
-static bool check_liquid( const item &liquid )
+static bool item_made_of_liquid( const item &liquid )
 {
     if( !liquid.made_of_from_type( phase_id::LIQUID ) ) {
         dbg( D_ERROR ) << "game:handle_liquid: Tried to handle_liquid a non-liquid!";
@@ -588,16 +588,58 @@ static bool check_liquid( const item &liquid )
 
 bool can_handle_liquid( const item &liquid )
 {
-    if( liquid.made_of_from_type( phase_id::SOLID ) ) {
-        dbg( D_ERROR ) << "game:handle_liquid: Tried to handle_liquid a non-liquid!";
-        debugmsg( "Tried to handle_liquid a non-liquid!" );
-        // "canceled by the user" because we *can* not handle it.
+    if( !item_made_of_liquid( liquid ) ) {
         return false;
     }
     if( !liquid.made_of( phase_id::LIQUID ) ) {
         add_msg( _( "The %s froze solid before you could finish." ), liquid.tname() );
         return false;
     }
+    return true;
+}
+
+// check if destination has space for a liquid
+static bool liquid_destination_full( const liquid_wrapper &source,
+                                     const liquid_dest_opt &destination )
+{
+    auto is_full = [&source]( const item & it ) {
+        return it.get_remaining_capacity_for_liquid(
+                   *source.get_item(), false ) == 0;
+    };
+    switch( destination.dest_opt ) {
+        case LD_ITEM: {
+            const item_location &liquid_dest = destination.item_loc;
+            return is_full( *liquid_dest );
+            break;
+        }
+        case LD_KEG: {
+            units::volume keg_cap = 0_ml;
+            if( iexamine::has_keg( destination.pos ) ) {
+                const furn_t &furn = get_map().furn( pos ).obj();
+                keg_cap = furn.keg_capacity;
+            }
+            return keg_cap <= 0_ml;
+            break;
+        }
+        case LD_VEH: {
+            const optional_vpart_position vp = get_map().veh_at( destination.pos );
+            if( vp ) {
+                const vpart_reference vpr( vp->vehicle(), destination.vp_index );
+                return is_full( vpr.part().get_base() );
+            }
+            break;
+        }
+        // you can always pour liquids onto the ground
+        // TODO: but how much?
+        case LD_GROUND:
+            return false;
+        // forward to consume_activity_actor
+        case LD_CONSUME:
+            return false;
+        default:
+            break;
+    }
+    //invalid destination
     return true;
 }
 
@@ -620,8 +662,15 @@ bool handle_liquid( const liquid_wrapper &source, const std::optional<liquid_des
         }
     }
 
-    if( !check_liquid( liquid_item ) ) {
+    if( !item_made_of_liquid( liquid_item ) ) {
         // "canceled by the user" because we cannot handle it.
+        return false;
+    }
+    if( source.get_item()->charges == 0 ) {
+        // no need to handle a 0-charge liquid
+        return false;
+    }
+    if( liquid_destination_full( source, found_destination ) ) {
         return false;
     }
 
