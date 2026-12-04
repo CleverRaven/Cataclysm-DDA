@@ -201,9 +201,9 @@
       {
         "run_eocs": "EOC_VITAKIN_CONCENTRATED_TRIGGER_WOUND_MODDING",
         "time_in_future": [
-          { "math": [ "3600 - min( ( (u_spell_level('vita_concentrated_healing') * 15) * psionic_power_modifiers()), 300) " ] },
+          { "math": [ "3600 - min( ( (u_spell_level('vita_concentrated_healing') * 30) * psionic_power_modifiers()), 1800) " ] },
           {
-            "math": [ "3600 - min( ( (u_spell_level('vita_concentrated_healing') * 45) * psionic_power_modifiers()), 900) " ]
+            "math": [ "3600 - min( ( (u_spell_level('vita_concentrated_healing') * 90) * psionic_power_modifiers()), 2700) " ]
           }
         ]
       }
