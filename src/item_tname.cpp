@@ -13,6 +13,7 @@
 #include <vector>
 
 #include "avatar.h"
+#include "bodypart.h"
 #include "calendar.h"
 #include "cata_utility.h"
 #include "city.h"
@@ -522,6 +523,16 @@ std::string vars( item const &it, unsigned int /* quantity */,
     if( it.has_flag( flag_IS_UPS ) && it.get_var( "cable" ) == "plugged_in" ) {
         ret += _( " (plugged in)" );
     }
+
+    if( it.has_flag( flag_TOURNIQUET ) ) {
+
+        const std::optional<bodypart_str_id> pseudo_cover = it.get_pseudo_cover_location();
+
+        if( pseudo_cover.has_value() ) {
+            ret += string_format( " (%s)", body_part_name( *pseudo_cover ) );
+        }
+    }
+
     return ret;
 }
 

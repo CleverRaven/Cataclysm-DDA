@@ -96,6 +96,7 @@
 #include "units.h"
 #include "vehicle.h"
 #include "visitable.h"
+#include "vitamin.h"
 #include "vpart_position.h"
 #include "vpart_range.h"
 #include "weather.h"
@@ -2288,6 +2289,31 @@ void render_char_metabolism( Character &ch )
     } );
 }
 
+void render_char_vitamins( Character &ch )
+{
+    if( !ImGui::CollapsingHeader( "Vitamins##p_vitamins" ) ) {
+        return;
+    }
+
+    framed_section( "p_vitamins", "Vitamins", [&]() {
+        std::vector<slider_row> vitamin_rows;
+        for( const std::pair<const vitamin_id, vitamin> &vit : vitamin::all() ) {
+            const vitamin_id id = vit.first;
+            slider_row row;
+            row.label = id.str();
+            row.lo = id->min();
+            row.hi = id->max();
+            row.get = [&] {return ch.vitamin_get( id );};
+            row.set = [&]( int v ) {
+                ch.vitamin_set( id, v );
+            };
+            vitamin_rows.emplace_back( row );
+        }
+
+        scalar_slider_table( "p_vitamins", vitamin_rows, 1 );
+    } );
+}
+
 void render_char_skills( Character &ch, character_edit_state &st )
 {
     if( !ImGui::CollapsingHeader( "Skills##p_skills" ) ) {
@@ -2473,6 +2499,7 @@ void tab_player_view::draw_body( debug_console &host )
     render_char_stats( you );
     render_char_vitals( you );
     render_char_metabolism( you );
+    render_char_vitamins( you );
 
     framed_section( "p_char", "Character", [&]() {
         host.debug_button( debug_menu_index::EDIT_PLAYER );
@@ -2950,6 +2977,7 @@ void tab_creatures_view::draw_body( debug_console &host )
         render_char_stats( *sel_char );
         render_char_vitals( *sel_char );
         render_char_metabolism( *sel_char );
+        render_char_vitamins( *sel_char );
         render_char_skills( *sel_char, char_edit );
         render_char_proficiencies( *sel_char, char_edit );
     }

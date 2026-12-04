@@ -13,9 +13,9 @@
   },
   {
     "type": "EXTERNAL_OPTION",
-    "name": "WOUND_CHANCE",
-    "stype": "float",
-    "value": 0.0
+    "name": "DISABLE_WOUNDS",
+    "stype": "bool",
+    "value": true
   },
   {
     "type": "EXTERNAL_OPTION",

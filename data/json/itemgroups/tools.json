@@ -656,7 +656,7 @@
       { "item": "medical_gauze", "count": 3 },
       { "item": "bandages", "count": 1 },
       { "item": "gloves_medical" },
-      { "item": "tourniquet_upper" },
+      { "item": "tourniquet" },
       { "item": "emergency_bandage" }
     ]
   },
@@ -699,7 +699,7 @@
     "container-item": "ifak_pouch",
     "entries": [
       { "group": "medical_tape_roll_part" },
-      { "item": "tourniquet_upper" },
+      { "item": "tourniquet" },
       { "group": "quikclot_bag_plastic_5" },
       { "item": "bandages", "count": 9 },
       { "item": "medical_gauze", "count": 3 },
@@ -717,7 +717,7 @@
     "container-item": "ifak_pouch",
     "entries": [
       { "group": "medical_tape_roll_part", "prob": 20 },
-      { "item": "tourniquet_upper", "prob": 20 },
+      { "item": "tourniquet", "prob": 20 },
       { "group": "quikclot_bag_plastic_0_5" },
       { "item": "bandages", "count": [ 0, 9 ] },
       { "item": "medical_gauze", "count": [ 0, 3 ] },
