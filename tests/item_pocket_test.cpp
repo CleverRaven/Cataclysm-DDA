@@ -2483,8 +2483,7 @@ TEST_CASE( "multipocket_liquid_transfer_test", "[pocket][item][liquid]" )
             u.set_moves( 100 );
             liquid_handler::handle_liquid( liquid_wrapper( water_loc ), liquid_target );
             m.make_active( jug_w_water );
-            CHECK( jug_w_water->only_item().charges == 0 );
-            jug_w_water.remove_item( jug_w_water->only_item() );
+            CHECK( jug_w_water->is_container_empty() );
             THEN( "liquid fills one of the worn container's pockets, none left over" ) {
                 CHECK( u.get_moves() == 0 );
                 CHECK( jug_w_water->is_container_empty() );
@@ -2525,6 +2524,7 @@ TEST_CASE( "multipocket_liquid_transfer_test", "[pocket][item][liquid]" )
         WHEN( "unloading liquid from worn container into empty container" ) {
             REQUIRE( jug_w_water->is_container_empty() );
             suit->fill_with( water );
+            // 2 pockets, 2 water items
             REQUIRE( suit->all_items_top().size() == 2 );
             struct liquid_dest_opt liquid_target;
             liquid_target.pos = suit.pos_bub( m );
@@ -2535,8 +2535,8 @@ TEST_CASE( "multipocket_liquid_transfer_test", "[pocket][item][liquid]" )
                 REQUIRE( it->charges == 6 );
                 liquid_handler::handle_liquid( liquid_wrapper( item_location( suit, it ) ), liquid_target );
                 CHECK( u.get_moves() == 0 );
-                CHECK( it->charges == 0 );
             }
+            REQUIRE( suit->all_items_top().empty() );
             THEN( "liquid fills most of the empty container, none left over" ) {
                 CHECK( u.get_moves() == 0 );
                 CHECK( !jug_w_water->only_item().is_null() );

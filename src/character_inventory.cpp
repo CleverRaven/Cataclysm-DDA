@@ -174,7 +174,7 @@ void Character::handle_contents_changed( const std::vector<item_location> &conta
             if( pocket && handle_drop && pocket->will_spill() ) {
                 // the pocket's contents (with a larger depth value) are not
                 // inside `sorted_containers` and can be safely disposed of.
-                bool assigned = pocket->handle_liquid_or_spill( *this, &*loc );
+                bool assigned = pocket->handle_liquid_or_spill( *this, loc );
                 // drop the container instead if canceled.
                 if( !assigned ) {
                     // drop later since we still need to access the container item
@@ -812,7 +812,7 @@ bool Character::dispose_item( item_location &&obj, const std::string &prompt )
         can_stash( *obj ), '1',
         item_handling_cost( *obj ),
         [this, bucket, &obj] {
-            if( bucket && !obj->spill_open_pockets( *this, obj.get_item() ) )
+            if( bucket && !obj->spill_open_pockets( *this, obj ) )
             {
                 return false;
             }

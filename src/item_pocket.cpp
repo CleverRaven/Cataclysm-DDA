@@ -824,18 +824,18 @@ void item_pocket::casings_handle( const std::function<bool( item & )> &func )
     }
 }
 
-bool item_pocket::handle_liquid_or_spill( Character &guy, const item *avoid )
+bool item_pocket::handle_liquid_or_spill( Character &guy, const item_location &parent_container )
 {
     for( auto iter = contents.begin(); iter != contents.end(); ) {
         if( iter->made_of( phase_id::LIQUID ) ) {
             if( !liquid_handler::handle_liquid( liquid_wrapper(
-                                                    item_location( guy, &*iter ) ), std::nullopt, 1 ) ) {
+                                                    item_location( parent_container, &*iter ) ), std::nullopt, 1 ) ) {
                 return false;
             }
-            iter++; // liquid handling takes care of source liquid
+            iter = contents.begin(); // liquid handling takes care of source liquid
         } else {
             item i_copy( *iter );
-            guy.i_add_or_drop( i_copy, 1, avoid, &*iter );
+            guy.i_add_or_drop( i_copy, 1, parent_container.get_item(), &*iter );
             iter = contents.erase( iter );
             guy.add_msg_if_player( m_warning, _( "The %1$s falls out of the %2$s." ), i_copy.display_name(),
                                    get_name() );
@@ -1909,11 +1909,11 @@ void item_pocket::overflow( map &here, const tripoint_bub_ms &pos, const item_lo
     }
 }
 
-void item_pocket::on_pickup( Character &guy, item *avoid )
+void item_pocket::on_pickup( Character &guy, const item_location &parent_container )
 {
     if( will_spill() ) {
         while( !empty() ) {
-            handle_liquid_or_spill( guy, avoid );
+            handle_liquid_or_spill( guy, parent_container );
             // can't put down carried container, so spill what's left
             if( guy.is_npc() && !empty() ) {
                 spill_contents( guy.pos_bub() );
