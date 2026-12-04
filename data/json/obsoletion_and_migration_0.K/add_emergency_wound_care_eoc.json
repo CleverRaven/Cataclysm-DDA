@@ -1,0 +1,11 @@
+[
+  {
+    "//": "Remove after 0.K",
+    "type": "effect_on_condition",
+    "id": "EOC_GAME_LOAD_ADD_EMERGENCY_WOUND_CARE_TO_EXISTING_CHARACTERS",
+    "eoc_type": "EVENT",
+    "required_event": "game_load",
+    "condition": { "not": { "mod_is_loaded": "innawood" } },
+    "effect": [ { "math": [ "u_proficiency('prof_emergency_wound_care', 'format': 'percent', 'direct': true) += 100" ] } ]
+  }
+]
