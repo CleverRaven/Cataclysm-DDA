@@ -63,7 +63,7 @@ bool liquid_wrapper::validate() const
             debugmsg( "Passed invalid item to liquid_wrapper; must be handled before instantiating liquid_wrapper" );
             return false;
         }
-        if( liquid_pos == tripoint_bub_ms::invalid ) {
+        if( liquid_pos == tripoint_bub_ms::invalid && type != liquid_source_type::NEW_ITEM ) {
             debugmsg( "Passed invalid tripoint to liquid_wrapper; must be handled before instantiating liquid_wrapper" );
             return false;
         }
