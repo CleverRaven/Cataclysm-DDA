@@ -728,7 +728,7 @@ void test_scenario::run()
 }
 } // namespace
 
-TEST_CASE( "unseal_and_spill" )
+TEST_CASE( "unseal_and_spill", "[inventory][pocket][seal][liquid]" )
 {
     test_scenario current = test_scenario::begin();
     const test_scenario end = test_scenario::end();
