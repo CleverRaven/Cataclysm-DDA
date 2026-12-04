@@ -90,7 +90,14 @@
     "damage_types": [ "electric" ],
     "wound_progression": [ { "id": "bionic_wound_wire", "chance": 100 } ],
     "damage_required": [ 1, 10 ],
-    "healing_time": [ "50 seconds", "100 seconds" ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "50 seconds", "100 seconds" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "Some zapped wires are now functioning properly."
+      }
+    ],
     "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
@@ -103,7 +110,14 @@
     "damage_types": [ "electric" ],
     "wound_progression": [ { "id": "bionic_wound_circuit", "chance": 100 } ],
     "damage_required": [ 1, 10 ],
-    "healing_time": [ "50 seconds", "100 seconds" ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "50 seconds", "100 seconds" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "A zapped circuit has returned to normal function."
+      }
+    ],
     "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
@@ -116,7 +130,14 @@
     "damage_types": [ "electric" ],
     "wound_progression": [ { "id": "bionic_wound_actuator", "chance": 100 } ],
     "damage_required": [ 1, 10 ],
-    "healing_time": [ "50 seconds", "100 seconds" ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "50 seconds", "100 seconds" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "A zapped actuator has returned to normal function."
+      }
+    ],
     "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
@@ -129,7 +150,14 @@
     "damage_types": [ "electric" ],
     "wound_progression": [ { "id": "bionic_wound_sensor", "chance": 100 } ],
     "damage_required": [ 1, 10 ],
-    "healing_time": [ "50 seconds", "100 seconds" ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "50 seconds", "100 seconds" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "A zapped sensor has returned to normal function."
+      }
+    ],
     "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
@@ -142,7 +170,14 @@
     "damage_types": [ "electric" ],
     "wound_progression": [ { "id": "bionic_wound_hydraulics", "chance": 100 } ],
     "damage_required": [ 1, 10 ],
-    "healing_time": [ "50 seconds", "100 seconds" ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "50 seconds", "100 seconds" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "A zapped hydraulics system has returned to normal function."
+      }
+    ],
     "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
     "blacklist_body_part_types": [ "sensor" ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
@@ -156,7 +191,14 @@
     "damage_types": [ "heat" ],
     "wound_progression": [ { "id": "bionic_wound_wire", "chance": 100 } ],
     "damage_required": [ 1, 10 ],
-    "healing_time": [ "190 seconds", "470 seconds" ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "190 seconds", "470 seconds" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "Some of your wires are no longer overheating."
+      }
+    ],
     "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
@@ -169,7 +211,14 @@
     "damage_types": [ "heat" ],
     "wound_progression": [ { "id": "bionic_wound_circuit", "chance": 100 } ],
     "damage_required": [ 1, 10 ],
-    "healing_time": [ "190 seconds", "470 seconds" ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "190 seconds", "470 seconds" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "One of your circuits is no longer overheating."
+      }
+    ],
     "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
@@ -182,7 +231,14 @@
     "damage_types": [ "heat" ],
     "wound_progression": [ { "id": "bionic_wound_actuator", "chance": 100 } ],
     "damage_required": [ 1, 10 ],
-    "healing_time": [ "190 seconds", "470 seconds" ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "190 seconds", "470 seconds" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "One of your actuators is no longer overheating."
+      }
+    ],
     "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
@@ -195,7 +251,14 @@
     "damage_types": [ "heat" ],
     "wound_progression": [ { "id": "bionic_wound_sensor", "chance": 100 } ],
     "damage_required": [ 1, 10 ],
-    "healing_time": [ "190 seconds", "470 seconds" ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "190 seconds", "470 seconds" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "One of your sensors is no longer overheating."
+      }
+    ],
     "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
@@ -208,7 +271,14 @@
     "damage_types": [ "heat" ],
     "wound_progression": [ { "id": "bionic_wound_hydraulics", "chance": 100 } ],
     "damage_required": [ 1, 10 ],
-    "healing_time": [ "190 seconds", "470 seconds" ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "190 seconds", "470 seconds" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "One of your hydraulic systems is no longer overheating."
+      }
+    ],
     "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
     "blacklist_body_part_types": [ "sensor" ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
@@ -222,7 +292,14 @@
     "damage_types": [ "cold" ],
     "wound_progression": [ { "id": "bionic_wound_hydraulics", "chance": 100 } ],
     "damage_required": [ 1, 10 ],
-    "healing_time": [ "190 seconds", "470 seconds" ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "190 seconds", "470 seconds" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "One of your hydraulic systems is no longer frozen up."
+      }
+    ],
     "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
     "blacklist_body_part_types": [ "sensor" ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
@@ -236,7 +313,14 @@
     "damage_types": [ "cold" ],
     "wound_progression": [ { "id": "bionic_wound_actuator", "chance": 100 } ],
     "damage_required": [ 1, 10 ],
-    "healing_time": [ "190 seconds", "470 seconds" ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "190 seconds", "470 seconds" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "One of your actuators is no longer frozen up."
+      }
+    ],
     "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
@@ -452,7 +536,7 @@
     "id": "partial_bionic_wound_broken_cyberframe",
     "type": "wound",
     "name": { "str_sp": "mangled cyberframe" },
-    "description": "A piece of armored plating and part of your core cyberframe has sustained significant damage.  <color_light_red>  Your last bits of internal shielding remain intact, but, depending upon the state of your other plating, a significant or well-placed hit could breach your biological core, quickly leading to </color><color_red> your death.</color>",
+    "description": "A piece of armored plating and part of your core cyberframe has sustained significant damage.<color_light_red>  Your last bits of internal shielding remain intact, but, depending upon the state of your other plating, a significant or well-placed hit could breach your biological core, quickly leading to</color><color_red> your death.</color>",
     "weight": 1,
     "damage_required": [ 10, 9999 ],
     "damage_types": [ "cut", "bash", "stab", "bullet", "pure" ],
