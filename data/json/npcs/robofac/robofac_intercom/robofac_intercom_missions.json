@@ -770,7 +770,7 @@
       {
         "text": "You mention hazard pay.  What dangers are there?",
         "topic": "MISSION_ROBOFAC_INTERCOM_3_ADVICE_DANGERS",
-        "condition": { "not": { "test_eoc": "EOC_CONDITION_MOM_PREMONITION_COLLAPSED_TOWER" } }
+        "condition": { "test_eoc": "EOC_CONDITION_MOM_NO_PREMONITION_OR_VANILLA_COLLAPSED_TOWER" }
       },
       { "text": "What else do you have available?", "topic": "TALK_ROBOFAC_INTERCOM_CONTRACTS" }
     ]
