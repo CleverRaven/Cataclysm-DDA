@@ -29,6 +29,8 @@ class zone_data;
 struct mutation_variant;
 enum class get_body_part_flags;
 
+struct wound_timer_filter;
+
 namespace npc_factions
 {
 enum class relationship : int;
@@ -938,6 +940,10 @@ class talker: virtual public const_talker
         virtual void set_fac_relation( const Character *, npc_factions::relationship, bool ) {}
         virtual std::vector<item *> items_with( const std::function<bool( const item & )> & ) {
             return {};
+        }
+        virtual float mod_wounds( float, const wound_timer_filter &, int,
+                                  const std::optional<std::vector<bodypart_id>> & ) {
+            return 0.f;
         }
 };
 

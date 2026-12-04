@@ -20,6 +20,7 @@
 class Character;
 class JsonObject;
 class JsonOut;
+class wound_type;
 enum class bp_type;
 struct bp_wounds;
 struct dealt_damage_instance;
@@ -64,6 +65,22 @@ struct wound_type_progress_timer {
     bool has_flag( flag_id fl ) const;
 
     void deserialize( const JsonObject &jo );
+};
+
+struct wound_timer_filter {
+    std::vector<flag_id> whitelist_timer_flags;
+    std::vector<flag_id> excluded_wound_flags;
+
+    std::vector<bp_type> whitelist_bp_types;
+    std::vector<bp_type> blacklist_bp_types;
+    std::vector<json_character_flag> whitelist_bp_flags;
+    std::vector<json_character_flag> blacklist_bp_flags;
+
+    bool matches_wound( const wound_type &wt ) const;
+    bool matches_timer( const wound_type_progress_timer &timer_type ) const;
+
+    bool matches_bodypart( const bodypart_id &bp ) const;
+
 };
 
 enum class wound_mod_value_type {
@@ -123,6 +140,10 @@ class wound_type
         void check() const;
         void deserialize( const JsonObject &jo );
         static void finalize_all();
+        void finalize_hp_retention();
+        float get_hp_retention() const {
+            return hp_retention;
+        }
         void finalize();
         static const std::vector<wound_type> &get_all();
 
@@ -171,6 +192,10 @@ class wound_type
 
         std::set<wound_fix_id> fixes;
 
+        bool has_flag( const flag_id &fl ) const {
+            return flags.count( fl ) > 0;
+        }
+
         // list of wounds this wound can lead to
         std::vector<wound_progress> wound_progression;
 
@@ -200,6 +225,9 @@ class wound_type
 
         friend class medical_ui;
         friend class wound;
+
+        std::set<flag_id> flags;
+        float hp_retention = 0.f;
 };
 
 struct wound_update_return {
@@ -220,6 +248,11 @@ struct wound_progress_timer {
     void deserialize( const JsonObject &jsin );
 };
 
+struct wound_advance_result {
+    wound_update_return update;
+    float seconds_used = 0.f;
+};
+
 class wound
 {
     public:
@@ -227,7 +260,7 @@ class wound
         explicit wound( wound_type_id wd, const Character *who, bodypart_str_id bp,
                         dealt_damage_instance &di );
         explicit wound( wound_type_id wd, const Character *who, bodypart_str_id bp,
-                        int hp_damage );
+                        float hp_damage );
 
         wound_type_id type;
 
@@ -246,15 +279,19 @@ class wound
         // main timer is one that counts from wound appearing to it's complete disappearence
         // which is not always correct, as some wounds may tick into their weaker form
         // so wounds would need to have a dummy one
-        wound_progress_timer get_main_timer() const;
-        int get_hp_damage() const;
+        const wound_progress_timer *get_main_timer() const;
+        float get_hp_damage() const;
         float get_armor_penalty( const damage_type_id &dt ) const;
         // update the wound healing progress
         wound_update_return update_wound( const Character *who, time_duration time_passed );
+        wound_advance_result advance_timers( const Character *who, float dt_seconds,
+                                             const wound_timer_filter &filter, bool is_passive );
 
         bool treatable_by( const Character &c ) const;
 
         float get_wound_healing_modifier( const Character *who ) const;
+
+        bool matches_filter( const wound_timer_filter &filter ) const;
 
         wound &operator+=( const wound &wd ) {
             pain += wd.pain;
@@ -264,7 +301,11 @@ class wound
         }
 
         bool operator==( const wound &wd ) const {
-            return type == wd.type && get_main_timer().progress == wd.get_main_timer().progress;
+            return type == wd.type && get_healing_progress() == wd.get_healing_progress();
+        }
+
+        bool has_flag( const flag_id &fl ) const {
+            return type->has_flag( fl );
         }
 
     private:
@@ -272,7 +313,7 @@ class wound
         int pain;
 
         // how much hp this wound takes from the bodypart. Supposed to be equal to amount of damage that caused this wound
-        int hp_damage = 0;
+        float hp_damage = 0;
 
     public:
 
