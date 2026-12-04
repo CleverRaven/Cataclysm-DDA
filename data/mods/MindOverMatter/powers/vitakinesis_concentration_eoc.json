@@ -216,7 +216,7 @@
     "effect": [
       {
         "u_mod_wounds": {
-          "math": [ "60 + min( ( (u_spell_level('vita_concentrated_healing') * rng(30,60) ) * psionic_power_modifiers()), 3600) " ]
+          "math": [ "300 + min( ( (u_spell_level('vita_concentrated_healing') * rng(60,120) ) * psionic_power_modifiers()), 3600) " ]
         },
         "max_targets": { "math": [ "1 + (u_spell_level('vita_concentrated_healing') / 2)" ] },
         "target_part": { "u_val": "vitakin_concentrated_healing_bodypart" }
