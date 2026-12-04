@@ -71,8 +71,15 @@ struct wound_timer_filter {
     std::vector<flag_id> whitelist_timer_flags;
     std::vector<flag_id> excluded_wound_flags;
 
+    std::vector<bp_type> whitelist_bp_types;
+    std::vector<bp_type> blacklist_bp_types;
+    std::vector<json_character_flag> whitelist_bp_flags;
+    std::vector<json_character_flag> blacklist_bp_flags;
+
     bool matches_wound( const wound_type &wt ) const;
     bool matches_timer( const wound_type_progress_timer &timer_type ) const;
+
+    bool matches_bodypart( const bodypart_id &bp ) const;
 
 };
 
