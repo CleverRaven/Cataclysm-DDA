@@ -1,0 +1,26 @@
+[
+	{
+		"type": "effect_type",
+		"id": "wildlife_stamina",
+		"name": [ "Stamina" ],
+		"desc": [ "Physical endurance." ],
+		"max_intensity": 1000,
+		"show_in_info": false,
+
+		"enchantments": [
+			{
+				"condition": "ALWAYS",
+				"values": [
+					{
+						"value": "SPEED",
+						"multiply": {
+							"math": [
+								"u_effect_intensity('wildlife_stamina') * 0.0009 - 0.9"
+							]
+						}
+					}
+				]
+			}
+		]
+	}
+]

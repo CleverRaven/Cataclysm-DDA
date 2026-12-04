@@ -1,0 +1,11 @@
+[
+	{
+		"type": "MOD_INFO",
+		"id": "wildlife_stamina",
+		"name": "Wildlife Stamina",
+		"authors": [ "zeeb" ],
+		"description": "Adds a simple stamina system to most animals. They lose stamina when moving and recover it when stationary.",
+		"category": "rebalance",
+		"dependencies": [ "dda" ]
+	}
+]

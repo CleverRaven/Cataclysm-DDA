@@ -1,0 +1,109 @@
+[
+	{
+		"type": "effect_on_condition",
+		"id": "WILDLIFE_STAMINA_TICK",
+		"recurrence": "1 second",
+		"global": true,
+		"effect": [
+			{
+				"u_run_monster_eocs": [
+					"WILDLIFE_STAMINA_PROCESS"
+				],
+				"z_min": -10,
+				"z_max": 10
+			}
+		]
+	},
+	{
+		"type": "effect_on_condition",
+		"id": "WILDLIFE_STAMINA_PROCESS",
+		"condition": {
+			"u_has_flag": "ANIMAL"
+		},
+		"effect": [
+			{
+				"if": {
+					"not": {
+						"u_has_effect": "wildlife_stamina"
+					}
+				},
+				"then": [
+					{
+						"u_add_effect": "wildlife_stamina",
+						"duration": "PERMANENT",
+						"intensity": 1000
+					},
+					{
+						"u_location_variable": {
+							"u_val": "wildlife_stamina_previous_location"
+						}
+					}
+				],
+				"else": [
+					{
+						"u_location_variable": {
+							"u_val": "wildlife_stamina_current_location"
+						}
+					},
+					{
+						"if": {
+							"or": [
+								{
+									"math": [
+										"u_wildlife_stamina_current_location.x != u_wildlife_stamina_previous_location.x"
+									]
+								},
+								{
+									"math": [
+										"u_wildlife_stamina_current_location.y != u_wildlife_stamina_previous_location.y"
+									]
+								},
+								{
+									"math": [
+										"u_wildlife_stamina_current_location.z != u_wildlife_stamina_previous_location.z"
+									]
+								}
+							]
+						},
+						"then": [
+							{
+								"if": {
+									"math": [
+										"u_val('friendly') >= 0"
+									]
+								},
+								"then": [
+									{
+										"u_add_effect": "wildlife_stamina",
+										"duration": "PERMANENT",
+										"intensity": {
+											"math": [
+												"max(0, u_effect_intensity('wildlife_stamina') - 10)"
+											]
+										}
+									}
+								]
+							}
+						],
+						"else": [
+							{
+								"u_add_effect": "wildlife_stamina",
+								"duration": "PERMANENT",
+								"intensity": {
+									"math": [
+										"min(1000, u_effect_intensity('wildlife_stamina') + (10 * u_speed() / 100))"
+									]
+								}
+							}
+						]
+					},
+					{
+						"u_location_variable": {
+							"u_val": "wildlife_stamina_previous_location"
+						}
+					}
+				]
+			}
+		]
+	}
+]
