@@ -165,7 +165,6 @@
   {
     "type": "effect_on_condition",
     "id": "EOC_VITAKIN_CONCENTRATED_HEALING_SELECTOR",
-    "//": "Hopefully there's eventually some way to get a dynamic list of body parts for this",
     "effect": [
       {
         "foreach": "ids",
