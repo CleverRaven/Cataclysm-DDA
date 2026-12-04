@@ -201,9 +201,15 @@
       {
         "run_eocs": "EOC_VITAKIN_CONCENTRATED_TRIGGER_WOUND_MODDING",
         "time_in_future": [
-          { "math": [ "3600 - min( ( (u_spell_level('vita_concentrated_healing') * 30) * psionic_power_modifiers()), 1800) " ] },
           {
-            "math": [ "3600 - min( ( (u_spell_level('vita_concentrated_healing') * 90) * psionic_power_modifiers()), 2700) " ]
+            "math": [
+              "3600 - min( ( ( (u_spell_level('vita_concentrated_healing') + u_spell_level('vita_concentrated_healing_knack') ) * 30) * psionic_power_modifiers()), 1800) "
+            ]
+          },
+          {
+            "math": [
+              "3600 - min( ( ( (u_spell_level('vita_concentrated_healing') + u_spell_level('vita_concentrated_healing_knack') ) * 90) * psionic_power_modifiers()), 2700) "
+            ]
           }
         ]
       }
@@ -216,9 +222,13 @@
     "effect": [
       {
         "u_mod_wounds": {
-          "math": [ "300 + min( ( (u_spell_level('vita_concentrated_healing') * rng(60,120) ) * psionic_power_modifiers()), 3600) " ]
+          "math": [
+            "300 + min( ( ( (u_spell_level('vita_concentrated_healing') + u_spell_level('vita_concentrated_healing_knack') ) * rng(60,120) ) * psionic_power_modifiers()), 3600) "
+          ]
         },
-        "max_targets": { "math": [ "1 + (u_spell_level('vita_concentrated_healing') / 2)" ] },
+        "max_targets": {
+          "math": [ "1 + ( (u_spell_level('vita_concentrated_healing') + u_spell_level('vita_concentrated_healing_knack') ) / 2)" ]
+        },
         "target_part": { "u_val": "vitakin_concentrated_healing_bodypart" }
       },
       {
@@ -228,9 +238,15 @@
       {
         "run_eocs": "EOC_VITAKIN_CONCENTRATED_TRIGGER_WOUND_MODDING",
         "time_in_future": [
-          { "math": [ "3600 - min( ( (u_spell_level('vita_concentrated_healing') * 15) * psionic_power_modifiers()), 300) " ] },
           {
-            "math": [ "3600 - min( ( (u_spell_level('vita_concentrated_healing') * 45) * psionic_power_modifiers()), 900) " ]
+            "math": [
+              "3600 - min( ( ( (u_spell_level('vita_concentrated_healing') + u_spell_level('vita_concentrated_healing_knack') ) * 15) * psionic_power_modifiers()), 300) "
+            ]
+          },
+          {
+            "math": [
+              "3600 - min( ( ( (u_spell_level('vita_concentrated_healing') + u_spell_level('vita_concentrated_healing_knack') ) * 45) * psionic_power_modifiers()), 900) "
+            ]
           }
         ]
       }
