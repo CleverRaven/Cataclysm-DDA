@@ -164,8 +164,8 @@
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
-    "time": "3 minutes",
-    "skills": [ { "skill": "firstaid", "level": 0 } ],
+    "time": "9 minutes",
+    "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "requirements": [ [ "wound_bleed_alternate", 1 ] ],
     "proficiencies": [
       { "proficiency": "prof_wound_care", "time_save": 0.5 },
@@ -177,8 +177,8 @@
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
-    "time": "6 minutes",
-    "skills": [ { "skill": "firstaid", "level": 1 } ],
+    "time": "18 minutes",
+    "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "requirements": [ [ "wound_bleed_alternate", 1 ] ],
     "proficiencies": [
       { "proficiency": "prof_wound_care", "time_save": 0.5 },
@@ -190,8 +190,8 @@
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
-    "time": "9 minutes",
-    "skills": [ { "skill": "firstaid", "level": 3 } ],
+    "time": "27 minutes",
+    "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "requirements": [ [ "wound_bleed_alternate", 2 ] ],
     "proficiencies": [
       { "proficiency": "prof_wound_care", "time_save": 0.5 },
@@ -245,11 +245,11 @@
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
-    "time": "13 minutes",
+    "time": "11 minutes",
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "requirements": [ [ "wound_bandage", 1 ] ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.4 },
+      { "proficiency": "prof_wound_care", "time_save": 0.5 },
       { "proficiency": "prof_wound_care_expert", "time_save": 0.2 }
     ]
   },
@@ -258,11 +258,11 @@
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
-    "time": "26 minutes",
+    "time": "22 minutes",
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "requirements": [ [ "wound_bandage", 1 ] ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.4 },
+      { "proficiency": "prof_wound_care", "time_save": 0.5 },
       { "proficiency": "prof_wound_care_expert", "time_save": 0.2 }
     ]
   },
@@ -271,11 +271,11 @@
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
-    "time": "40 minutes",
+    "time": "33 minutes",
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "requirements": [ [ "wound_bandage", 2 ] ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.4 },
+      { "proficiency": "prof_wound_care", "time_save": 0.5 },
       { "proficiency": "prof_wound_care_expert", "time_save": 0.2 }
     ]
   },
@@ -297,7 +297,7 @@
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
-    "time": "10 minutes",
+    "time": "18 minutes",
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "proficiencies": [
       { "proficiency": "prof_wound_care", "time_save": 0.5 },
@@ -309,7 +309,7 @@
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
-    "time": "36 minutes",
+    "time": "33 minutes",
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "proficiencies": [
       { "proficiency": "prof_wound_care", "time_save": 0.5 },
@@ -334,12 +334,12 @@
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
-    "time": "13 minutes",
+    "time": "11 minutes",
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "requirements": [ [ "wound_bandage", 1 ] ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.4 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.2 }
+      { "proficiency": "prof_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_wound_care_expert", "time_save": 0.3 }
     ]
   },
   {
@@ -348,12 +348,12 @@
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
-    "time": "26 minutes",
+    "time": "22 minutes",
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "requirements": [ [ "wound_bandage", 2 ] ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.4 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.2 }
+      { "proficiency": "prof_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_wound_care_expert", "time_save": 0.3 }
     ]
   },
   {
@@ -362,12 +362,12 @@
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
-    "time": "40 minutes",
+    "time": "33 minutes",
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "requirements": [ [ "wound_bandage", 2 ] ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.4 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.2 }
+      { "proficiency": "prof_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_wound_care_expert", "time_save": 0.3 }
     ]
   },
   {
@@ -376,7 +376,7 @@
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
-    "time": "12 minutes",
+    "time": "18 minutes",
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "proficiencies": [
       { "proficiency": "prof_wound_care", "time_save": 0.5 },
@@ -389,7 +389,7 @@
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
-    "time": "36 minutes",
+    "time": "33 minutes",
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "proficiencies": [
       { "proficiency": "prof_wound_care", "time_save": 0.5 },

@@ -212,17 +212,22 @@ void medical_ui::print_debug_wound_info( const Character &you, const bodypart_id
                                           wd.get_pain_raw() ) );
             ImGui::TableNextColumn();
             // damage
-            cataimgui::draw_colored_text( string_format( "%d (raw %d)", wd.get_hp_damage(), wd.hp_damage ) );
+            cataimgui::draw_colored_text( string_format( "%.1f (raw %.1f)", wd.get_hp_damage(),
+                                          wd.hp_damage ) );
             ImGui::TableNextColumn();
             // mics
             cataimgui::draw_colored_text( "[hover]" );
             if( ImGui::IsItemHovered( ImGuiHoveredFlags_AllowWhenDisabled ) ) {
                 std::string tooltip;
 
-                if( wd.wound_progress_timer.has_value() ) {
-                    tooltip += string_format( "progresses into: %s, in %s\n", wd.wound_progress_timer->first.str(),
-                                              to_string( wd.wound_progress_timer->second -
-                                                         time_duration::from_seconds( wd.get_healing_progress() ), true ) );
+                if( !wd.progress_timer.empty() ) {
+                    tooltip += "progresses:\n";
+                    for( const wound_progress_timer &wpt : wd.progress_timer ) {
+                        tooltip += string_format( "%s: %s/%s (%.2f%%)\n", wpt.id,
+                                                  to_string( time_duration::from_seconds( wpt.progress ), true ),
+                                                  to_string( wpt.duration, true ),
+                                                  wpt.progress / to_seconds<float>( wpt.duration ) );
+                    }
                     tooltip += "-----\n";
                 }
 

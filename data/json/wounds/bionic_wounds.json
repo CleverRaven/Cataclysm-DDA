@@ -4,37 +4,324 @@
     "type": "wound",
     "name": { "str_sp": "worn plating" },
     "description": "One of your outer plates has been lightly damaged.  You might be able to solder or epoxy it, then sand it smooth, before it gets worse.",
-    "weight": 100,
-    "limit": 4,
+    "weight": 600,
     "damage_types": [ "cut", "stab", "bash", "bullet", "pure", "acid" ],
-    "damage_required": [ 1, 15 ],
-    "wound_progression": [ { "id": "bionic_wound_damaged_plate_medium", "chance": 10 } ],
-    "blacklist_body_part_types": [ "sensor" ],
-    "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
+    "damage_required": [ 1, 10 ],
+    "limit": 4,
+    "wound_progression": [ { "id": "bionic_wound_damaged_plate_medium", "chance": 100 } ],
+    "whitelist_bp_with_flag": [ "BIONIC_LIMB" ]
   },
   {
     "id": "bionic_wound_damaged_plate_medium",
     "type": "wound",
     "name": { "str_sp": "damaged plating" },
-    "description": "One of your outer plates has been damaged.  There are small gouges that will take more serious repair work, if you don't want it to get worse.  You might be able to weld it back together, before it gets worse.",
-    "weight": 80,
-    "limit": 4,
+    "description": "One of your outer plates has been damaged, reducing its protective qualities.  There are small gouges that will take more serious repair work, if you don't want it to get worse.  You might be able to weld it back together, before it gets worse.",
+    "weight": 400,
     "damage_types": [ "cut", "stab", "bash", "bullet", "pure", "acid" ],
-    "damage_required": [ 15, 25 ],
-    "wound_progression": [ { "id": "bionic_wound_damaged_plate_bad", "chance": 10 } ],
-    "blacklist_body_part_types": [ "sensor" ],
-    "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
+    "damage_required": [ 10, 20 ],
+    "limit": 4,
+    "armor_penalty": { "bash": 2, "cut": 2, "bullet": 2, "stab": 2 },
+    "wound_progression": [ { "id": "bionic_wound_damaged_plate_bad", "chance": 100 } ],
+    "whitelist_bp_with_flag": [ "BIONIC_LIMB" ]
   },
   {
     "id": "bionic_wound_damaged_plate_bad",
     "type": "wound",
     "name": { "str_sp": "broken plating" },
-    "description": "One of your outer plates has been severely damaged, including the mounts.  The holes are much too big to repair yourself.  Not much you can do except get a replacement plate, before your internal parts start to accumulate damage.",
-    "weight": 60,
-    "limit": 4,
+    "description": "One of your outer plates has been severely damaged, including the mounts, greatly reducing its protective qualities.  The holes are much too big to repair yourself.  Not much you can do except get a replacement plate, before your internal parts start to accumulate damage.",
+    "weight": 200,
+    "severity": "MAJOR",
     "damage_types": [ "cut", "stab", "bash", "bullet", "pure", "acid" ],
     "damage_required": [ 20, 9999 ],
+    "limit": 4,
+    "wound_progression": [ { "id": "bionic_wound_broken_base_frame", "chance": 100 } ],
+    "armor_penalty": { "bash": 4, "cut": 4, "bullet": 4, "stab": 4 },
+    "whitelist_bp_with_flag": [ "BIONIC_LIMB" ]
+  },
+  {
+    "id": "partial_bionic_wound_damaged_plate_small",
+    "//": "If there are ever partial bionic limbs other than heads, torsos, and sensors, they'll need their own wound types.  The progression starting with this wound is only for limbs that would absolutely kill you if breached.",
+    "type": "wound",
+    "name": { "str_sp": "worn plating" },
+    "description": "One of your outer plates has been lightly damaged.  You might be able to solder or epoxy it, then sand it smooth, before it gets worse.",
+    "weight": 600,
+    "damage_types": [ "cut", "stab", "bash", "bullet", "pure", "acid" ],
+    "damage_required": [ 1, 10 ],
+    "limit": 4,
+    "wound_progression": [ { "id": "partial_bionic_wound_damaged_plate_medium", "chance": 100 } ],
+    "whitelist_body_part_types": [ "head", "torso", "sensor" ],
+    "whitelist_bp_with_flag": [ "PARTIAL_BIONIC_LIMB" ]
+  },
+  {
+    "id": "partial_bionic_wound_damaged_plate_medium",
+    "type": "wound",
+    "name": { "str_sp": "damaged plating" },
+    "description": "One of your outer plates has been damaged, reducing its protective qualities.  There are small gouges that will take more serious repair work, if you don't want it to get worse.  You might be able to weld it back together, before it gets worse.",
+    "weight": 400,
+    "damage_types": [ "cut", "stab", "bash", "bullet", "pure", "acid" ],
+    "damage_required": [ 10, 20 ],
+    "limit": 4,
+    "armor_penalty": { "bash": 2, "cut": 2, "bullet": 2, "stab": 2 },
+    "wound_progression": [ { "id": "partial_bionic_wound_damaged_plate_bad", "chance": 100 } ],
+    "whitelist_body_part_types": [ "head", "torso", "sensor" ],
+    "whitelist_bp_with_flag": [ "PARTIAL_BIONIC_LIMB" ]
+  },
+  {
+    "id": "partial_bionic_wound_damaged_plate_bad",
+    "type": "wound",
+    "name": { "str_sp": "broken plating" },
+    "description": "One of your outer plates has been severely damaged, including the mounts, greatly reducing its protective qualities.  The holes are much too big to repair yourself.  Not much you can do except get a replacement plate, before your internal parts start to accumulate damage.",
+    "weight": 200,
+    "severity": "MAJOR",
+    "damage_types": [ "cut", "stab", "bash", "bullet", "pure", "acid" ],
+    "damage_required": [ 20, 9999 ],
+    "limit": 4,
+    "wound_progression": [ { "id": "partial_bionic_wound_broken_cyberframe", "chance": 100 } ],
+    "armor_penalty": { "bash": 4, "cut": 4, "bullet": 4, "stab": 4 },
+    "whitelist_body_part_types": [ "head", "torso", "sensor" ],
+    "whitelist_bp_with_flag": [ "PARTIAL_BIONIC_LIMB" ]
+  },
+  {
+    "id": "bionic_wound_zapped_wire",
+    "type": "wound",
+    "name": { "str_sp": "zapped wires" },
+    "description": "An internal wiring harness is malfunctioning because of some electrical discharge.  It should quickly return to normal, but additional damage may cause serious malfunctions.",
+    "weight": 50,
+    "damage_types": [ "electric" ],
+    "wound_progression": [ { "id": "bionic_wound_wire", "chance": 100 } ],
+    "damage_required": [ 1, 10 ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "50 seconds", "100 seconds" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "Some zapped wires are now functioning properly."
+      }
+    ],
+    "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
+    "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
+  },
+  {
+    "id": "bionic_wound_zapped_circuit",
+    "type": "wound",
+    "name": "zapped circuit",
+    "description": "An internal circuit is malfunctioning because of some electrical discharge.  It should quickly return to normal, but additional damage may cause serious malfunctions.",
+    "weight": 50,
+    "damage_types": [ "electric" ],
+    "wound_progression": [ { "id": "bionic_wound_circuit", "chance": 100 } ],
+    "damage_required": [ 1, 10 ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "50 seconds", "100 seconds" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "A zapped circuit has returned to normal function."
+      }
+    ],
+    "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
+    "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
+  },
+  {
+    "id": "bionic_wound_zapped_actuator",
+    "type": "wound",
+    "name": "zapped actuator",
+    "description": "An internal actuator is malfunctioning because of some electrical discharge.  It should quickly return to normal, but additional damage may cause serious malfunctions.",
+    "weight": 50,
+    "damage_types": [ "electric" ],
+    "wound_progression": [ { "id": "bionic_wound_actuator", "chance": 100 } ],
+    "damage_required": [ 1, 10 ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "50 seconds", "100 seconds" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "A zapped actuator has returned to normal function."
+      }
+    ],
+    "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
+    "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
+  },
+  {
+    "id": "bionic_wound_zapped_sensor",
+    "type": "wound",
+    "name": "zapped sensor",
+    "description": "An internal sensor is malfunctioning because of some electrical discharge.  It should quickly return to normal, but additional damage may cause serious malfunctions.",
+    "weight": 50,
+    "damage_types": [ "electric" ],
+    "wound_progression": [ { "id": "bionic_wound_sensor", "chance": 100 } ],
+    "damage_required": [ 1, 10 ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "50 seconds", "100 seconds" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "A zapped sensor has returned to normal function."
+      }
+    ],
+    "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
+    "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
+  },
+  {
+    "id": "bionic_wound_zapped_hydraulics",
+    "type": "wound",
+    "name": { "str_sp": "zapped hydraulics" },
+    "description": "An internal hydraulics system is malfunctioning because of some electrical discharge.  They should quickly return to normal, but additional damage may cause serious malfunctions.",
+    "weight": 50,
+    "damage_types": [ "electric" ],
+    "wound_progression": [ { "id": "bionic_wound_hydraulics", "chance": 100 } ],
+    "damage_required": [ 1, 10 ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "50 seconds", "100 seconds" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "A zapped hydraulics system has returned to normal function."
+      }
+    ],
+    "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
     "blacklist_body_part_types": [ "sensor" ],
+    "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
+  },
+  {
+    "id": "bionic_wound_overheat_wire",
+    "type": "wound",
+    "name": { "str_sp": "overheating wires" },
+    "description": "Some of your internal wiring is overheating.  It should quickly return to normal, but additional damage may cause serious malfunctions.",
+    "weight": 50,
+    "damage_types": [ "heat" ],
+    "wound_progression": [ { "id": "bionic_wound_wire", "chance": 100 } ],
+    "damage_required": [ 1, 10 ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "190 seconds", "470 seconds" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "Some of your wires are no longer overheating."
+      }
+    ],
+    "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
+    "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
+  },
+  {
+    "id": "bionic_wound_overheat_circuit",
+    "type": "wound",
+    "name": "overheating circuit",
+    "description": "An internal circuit is overheating.  It should quickly return to normal, but additional damage may cause serious malfunctions.",
+    "weight": 50,
+    "damage_types": [ "heat" ],
+    "wound_progression": [ { "id": "bionic_wound_circuit", "chance": 100 } ],
+    "damage_required": [ 1, 10 ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "190 seconds", "470 seconds" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "One of your circuits is no longer overheating."
+      }
+    ],
+    "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
+    "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
+  },
+  {
+    "id": "bionic_wound_overheat_actuator",
+    "type": "wound",
+    "name": "overheating actuator",
+    "description": "An internal actuator is overheating.  It should quickly return to normal, but additional damage may cause serious malfunctions.",
+    "weight": 50,
+    "damage_types": [ "heat" ],
+    "wound_progression": [ { "id": "bionic_wound_actuator", "chance": 100 } ],
+    "damage_required": [ 1, 10 ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "190 seconds", "470 seconds" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "One of your actuators is no longer overheating."
+      }
+    ],
+    "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
+    "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
+  },
+  {
+    "id": "bionic_wound_overheat_sensor",
+    "type": "wound",
+    "name": "overheating sensor",
+    "description": "An internal sensor is overheating.  It should quickly return to normal, but additional damage may cause serious malfunctions.",
+    "weight": 50,
+    "damage_types": [ "heat" ],
+    "wound_progression": [ { "id": "bionic_wound_sensor", "chance": 100 } ],
+    "damage_required": [ 1, 10 ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "190 seconds", "470 seconds" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "One of your sensors is no longer overheating."
+      }
+    ],
+    "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
+    "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
+  },
+  {
+    "id": "bionic_wound_overheat_hydraulics",
+    "type": "wound",
+    "name": { "str_sp": "overheating hydraulics" },
+    "description": "Some internal hydraulics are overheating.  They should quickly return to normal, but additional damage may cause serious malfunctions.",
+    "weight": 50,
+    "damage_types": [ "heat" ],
+    "wound_progression": [ { "id": "bionic_wound_hydraulics", "chance": 100 } ],
+    "damage_required": [ 1, 10 ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "190 seconds", "470 seconds" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "One of your hydraulic systems is no longer overheating."
+      }
+    ],
+    "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
+    "blacklist_body_part_types": [ "sensor" ],
+    "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
+  },
+  {
+    "id": "bionic_wound_cold_hydraulics",
+    "type": "wound",
+    "name": { "str_sp": "freezing hydraulics" },
+    "description": "Some of your internal fluids have started to crystalize from cold damage.  They should quickly return to normal, but additional damage may cause serious malfunctions.",
+    "weight": 50,
+    "damage_types": [ "cold" ],
+    "wound_progression": [ { "id": "bionic_wound_hydraulics", "chance": 100 } ],
+    "damage_required": [ 1, 10 ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "190 seconds", "470 seconds" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "One of your hydraulic systems is no longer frozen up."
+      }
+    ],
+    "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
+    "blacklist_body_part_types": [ "sensor" ],
+    "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
+  },
+  {
+    "id": "bionic_wound_cold_actuator",
+    "type": "wound",
+    "name": "frozen actuator",
+    "description": "An actuator is temporarily malfunctioning from exposure to low temperatures.  It should quickly return to normal, but additional damage may cause serious malfunctions.",
+    "weight": 50,
+    "damage_types": [ "cold" ],
+    "wound_progression": [ { "id": "bionic_wound_actuator", "chance": 100 } ],
+    "damage_required": [ 1, 10 ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "190 seconds", "470 seconds" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "One of your actuators is no longer frozen up."
+      }
+    ],
+    "limb_scores": [ { "score": "reaction", "value": 0.02 } ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
   {
@@ -42,13 +329,11 @@
     "type": "wound",
     "name": "shorted integrated circuit",
     "description": "A circuit board has been damaged.  Your system can compensate, but it slows your reaction time.  You might be able to replace the broken parts, before it gets worse.",
-    "weight": 5,
-    "limit": 4,
+    "weight": 50,
     "damage_types": [ "cut", "bash", "stab", "bullet", "acid", "electric", "heat", "pure" ],
-    "wound_progression": [ { "id": "bionic_wound_circuit_bad", "chance": 10 } ],
+    "wound_progression": [ { "id": "bionic_wound_circuit_bad", "chance": 100 } ],
     "damage_required": [ 10, 9999 ],
     "limb_scores": [ { "score": "reaction", "value": 0.05 } ],
-    "blacklist_body_part_types": [ "sensor" ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
   {
@@ -56,12 +341,10 @@
     "type": "wound",
     "name": "fried integrated circuit",
     "description": "An entire integrated circuit is destroyed.  Your system can compensate somewhat, but it slows your reaction time.  It will need to be replaced with an appropriate part - it is beyond repair.",
-    "weight": 5,
-    "limit": 4,
+    "weight": 50,
     "damage_types": [ "cut", "bash", "stab", "bullet", "acid", "electric", "heat", "pure" ],
     "damage_required": [ 25, 9999 ],
     "limb_scores": [ { "score": "reaction", "value": 0.1 } ],
-    "blacklist_body_part_types": [ "sensor" ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
   {
@@ -69,11 +352,10 @@
     "type": "wound",
     "name": "damaged actuator",
     "description": "An actuator has been damaged, negatively affecting control of your limb.  You may be able to solder something back together.",
-    "weight": 5,
-    "limit": 4,
+    "weight": 50,
     "damage_types": [ "cut", "bash", "stab", "bullet", "acid", "electric", "heat", "pure" ],
     "damage_required": [ 10, 9999 ],
-    "wound_progression": [ { "id": "bionic_wound_actuator_bad", "chance": 10 } ],
+    "wound_progression": [ { "id": "bionic_wound_actuator_bad", "chance": 100 } ],
     "limb_scores": [
       { "score": "manip", "value": 0.05 },
       { "score": "lift", "value": 0.05 },
@@ -83,7 +365,6 @@
       { "score": "crawl", "value": 0.05 },
       { "score": "move_speed", "value": 0.05 }
     ],
-    "blacklist_body_part_types": [ "sensor" ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
   {
@@ -91,8 +372,7 @@
     "type": "wound",
     "name": "broken actuator",
     "description": "An actuator has been completely broken, negatively affecting control of your limb.  It will need to be replaced - it is beyond repair.",
-    "weight": 5,
-    "limit": 4,
+    "weight": 50,
     "damage_types": [ "cut", "bash", "stab", "bullet", "acid", "electric", "heat", "pure" ],
     "damage_required": [ 25, 9999 ],
     "limb_scores": [
@@ -104,7 +384,6 @@
       { "score": "crawl", "value": 0.1 },
       { "score": "move_speed", "value": 0.1 }
     ],
-    "blacklist_body_part_types": [ "sensor" ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
   {
@@ -112,13 +391,11 @@
     "type": "wound",
     "name": "malfunctioning sensor circuit",
     "description": "One of the circuits around an internal sensory system is damaged, reducing your proprioceptive abilities.  You might be able to repair it.",
-    "weight": 5,
-    "limit": 4,
+    "weight": 50,
     "damage_types": [ "cut", "bash", "stab", "bullet", "acid", "electric", "heat", "pure" ],
-    "wound_progression": [ { "id": "bionic_wound_sensor_bad", "chance": 10 } ],
+    "wound_progression": [ { "id": "bionic_wound_sensor_bad", "chance": 100 } ],
     "damage_required": [ 10, 9999 ],
     "limb_scores": [ { "score": "balance", "value": 0.05 }, { "score": "footing", "value": 0.05 } ],
-    "blacklist_body_part_types": [ "sensor" ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
   {
@@ -126,12 +403,10 @@
     "type": "wound",
     "name": "ruined sensor",
     "description": "One of your internal sensors is destroyed, reducing your proprioceptive abilities.  It needs replacing - it is beyond repair.",
-    "weight": 5,
-    "limit": 4,
+    "weight": 50,
     "damage_types": [ "cut", "bash", "stab", "bullet", "acid", "electric", "heat", "pure" ],
     "damage_required": [ 25, 9999 ],
     "limb_scores": [ { "score": "balance", "value": 0.1 }, { "score": "footing", "value": 0.1 } ],
-    "blacklist_body_part_types": [ "sensor" ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
   {
@@ -139,11 +414,10 @@
     "type": "wound",
     "name": { "str_sp": "damaged wires" },
     "description": "Some of your internal wiring is destroyed.  You could probably solder them back together.",
-    "weight": 10,
-    "limit": 4,
+    "weight": 100,
     "damage_types": [ "cut", "bash", "stab", "bullet", "acid", "electric", "heat", "pure" ],
     "damage_required": [ 10, 9999 ],
-    "wound_progression": [ { "id": "bionic_wound_wire_bad", "chance": 10 } ],
+    "wound_progression": [ { "id": "bionic_wound_wire_bad", "chance": 100 } ],
     "limb_scores": [
       { "score": "manip", "value": 0.05 },
       { "score": "lift", "value": 0.05 },
@@ -157,7 +431,6 @@
       { "score": "swim", "value": 0.05 },
       { "score": "crawl", "value": 0.05 }
     ],
-    "blacklist_body_part_types": [ "sensor" ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
   {
@@ -165,8 +438,7 @@
     "type": "wound",
     "name": { "str_sp": "destroyed wires" },
     "description": "Some of your internal wiring is completely destroyed.  The entire harness, including the circuit boards it connects to, needs replacing - it is beyond repair.",
-    "weight": 10,
-    "limit": 4,
+    "weight": 100,
     "damage_types": [ "cut", "bash", "stab", "bullet", "acid", "electric", "heat", "pure" ],
     "damage_required": [ 25, 9999 ],
     "limb_scores": [
@@ -182,19 +454,17 @@
       { "score": "swim", "value": 0.1 },
       { "score": "crawl", "value": 0.1 }
     ],
-    "blacklist_body_part_types": [ "sensor" ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
   {
     "id": "bionic_wound_hydraulics",
     "type": "wound",
     "name": { "str_sp": "depressurized hydraulics" },
-    "description": "Your internal hydraulics have been compromised, severely reducing your ability to move and manipulate objects.  You'll need to replace the fluid and some tubing.",
-    "weight": 1,
-    "limit": 1,
+    "description": "Some internal hydraulics have been compromised, severely reducing your ability to move and manipulate objects.  You'll need to replace the fluid and some tubing.",
+    "weight": 50,
     "damage_types": [ "cut", "bash", "stab", "bullet", "acid", "electric", "heat", "cold", "pure" ],
     "damage_required": [ 10, 9999 ],
-    "wound_progression": [ { "id": "bionic_wound_hydraulics_bad", "chance": 10 } ],
+    "wound_progression": [ { "id": "bionic_wound_hydraulics_bad", "chance": 100 } ],
     "limb_scores": [
       { "score": "manip", "value": 0.2 },
       { "score": "lift", "value": 0.2 },
@@ -214,11 +484,11 @@
     "id": "bionic_wound_hydraulics_bad",
     "type": "wound",
     "name": { "str_sp": "obliterated hydraulics" },
-    "description": "Your internal hydraulics have been completely obliterated, severely reducing your ability to move and manipulate objects.  You'll need to replace the entire system - it is beyond repair.",
-    "weight": 1,
-    "limit": 1,
+    "description": "Some internal hydraulics have been completely obliterated, severely reducing your ability to move and manipulate objects.  You'll need to replace the entire system - it is beyond repair.",
+    "weight": 50,
     "damage_types": [ "cut", "bash", "stab", "bullet", "acid", "electric", "heat", "cold", "pure" ],
     "damage_required": [ 25, 9999 ],
+    "severity": "MAJOR",
     "limb_scores": [
       { "score": "manip", "value": 0.4 },
       { "score": "lift", "value": 0.4 },
@@ -233,5 +503,82 @@
     ],
     "blacklist_body_part_types": [ "sensor" ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
+  },
+  {
+    "id": "bionic_wound_broken_base_frame",
+    "type": "wound",
+    "name": { "str_sp": "broken bionic frame" },
+    "description": "A piece of this part's base frame has been completely broken, almost completely disabling it.  The repairs required are significant, and you don't think you could do it yourself.",
+    "weight": 50,
+    "damage_types": [ "cut", "stab", "bash", "bullet", "pure" ],
+    "damage_required": [ 25, 9999 ],
+    "severity": "CRITICAL",
+    "limb_scores": [
+      { "score": "manip", "mod": 1 },
+      { "score": "block", "mod": 1 },
+      { "score": "grip", "mod": 1 },
+      { "score": "lift", "mod": 1 },
+      { "score": "swim", "mod": 1 },
+      { "score": "crawl", "mod": 0.9 },
+      { "score": "balance", "mod": 0.9 },
+      { "score": "footing", "mod": 0.9 },
+      { "score": "move_speed", "mod": 0.95 },
+      { "score": "consume_liquid", "mod": 0.5 },
+      { "score": "consume_solid", "mod": 0.5 },
+      { "score": "breathing", "mod": 0.5 },
+      { "score": "vision", "mod": 0.5 },
+      { "score": "night_vis", "mod": 0.5 },
+      { "score": "reaction", "mod": 0.5 }
+    ],
+    "whitelist_bp_with_flag": [ "BIONIC_LIMB" ]
+  },
+  {
+    "id": "partial_bionic_wound_broken_cyberframe",
+    "type": "wound",
+    "name": { "str_sp": "mangled cyberframe" },
+    "description": "A piece of armored plating and part of your core cyberframe has sustained significant damage.<color_light_red>  Your last bits of internal shielding remain intact, but, depending upon the state of your other plating, a significant or well-placed hit could breach your biological core, quickly leading to</color><color_red> your death.</color>",
+    "weight": 1,
+    "damage_required": [ 10, 9999 ],
+    "damage_types": [ "cut", "bash", "stab", "bullet", "pure" ],
+    "wound_progression": [ { "id": "partial_bionic_wound_core_breach", "chance": 100 } ],
+    "severity": "CRITICAL",
+    "limb_scores": [
+      { "score": "balance", "mod": 0.9 },
+      { "score": "consume_liquid", "mod": 0.9 },
+      { "score": "consume_solid", "mod": 0.9 },
+      { "score": "breathing", "mod": 0.9 },
+      { "score": "vision", "mod": 0.9 },
+      { "score": "night_vis", "mod": 0.9 },
+      { "score": "reaction", "mod": 0.9 }
+    ],
+    "armor_penalty": { "bash": 10, "cut": 10, "bullet": 8, "stab": 10, "cold": 10, "heat": 10 },
+    "whitelist_body_part_types": [ "head", "torso", "sensor" ],
+    "whitelist_bp_with_flag": [ "PARTIAL_BIONIC_LIMB" ]
+  },
+  {
+    "id": "partial_bionic_wound_core_breach",
+    "type": "wound",
+    "name": { "str_sp": "cyberframe breach!" },
+    "description": "Part of your core cyberframe has sustained critical damage.  What remains of your biological self is now spilling out into the world.<color_red>  Death approaches.</color>",
+    "weight": 0,
+    "severity": "CRITICAL",
+    "mod_values": [
+      { "type": "BLEED", "rate": "1 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -100 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -100 }
+    ],
+    "limb_scores": [
+      { "score": "balance", "mod": 1 },
+      { "score": "consume_liquid", "mod": 1 },
+      { "score": "consume_solid", "mod": 1 },
+      { "score": "breathing", "mod": 1 },
+      { "score": "vision", "mod": 1 },
+      { "score": "night_vis", "mod": 1 },
+      { "score": "reaction", "mod": 1 }
+    ],
+    "periodic_message": { "message": "Your insides are spilling out of your breached %s!", "rate": "5 seconds" },
+    "armor_penalty": { "bash": 30, "cut": 30, "bullet": 25, "stab": 30, "cold": 30, "heat": 30 },
+    "whitelist_body_part_types": [ "head", "torso", "sensor" ],
+    "whitelist_bp_with_flag": [ "PARTIAL_BIONIC_LIMB" ]
   }
 ]

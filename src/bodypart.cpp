@@ -1172,7 +1172,7 @@ void bodypart::add_wound( const wound &wd )
     wounds.emplace_back( wd );
 }
 
-void bodypart::add_wound( const wound_type_id wd, const Character &who, int damage )
+void bodypart::add_wound( const wound_type_id wd, const Character &who, float damage )
 {
     wounds.emplace_back( wd, &who, id, damage );
 }
@@ -1231,7 +1231,7 @@ bool bodypart::has_fixable_wound() const
 wound *bodypart::get_wound( const wound_type_id wd_id )
 {
     // picks the first one; maybe not desired?
-    auto it = std::find_if( wounds.begin(), wounds.end(), [wd_id]( wound wd ) {
+    auto it = std::find_if( wounds.begin(), wounds.end(), [wd_id]( const wound & wd ) {
         return wd.type == wd_id;
     } );
 
@@ -1242,7 +1242,7 @@ wound *bodypart::get_wound( const wound_type_id wd_id )
     return &*it;
 }
 
-void bodypart::remove_wound( const wound wd )
+void bodypart::remove_wound( const wound &wd )
 {
     const auto it = std::find( wounds.begin(), wounds.end(), wd );
     if( it != wounds.end() ) {
@@ -1274,31 +1274,45 @@ void bodypart::remove_all_wounds_of_type( const wound_type_id wd )
 
 void bodypart::update_wounds( const Character &who, time_duration time_passed )
 {
-    std::vector<wound> new_wounds;
-    new_wounds.reserve( wounds.size() );
+    advance_wounds( who, to_seconds<float>( time_passed ),
+                    wound_timer_filter{}, std::nullopt, /*is_passive=*/true );
+}
 
-    for( std::vector<wound>::iterator it = wounds.begin(); it != wounds.end(); ) {
-        const wound_update_ret ret = it->update_wound( &who, time_passed );
+float bodypart::advance_wounds( const Character &who, const float dt_seconds,
+                                const wound_timer_filter &filter,
+                                const std::optional<size_t> wound_idx,
+                                const bool is_passive )
+{
+    if( wounds.empty() || ( wound_idx.has_value() && *wound_idx >= wounds.size() ) ) {
+        return 0.f;
+    }
 
-        switch( ret ) {
-            case wound_update_ret::ADVANCE:
-                // todo: carry over the time difference into a new wound, when time_passed will vary
-                who.add_msg_if_player(
-                    m_bad, string_format( it->type->get_progress_timer_message(), body_part_name( id ) ) );
-                new_wounds.emplace_back( it->wound_progress_timer.value().first, &who, id, it->get_hp_damage() );
-                it = wounds.erase( it );
-                break;
-            case wound_update_ret::REMOVE:
-                it = wounds.erase( it );
-                break;
-            default:
-                ++it;
+    const size_t first = wound_idx.value_or( 0 );
+    const size_t last = wound_idx.has_value() ? *wound_idx + 1 : wounds.size();
+
+    float total_used = 0.f;
+    std::vector<wound> to_add;
+
+    for( size_t i = last; i > first; ) {
+        --i;
+        const wound_advance_result res = wounds[i].advance_timers( &who, dt_seconds, filter, is_passive );
+        total_used += res.seconds_used;
+
+        if( res.update.progress_to_wound.has_value() ) {
+            to_add.emplace_back( *res.update.progress_to_wound, &who, id, wounds[i].get_hp_damage() );
+        }
+        if( !res.update.message.empty() ) {
+            who.add_msg_if_player( string_format( res.update.message, body_part_name( id ) ) );
+        }
+        if( res.update.delete_wound ) {
+            wounds.erase( wounds.begin() + i );
         }
     }
 
-    for( const wound &new_wd : new_wounds ) {
-        add_wound( new_wd );
+    for( const wound &new_wound : to_add ) {
+        add_wound( new_wound );
     }
+    return total_used;
 }
 
 bool bodypart::is_within_wound_limit_for_bp( wound_type_id wound_id ) const
@@ -1309,7 +1323,7 @@ bool bodypart::is_within_wound_limit_for_bp( wound_type_id wound_id ) const
 
     const std::vector present_wounds = get_wounds();
     const int amount = std::count_if( present_wounds.begin(),
-    present_wounds.end(), [wound_id]( wound wd ) {
+    present_wounds.end(), [wound_id]( const wound & wd ) {
         return wd.type == wound_id;
     } );
 

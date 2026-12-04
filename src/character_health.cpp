@@ -1196,11 +1196,12 @@ void Character::regen( int rate_multiplier )
         if( healing_apply > 0 ) {
             for( const bodypart_id &healed_part : get_all_body_parts() ) {
                 int hp_max = get_part_hp_max( healed_part );
+                float wound_dmg = 0.f;
 
                 for( const wound &wd : get_part( healed_part )->get_wounds() ) {
-                    hp_max -= wd.get_hp_damage();
+                    wound_dmg += wd.get_hp_damage();
                 }
-
+                hp_max -= static_cast<int>( std::lround( wound_dmg ) );
                 int part_healing = std::min( healing_apply, hp_max - get_part_hp_cur( healed_part ) );;
                 if( part_healing > 0 ) {
                     mod_part_healed_total( healed_part, part_healing );
@@ -1224,9 +1225,11 @@ void Character::regen( int rate_multiplier )
         float healing = healing_rate_medicine( rest, bp ) * to_turns<int>( 5_minutes );
 
         int hp_max = get_part_hp_max( bp );
+        float wound_dmg = 0.f;
         for( const wound &wd : get_part( bp )->get_wounds() ) {
-            hp_max -= wd.get_hp_damage();
+            wound_dmg += wd.get_hp_damage();
         }
+        hp_max -= static_cast<int>( std::lround( wound_dmg ) );
         int healing_apply = static_cast<int>( std::min( roll_remainder( healing ),
                                               hp_max - get_part_hp_cur( bp ) ) );
         mod_part_healed_total( bp, healing_apply );
@@ -2601,7 +2604,7 @@ void Character::apply_wound( bodypart_id bp, wound_type_id wd, dealt_damage_inst
     morale->on_stat_change( "perceived_pain", get_perceived_pain() );
 }
 
-void Character::apply_wound( bodypart_id bp, wound wd, dealt_damage_instance &ddi )
+void Character::apply_wound( bodypart_id bp, const wound &wd, dealt_damage_instance &ddi )
 {
     bodypart &body_bp = body.at( bp.id() );
     body_bp.add_or_worsen_wound( wd, this, ddi );

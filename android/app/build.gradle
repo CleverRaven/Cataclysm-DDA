@@ -213,6 +213,19 @@ task makeLocalization(type: Exec) {
     commandLine args
 }
 
+// The SDL_GPU renderer needs data/shaders/*.spv at runtime; without them it
+// falls back to CPU rendering and smooth lighting is unavailable. The release
+// workflow ships them precompiled, but a plain `gradlew assembleRelease` had
+// nothing to produce them, so generate the SPIR-V (Vulkan) set here.
+task compileShaders(type: Exec) {
+    description 'Compile data/shaders/*.frag/.vert to SPIR-V for the SDL_GPU renderer.'
+    def python = OperatingSystem.current() == OperatingSystem.WINDOWS ? 'python' : 'python3'
+    workingDir projectRoot
+    commandLine python, 'tools/build_shaders.py',
+                '--formats', 'spv',
+                '--stamp', 'data/shaders/build-spv.stamp'
+}
+
 task generateVersionHeader() {
     // this taks imitates `make version` while respecting version_header_path
     if (override_version.isEmpty()) {
@@ -278,6 +291,7 @@ task createWindowsJunctionLinks() {
 def assetFileListDir = "$buildDir/generated/assetFileList"
 task generateAssetFileList {
     dependsOn makeLocalization
+    dependsOn compileShaders
     dependsOn createWindowsJunctionLinks
     def listFile = file("$assetFileListDir/android/asset_files.txt")
     outputs.file listFile
@@ -311,6 +325,7 @@ task generateAssetFileList {
 
 preBuild.dependsOn fetchSdl3Aars
 preBuild.dependsOn makeLocalization
+preBuild.dependsOn compileShaders
 preBuild.dependsOn generateVersionHeader
 preBuild.dependsOn createWindowsJunctionLinks
 preBuild.dependsOn generateAssetFileList

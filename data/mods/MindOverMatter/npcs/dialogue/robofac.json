@@ -1,0 +1,27 @@
+[
+  {
+    "id": "MISSION_ROBOFAC_INTERCOM_3_ADVICE_DANGERS_MOM_PREMONITION",
+    "type": "talk_topic",
+    "dynamic_line": "&The voice on the intercom begin speaking but you lose track of it almost immediately as your senses are overwhelmed by an almost palpable feeling of threat.  Every nerve is screaming at you that you are in terrible danger until you can separate your psychic senses from your mundane senses and return your attention to the voice, but by that point it has stopped speaking.  All you heard was \"unable to approach\", \"toxic compounds\", and \"other dangers\".",
+    "responses": [
+      {
+        "text": "I'm sorry, could you repeat that?",
+        "topic": "MISSION_ROBOFAC_INTERCOM_3_ADVICE_DANGERS_MOM_PREMONITION_Followup"
+      }
+    ]
+  },
+  {
+    "id": "MISSION_ROBOFAC_INTERCOM_3_ADVICE_DANGERS_MOM_PREMONITION_Followup",
+    "type": "talk_topic",
+    "dynamic_line": "&There is a pause and you hear papers shuffling and someone clearing their throat.  \"As I said, our drones are unable to approach the structure too closely, as a large amount of interference prevents surveillance, but long-distance measurements reveal a high concentration of toxic compounds in the air, as well as densely-clustered heat signatures.  We expect a high concentration of undead, and other dangers are likely.",
+    "responses": [
+      { "text": "Right, right.  You said toxic compounds?", "topic": "MISSION_ROBOFAC_INTERCOM_3_ADVICE_DANGERS_Toxins" },
+      { "text": "Tell me about these heat signatures.", "topic": "MISSION_ROBOFAC_INTERCOM_3_ADVICE_DANGERS_Heat" },
+      {
+        "text": "I really want to know about those \"Other dangers\".  Do you have anything more substantial?",
+        "topic": "MISSION_ROBOFAC_INTERCOM_3_ADVICE_DANGERS_Other"
+      },
+      { "text": "Back to the contract itself…", "topic": "MISSION_ROBOFAC_INTERCOM_3_OFFER_AnythingElse" }
+    ]
+  }
+]

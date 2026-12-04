@@ -1,0 +1,21 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_CONDITION_MOM_TELEPORT_IMMUNITY",
+    "condition": { "and": [ { "not": { "u_has_flag": "TELESTOP" } }, { "not": { "u_has_flag": "TELEPORT_IMMUNE" } } ] },
+    "effect": [  ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_CONDITION_MOM_PREMONITION_COLLAPSED_TOWER",
+    "condition": { "u_has_effect": "effect_clair_premonition" },
+    "effect": [  ]
+  },
+  {
+    "//": "These EoCs are all overridden in mods",
+    "type": "effect_on_condition",
+    "id": "EOC_CONDITION_MOM_NO_PREMONITION_OR_VANILLA_COLLAPSED_TOWER",
+    "condition": { "not": { "u_has_effect": "effect_clair_premonition" } },
+    "effect": [  ]
+  }
+]
