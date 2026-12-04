@@ -83,6 +83,17 @@
     "flags": [ "MAN_MADE", "CLASSIC" ]
   },
   {
+    "id": "mx_crownedones",
+    "type": "map_extra",
+    "name": { "str": "Crowned One Pack" },
+    "description": "A pack of crowned ones is here.",
+    "generator": { "generator_method": "update_mapgen", "generator_id": "mx_crownedones" },
+    "min_max_zlevel": [ 0, 0 ],
+    "sym": "?",
+    "color": "blue",
+    "autonote_visibility": "same_tile"
+  },
+  {
     "id": "mx_mayhem",
     "type": "map_extra",
     "name": { "str": "Road Mayhem" },
