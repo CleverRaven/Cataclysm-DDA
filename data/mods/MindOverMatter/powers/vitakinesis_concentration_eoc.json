@@ -222,7 +222,7 @@
       {
         "u_mod_wounds": {
           "math": [
-            "900 + min( ( ( (u_spell_level('vita_concentrated_healing') + u_spell_level('vita_concentrated_healing_knack') ) * rng(90,240) ) * psionic_power_modifiers()), 3600) "
+            "1800 + min( ( ( (u_spell_level('vita_concentrated_healing') + u_spell_level('vita_concentrated_healing_knack') ) * rng(120,480) ) * psionic_power_modifiers()), 3600) "
           ]
         },
         "max_targets": {
