@@ -75,7 +75,7 @@
         [ "tourniquet_lower", -1 ],
         [ "tourniquet_lower_XL", -1 ],
         [ "tourniquet_lower_XS", -1 ],
-        [ "gauze", -1 ],
+        [ "medical_gauze", -1 ],
         [ "emergency_bandage", -1 ]
       ]
     ]
@@ -110,7 +110,7 @@
         [ "tourniquet_lower", -1 ],
         [ "tourniquet_lower_XL", -1 ],
         [ "tourniquet_lower_XS", -1 ],
-        [ "gauze", -1 ],
+        [ "medical_gauze", -1 ],
         [ "emergency_bandage", -1 ]
       ]
     ]
