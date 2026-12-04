@@ -170,7 +170,8 @@ void veh_interact::assign_activity( map &here )
     if( sel_cmd == VEHICLE_SHAPE ) {
         if( !parts_here.empty() ) {
             const vpart_reference part_here( *veh, parts_here[0] );
-            const vpart_reference displayed_part( *veh, veh->part_displayed_at( part_here.mount_pos() ) );
+            const vpart_reference displayed_part( *veh, veh->part_displayed_at( part_here.mount_pos(),
+                                                  false ) );
             player_character.set_moves( 0 );
             player_character.assign_activity( veh_shape( here, *veh ).start( displayed_part.pos_bub( here ) ) );
         }
@@ -2179,7 +2180,7 @@ std::pair<bool, std::string> veh_interact::calc_lift_requirements( map &here, co
 int veh_interact::part_at( const point_rel_ms &d )
 {
     const point_rel_ms vd{ -cursor_vp_mount + d.rotate( 1 ) };
-    return veh->part_displayed_at( vd );
+    return veh->part_displayed_at( vd, false );
 }
 
 /**

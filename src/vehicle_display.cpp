@@ -63,13 +63,32 @@ std::string vpart_display::get_tileset_id() const
 vpart_display vehicle::get_display_of_tile( const point_rel_ms &dp, bool rotate, bool include_fake,
         bool below_roof, bool roof ) const
 {
-    const int part_idx = part_displayed_at( dp, include_fake, below_roof, roof );
+    const int part_idx = part_displayed_at( dp, false, include_fake, below_roof, roof );
     if( part_idx == -1 ) {
         debugmsg( "no display part at mount (%d, %d)", dp.x(), dp.y() );
         return {};
     }
 
     const vehicle_part &vp = part( part_idx );
+    return get_display_of_part( vp, dp, rotate );
+}
+
+std::optional<vpart_display> vehicle::get_secondary_display_of_tile( const point_rel_ms &dp,
+        bool rotate, bool include_fake, bool below_roof, bool roof ) const
+{
+    const int part_idx = part_displayed_at( dp, true, include_fake, below_roof, roof );
+    if( part_idx == -1 ) {
+        return std::nullopt;
+    }
+
+    const vehicle_part &vp = part( part_idx );
+    return get_display_of_part( vp, dp, rotate );
+}
+
+
+vpart_display vehicle::get_display_of_part( const vehicle_part &vp, const point_rel_ms &dp,
+        bool rotate ) const
+{
     if( vp.hidden ) {
         return {};
     }
@@ -202,7 +221,7 @@ int vehicle::print_part_list( const catacurses::window &win, int y1,
         if( armor ) {
             left_sym = "(";
             right_sym = ")";
-        } else if( vpi.location == vpart_location_structure ) {
+        } else if( vpi.is_structure() ) {
             left_sym = "[";
             right_sym = "]";
         } else {
