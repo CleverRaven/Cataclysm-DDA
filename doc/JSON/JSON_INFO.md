@@ -1110,7 +1110,6 @@ reference at least one body part or sub body part.
   "limb_scores": [ [ "manip", 0.1, 0.2 ], [ "lift", 0.5 ], [ "block", 1.0 ], [ "swim", 0.1 ] ],
   "armor": { "electric": 2, "stab": 1 },
   "side": "left",
-  "legacy_id": "ARM_L",
   "hot_morale_mod": 0.5,
   "cold_morale_mod": 0.5,
   "fire_warmth_bonus": 600,
