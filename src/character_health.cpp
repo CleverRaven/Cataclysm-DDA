@@ -2647,8 +2647,12 @@ void Character::update_wounds( time_duration time_passed )
 
                                 int final_amt = mod_val.amount;
                                 if( wd.type->is_bleeding_wound() ) {
-                                    final_amt = roll_remainder( enchantment_cache->modify_value( enchant_vals::mod::BLEEDING_RATE,
-                                                                mod_val.amount ) );
+                                    if( has_tourniquet_applied( bp_id ) ) {
+                                        final_amt = 0.f;
+                                    } else {
+                                        final_amt = roll_remainder( enchantment_cache->modify_value( enchant_vals::mod::BLEEDING_RATE,
+                                                                    final_amt ) );
+                                    }
                                 }
 
                                 vitamin_mod( vit, final_amt );

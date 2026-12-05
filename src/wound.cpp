@@ -630,7 +630,7 @@ bool wound_type::can_be_applied( const Character *who, const bp_wounds &pt_wd,
                                  const bodypart_id &bp, const dealt_damage_instance &d ) const
 {
 
-    if( x_in_y( 1.0f - get_option<float>( "WOUND_CHANCE" ), 1.0f ) ) {
+    if( get_option<bool>( "DISABLE_WOUNDS" ) ) {
         return false;
     }
 

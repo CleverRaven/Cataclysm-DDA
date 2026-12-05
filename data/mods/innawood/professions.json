@@ -92,7 +92,7 @@
           { "item": "footrags_leather" },
           { "item": "grass_keffiyeh" },
           { "item": "primitive_knife" },
-          { "item": "tourniquet_upper" },
+          { "item": "tourniquet" },
           { "item": "arm_splint" },
           { "item": "bandages_birchbark_adv", "count": 10 },
           { "item": "cattail_jelly", "charges": 7, "container-item": "bowl_clay" }

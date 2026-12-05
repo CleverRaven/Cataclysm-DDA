@@ -346,6 +346,7 @@ void scalar_slider_table( const char *id, const std::vector<slider_row> &rows,
 void render_char_stats( Character &ch );
 void render_char_vitals( Character &ch );
 void render_char_metabolism( Character &ch );
+void render_char_vitamins( Character &ch );
 void render_char_skills( Character &ch, character_edit_state &st );
 void render_char_proficiencies( Character &ch, character_edit_state &st );
 

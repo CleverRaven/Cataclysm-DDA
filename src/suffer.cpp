@@ -1581,14 +1581,20 @@ void suffer::without_sleep( Character &you, const int sleep_deprivation )
 
 void suffer::from_tourniquet( Character &you )
 {
+    if( !one_turn_in( 30_seconds ) ) {
+        return;
+    }
+
     // shortcut for the most common scenario.
     if( !you.worn_with_flag( flag_TOURNIQUET ) ) {
         return;
     }
+
     for( const bodypart_id &bp : you.get_all_body_parts( get_body_part_flags::only_main ) ) {
-        if( you.worn_with_flag( flag_TOURNIQUET, bp ) && one_turn_in( 30_seconds ) ) {
-            you.mod_pain( 1 );
-            you.apply_damage( nullptr, bp, 1, true );
+
+        if( you.has_tourniquet_worn( bp.id() ) ) {
+            you.mod_pain( 1, bp );
+            // todo: reduce limb score of bodypart over time
             you.add_msg_player_or_npc( m_bad, _( "Your tourniquet hurts you." ),
                                        _( "<npcname> is hurting from the tourniquet." ) );
         }

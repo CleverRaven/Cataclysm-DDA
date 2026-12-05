@@ -391,6 +391,8 @@ struct body_part_type {
                 &covered );
 
         std::vector<bodypart_str_id> get_all_combined_similar_bodyparts() const;
+        bool can_bleed() const;
+        bool support_using_tourniquet() const;
 };
 
 struct layer_details {
