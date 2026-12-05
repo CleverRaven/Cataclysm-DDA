@@ -4434,8 +4434,6 @@ Fields can exist on top of terrain/furniture, and support different intensity le
     "type": "field_type", // this is a field type
     "id": "fd_gum_web", // id of the field
     "immune_mtypes": [ "mon_spider_gum" ], // list of monster immune to this field
-    "legacy_enum_id": -1, // Not used anymore, default -1
-    "legacy_make_rubble": true, // Transform terrain into rubble, was used when rubble was a field, not used now
     "priority": 4, // Fields with higher priority are drawn above another - smoke is drawn above the acid pool, not vice versa
     "intensity_levels":  // The below fields are all tied to the specific intensity unless they got defined in the lower-level one
     [
