@@ -531,6 +531,6 @@
       "//": "4 hours"
     },
     "price_postapoc": "5 USD",
-    "melee_damage": { "bash": 6 }
+    "melee_damage": { "bash": 4 }
   }
 ]
