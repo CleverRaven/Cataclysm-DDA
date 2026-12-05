@@ -408,7 +408,6 @@
     "description": "A stout wooden pole tipped with a hand-forged tempered steel spearhead.  Masterfully tempered and quenched, the bluish steel coalesces in a needle-fine point.  The shaft has been lined with a spiraling leather riser, improving control during deadly thrusts.  The king of all weapons.",
     "proportional": { "price": 1.2, "price_postapoc": 1.2 },
     "replace_materials": { "mc_steel": "qt_steel" },
-    "extend": { "material": [ "leather" ] },
     "relative": { "melee_damage": { "stab": 5 } }
   },
   {
