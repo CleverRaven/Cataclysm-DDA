@@ -39,6 +39,7 @@
       { "trait": "MYOPIC" },
       { "trait": "MARLOSS" },
       { "trait": "MYCUS_FRIEND" },
+      { "group": "Hair_Brown" },
       { "group": "Appearance_Irish" }
     ],
     "skills": [ { "skill": "speech", "bonus": { "rng": [ 0, 3 ] } }, { "skill": "cooking", "bonus": { "rng": [ 0, 3 ] } } ]
@@ -193,7 +194,7 @@
       "yes": "&Before you can back out, he jams the entire Marloss fruit into your mouth, forcing you to swallow it.",
       "no": "&Before you can back out, he jams the entire Marloss fruit into your mouth, grabbing your jaw to make sure it goes down."
     },
-    "responses": [ { "text": "Yeah, thanks….", "topic": "TALK_MARLOSS_EVAN_TARIUS_MARLOSS_1a" } ]
+    "responses": [ { "text": "Yeah, thanks….", "topic": "TALK_DONE" } ]
   },
   {
     "//": "Expand on this later.",
