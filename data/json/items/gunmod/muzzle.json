@@ -172,11 +172,11 @@
     "//": "weight is accounted for in gun item",
     "integral_weight": "0 g",
     "integral_longest_side": "0 mm",
-    "loudness_modifier": -32,
     "range_modifier": -1,
+    "loudness_multiplier": 0.7,
     "dispersion_modifier": 0,
     "location": "barrel",
-    "flags": [ "IRREMOVABLE" ]
+    "flags": [ "IRREMOVABLE", "CONSUMABLE" ]
   },
   {
     "id": "suppressor_compact",
