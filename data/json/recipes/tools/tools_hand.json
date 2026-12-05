@@ -338,7 +338,7 @@
       { "proficiency": "prof_blacksmithing" },
       { "proficiency": "prof_toolsmithing" }
     ],
-    "components": [ [ [ "2x4", 1 ], [ "stick", 1 ] ] ]
+    "components": [ [ [ "short_handle", 1 ] ] ]
   },
   {
     "type": "recipe",
@@ -360,7 +360,7 @@
     ],
     "tools": [ [ [ "crucible", -1 ], [ "crucible_clay", -1 ] ], [ [ "casting_mold_small", -1 ] ] ],
     "qualities": [ { "id": "ANVIL", "level": 2 }, { "id": "HAMMER", "level": 2 } ],
-    "components": [ [ [ "2x4", 1 ], [ "stick", 1 ] ], [ [ "scrap_bronze", 2 ] ] ]
+    "components": [ [ [ "short_handle", 1 ] ], [ [ "scrap_bronze", 2 ] ] ]
   },
   {
     "result": "bronze_axe",
@@ -385,7 +385,7 @@
     "components": [
       [ [ "leather", 1 ], [ "fur", 1 ], [ "cordage_short", 2, "LIST" ] ],
       [ [ "scrap_bronze", 10 ] ],
-      [ [ "stick", 1 ], [ "2x4", 1 ] ]
+      [ [ "long_handle", 1 ] ]
     ]
   },
   {
@@ -430,7 +430,7 @@
     ],
     "tools": [ [ [ "casting_mold", -1 ] ] ],
     "qualities": [ { "id": "ANVIL", "level": 2 }, { "id": "HAMMER", "level": 2 } ],
-    "components": [ [ [ "scrap_bronze", 20 ] ], [ [ "stick", 1 ], [ "2x4", 1 ] ] ]
+    "components": [ [ [ "scrap_bronze", 20 ] ], [ [ "short_handle", 1 ] ] ]
   },
   {
     "type": "recipe",
@@ -839,7 +839,7 @@
     ],
     "book_learn": [ [ "textbook_fabrication", 4 ] ],
     "qualities": [ { "id": "GRIND", "level": 2 } ],
-    "components": [ [ [ "2x4", 1 ], [ "stick", 1 ] ] ]
+    "components": [ [ [ "long_handle", 1 ] ] ]
   },
   {
     "type": "recipe",
@@ -858,7 +858,7 @@
       { "proficiency": "prof_blacksmithing" },
       { "proficiency": "prof_toolsmithing" }
     ],
-    "components": [ [ [ "2x4", 2 ], [ "stick", 4 ] ] ]
+    "components": [ [ [ "short_handle", 2 ] ] ]
   },
   {
     "type": "recipe",
@@ -878,7 +878,7 @@
       { "proficiency": "prof_toolsmithing" }
     ],
     "qualities": [ { "id": "CUT", "level": 2 } ],
-    "components": [ [ [ "2x4", 2 ] ] ]
+    "components": [ [ [ "short_handle", 2 ] ] ]
   },
   {
     "type": "recipe",
@@ -898,7 +898,7 @@
       { "proficiency": "prof_blacksmithing" },
       { "proficiency": "prof_toolsmithing" }
     ],
-    "components": [ [ [ "2x4", 1 ] ] ]
+    "components": [ [ [ "long_handle", 1 ] ] ]
   },
   {
     "type": "recipe",
@@ -914,7 +914,7 @@
     "byproducts": [ [ "splinter", 4 ] ],
     "qualities": [ { "id": "CUT", "level": 2 }, { "id": "FILE", "level": 1 } ],
     "proficiencies": [ { "proficiency": "prof_carving" } ],
-    "components": [ [ [ "2x4", 1 ] ], [ [ "hammer_sledge_short", 1 ] ] ]
+    "components": [ [ [ "long_handle", 1 ] ], [ [ "hammer_sledge_short", 1 ] ] ]
   },
   {
     "type": "recipe",
@@ -934,7 +934,7 @@
       { "proficiency": "prof_blacksmithing" },
       { "proficiency": "prof_toolsmithing" }
     ],
-    "components": [ [ [ "2x4", 1 ] ] ]
+    "components": [ [ [ "long_handle", 1 ] ] ]
   },
   {
     "type": "recipe",
@@ -968,7 +968,7 @@
       { "proficiency": "prof_blacksmithing" },
       { "proficiency": "prof_toolsmithing" }
     ],
-    "components": [ [ [ "2x4", 1 ] ] ]
+    "components": [ [ [ "long_handle", 1 ] ] ]
   },
   {
     "type": "recipe",
@@ -987,7 +987,7 @@
       { "proficiency": "prof_blacksmithing" },
       { "proficiency": "prof_toolsmithing" }
     ],
-    "components": [ [ [ "2x4", 1 ] ] ]
+    "components": [ [ [ "short_handle", 1 ] ] ]
   },
   {
     "type": "recipe",
@@ -1023,7 +1023,7 @@
     "using": [ [ "blacksmithing_standard", 4 ], [ "steel_standard", 1 ] ],
     "qualities": [ { "id": "GRIND", "level": 2 } ],
     "tools": [ [ [ "hotcut_any", 1, "LIST" ] ] ],
-    "components": [ [ [ "2x4", 1 ], [ "stick", 1 ] ] ]
+    "components": [ [ [ "short_handle", 1 ] ] ]
   },
   {
     "type": "recipe",
@@ -1052,7 +1052,7 @@
     "difficulty": 4,
     "autolearn": true,
     "using": [ [ "blacksmithing_standard", 8 ], [ "mc_steel_standard", 2 ] ],
-    "components": [ [ [ "2x4", 1 ], [ "stick", 1 ] ], [ [ "fur", 2 ], [ "leather", 2 ] ] ],
+    "components": [ [ [ "short_handle", 1 ] ], [ [ "fur", 2 ], [ "leather", 2 ] ] ],
     "steps": [
       {
         "name": "Forge welding & cutting steel",
@@ -1092,7 +1092,7 @@
       },
       {
         "name": "Shaping and attaching handle",
-        "time": "45 m",
+        "time": "30 m",
         "activity_level": "LIGHT_EXERCISE",
         "qualities": [ { "id": "FILE", "level": 2 } ]
       }
@@ -1140,7 +1140,7 @@
     ],
     "using": [ [ "blacksmithing_standard", 16 ], [ "steel_standard", 4 ] ],
     "qualities": [ { "id": "GRIND", "level": 2 } ],
-    "components": [ [ [ "2x4", 2 ], [ "stick", 4 ] ] ]
+    "components": [ [ [ "long_handle", 2 ] ] ]
   },
   {
     "type": "recipe",
@@ -1275,7 +1275,7 @@
       { "proficiency": "prof_carving" }
     ],
     "qualities": [ { "id": "GRIND", "level": 2 } ],
-    "components": [ [ [ "2x4", 1 ], [ "stick", 1 ] ] ]
+    "components": [ [ [ "short_handle", 1 ] ] ]
   },
   {
     "result": "bronze_sickle",
@@ -1300,7 +1300,7 @@
     "components": [
       [ [ "leather", 1 ], [ "fur", 1 ], [ "cordage_short", 2, "LIST" ] ],
       [ [ "scrap_bronze", 6 ] ],
-      [ [ "stick", 1 ], [ "2x4", 1 ] ]
+      [ [ "short_handle", 1 ] ]
     ]
   },
   {
@@ -1321,7 +1321,7 @@
     "using": [ [ "blacksmithing_standard", 8 ], [ "steel_standard", 2 ] ],
     "qualities": [ { "id": "GRIND", "level": 2 } ],
     "tools": [ [ [ "hotcut_any", 1, "LIST" ] ] ],
-    "components": [ [ [ "2x4", 1 ], [ "stick", 1 ] ], [ [ "fur", 2 ], [ "leather", 2 ] ] ]
+    "components": [ [ [ "short_handle", 1 ] ], [ [ "fur", 2 ], [ "leather", 2 ] ] ]
   },
   {
     "type": "recipe",
@@ -1335,7 +1335,7 @@
     "time": "5 m",
     "autolearn": true,
     "qualities": [ { "id": "SAW_W", "level": 2 } ],
-    "byproducts": [ [ "2x4", 1 ] ],
+    "byproducts": [ [ "short_handle", 1 ] ],
     "components": [ [ [ "brush_axe", 1 ] ] ]
   },
   {
@@ -1371,7 +1371,7 @@
     "using": [ [ "blacksmithing_standard", 8 ], [ "steel_standard", 2 ] ],
     "qualities": [ { "id": "GRIND", "level": 2 } ],
     "tools": [ [ [ "hotcut_any", 1, "LIST" ] ] ],
-    "components": [ [ [ "2x4", 1 ], [ "stick", 1 ] ], [ [ "fur", 2 ], [ "leather", 2 ] ] ]
+    "components": [ [ [ "long_handle", 1 ] ], [ "leather", 2 ] ]
   },
   {
     "type": "recipe",
@@ -1387,12 +1387,7 @@
     "proficiencies": [ { "proficiency": "prof_carving", "time_multiplier": 1.5, "skill_penalty": 0 } ],
     "qualities": [ { "id": "DRILL", "level": 2 } ],
     "byproducts": [ [ "splinter", 1 ] ],
-    "components": [
-      [ [ "brush_handaxe", 1 ] ],
-      [ [ "nails", 4, "LIST" ] ],
-      [ [ "2x4", 1 ], [ "stick", 1 ] ],
-      [ [ "fur", 2 ], [ "leather", 2 ] ]
-    ]
+    "components": [ [ [ "brush_handaxe", 1 ] ], [ [ "nails", 4, "LIST" ] ], [ [ "long_handle", 1 ] ], [ [ "fur", 2 ], [ "leather", 2 ] ] ]
   },
   {
     "type": "recipe",
@@ -1450,7 +1445,7 @@
     "using": [ [ "forging_standard", 2 ], [ "bronzesmithing_tools", 1 ] ],
     "tools": [ [ [ "casting_mold", -1 ] ] ],
     "qualities": [ { "id": "GRIND", "level": 2 } ],
-    "components": [ [ [ "2x4", 1 ], [ "stick", 1 ] ], [ [ "fur", 2 ], [ "leather", 2 ] ], [ [ "scrap_bronze", 10 ] ] ]
+    "components": [ [ [ "short_handle", 1 ] ], [ [ "fur", 2 ], [ "leather", 2 ] ], [ [ "scrap_bronze", 10 ] ] ]
   },
   {
     "type": "recipe",
@@ -1469,7 +1464,7 @@
     ],
     "using": [ [ "forging_standard", 2 ], [ "bronzesmithing_tools", 1 ] ],
     "tools": [ [ [ "casting_mold", -1 ] ] ],
-    "components": [ [ [ "2x4", 1 ], [ "stick", 1 ] ], [ [ "fur", 2 ], [ "leather", 2 ] ], [ [ "scrap_bronze", 10 ] ] ]
+    "components": [ [ [ "short_handle", 1 ] ], [ [ "fur", 2 ], [ "leather", 2 ] ], [ [ "scrap_bronze", 10 ] ] ]
   },
   {
     "result": "bronze_brush_pole",
@@ -1654,7 +1649,7 @@
       { "proficiency": "prof_blacksmithing" },
       { "proficiency": "prof_toolsmithing" }
     ],
-    "components": [ [ [ "2x4", 2 ], [ "stick", 4 ] ] ]
+    "components": [ [ [ "long_handle", 1 ] ] ]
   },
   {
     "result": "bronze_pickaxe",
@@ -1679,7 +1674,7 @@
     "components": [
       [ [ "leather", 2 ], [ "fur", 2 ], [ "cordage_short", 4, "LIST" ] ],
       [ [ "scrap_bronze", 20 ] ],
-      [ [ "stick", 4 ], [ "2x4", 2 ] ]
+      [ [ "long_handle", 1 ] ]
     ]
   },
   {
@@ -1811,7 +1806,7 @@
       { "proficiency": "prof_blacksmithing" },
       { "proficiency": "prof_toolsmithing" }
     ],
-    "components": [ [ [ "2x4", 1 ], [ "stick", 1 ] ] ]
+    "components": [ [ [ "long_handle", 1 ] ] ]
   },
   {
     "result": "shovel_snow_plastic",
@@ -1826,7 +1821,7 @@
     "using": [ [ "plastic_molding", 5 ] ],
     "qualities": [ { "id": "HAMMER", "level": 1 }, { "id": "CUT", "level": 2 } ],
     "proficiencies": [ { "proficiency": "prof_plasticworking" } ],
-    "components": [ [ [ "2x4", 1 ], [ "stick", 1 ] ] ]
+    "components": [ [ [ "long_handle", 1 ] ] ]
   },
   {
     "result": "rake",
@@ -1846,10 +1841,7 @@
       { "proficiency": "prof_blacksmithing" },
       { "proficiency": "prof_toolsmithing" }
     ],
-    "components": [
-      [ [ "steel_lump_any", 1, "LIST" ], [ "steel_chunk_any", 4, "LIST" ], [ "scrap", 20 ] ],
-      [ [ "2x4", 1 ], [ "stick", 1 ] ]
-    ]
+    "components": [ [ [ "steel_lump_any", 1, "LIST" ], [ "steel_chunk_any", 4, "LIST" ], [ "scrap", 20 ] ], [ [ "long_handle", 1 ] ] ]
   },
   {
     "result": "rake_plastic",
@@ -1864,7 +1856,7 @@
     "qualities": [ { "id": "HAMMER", "level": 1 }, { "id": "CUT", "level": 2 } ],
     "using": [ [ "plastic_molding", 5 ] ],
     "proficiencies": [ { "proficiency": "prof_plasticworking" } ],
-    "components": [ [ [ "2x4", 1 ], [ "stick", 1 ] ] ]
+    "components": [ [ [ "long_handle", 1 ] ] ]
   },
   {
     "type": "recipe",
@@ -2034,7 +2026,7 @@
       { "proficiency": "prof_blacksmithing" },
       { "proficiency": "prof_toolsmithing" }
     ],
-    "components": [ [ [ "2x4", 2 ], [ "stick", 2 ] ] ]
+    "components": [ [ [ "short_handle", 2 ] ] ]
   },
   {
     "type": "recipe",
