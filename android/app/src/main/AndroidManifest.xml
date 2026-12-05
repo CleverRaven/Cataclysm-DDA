@@ -32,6 +32,7 @@
         android:theme="@style/AppTheme"
         android:hardwareAccelerated="true"
         android:isGame="true"
+        android:hasFragileUserData="true"
         android:enableOnBackInvokedCallback="false" >
 
         <!-- Example of setting SDL hints from AndroidManifest.xml:

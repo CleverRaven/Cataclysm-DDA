@@ -480,4 +480,12 @@ public class CataclysmDDA extends SDLActivity {
     public NativeUI getNativeUI() {
         return nativeUI;
     }
+
+    @Override
+    protected String[] getArguments() {
+        if (!GamePaths.isUserDirMigrated(this)) {
+            return new String[0];
+        }
+        return new String[] { "--userdir", GamePaths.userRoot(this).getAbsolutePath() };
+    }
 }
