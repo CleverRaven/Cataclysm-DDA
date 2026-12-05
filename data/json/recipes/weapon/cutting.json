@@ -94,7 +94,7 @@
     "difficulty": 9,
     "book_learn": [ [ "textbook_weapwest", 8 ] ],
     "using": [ [ "blacksmithing_standard", 8 ], [ "mc_steel_standard", 2 ], [ "quench", 120 ] ],
-    "components": [ [ [ "scrap_kevlar", 2 ], [ "plastic_chunk", 1 ] ], [ [ "clay_lump", 2 ] ], [ [ "long_handle", 1 ] ] ],
+    "components": [ [ [ "scrap_kevlar", 2 ], [ "plastic_chunk", 1 ] ], [ [ "clay_lump", 2 ] ], [ [ "short_handle", 1 ] ] ],
     "byproducts": [ [ "water", 120 ] ],
     "steps": [
       {
@@ -151,6 +151,14 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "FILE", "level": 2 } ],
         "proficiencies": [ { "proficiency": "prof_bladesmith" } ]
+      },
+      {
+        "name": "Carving wooden handle.  Wrapping handle.",
+        "time": "50 m",
+        "activity_level": "MODERATE_EXERCISE",
+        "tools": [ [ [ "hammer", -1 ] ] ],
+        "qualities": [ { "id": "CUT", "level": 2 } ],
+        "proficiencies": [ { "proficiency": "prof_carving" } ]
       }
     ]
   },
@@ -163,7 +171,7 @@
     "difficulty": 10,
     "book_learn": [ [ "textbook_weapwest", 9 ] ],
     "using": [ [ "blacksmithing_standard", 8 ], [ "mc_steel_standard", 2 ], [ "quench", 120 ] ],
-    "components": [ [ [ "scrap_kevlar", 2 ], [ "plastic_chunk", 1 ] ], [ [ "long_handle", 1 ] ] ],
+    "components": [ [ [ "scrap_kevlar", 2 ], [ "plastic_chunk", 1 ] ], [ [ "short_handle", 1 ] ] ],
     "byproducts": [ [ "water", 120 ] ],
     "steps": [
       {
@@ -220,6 +228,14 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "FILE", "level": 2 } ],
         "proficiencies": [ { "proficiency": "prof_bladesmith" } ]
+      },
+      {
+        "name": "Carving wooden handle.  Wrapping handle.",
+        "time": "50 m",
+        "activity_level": "MODERATE_EXERCISE",
+        "tools": [ [ [ "hammer", -1 ] ] ],
+        "qualities": [ { "id": "CUT", "level": 2 } ],
+        "proficiencies": [ { "proficiency": "prof_carving" } ]
       }
     ]
   },
