@@ -168,17 +168,27 @@
   {
     "type": "fault_group",
     "id": "knuckles",
-    "//": "Mechanical damage of knucles",
+    "//": "Mechanical damage of knuckles",
     "group": [ { "fault": "fault_cracked", "weight": 100 }, { "fault": "fault_shattered", "weight": 30 } ]
   },
   {
     "type": "fault_group",
     "id": "knuckles_bladed",
-    "//": "Mechanical damage of bladed knukles",
+    "//": "Mechanical damage of bladed knuckles",
     "group": [
       { "fault": "fault_blade_rolled_edge", "weight": 100 },
       { "fault": "fault_cracked", "weight": 50 },
       { "fault": "fault_shattered", "weight": 15 }
+    ]
+  },
+  {
+    "type": "fault_group",
+    "id": "rope_weapons",
+    "//": "Mechanical damage of rope weapons",
+    "group": [
+      { "fault": "fault_fraying_line", "weight": 100 },
+      { "fault": "fault_snapped_line", "weight": 15 },
+      { "fault": "fault_missing_weight", "weight": 5 }
     ]
   }
 ]
