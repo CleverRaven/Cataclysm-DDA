@@ -1371,7 +1371,7 @@
     "using": [ [ "blacksmithing_standard", 8 ], [ "steel_standard", 2 ] ],
     "qualities": [ { "id": "GRIND", "level": 2 } ],
     "tools": [ [ [ "hotcut_any", 1, "LIST" ] ] ],
-    "components": [ [ [ "long_handle", 1 ] ], [ "leather", 2 ] ]
+    "components": [ [ [ "long_handle", 1 ] ], [ [ "leather", 2 ] ] ]
   },
   {
     "type": "recipe",
