@@ -139,7 +139,7 @@
       "place_npcs": [
         { "class": "marloss_evan_2", "x": 56, "y": 17 },
         { "class": "marloss_evan_3", "x": 84, "y": 6 },
-        { "class": "marloss_evan_5", "x": 34, "y": 20 }
+        { "class": "marloss_evan_5", "x": 35, "y": 20 }
       ]
     }
   },
