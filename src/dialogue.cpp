@@ -467,6 +467,35 @@ const
     return std::nullopt;
 }
 
+ascii_art_id dialogue::ascii_portrait_id() const
+{
+    if( !topic_stack.empty() ) {
+        const auto iter = json_talk_topics.find( topic_stack.back().id );
+        if( iter != json_talk_topics.end() ) {
+            const std::optional<character_portrait_id> override_id = iter->second.get_portrait_override();
+            if( override_id.has_value() ) {
+                const ascii_art_id art_id( override_id.value().str() );
+                if( art_id.is_valid() ) {
+                    return art_id;
+                }
+            }
+        }
+    }
+
+    Character *partner = actor( true )->get_character();
+    if( partner ) {
+        const std::optional<character_portrait_id> filename = partner->portrait_filename;
+        if( filename.has_value() ) {
+            const ascii_art_id art_id( filename.value().str() );
+            if( art_id.is_valid() ) {
+                return art_id;
+            }
+        }
+    }
+
+    return ascii_art_id();
+}
+
 talk_response &dialogue::add_response( const std::string &text, const std::string &r,
                                        const bool first )
 {
