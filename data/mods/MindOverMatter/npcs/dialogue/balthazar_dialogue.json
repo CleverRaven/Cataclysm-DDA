@@ -3,9 +3,22 @@
     "id": "TALK_BALTHAZAR_MEET_WEAK_SENSE_MINDS",
     "type": "talk_topic",
     "dynamic_line": "&You reach out with your powers, looking for the presence of another mind within the bunker complex, and find…nothing.  To your psychic senses, the place is an empty as a tomb.",
+    "speaker_effect": {
+      "effect": { "u_add_var": "dialogue_balthazar_mom_u_sensed_minds", "value": "yes" },
+      "sentinel": "mom_first_meeting_sensed_minds"
+    },
     "responses": [
       { "text": "*Keep this to yourself*", "topic": "TALK_BALTHAZAR_MEET_WEAK_SENSE_MINDS_KEEP_TO_SELF" },
-      { "text": "What's in it for me?", "topic": "TALK_BALTHAZAR_MEET_REWARD_WEAK" }
+      { "text": "How big is this bunker?", "topic": "TALK_BALTHAZAR_MEET_WEAK_MOM_ASK_ABOUT_BUNKER_SIZE" },
+      {
+        "text": "Come on, something isn't right here.  What's really going on in there?",
+        "topic": "TALK_BALTHAZAR_MEET_BALTHAZAR_CONFRONT_SENSED_MINDS"
+      },
+      {
+        "text": "There are no living things in that bunker.  What are you?",
+        "topic": "TALK_BALTHAZAR_MOM_REFUSE_FURTHER_DEALINGS",
+        "effect": [ { "npc_first_topic": "TALK_BALTHAZAR_MOM_REFUSE_FURTHER_DEALINGS" } ]
+      }
     ]
   },
   {
@@ -22,9 +35,25 @@
     ]
   },
   {
+    "id": "TALK_BALTHAZAR_MEET_WEAK_MOM_ASK_ABOUT_BUNKER_SIZE",
+    "type": "talk_topic",
+    "dynamic_line": "I-It's big enough.  I'm not hurting for space.  But that doesn't matter, I need your help!",
+    "responses": [
+      { "text": "Alright, fine.  What do you want?", "topic": "TALK_BALTHAZAR_MEET_DESCRIPTION_WEAK_MOM" },
+      {
+        "text": "Come on, something isn't right here.  What's really going on in there?",
+        "topic": "TALK_BALTHAZAR_MEET_BALTHAZAR_CONFRONT_SENSED_MINDS"
+      }
+    ]
+  },
+  {
     "id": "TALK_BALTHAZAR_MEET_BUNKER_WEAK_SENSE_MINDS",
     "type": "talk_topic",
     "dynamic_line": "&You reach out with your powers, looking for the presence of another mind within the bunker complex, and find…nothing.  To your psychic senses, the place is an empty as a tomb.",
+    "speaker_effect": {
+      "effect": { "u_add_var": "dialogue_balthazar_mom_u_sensed_minds", "value": "yes" },
+      "sentinel": "mom_first_meeting_sensed_minds"
+    },
     "responses": [
       { "text": "That sounds rough.", "topic": "TALK_BALTHAZAR_MEET_BUNKER_FOLLOWUP_WEAK" },
       { "text": "So who are you?", "topic": "TALK_BALTHAZAR_MEET_BALTHAZAR_WEAK" },
@@ -37,7 +66,77 @@
     "dynamic_line": "What are you talking about?  I'm a combat engineer who got sent here to hold this bunker.  I don't know what's wrong with the doors but I can't get out.",
     "responses": [
       { "text": "Alright, fine.", "topic": "TALK_BALTHAZAR_MEET_DESCRIPTION_WEAK" },
-      { "text": "How come you're locked up?", "topic": "TALK_BALTHAZAR_MEET_BUNKER_WEAK" }
+      { "text": "How come you're locked up?", "topic": "TALK_BALTHAZAR_MEET_BUNKER_WEAK" },
+      {
+        "text": "Come on, something isn't right here.  What's really going on in there?",
+        "topic": "TALK_BALTHAZAR_MEET_BALTHAZAR_CONFRONT_SENSED_MINDS"
+      }
+    ]
+  },
+  {
+    "id": "TALK_BALTHAZAR_MEET_BALTHAZAR_CONFRONT_SENSED_MINDS",
+    "type": "talk_topic",
+    "//": "",
+    "dynamic_line": "I-I-What?  I t-told you, I'm locked in!  You have to help me!",
+    "responses": [
+      { "text": "Alright, fine.  What do you want?", "topic": "TALK_BALTHAZAR_MEET_DESCRIPTION_WEAK_MOM" },
+      {
+        "text": "There are no living things in that bunker.  What are you?",
+        "topic": "TALK_BALTHAZAR_MOM_REFUSE_FURTHER_DEALINGS",
+        "effect": [ { "npc_first_topic": "TALK_BALTHAZAR_MOM_REFUSE_FURTHER_DEALINGS" } ]
+      },
+      {
+        "text": "I'm a telepath, I can tell there are no human minds in that bunker.  What's happening in there?",
+        "topic": "TALK_BALTHAZAR_MOM_REFUSE_FURTHER_DEALINGS_REVEALED_PSYCHIC",
+        "effect": [ { "npc_first_topic": "TALK_BALTHAZAR_MOM_REFUSE_FURTHER_DEALINGS" } ]
+      },
+      {
+        "text": "No.  No deal.",
+        "topic": "TALK_DONE",
+        "effect": [ { "npc_first_topic": "TALK_BALTHAZAR_MOM_REFUSE_FURTHER_DEALINGS" } ]
+      }
+    ]
+  },
+  {
+    "id": "TALK_BALTHAZAR_MOM_REFUSE_FURTHER_DEALINGS_REVEALED_PSYCHIC",
+    "//": "Telling Balthazar you're psychic, it either thinks you're insane or that you're correct.  Both are too big a risk to deal with.",
+    "type": "talk_topic",
+    "dynamic_line": "&The speaker is silent.",
+    "speaker_effect": { "effect": { "math": [ "global_mom_balthazar_knows_u_psychic = 1" ] }, "sentinel": "mom_balthazar_knows_u_psychic" },
+    "responses": [
+      { "text": "Hello?  Hello?", "topic": "TALK_BALTHAZAR_MOM_REFUSE_FURTHER_DEALINGS" },
+      { "text": "Walk away.", "topic": "TALK_DONE" }
+    ]
+  },
+  {
+    "id": "TALK_BALTHAZAR_MOM_REFUSE_FURTHER_DEALINGS",
+    "type": "talk_topic",
+    "dynamic_line": "&The speaker is silent.",
+    "responses": [
+      { "text": "Hello?  Hello?", "topic": "TALK_BALTHAZAR_MOM_REFUSE_FURTHER_DEALINGS" },
+      { "text": "Walk away.", "topic": "TALK_DONE" }
+    ]
+  },
+  {
+    "id": "TALK_BALTHAZAR_MEET_DESCRIPTION_WEAK_MOM",
+    "type": "talk_topic",
+    "//": "You can proceed as normal here but Balthazar takes note of your odd line of questioning",
+    "dynamic_line": "The bunker has a field of solar panels nearby but some of the staff damaged them badly when they turned into those… things.  I need you to gather at least 12 panels so I can stabilize my power output.",
+    "speaker_effect": {
+      "effect": { "math": [ "global_mom_balthazar_is_suspicious_of_psychic = 1" ] },
+      "sentinel": "mom_balthazar_is_suspicious_of_psychic"
+    },
+    "responses": [
+      {
+        "text": "Alright, I'll see what I can gather.",
+        "topic": "TALK_BALTHAZAR_MEET_ACCEPTED_MISSION_WEAK",
+        "effect": { "assign_mission": "MISSION_GET_SOLAR_PANELS_BALTHAZAR" }
+      },
+      { "text": "What's in it for me?", "topic": "TALK_BALTHAZAR_MEET_REWARD_WEAK" },
+      { "text": "Why don't these robots attack me?", "topic": "TALK_BALTHAZAR_MEET_ROBOT_WEAK" },
+      { "text": "Hold on, why are you locked in here?", "topic": "TALK_BALTHAZAR_MEET_BUNKER_WEAK" },
+      { "text": "So who are you?", "topic": "TALK_BALTHAZAR_MEET_BALTHAZAR_WEAK" },
+      { "text": "Walk away.", "topic": "TALK_DONE" }
     ]
   }
 ]
