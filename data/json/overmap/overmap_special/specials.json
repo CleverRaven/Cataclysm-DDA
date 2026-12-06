@@ -1536,6 +1536,7 @@
     ],
     "connections": [ { "point": [ 0, -1, 0 ], "terrain": "road", "connection": "local_road", "from": [ 0, 0, 0 ] } ],
     "locations": [ "wilderness" ],
+    "city_distance": [ 10, 20 ],
     "city_sizes": [ 4, -1 ],
     "occurrences": [ 1, 5 ],
     "flags": [ "URBAN", "MAN_MADE", "OVERMAP_UNIQUE" ]
@@ -6518,6 +6519,7 @@
 	  { "point": [ 2, 6, 0 ], "locations": [ "land", "road" ] }
     ],
     "locations": [ "forest" ],
+    "city_distance": [ 4, 12 ],
     "occurrences": [ 50, 100 ],
     "priority": 1,
     "connections": [ { "point": [ 2, 4, 0 ], "terrain": "road", "from": [ 2, 5, 0 ] } ],
