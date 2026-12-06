@@ -847,6 +847,36 @@ std::vector<bodypart_str_id> body_part_type::get_all_combined_similar_bodyparts(
     return std::vector<bodypart_str_id>();
 }
 
+bool body_part_type::can_bleed() const
+{
+    for( const auto &[wound, weight] : potential_wounds ) {
+        if( wound.id->is_bleeding_wound() ) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+bool body_part_type::support_using_tourniquet() const
+{
+    if( !can_bleed() ) {
+        return false;
+    }
+
+    if( !( has_type( bp_type::arm ) ||
+           has_type( bp_type::hand ) ||
+           has_type( bp_type::leg ) ||
+           has_type( bp_type::foot ) ||
+           has_type( bp_type::wing ) ||
+           has_type( bp_type::tail ) ||
+           has_type( bp_type::other ) ) ) {
+        return false;
+    }
+
+    return true;
+}
+
 bool encumbrance_data::add_sub_location(
     const layer_level level, const sub_bodypart_id sbp )
 {

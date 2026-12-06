@@ -2426,6 +2426,8 @@ class Character : public Creature, public visitable
                                      bool ignore_pkt_settings = true, bool ignore_non_container_pocket = false ) const;
         bool can_pickWeight( const item &it, bool safe = true ) const;
         bool can_pickWeight_partial( const item &it, bool safe = true ) const;
+        // can and *need* to wear tourniquet
+        bool can_wear_tourniquet( const bodypart_id &bp ) const;
 
         /**
           * What is the best pocket to put @it into?
@@ -3626,8 +3628,17 @@ class Character : public Creature, public visitable
         /** Returns true if the worn item is visible (based on layering and coverage) */
         bool is_worn_item_visible( std::list<item>::const_iterator ) const;
 
+        // return true if tourniquet is applied either on this bodypart
+        // or at this bodypart parent
+        bool has_tourniquet_applied( const bodypart_str_id &bp ) const;
+
+        // return true if tourniquet is applied on this bodypart
+        bool has_tourniquet_worn( const bodypart_str_id &bp ) const;
+
         /** Returns all worn items visible to an outside observer */
         std::list<item_location> get_visible_worn_items() const;
+
+        item_location get_tourniquet_at_bp( const bodypart_str_id &bp ) const;
 
         /** Swap side on which item is worn; returns false on fail. If interactive is false, don't alert player or drain moves */
         bool change_side( item &it, bool interactive = true );
