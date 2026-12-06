@@ -94,7 +94,7 @@
     "difficulty": 9,
     "book_learn": [ [ "textbook_weapwest", 8 ] ],
     "using": [ [ "blacksmithing_standard", 8 ], [ "mc_steel_standard", 2 ], [ "quench", 120 ] ],
-    "components": [ [ [ "scrap_kevlar", 2 ], [ "plastic_chunk", 1 ] ], [ [ "clay_lump", 2 ] ], [ [ "stick", 1 ] ] ],
+    "components": [ [ [ "scrap_kevlar", 2 ], [ "plastic_chunk", 1 ] ], [ [ "clay_lump", 2 ] ], [ [ "short_handle", 1 ] ] ],
     "byproducts": [ [ "water", 120 ] ],
     "steps": [
       {
@@ -154,7 +154,7 @@
       },
       {
         "name": "Carving wooden handle.  Wrapping handle.",
-        "time": "1 h 40 m",
+        "time": "50 m",
         "activity_level": "MODERATE_EXERCISE",
         "tools": [ [ [ "hammer", -1 ] ] ],
         "qualities": [ { "id": "CUT", "level": 2 } ],
@@ -171,7 +171,7 @@
     "difficulty": 10,
     "book_learn": [ [ "textbook_weapwest", 9 ] ],
     "using": [ [ "blacksmithing_standard", 8 ], [ "mc_steel_standard", 2 ], [ "quench", 120 ] ],
-    "components": [ [ [ "scrap_kevlar", 2 ], [ "plastic_chunk", 1 ] ], [ [ "stick", 1 ] ] ],
+    "components": [ [ [ "scrap_kevlar", 2 ], [ "plastic_chunk", 1 ] ], [ [ "short_handle", 1 ] ] ],
     "byproducts": [ [ "water", 120 ] ],
     "steps": [
       {
@@ -230,8 +230,8 @@
         "proficiencies": [ { "proficiency": "prof_bladesmith" } ]
       },
       {
-        "name": "Carving wooden handle.  Wrapping handle.  Hack n' slash!",
-        "time": "1 h 40 m",
+        "name": "Carving wooden handle.  Wrapping handle.",
+        "time": "50 m",
         "activity_level": "MODERATE_EXERCISE",
         "tools": [ [ [ "hammer", -1 ] ] ],
         "qualities": [ { "id": "CUT", "level": 2 } ],
@@ -601,7 +601,7 @@
     "using": [ [ "blacksmithing_standard", 4 ], [ "lc_steel_standard", 1 ] ],
     "qualities": [ { "id": "GRIND", "level": 2 } ],
     "tools": [ [ [ "hotcut_any", 1, "LIST" ] ] ],
-    "components": [ [ [ "2x4", 1 ], [ "stick", 2 ] ] ]
+    "components": [ [ [ "short_handle", 1 ] ] ]
   },
   {
     "type": "recipe",
@@ -612,7 +612,7 @@
     "difficulty": 7,
     "book_learn": [ [ "manual_knives", 8 ], [ "textbook_weapeast", 7 ], [ "textbook_weparabic", 7 ] ],
     "using": [ [ "blacksmithing_standard", 4 ], [ "mc_steel_standard", 1 ] ],
-    "components": [ [ [ "2x4", 1 ], [ "stick", 2 ] ] ],
+    "components": [ [ [ "short_handle", 1 ] ] ],
     "steps": [
       {
         "name": "Drawing out steel, forging the blade blank, and drawing out the tang",
@@ -657,8 +657,8 @@
         "proficiencies": [ { "proficiency": "prof_bladesmith" } ]
       },
       {
-        "name": "Carving the wooden handle, burning the hidden tang into the wood, and securing it",
-        "time": "50 m",
+        "name": "Burning the hidden tang into the wood, and securing it",
+        "time": "20 m",
         "activity_level": "MODERATE_EXERCISE",
         "qualities": [ { "id": "CUT", "level": 2 } ],
         "tools": [ [ [ "hammer", -1 ] ] ],
@@ -676,7 +676,7 @@
     "difficulty": 7,
     "book_learn": [ [ "manual_knives", 8 ], [ "textbook_armschina", 7 ], [ "textbook_weparabic", 7 ] ],
     "using": [ [ "blacksmithing_standard", 4 ], [ "hc_steel_standard", 1 ] ],
-    "components": [ [ [ "2x4", 1 ], [ "stick", 2 ] ] ]
+    "components": [ [ [ "short_handle", 1 ] ] ]
   },
   {
     "type": "recipe",
@@ -687,7 +687,7 @@
     "difficulty": 8,
     "book_learn": [ [ "manual_knives", 9 ], [ "textbook_armschina", 8 ], [ "textbook_weparabic", 8 ] ],
     "using": [ [ "blacksmithing_standard", 4 ], [ "mc_steel_standard", 1 ], [ "quench", 120 ] ],
-    "components": [ [ [ "2x4", 1 ], [ "stick", 2 ] ] ],
+    "components": [ [ [ "short_handle", 1 ] ] ],
     "byproducts": [ [ "water", 100 ] ],
     "steps": [
       {
@@ -745,8 +745,8 @@
         "proficiencies": [ { "proficiency": "prof_bladesmith" } ]
       },
       {
-        "name": "Carving the wooden handle, burning the tang into the wood and assembling",
-        "time": "40 m",
+        "name": "Burning the tang into the wood and assembling",
+        "time": "20 m",
         "activity_level": "MODERATE_EXERCISE",
         "qualities": [ { "id": "CUT", "level": 2 } ],
         "tools": [ [ [ "hammer", -1 ] ] ],
@@ -763,7 +763,7 @@
     "difficulty": 9,
     "book_learn": [ [ "manual_knives", 10 ], [ "textbook_armschina", 9 ], [ "textbook_weparabic", 9 ] ],
     "using": [ [ "blacksmithing_standard", 4 ], [ "mc_steel_standard", 1 ], [ "quench", 120 ] ],
-    "components": [ [ [ "2x4", 1 ], [ "stick", 2 ] ] ],
+    "components": [ [ [ "short_handle", 1 ] ] ],
     "byproducts": [ [ "water", 120 ] ],
     "steps": [
       {
@@ -826,8 +826,8 @@
         "proficiencies": [ { "proficiency": "prof_bladesmith" } ]
       },
       {
-        "name": "Carving the wooden handle, burning the tang into the wood and assembling",
-        "time": "40 m",
+        "name": "Burning the tang into the wood and assembling",
+        "time": "20 m",
         "activity_level": "MODERATE_EXERCISE",
         "qualities": [ { "id": "CUT", "level": 2 } ],
         "tools": [ [ [ "hammer", -1 ] ] ],
@@ -855,7 +855,7 @@
     "qualities": [ { "id": "GRIND", "level": 2 } ],
     "//": "basically 2.5x the resources of a single machete to cover the fact that it's two weapons, each with a hand guard",
     "tools": [ [ [ "hotcut_any", 1, "LIST" ] ] ],
-    "components": [ [ [ "2x4", 1 ], [ "stick", 2 ] ], [ [ "fur", 2 ], [ "leather", 2 ] ] ]
+    "components": [ [ [ "short_handle", 1 ] ], [ [ "fur", 2 ], [ "leather", 2 ] ] ]
   },
   {
     "type": "recipe",
@@ -986,7 +986,7 @@
     "difficulty": 8,
     "book_learn": [ [ "textbook_weapwest", 7 ] ],
     "using": [ [ "blacksmithing_standard", 12 ], [ "mc_steel_standard", 3 ], [ "quench", 120 ] ],
-    "components": [ [ [ "scrap_kevlar", 2 ], [ "plastic_chunk", 1 ] ], [ [ "stick", 1 ] ] ],
+    "components": [ [ [ "scrap_kevlar", 2 ], [ "plastic_chunk", 1 ] ], [ [ "long_handle", 1 ] ] ],
     "byproducts": [ [ "water", 120 ] ]
   },
   {
@@ -999,7 +999,7 @@
     "difficulty": 9,
     "book_learn": [ [ "textbook_weapwest", 8 ] ],
     "using": [ [ "blacksmithing_standard", 12 ], [ "mc_steel_standard", 3 ], [ "quench", 120 ] ],
-    "components": [ [ [ "scrap_kevlar", 2 ], [ "plastic_chunk", 1 ] ], [ [ "stick", 1 ] ] ],
+    "components": [ [ [ "scrap_kevlar", 2 ], [ "plastic_chunk", 1 ] ], [ [ "long_handle", 1 ] ] ],
     "byproducts": [ [ "water", 120 ] ]
   },
   {
@@ -1393,7 +1393,7 @@
     "using": [ [ "blacksmithing_standard", 12 ], [ "steel_standard", 3 ] ],
     "qualities": [ { "id": "CHISEL", "level": 3 } ],
     "tools": [ [ [ "hotcut_any", 1, "LIST" ] ] ],
-    "components": [ [ [ "2x4", 1 ], [ "stick", 2 ] ], [ [ "fur", 1 ], [ "leather", 1 ] ] ]
+    "components": [ [ [ "long_handle", 1 ] ], [ [ "fur", 1 ], [ "leather", 1 ] ] ]
   },
   {
     "type": "recipe",
@@ -1414,7 +1414,7 @@
     "using": [ [ "blacksmithing_standard", 24 ], [ "steel_standard", 6 ] ],
     "qualities": [ { "id": "CHISEL", "level": 3 } ],
     "tools": [ [ [ "hotcut_any", 1, "LIST" ] ] ],
-    "components": [ [ [ "2x4", 1 ], [ "stick", 2 ] ], [ [ "fur", 1 ], [ "leather", 1 ] ] ]
+    "components": [ [ [ "long_handle", 1 ] ], [ [ "fur", 1 ], [ "leather", 1 ] ] ]
   },
   {
     "type": "recipe",
@@ -1456,7 +1456,7 @@
     "using": [ [ "blacksmithing_standard", 12 ], [ "lc_steel_standard", 3 ], [ "metal_punch", 1 ] ],
     "qualities": [ { "id": "GRIND", "level": 2 } ],
     "tools": [ [ [ "hotcut_any", 1, "LIST" ] ] ],
-    "components": [ [ [ "2x4", 2 ], [ "stick", 4 ] ], [ [ "fur", 2 ], [ "leather", 2 ] ] ]
+    "components": [ [ [ "long_handle", 2 ] ], [ [ "fur", 2 ], [ "leather", 2 ] ] ]
   },
   {
     "type": "recipe",
@@ -1477,7 +1477,7 @@
     "using": [ [ "blacksmithing_standard", 12 ], [ "mc_steel_standard", 3 ], [ "metal_punch", 1 ] ],
     "qualities": [ { "id": "GRIND", "level": 2 } ],
     "tools": [ [ [ "hotcut_any", 1, "LIST" ] ] ],
-    "components": [ [ [ "2x4", 2 ], [ "stick", 4 ] ], [ [ "fur", 2 ], [ "leather", 2 ] ] ]
+    "components": [ [ [ "long_handle", 1 ] ], [ [ "fur", 2 ], [ "leather", 2 ] ] ]
   },
   {
     "type": "recipe",
@@ -1498,7 +1498,7 @@
     "using": [ [ "blacksmithing_standard", 12 ], [ "hc_steel_standard", 3 ], [ "metal_punch", 1 ] ],
     "qualities": [ { "id": "GRIND", "level": 2 } ],
     "tools": [ [ [ "hotcut_any", 1, "LIST" ] ] ],
-    "components": [ [ [ "2x4", 2 ], [ "stick", 4 ] ], [ [ "fur", 2 ], [ "leather", 2 ] ] ]
+    "components": [ [ [ "long_handle", 1 ] ], [ [ "fur", 2 ], [ "leather", 2 ] ] ]
   },
   {
     "type": "recipe",
@@ -1520,7 +1520,7 @@
     "using": [ [ "blacksmithing_standard", 12 ], [ "mc_steel_standard", 3 ], [ "metal_punch", 1 ] ],
     "qualities": [ { "id": "GRIND", "level": 2 } ],
     "tools": [ [ [ "hotcut_any", 1, "LIST" ] ], [ [ "metal_tank", -1 ] ], [ [ "water", -120 ], [ "water_clean", -120 ] ] ],
-    "components": [ [ [ "2x4", 2 ], [ "stick", 4 ] ], [ [ "fur", 2 ], [ "leather", 2 ] ] ]
+    "components": [ [ [ "long_handle", 1 ] ], [ [ "fur", 2 ], [ "leather", 2 ] ] ]
   },
   {
     "type": "recipe",
@@ -1542,7 +1542,7 @@
     "using": [ [ "blacksmithing_standard", 12 ], [ "mc_steel_standard", 3 ], [ "metal_punch", 1 ] ],
     "qualities": [ { "id": "GRIND", "level": 2 }, { "id": "TEMPER", "level": 1 } ],
     "tools": [ [ [ "hotcut_any", 1, "LIST" ] ], [ [ "metal_tank", -1 ] ], [ [ "water", -120 ], [ "water_clean", -120 ] ] ],
-    "components": [ [ [ "2x4", 2 ], [ "stick", 4 ] ], [ [ "fur", 2 ], [ "leather", 2 ] ] ]
+    "components": [ [ [ "long_handle", 1 ] ], [ [ "fur", 2 ], [ "leather", 2 ] ] ]
   },
   {
     "type": "recipe",
@@ -1674,7 +1674,7 @@
     "difficulty": 8,
     "book_learn": [ [ "textbook_weparabic", 7 ] ],
     "using": [ [ "blacksmithing_standard", 16 ], [ "mc_steel_standard", 4 ] ],
-    "components": [ [ [ "leather", 1 ], [ "mc_wire", 2 ] ], [ [ "stick", 1 ] ] ]
+    "components": [ [ [ "leather", 1 ], [ "mc_wire", 2 ] ], [ [ "short_handle", 1 ] ] ]
   },
   {
     "type": "recipe",
@@ -1686,7 +1686,7 @@
     "difficulty": 8,
     "book_learn": [ [ "textbook_weparabic", 7 ] ],
     "using": [ [ "blacksmithing_standard", 16 ], [ "hc_steel_standard", 4 ] ],
-    "components": [ [ [ "leather", 1 ], [ "hc_wire", 2 ] ], [ [ "stick", 1 ] ] ]
+    "components": [ [ [ "leather", 1 ], [ "hc_wire", 2 ] ], [ [ "short_handle", 1 ] ] ]
   },
   {
     "type": "recipe",
@@ -1696,7 +1696,7 @@
     "subcategory": "CSC_*_NESTED",
     "book_learn": [ [ "textbook_weparabic", 8 ] ],
     "using": [ [ "blacksmithing_standard", 16 ], [ "mc_steel_standard", 4 ], [ "quench", 120 ] ],
-    "components": [ [ [ "scrap_kevlar", 2 ], [ "plastic_chunk", 1 ] ], [ [ "clay_lump", 2 ] ], [ [ "stick", 1 ] ] ],
+    "components": [ [ [ "scrap_kevlar", 2 ], [ "plastic_chunk", 1 ] ], [ [ "clay_lump", 2 ] ], [ [ "short_handle", 1 ] ] ],
     "byproducts": [ [ "water", 120 ] ]
   },
   {
@@ -1709,7 +1709,7 @@
     "difficulty": 10,
     "book_learn": [ [ "textbook_weparabic", 9 ] ],
     "using": [ [ "blacksmithing_standard", 16 ], [ "mc_steel_standard", 4 ], [ "quench", 120 ] ],
-    "components": [ [ [ "scrap_kevlar", 2 ], [ "plastic_chunk", 1 ] ], [ [ "stick", 1 ] ] ],
+    "components": [ [ [ "scrap_kevlar", 2 ], [ "plastic_chunk", 1 ] ], [ [ "short_handle", 1 ] ] ],
     "byproducts": [ [ "water", 120 ] ]
   },
   {
@@ -2549,7 +2549,12 @@
     "difficulty": 9,
     "book_learn": [ [ "textbook_weapeast", 9 ] ],
     "using": [ [ "blacksmithing_standard", 8 ], [ "mc_steel_standard", 2 ], [ "quench", 120 ] ],
-    "components": [ [ [ "scrap_kevlar", 2 ], [ "plastic_chunk", 1 ] ], [ [ "stick", 1 ] ], [ [ "mc_wire", 2 ] ], [ [ "clay_lump", 2 ] ] ],
+    "components": [
+      [ [ "scrap_kevlar", 2 ], [ "plastic_chunk", 1 ] ],
+      [ [ "short_handle", 1 ] ],
+      [ [ "mc_wire", 2 ] ],
+      [ [ "clay_lump", 2 ] ]
+    ],
     "byproducts": [ [ "water", 120 ] ],
     "steps": [
       {
@@ -2601,7 +2606,7 @@
       },
       {
         "name": "Carving handle and assembling",
-        "time": "1 h 20 m",
+        "time": "20 m",
         "activity_level": "LIGHT_EXERCISE",
         "qualities": [ { "id": "CUT", "level": 2 } ],
         "proficiencies": [ { "proficiency": "prof_carving" } ]
@@ -2617,7 +2622,7 @@
     "difficulty": 10,
     "book_learn": [ [ "textbook_weapeast", 10 ] ],
     "using": [ [ "blacksmithing_standard", 8 ], [ "mc_steel_standard", 2 ], [ "quench", 120 ] ],
-    "components": [ [ [ "scrap_kevlar", 2 ], [ "plastic_chunk", 1 ] ], [ [ "stick", 1 ] ], [ [ "mc_wire", 2 ] ] ],
+    "components": [ [ [ "scrap_kevlar", 2 ], [ "plastic_chunk", 1 ] ], [ [ "short_handle", 1 ] ], [ [ "mc_wire", 2 ] ] ],
     "byproducts": [ [ "water", 120 ] ],
     "steps": [
       {
@@ -2663,7 +2668,7 @@
       },
       {
         "name": "Carving handle.  Fitting the handle components.  Masaka, a masterpiece!",
-        "time": "1 h 30 m",
+        "time": "30 m",
         "activity_level": "MODERATE_EXERCISE",
         "qualities": [ { "id": "CUT", "level": 2 } ],
         "proficiencies": [ { "proficiency": "prof_carving" } ]
@@ -2759,7 +2764,7 @@
     "difficulty": 10,
     "book_learn": [ [ "textbook_weapeast", 10 ] ],
     "using": [ [ "blacksmithing_standard", 20 ], [ "mc_steel_standard", 5 ], [ "quench", 120 ] ],
-    "components": [ [ [ "scrap_kevlar", 4 ], [ "plastic_chunk", 2 ] ], [ [ "stick", 1 ] ] ],
+    "components": [ [ [ "scrap_kevlar", 4 ], [ "plastic_chunk", 2 ] ], [ [ "long_handle", 1 ] ] ],
     "byproducts": [ [ "water", 120 ] ],
     "steps": [
       {
