@@ -17,7 +17,10 @@
       {
         "text": "There are no living things in that bunker.  What are you?",
         "topic": "TALK_BALTHAZAR_MOM_REFUSE_FURTHER_DEALINGS",
-        "effect": [ { "npc_first_topic": "TALK_BALTHAZAR_MOM_REFUSE_FURTHER_DEALINGS" } ]
+        "effect": [
+          { "math": [ "global_mom_balthazar_is_suspicious_of_psychic = 1" ] },
+          { "npc_first_topic": "TALK_BALTHAZAR_MOM_REFUSE_FURTHER_DEALINGS" }
+        ]
       }
     ]
   },
@@ -76,14 +79,16 @@
   {
     "id": "TALK_BALTHAZAR_MEET_BALTHAZAR_CONFRONT_SENSED_MINDS",
     "type": "talk_topic",
-    "//": "",
     "dynamic_line": "I-I-What?  I t-told you, I'm locked in!  You have to help me!",
     "responses": [
       { "text": "Alright, fine.  What do you want?", "topic": "TALK_BALTHAZAR_MEET_DESCRIPTION_WEAK_MOM" },
       {
         "text": "There are no living things in that bunker.  What are you?",
         "topic": "TALK_BALTHAZAR_MOM_REFUSE_FURTHER_DEALINGS",
-        "effect": [ { "npc_first_topic": "TALK_BALTHAZAR_MOM_REFUSE_FURTHER_DEALINGS" } ]
+        "effect": [
+          { "math": [ "global_mom_balthazar_is_suspicious_of_psychic = 1" ] },
+          { "npc_first_topic": "TALK_BALTHAZAR_MOM_REFUSE_FURTHER_DEALINGS" }
+        ]
       },
       {
         "text": "I'm a telepath, I can tell there are no human minds in that bunker.  What's happening in there?",
@@ -137,6 +142,38 @@
       { "text": "Hold on, why are you locked in here?", "topic": "TALK_BALTHAZAR_MEET_BUNKER_WEAK" },
       { "text": "So who are you?", "topic": "TALK_BALTHAZAR_MEET_BALTHAZAR_WEAK" },
       { "text": "Walk away.", "topic": "TALK_DONE" }
+    ]
+  },
+  {
+    "id": "TALK_BALTHAZAR_MEET_BALTHAZAR_WEAK",
+    "type": "talk_topic",
+    "responses": [
+      {
+        "text": "A combat engineer?  You're not some kind of robot yourself?",
+        "topic": "TALK_BALTHAZAR_MEET_BALTHAZAR_MOM_ACCUSE_ROBOT",
+        "condition": { "u_has_effect": "effect_mom_sensed_minds" }
+      }
+    ]
+  },
+  {
+    "id": "TALK_BALTHAZAR_MEET_BALTHAZAR_MOM_ACCUSE_ROBOT",
+    "//": "Balthazar turns onn the pity but takes note of the character's questions",
+    "type": "talk_topic",
+    "dynamic_line": "I-I-What?  That's ridiculous!  Why would you accuse me of that?  I told you, I'm stuck in here and need help, please!",
+    "speaker_effect": {
+      "effect": { "math": [ "global_mom_balthazar_is_suspicious_of_psychic = 1" ] },
+      "sentinel": "mom_balthazar_is_suspicious_of_psychic"
+    },
+    "responses": [
+      { "text": "Alright, fine.  What do you want?", "topic": "TALK_BALTHAZAR_MEET_DESCRIPTION_WEAK_MOM" },
+      {
+        "text": "There are no living things in that bunker.  What are you?",
+        "topic": "TALK_BALTHAZAR_MOM_REFUSE_FURTHER_DEALINGS",
+        "effect": [
+          { "math": [ "global_mom_balthazar_is_suspicious_of_psychic = 1" ] },
+          { "npc_first_topic": "TALK_BALTHAZAR_MOM_REFUSE_FURTHER_DEALINGS" }
+        ]
+      }
     ]
   }
 ]
