@@ -6032,6 +6032,13 @@
     "remove_message": "message"
   },
   {
+    "type": "effect_type",
+    "id": "effect_mom_sensed_minds",
+    "//": "Used in Mind Over Matter-only dialogue choices, so the same option doesn't keep showing up after you've already done it once",
+    "name": [ "" ],
+    "desc": [ "" ]
+  },
+  {
     "id": "crowned_speaking",
     "type": "effect_type",
     "name": [ "Inhuman Migraine" ],

@@ -1,0 +1,43 @@
+[
+  {
+    "id": "TALK_BALTHAZAR_MEET_WEAK_SENSE_MINDS",
+    "type": "talk_topic",
+    "dynamic_line": "&You reach out with your powers, looking for the presence of another mind within the bunker complex, and find…nothing.  To your psychic senses, the place is an empty as a tomb.",
+    "responses": [
+      { "text": "*Keep this to yourself*", "topic": "TALK_BALTHAZAR_MEET_WEAK_SENSE_MINDS_KEEP_TO_SELF" },
+      { "text": "What's in it for me?", "topic": "TALK_BALTHAZAR_MEET_REWARD_WEAK" }
+    ]
+  },
+  {
+    "id": "TALK_BALTHAZAR_MEET_WEAK_SENSE_MINDS_KEEP_TO_SELF",
+    "type": "talk_topic",
+    "dynamic_line": "&You decide that nothing good can come of revealing your capabilities here, so you don't press the issue for now.",
+    "responses": [
+      { "text": "What do you need help with?", "topic": "TALK_BALTHAZAR_MEET_DESCRIPTION_WEAK" },
+      { "text": "What's in it for me?", "topic": "TALK_BALTHAZAR_MEET_REWARD_WEAK" },
+      { "text": "Why don't these robots attack me?", "topic": "TALK_BALTHAZAR_MEET_ROBOT_WEAK" },
+      { "text": "Hold on, why are you locked in here?", "topic": "TALK_BALTHAZAR_MEET_BUNKER_WEAK" },
+      { "text": "So who are you?", "topic": "TALK_BALTHAZAR_MEET_BALTHAZAR_WEAK" },
+      { "text": "Walk away.", "topic": "TALK_DONE" }
+    ]
+  },
+  {
+    "id": "TALK_BALTHAZAR_MEET_BUNKER_WEAK_SENSE_MINDS",
+    "type": "talk_topic",
+    "dynamic_line": "&You reach out with your powers, looking for the presence of another mind within the bunker complex, and find…nothing.  To your psychic senses, the place is an empty as a tomb.",
+    "responses": [
+      { "text": "That sounds rough.", "topic": "TALK_BALTHAZAR_MEET_BUNKER_FOLLOWUP_WEAK" },
+      { "text": "So who are you?", "topic": "TALK_BALTHAZAR_MEET_BALTHAZAR_WEAK" },
+      { "text": "Come on, what really happened?", "topic": "TALK_BALTHAZAR_MEET_BALTHAZAR_WEAK_SENSED_MINDS" }
+    ]
+  },
+  {
+    "id": "TALK_BALTHAZAR_MEET_BALTHAZAR_WEAK_SENSED_MINDS",
+    "type": "talk_topic",
+    "dynamic_line": "What are you talking about?  I'm a combat engineer who got sent here to hold this bunker.  I don't know what's wrong with the doors but I can't get out.",
+    "responses": [
+      { "text": "Alright, fine.", "topic": "TALK_BALTHAZAR_MEET_DESCRIPTION_WEAK" },
+      { "text": "How come you're locked up?", "topic": "TALK_BALTHAZAR_MEET_BUNKER_WEAK" }
+    ]
+  }
+]
