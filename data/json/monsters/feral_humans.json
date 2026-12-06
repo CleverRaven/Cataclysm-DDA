@@ -51,7 +51,7 @@
       [ "PARROT_AT_DANGER", 0 ]
     ],
     "death_drops": "feral_humans_death_drops_pipe",
-    "upgrades": { "half_life": 360, "into_group": "GROUP_ZOMBIE_UPGRADE" },
+    "upgrades": { "half_life": 360, "into_group": "GROUP_FERAL_HUMAN_UPGRADE" },
     "zombify_into": "mon_zombie",
     "fungalize_into": "mon_feral_human_pipe_fungal_infected",
     "anger_triggers": [ "FRIEND_DIED", "FRIEND_ATTACKED", "HURT", "PLAYER_CLOSE", "PLAYER_WEAK" ],
@@ -606,7 +606,7 @@
     "description": "Clad in the remnants of an orange jumpsuit, this feral swings a pipe as they walk.  They hold it in one hand and move it like it's a stick, despite the fittings on the end that must be increasing its weight.",
     "relative": { "melee_skill": 2, "melee_dice": 1, "melee_dice_sides": 2, "dodge": 2 },
     "//": "Much shorter half-life since Noonien both reduces healing and suppresses feelings of hunger",
-    "upgrades": { "half_life": 90, "into_group": "GROUP_ZOMBIE_UPGRADE" },
+    "upgrades": { "half_life": 90, "into_group": "GROUP_FERAL_HUMAN_UPGRADE" },
     "special_attacks": [
       { "id": "smash", "throw_strength": 20, "cooldown": 25 },
       { "id": "bio_op_takedown", "cooldown": 15 },
