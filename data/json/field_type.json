@@ -2814,5 +2814,18 @@
     "indestructible": true,
     "priority": -1,
     "display_field": true
+  },
+  {
+    "id": "fd_gozu_hell_floating_sand",
+    "looks_like": "fd_smoke",
+    "type": "field_type",
+    "intensity_levels": [
+      { "name": "floating sand", "color": "yellow", "transparent": false },
+      { "name": "floating sand", "color": "yellow", "transparent": false }
+    ],
+    "decrease_intensity_on_contact": false,
+    "indestructible": true,
+    "priority": -1,
+    "display_field": true
   }
 ]

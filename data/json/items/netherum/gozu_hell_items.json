@@ -23,7 +23,7 @@
     "subtypes": [ "ARMOR" ],
     "id": "gozu_hell_futuristic_insigna",
     "name": { "str": "insignia" },
-    "description": "Some kind of rank insignia or identifying badge, badly damaged by sand and time.  ",
+    "description": "Some kind of rank insignia or identifying badge, badly damaged by sand and time.",
     "weight": "4 g",
     "volume": "10 ml",
     "price": "5 USD",
@@ -45,7 +45,7 @@
       },
       {
         "id": "gozu_hell_futuristic_insigna_supercontinent",
-        "description": "This one is a planet surrounded by olive branches that looks very familiar until you realize that the planet has a single supercontinent.",
+        "description": "This one is blue, with a planet surrounded by olive branches that looks very familiar until you realize that the planet has a single supercontinent.",
         "append": true,
         "weight": 5
       },

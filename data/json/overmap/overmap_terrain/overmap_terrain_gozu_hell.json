@@ -103,5 +103,14 @@
     "looks_like": "empty_rock",
     "see_cost": "opaque",
     "travel_cost_type": "basement"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": [ "gozu_hell_large_fractal_w", "gozu_hell_large_fractal_c", "gozu_hell_large_fractal_e" ],
+    "name": "sand fractal",
+    "sym": "S",
+    "color": "light_gray",
+    "see_cost": "full_high",
+    "vision_levels": "blends_till_details"
   }
 ]

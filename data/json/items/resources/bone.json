@@ -249,7 +249,7 @@
     "subtypes": [ "MILLING", "COMESTIBLE" ],
     "name": { "str": "humanoid skull" },
     "description": {
-      "str": "The skull of something that looks very similar to a human being. Carrying this around probably isn't going to win you any friends.",
+      "str": "The skull of something that looks very similar to a human being.  Carrying this around probably isn't going to win you any friends.",
       "//~": "NO_I18N"
     },
     "copy-from": "skull_abstract",
@@ -270,6 +270,13 @@
         "name": { "str": "humanoid skull" },
         "description": "A skull with extremely thick brow ridges and a flattened cranium.",
         "append": true
+      },
+      {
+        "id": "skull_humanoid_nobilis",
+        "//": "This is meant to be post-modern continuation of evolution, though not as far as the inhuman skull below.  If Homo Erectus is on one end, we're in the middle and this is the other end",
+        "name": { "str": "humanoid skull" },
+        "description": "A skull with a slightly enlarged cranium and large eye sockets.  The jaw is thinner and narrower, and the teeth flatter, than a human.",
+        "append": true
       }
     ]
   },
@@ -279,7 +286,7 @@
     "subtypes": [ "MILLING", "COMESTIBLE" ],
     "name": { "str": "inhuman skull" },
     "description": {
-      "str": "The skull of something that looks almost but not like a human being. Carrying this around probably isn't going to win you any friends.",
+      "str": "The skull of something that looks almost but not like a human being.  Carrying this around probably isn't going to win you any friends.",
       "//~": "NO_I18N"
     },
     "copy-from": "skull_abstract",
@@ -308,7 +315,7 @@
       {
         "id": "skull_inhuman_bone_crest",
         "name": { "str": "inhuman skull" },
-        "description": "A human skull, but greatly elongated.  The back part of the skull expands outward into a horizontal fan of bone, like a crest extending 20 cm away from the main body."
+        "description": "A human skull, but greatly elongated.  The back part of the skull expands outward into a horizontal fan of bone, like a crest extending 25 cm away from the cranium."
       },
       {
         "id": "skull_inhuman_black",
@@ -318,7 +325,7 @@
       {
         "id": "skull_inhuman_posthuman",
         "name": { "str": "inhuman skull" },
-        "description": "A human-like skull, but with greatly enlarged eye sockets, a narrow jaw, and a small nasal cavity below a large cranium.  All of its teeth are flat."
+        "description": "A human-like skull, but with greatly enlarged eye sockets, a narrow, pointed jaw, and a small nasal cavity below a large cranium.  All of its teeth are flat."
       }
     ]
   },

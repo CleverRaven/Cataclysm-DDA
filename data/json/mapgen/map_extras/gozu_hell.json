@@ -99,5 +99,40 @@
         }
       ]
     }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "mx_gozu_hell_floating_sand",
+    "object": {
+      "rows": [
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "flags": [ "ALLOW_TERRAIN_UNDER_OTHER_DATA" ],
+      "terrain": { "s": "t_sand_fractal_ground" },
+      "fields": { "s": { "field": "fd_gozu_hell_floating_sand", "intensity": 2 } }
+    }
   }
 ]
