@@ -1649,14 +1649,14 @@ Powers causing telepathic damage have a 5% chance to down the target, a 33% chan
 *Prerequisites*: Starting power<br />
 </details>
 <details>
-<summary><h3>Leucocyte Accumulation</h3></summary>
+<summary><h3>Leukocyte Accumulation</h3></summary>
 
 *Difficulty*: 2<br />
 *Target*: Self<br />
 *Duration*: 5 minutes and 54 seconds to 25 minutes and 50 seconds, plus 21 seconds to 4 minutes and 58 seconds per power level.<br />
 *Stamina Cost*: 3500, minus 80 per level to a minimum of 1350<br />
 *Channeling Time*: 250 moves, minus 9.5 moves per level to a minimum of 35<br />
-*Effects*: Focus the psion's healing on a single body part, increasing its healing rate by 20x + 6x per power level, but reducing the healing rate of every other body part by 99%. Leucocyte Accumulation is incompatible with Healthy Glow.<br />
+*Effects*: Focus the psion's healing on a single body part, causing wounds to heal faster, but reducing the healing rate of every other body part by 99%. Wound timers are advanced by 30 minutes plus 120 to 480 seconds times your power level, every hour minus 30 to 120 seconds times your power level. Leucocyte Accumulation is incompatible with Healthy Glow.<br />
 *Prerequisites*: Healthy Glow 5<br />
 </details>
 <details>
