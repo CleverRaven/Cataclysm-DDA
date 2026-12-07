@@ -686,8 +686,8 @@ bool wound_type::can_be_applied( const Character *who, const bp_wounds &pt_wd,
 const wound_type_progress_timer *wound_type::find_progress_timer( const
         wound_type_progress_timer_id &timer_id ) const
 {
-    for (const wound_type_progress_timer& wtpt : progress_timer) {
-        if (wtpt.id == timer_id) {
+    for( const wound_type_progress_timer &wtpt : progress_timer ) {
+        if( wtpt.id == timer_id ) {
             return &wtpt;
         }
     }
@@ -724,32 +724,32 @@ void wound::deserialize( const JsonObject &jsin )
 {
     jsin.allow_omitted_members();
     jsin.read( "type", type );
-    
-    //to be removed in the future
-    const bool had_legacy_timers = jsin.has_array("wound_progress_timer");
-    const bool read_timers = jsin.read("progress_timer", progress_timer);
-    jsin.read("hp_damage", hp_damage);
-    jsin.read("pain", pain);
 
-    if (!type.is_valid()) {
+    //to be removed in the future
+    const bool had_legacy_timers = jsin.has_array( "wound_progress_timer" );
+    const bool read_timers = jsin.read( "progress_timer", progress_timer );
+    jsin.read( "hp_damage", hp_damage );
+    jsin.read( "pain", pain );
+
+    if( !type.is_valid() ) {
         progress_timer.clear();
         return;
     }
 
-    const wound_type& wt = *type;
+    const wound_type &wt = *type;
 
     // migration, remove in 0.L
-    if (had_legacy_timers && !read_timers) {
+    if( had_legacy_timers && !read_timers ) {
         progress_timer = wt.assign_progress_timers();
         return;
     }
 
     progress_timer.erase(
-        std::remove_if(progress_timer.begin(), progress_timer.end(),
-            [&wt](const wound_progress_timer& wpt) {
-                return wt.find_progress_timer(wpt.id) == nullptr;
-            }),
-        progress_timer.end());
+        std::remove_if( progress_timer.begin(), progress_timer.end(),
+    [&wt]( const wound_progress_timer & wpt ) {
+        return wt.find_progress_timer( wpt.id ) == nullptr;
+    } ),
+    progress_timer.end() );
 
     jsin.read( "progress_timer", progress_timer );
     jsin.read( "hp_damage", hp_damage );
@@ -983,17 +983,19 @@ bool wound_timer_filter::matches_bodypart( const bodypart_id &bp ) const
 
 bool wound::matches_filter( const wound_timer_filter &filter ) const
 {
-    if (progress_timer.empty()) { return false; }
-    const wound_type& wt = *type;
-    if (!filter.matches_wound(wt)) {
+    if( progress_timer.empty() ) {
         return false;
     }
-    for (const wound_progress_timer& timer : progress_timer) {
-        if (timer.duration == calendar::INDEFINITELY_LONG_DURATION) {
+    const wound_type &wt = *type;
+    if( !filter.matches_wound( wt ) ) {
+        return false;
+    }
+    for( const wound_progress_timer &timer : progress_timer ) {
+        if( timer.duration == calendar::INDEFINITELY_LONG_DURATION ) {
             continue;
         }
-        const wound_type_progress_timer* timer_type = wt.find_progress_timer(timer.id);
-        if (timer_type != nullptr && filter.matches_timer(*timer_type)) {
+        const wound_type_progress_timer *timer_type = wt.find_progress_timer( timer.id );
+        if( timer_type != nullptr && filter.matches_timer( *timer_type ) ) {
             return true;
         }
     }
