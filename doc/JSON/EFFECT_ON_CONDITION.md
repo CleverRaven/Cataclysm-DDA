@@ -3467,6 +3467,101 @@ Removes all wounds from all body parts
   }
 ```
 
+#### `u_mod_wounds`, `npc_mod_wounds`
+
+Advances or rewinds `progress_timer` on wounds affecting alpha or beta talker.
+
+Unlike passive time progression, this effect:
+
+- Applies the duration directly without scaling by character lifestyle or `REGEN_WOUND` modifiers.
+- Can advance or rewind timers flagged with `NO_PASSIVE_PROGRESS`.
+- Only modifies `progress_timer` (it does not tick `mod_values` such as bleeding, pain, or vitamin drain or trigger `periodic_message`).
+- Always ignores timers with indefinite duration.
+- When advancing completes a timer and its `chance` roll succeeds, the wound is removed (and transitions to `to_wound` if set), remaining timers on that wound stop processing, and leftover duration does not spill over into the newly created wound. If the `chance` roll fails, that timer resets to `0` with a rerolled duration and remaining matching timers on the wound still process.
+- When rewinding (negative duration), timer progress is clamped at `0` and never reverts a wound to a previous stage.
+
+| Syntax | Optionality | Value | Info |
+| --- | --- | --- | --- |
+| "u_mod_wounds", "npc_mod_wounds" | **mandatory** | int, duration, [variable object](#variable-object) or value between two | Amount of time to apply to matching wound timers. Positive values advance timers. Negative values (passed as a negative int in seconds or a `math` expression) rewind timer progress down to `0`. `0` does nothing |
+| "max_targets" | optional | int, [variable object](#variable-object) or value between two | Default `0` (values are truncated to int). Maximum number of matching wounds to affect. Values `<= 0` affect all matching wounds. When `> 0`, matching wounds are prioritized by: bleeding wounds first, then higher severity, then higher current HP damage |
+| "target_part" | optional | string, [variable object](#variable-object), or array of both | Restricts the effect to specific `bodypart_id`(s). Omitting it targets all body parts; passing an empty array `[]` affects no body parts. Combined (AND) with any body part type/flag filters below. Prefer `whitelist_bp_types` / `whitelist_bp_flags` over this as hardcoding literal bodypart IDs means mutated and modded limbs are missed. Use `target_part` mainly for dynamic variables (such as from `u_pick_bodypart` or event context vars) or targeting a single VERY specific limb |
+| "whitelist_timer_flags" | optional | array of strings | If non-empty, only timers with at least one of these flags are modified. If omitted or empty, all finite timers match |
+| "excluded_wound_flags" | optional | array of strings | If non-empty, wounds whose `"flags"` contain any of these flags are skipped |
+| "whitelist_bp_types" | optional | array of strings | If non-empty, only body parts with at least one of these `bp_type` are affected |
+| "blacklist_bp_types" | optional | array of strings | Body parts with any of these `bp_type` are excluded; takes precedence over `whitelist_bp_types` |
+| "whitelist_bp_flags" | optional | array of strings | If non-empty, only body parts with at least one of these flags are affected |
+| "blacklist_bp_flags" | optional | array of strings | Body parts with any of these flags are excluded; takes precedence over `whitelist_bp_flags` |
+| "out_var" | optional | [variable object](#variable-object) | Stores the total time actually applied across all affected wounds, in seconds (always `>= 0`, even when rewinding; `0` if nothing was modified). Each affected wound contributes the maximum seconds applied to any of its matching timers, clamped to remaining time (advancing) or current progress (rewinding) |
+
+##### Valid talkers:
+
+| Avatar | NPC | Monster | Furniture | Item | Vehicle |
+| ------ | --------- | ---- | ------- | --- | ---- |
+| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+
+##### Examples
+
+Advance `NATURAL_HEALING` timers on up to 2 highest-priority wounds by 20 minutes and store total applied seconds in `_heal_seconds`
+
+```jsonc
+{
+  "type": "effect_on_condition",
+  "id": "EOC_HEAL_ORGANIC_LIMBS",
+  "effect": [
+    {
+      "u_mod_wounds": "20 minutes",
+      "max_targets": 2,
+      "whitelist_timer_flags": [ "NATURAL_HEALING" ],
+      "whitelist_bp_types": [ "arm", "leg" ],
+      "blacklist_bp_flags": [ "BIONIC_LIMB" ],
+      "out_var": { "context_val": "time_used" }
+    },
+    {
+      "if": { "math": [ "_time_used > 0" ] },
+      "then": { "u_message": "Your wounds start to close." }
+    }
+  ]
+}
+```
+
+Pick a wounded body part and advance `NATURAL_HEALING` timers on that limb by 30 minutes, skipping wounds tagged with `MY_WOUND_FLAG`
+
+```jsonc
+{
+  "type": "effect_on_condition",
+  "id": "EOC_TREAT_PICKED_LIMB",
+  "effect": [
+    { "u_pick_bodypart": { "context_val": "bp" }, "wounded": true },
+    {
+      "u_mod_wounds": "30 minutes",
+      "target_part": { "context_val": "bp" },
+      "whitelist_timer_flags": [ "NATURAL_HEALING" ],
+      "excluded_wound_flags": [ "X_WOUND_FLAG" ]
+    }
+  ]
+}
+```
+
+Advance NO_PASSIVE_PROGRESS repair timers by 1 hour on bionic limbs only excluding head and torso
+
+```jsonc
+{
+  "u_mod_wounds": "1 hour",
+  "whitelist_bp_flags": [ "BIONIC_LIMB" ],
+  "blacklist_bp_types": [ "head", "torso" ],
+  "whitelist_timer_flags": [ "NO_PASSIVE_PROGRESS" ]
+}
+```
+
+Rewind NATURAL_HEALING timers by 10 minutes across all non-bionic body parts
+```jsonc
+{
+  "u_mod_wounds": { "math": [ "-time('10 m')" ] },
+  "whitelist_timer_flags": [ "NATURAL_HEALING" ],
+  "blacklist_bp_flags": [ "BIONIC_LIMB" ]
+}
+```
+
 #### `u_deal_damage`, `npc_deal_damage`
 
 Deal damage, the same way melee attack deals damage; it can't be dodged, but it can be mitigated by armor

@@ -111,32 +111,6 @@ std::unordered_map<bodypart_str_id, std::vector<bodypart_str_id>> combined_simil
 
 } // namespace
 
-static body_part legacy_id_to_enum( const std::string &legacy_id )
-{
-    static const std::unordered_map<std::string, body_part> body_parts = {
-        { "TORSO", bp_torso },
-        { "HEAD", bp_head },
-        { "EYES", bp_eyes },
-        { "MOUTH", bp_mouth },
-        { "ARM_L", bp_arm_l },
-        { "ARM_R", bp_arm_r },
-        { "HAND_L", bp_hand_l },
-        { "HAND_R", bp_hand_r },
-        { "LEG_L", bp_leg_l },
-        { "LEG_R", bp_leg_r },
-        { "FOOT_L", bp_foot_l },
-        { "FOOT_R", bp_foot_r },
-        { "NUM_BP", num_bp },
-    };
-    const auto &iter = body_parts.find( legacy_id );
-    if( iter == body_parts.end() ) {
-        debugmsg( "Invalid body part legacy id %s", legacy_id.c_str() );
-        return num_bp;
-    }
-
-    return iter->second;
-}
-
 /** @relates string_id */
 template<>
 const limb_score &string_id<limb_score>::obj() const
@@ -387,18 +361,6 @@ void body_part_type::load( const JsonObject &jo, std::string_view )
     optional( jo, was_loaded, "is_vital", is_vital, false );
 
     mandatory( jo, was_loaded, "limb_types", limbtypes, limb_type_reader{ _primary_limb_type, 1.0f } );
-
-    // tokens are actually legacy code that should be on their way out.
-    if( !was_loaded ) {
-        optional( jo, was_loaded, "legacy_id", legacy_id, "BP_NULL" );
-        if( legacy_id != "BP_NULL" ) {
-            token = legacy_id_to_enum( legacy_id );
-        }
-    } else {
-        // we need to clear this because any bodypart using copy-from will not be a legacy part.
-        legacy_id = "BP_NULL";
-        token = body_part::num_bp;
-    }
 
     optional( jo, was_loaded, "env_protection", env_protection, 0 );
 

@@ -508,7 +508,7 @@
       { "item": "plastic_shopping_bag", "prob": 10, "count": [ 1, 3 ] },
       { "group": "denatured_alcohol_part", "prob": 5 },
       { "group": "methanol_part", "prob": 5 },
-      { "item": "chem_washing_soda", "prob": 50, "count": [ 1, -1 ] },
+      { "group": "washing_soda_box_part", "prob": 20 },
       { "group": "bleach_jug_part", "prob": 75 },
       { "group": "ammonia_hydroxide_bottle_twoliter_part", "prob": 65 },
       {
@@ -791,7 +791,7 @@
       { "item": "comb_lice", "prob": 2 },
       { "group": "bleach_jug_part", "prob": 15 },
       { "group": "ammonia_hydroxide_bottle_twoliter_part", "prob": 20 },
-      { "item": "chem_washing_soda", "prob": 10, "count": [ 1, -1 ] },
+      { "group": "washing_soda_box_part", "prob": 20 },
       { "group": "borax_box_part", "prob": 10 },
       { "item": "string_floss", "count": [ 1, 2 ], "prob": 60 },
       { "group": "tampon_box_used", "prob": 10 },
