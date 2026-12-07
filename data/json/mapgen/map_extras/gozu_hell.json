@@ -135,11 +135,11 @@
       "fields": {
         "s": { "field": "fd_gozu_hell_floating_sand", "intensity": 2 },
         ".": { "field": "fd_gozu_hell_floating_sand", "intensity": 2 }
-      },
-      "place_nested": [ { "chunks": [ "mx_gozu_hell_floating_sand_z1" ], "x": 0, "y": 0, "z": 1 } ]
+      }
     }
   },
   {
+    "//": "Currently, including this mapgen above the floating sand extra causes a silent crash.",
     "type": "mapgen",
     "nested_mapgen_id": "mx_gozu_hell_floating_sand_z1",
     "object": {

@@ -2836,7 +2836,7 @@
     "looks_like": "fd_smoke",
     "type": "field_type",
     "intensity_levels": [
-      { "name": "floating sand", "color": "yellow", "transparent": false },
+      { "name": "floating sand", "color": "yellow", "transparent": true },
       { "name": "floating sand", "color": "yellow", "transparent": false }
     ],
     "decrease_intensity_on_contact": false,

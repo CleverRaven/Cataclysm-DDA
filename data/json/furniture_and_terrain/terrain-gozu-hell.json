@@ -23,7 +23,7 @@
     "type": "terrain",
     "id": "t_sand_fractal_ground",
     "name": "fractal sand",
-    "description": "A large area of fine sand, forming whorls and fractal patterns.  The whorls rise in the air and continue repeating in endlessly diminishing patterns as they climb into the gloaming.",
+    "description": "A large area of fine sand, forming whorls and fractal patterns.  The whorls rise thickly in the air and continue repeating in endlessly diminishing patterns as they climb into the gloaming.",
     "symbol": ".",
     "color": "yellow",
     "move_cost": 3,

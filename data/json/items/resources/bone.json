@@ -246,7 +246,8 @@
   {
     "type": "ITEM",
     "id": "skull_humanoid",
-    "subtypes": [ "MILLING", "COMESTIBLE" ],
+    "look_like": "skull_human",
+    "subtypes": [ "COMESTIBLE" ],
     "name": { "str": "humanoid skull" },
     "description": {
       "str": "The skull of something that looks very similar to a human being.  Carrying this around probably isn't going to win you any friends.",
@@ -268,22 +269,21 @@
       {
         "id": "skull_humanoid_denisovan",
         "name": { "str": "humanoid skull" },
-        "description": "A skull with extremely thick brow ridges and a flattened cranium.",
-        "append": true
+        "description": "A skull with extremely thick brow ridges and a flattened cranium."
       },
       {
         "id": "skull_humanoid_nobilis",
         "//": "This is meant to be post-modern continuation of evolution, though not as far as the inhuman skull below.  If Homo Erectus is on one end, we're in the middle and this is the other end",
         "name": { "str": "humanoid skull" },
-        "description": "A skull with a slightly enlarged cranium and large eye sockets.  The jaw is thinner and narrower, and the teeth flatter, than a human.",
-        "append": true
+        "description": "A skull with a slightly enlarged cranium and large eye sockets.  The jaw is thinner and narrower, and the teeth flatter, than a human."
       }
     ]
   },
   {
     "type": "ITEM",
     "id": "skull_inhuman",
-    "subtypes": [ "MILLING", "COMESTIBLE" ],
+    "look_like": "skull_human",
+    "subtypes": [ "COMESTIBLE" ],
     "name": { "str": "inhuman skull" },
     "description": {
       "str": "The skull of something that looks almost but not like a human being.  Carrying this around probably isn't going to win you any friends.",
