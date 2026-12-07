@@ -220,8 +220,6 @@ struct body_part_type {
 
     public:
         bodypart_str_id id;
-        // Legacy "string id"
-        std::string legacy_id;
         // "Parent" of this part for damage purposes - main parts are their own "parents"
         bodypart_str_id main_part;
         // "Parent" of this part for connectedness - should be next part towards head.
