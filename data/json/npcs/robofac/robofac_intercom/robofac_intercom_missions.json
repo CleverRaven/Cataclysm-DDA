@@ -764,7 +764,13 @@
       { "text": "Where is this manufacturer?", "topic": "MISSION_ROBOFAC_INTERCOM_3_ADVICE_Location" },
       {
         "text": "You mention hazard pay.  What dangers are there?",
-        "topic": "MISSION_ROBOFAC_INTERCOM_3_ADVICE_DANGERS"
+        "topic": "MISSION_ROBOFAC_INTERCOM_3_ADVICE_DANGERS_MOM_PREMONITION",
+        "condition": { "test_eoc": "EOC_CONDITION_MOM_PREMONITION_COLLAPSED_TOWER" }
+      },
+      {
+        "text": "You mention hazard pay.  What dangers are there?",
+        "topic": "MISSION_ROBOFAC_INTERCOM_3_ADVICE_DANGERS",
+        "condition": { "test_eoc": "EOC_CONDITION_MOM_NO_PREMONITION_OR_VANILLA_COLLAPSED_TOWER" }
       },
       { "text": "What else do you have available?", "topic": "TALK_ROBOFAC_INTERCOM_CONTRACTS" }
     ]

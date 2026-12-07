@@ -418,7 +418,7 @@ The Gradle project lives under `android/`. Build it from the command line or ope
 
 Install build dependencies. For a desktop Ubuntu installation:
 
-    sudo apt-get install openjdk-17-jdk-headless gettext ccache
+    sudo apt-get install openjdk-17-jdk-headless gettext ccache python3 glslang-tools
 
 Install the Android SDK and NDK via `sdkmanager`:
 
@@ -435,6 +435,8 @@ export PATH=$PATH:$ANDROID_HOME/platform-tools
 ```
 
 `ccache` is wired through `-DCMAKE_CXX_COMPILER_LAUNCHER=ccache` in `android/app/build.gradle`. Install it and the build picks it up automatically.
+
+The `compileShaders` Gradle task compiles `data/shaders` to SPIR-V so the SDL_GPU renderer and smooth lighting work on device; it needs `python3` and `glslangValidator` on `PATH`. Shaders shipped prebuilt (as the release workflow does) are skipped and need neither.
 
 ### Android device setup
 

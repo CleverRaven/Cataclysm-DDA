@@ -314,7 +314,7 @@
         "( 49285 + (u_spell_count('school': 'ARVORE') * 5942) + (u_skill('gramarye') * 14953) ) * scaling_factor(u_val('perception') ) * paraclesian_post_threshold_doubler(1)"
       ]
     },
-    "learn_spells": { "arvore_summon_preservation_container": 6 }
+    "learn_spells": { "arvore_restore_rot_fruits_spell": 5, "arvore_summon_preservation_container": 8 }
   },
   {
     "id": "arvore_cultivate_goblin_fruit",
@@ -402,7 +402,7 @@
         "( 39821 + (u_spell_count('school': 'ARVORE') * 19531) + (u_skill('gramarye') * 48531 ) ) * scaling_factor(u_val('perception') )"
       ]
     },
-    "learn_spells": { "arvore_summon_preservation_container": 9, "arvore_turn_into_tree": 18 }
+    "learn_spells": { "arvore_restore_rot_fruits_spell": 5, "arvore_summon_preservation_container": 9, "arvore_turn_into_tree": 18 }
   },
   {
     "id": "arvore_roots_crack_the_foundation",
@@ -469,6 +469,33 @@
     "magic_type": "xedra_arvore_magick",
     "base_energy_cost": 200,
     "base_casting_time": 3000
+  },
+  {
+    "id": "arvore_restore_rot_fruits_spell",
+    "type": "SPELL",
+    "name": { "str": "Gift of First Fruits" },
+    "description": "While in the wild, fill a fruit or vegetable foodstuff with the verdant power of nature, restoring it to a point as though it were freshly picked from the ground.",
+    "flags": [ "SOMATIC", "VERBAL" ],
+    "max_level": 15,
+    "difficulty": 5,
+    "spell_class": "ARVORE",
+    "valid_targets": [ "self" ],
+    "caster_condition": {
+      "and": [
+        "u_is_outside",
+        { "test_eoc": "EOC_CONDITION_CHECK_ARVORE_ON_NATURAL_TERRAIN" },
+        { "test_eoc": "EOC_CONDITION_CHECK_ARVORE_IN_THE_WILD" }
+      ]
+    },
+    "caster_condition_fail_message": "You must be surrounded by nature and away from civilization to cast First Fruits.",
+    "skill": "gramarye",
+    "effect": "effect_on_condition",
+    "effect_str": "EOC_ARVORE_RESTORE_ROT_FRUITS",
+    "shape": "blast",
+    "magic_type": "xedra_arvore_magick",
+    "base_energy_cost": { "math": [ "max( (650 + (u_spell_count('school': 'ARVORE') * -6.8) + (u_skill('gramarye') * -10.5) ), 350)" ] },
+    "base_casting_time": { "math": [ "max( (6000 + (u_spell_count('school': 'ARVORE') * -85.8) + (u_skill('gramarye') * -127.6) ), 1500)" ] },
+    "learn_spells": { "arvore_summon_preservation_container": 5 }
   },
   {
     "id": "arvore_summon_preservation_container",
@@ -745,7 +772,12 @@
     "teachable": false,
     "base_energy_cost": { "math": [ "max( (1000 + (u_spell_count('school': 'ARVORE') * 10.4) + (u_skill('gramarye') * -22.8) ), 500)" ] },
     "base_casting_time": { "math": [ "max( (6000 + (u_spell_count('school': 'ARVORE') * -85.8) + (u_skill('gramarye') * -127.6) ), 1500)" ] },
-    "learn_spells": { "arvore_summon_preservation_container": 6, "arvore_tree_singing_spell": 10, "arvore_nurture_the_green_aoe": 14 }
+    "learn_spells": {
+      "arvore_restore_rot_fruits_spell": 4,
+      "arvore_summon_preservation_container": 6,
+      "arvore_tree_singing_spell": 10,
+      "arvore_nurture_the_green_aoe": 14
+    }
   },
   {
     "id": "arvore_nurture_the_green_aoe",

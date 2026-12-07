@@ -41,11 +41,30 @@ Align bleed values to the ones in body_parts.json unless being instructed otherw
         "mod": 0.15  // for `mod`, the game will first sums all the `mod` of the same score, and then multiplies the final value by [ 1 - total ]
       },           // so single wound with mod 0.15 corresponds to 15% reduction of grip. so if limb score is 0.5, it will be decreased to 0.425
     ],           // flat reduction is applied first, mod is applied later
-    "progress_timer": {   // this wound may transform into another wound over time
+    "progress_timer": {   
       "id": "scratch_medium",
       "time": [ "2 minutes", "4 minutes" ],
-      "message": "Suddenly the scratch on your %s got wider!" // argument %s is body part name
+      "message": "Suddenly the scratch on your %s got wider!" 
     },
+    "progress_timer": [ // this wound may heal, or transform into another wound, over time
+      {
+        "id": "wound_progress_id",  // optional. if omitted, an ID is automatically generated as `<wound_id>_to_<to_wound>_<index>` (or `to_none` if `to_wound` is unset). 
+                                    // Specify manually only if you want a custom ID or one that stays stable if timers are reordered
+
+        "time": "180 hours",
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" , "NO_PASSIVE_PROGRESS" ], // explanation of what every possible flag does is below
+      },
+      {
+        "time": [ "48 hours", "84 hours" ], // when the effect of this timer will be applied; actual time will be rolled between these two durations
+        "to_wound": "bruise_small", // when timer will finish, this wound will be applied, and original wound will be deleted. Lack of to_wound would simply delete the wound after expiring
+        "message": "The bruising on your %s is faint now, and will soon disappear." // argument %s is body part name
+      },
+      {
+        "to_wound": "bruise_small_infected",
+        "time": [ "1 hours", "2 hours" ],
+        "chance": 20 // 0% to 100% chance to apply this specific would; if failed, the duration will be rerolled, and wound will tick once again
+      }
+    ],
     "mod_values": [ // defines variety of effect that happen over time while wound is presented
       {
         "type": "PAIN", // type of said effect. Currently supported are PAIN (increases the pain value of wound until treated), BLEED (drips some blood on the ground) and VITAMIN (decreases specific vitamin in character body)
@@ -61,6 +80,7 @@ Align bleed values to the ones in body_parts.json unless being instructed otherw
       "message": "OH NO YOUR WOUND ON YOUR %s IS BLEEDING CLOSE IT CLOSE IT CLOSE IT!", // argument %s is body part name
       "rate": "2 seconds"
     },
+    "flags": [ "FLAG_A", "FLAG_B" ] // optional array of flag IDs attached to this wound type to be used as filter by u_mod_wounds / npc_mod_wounds
     "whitelist_flags": [ "FLAG_A", "FLAG_B" ], // only character that has any of these flags can receive this wound
     "blacklist_flag": [ "FLAG_C", "FLAG_D" ], // if chartacter has any of these flags, they cannot receive this wound
     "whitelist_body_part_types": [ "leg", "arm" ], // if used, this wound can be applied only at bodyparts of this type. Possible values are: head, torso, sensor, mouth, arm, hand, leg, foot, wing, tail, other
@@ -69,6 +89,15 @@ Align bleed values to the ones in body_parts.json unless being instructed otherw
     "blacklist_bp_with_flag": [ "BIONIC_LIMB" ], // Bodyparts with this flags cannot receive this wound.
   }
 ```
+
+#### progress_timer flags
+progress_timer uses next flags:
+
+| flag| description |
+|---|---|
+| MAIN_TIMER | Used by the game to declare this specific timer as a main one, so the game knows how to scale the pain and HP penalty as healing goes. If a wound has only one `progress_timer` and it has `NATURAL_HEALING`, it will get `MAIN_TIMER` autoassigned |
+| NATURAL_HEALING | This wound is organic, and its healing, if present, is affected by character lifestyle and REGEN_WOUND enchantment |
+| NO_PASSIVE_PROGRESS | Prevents the timer from advancing during passive time progression, while allowing it to be explicitly advanced or rewound via `u_mod_wounds` / `npc_mod_wounds`. *Bionics should have this* unless subject to `NATURAL_HEALING`. |
 
 ### wound_fix
 

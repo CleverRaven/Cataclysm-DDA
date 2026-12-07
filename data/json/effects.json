@@ -6030,5 +6030,25 @@
     "desc": [ "" ],
     "removes_effects": [ "effect_skeleton_hulk_charge_up" ],
     "remove_message": "message"
+  },
+  {
+    "id": "crowned_speaking",
+    "type": "effect_type",
+    "name": [ "Inhuman Migraine" ],
+    "desc": [
+      "Some alien mind reached out and touched yours with the finesse and gentleness of a sledgehammer.  Your head throbs like it'll explode, and it's hard to think."
+    ],
+    "apply_message": "You feel a sudden, violent sensation of vertigo as your head is flooded with noise.",
+    "rating": "bad",
+    "max_duration": "1 m",
+    "base_mods": {
+      "vomit_chance": [ 250 ],
+      "int_mod": [ -4, -2 ],
+      "pain_min": [ 10 ],
+      "pain_max": [ 20 ],
+      "pain_max_val": [ 50 ],
+      "pain_amount": [ 2, 5 ],
+      "pain_chance": [ 5 ]
+    }
   }
 ]

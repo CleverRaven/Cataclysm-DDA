@@ -234,6 +234,7 @@ Labyrinth expansion: sprawling buildings, raised walkways, and transitions to-an
 Sci-fi horrors from imagined wars.
 Add Marloss evangelists.
 Marloss Evangelists
+Labyrinth monsters: Fleshborg edition
 
 
 ## Interface:
@@ -694,6 +695,8 @@ NPCs fetch construction components from containers and spread over construction 
 Fix dragged furniture deleting every second item
 Wounds with only progress timer doesn't get updated
 Allow mutations to destroy all conflicting bionics
+Stop non mycus from auto eating mycus comestibles
+Monsters no longer discount terrain movement penalties when stumbling
 
 ## Performance:
 can_contain: calculate pocket volume once (huge speed up in special cases)
@@ -721,6 +724,7 @@ Speed up the repair and construction menus near large item piles
 Slightly reduce RAM usage of item class
 Lightweight game metrics report.
 Faster sleep by not drawing frames during sleep
+Fix the mess causing most of the lag in the crafting menu
 
 
 ## Infrastructure:
@@ -870,6 +874,7 @@ MSVC C used to build third-party libs
 Fix `Parameter format not correct - -Command` error
 More support for C++20
 Fixed a macro collision on CMake Windows builds
+Compile data/shaders during the Android Gradle build
 
 
 ## I18N and A11Y:

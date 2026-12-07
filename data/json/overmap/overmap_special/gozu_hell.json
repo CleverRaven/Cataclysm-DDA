@@ -1,7 +1,7 @@
 [
   {
     "type": "mapgen",
-    "om_terrain": [ "gozu_hell_lava_pond" ],
+    "om_terrain": "gozu_hell_lava_pond",
     "object": {
       "rotation": [ 0, 3 ],
       "predecessor_mapgen": "gozu_hell_terrain",
@@ -58,7 +58,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "outcrop_gozu_hell" ],
+    "om_terrain": "outcrop_gozu_hell",
     "weight": 100,
     "object": {
       "rotation": [ 0, 3 ],
@@ -90,12 +90,12 @@
         "                        "
       ],
       "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ],
-      "palettes": [ "cave_surface_palette" ]
+      "terrain": { "%": "t_rock", "|": "t_rock" }
     }
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "outcrop_gozu_hell" ],
+    "om_terrain": "outcrop_gozu_hell",
     "weight": 100,
     "object": {
       "rotation": [ 0, 3 ],
@@ -127,12 +127,12 @@
         "                        "
       ],
       "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ],
-      "palettes": [ "cave_surface_palette" ]
+      "terrain": { "%": "t_rock", "|": "t_rock" }
     }
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "outcrop_gozu_hell_bottom" ],
+    "om_terrain": "outcrop_gozu_hell_bottom",
     "object": {
       "fill_ter": "t_solid_sand",
       "rotation": [ 0, 3 ],
@@ -163,12 +163,12 @@
         "                        "
       ],
       "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ],
-      "terrain": { "|": "t_rock", "s": [ [ "t_soil", 1 ], [ "t_rock", 1 ] ] }
+      "terrain": { "%": "t_rock", "|": "t_rock" }
     }
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "standing_stones_highlands" ],
+    "om_terrain": "standing_stones_highlands",
     "object": {
       "predecessor_mapgen": "forest",
       "rows": [
@@ -212,10 +212,10 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "standing_stones_gozu_hell" ],
+    "om_terrain": "standing_stones_gozu_hell",
     "weight": 750,
     "object": {
-      "predecessor_mapgen": "forest",
+      "predecessor_mapgen": "gozu_hell_terrain",
       "rows": [
         "                        ",
         "               ,,,      ",
