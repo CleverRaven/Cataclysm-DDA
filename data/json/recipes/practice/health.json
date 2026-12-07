@@ -69,12 +69,7 @@
         [ "bandages_makeshift", -1 ],
         [ "bandages_makeshift_bleached", -1 ],
         [ "bandages_makeshift_boiled", -1 ],
-        [ "tourniquet_upper", -1 ],
-        [ "tourniquet_upper_XL", -1 ],
-        [ "tourniquet_upper_XS", -1 ],
-        [ "tourniquet_lower", -1 ],
-        [ "tourniquet_lower_XL", -1 ],
-        [ "tourniquet_lower_XS", -1 ],
+        [ "tourniquet", -1 ],
         [ "medical_gauze", -1 ],
         [ "emergency_bandage", -1 ]
       ]
@@ -104,12 +99,7 @@
         [ "bandages_makeshift", -1 ],
         [ "bandages_makeshift_bleached", -1 ],
         [ "bandages_makeshift_boiled", -1 ],
-        [ "tourniquet_upper", -1 ],
-        [ "tourniquet_upper_XL", -1 ],
-        [ "tourniquet_upper_XS", -1 ],
-        [ "tourniquet_lower", -1 ],
-        [ "tourniquet_lower_XL", -1 ],
-        [ "tourniquet_lower_XS", -1 ],
+        [ "tourniquet", -1 ],
         [ "medical_gauze", -1 ],
         [ "emergency_bandage", -1 ]
       ]
