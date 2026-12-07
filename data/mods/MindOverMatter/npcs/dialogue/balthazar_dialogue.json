@@ -157,7 +157,7 @@
   },
   {
     "id": "TALK_BALTHAZAR_MEET_BALTHAZAR_MOM_ACCUSE_ROBOT",
-    "//": "Balthazar turns onn the pity but takes note of the character's questions",
+    "//": "Balthazar turns on the pity but takes note of the character's questions",
     "type": "talk_topic",
     "dynamic_line": "I-I-What?  That's ridiculous!  Why would you accuse me of that?  I told you, I'm stuck in here and need help, please!",
     "speaker_effect": {
