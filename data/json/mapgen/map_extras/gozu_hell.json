@@ -109,8 +109,6 @@
         "                        ",
         "                        ",
         "                        ",
-        "                        ",
-        "                        ",
         "                  .     ",
         "               sssss    ",
         "         .    s .ss.    ",
@@ -130,9 +128,6 @@
         "                  .     ",
         "                        ",
         "                        ",
-        "                        ",
-        "                        ",
-        "                        ",
         "                        "
       ],
       "flags": [ "ALLOW_TERRAIN_UNDER_OTHER_DATA" ],
@@ -146,11 +141,10 @@
   },
   {
     "type": "mapgen",
-    "update_mapgen_id": "mx_gozu_hell_floating_sand_z1",
+    "nested_mapgen_id": "mx_gozu_hell_floating_sand_z1",
     "object": {
+      "mapgensize": [ 24, 24 ],
       "rows": [
-        "                        ",
-        "                        ",
         "                        ",
         "                        ",
         "                        ",
@@ -171,9 +165,6 @@
         "            ssssss ssss ",
         "               s  ss    ",
         "                sssss   ",
-        "                        ",
-        "                        ",
-        "                        ",
         "                        ",
         "                        ",
         "                        ",
