@@ -614,7 +614,7 @@ void Character::update_bodytemp()
 
         mod_part_temp_conv( bp, sunlight_warmth );
         // DISEASES
-        if( bp == body_part_head && has_effect( effect_flu ) ) {
+        if( bp->has_type( bp_type::head ) && has_effect( effect_flu ) ) {
             mod_part_temp_conv( bp, 3_C_delta );
         }
         if( has_common_cold ) {

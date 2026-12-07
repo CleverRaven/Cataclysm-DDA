@@ -913,13 +913,13 @@ void suffer::from_sunburn( Character &you, bool severe )
             exposure = 1.0;
         } else if( !you.has_flag( json_flag_SUNBURN_SUPERNATURAL ) && ( ( you.get_wielded_item() &&
                    you.get_wielded_item()->has_flag( flag_RAIN_PROTECT ) )
-                   || ( ( bp == body_part_hand_l || bp == body_part_hand_r )
+                   || ( bp->has_type( bp_type::hand )
                         && you.worn_with_flag( flag_POCKETS )
                         && you.can_use_pockets() )
-                   || ( bp == body_part_head
+                   || ( bp->has_type( bp_type::head )
                         && you.worn_with_flag( flag_HOOD )
                         && you.can_use_hood() )
-                   || ( bp == body_part_mouth
+                   || ( bp ->has_type( bp_type::mouth )
                         && you.worn_with_flag( flag_COLLAR )
                         && you.can_use_collar() ) ) ) {
             // Eyes suffer even in the presence of the checks in this branch!

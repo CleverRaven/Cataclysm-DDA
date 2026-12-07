@@ -1159,18 +1159,18 @@ void avatar::reset_stats()
     }
     // Spider hair is basically a full-body set of whiskers, once you get the brain for it
     if( has_trait( trait_CHITIN_FUR3 ) ) {
-        static const std::array<bodypart_str_id, 5> parts {
-            body_part_head, body_part_arm_r, body_part_arm_l,
-            body_part_leg_r, body_part_leg_l
-        };
-        for( const bodypart_str_id &bp : parts ) {
-            if( !wearing_something_on( bp ) ) {
-                mod_dodge_bonus( +1 );
+        // todo: figure how it can be moved to enchantment
+        // probably with some eoc math, if wearing_something_on() will be exposed
+        for( const bodypart_id &bp : get_all_body_parts() ) {
+            const bool arm_leg_or_head = bp->has_type( bp_type::arm ) ||
+                                         bp->has_type( bp_type::leg ) ||
+                                         bp->has_type( bp_type::head );
+            if( arm_leg_or_head && !wearing_something_on( bp ) ) {
+                mod_dodge_bonus( 1 );
+            } else if( bp->has_type( bp_type::torso ) &&
+                       !wearing_something_on( bp ) ) {
+                mod_dodge_bonus( 4 );
             }
-        }
-        // Torso handled separately, bigger bonus
-        if( !wearing_something_on( bodypart_id( "torso" ) ) ) {
-            mod_dodge_bonus( 4 );
         }
     }
 

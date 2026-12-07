@@ -95,6 +95,22 @@ bool item::covers( const bodypart_id &bp, bool check_ablative_armor ) const
     return does_cover || subpart_cover;
 }
 
+bool item::covers( const Character &p, const bp_type &bp_type, bool check_ablative_armor ) const
+{
+    bool does_cover = false;
+    bool subpart_cover = false;
+    for( const bodypart_id &bp : p.get_all_body_parts_of_type( bp_type ) ) {
+        iterate_covered_body_parts_internal( get_side(), [&]( const bodypart_str_id & covered ) {
+            does_cover = does_cover || bp == covered;
+        }, check_ablative_armor );
+        if( !( does_cover || subpart_cover ) ) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
 std::optional<side> item::covers_overlaps( const item &rhs ) const
 {
     if( get_layer() != rhs.get_layer() ) {
