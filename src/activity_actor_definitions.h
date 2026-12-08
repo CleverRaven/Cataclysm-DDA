@@ -1966,8 +1966,7 @@ class close_tile_activity_actor : public activity_actor
 class consume_activity_actor : public activity_actor
 {
     private:
-        liquid_wrapper consume_liquid;
-        item_location consume_location;
+        liquid_wrapper consume_location;
         item consume_item;
         bool was_canceled = false;
         // whether to show the consume menu after this activity finishes
@@ -1978,7 +1977,7 @@ class consume_activity_actor : public activity_actor
          */
         bool can_resume_with_internal( const activity_actor &other, const Character & ) const override {
             const consume_activity_actor &c_actor = static_cast<const consume_activity_actor &>( other );
-            return consume_location == c_actor.consume_location &&
+            return consume_location.standard_item == c_actor.consume_location.standard_item &&
                    was_canceled == c_actor.was_canceled && &consume_item == &c_actor.consume_item;
         }
     public:
@@ -1990,13 +1989,13 @@ class consume_activity_actor : public activity_actor
             consume_item( consume_item ), reprompt_consume_menu( reprompt_consume_menu ) {}
 
         //explicitly copies the item from the liquid_wrapper but decrements the wrapper item's charges
-        explicit consume_activity_actor( const liquid_wrapper &consume_liquid,
+        explicit consume_activity_actor( const liquid_wrapper &consume_location,
                                          bool reprompt_consume_menu = false ) :
-            consume_liquid( consume_liquid ), reprompt_consume_menu( reprompt_consume_menu ) {
+            consume_location( consume_location ), reprompt_consume_menu( reprompt_consume_menu ) {
         }
 
         const item_location &location() const {
-            return consume_location;
+            return consume_location.standard_item;
         }
         // false once food is gone, taken or not found by a load
         bool has_food() const {

@@ -6286,9 +6286,7 @@ void consume_activity_actor::start( player_activity &act, Character &guy )
     };
 
     if( consume_location ) {
-        will_eat( *consume_location );
-    } else if( !!consume_liquid ) {
-        will_eat( *consume_liquid.get_item() );
+        will_eat( *consume_location.get_item() );
     } else if( !consume_item.is_null() ) {
         will_eat( consume_item );
     } else {
@@ -6307,30 +6305,29 @@ void consume_activity_actor::finish( player_activity &act, Character &who )
     // too late; we've already consumed).
     act.interruptable = false;
 
-    item_location consume_loc = consume_location;
-    bool using_liquid_wrapper = !!consume_liquid;
+    bool liquid_source_valid = !!consume_location;
 
-    // food that changed hands, was claimed or serves no need is left uneaten
-    if( !was_canceled && consume_loc && who.is_npc() && !who.as_npc()->may_eat_from( consume_loc ) ) {
-        was_canceled = true;
-    }
     if( !was_canceled ) {
-        if( consume_loc ) {
-            who.consume( consume_loc, /*force=*/true );
-        } else if( using_liquid_wrapper ) {
-            item *consume_liquid_item = consume_liquid.get_item();
-            who.consume( *consume_liquid_item, /*force=*/true );
-            if( consume_liquid_item->charges > 0 ) {
-                liquid_handler::handle_liquid( consume_liquid );
+        if( !consume_item.is_null() ) {
+            who.consume( consume_item, true );
+        } else if( liquid_source_valid ) {
+            if( consume_location.type == liquid_source_type::NEW_ITEM ) {
+                trinary consume_result = who.consume( *consume_location.get_item(), true );
+            } else {
+                // food that changed hands, was claimed or serves no need is left uneaten
+                // only applicable for existing items (i.e. not NEW_ITEM)
+                item_location consume_loc = consume_location.standard_item;
+                if( !was_canceled && consume_loc && who.is_npc() &&
+                    !who.as_npc()->may_eat_from( consume_loc ) ) {
+                    was_canceled = true;
+                }
+                if( !was_canceled ) {
+                    who.consume( consume_loc, true );
+                }
             }
-        } else if( !consume_item.is_null() ) {
-            who.consume( consume_item, /*force=*/true );
         } else {
             debugmsg( "Item location/name to be consumed should not be null." );
         }
-    } else if( using_liquid_wrapper ) {
-        liquid_handler::handle_liquid( consume_liquid );
-        return;
     }
     /*
     At this point, this consume_activity_actor may have been cancelled
@@ -6344,8 +6341,9 @@ void consume_activity_actor::finish( player_activity &act, Character &who )
     if( !who.is_avatar() ) {
         return;
     }
-    if( act.id() == ACT_FIRSTAID && consume_loc ) {
-        uistate.consume_uistate.consume_menu_selected_items = { consume_loc };
+    if( act.id() == ACT_FIRSTAID && liquid_source_valid &&
+        consume_location.type != liquid_source_type::NEW_ITEM ) {
+        uistate.consume_uistate.consume_menu_selected_items = { consume_location.standard_item };
     }
 
     avatar &player_character = *who.as_avatar();
@@ -6368,8 +6366,7 @@ void consume_activity_actor::serialize( JsonOut &jsout ) const
 {
     jsout.start_object();
 
-    jsout.member( "consume_location", consume_location );
-    jsout.member( "consume_liquid", consume_liquid );
+    jsout.member( "consume_liquid_wrapper", consume_location );
     jsout.member( "consume_item", consume_item );
     jsout.member( "canceled", was_canceled );
     jsout.member( "reprompt_consume_menu", reprompt_consume_menu );
@@ -6384,8 +6381,15 @@ std::unique_ptr<activity_actor> consume_activity_actor::deserialize( JsonValue &
 
     JsonObject data = jsin.get_object();
 
-    data.read( "consume_location", actor.consume_location );
-    data.read( "consume_liquid", actor.consume_liquid );
+    // Remove after 0.J
+    if( data.has_member( "consume_location" ) ) {
+        item_location migrated_loc;
+        data.read( "consume_location", migrated_loc );
+        actor.consume_location = liquid_wrapper( migrated_loc );
+    } else {
+        data.read( "consume_liquid_wrapper", actor.consume_location );
+    }
+
     data.read( "consume_item", actor.consume_item );
     data.read( "canceled", actor.was_canceled );
     if( data.has_member( "reprompt_consume_menu" ) ) {
@@ -6968,21 +6972,24 @@ void fill_liquid_activity_actor::handle_liquid( Character &who )
     finish();
 }
 
+#pragma optimize("", off)
 void fill_liquid_activity_actor::finish()
 {
-    item_location &dest_loc = destination.item_loc;
-    if( dest_loc != item_location::nowhere ) {
-        if( ( destination.dest_opt == LD_ITEM &&
-              dest_loc->is_watertight_container() ) || destination.dest_opt == LD_KEG ) {
-            //dest_loc->unset_flag(flag_id(json_flag_FROM_FROZEN_LIQUID));
-            if( dest_loc.where() == item_location::type::container ) {
-                dest_loc.parent_item().on_contents_changed();
+    /*
+        item_location &dest_loc = destination.item_loc;
+        if( dest_loc != item_location::nowhere ) {
+            if( ( destination.dest_opt == LD_ITEM &&
+                  dest_loc->is_watertight_container() ) || destination.dest_opt == LD_KEG ) {
+                //dest_loc->unset_flag(flag_id(json_flag_FROM_FROZEN_LIQUID));
+                if( dest_loc.where() == item_location::type::container ) {
+                    dest_loc.parent_item().on_contents_changed();
+                }
+                if( dest_loc->charges == 0 ) {
+                    dest_loc.remove_item();
+                }
             }
-            if( dest_loc->charges == 0 ) {
-                dest_loc.remove_item();
-            }
-        }
-    }
+        }*/
+
 }
 
 void fill_liquid_activity_actor::serialize( JsonOut &jsout ) const
