@@ -1,31 +1,31 @@
 [
   {
-    "id": "bleed_laceration_medium_fix",
-    "copy-from": "bleed_wound_medium",
+    "id": "bleed_laceration_1_fix",
+    "copy-from": "bleed_wound_2",
     "type": "wound_fix",
     "name": "Staunch the bleeding",
     "description": "Use an absorbant material to apply pressure to your torn skin and stop the bleeding.",
-    "wounds_removed": [ "bleeding_laceration_medium" ],
-    "wounds_added": [ "laceration_medium" ],
+    "wounds_removed": [ "bleeding_laceration_1" ],
+    "wounds_added": [ "laceration_1" ],
     "success_msg": "You apply pressure, and the flow of blood from the torn skin stops."
   },
   {
-    "id": "bleed_laceration_bad_fix",
+    "id": "bleed_laceration_2_fix",
     "copy-from": "bleed_wound_bad",
     "type": "wound_fix",
     "name": "Staunch the bleeding",
     "description": "Use an absorbant material to apply pressure to your badly torn skin and stop the bleeding.",
-    "wounds_removed": [ "bleeding_laceration_bad" ],
-    "wounds_added": [ "laceration_bad" ],
+    "wounds_removed": [ "bleeding_laceration_2" ],
+    "wounds_added": [ "laceration_2" ],
     "success_msg": "You apply pressure, and the flow of blood from the badly torn skin stops."
   },
   {
-    "id": "clean_laceration_medium_fix",
-    "copy-from": "clean_wound_medium",
+    "id": "clean_laceration_1_fix",
+    "copy-from": "clean_wound_2",
     "type": "wound_fix",
     "name": "Clean your torn skin",
     "description": "Use water to wash the torn skin of dirt, debris, and bacteria.  You should also bandage it to promote healing and stave off infection.",
-    "wounds_applicable": [ "laceration_medium" ],
+    "wounds_applicable": [ "laceration_1" ],
     "timers_added": [
       {
         "time": [ "11 hours", "13 hours" ],
@@ -36,12 +36,12 @@
     "success_msg": "You wipe down the area, paying extra attention to where the skin has broken."
   },
   {
-    "id": "clean_laceration_bad_fix",
+    "id": "clean_laceration_2_fix",
     "copy-from": "clean_wound_bad",
     "type": "wound_fix",
     "name": "Flush your badly torn skin",
     "description": "Use water to flush foreign contaminants out of where the skin has ripped apart.  You should also bandage it to promote healing and stave off infection.",
-    "wounds_applicable": [ "laceration_bad" ],
+    "wounds_applicable": [ "laceration_2" ],
     "timers_added": [
       {
         "time": [ "11 hours", "13 hours" ],
@@ -52,12 +52,12 @@
     "success_msg": "You wipe down the area and thoroughly flush the ripped open skin with water."
   },
   {
-    "id": "bandage_laceration_medium_fix",
-    "copy-from": "bandage_wound_medium",
+    "id": "bandage_laceration_1_fix",
+    "copy-from": "bandage_wound_2",
     "type": "wound_fix",
     "name": "Bandage your torn skin",
     "description": "Clean and apply a bandage to cover your torn skin from contamination.",
-    "wounds_applicable": [ "laceration_medium" ],
+    "wounds_applicable": [ "laceration_1" ],
     "timers_added": [
       {
         "time": [ "1 days", "2 days" ],
@@ -69,12 +69,12 @@
     "success_msg": "You clean and apply a bandage to your torn skin."
   },
   {
-    "id": "bandage_laceration_bad_fix",
-    "copy-from": "bandage_wound_bad",
+    "id": "bandage_laceration_2_fix",
+    "copy-from": "bandage_wound_3",
     "type": "wound_fix",
     "name": "Bandage your badly torn skin",
     "description": "Clean and apply a bandage to cover your badly torn skin from contamination.",
-    "wounds_applicable": [ "laceration_bad" ],
+    "wounds_applicable": [ "laceration_2" ],
     "timers_added": [
       {
         "time": [ "1 days", "2 days" ],
