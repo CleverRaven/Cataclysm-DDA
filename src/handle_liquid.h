@@ -146,7 +146,17 @@ bool can_handle_liquid( const item &liquid );
 * @param destination - if not provided, query available destinations
 * @return activity was successfully assigned
 */
+bool handle_liquid( liquid_wrapper &source,
+                    const std::optional<liquid_dest_opt> &destination = std::nullopt,
+                    int dest_container_search_radius = 0 );
+// forward for `source` parameter const-correctness; handle_npc_liquid requires a non-const item
 bool handle_liquid( const liquid_wrapper &source,
+                    const std::optional<liquid_dest_opt> &destination = std::nullopt,
+                    int dest_container_search_radius = 0 );
+/*
+* Forwards to handle_liquid and handle_npc_liquid; see documentation for latter
+*/
+bool handle_liquid( Character &who, liquid_wrapper &source,
                     const std::optional<liquid_dest_opt> &destination = std::nullopt,
                     int dest_container_search_radius = 0 );
 
