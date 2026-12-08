@@ -828,8 +828,9 @@ bool item_pocket::handle_liquid_or_spill( Character &guy, const item_location &p
 {
     for( auto iter = contents.begin(); iter != contents.end(); ) {
         if( iter->made_of( phase_id::LIQUID ) ) {
-            if( !liquid_handler::handle_liquid( liquid_wrapper(
-                                                    item_location( parent_container, &*iter ) ), std::nullopt, 1 ) ) {
+            liquid_wrapper handled_liquid = liquid_wrapper(
+                                                item_location( parent_container, &*iter ) );
+            if( !liquid_handler::handle_liquid( guy, handled_liquid, std::nullopt, 1 ) ) {
                 return false;
             }
             iter = contents.begin(); // liquid handling takes care of source liquid
