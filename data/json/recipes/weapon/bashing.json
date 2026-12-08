@@ -1787,7 +1787,7 @@
         "time": "45 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 }, { "id": "CHISEL", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_toolsmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_toolsmithing" } ]
       },
       {
         "name": "Rough grinding and shaping the spike and face",
