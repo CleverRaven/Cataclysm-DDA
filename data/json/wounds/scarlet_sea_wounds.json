@@ -3,7 +3,7 @@
     "id": "scarlet_atmo_1",
     "type": "wound",
     "name": { "str_sp": "strange mucositis" },
-    "description": "Your mucous membranes are all slightly swolen and seeping fluid.  Your voice is hoarse.  It's uncomfortable to breathe.  Perhaps that red haze had something to do with it?",
+    "description": "Your mucous membranes are slightly swollen and seeping fluid.  Perhaps that red haze had something to do with it?",
     "weight": 0,
     "progress_timer": [ { "//": "removes wound", "time": [ "12 hours", "36 hours" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
     "pain": [ 4, 8 ],
