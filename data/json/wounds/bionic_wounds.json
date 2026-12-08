@@ -514,7 +514,7 @@
     "id": "bionic_wound_broken_base_frame",
     "type": "wound",
     "name": { "str_sp": "broken bionic frame" },
-    "description": "A piece of this part's base frame, and its assocaited parts, has been completely broken, almost completely disabling it.  The repairs required are significant, and you don't think you could do it yourself.",
+    "description": "This part's base frame has been broken, almost completely disabling it.  The repairs required are significant, and you don't think you could do it yourself.",
     "weight": 50,
     "damage_types": [ "cut", "stab", "bash", "bullet", "pure" ],
     "armor_penalty": { "bash": 10, "cut": 10, "bullet": 10, "stab": 10 },
