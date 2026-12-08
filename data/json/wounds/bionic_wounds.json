@@ -94,7 +94,7 @@
       {
         "//": "removes wound",
         "time": [ "50 seconds", "100 seconds" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "flags": [ "MAIN_TIMER" ],
         "message": "Some zapped wires are now functioning properly."
       }
     ],
@@ -114,7 +114,7 @@
       {
         "//": "removes wound",
         "time": [ "50 seconds", "100 seconds" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "flags": [ "MAIN_TIMER" ],
         "message": "A zapped circuit has returned to normal function."
       }
     ],
@@ -134,7 +134,7 @@
       {
         "//": "removes wound",
         "time": [ "50 seconds", "100 seconds" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "flags": [ "MAIN_TIMER" ],
         "message": "A zapped actuator has returned to normal function."
       }
     ],
@@ -154,7 +154,7 @@
       {
         "//": "removes wound",
         "time": [ "50 seconds", "100 seconds" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "flags": [ "MAIN_TIMER" ],
         "message": "A zapped sensor has returned to normal function."
       }
     ],
@@ -174,7 +174,7 @@
       {
         "//": "removes wound",
         "time": [ "50 seconds", "100 seconds" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "flags": [ "MAIN_TIMER" ],
         "message": "A zapped hydraulics system has returned to normal function."
       }
     ],
@@ -195,7 +195,7 @@
       {
         "//": "removes wound",
         "time": [ "190 seconds", "470 seconds" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "flags": [ "MAIN_TIMER" ],
         "message": "Some of your wires are no longer overheating."
       }
     ],
@@ -215,7 +215,7 @@
       {
         "//": "removes wound",
         "time": [ "190 seconds", "470 seconds" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "flags": [ "MAIN_TIMER" ],
         "message": "One of your circuits is no longer overheating."
       }
     ],
@@ -235,7 +235,7 @@
       {
         "//": "removes wound",
         "time": [ "190 seconds", "470 seconds" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "flags": [ "MAIN_TIMER" ],
         "message": "One of your actuators is no longer overheating."
       }
     ],
@@ -255,7 +255,7 @@
       {
         "//": "removes wound",
         "time": [ "190 seconds", "470 seconds" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "flags": [ "MAIN_TIMER" ],
         "message": "One of your sensors is no longer overheating."
       }
     ],
@@ -275,7 +275,7 @@
       {
         "//": "removes wound",
         "time": [ "190 seconds", "470 seconds" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "flags": [ "MAIN_TIMER" ],
         "message": "One of your hydraulic systems is no longer overheating."
       }
     ],
@@ -296,7 +296,7 @@
       {
         "//": "removes wound",
         "time": [ "190 seconds", "470 seconds" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "flags": [ "MAIN_TIMER" ],
         "message": "One of your hydraulic systems is no longer frozen up."
       }
     ],
@@ -317,7 +317,7 @@
       {
         "//": "removes wound",
         "time": [ "190 seconds", "470 seconds" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "flags": [ "MAIN_TIMER" ],
         "message": "One of your actuators is no longer frozen up."
       }
     ],
