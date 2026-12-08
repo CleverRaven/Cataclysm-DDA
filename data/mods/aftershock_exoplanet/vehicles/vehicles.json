@@ -641,7 +641,7 @@
   {
     "id": "wreck1",
     "type": "vehicle",
-    "name": "wreck1",
+    "name": "wreck",
     "blueprint": [
       "  ─┐",
       "  \"│",
@@ -676,7 +676,7 @@
   {
     "id": "wreck2",
     "type": "vehicle",
-    "name": "wreck2",
+    "name": "wreck",
     "blueprint": [
       "┌── ",
       "┌─━ ",
@@ -727,7 +727,7 @@
   {
     "id": "wreck3",
     "type": "vehicle",
-    "name": "wreck3",
+    "name": "wreck",
     "blueprint": [
       "┌──┐",
       "│━\"│",
@@ -766,7 +766,7 @@
   {
     "id": "wreck4",
     "type": "vehicle",
-    "name": "wreck4",
+    "name": "wreck",
     "blueprint": [
       "┌──┐",
       "┌──┐",
@@ -812,7 +812,7 @@
   {
     "id": "wreck5",
     "type": "vehicle",
-    "name": "wreck5",
+    "name": "wreck",
     "blueprint": [
       "┌──┐",
       "┌━━│",
