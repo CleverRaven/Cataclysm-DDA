@@ -1200,7 +1200,7 @@
         "name": "Drawing out the blade, forming the hollow handle, and forge-welding together",
         "time": "1 h 20 m",
         "activity_level": "BRISK_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith", "required": true } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Hotcutting saw teeth",
