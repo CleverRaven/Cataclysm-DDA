@@ -5860,7 +5860,7 @@
   {
     "id": "effect_scarlet_atmopshere",
     "type": "effect_type",
-    "//": "A nitrogen-rich atmosphere with trace amounts of Bromine, Phosgene, and Nitrogen dioxide.  Insidious killer.",
+    "//": "A nitrogen-rich atmosphere with trace amounts of Bromine, Phosgene, and Nitrogen dioxide.  Also some uknown chemical that, in sufficient quantities, causes death of blood cells when inhaled.  Insidious killer.",
     "name": [ "Scarlet Atmosphere" ],
     "desc": [ "You've been breathing in an alien atmosphere.  Breathing is difficult." ],
     "remove_message": "Your head clears.",
@@ -5871,19 +5871,17 @@
     "max_duration": 18000,
     "int_dur_factor": 144,
     "dur_add_perc": 500,
-    "harmful_cough": true,
+    "harmful_cough": false,
     "immune_flags": [ "INHALED_TOXIN_IMMUNE" ],
     "base_mods": {
       "stamina_amount": [ -200 ],
       "stamina_min": [ -100 ],
       "stamina_chance": [ 10 ],
       "health_min": [ -1 ],
-      "health_chance": [ 300 ],
-      "cough_chance": [ 150 ],
-      "hurt_min": [ 1 ],
-      "hurt_chance": [ 450 ]
+      "health_chance": [ 3000 ],
+      "cough_chance": [ 150 ]
     },
-    "scaling_mods": { "stamina_min": [ -1 ], "stamina_amount": [ -2 ], "stamina_chance": [ 0 ], "hurt_min": [ 0.0125 ] },
+    "scaling_mods": { "stamina_min": [ -1 ], "stamina_amount": [ -2 ], "stamina_chance": [ 0 ] },
     "limb_score_mods": [ { "limb_score": "balance", "modifier": 0.8 }, { "limb_score": "reaction", "modifier": 0.8 } ],
     "flags": [ "EFFECT_LIMB_SCORE_MOD" ]
   },
@@ -5906,12 +5904,10 @@
       "speed_mod": [ -20, 0 ],
       "health_min": [ -2, -1 ],
       "health_chance": [ 300, 900 ],
-      "hurt_min": [ 1, 0 ],
-      "hurt_chance": [ 450, 1350 ],
       "vomit_chance": [ 2400, 7200 ],
       "vomit_tick": [ 1200 ]
     },
-    "scaling_mods": { "hurt_min": [ 3 ], "vomit_tick": [ -225 ], "per_mod": [ -0.5 ], "dex_mod": [ -0.5 ], "str_mod": [ -0.5 ] },
+    "scaling_mods": { "vomit_tick": [ -225 ], "per_mod": [ -0.5 ], "dex_mod": [ -0.5 ], "str_mod": [ -0.5 ] },
     "limb_score_mods": [ { "limb_score": "balance", "modifier": 0.8 }, { "limb_score": "reaction", "modifier": 0.8 } ],
     "flags": [ "EFFECT_LIMB_SCORE_MOD" ]
   },
@@ -5933,10 +5929,8 @@
       "stamina_min": [ -25 ],
       "stamina_chance": [ 75 ],
       "health_min": [ -1 ],
-      "health_chance": [ 2000 ],
-      "cough_chance": [ 150 ],
-      "hurt_chance": [ 2000 ],
-      "hurt_min": [ 1 ]
+      "health_chance": [ 6000 ],
+      "cough_chance": [ 150 ]
     },
     "limb_score_mods": [ { "limb_score": "breathing", "resist_modifier": 1, "scaling": -0.005 } ],
     "flags": [ "EFFECT_LIMB_SCORE_MOD" ],

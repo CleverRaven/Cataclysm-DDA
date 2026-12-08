@@ -1,0 +1,156 @@
+[
+  {
+    "id": "scarlet_atmo_1",
+    "type": "wound",
+    "name": { "str_sp": "strange mucositis" },
+    "description": "Your mucous membranes are all slightly swolen and seeping fluid.  Your voice is hoarse.  It's uncomfortable to breathe.  Perhaps that red haze had something to do with it?",
+    "weight": 0,
+    "progress_timer": [ { "//": "removes wound", "time": [ "12 hours", "36 hours" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
+    "pain": [ 4, 8 ],
+    "limb_scores": [
+      { "score": "vision", "mod": 0.05 },
+      { "score": "nightvision", "value": 0.05 },
+      { "score": "breathing", "value": 0.05 },
+      { "score": "reaction", "value": 0.05 },
+      { "score": "consume_liquid", "value": 0.05 },
+      { "score": "consume_solid", "value": 0.05 }
+    ],
+    "whitelist_body_part_types": [ "torso", "head", "sensor" ]
+  },
+  {
+    "id": "scarlet_atmo_2a",
+    "type": "wound",
+    "name": { "str_sp": "strange bronchitis" },
+    "description": "Everything in your airways feels inflamed.  You're wheezing and your chest is tight.",
+    "weight": 0,
+    "progress_timer": [ { "to_wound": "scarlet_atmo_2b", "time": [ "24 hours", "48 hours" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
+    "pain": [ 4, 8 ],
+    "severity": "MAJOR",
+    "limb_scores": [
+      { "score": "breathing", "value": 0.1 },
+      { "score": "reaction", "value": 0.1 }
+    ],
+    "whitelist_body_part_types": [ "torso" ]
+  },
+  {
+    "id": "scarlet_atmo_2b",
+    "type": "wound",
+    "name": { "str_sp": "recovering bronchitis" },
+    "description": "Your airways are healing.  You're wheezing softly, and your chest is tight, but you are starting to recover.",
+    "weight": 0,
+    "progress_timer": [ { "to_wound": "scarlet_atmo_2c", "time": [ "12 hours", "24 hours" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
+    "limb_scores": [
+      { "score": "breathing", "value": 0.05 },
+      { "score": "reaction", "value": 0.05 }
+    ],
+    "whitelist_body_part_types": [ "torso" ]
+  },
+  {
+    "id": "scarlet_atmo_2c",
+    "type": "wound",
+    "name": { "str_sp": "lingering bronchitis" },
+    "description": "Your airways are healing.  You're still wheezing softly, but you feel a lot better than you did.",
+    "weight": 0,
+    "progress_timer": [ { "//": "removes wound", "time": [ "2 hours", "6 hours" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
+    "limb_scores": [
+      { "score": "breathing", "value": 0.01 },
+      { "score": "reaction", "value": 0.01 }
+    ],
+    "whitelist_body_part_types": [ "torso" ]
+  },
+  {
+    "id": "scarlet_atmo_3a",
+    "type": "wound",
+    "name": { "str_sp": "strange pneumonitis" },
+    "description": "Your lungs feel inflamed.  It hurts to breathe.",
+    "weight": 0,
+    "progress_timer": [ { "to_wound": "scarlet_atmo_3b", "time": [ "24 hours", "48 hours" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
+    "pain": [ 10, 15 ],
+    "severity": "MAJOR",
+    "limb_scores": [
+      { "score": "breathing", "value": 0.1 },
+      { "score": "reaction", "value": 0.1 }
+    ],
+    "whitelist_body_part_types": [ "torso" ]
+  },
+  {
+    "id": "scarlet_atmo_3b",
+    "type": "wound",
+    "name": { "str_sp": "recovering pneumonitis" },
+    "description": "Your lungs are healing.  It still hurts to breathe, but it's getting better every day.",
+    "weight": 0,
+    "progress_timer": [ { "to_wound": "scarlet_atmo_3c", "time": [ "48 hours", "96 hours" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
+    "pain": [ 2, 4 ],
+    "limb_scores": [
+      { "score": "breathing", "value": 0.05 },
+      { "score": "reaction", "value": 0.05 }
+    ],
+    "whitelist_body_part_types": [ "torso" ]
+  },
+  {
+    "id": "scarlet_atmo_3c",
+    "type": "wound",
+    "name": { "str_sp": "lingering pneumonitis" },
+    "description": "Your lungs are healing.  It's still difficult to get a full breath, but it's getting better every day.",
+    "weight": 0,
+    "progress_timer": [ { "//": "removes wound", "time": [ "24 hours", "48 hours" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
+    "limb_scores": [
+      { "score": "breathing", "value": 0.02 },
+      { "score": "reaction", "value": 0.02 }
+    ],
+    "whitelist_body_part_types": [ "torso" ]
+  },
+  {
+    "id": "scarlet_atmo_4a",
+    "type": "wound",
+    "name": { "str_sp": "Scarlet Lung" },
+    "description": "Something is seriously wrong.  Your chest hurts, and you occasionally cough up blood.",
+    "weight": 0,
+    "pain": [ 15, 20 ],
+    "progress_timer": [ { "to_wound": "scarlet_atmo_4b wound", "time": [ "4 days", "7 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
+    "limb_scores": [
+      { "score": "breathing", "value": 0.5 },
+      { "score": "balance", "value": 0.5 },
+      { "score": "reaction", "value": 0.5 }
+    ],
+    "severity": "CRITICAL",
+    "mod_values": [
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "2 seconds", "amount": -1 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "60 seconds", "amount": -1 }
+    ],
+    "whitelist_body_part_types": [ "torso" ]
+  },
+  {
+    "id": "scarlet_atmo_4b",
+    "type": "wound",
+    "name": { "str_sp": "Scarlet Lung" },
+    "description": "You're recovering from that strange illness, but you're not out of the woods yet.  Your head feels foggy and you still cough up faint bits of blood.",
+    "weight": 0,
+    "progress_timer": [ { "to_wound": "scarlet_atmo_4c", "time": [ "3 days", "6 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
+    "limb_scores": [
+      { "score": "breathing", "value": 0.05 },
+      { "score": "balance", "value": 0.25 },
+      { "score": "reaction", "value": 0.25 }
+    ],
+    "severity": "MAJOR",
+    "mod_values": [
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "20 seconds", "amount": -1 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "360 seconds", "amount": -1 }
+    ],
+    "whitelist_body_part_types": [ "torso" ]
+  },
+  {
+    "id": "scarlet_atmo_4c",
+    "type": "wound",
+    "name": { "str_sp": "Scarlet Lung" },
+    "description": "You're recovering from that strange illness, but you're not out of the woods yet.  At least you aren't coughing up blood, anymore.",
+    "weight": 0,
+    "progress_timer": [ { "//": "removes wound", "time": [ "3 days", "6 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
+    "limb_scores": [
+      { "score": "breathing", "value": 0.02 },
+      { "score": "balance", "value": 0.1 },
+      { "score": "reaction", "value": 0.1 }
+    ],
+    "whitelist_body_part_types": [ "torso" ]
+  }
+]
