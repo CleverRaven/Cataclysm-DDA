@@ -42,7 +42,7 @@
         "time": "1 h 10 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Normalizing the blade",
@@ -143,7 +143,7 @@
         "time": "1 h",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "GRIND", "level": 2 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_hardening" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_hardening" } ]
       },
       {
         "name": "Final sanding and polishing",
@@ -2597,7 +2597,7 @@
         "time": "2 h 30 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "FILE", "level": 2 } ],
-        "proficiencies": [ { "proficiency": "prof_bladesmith", "required": true } ]
+        "proficiencies": [ { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Carving handle and assembling",
