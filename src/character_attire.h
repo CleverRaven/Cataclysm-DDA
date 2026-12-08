@@ -155,6 +155,7 @@ class outfit
         bool is_wearing_active_power_armor() const;
         bool is_wearing_active_optcloak() const;
         ret_val<void> only_one_conflicts( const item &clothing ) const;
+        bool wears_tourniquet_at_bp( const bodypart_str_id &bp ) const;
         bool one_per_layer_change_side( item &it, const Character &guy ) const;
         void one_per_layer_sidedness( item &clothing ) const;
         ret_val<void> check_rigid_conflicts( const item &clothing, side s ) const;

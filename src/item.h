@@ -2377,6 +2377,11 @@ class item
          * is a relative value that affects the items resistance against bash / cutting / bullet damage.
          */
         float get_thickness( const sub_bodypart_id &bp ) const;
+
+        /**
+        * Used by items that do not have actual coverage, but has to cover some location still (like tourniquets)
+        */
+        std::optional<bodypart_str_id> get_pseudo_cover_location() const;
         /**
          * Returns clothing layer for item.
          */
