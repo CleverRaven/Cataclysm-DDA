@@ -84,5 +84,10 @@
     "type": "vehicle_group",
     "id": "atomic_city_cars",
     "vehicles": [ [ "car_atomic", 1500 ], [ "suv_atomic", 1500 ], [ "compact_atomic", 300 ] ]
+  },
+  {
+    "id": "road_wrecks",
+    "type": "vehicle_group",
+    "vehicles": [ [ "wreck1", 1000 ], [ "wreck2", 1000 ], [ "wreck3", 1000 ], [ "wreck4", 1000 ], [ "wreck5", 1000 ] ]
   }
 ]
