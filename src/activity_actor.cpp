@@ -6311,11 +6311,11 @@ void consume_activity_actor::finish( player_activity &act, Character &who )
         if( !consume_item.is_null() ) {
             who.consume( consume_item, true );
         } else if( liquid_source_valid ) {
-            if( consume_location.type == liquid_source_type::NEW_ITEM ) {
-                trinary consume_result = who.consume( *consume_location.get_item(), true );
+            if( !consume_location.standard_item ) {
+                who.consume( *consume_location.get_item(), true );
             } else {
                 // food that changed hands, was claimed or serves no need is left uneaten
-                // only applicable for existing items (i.e. not NEW_ITEM)
+                // only applicable for item_location
                 item_location consume_loc = consume_location.standard_item;
                 if( !was_canceled && consume_loc && who.is_npc() &&
                     !who.as_npc()->may_eat_from( consume_loc ) ) {

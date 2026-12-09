@@ -175,6 +175,10 @@ void Character::handle_contents_changed( const std::vector<item_location> &conta
                 // the pocket's contents (with a larger depth value) are not
                 // inside `sorted_containers` and can be safely disposed of.
                 bool assigned = pocket->handle_liquid_or_spill( *this, loc );
+                // npc liquid handling dropped `loc`
+                if( !loc ) {
+                    continue;
+                }
                 // drop the container instead if canceled.
                 if( !assigned ) {
                     // drop later since we still need to access the container item

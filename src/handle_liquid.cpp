@@ -259,8 +259,16 @@ void liquid_dest_opt::deserialize( const JsonValue &jsin )
 namespace liquid_handler
 {
 
-bool handle_npc_liquid( item &liquid, Character &who )
+bool handle_npc_liquid( liquid_wrapper &source, Character &who )
 {
+    if( !source ) {
+        return false;
+    }
+
+    item &liquid = *source.get_item();
+    item_location liquid_loc = source.standard_item;
+    bool source_is_loc = liquid_loc.valid();
+
     if( !liquid.count_by_charges() ) {
         debugmsg( "Attempted to run handle_npc_liquid on an item that doesn't have count_by_charges: %s",
                   liquid.type_name() );
@@ -353,10 +361,14 @@ bool handle_npc_liquid( item &liquid, Character &who )
             }
         }
         if( best_idx < 0 ) {
-            // No suitable container, spill on the ground
+            // No suitable container, drop liquid container if possible; if not, spill on the ground
+            liquid_handled = true;
+            if( source_is_loc && source.type == liquid_source_type::MAP_ITEM ) {
+                who.drop( source.standard_item.parent_item(), who.pos_bub() );
+                break;
+            }
             here.add_item_or_charges( char_pos, liquid );
             liquid.charges = 0;
-            liquid_handled = true;
             break;
         }
         const int amount = std::min( liquid.charges, capacities[best_idx] );
@@ -366,15 +378,6 @@ bool handle_npc_liquid( item &liquid, Character &who )
     }
     who.invalidate_weight_carried_cache();
     return liquid_handled;
-}
-
-void handle_all_or_npc_liquid( Character &p, item &newit, int radius )
-{
-    if( p.is_avatar() ) {
-        liquid_handler::handle_liquid( liquid_wrapper( newit ), std::nullopt, radius );
-    } else {
-        liquid_handler::handle_npc_liquid( newit, p );
-    }
 }
 
 bool handle_all_liquids_from_container( item_location &container, int radius )
@@ -653,7 +656,14 @@ bool handle_liquid( Character &who, liquid_wrapper &source,
 {
     return who.is_avatar() ?
            liquid_handler::handle_liquid( source, destination, dest_container_search_radius )
-           : liquid_handler::handle_npc_liquid( *source.get_item(), who );
+           : liquid_handler::handle_npc_liquid( source, who );
+}
+
+bool handle_liquid( Character &who, const liquid_wrapper &source,
+                    const std::optional<liquid_dest_opt> &destination, const int dest_container_search_radius )
+{
+    liquid_wrapper source_copy = source;
+    return handle_liquid( who, source_copy, destination, dest_container_search_radius );
 }
 
 bool handle_liquid( const liquid_wrapper &source, const std::optional<liquid_dest_opt> &destination,

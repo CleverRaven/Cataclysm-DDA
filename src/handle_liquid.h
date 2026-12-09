@@ -120,12 +120,11 @@ namespace liquid_handler
  * Does not consume moves (the move cost is presumed to be covered by the activity that
  * produced the liquid).
  *
- * This logic is completely distinct from the rest of liquid_handler.
+ * @return whether any liquid was handled
+ * TODO: this function is completely distinct from fill_liquid_activity_actor
+ * and handle_liquid; it should not be.
  */
-void handle_npc_liquid( item &liquid, Character &who );
-
-/** Call a forced handle_liquid for player or handle_npc_liquid for npc */
-void handle_all_or_npc_liquid( Character &p, item &newit, int radius = 0 );
+bool handle_npc_liquid( liquid_wrapper &source, Character &who );
 
 /**
  * Handle liquids from inside a container item. The function also handles consuming move points.
@@ -157,6 +156,9 @@ bool handle_liquid( const liquid_wrapper &source,
 * Forwards to handle_liquid and handle_npc_liquid; see documentation for latter
 */
 bool handle_liquid( Character &who, liquid_wrapper &source,
+                    const std::optional<liquid_dest_opt> &destination = std::nullopt,
+                    int dest_container_search_radius = 0 );
+bool handle_liquid( Character &who, const liquid_wrapper &source,
                     const std::optional<liquid_dest_opt> &destination = std::nullopt,
                     int dest_container_search_radius = 0 );
 

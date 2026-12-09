@@ -827,6 +827,9 @@ void item_pocket::casings_handle( const std::function<bool( item & )> &func )
 bool item_pocket::handle_liquid_or_spill( Character &guy, const item_location &parent_container )
 {
     for( auto iter = contents.begin(); iter != contents.end(); ) {
+        if( !parent_container ) {
+            return false;
+        }
         if( iter->made_of( phase_id::LIQUID ) ) {
             liquid_wrapper handled_liquid = liquid_wrapper(
                                                 item_location( parent_container, &*iter ) );
