@@ -18,6 +18,7 @@
 #include "bodypart.h"
 #include "cached_options.h"
 #include "cata_imgui.h"
+#include "cata_utility.h"
 #include "catacharset.h"
 #include "character.h"
 #include "coordinates.h"
@@ -2172,40 +2173,62 @@ bool monster::is_dead_state() const
     return hp <= 0;
 }
 
-bool monster::block_hit( Creature *, bodypart_id &, damage_instance &dam )
+float monster::block_roll( const Creature * )
 {
-    if( blocks_left <= 0 ) {
-        return false;
+    if( blocks_left < 1 ) {
+        return 0.0f;
     }
-
-    --blocks_left;
 
     if( !x_in_y( type->block.chance, 100 ) ) {
+        return 0.0f;
+    }
+
+    float remaining_block = type->block.effectiveness;
+    if( remaining_block <= 0.0f ) {
+        return 0.0f;
+    }
+
+    return 50.0f * ( 1.0f - logarithmic_range( 0, 40,
+                     static_cast<int>( type -> block.effectiveness ) ) ) ;
+}
+
+bool monster::block_hit( Creature *, bodypart_id &, damage_instance &dam )
+{
+    if( blocks_left < 1 ) {
         return false;
     }
 
-    bool blocked = false;
-    float remaining_block = type->block.effectiveness;
+    const float block = last_block;
+    last_block = 0.0f;
 
+    const float without_block = melee_damage_mult( last_hit_spread );
+    const float with_block = melee_damage_mult( static_cast<int>( last_hit_spread - block ) );
+    if( without_block <= 0.0f || without_block - with_block < 0.05f ) {
+        return false;
+    }
+
+    const float block_mult = with_block / without_block;
+    bool blocked_any = false;
     for( damage_unit &elem : dam.damage_units ) {
-        if( remaining_block <= 0.0f ) {
-            break;
-        }
-
-        if( type->block.ranged || ( elem.type->physical && elem.type->melee_only ) ) {
-            const float block_amount = std::min( remaining_block, elem.amount );
-
-            elem.amount -= block_amount;
-            remaining_block -= block_amount;
-
-            if( block_amount > 0.0f ) {
-                blocked = true;
-            }
+        if( elem.type->physical && elem.type->melee_only && elem.amount > 0.0f ) {
+            elem.amount *= block_mult;
+            blocked_any = true;
         }
     }
+
+    if( !blocked_any ) {
+        return false;
+    }
+    blocks_left--;
+
+    // did they block, parry, or dodge?
+    const float block_share = block / ( block + std::max( 0.0f, last_dodge ) );
+    const bool blocked = block_share > 0.5f;
 
     if( blocked ) {
         add_msg_if_player_sees( *this, m_warning, _( "The %s blocks the attack!" ), name() );
+    } else if( block_share >= 0.33f ) {
+        add_msg_if_player_sees( *this, m_warning, _( "The %s parries the attack!" ), name() );
     }
 
     return blocked;
@@ -2294,12 +2317,16 @@ bool monster::melee_attack( Creature &target, float accuracy )
 
     dealt_damage_instance dealt_dam;
 
-    if( hitspread >= 0 ) {
+    if( Creature::melee_attack_hit( hitspread ) ) {
         target.deal_melee_hit( this, hitspread, false, damage, dealt_dam );
     }
 
     const int total_dealt = dealt_dam.total_damage();
-    if( hitspread < 0 ) {
+    std::string hit_quality_msg;
+    if( total_dealt > 0 ) {
+        hit_quality_msg = "  " + Creature::hit_quality_label( hitspread );
+    }
+    if( !Creature::melee_attack_hit( hitspread ) ) {
         bool monster_missed = monster_hit_roll < 0.0;
         // Miss
         if( has_flag( mon_flag_CLUMSY_ATTACKS ) && one_in( 4 ) ) {
@@ -2313,6 +2340,8 @@ bool monster::melee_attack( Creature &target, float accuracy )
             if( target.is_avatar() ) {
                 if( monster_missed ) {
                     add_msg( _( "%s misses you." ), u_see_me ? disp_name( true ) : _( "Something" ) );
+                } else if( target.last_block > target.last_dodge ) {
+                    add_msg( _( "You block %s." ), u_see_me ? disp_name() : _( "something" ) );
                 } else {
                     add_msg( _( "You dodge %s." ), u_see_me ? disp_name() : _( "something" ) );
                 }
@@ -2320,6 +2349,9 @@ bool monster::melee_attack( Creature &target, float accuracy )
                 if( monster_missed ) {
                     add_msg( _( "%1$s misses %2$s!" ),
                              u_see_me ? disp_name( true ) : _( "Something" ), target.disp_name() );
+                } else if( target.last_block > target.last_dodge ) {
+                    add_msg( _( "%1$s blocks %2$s attack." ),
+                             target.disp_name(), u_see_me ? name() : _( "something" ) );
                 } else {
                     add_msg( _( "%1$s dodges %2$s attack." ),
                              target.disp_name(), u_see_me ? name() : _( "something" ) );
@@ -2339,8 +2371,8 @@ bool monster::melee_attack( Creature &target, float accuracy )
                     sfx::do_player_death_hurt( dynamic_cast<Character &>( target ), false );
                 }
                 //~ 1$s is attacker name, 2$s is bodypart name in accusative.
-                add_msg( m_bad, _( "%1$s hits your %2$s." ), u_see_me ? disp_name( true ) : _( "Something" ),
-                         body_part_name_accusative( dealt_dam.bp_hit ) );
+                add_msg( m_bad, _( "%1$s hits your %2$s.%3$s" ), u_see_me ? disp_name( true ) : _( "Something" ),
+                         body_part_name_accusative( dealt_dam.bp_hit ), hit_quality_msg );
             } else if( target.is_npc() ) {
                 if( has_effect( effect_ridden ) && has_flag( mon_flag_RIDEABLE_MECH ) &&
                     pos_bub() == player_character.pos_bub() ) {
@@ -2349,9 +2381,9 @@ bool monster::melee_attack( Creature &target, float accuracy )
                              total_dealt );
                 } else {
                     //~ %1$s: attacker name, %2$s: target NPC name, %3$s: bodypart name in accusative
-                    add_msg( _( "%1$s hits %2$s in the %3$s." ),
+                    add_msg( _( "%1$s hits %2$s in the %3$s.%4$s" ),
                              u_see_me ? disp_name( true ) : _( "Something" ), target.disp_name(),
-                             body_part_name_accusative( dealt_dam.bp_hit ) );
+                             body_part_name_accusative( dealt_dam.bp_hit ), hit_quality_msg );
                 }
             } else {
                 if( has_effect( effect_ridden ) && has_flag( mon_flag_RIDEABLE_MECH ) &&
@@ -2378,32 +2410,37 @@ bool monster::melee_attack( Creature &target, float accuracy )
         }
     } else {
         // No damage dealt
-        if( u_see_my_spot ) {
-            if( target.is_avatar() ) {
-                //~ 1$s is attacker name, 2$s is bodypart name in accusative, 3$s is armor name
-                add_msg( _( "%1$s hits your %2$s, but your %3$s protects you." ),
-                         u_see_me ? disp_name( true ) : _( "Something" ),
-                         body_part_name_accusative( dealt_dam.bp_hit ), target.skin_name() );
-            } else if( target.is_npc() ) {
-                //~ $1s is monster name, %2$s is target NPC name,
-                //~ $3s is target bodypart name in accusative, $4s is target armor name.
-                add_msg( _( "%1$s hits %2$s in the %3$s but is stopped by the %4$s." ),
-                         u_see_me ? disp_name( true ) : _( "Something" ), target.disp_name(),
-                         body_part_name_accusative( dealt_dam.bp_hit ),
-                         target.skin_name() );
-            } else if( get_option<bool>( "LOG_MONSTER_ATTACK_MONSTER" ) ) {
-                //~ $1s is monster name, %2$s is that monster target name,
-                //~ $3s is target armor name.
-                add_msg( _( "%1$s hits %2$s but is stopped by its %3$s." ),
-                         u_see_me ? disp_name( true ) : _( "Something" ),
-                         target.disp_name(),
-                         target.skin_name() );
+        if( dealt_dam.fully_blocked != true ) {
+            if( u_see_my_spot ) {
+                if( target.is_avatar() ) {
+                    //~ 1$s is attacker name, 2$s is bodypart name in accusative, 3$s is armor name
+                    add_msg( _( "%1$s hits your %2$s, but your %3$s protects you." ),
+                             u_see_me ? disp_name( true ) : _( "Something" ),
+                             body_part_name_accusative( dealt_dam.bp_hit ), target.skin_name() );
+                } else if( target.is_npc() ) {
+                    //~ $1s is monster name, %2$s is target NPC name,
+                    //~ $3s is target bodypart name in accusative, $4s is target armor name.
+                    add_msg( _( "%1$s hits %2$s in the %3$s but is stopped by the %4$s." ),
+                             u_see_me ? disp_name( true ) : _( "Something" ), target.disp_name(),
+                             body_part_name_accusative( dealt_dam.bp_hit ),
+                             target.skin_name() );
+                } else if( get_option<bool>( "LOG_MONSTER_ATTACK_MONSTER" ) ) {
+                    //~ $1s is monster name, %2$s is that monster target name,
+                    //~ $3s is target armor name.
+                    add_msg( _( "%1$s hits %2$s but is stopped by its %3$s." ),
+                             u_see_me ? disp_name( true ) : _( "Something" ),
+                             target.disp_name(),
+                             target.skin_name() );
+                }
+
+                else if( target.is_avatar() ) {
+                    //~ 1$s is bodypart name in accusative, 2$s is armor name.
+                    add_msg( _( "Something hits your %1$s, but your %2$s protects you." ),
+                             body_part_name_accusative( dealt_dam.bp_hit ), target.skin_name() );
+                }
             }
-        } else if( target.is_avatar() ) {
-            //~ 1$s is bodypart name in accusative, 2$s is armor name.
-            add_msg( _( "Something hits your %1$s, but your %2$s protects you." ),
-                     body_part_name_accusative( dealt_dam.bp_hit ), target.skin_name() );
         }
+
     }
 
     target.check_dead_state( &here );
@@ -2415,7 +2452,7 @@ bool monster::melee_attack( Creature &target, float accuracy )
         return true;
     }
 
-    if( hitspread >= 0 && !is_hallucination() ) {
+    if( Creature::melee_attack_hit( hitspread ) && !is_hallucination() ) {
         enchantment_cache->cast_hit_you( *this, target );
     }
 
@@ -3210,7 +3247,17 @@ void monster::die( map *here, Creature *nkiller )
         return;
     }
 
-    add_msg_if_player_sees( *this, m_good, type->mdeath_effect.death_message.translated(), name() );
+    const translation &configured_death_message = type->mdeath_effect.death_message;
+    const bool has_configured_death_message = !configured_death_message.empty();
+    const auto show_death_message = [this, &configured_death_message, has_configured_death_message]() {
+        add_msg_if_player_sees( *this, m_good,
+                                has_configured_death_message ? configured_death_message.translated() :
+                                _( "The %s dies!" ), name() );
+    };
+    // Death effects can change whether the player sees the monster.
+    if( has_configured_death_message ) {
+        show_death_message();
+    }
 
     if( type->mdeath_effect.has_effect ) {
         //Not a hallucination, go process the death effects.
@@ -3265,7 +3312,11 @@ void monster::die( map *here, Creature *nkiller )
     if( !suppress_corpse ) {
         switch( type->mdeath_effect.corpse_type ) {
             case mdeath_type::NORMAL:
-                corpse =  mdeath::normal( here, *this );
+                if( !has_configured_death_message && !no_corpse_quiet && !quiet_death &&
+                    !has_flag( mon_flag_QUIETDEATH ) ) {
+                    show_death_message();
+                }
+                corpse = mdeath::normal( here, *this );
                 break;
             case mdeath_type::BROKEN:
                 mdeath::broken( here, *this );

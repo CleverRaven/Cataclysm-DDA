@@ -141,10 +141,9 @@
   },
   {
     "type": "EXTERNAL_OPTION",
-    "name": "WOUND_CHANCE",
-    "//": "Probability to get a wound from taking damage.  0.25 means 25% to get a wound.",
-    "stype": "float",
-    "value": 1.0
+    "name": "DISABLE_WOUNDS",
+    "stype": "bool",
+    "value": false
   },
   {
     "type": "EXTERNAL_OPTION",

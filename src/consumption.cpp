@@ -1271,7 +1271,7 @@ static bool eat( item &food, Character &you, bool force )
         };
 
         std::unordered_set<item_location> all_valid_seasonings = get_map().all_items( legal_to_consume,
-                you, Access_Inventory | Access_Map_Around );
+                you, Access_Inventory | Access_Map_Around | Access_Vehicle_Around );
 
         for( const item_location &checked : all_valid_seasonings ) {
             // Always pick the best(highest fun) valid seasoning we find.
@@ -2039,7 +2039,8 @@ static bool consume_med( item &target, Character &you )
 
     int amount_used = 1;
     if( target.type->has_use() ) {
-        amount_used = target.type->invoke( &you, target, you.pos_bub() ).value_or( 0 );
+        item_location loc = item_location::form_loc( &you, &get_map(), you.pos_bub(), target );
+        amount_used = target.type->invoke( &you, loc, you.pos_bub() ).value_or( 0 );
         if( amount_used <= 0 ) {
             return false;
         }

@@ -1196,11 +1196,12 @@ void Character::regen( int rate_multiplier )
         if( healing_apply > 0 ) {
             for( const bodypart_id &healed_part : get_all_body_parts() ) {
                 int hp_max = get_part_hp_max( healed_part );
+                float wound_dmg = 0.f;
 
                 for( const wound &wd : get_part( healed_part )->get_wounds() ) {
-                    hp_max -= wd.get_hp_damage();
+                    wound_dmg += wd.get_hp_damage();
                 }
-
+                hp_max -= static_cast<int>( std::lround( wound_dmg ) );
                 int part_healing = std::min( healing_apply, hp_max - get_part_hp_cur( healed_part ) );;
                 if( part_healing > 0 ) {
                     mod_part_healed_total( healed_part, part_healing );
@@ -1224,9 +1225,11 @@ void Character::regen( int rate_multiplier )
         float healing = healing_rate_medicine( rest, bp ) * to_turns<int>( 5_minutes );
 
         int hp_max = get_part_hp_max( bp );
+        float wound_dmg = 0.f;
         for( const wound &wd : get_part( bp )->get_wounds() ) {
-            hp_max -= wd.get_hp_damage();
+            wound_dmg += wd.get_hp_damage();
         }
+        hp_max -= static_cast<int>( std::lround( wound_dmg ) );
         int healing_apply = static_cast<int>( std::min( roll_remainder( healing ),
                                               hp_max - get_part_hp_cur( bp ) ) );
         mod_part_healed_total( bp, healing_apply );
@@ -2573,6 +2576,17 @@ bool Character::has_bleeding_wound( const bodypart_str_id &part ) const
     return get_part( part )->has_bleeding_wound();
 }
 
+std::optional<wound_severity> Character::get_bleeding_wound_severity( const bodypart_str_id &part )
+const
+{
+    return get_part( part )->get_bleeding_wound_severity();
+}
+
+bool Character::has_fixable_wounds( const bodypart_str_id &part ) const
+{
+    return get_part( part )->has_fixable_wound();
+}
+
 bool Character::has_wounds( const bodypart_str_id &part ) const
 {
     return get_part( part )->has_wounds();
@@ -2590,11 +2604,18 @@ void Character::apply_wound( bodypart_id bp, wound_type_id wd, dealt_damage_inst
     morale->on_stat_change( "perceived_pain", get_perceived_pain() );
 }
 
-void Character::apply_wound( bodypart_id bp, wound wd, dealt_damage_instance &ddi )
+void Character::apply_wound( bodypart_id bp, const wound &wd, dealt_damage_instance &ddi )
 {
     bodypart &body_bp = body.at( bp.id() );
     body_bp.add_or_worsen_wound( wd, this, ddi );
     morale->on_stat_change( "perceived_pain", get_perceived_pain() );
+}
+
+void Character::remove_all_wounds()
+{
+    for( auto& [bp_id, bp] : body ) {
+        bp.remove_all_wounds();
+    }
 }
 
 void Character::update_wounds( time_duration time_passed )
@@ -2626,8 +2647,12 @@ void Character::update_wounds( time_duration time_passed )
 
                                 int final_amt = mod_val.amount;
                                 if( wd.type->is_bleeding_wound() ) {
-                                    final_amt = roll_remainder( enchantment_cache->modify_value( enchant_vals::mod::BLEEDING_RATE,
-                                                                mod_val.amount ) );
+                                    if( has_tourniquet_applied( bp_id ) ) {
+                                        final_amt = 0.f;
+                                    } else {
+                                        final_amt = roll_remainder( enchantment_cache->modify_value( enchant_vals::mod::BLEEDING_RATE,
+                                                                    final_amt ) );
+                                    }
                                 }
 
                                 vitamin_mod( vit, final_amt );

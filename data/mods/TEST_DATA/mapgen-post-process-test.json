@@ -10,8 +10,8 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [
-      "test_pp_riot_building",
+    "om_terrain": "test_pp_riot_building",
+    "copy_to_om_terrain": [
       "test_pp_field_building",
       "test_pp_field_and_flag_building",
       "test_pp_field_inherit_child",

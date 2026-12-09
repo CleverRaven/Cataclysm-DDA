@@ -51,7 +51,7 @@
       [ "PARROT_AT_DANGER", 0 ]
     ],
     "death_drops": "feral_humans_death_drops_pipe",
-    "upgrades": { "half_life": 360, "into_group": "GROUP_ZOMBIE_UPGRADE" },
+    "upgrades": { "half_life": 360, "into_group": "GROUP_FERAL_HUMAN_UPGRADE" },
     "zombify_into": "mon_zombie",
     "fungalize_into": "mon_feral_human_pipe_fungal_infected",
     "anger_triggers": [ "FRIEND_DIED", "FRIEND_ATTACKED", "HURT", "PLAYER_CLOSE", "PLAYER_WEAK" ],
@@ -81,6 +81,7 @@
     "vision_day": 50,
     "death_drops": "feral_sapien_death_drops_spear",
     "zombify_into": "mon_zombie_survivor",
+    "block": { "chance": 40, "effectiveness": 8, "count": 1, "ranged": false },
     "extend": {
       "flags": [ "PRIORITIZE_TARGETS" ],
       "weakpoint_sets": [ "wps_humanoid_body_armor" ],
@@ -393,6 +394,7 @@
     "luminance": 500,
     "death_drops": "mon_feral_survivalist_death_drops",
     "special_attacks": [ { "id": "feral_weapon_makeshift_machete" }, [ "PARROT_AT_DANGER", 0 ] ],
+    "block": { "chance": 40, "effectiveness": 8, "count": 1, "ranged": false },
     "zombify_into": "mon_zombie_survivor",
     "delete": { "anger_triggers": [ "HURT" ] },
     "extend": {
@@ -601,10 +603,10 @@
     "type": "MONSTER",
     "copy-from": "mon_feral_human_pipe",
     "name": { "str": "feral test subject" },
-    "description": "Clad in the remnants of an orange jumpsuit, this feral swings a pipe as they walk.  They hold it in one hand and move it like it's a stick, despite the  fittings on the end that must be increasing its weight.",
+    "description": "Clad in the remnants of an orange jumpsuit, this feral swings a pipe as they walk.  They hold it in one hand and move it like it's a stick, despite the fittings on the end that must be increasing its weight.",
     "relative": { "melee_skill": 2, "melee_dice": 1, "melee_dice_sides": 2, "dodge": 2 },
     "//": "Much shorter half-life since Noonien both reduces healing and suppresses feelings of hunger",
-    "upgrades": { "half_life": 90, "into_group": "GROUP_ZOMBIE_UPGRADE" },
+    "upgrades": { "half_life": 90, "into_group": "GROUP_FERAL_HUMAN_UPGRADE" },
     "special_attacks": [
       { "id": "smash", "throw_strength": 20, "cooldown": 25 },
       { "id": "bio_op_takedown", "cooldown": 15 },

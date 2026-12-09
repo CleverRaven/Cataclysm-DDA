@@ -467,22 +467,14 @@
     "difficulty": 1,
     "time": "45 m",
     "autolearn": true,
-    "qualities": [ { "id": "CUT", "level": 2 }, { "id": "HAMMER", "level": 1 } ],
-    "proficiencies": [ { "proficiency": "prof_carving", "time_multiplier": 1.5, "skill_penalty": 0.15 } ],
-    "components": [ [ [ "spear_shaft", 1 ] ], [ [ "hammer", 1 ], [ "homemade_polehammer_makeshift", 1 ] ], [ [ "nails", 3, "LIST" ] ] ]
-  },
-  {
-    "type": "recipe",
-    "activity_level": "LIGHT_EXERCISE",
-    "result": "homemade_polehammer_makeshift",
-    "category": "CC_WEAPON",
-    "subcategory": "CSC_WEAPON_BASHING",
-    "skill_used": "fabrication",
-    "time": "30 m",
-    "autolearn": true,
-    "qualities": [ { "id": "CUT", "level": 2 }, { "id": "HAMMER", "level": 1 } ],
-    "proficiencies": [ { "proficiency": "prof_carving", "time_multiplier": 1.5, "skill_penalty": 0.15 } ],
-    "components": [ [ [ "stick_long", 1 ], [ "long_pole", 1 ] ], [ [ "hammer", 1 ] ], [ [ "glue_strong", 1 ] ] ]
+    "qualities": [ { "id": "HAMMER", "level": 1 } ],
+    "components": [
+      [ [ "spear_shaft", 1 ] ],
+      [ [ "hammer", 1 ] ],
+      [ [ "nails", 4, "LIST" ] ],
+      [ [ "glue_strong", 20 ] ],
+      [ [ "duct_tape", 50 ] ]
+    ]
   },
   {
     "type": "recipe",
@@ -1759,7 +1751,7 @@
     "difficulty": 6,
     "book_learn": [ [ "textbook_weapwest", 5 ], [ "recipe_melee", 5 ] ],
     "using": [ [ "blacksmithing_standard", 5 ], [ "lc_steel_standard", 2 ], [ "metal_punch", 1 ] ],
-    "components": [ [ [ "2x4", 1 ] ] ],
+    "components": [ [ [ "long_handle", 1 ] ] ],
     "steps": [
       {
         "name": "Heating steel and forge welding lumps for hammer head",
@@ -1811,13 +1803,6 @@
         "qualities": [ { "id": "FILE", "level": 2 } ]
       },
       {
-        "name": "Sawing plank and shaping the wooden handle",
-        "time": "40 m",
-        "activity_level": "LIGHT_EXERCISE",
-        "qualities": [ { "id": "CUT", "level": 2 }, { "id": "SAW_W", "level": 2 }, { "id": "FILE", "level": 1 } ],
-        "proficiencies": [ { "proficiency": "prof_carving", "skill_penalty": 0 } ]
-      },
-      {
         "name": "Fitting and wedging the head to the handle",
         "time": "10 m",
         "activity_level": "LIGHT_EXERCISE",
@@ -1834,7 +1819,7 @@
     "difficulty": 7,
     "book_learn": [ [ "textbook_weapwest", 6 ], [ "recipe_melee", 6 ] ],
     "using": [ [ "blacksmithing_standard", 5 ], [ "mc_steel_standard", 3 ], [ "metal_punch", 1 ] ],
-    "components": [ [ [ "2x4", 1 ] ], [ [ "nail", 4 ] ] ],
+    "components": [ [ [ "long_handle", 1 ] ], [ [ "nail", 4 ] ] ],
     "steps": [
       {
         "name": "Heating steel and forge welding lumps for hammer head and langlets",
@@ -1894,13 +1879,6 @@
         "qualities": [ { "id": "FILE", "level": 2 } ]
       },
       {
-        "name": "Sawing plank and shaping the wooden handle",
-        "time": "1 h",
-        "activity_level": "ACTIVE_EXERCISE",
-        "qualities": [ { "id": "CUT", "level": 2 }, { "id": "SAW_W", "level": 2 }, { "id": "FILE", "level": 1 } ],
-        "proficiencies": [ { "proficiency": "prof_carving", "skill_penalty": 0 } ]
-      },
-      {
         "name": "Fitting and wedging the head to the handle.  Attaching langets",
         "time": "15 m",
         "activity_level": "LIGHT_EXERCISE",
@@ -1918,7 +1896,7 @@
     "difficulty": 7,
     "book_learn": [ [ "textbook_weapwest", 6 ], [ "recipe_melee", 6 ] ],
     "using": [ [ "blacksmithing_standard", 5 ], [ "hc_steel_standard", 2 ], [ "metal_punch", 1 ] ],
-    "components": [ [ [ "2x4", 1 ] ], [ [ "nail", 4 ] ] ],
+    "components": [ [ [ "long_handle", 1 ] ], [ [ "nail", 4 ] ] ],
     "steps": [
       {
         "name": "Heating steel and forge welding lumps for hammer head",
@@ -1978,13 +1956,6 @@
         "qualities": [ { "id": "FILE", "level": 2 } ]
       },
       {
-        "name": "Sawing plank and shaping the wooden handle",
-        "time": "1 h",
-        "activity_level": "ACTIVE_EXERCISE",
-        "qualities": [ { "id": "CUT", "level": 2 }, { "id": "SAW_W", "level": 2 }, { "id": "FILE", "level": 1 } ],
-        "proficiencies": [ { "proficiency": "prof_carving", "skill_penalty": 0 } ]
-      },
-      {
         "name": "Fitting and wedging the head to the handle.  Attaching langets",
         "time": "30 m",
         "activity_level": "LIGHT_EXERCISE",
@@ -2002,7 +1973,7 @@
     "difficulty": 8,
     "book_learn": [ [ "textbook_weapwest", 7 ], [ "recipe_melee", 7 ] ],
     "using": [ [ "blacksmithing_standard", 5 ], [ "mc_steel_standard", 2 ], [ "metal_punch", 1 ], [ "quench", 120 ] ],
-    "components": [ [ [ "2x4", 1 ] ], [ [ "nail", 4 ] ] ],
+    "components": [ [ [ "long_handle", 1 ] ], [ [ "nail", 4 ] ] ],
     "byproducts": [ [ "water", 120 ] ],
     "steps": [
       {
@@ -2082,13 +2053,6 @@
         "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
       },
       {
-        "name": "Sawing plank and shaping the wooden handle",
-        "time": "1 h",
-        "activity_level": "ACTIVE_EXERCISE",
-        "qualities": [ { "id": "CUT", "level": 2 }, { "id": "SAW_W", "level": 2 }, { "id": "FILE", "level": 1 } ],
-        "proficiencies": [ { "proficiency": "prof_carving", "skill_penalty": 0 } ]
-      },
-      {
         "name": "Fitting and wedging the head to the handle.  Attaching langets",
         "time": "40 m",
         "activity_level": "LIGHT_EXERCISE",
@@ -2106,7 +2070,7 @@
     "difficulty": 9,
     "book_learn": [ [ "textbook_weapwest", 8 ], [ "recipe_melee", 8 ] ],
     "using": [ [ "blacksmithing_standard", 5 ], [ "mc_steel_standard", 2 ], [ "metal_punch", 1 ], [ "quench", 120 ] ],
-    "components": [ [ [ "2x4", 1 ] ], [ [ "nail", 4 ] ] ],
+    "components": [ [ [ "long_handle", 1 ] ], [ [ "nail", 4 ] ] ],
     "byproducts": [ [ "water", 120 ] ],
     "steps": [
       {
@@ -2161,7 +2125,7 @@
         "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
       },
       {
-        "name": "Heating and thorough-hardening hammer head",
+        "name": "Heating and thorough-hardening of the hammer head",
         "time": "20 m",
         "activity_level": "NO_EXERCISE",
         "proficiencies": [ { "proficiency": "prof_hardening" } ]
@@ -2185,13 +2149,6 @@
         "time": "1 h 40 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "FILE", "level": 2 } ]
-      },
-      {
-        "name": "Sawing plank and shaping the wooden handle",
-        "time": "1 h",
-        "activity_level": "ACTIVE_EXERCISE",
-        "qualities": [ { "id": "CUT", "level": 2 }, { "id": "SAW_W", "level": 2 }, { "id": "FILE", "level": 1 } ],
-        "proficiencies": [ { "proficiency": "prof_carving", "skill_penalty": 0 } ]
       },
       {
         "name": "Fitting and wedging the head to the handle.  Attaching langets",
@@ -2238,7 +2195,7 @@
       { "proficiency": "prof_leatherworking_basic", "skill_penalty": 0 }
     ],
     "qualities": [ { "id": "GRIND", "level": 2 } ],
-    "components": [ [ [ "2x4", 3 ], [ "stick", 6 ] ], [ [ "fur", 3 ], [ "leather", 3 ] ] ]
+    "components": [ [ [ "long_handle", 1 ] ], [ [ "fur", 3 ], [ "leather", 3 ] ] ]
   },
   {
     "type": "recipe",
@@ -2259,7 +2216,7 @@
       { "proficiency": "prof_leatherworking_basic", "skill_penalty": 0 }
     ],
     "qualities": [ { "id": "GRIND", "level": 2 } ],
-    "components": [ [ [ "2x4", 3 ], [ "stick", 6 ] ], [ [ "fur", 3 ], [ "leather", 3 ] ] ]
+    "components": [ [ [ "long_handle", 1 ] ], [ [ "fur", 3 ], [ "leather", 3 ] ] ]
   },
   {
     "type": "recipe",
@@ -2280,7 +2237,7 @@
       { "proficiency": "prof_leatherworking_basic", "skill_penalty": 0 }
     ],
     "qualities": [ { "id": "GRIND", "level": 2 } ],
-    "components": [ [ [ "2x4", 3 ], [ "stick", 6 ] ], [ [ "fur", 3 ], [ "leather", 3 ] ] ]
+    "components": [ [ [ "long_handle", 1 ] ], [ [ "fur", 3 ], [ "leather", 3 ] ] ]
   },
   {
     "type": "recipe",
@@ -2405,7 +2362,7 @@
         "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
       },
       {
-        "name": "Thorough hardening mace",
+        "name": "Thorough hardening of the mace",
         "time": "30 m",
         "activity_level": "NO_EXERCISE",
         "proficiencies": [ { "proficiency": "prof_hardening" } ]
@@ -2552,7 +2509,7 @@
     "using": [ [ "forging_standard", 1 ], [ "bronzesmithing_tools", 1 ] ],
     "qualities": [ { "id": "CUT", "level": 2 } ],
     "tools": [ [ [ "casting_mold", -1 ] ] ],
-    "components": [ [ [ "2x4", 1 ], [ "stick", 2 ] ], [ [ "scrap_bronze", 3 ] ] ]
+    "components": [ [ [ "long_handle", 1 ] ], [ [ "scrap_bronze", 3 ] ] ]
   },
   {
     "type": "recipe",
@@ -2574,7 +2531,7 @@
     ],
     "qualities": [ { "id": "GRIND", "level": 2 } ],
     "tools": [ [ [ "swage", -1 ] ] ],
-    "components": [ [ [ "2x4", 3 ], [ "stick", 6 ] ], [ [ "fur", 3 ], [ "leather", 3 ] ] ]
+    "components": [ [ [ "long_handle", 1 ] ], [ [ "fur", 3 ], [ "leather", 3 ] ] ]
   },
   {
     "type": "recipe",
@@ -2789,7 +2746,7 @@
         "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
       },
       {
-        "name": "Heating and thorough quenching rings",
+        "name": "Heating and thorough quenching of the rings",
         "time": "30 m",
         "activity_level": "NO_EXERCISE",
         "proficiencies": [ { "proficiency": "prof_hardening" } ]

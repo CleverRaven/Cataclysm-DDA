@@ -3363,6 +3363,12 @@ bool game::has_blink_curses()
 
 void game::draw( ui_adaptor &ui )
 {
+    if( u.activity_limits_rendering() ) {
+        // We still want to draw the sidebar, so the player can see the time of day and be sure the game hasn't gotten stuck.
+        // There is no measurable performance impact for drawing it, so it's free!
+        draw_panels( true );
+        return;
+    }
     map &here = get_map();
 
     if( test_mode ) {
@@ -5422,7 +5428,7 @@ bool game::npc_menu( npc &who )
                 u.i_rem( &used );
             }
         } else {
-            bool did_use = u.invoke_item( &used, heal_string, who.pos_bub() );
+            bool did_use = u.invoke_item( loc, heal_string, who.pos_bub() );
             if( did_use ) {
                 // Note: exiting a body part selection menu counts as use here
                 u.mod_moves( -300 );

@@ -49,7 +49,6 @@
 
 static const damage_type_id damage_heat( "heat" );
 
-static const efftype_id effect_bleed( "bleed" );
 static const efftype_id effect_heating_bionic( "heating_bionic" );
 static const efftype_id effect_incorporeal( "incorporeal" );
 static const efftype_id effect_onfire( "onfire" );
@@ -104,6 +103,24 @@ units::mass get_selected_stack_weight( const item *i, const std::map<const item 
     }
 
     return 0_gram;
+}
+
+bool Character::can_wear_tourniquet( const bodypart_id &bp )const
+{
+    // already have tourniquet worn there
+    if( has_tourniquet_applied( bp.id() ) ) {
+        return false;
+    }
+
+    if( !bp->support_using_tourniquet() ) {
+        return false;
+    }
+
+    if( !has_bleeding_wound( bp.id() ) ) {
+        return false;
+    }
+
+    return true;
 }
 
 ret_val<void> Character::can_wear( const item &it, bool with_equip_change ) const
@@ -199,12 +216,7 @@ ret_val<void> Character::can_wear( const item &it, bool with_equip_change ) cons
     if( it.has_flag( flag_TOURNIQUET ) ) {
         bool need_tourniquet = false;
         for( const bodypart_id &bp : get_all_body_parts() ) {
-            if( !it.covers( bp ) ) {
-                continue;
-            }
-            effect e = get_effect( effect_bleed, bp );
-            if( !e.is_null() && e.get_intensity() > e.get_max_intensity() / 4 &&
-                !worn_with_flag( flag_TOURNIQUET, bp ) ) {
+            if( can_wear_tourniquet( bp ) ) {
                 need_tourniquet = true;
                 break;
             }
@@ -614,6 +626,20 @@ bool Character::is_barefoot() const
     return worn.is_barefoot();
 }
 
+std::vector<item_location> outfit::worn_locations( Character &guy ) const
+{
+    std::vector<item_location> ret;
+
+    visit_items( guy, [&ret]( const item_location & node ) {
+        if( !node.has_parent() ) {
+            ret.emplace_back( node );
+        }
+        return VisitResponse::NEXT;
+    } );
+
+    return ret;
+}
+
 std::optional<const item *> outfit::item_worn_with_inv_let( const char invlet ) const
 {
     for( const item &i : worn ) {
@@ -717,6 +743,60 @@ bool Character::is_worn_item_visible( std::list<item>::const_iterator worn_item 
 std::list<item_location> Character::get_visible_worn_items() const
 {
     return const_cast<outfit &>( worn ).get_visible_worn_items( *this );
+}
+
+item_location Character::get_tourniquet_at_bp( const bodypart_str_id &bp ) const
+{
+    item_location ret;
+
+    visit_items( [ &bp, &ret, this]( const item_location & node ) {
+
+        if( !node->has_flag( flag_TOURNIQUET ) ) {
+            return VisitResponse::NEXT;
+        }
+
+        if( !is_worn( *node ) ) {
+            return VisitResponse::NEXT;
+        }
+
+        std::optional<bodypart_str_id> cover_loc = node->get_pseudo_cover_location();
+        if( cover_loc.has_value() && *cover_loc == bp ) {
+            ret = node;
+            return VisitResponse::ABORT;
+        }
+
+        return VisitResponse::NEXT;
+    } );
+
+    return ret;
+}
+
+bool Character::has_tourniquet_applied( const bodypart_str_id &bp ) const
+{
+    return has_tourniquet_worn( bp ) || has_tourniquet_worn( bp->main_part );
+}
+
+bool Character::has_tourniquet_worn( const bodypart_str_id &bp ) const
+{
+    return worn.wears_tourniquet_at_bp( bp );
+}
+
+bool outfit::wears_tourniquet_at_bp( const bodypart_str_id &bp ) const
+{
+    for( const item &it : worn ) {
+
+        if( !it.has_flag( flag_TOURNIQUET ) ) {
+            continue;
+        }
+
+        const std::optional<bodypart_str_id> pseudo_cover = it.get_pseudo_cover_location();
+
+        if( pseudo_cover.has_value() && pseudo_cover->id() == bp ) {
+            return true;
+        }
+    }
+
+    return false;
 }
 
 double Character::armwear_factor() const
@@ -1625,9 +1705,23 @@ void outfit::inv_dump( std::vector<item *> &ret )
 
 void outfit::inv_dump( std::vector<const item *> &ret ) const
 {
+    // is it correct this is not equal to non-const version return?
     for( const item &i : worn ) {
         ret.push_back( &i );
     }
+}
+
+void outfit::inv_dump_locs( Character &guy, std::vector<item_location> &ret ) const
+{
+    visit_items( guy, [&ret]( const item_location & node ) {
+        if( !node.has_parent() &&
+            !node->has_flag( flag_INTEGRATED ) &&
+            !node->has_flag( json_flag_SHAPESHIFTED_ARMOR ) ) {
+            ret.emplace_back( node );
+        }
+        return VisitResponse::NEXT;
+    } );
+
 }
 
 bool outfit::covered_with_flag( const flag_id &f, const body_part_set &parts ) const
@@ -2019,26 +2113,30 @@ std::unordered_set<bodypart_id> outfit::where_discomfort( const Character &guy )
 }
 
 void outfit::fire_options( Character &guy, std::vector<std::string> &options,
-                           std::vector<std::function<void()>> &actions )
+                           std::vector<std::function<void()>> &actions ) const
 {
-    for( item &clothing : worn ) {
-        std::vector<item *> guns = item_location( guy, &clothing ).items_with( []( const item & it ) {
-            return it.is_gun();
+    for( item_location &clothing : worn_locations( guy ) ) {
+        std::vector<item_location> guns;
+        clothing.visit_contents( [&guns]( const item_location & node ) {
+            if( node->is_gun() ) {
+                guns.emplace_back( node );
+            }
+            return VisitResponse::NEXT;
         } );
 
-        if( !guns.empty() && clothing.type->can_use( "holster" ) ) {
+        if( !guns.empty() && clothing->type->can_use( "holster" ) ) {
             //~ draw (first) gun contained in holster
             //~ %1$s: weapon name, %2$s: container name, %3$d: remaining ammo count
             options.push_back( string_format( pgettext( "holster", "%1$s from %2$s (%3$d)" ),
                                               guns.front()->tname(),
-                                              clothing.type_name(),
+                                              clothing->type_name(),
                                               guns.front()->ammo_remaining( ) ) );
 
-            actions.emplace_back( [&] { guy.invoke_item( &clothing, "holster" ); } );
+            actions.emplace_back( [&] { guy.invoke_item( clothing, "holster" ); } );
 
-        } else if( clothing.is_gun() && clothing.gunmod_find_by_flag( flag_BELTED ) ) {
+        } else if( clothing->is_gun() && clothing->gunmod_find_by_flag( flag_BELTED ) ) {
             // wield item currently worn using shoulder strap
-            options.push_back( clothing.display_name() );
+            options.push_back( clothing->display_name() );
             actions.emplace_back( [&] { guy.wield( clothing ); } );
         }
     }

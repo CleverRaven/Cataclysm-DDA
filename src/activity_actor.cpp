@@ -2414,7 +2414,7 @@ bool read_activity_actor::player_readma( avatar &you )
 
     if( one_in( difficulty ) ) {
         // learn martial art
-        mart_iter->second.call( &you, *book, you.pos_bub() );
+        mart_iter->second.call( &you, book, you.pos_bub() );
         return true;
     } else if( continuous ) {
         switch( rng( 1, 5 ) ) {
@@ -10448,11 +10448,11 @@ void invoke_item_activity_actor::do_turn( player_activity &, Character &who )
     std::string _method = method;
     if( method.empty() ) {
         who.cancel_activity();
-        who.invoke_item( _item.get_item() );
+        who.invoke_item( _item );
         return;
     }
     who.cancel_activity();
-    who.invoke_item( _item.get_item(), _method );
+    who.invoke_item( _item, _method );
 }
 
 void invoke_item_activity_actor::serialize( JsonOut &jsout ) const
@@ -11470,6 +11470,22 @@ void fix_wound_activity_actor::finish( player_activity &act, Character &who )
     }
 
     add_msg( m_good, fix.success_msg.translated() );
+
+    const bool has_tourniquet_at_bp = who.has_tourniquet_worn( bp->get_id().id() );
+    const bool has_tourniquet_at_above_bp = who.has_tourniquet_worn( bp->get_id().id()->main_part );
+    const bool bp_stopped_bleeding = !who.has_bleeding_wound( bp->get_id().id() );
+
+    if( ( has_tourniquet_at_bp || has_tourniquet_at_above_bp ) && bp_stopped_bleeding ) {
+
+        add_msg( m_info, _( "Your bleeding at %s is stopped, so you take off your tourniquet." ),
+                 healed_bp->name.translated() );
+        const item_location t_loc = has_tourniquet_at_above_bp ? who.get_tourniquet_at_bp(
+                                        bp->get_id().id()->main_part ) : who.get_tourniquet_at_bp( bp->get_id().id() );
+
+        // i was told that tourniquets are, effectively, a single use tool
+        // maybe delete after using? or equivalent?
+        who.takeoff( t_loc );
+    }
 
     if( who.has_wounds( healed_bp.id() ) ) {
         who.pick_wound_fix( healed_bp );

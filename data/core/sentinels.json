@@ -22,7 +22,6 @@
     "side": "both",
     "base_hp": 60,
     "drench_capacity": 1,
-    "legacy_id": "NUM_BP",
     "sub_parts": [ "sub_bp_null" ]
   },
   {
@@ -55,7 +54,6 @@
   {
     "id": "fd_null",
     "type": "field_type",
-    "legacy_enum_id": 0,
     "intensity_levels": [ { "name": "nothing" } ]
   },
   {
