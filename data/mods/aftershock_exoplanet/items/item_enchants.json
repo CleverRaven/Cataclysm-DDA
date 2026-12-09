@@ -104,7 +104,7 @@
     "name": { "str": "Cold Climate Control Helmet" },
     "description": "You are wearing equipment that helps handle harsh climates.",
     "condition": { "u_has_worn_with_flag": "ACTIVE_CRYOSUIT" },
-    "values": [ { "value": "CLIMATE_CONTROL_HEAT", "add": 75 } ]
+    "values": [ { "value": "CLIMATE_CONTROL_HEAT", "add": 75 }, { "value": "CLIMATE_CONTROL_CHILL", "add": 5 } ]
   },
   {
     "id": "afs_ench_climate_control_warm",
@@ -113,7 +113,16 @@
     "description": "You are wearing equipment that helps handle harsh climates.",
     "has": "WORN",
     "condition": "ACTIVE",
-    "values": [ { "value": "CLIMATE_CONTROL_HEAT", "add": 50 } ]
+    "values": [ { "value": "CLIMATE_CONTROL_HEAT", "add": 50 }, { "value": "CLIMATE_CONTROL_CHILL", "add": 40 } ]
+  },
+  {
+    "id": "afs_ench_climate_control_combat",
+    "type": "enchantment",
+    "name": { "str": "Cold Climate Control" },
+    "description": "You are wearing equipment that helps handle harsh climates.",
+    "has": "WORN",
+    "condition": "ACTIVE",
+    "values": [ { "value": "CLIMATE_CONTROL_HEAT", "add": 150 }, { "value": "CLIMATE_CONTROL_CHILL", "add": 30 } ]
   },
   {
     "id": "afs_ench_climate_control_1",
@@ -122,7 +131,7 @@
     "description": "Your active jumpsuit helps maintain your body temperature.",
     "has": "WORN",
     "condition": "ACTIVE",
-    "values": [ { "value": "CLIMATE_CONTROL_HEAT", "add": 50 }, { "value": "CLIMATE_CONTROL_CHILL", "add": 50 } ]
+    "values": [ { "value": "CLIMATE_CONTROL_HEAT", "add": 150 }, { "value": "CLIMATE_CONTROL_CHILL", "add": 50 } ]
   },
   {
     "id": "afs_ench_climate_control_2",

@@ -248,7 +248,7 @@
     "environmental_protection": 6,
     "flags": [ "VARSIZE", "WATERPROOF", "POCKETS", "RAINPROOF", "STURDY", "NORMAL", "SOFT" ],
     "tool_ammo": "battery",
-    "passive_effects": [ { "id": "afs_ench_climate_control_warm" }, { "id": "afs_ench_cryo_ui" } ]
+    "passive_effects": [ { "id": "afs_ench_climate_control_combat" }, { "id": "afs_ench_cryo_ui" } ]
   },
   {
     "id": "afs_combat_cryo_on",
@@ -334,6 +334,7 @@
     "name": { "str": "uplift cryo suit (on)", "str_pl": "uplift cryo suits (on)" },
     "copy-from": "afs_frontier_cryo_xl",
     "revert_to": "afs_frontier_cryo_xl",
+    "warmth": 150,
     "use_action": {
       "type": "transform",
       "ammo_scale": 0,
@@ -346,7 +347,7 @@
   {
     "id": "afs_combat_cryo_xl",
     "type": "ITEM",
-    "subtypes": [ "ARMOR" ],
+    "subtypes": [ "ARMOR", "ARTIFACT" ],
     "name": { "str": "Mercurial cryo suit" },
     "copy-from": "afs_combat_cryo",
     "description": "A sleek black undersuit criss-crossed with the tubing of a heat regulation unit.  Insulation is kept at a minimum to allow for combat mobility, and the suit is quite power hungry as a result.  Despite the name, it's minimally protective and designed to be worn under a set of armor.  Made to fit the uplifted, the heavily augmented, or similarly sized individuals.",
@@ -404,6 +405,7 @@
     "name": { "str": "Mercurial cryo suit (on)", "str_pl": "Mercurial cryo suits (on)" },
     "copy-from": "afs_combat_cryo_xl",
     "revert_to": "afs_combat_cryo_xl",
+    "warmth": 80,
     "use_action": {
       "type": "transform",
       "ammo_scale": 0,
