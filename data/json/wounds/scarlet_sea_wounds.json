@@ -89,9 +89,7 @@
     "description": "Something is seriously wrong.  Your chest hurts, and you occasionally cough up blood.",
     "weight": 0,
     "pain": [ 15, 20 ],
-    "progress_timer": [
-      { "to_wound": "scarlet_atmo_4b", "time": [ "4 days", "7 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] }
-    ],
+    "progress_timer": [ { "to_wound": "scarlet_atmo_4b", "time": [ "4 days", "7 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
     "limb_scores": [ { "score": "breathing", "value": 0.5 }, { "score": "balance", "value": 0.5 }, { "score": "reaction", "value": 0.5 } ],
     "severity": "CRITICAL",
     "mod_values": [
