@@ -284,7 +284,7 @@
         "require_targeting_monster": true,
         "target_moving_vehicles": true,
         "laser_lock": false,
-        "targeting_sound": "foghorn of increasing pitch.",
+        "targeting_sound": "a foghorn of increasing pitch.",
         "targeting_volume": 50,
         "targeting_cost": 800,
         "targeting_timeout_extend": -10
