@@ -77,7 +77,7 @@ static void test_repair( const std::vector<item> &tools, bool plug_in_tools, boo
     vehicle_part *origin_frame = nullptr;
     for( vehicle_part *part : veh_ptr->get_parts_at( &here, vehicle_origin, "",
             part_status_flag::any ) ) {
-        if( part->info().location == vpart_location_structure ) {
+        if( part->info().is_structure() ) {
             origin_frame = part;
             break;
         }
