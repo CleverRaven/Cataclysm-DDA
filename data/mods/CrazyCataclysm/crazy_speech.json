@@ -1430,5 +1430,65 @@
     "speaker": [ "mon_turret", "mon_mi_go", "mon_mi_go_slaver" ],
     "sound": "\"I'm gonna make you proud!\"",
     "volume": 30
+  },
+  {
+    "type": "speech",
+    "speaker": [ "mon_cow_level_cow_fighter" ],
+    "sound": "moo",
+    "volume": 10
+  },
+  {
+    "type": "speech",
+    "speaker": [ "mon_cow_level_cow_fighter" ],
+    "sound": "moo",
+    "volume": 10
+  },
+  {
+    "type": "speech",
+    "speaker": [ "mon_cow_level_cow_fighter" ],
+    "sound": "moo",
+    "volume": 10
+  },
+  {
+    "type": "speech",
+    "speaker": [ "mon_cow_level_cow_fighter" ],
+    "sound": "moo",
+    "volume": 10
+  },
+  {
+    "type": "speech",
+    "speaker": [ "mon_cow_level_cow_fighter" ],
+    "sound": "moo",
+    "volume": 10
+  },
+  {
+    "type": "speech",
+    "speaker": [ "mon_cow_level_cow_fighter" ],
+    "sound": "moo",
+    "volume": 10
+  },
+  {
+    "type": "speech",
+    "speaker": [ "mon_cow_level_cow_fighter" ],
+    "sound": "moo",
+    "volume": 10
+  },
+  {
+    "type": "speech",
+    "speaker": [ "mon_cow_level_cow_fighter" ],
+    "sound": "moo",
+    "volume": 10
+  },
+  {
+    "type": "speech",
+    "speaker": [ "mon_cow_level_cow_fighter" ],
+    "sound": "moo!",
+    "volume": 10
+  },
+  {
+    "type": "speech",
+    "speaker": [ "mon_cow_level_cow_fighter" ],
+    "sound": "moo, I say",
+    "volume": 10
   }
 ]
