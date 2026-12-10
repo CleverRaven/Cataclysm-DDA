@@ -246,7 +246,7 @@
   {
     "type": "ITEM",
     "id": "skull_humanoid",
-    "look_like": "skull_human",
+    "looks_like": "skull_human",
     "subtypes": [ "MILLING", " COMESTIBLE" ],
     "name": { "str": "humanoid skull" },
     "description": {
@@ -282,7 +282,7 @@
   {
     "type": "ITEM",
     "id": "skull_inhuman",
-    "look_like": "skull_human",
+    "looks_like": "skull_human",
     "subtypes": [ "MILLING", "COMESTIBLE" ],
     "name": { "str": "inhuman skull" },
     "description": {
