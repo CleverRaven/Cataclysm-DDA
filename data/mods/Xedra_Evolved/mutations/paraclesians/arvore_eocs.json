@@ -574,7 +574,7 @@
             "run_eoc_selector": [ "EOC_GROWING_WOOD_WALL_REMOVE_BRANCHES", "EOC_GROWING_WOOD_WALL_GROW_EXTRA_BRANCHES" ],
             "names": [ "Remove Branches and Leaves", "Extend Branches and Leaves" ],
             "keys": [ "1", "2" ],
-            "descriptions": [ "Extend the growth of the branches and leaves.", "Remove the growth of branches and leaves." ],
+            "descriptions": [ "Remove the growth of branches and leaves.", "Extend the growth of the branches and leaves." ],
             "allow_cancel": true,
             "hide_failing": true,
             "variables": [ { "loc": { "context_val": "loc" }, "loc_plus_one": { "context_val": "loc_plus_one" } } ]
