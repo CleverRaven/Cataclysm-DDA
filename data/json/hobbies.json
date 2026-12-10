@@ -61,9 +61,9 @@
     "subtype": "hobby",
     "id": "mundane_survival",
     "name": "Mundane Survival",
-    "description": "You've managed to survive modern life in a first world country.  Through your ordeals you've learned how to treat scrapes and bruises, and how to assemble basic furniture.",
+    "description": "You've managed to survive modern life in a first world country.  Through your ordeals you've learned how to treat scrapes and bruises, how to assemble basic furniture.  You also weren't completely sedentary.",
     "points": 0,
-    "skills": [ { "level": 1, "name": "fabrication" }, { "level": 1, "name": "firstaid" } ]
+    "skills": [ { "level": 1, "name": "fabrication" }, { "level": 1, "name": "firstaid" }, { "level": 2, "name": "smimming" } ]
   },
   {
     "type": "profession",
