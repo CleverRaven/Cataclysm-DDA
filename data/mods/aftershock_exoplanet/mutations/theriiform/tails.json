@@ -11,7 +11,7 @@
     "hp_bar_ui_text": "L TAIL",
     "limb_types": "tail",
     "main_part": "torso",
-    "opposite_part": "tail_long",
+    "opposite_part": "afs_tail",
     "side": "both",
     "hit_size": 6,
     "hit_difficulty": 0.4,
@@ -56,64 +56,65 @@
   },
   {
     "type": "mutation",
-    "id": "TAIL_STUB",
+    "id": "AFS_TAIL_STUB",
     "name": { "str": "Stubby Tail" },
     "description": "You have a short, stubby tail, like a rabbit's.",
     "points": 0,
     "vitamin_cost": 10,
     "visibility": 2,
     "ugliness": 0,
-    "changes_to": [ "TAIL_LONG", "TAIL_THICK", "TAIL_FIN", "TAIL_RAT", "TAIL_RAPTOR" ]
+    "category": [ "AFS_MAMMAL" ],
+    "changes_to": [ "AFS_TAIL_LONG", "AFS_TAIL_FLUFFY", "AFS_TAIL_THICK", "AFS_TAIL_CATTLE", "AFS_TAIL_RAT" ]
   },
   {
     "type": "mutation",
-    "id": "TAIL_LONG",
+    "id": "AFS_TAIL_LONG",
     "name": { "str": "Long Tail" },
     "description": "You have a long, graceful tail, like that of a big cat.  Prevents wearing non-fabric pants.",
     "copy-from": "AFS_TAIL_ABSTRACT",
-    "prereqs": [ "TAIL_STUB" ]
+    "prereqs": [ "AFS_TAIL_STUB" ]
   },
   {
     "type": "mutation",
-    "id": "TAIL_CATTLE",
+    "id": "AFS_TAIL_CATTLE",
     "name": { "str": "Cattle Tail" },
     "description": "You have a long tail with a tuft on the end.  Prevents wearing non-fabric pants.",
     "copy-from": "AFS_TAIL_ABSTRACT",
-    "prereqs": [ "TAIL_STUB" ]
+    "prereqs": [ "AFS_TAIL_STUB" ]
   },
   {
     "type": "mutation",
-    "id": "TAIL_RAT",
+    "id": "AFS_TAIL_RAT",
     "name": { "str": "Rodent Tail" },
     "description": "You have a long but hairless tail.  Prevents wearing non-fabric pants.",
     "copy-from": "AFS_TAIL_ABSTRACT",
-    "prereqs": [ "TAIL_STUB" ]
+    "prereqs": [ "AFS_TAIL_STUB" ]
   },
   {
     "type": "mutation",
-    "id": "TAIL_THICK",
+    "id": "AFS_TAIL_THICK",
     "name": { "str": "Thick Tail" },
     "description": "You have a long, thick, lizardlike tail.  Prevents wearing non-fabric pants.",
     "copy-from": "AFS_TAIL_ABSTRACT",
-    "prereqs": [ "TAIL_STUB" ]
+    "prereqs": [ "AFS_TAIL_STUB" ]
   },
   {
     "type": "mutation",
-    "id": "TAIL_FLUFFY",
+    "id": "AFS_TAIL_FLUFFY",
     "name": { "str": "Fluffy Tail" },
     "description": "You have a long, fluffy-furred tail.  Prevents wearing non-fabric pants.",
     "copy-from": "AFS_TAIL_ABSTRACT",
-    "prereqs": [ "TAIL_LONG" ]
+    "prereqs": [ "AFS_TAIL_LONG" ]
   },
   {
     "type": "mutation",
-    "id": "TAIL_STING",
+    "id": "AFS_TAIL_STING",
     "name": { "str": "Tail Spike" },
     "points": 0,
     "vitamin_cost": 130,
     "visibility": 0,
     "ugliness": 0,
     "description": "Your tail ends in a sharp, retractable blade.",
-    "prereqs": [ "TAIL_FLUFFY", "TAIL_THICK", "TAIL_CATTLE", "TAIL_RAT", "TAIL_LONG" ]
+    "prereqs": [ "AFS_TAIL_FLUFFY", "AFS_TAIL_THICK", "AFS_TAIL_CATTLE", "AFS_TAIL_RAT", "AFS_TAIL_LONG" ]
   }
 ]
