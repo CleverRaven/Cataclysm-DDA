@@ -556,12 +556,14 @@
             ],
             "allow_cancel": true,
             "hide_failing": true,
-            "variables": {
-              "loc": { "context_val": "loc" },
-              "loc_plus_one": { "context_val": "loc_plus_one" },
-              "nearby_floors": { "context_val": "nearby_floors" },
-              "nearby_walls": { "context_val": "nearby_walls" }
-            }
+            "variables": [
+              {
+                "loc": { "context_val": "loc" },
+                "loc_plus_one": { "context_val": "loc_plus_one" },
+                "nearby_floors": { "context_val": "nearby_floors" },
+                "nearby_walls": { "context_val": "nearby_walls" }
+              }
+            ]
           }
         ]
       },
@@ -575,7 +577,7 @@
             "descriptions": [ "Extend the growth of the branches and leaves.", "Remove the growth of branches and leaves." ],
             "allow_cancel": true,
             "hide_failing": true,
-            "variables": { "loc": { "context_val": "loc" }, "loc_plus_one": { "context_val": "loc_plus_one" } }
+            "variables": [ { "loc": { "context_val": "loc" }, "loc_plus_one": { "context_val": "loc_plus_one" } } ]
           }
         ]
       },
@@ -604,13 +606,14 @@
             ],
             "allow_cancel": true,
             "hide_failing": true,
-            "variables": { "loc": { "context_val": "loc" }, "loc_plus_one": { "context_val": "loc_plus_one" } }
+            "variables": [ { "loc": { "context_val": "loc" }, "loc_plus_one": { "context_val": "loc_plus_one" } } ]
           }
         ]
       }
     ]
   },
   {
+    "type": "effect_on_condition",
     "id": "EOC_GROWING_WOOD_WALL_REMOVE_BRANCHES",
     "effect": [
       { "set_terrain": "t_barkfloor_noroof", "location": { "context_val": "loc" }, "radius": 0 },
@@ -621,29 +624,36 @@
     ]
   },
   {
+    "type": "effect_on_condition",
     "id": "EOC_GROWING_WOOD_WALL_GROW_EXTRA_BRANCHES",
     "effect": [
       {
-        "if": {
-          "u_choose_adjacent_highlight": { "context_val": "adjacent_loc" },
-          "target_var": { "context_val": "loc" },
-          "condition": {
-            "or": [
-              { "map_terrain_id": "t_barkfloor_noroof" },
-              { "map_terrain_id": "t_open_air" },
-              { "map_terrain_with_flag": "GRAZABLE" }
-            ]
-          },
-          "allow_vertical": true,
-          "message": "Select tile for new growth."
+        "u_choose_adjacent_highlight": { "context_val": "adjacent_loc" },
+        "target_var": { "context_val": "loc" },
+        "condition": {
+          "or": [
+            { "map_terrain_id": "t_barkfloor_noroof" },
+            { "map_terrain_id": "t_open_air" },
+            { "map_terrain_with_flag": "GRAZABLE" }
+          ]
         },
-        "then": [  ]
+        "allow_vertical": true,
+        "message": "Select tile for new growth."
       },
-      { "set_terrain": "t_triffid_leaves", "location": { "context_val": "adjacent_loc" }, "radius": 0 },
-      { "u_message": "The branches writhe like snakes as they grow, putting forth even more leaves", "type": "good" }
+      {
+        "if": { "math": [ "has_var(_adjacent_loc)" ] },
+        "then": [
+          { "set_terrain": "t_triffid_leaves", "location": { "context_val": "adjacent_loc" }, "radius": 0 },
+          {
+            "u_message": "The branches writhe like snakes as they grow, putting forth even more leaves",
+            "type": "good"
+          }
+        ]
+      }
     ]
   },
   {
+    "type": "effect_on_condition",
     "id": "EOC_GROWING_WOOD_WALL_GROW_WALL",
     "effect": [
       { "set_terrain": "t_triffid_bark_wall", "location": { "context_val": "loc" }, "radius": 0 },
@@ -655,6 +665,7 @@
     ]
   },
   {
+    "type": "effect_on_condition",
     "id": "EOC_GROWING_WOOD_WALL_GROW_ROOF",
     "effect": [
       { "set_terrain": "t_barkfloor_noroof", "location": { "context_val": "loc_plus_one" }, "radius": 0 },
@@ -662,6 +673,7 @@
     ]
   },
   {
+    "type": "effect_on_condition",
     "id": "EOC_GROWING_WOOD_WALL_GROW_BRANCHES",
     "effect": [
       { "set_terrain": "t_triffid_leaves", "location": { "context_val": "loc" }, "radius": 0 },
@@ -672,6 +684,7 @@
     ]
   },
   {
+    "type": "effect_on_condition",
     "id": "EOC_GROWING_WOOD_WALL_GROW_GLOWBULB",
     "condition": { "map_furniture_id": "f_null", "loc": { "context_val": "loc" } },
     "effect": [
@@ -683,6 +696,7 @@
     ]
   },
   {
+    "type": "effect_on_condition",
     "id": "EOC_GROWING_WOOD_WALL_REMOVE_BARK_FROM_WALL",
     "condition": { "map_terrain_id": "t_triffid_bark_wall", "loc": { "context_val": "loc" } },
     "effect": [
@@ -691,6 +705,7 @@
     ]
   },
   {
+    "type": "effect_on_condition",
     "id": "EOC_GROWING_WOOD_WALL_ADD_BARK_TO_WALL",
     "condition": { "map_terrain_id": "t_triffid_wood_wall", "loc": { "context_val": "loc" } },
     "effect": [
@@ -699,6 +714,7 @@
     ]
   },
   {
+    "type": "effect_on_condition",
     "id": "EOC_GROWING_WOOD_WALL_TURN_WALL_INTO_DOOR",
     "condition": {
       "or": [
@@ -715,6 +731,7 @@
     ]
   },
   {
+    "type": "effect_on_condition",
     "id": "EOC_GROWING_WOOD_WALL_TURN_WALL_INTO_FLOOR",
     "condition": {
       "or": [
