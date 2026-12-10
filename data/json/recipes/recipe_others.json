@@ -736,7 +736,7 @@
     "autolearn": true,
     "qualities": [ { "id": "ANVIL", "level": 3 }, { "id": "HAMMER", "level": 3 } ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
+      { "proficiency": "prof_metalworking", "required": true },
       { "proficiency": "prof_blacksmithing" },
       { "proficiency": "prof_wiremaking", "required": true }
     ],
@@ -783,7 +783,7 @@
     "autolearn": true,
     "qualities": [ { "id": "ANVIL", "level": 3 }, { "id": "HAMMER", "level": 3 } ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
+      { "proficiency": "prof_metalworking", "required": true },
       { "proficiency": "prof_blacksmithing" },
       { "proficiency": "prof_wiremaking", "required": true }
     ],
@@ -830,7 +830,7 @@
     "autolearn": true,
     "qualities": [ { "id": "ANVIL", "level": 3 }, { "id": "HAMMER", "level": 3 } ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
+      { "proficiency": "prof_metalworking", "required": true },
       { "proficiency": "prof_blacksmithing" },
       { "proficiency": "prof_wiremaking", "required": true }
     ],
