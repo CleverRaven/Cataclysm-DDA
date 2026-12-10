@@ -29,7 +29,7 @@ enum liquid_dest : int {
 * Wrapper for item sources that item_location can't currently handle that liquid handling must.
 */
 struct liquid_wrapper {
-    liquid_source_type type;
+    liquid_source_type type = liquid_source_type::NULL_SOURCE;
     // if present, this liquid_wrapper is functionally an item_location
     item_location standard_item;
 
@@ -49,7 +49,7 @@ struct liquid_wrapper {
 
     explicit liquid_wrapper( const item_location &source_loc ) : type( liquid_source_type::MAP_ITEM ),
         standard_item( source_loc ), source_item_new( false ) {
-        validate();
+        is_null( false );
     };
     // source_item_new = false: don't force handling infinite liquid
     explicit liquid_wrapper( const tripoint_abs_ms &infinite_liquid_pos,
@@ -58,35 +58,33 @@ struct liquid_wrapper {
         liquid_source_item( std::make_shared<item>( infinite_liquid ) ),
         as_infinite_terrain( infinite_liquid_pos ),
         source_item_new( false ) {
-        validate();
+        is_null( false );
     };
     explicit liquid_wrapper( const vpart_reference &vpr ) : type( liquid_source_type::VEHICLE ),
         liquid_source_item( std::make_shared<item>( vpr.part().get_base().only_item() ) ),
         as_vehicle_part( vpr.pos_abs() ), vp_index( vpr.part_index() ),
         source_item_new( false ) {
-        validate();
+        is_null( false );
     };
     explicit liquid_wrapper( monster &monster_source,
                              item &monster_liquid ) : type( liquid_source_type::MONSTER ),
         liquid_source_item( std::make_shared<item>( monster_liquid ) ),
         as_monster( monster_source.pos_abs() ),
         source_item_new( true ) {
-        validate();
+        is_null( false );
     };
     // this constructor is specifically for sourceless items
     // @param new_liquid -- is not preserved for future reference
     explicit liquid_wrapper( const item &new_liquid ) : type( liquid_source_type::NEW_ITEM ),
         liquid_source_item( std::make_shared<item>( new_liquid ) ),
         source_item_new( true ) {
-        validate();
+        is_null( false );
     };
     // for serialization ONLY. NEVER construct an empty liquid_wrapper.
     liquid_wrapper() = default;
 
-    explicit operator bool() const {
-        return type != liquid_source_type::NULL_SOURCE;
-    }
-    bool validate() const;
+    explicit operator bool() const;
+    bool is_null( bool silence_errors = true ) const;
     std::string get_menu_prompt() const;
     item *get_item();
     const item *get_item() const;

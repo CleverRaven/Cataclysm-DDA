@@ -6285,12 +6285,11 @@ void consume_activity_actor::start( player_activity &act, Character &guy )
         }
     };
 
-    if( consume_location ) {
+    if( !consume_location.is_null() ) {
         will_eat( *consume_location.get_item() );
     } else if( !consume_item.is_null() ) {
         will_eat( consume_item );
     } else {
-        debugmsg( "Item/location to be consumed should not be null." );
         was_canceled = true;
     }
 
@@ -6376,19 +6375,18 @@ void consume_activity_actor::serialize( JsonOut &jsout ) const
 
 std::unique_ptr<activity_actor> consume_activity_actor::deserialize( JsonValue &jsin )
 {
-    item_location null;
-    consume_activity_actor actor( null );
-
+    liquid_wrapper consume_wrapper;
     JsonObject data = jsin.get_object();
 
-    // Remove after 0.J
+    // Remove item_location read after 0.J
     if( data.has_member( "consume_location" ) ) {
         item_location migrated_loc;
         data.read( "consume_location", migrated_loc );
-        actor.consume_location = liquid_wrapper( migrated_loc );
+        consume_wrapper = liquid_wrapper( migrated_loc );
     } else {
-        data.read( "consume_liquid_wrapper", actor.consume_location );
+        data.read( "consume_liquid_wrapper", consume_wrapper );
     }
+    consume_activity_actor actor( consume_wrapper );
 
     data.read( "consume_item", actor.consume_item );
     data.read( "canceled", actor.was_canceled );
@@ -6808,8 +6806,7 @@ void fill_liquid_activity_actor::handle_liquid( Character &who )
 {
     try {
         // 1. Gather the source item.
-        if( !source.validate() ) {
-            debugmsg( "liquid_wrapper invalid for fill_liquid_activity_actor::do_turn" );
+        if( source.is_null( true ) ) {
             return;
         }
 
@@ -6972,7 +6969,6 @@ void fill_liquid_activity_actor::handle_liquid( Character &who )
     finish();
 }
 
-#pragma optimize("", off)
 void fill_liquid_activity_actor::finish()
 {
     /*

@@ -48,27 +48,38 @@
 
 #define dbg(x) DebugLog((x),D_GAME) << __FILE__ << ":" << __LINE__ << ": "
 
-bool liquid_wrapper::validate() const
+liquid_wrapper::operator bool() const
+{
+    return !is_null();
+}
+
+bool liquid_wrapper::is_null( bool silence_errors ) const
 {
     if( type == liquid_source_type::MAP_ITEM ) {
 
         if( standard_item == item_location::nowhere || !standard_item || standard_item->is_null() ) {
-            debugmsg( "Passed empty or invalid item_location to liquid_wrapper, or item_location was invalidated before use; must be handled before instantiating liquid_wrapper" );
-            return false;
+            if( !silence_errors ) {
+                debugmsg( "Passed empty or invalid item_location to liquid_wrapper, or item_location was invalidated before use; must be handled before instantiating liquid_wrapper" );
+            }
+            return true;
         }
     } else {
         const tripoint_bub_ms liquid_pos = get_item_pos_bub( get_map() );
 
         if( !liquid_source_item ) {
-            debugmsg( "Passed invalid item to liquid_wrapper; must be handled before instantiating liquid_wrapper" );
-            return false;
+            if( !silence_errors ) {
+                debugmsg( "Passed invalid item to liquid_wrapper; must be handled before instantiating liquid_wrapper" );
+            }
+            return true;
         }
         if( liquid_pos == tripoint_bub_ms::invalid && type != liquid_source_type::NEW_ITEM ) {
-            debugmsg( "Passed invalid tripoint to liquid_wrapper; must be handled before instantiating liquid_wrapper" );
-            return false;
+            if( !silence_errors ) {
+                debugmsg( "Passed invalid tripoint to liquid_wrapper; must be handled before instantiating liquid_wrapper" );
+            }
+            return true;
         }
     }
-    return true;
+    return false;
 }
 
 std::string liquid_wrapper::get_menu_prompt() const
