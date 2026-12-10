@@ -24,7 +24,22 @@
             "direction_var": { "context_val": "player_position" }
           }
         ],
-        "else": { "npc_message": "You strike <u_name> but they stand firm.", "type": "info" }
+        "else": [ { "npc_message": "You strike <u_name> but they stand firm.", "type": "info" } ]
+      },
+      {
+        "if": { "npc_has_trait": "VERDANT_HAND_PROTOCOLS" },
+        "then": [
+          { "math": [ "_verdant_adjustments_add = n_skill('unarmed') / 2" ] },
+          {
+            "math": [ "_verdant_hand_adjustments_multiply = 1 + ( n_spell_level_sum('school': 'BIOKINETIC') * 0.01)" ]
+          }
+        ]
+      },
+      {
+        "u_deal_damage": "bash",
+        "amount": {
+          "math": [ "(4 + (_psion_strength / 3) + _verdant_adjustments_add ) * _verdant_hand_adjustments_multiply * rng(0.7,1.3)" ]
+        }
       }
     ]
   },
