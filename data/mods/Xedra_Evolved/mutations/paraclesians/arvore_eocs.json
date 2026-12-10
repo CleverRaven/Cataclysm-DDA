@@ -462,6 +462,81 @@
     "id": "EOC_GROWING_WOOD_WALLS_SELECTOR",
     "effect": [
       {
+        "u_query_tile": "line_of_sight",
+        "range": { "math": [ "min( (1 + (u_spell_count('school': 'ARVORE') / 10) + ( u_skill('gramarye') / 5) ), 5)" ] },
+        "target_var": { "context_val": "loc" },
+        "message": "Select location"
+      },
+      {
+        "if": {
+          "and": [
+            { "not": { "map_terrain_id": "t_barkfloor_noroof", "loc": { "context_val": "loc" } } },
+            { "map_terrain_with_flag": "DIGGABLE", "loc": { "context_val": "loc" } }
+          ]
+        },
+        "then": [
+          { "set_terrain": "t_barkfloor_noroof", "location": { "context_val": "loc" }, "radius": 0 },
+          { "npc_message": "A coating of bark grows over the ground.", "type": "good" }
+        ]
+      },
+      {
+        "if": { "map_terrain_id": "t_barkfloor_noroof", "loc": { "context_val": "loc" } },
+        "then": [
+          {
+            "run_eoc_selector": [ "EOC_GROWING_WOOD_WALL_GROW_WALL", "EOC_GROWING_WOOD_WALL_GROW_GLOWBULB" ],
+            "names": [ "Grow Bark Wall", "Grow Glowbulb" ],
+            "keys": [ "1", "2" ],
+            "descriptions": [ "Grow a bark-covered wall of solid wood from the bark floor.", "Grow a a softly-glowing plant from the bark floor." ],
+            "allow_cancel": true,
+            "hide_failing": true,
+            "variables": { "loc": { "context_val": "loc" } }
+          }
+        ]
+      },
+      {
+        "if": {
+          "or": [
+            { "map_terrain_id": "t_triffid_wood_wall", "loc": { "context_val": "loc" } },
+            { "map_terrain_id": "t_triffid_bark_wall", "loc": { "context_val": "loc" } }
+          ]
+        },
+        "then": [
+          { "set_terrain": "t_triffid_bark_wall", "location": { "context_val": "loc" }, "radius": 0 },
+          {
+            "npc_message": "The bark grows upward and forms a wall, twisting and curving like the trunk of a tree.",
+            "type": "good"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "EOC_GROWING_WOOD_WALL_GROW_WALL",
+    "effect": [
+      { "set_terrain": "t_triffid_bark_wall", "location": { "context_val": "loc" }, "radius": 0 },
+      {
+        "u_message": "The bark grows upward and forms a wall, twisting and curving like the trunk of a tree.",
+        "type": "good"
+      },
+      { "copy_var": { "context_val": "loc" }, "target_var": { "context_val": "loc_plus_one" } },
+      { "location_variable_adjust": { "context_val": "loc_plus_one" }, "z_adjust": 1 },
+      { "set_terrain": "t_barkfloor_noroof", "location": { "context_val": "loc_plus_one" }, "radius": 0 }
+    ]
+  },
+  {
+    "id": "EOC_GROWING_WOOD_WALL_GROW_GLOWBULB",
+    "condition": { "map_furniture_id": "f_null", "loc": { "context_val": "loc" } },
+    "effect": [
+      { "set_furniture": "f_glowingbulb", "location": { "context_val": "loc" }, "radius": 0, "avoid_creatures": true },
+      {
+        "u_message": "A sprout with a faintly luminous bulb on the end grows from the bark and rises until it stands a meter high, glowing with a soft greenish light.",
+        "type": "good"
+      }
+    ]
+  },
+  {
+    "effect": [
+      {
         "run_eoc_selector": [
           "EOC_GROWING_WOOD_WALLS",
           "EOC_GROWING_WOOD_FLOORS",
@@ -480,26 +555,6 @@
         ]
       }
     ]
-  },
-  {
-    "type": "effect_on_condition",
-    "id": "EOC_GROWING_WOOD_WALLS",
-    "effect": [ { "u_cast_spell": { "id": "arvore_growing_wood_walls_wall" }, "targeted": true } ]
-  },
-  {
-    "type": "effect_on_condition",
-    "id": "EOC_GROWING_WOOD_FLOORS",
-    "effect": [ { "u_cast_spell": { "id": "arvore_growing_wood_walls_floor" }, "targeted": true } ]
-  },
-  {
-    "type": "effect_on_condition",
-    "id": "EOC_GROWING_WOOD_BRANCHES",
-    "effect": [ { "u_cast_spell": { "id": "arvore_growing_wood_walls_branch" }, "targeted": true } ]
-  },
-  {
-    "type": "effect_on_condition",
-    "id": "EOC_GROWING_WOOD_DOORS",
-    "effect": [ { "u_cast_spell": { "id": "arvore_growing_wood_walls_door" }, "targeted": true } ]
   },
   {
     "type": "effect_on_condition",
