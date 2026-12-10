@@ -623,6 +623,16 @@
   {
     "type": "profession",
     "subtype": "hobby",
+    "id": "axe_throwing",
+    "name": "Axe Throwing",
+    "description": "Knife throwing just wasn't a cool enough of a hobby for you.  Landing a stick on a zombie might be a tad harder than plywood targets.",
+    "points": 2,
+    "skills": [ { "level": 3, "name": "throw" } ],
+    "proficiencies": [ "prof_hand_axes_familiar" ]
+  },
+  {
+    "type": "profession",
+    "subtype": "hobby",
     "id": "sewing",
     "name": "Sewing (Intermediate)",
     "description": "You are quite good at sewing torn clothes back together, and have even made your own clothes a few times.",
