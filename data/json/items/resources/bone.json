@@ -253,12 +253,7 @@
       "str": "The skull of something that looks very similar to a human being.  Carrying this around probably isn't going to win you any friends.",
       "//~": "NO_I18N"
     },
-    "copy-from": "skull_abstract",
-    "comestible_type": "FOOD",
-    "//": "Values set to match human bone, adjusted for weight.",
-    "vitamins": [ [ "calcium", "88234 mg" ], [ "meat_allergen", 1 ], [ "human_flesh_vitamin", 1 ] ],
-    "into": "meal_bone",
-    "recipe": "meal_bone_mill_1_4",
+    "copy-from": "skull_human",
     "variant_type": "generic",
     "variants": [
       {
@@ -289,12 +284,7 @@
       "str": "The skull of something that looks almost but not like a human being.  Carrying this around probably isn't going to win you any friends.",
       "//~": "NO_I18N"
     },
-    "copy-from": "skull_abstract",
-    "comestible_type": "FOOD",
-    "//": "Values set to match human bone, adjusted for weight.",
-    "vitamins": [ [ "calcium", "88234 mg" ], [ "meat_allergen", 1 ], [ "human_flesh_vitamin", 1 ] ],
-    "into": "meal_bone",
-    "recipe": "meal_bone_mill_1_4",
+    "copy-from": "skull_human",
     "variant_type": "generic",
     "variants": [
       {
