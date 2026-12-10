@@ -1443,6 +1443,9 @@ bool iexamine::try_start_hacking( Character &you, const tripoint_bub_ms &examp )
     if( !can_hack( you ) ) {
         return false;
     } else {
+        if( !g->examine_ter_furn_faction_anger_check( examp ) ) {
+            return;
+        }
         item_location hacking_tool = item_location{you, &you.best_item_with_quality( qual_HACK )};
         hacking_tool->consume_tool_uses( 1, here, hacking_tool.pos_bub( here ), &you );
         you.assign_activity( hacking_activity_actor( hacking_tool ) );
