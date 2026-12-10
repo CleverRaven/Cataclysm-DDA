@@ -2,7 +2,6 @@
 
 #include <algorithm>
 #include <array>
-#include <climits>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -91,7 +90,6 @@
 #include "translation.h"
 #include "translations.h"
 #include "trap.h"
-#include "try_parse_integer.h"
 #include "uilist.h"
 #include "ui_manager.h"
 #include "uistate.h"
@@ -146,14 +144,12 @@ static const furn_str_id furn_f_arcfurnace_empty( "f_arcfurnace_empty" );
 static const furn_str_id furn_f_arcfurnace_full( "f_arcfurnace_full" );
 static const furn_str_id furn_f_compost_empty( "f_compost_empty" );
 static const furn_str_id furn_f_compost_full( "f_compost_full" );
-static const furn_str_id furn_f_diesel_tank( "f_diesel_tank" );
 static const furn_str_id furn_f_flower_fungal( "f_flower_fungal" );
 static const furn_str_id furn_f_flower_marloss( "f_flower_marloss" );
 static const furn_str_id furn_f_fvat_empty( "f_fvat_empty" );
 static const furn_str_id furn_f_fvat_full( "f_fvat_full" );
 static const furn_str_id furn_f_fvat_wood_empty( "f_fvat_wood_empty" );
 static const furn_str_id furn_f_fvat_wood_full( "f_fvat_wood_full" );
-static const furn_str_id furn_f_gas_tank( "f_gas_tank" );
 static const furn_str_id furn_f_kiln_empty( "f_kiln_empty" );
 static const furn_str_id furn_f_kiln_full( "f_kiln_full" );
 static const furn_str_id furn_f_kiln_metal_empty( "f_kiln_metal_empty" );
@@ -263,8 +259,6 @@ static const skill_id skill_survival( "survival" );
 static const skill_id skill_traps( "traps" );
 
 static const ter_str_id ter_t_card_reader_broken( "t_card_reader_broken" );
-static const ter_str_id ter_t_diesel_pump( "t_diesel_pump" );
-static const ter_str_id ter_t_diesel_pump_a( "t_diesel_pump_a" );
 static const ter_str_id ter_t_dirt( "t_dirt" );
 static const ter_str_id ter_t_door_metal_c( "t_door_metal_c" );
 static const ter_str_id ter_t_door_metal_locked( "t_door_metal_locked" );
@@ -273,8 +267,6 @@ static const ter_str_id ter_t_floor_blue( "t_floor_blue" );
 static const ter_str_id ter_t_floor_green( "t_floor_green" );
 static const ter_str_id ter_t_floor_red( "t_floor_red" );
 static const ter_str_id ter_t_fungus( "t_fungus" );
-static const ter_str_id ter_t_gas_pump( "t_gas_pump" );
-static const ter_str_id ter_t_gas_pump_a( "t_gas_pump_a" );
 static const ter_str_id ter_t_marloss( "t_marloss" );
 static const ter_str_id ter_t_marloss_tree( "t_marloss_tree" );
 static const ter_str_id ter_t_orifice( "t_orifice" );
@@ -5128,412 +5120,6 @@ void iexamine::sign( Character &you, const tripoint_bub_ms &examp )
     }
 }
 
-static int getNearPumpCount( const tripoint_bub_ms &p, fuel_station_fuel_type &fuel_type )
-{
-    int result = 0;
-    map &here = get_map();
-    for( const tripoint_bub_ms &tmp : here.points_in_radius( p, 12 ) ) {
-        const ter_id &t = here.ter( tmp );
-        if( t == ter_t_gas_pump || t == ter_t_gas_pump_a ) {
-            result++;
-            fuel_type = FUEL_TYPE_GASOLINE;
-        } else if( t == ter_t_diesel_pump || t == ter_t_diesel_pump_a ) {
-            result++;
-            fuel_type = FUEL_TYPE_DIESEL;
-        }
-    }
-    return result;
-}
-
-std::optional<tripoint_bub_ms> iexamine::getNearFilledGasTank( const tripoint_bub_ms &center,
-        int &fuel_units,
-        fuel_station_fuel_type &fuel_type )
-{
-    std::optional<tripoint_bub_ms> tank_loc;
-    int distance = INT_MAX;
-    fuel_units = 0;
-
-    map &here = get_map();
-    for( const tripoint_bub_ms &tmp : here.points_in_radius( center, SEEX * 2 ) ) {
-
-        const furn_id &check_for_fuel_tank = here.furn( tmp );
-
-        if( ( fuel_type == FUEL_TYPE_GASOLINE && check_for_fuel_tank != furn_f_gas_tank ) ||
-            ( fuel_type == FUEL_TYPE_DIESEL && check_for_fuel_tank != furn_f_diesel_tank ) ) {
-            continue;
-        }
-
-        const int new_distance = rl_dist( center, tmp );
-
-        if( new_distance >= distance ) {
-            continue;
-        }
-        if( !tank_loc ) {
-            // Return a potentially empty tank, but only if we don't find a closer full one.
-            tank_loc.emplace( tmp );
-        }
-        for( item &k : here.i_at( tmp ) ) {
-            if( k.made_of( phase_id::LIQUID ) ) {
-                distance = new_distance;
-                tank_loc.emplace( tmp );
-                fuel_units = k.charges;
-                break;
-            }
-        }
-    }
-    return tank_loc;
-}
-
-static int getGasDiscountCardQuality( const item &it )
-{
-    for( const flag_id &tag : it.type->get_flags() ) {
-        if( string_starts_with( tag->id.str(), "DISCOUNT_VALUE_" ) ) {
-            ret_val<int> discount_value =
-                try_parse_integer<int>( tag->id.str().substr( 15 ), false );
-            if( discount_value.success() ) {
-                return discount_value.value();
-            } else {
-                debugmsg( "Error parsing ammo DISCOUNT_VALUE_ suffix: %s", discount_value.str() );
-            }
-        }
-    }
-    return 0;
-}
-
-static int findBestGasDiscount( Character &you )
-{
-    int discount = 0;
-
-    you.cache_visit_items_with( flag_GAS_DISCOUNT, [&discount]( const item_location & it ) {
-        discount = std::max( discount, getGasDiscountCardQuality( *it ) );
-    } );
-
-    return discount;
-}
-
-static std::string str_to_illiterate_str( std::string s )
-{
-    if( !get_player_character().has_trait( trait_ILLITERATE ) ) {
-        return s;
-    } else {
-        for( char &i : s ) {
-            i = i + rng( 0, 5 ) - rng( 0, 5 );
-            if( i < ' ' ) {
-                // some control character, most likely not handled correctly be the print functions
-                i = ' ';
-            } else if( i == '%' ) {
-                // avoid characters that trigger formatting in the various print functions
-                i++;
-            }
-        }
-        return s;
-    }
-}
-
-static std::string getGasDiscountName( int discount )
-{
-    if( discount == 3 ) {
-        return str_to_illiterate_str( _( "Platinum member" ) );
-    } else if( discount == 2 ) {
-        return str_to_illiterate_str( _( "Gold member" ) );
-    } else if( discount == 1 ) {
-        return str_to_illiterate_str( _( "Silver member" ) );
-    } else {
-        return str_to_illiterate_str( _( "Beloved customer" ) );
-    }
-}
-
-static int getGasPricePerLiter( int discount )
-{
-    // Those prices are in cents
-    static constexpr std::array<int, 4> prices = { 1400, 1320, 1200, 1000 };
-    if( discount < 0 || discount > 3 ) {
-        return prices[0];
-    } else {
-        return prices[discount];
-    }
-}
-
-std::optional<tripoint_bub_ms> iexamine::getGasPumpByNumber( const tripoint_bub_ms &p, int number )
-{
-    int k = 0;
-    map &here = get_map();
-    for( const tripoint_bub_ms &tmp : here.points_in_radius( p, 12 ) ) {
-        const ter_id &t = here.ter( tmp );
-        if( ( t == ter_t_gas_pump || t == ter_t_gas_pump_a
-              || t == ter_t_diesel_pump || t == ter_t_diesel_pump_a ) && number == k++ ) {
-            return tmp;
-        }
-    }
-    return std::nullopt;
-}
-
-bool iexamine::toPumpFuel( const tripoint_bub_ms &src, const tripoint_bub_ms &dst, int units )
-{
-    map &here = get_map();
-    map_stack items = here.i_at( src );
-    for( auto item_it = items.begin(); item_it != items.end(); ++item_it ) {
-        if( item_it->made_of( phase_id::LIQUID ) ) {
-            if( item_it->charges < units ) {
-                return false;
-            }
-
-            item_it->charges -= units;
-
-            item liq_d( item_it->type, calendar::turn, units );
-
-            here.add_item_or_charges( dst, liq_d );
-
-            if( item_it->charges < 1 ) {
-                items.erase( item_it );
-            }
-
-            return true;
-        }
-    }
-
-    return false;
-}
-
-static int fromPumpFuel( const tripoint_bub_ms &dst, const tripoint_bub_ms &src )
-{
-    map &here = get_map();
-    map_stack items = here.i_at( src );
-    for( auto item_it = items.begin(); item_it != items.end(); ++item_it ) {
-        if( item_it->made_of( phase_id::LIQUID ) ) {
-            // how much do we have in the pump?
-            const int amount = item_it->charges;
-            item liq_d( item_it->type, calendar::turn, amount );
-
-            // add the charges to the destination
-            const ter_id &backup_ter = here.ter( dst );
-            const furn_id &backup_furn = here.furn( dst );
-            here.ter_set( dst, ter_str_id::NULL_ID() );
-            here.furn_set( dst, furn_str_id::NULL_ID() );
-            here.add_item_or_charges( dst, liq_d );
-            here.ter_set( dst, backup_ter );
-            here.furn_set( dst, backup_furn );
-
-            // remove the liquid from the pump
-            items.erase( item_it );
-            return amount;
-        }
-    }
-    return -1;
-}
-
-static void turnOnSelectedPump( const tripoint_bub_ms &p, int number,
-                                fuel_station_fuel_type &fuel_type )
-{
-    int k = 0;
-    map &here = get_map();
-    for( const tripoint_bub_ms &tmp : here.points_in_radius( p, 12 ) ) {
-        const ter_id &t = here.ter( tmp );
-        if( fuel_type == FUEL_TYPE_GASOLINE ) {
-            if( t == ter_t_gas_pump || t == ter_t_gas_pump_a ) {
-                if( number == k++ ) {
-                    here.ter_set( tmp, ter_t_gas_pump_a );
-                } else {
-                    here.ter_set( tmp, ter_t_gas_pump );
-                }
-            }
-        } else if( fuel_type == FUEL_TYPE_DIESEL ) {
-            if( t == ter_t_diesel_pump || t == ter_t_diesel_pump_a ) {
-                if( number == k++ ) {
-                    here.ter_set( tmp, ter_t_diesel_pump_a );
-                } else {
-                    here.ter_set( tmp, ter_t_diesel_pump );
-                }
-            }
-        }
-    }
-}
-
-void iexamine::pay_gas( Character &you, const tripoint_bub_ms &examp )
-{
-    int choice = -1;
-    const int buy_gas = 1;
-    const int choose_pump = 2;
-    const int hack = 3;
-    const int refund = 4;
-
-    if( you.has_trait( trait_ILLITERATE ) ) {
-        popup( _( "You're illiterate, and can't read the screen." ) );
-    }
-
-    fuel_station_fuel_type fuelType = FUEL_TYPE_NONE;
-    std::string fuelTypeStr;
-    int pumpCount = getNearPumpCount( examp, fuelType );
-    fuelTypeStr = fuelType == FUEL_TYPE_GASOLINE ? _( "gasoline" ) : fuelType == FUEL_TYPE_DIESEL ?
-                  _( "diesel" ) : "";
-    if( pumpCount == 0 ) {
-        popup( str_to_illiterate_str( string_format( _( "Failure!  No %s pumps found!" ), fuelTypeStr ) ) );
-        return;
-    }
-
-    int tankUnits;
-    const std::optional<tripoint_bub_ms> pTank_ = getNearFilledGasTank( examp, tankUnits, fuelType );
-    if( !pTank_ ) {
-        popup( str_to_illiterate_str( string_format( _( "Failure!  No %s tank found!" ), fuelTypeStr ) ) );
-        return;
-    }
-    const tripoint_bub_ms pTank = *pTank_;
-
-    if( tankUnits == 0 ) {
-        popup( str_to_illiterate_str(
-                   string_format( _( "This station is out of %s.  We apologize for the inconvenience." ),
-                                  fuelTypeStr ) ) );
-        return;
-    }
-
-    if( uistate.ags_pay_gas_selected_pump + 1 > pumpCount ) {
-        uistate.ags_pay_gas_selected_pump = 0;
-    }
-
-    int discount = findBestGasDiscount( you );
-    std::string discountName = getGasDiscountName( discount );
-
-    int pricePerUnit = getGasPricePerLiter( discount );
-
-    uilist amenu;
-    amenu.selected = 1;
-    amenu.text = str_to_illiterate_str( _( "Welcome to AutoGas!" ) );
-    amenu.addentry( 0, false, -1, str_to_illiterate_str( _( "What would you like to do?" ) ) );
-
-    amenu.addentry( buy_gas, true, 'b', str_to_illiterate_str( string_format( _( "Buy %s." ),
-                    fuelTypeStr ) ) );
-    amenu.addentry( refund, true, 'r', str_to_illiterate_str( _( "Refund cash." ) ) );
-
-    std::string gaspumpselected = str_to_illiterate_str( string_format( _( "Current %s pump: " ),
-                                  fuelTypeStr ) + std::to_string( uistate.ags_pay_gas_selected_pump + 1 ) );
-    amenu.addentry( 0, false, -1, gaspumpselected );
-    amenu.addentry( choose_pump, true, 'p',
-                    str_to_illiterate_str( string_format( _( "Choose a %s pump." ), fuelTypeStr ) ) );
-
-    amenu.addentry( 0, false, -1, str_to_illiterate_str( _( "Your discount: " ) ) + discountName );
-    amenu.addentry( 0, false, -1, string_format( str_to_illiterate_str(
-                        _( "Your price per %s unit: " ) ), fuelTypeStr )
-                    +
-                    format_money( pricePerUnit ) );
-
-    if( can_hack( you ) ) {
-        amenu.addentry( hack, true, 'h', _( "Hack console." ) );
-    }
-
-    amenu.query();
-    choice = amenu.ret;
-
-    if( choose_pump == choice ) {
-        uilist amenu;
-        amenu.selected = uistate.ags_pay_gas_selected_pump;
-        amenu.text = str_to_illiterate_str( string_format( _( "Please choose %s pump:" ), fuelTypeStr ) );
-
-        std::vector<tripoint_bub_ms> pumps;
-        for( int i = 0; i < pumpCount; i++ ) {
-            amenu.addentry( i, true, -1,
-                            str_to_illiterate_str( _( "Pump " ) ) + std::to_string( i + 1 ) );
-            pumps.emplace_back( getGasPumpByNumber( examp, i ).value_or( examp ) );
-        }
-        pointmenu_cb callback( pumps );
-        amenu.callback = &callback;
-        amenu.query();
-        choice = amenu.ret;
-
-        if( choice < 0 ) {
-            return;
-        }
-
-        uistate.ags_pay_gas_selected_pump = choice;
-
-        turnOnSelectedPump( examp, uistate.ags_pay_gas_selected_pump, fuelType );
-
-        return;
-
-    }
-
-    if( buy_gas == choice ) {
-        int money = you.charges_of( itype_cash_card );
-
-        if( money < pricePerUnit ) {
-            popup( str_to_illiterate_str(
-                       _( "Not enough money, please refill your cash card." ) ) ); //or ride on a solar car, ha ha ha
-            return;
-        }
-
-        int maximum_liters = std::min( money / pricePerUnit, tankUnits / 1000 );
-
-        int liters = maximum_liters;
-        if( !query_int( liters, true, str_to_illiterate_str(
-                            _( "How many liters of %s to buy?  Max: %d L." ) ).c_str(),
-                        fuelTypeStr, maximum_liters ) || liters <= 0 ) {
-            return;
-        }
-        clamp( liters, 0, maximum_liters );
-
-        const std::optional<tripoint_bub_ms> pGasPump = getGasPumpByNumber( examp,
-                uistate.ags_pay_gas_selected_pump );
-        if( !pGasPump || !toPumpFuel( pTank, *pGasPump, liters * 1000 ) ) {
-            return;
-        }
-
-        sounds::sound( you.pos_bub(), 6, sounds::sound_t::activity, _( "Glug Glug Glug" ), true, "tool",
-                       "gaspump" );
-
-        int cost = liters * pricePerUnit;
-        money -= cost;
-        you.use_charges( itype_cash_card, cost );
-
-        add_msg( m_info, _( "Your cash cards now hold %s." ), format_money( money ) );
-        you.mod_moves( -to_moves<int>( 5_seconds ) );
-        return;
-    }
-
-    if( hack == choice ) {
-        try_start_hacking( you, examp );
-    }
-
-    if( refund == choice ) {
-        std::vector<item_location> cash_cards = you.cache_get_items_with( "is_cash_card",
-                                                &item::is_cash_card );
-        if( cash_cards.empty() ) {
-            popup( _( "You do not have a cash card to refund money!" ) );
-            return;
-        }
-
-        const std::optional<tripoint_bub_ms> pGasPump = getGasPumpByNumber( examp,
-                uistate.ags_pay_gas_selected_pump );
-        int amount_fuel = pGasPump ? fromPumpFuel( pTank, *pGasPump ) : -1;
-        if( amount_fuel < 0 ) {
-            popup( _( "Unable to refund, no fuel in pump." ) );
-            return;
-        }
-        sounds::sound( you.pos_bub(), 6, sounds::sound_t::activity, _( "Glug Glug Glug" ), true, "tool",
-                       "gaspump" );
-
-        // getGasPricePerLiter( platinum_discount) min price to avoid exploit
-        int amount_money = amount_fuel * getGasPricePerLiter( 3 ) / 1000.0f;
-        std::sort( cash_cards.begin(), cash_cards.end(), []( item_location & l, const item_location & r ) {
-            return l->ammo_remaining( ) > r->ammo_remaining( );
-        } );
-        for( item_location &cc : cash_cards ) {
-            if( amount_money == 0 ) {
-                break;
-            }
-            const int transfer = std::min( amount_money, cc->remaining_ammo_capacity() );
-            cc->ammo_set( cc->ammo_default(), transfer + cc->ammo_remaining( ) );
-            amount_money -= transfer;
-        }
-        if( amount_money ) {
-            add_msg( m_info, _( "All cash cards at maximum capacity." ) );
-            // all fuel already removed from pump, so remaining amount_money simply ignored
-        }
-        add_msg( m_info, _( "Your cash cards now hold %s." ),
-                 format_money( you.charges_of( itype_cash_card ) ) );
-        you.mod_moves( -to_moves<int>( 5_seconds ) );
-        return;
-    }
-}
-
 void iexamine::ledge( Character &you, const tripoint_bub_ms &examp )
 {
     enum ledge_actions {
@@ -7599,7 +7185,6 @@ iexamine_functions iexamine_functions_from_string( const std::string &function_n
             { "reload_furniture", { to_translation( "Reload" ), &iexamine::reload_furniture } },
             { "curtains", { to_translation( "Use curtains" ), &iexamine::curtains } },
             { "sign", { to_translation( "Read sign" ), &iexamine::sign } },
-            { "pay_gas", { to_translation( "Pay for fuel" ), &iexamine::pay_gas } },
             { "gunsafe_el", { to_translation( "Try to hack e-safe" ), &iexamine::gunsafe_el } },
             { "locked_object", { to_translation( "Try to open" ), &iexamine::locked_object } },
             { "locked_object_pickable", { to_translation( "Try to lockpick" ), &iexamine::locked_object_pickable } },

@@ -142,7 +142,6 @@ void keg( Character &you, const tripoint_bub_ms &examp );
 void reload_furniture( Character &you, const tripoint_bub_ms &examp );
 void curtains( Character &you, const tripoint_bub_ms &examp );
 void sign( Character &you, const tripoint_bub_ms &examp );
-void pay_gas( Character &you, const tripoint_bub_ms &examp );
 void ledge( Character &you, const tripoint_bub_ms &examp );
 void autodoc( Character &you, const tripoint_bub_ms &examp );
 void attunement_altar( Character &you, const tripoint_bub_ms &examp );
@@ -162,10 +161,6 @@ void workout( Character &you, const tripoint_bub_ms &examp );
 void invalid( Character &you, const tripoint_bub_ms &examp );
 
 bool pour_into_keg( const tripoint_bub_ms &pos, item &liquid, bool silent );
-std::optional<tripoint_bub_ms> getGasPumpByNumber( const tripoint_bub_ms &p, int number );
-bool toPumpFuel( const tripoint_bub_ms &src, const tripoint_bub_ms &dst, int units );
-std::optional<tripoint_bub_ms> getNearFilledGasTank( const tripoint_bub_ms &center, int &fuel_units,
-        fuel_station_fuel_type &fuel_type );
 
 bool has_keg( const tripoint_bub_ms &pos );
 
