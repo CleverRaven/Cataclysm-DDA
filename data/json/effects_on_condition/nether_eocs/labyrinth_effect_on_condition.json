@@ -29,7 +29,7 @@
             "if": { "not": { "compare_string": [ "yes", { "u_val": "traveled_to_labyrinth_safehouse" } ] } },
             "then": { "open_dialogue": { "topic": "COMP_labyrinthine_safehouse_computer_meeting" } }
           },
-          { "if": { "not": { "u_has_trait": "anti_shape" } }, "then": { "u_add_effect": "nausea", "duration": 60 } }
+          { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
         ],
         "else": [
           { "u_message": "Zwoink.", "popup": true },
@@ -53,7 +53,7 @@
           { "run_eocs": "EOC_LS_unlock_terminal", "time_in_future": "24 hours" },
           { "u_teleport": { "global_val": "original_labyrinth_portal_loc" }, "fail_message": "Nope!", "force": true },
           { "run_eocs": [ "EOC_LS_ROLL_FOR_STRING_DIMENSION_ENCOUNTER" ] },
-          { "if": { "not": { "u_has_trait": "anti_shape" } }, "then": { "u_add_effect": "nausea", "duration": 60 } }
+          { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
         ]
       }
     ],
@@ -90,7 +90,7 @@
             "if": { "not": { "compare_string": [ "yes", { "u_val": "traveled_to_labyrinth_safehouse" } ] } },
             "then": { "open_dialogue": { "topic": "COMP_labyrinthine_safehouse_computer_meeting" } }
           },
-          { "if": { "not": { "u_has_trait": "anti_shape" } }, "then": { "u_add_effect": "nausea", "duration": 60 } }
+          { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
         ],
         "else": [
           { "u_message": "Zwoink.", "popup": true },
@@ -115,7 +115,7 @@
           { "u_teleport": { "global_val": "original_labyrinth_portal_loc" }, "fail_message": "Nope!", "force": true },
           { "alter_timed_events": "string_dimension_lights_on" },
           { "run_eocs": [ "EOC_LS_ROLL_FOR_STRING_DIMENSION_ENCOUNTER" ] },
-          { "if": { "not": { "u_has_trait": "anti_shape" } }, "then": { "u_add_effect": "nausea", "duration": 60 } }
+          { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
         ]
       }
     ],
@@ -157,7 +157,7 @@
               }
             ]
           },
-          { "if": { "not": { "u_has_trait": "anti_shape" } }, "then": { "u_add_effect": "nausea", "duration": 60 } }
+          { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
         ],
         "else": [
           {
@@ -270,7 +270,7 @@
         }
       },
       { "u_teleport": { "u_val": "safehouse_floor_portal_enclosure" } },
-      { "if": { "not": { "u_has_trait": "anti_shape" } }, "then": { "u_add_effect": "nausea", "duration": 60 } },
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" },
       {
         "if": { "not": { "compare_string": [ "yes", { "u_val": "traveled_to_labyrinth_safehouse" } ] } },
         "then": { "open_dialogue": { "topic": "COMP_labyrinthine_safehouse_computer_meeting" } }
@@ -303,7 +303,8 @@
       { "u_teleport": { "global_val": "original_labyrinth_portal_loc" }, "fail_message": "Nope!", "force": true },
       { "math": [ "ls_exit_control_locked = 1" ] },
       { "run_eocs": "EOC_LS_unlock_terminal", "time_in_future": "24 hours" },
-      { "run_eocs": [ "EOC_LS_ROLL_FOR_STRING_DIMENSION_ENCOUNTER" ] }
+      { "run_eocs": [ "EOC_LS_ROLL_FOR_STRING_DIMENSION_ENCOUNTER" ] },
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
     ],
     "false_effect": [ { "u_message": "You feel a prickle at the edge of your senses." } ]
   },
@@ -339,7 +340,8 @@
         "u_teleport": { "u_val": "player_location_temp_labyrinth_return_loc" },
         "fail_message": "Nope!",
         "force": true
-      }
+      },
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
     ],
     "false_effect": [ { "u_message": "You feel a prickle at the edge of your senses." } ]
   },
@@ -358,7 +360,7 @@
       },
       { "u_teleport": { "u_val": "player_location_home_before_labyrinth" }, "force": true },
       { "clear_dimension": "netherum_labyrinth" },
-      { "if": { "not": { "u_has_trait": "anti_shape" } }, "then": { "u_add_effect": "nausea", "duration": 60 } }
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
     ],
     "false_effect": [ { "u_message": "You feel a prickle at the edge of your senses." } ]
   },
@@ -378,7 +380,7 @@
       { "u_teleport": { "u_val": "player_location_string_dimension_before_labyrinth" }, "force": true },
       { "custom_light_level": 125, "length": "9999 days", "key": "string_dimension_lights_on" },
       { "clear_dimension": "netherum_labyrinth" },
-      { "if": { "not": { "u_has_trait": "anti_shape" } }, "then": { "u_add_effect": "nausea", "duration": 60 } }
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
     ],
     "false_effect": [ { "u_message": "You feel a prickle at the edge of your senses." } ]
   },
@@ -397,7 +399,7 @@
       },
       { "u_teleport": { "u_val": "player_location_scarlet_before_labyrinth" }, "force": true },
       { "clear_dimension": "netherum_labyrinth" },
-      { "if": { "not": { "u_has_trait": "anti_shape" } }, "then": { "u_add_effect": "nausea", "duration": 60 } }
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
     ],
     "false_effect": [ { "u_message": "You feel a prickle at the edge of your senses." } ]
   },
@@ -420,7 +422,7 @@
           { "u_teleport": { "u_val": "player_location_safehouse_before_labyrinth" }, "force": true },
           { "clear_dimension": "netherum_labyrinth" },
           { "clear_dimension": "netherum_labyrinth2" },
-          { "if": { "not": { "u_has_trait": "anti_shape" } }, "then": { "u_add_effect": "nausea", "duration": 60 } }
+          { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
         ],
         "else": [
           { "u_travel_to_dimension": "netherum_labyrinth_safehouse", "npc_travel_radius": 0, "npc_travel_filter": "none" },
@@ -439,7 +441,7 @@
             "popup": true
           },
           { "open_dialogue": { "topic": "COMP_labyrinthine_safehouse_computer_meeting" } },
-          { "if": { "not": { "u_has_trait": "anti_shape" } }, "then": { "u_add_effect": "nausea", "duration": 60 } }
+          { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
         ]
       }
     ],
@@ -464,7 +466,7 @@
             "success_message": "Your surroundings warp and fold into a familiar place."
           },
           { "u_teleport": { "u_val": "player_location_safehouse_before_labyrinth" }, "force": true },
-          { "if": { "not": { "u_has_trait": "anti_shape" } }, "then": { "u_add_effect": "nausea", "duration": 60 } }
+          { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
         ],
         "else": [
           { "u_travel_to_dimension": "netherum_labyrinth_safehouse", "npc_travel_radius": 0, "npc_travel_filter": "none" },
@@ -483,7 +485,7 @@
             "popup": true
           },
           { "open_dialogue": { "topic": "COMP_labyrinthine_safehouse_computer_meeting" } },
-          { "if": { "not": { "u_has_trait": "anti_shape" } }, "then": { "u_add_effect": "nausea", "duration": 60 } }
+          { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
         ]
       }
     ],
@@ -698,7 +700,8 @@
         "target_max_radius": 500,
         "x_adjust": 1
       },
-      { "u_teleport": { "global_val": "labyrinth_nl_boiler_loc" }, "fail_message": "Nope!", "force": true }
+      { "u_teleport": { "global_val": "labyrinth_nl_boiler_loc" }, "fail_message": "Nope!", "force": true },
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
     ],
     "false_effect": [ { "u_message": "You feel a prickle at the edge of your senses." } ]
   },
@@ -741,7 +744,8 @@
       {
         "mapgen_update": "labyrinth_nl_flooded_water_cooler_location",
         "target_var": { "global_val": "LS_WATER_COOLER_LOC" }
-      }
+      },
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
     ],
     "false_effect": [ { "u_message": "You feel a prickle at the edge of your senses." } ]
   },
@@ -938,7 +942,7 @@
       { "u_teleport": { "context_val": "string_dimension_floor_portal_enclosure" } },
       { "custom_light_level": 125, "length": "9999 days", "key": "string_dimension_lights_on" },
       { "clear_dimension": "netherum_labyrinth" },
-      { "if": { "not": { "u_has_trait": "anti_shape" } }, "then": { "u_add_effect": "nausea", "duration": 60 } }
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
     ],
     "false_effect": [ { "u_message": "You feel a prickle at the edge of your senses." } ]
   },
@@ -964,7 +968,7 @@
         "target_max_radius": 24
       },
       { "u_teleport": { "context_val": "string_dimension_tunnel" } },
-      { "if": { "not": { "u_has_trait": "anti_shape" } }, "then": { "u_add_effect": "nausea", "duration": 60 } }
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
     ]
   },
   {
@@ -1541,7 +1545,8 @@
       { "u_teleport": { "global_val": "labyrinth_nl_new_loc" }, "fail_message": "Nope!", "force": true },
       { "math": [ "ls_exit_control_locked = 0" ] },
       { "clear_dimension": "netherum_labyrinth" },
-      { "remove_active_mission": "MISSION_nl_boiler" }
+      { "remove_active_mission": "MISSION_nl_boiler" },
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
     ]
   },
   {
@@ -1567,7 +1572,8 @@
         "target_max_radius": 1000
       },
       { "u_teleport": { "context_val": "player_teleport_loc" }, "fail_message": "Nope!", "force": true },
-      { "clear_dimension": "netherum_labyrinth2" }
+      { "clear_dimension": "netherum_labyrinth2" },
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
     ]
   },
   {
@@ -1591,7 +1597,8 @@
         "target_max_radius": 100
       },
       { "u_teleport": { "context_val": "scarlet_archway" } },
-      { "clear_dimension": "netherum_labyrinth2" }
+      { "clear_dimension": "netherum_labyrinth2" },
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
     ],
     "false_effect": [ { "u_message": "You feel a prickle at the edge of your senses." } ]
   },
@@ -1614,7 +1621,8 @@
       },
       { "u_teleport": { "u_val": "earth_jaunt_loc" }, "force": true },
       { "u_add_trait": "NL_MUTE" },
-      { "run_eocs": "EOC_LS_earth_jaunt_extraction", "time_in_future": "4 hours" }
+      { "run_eocs": "EOC_LS_earth_jaunt_extraction", "time_in_future": "4 hours" },
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
     ],
     "false_effect": [ { "u_message": "You feel a prickle at the edge of your senses." } ]
   },
@@ -1644,7 +1652,8 @@
           },
           { "u_teleport": { "u_val": "safehouse_floor_portal_enclosure" } },
           { "u_lose_trait": "NL_MUTE" },
-          { "math": [ "scenario_trapped_in_labyrinth_anchor_counter = 0" ] }
+          { "math": [ "scenario_trapped_in_labyrinth_anchor_counter = 0" ] },
+          { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
         ],
         "else": [
           { "u_lose_trait": "NL_MUTE" },
@@ -1734,7 +1743,7 @@
             "success_message": "Your surroundings warp and fold into a familiar place."
           },
           { "u_teleport": { "u_val": "player_location_safehouse_before_labyrinth" }, "force": true },
-          { "if": { "not": { "u_has_trait": "anti_shape" } }, "then": { "u_add_effect": "nausea", "duration": 60 } }
+          { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
         ],
         "else": [
           { "u_travel_to_dimension": "netherum_labyrinth_safehouse", "npc_travel_radius": 0, "npc_travel_filter": "none" },
@@ -1753,7 +1762,7 @@
             "popup": true
           },
           { "open_dialogue": { "topic": "COMP_labyrinthine_safehouse_computer_meeting" } },
-          { "if": { "not": { "u_has_trait": "anti_shape" } }, "then": { "u_add_effect": "nausea", "duration": 60 } }
+          { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
         ]
       },
       { "clear_dimension": "netherum_labyrinth" },
@@ -1764,6 +1773,7 @@
   {
     "type": "effect_on_condition",
     "id": "EOC_portal_dungeon_to_labyrinth_teleporter_n",
+    "//": "no tele sickness, as you're not really teleporting.  How confusing!",
     "effect": [
       {
         "u_travel_to_dimension": "netherum_labyrinth2",
@@ -1788,6 +1798,7 @@
   {
     "type": "effect_on_condition",
     "id": "EOC_portal_dungeon_to_labyrinth_teleporter_s",
+    "//": "no tele sickness, as you're not really teleporting.  How confusing!",
     "effect": [
       {
         "u_travel_to_dimension": "netherum_labyrinth2",
@@ -1848,7 +1859,8 @@
         "popup": true
       },
       { "clear_dimension": "netherum_labyrinth" },
-      { "remove_active_mission": "MISSION_nl_boiler" }
+      { "remove_active_mission": "MISSION_nl_boiler" },
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
     ]
   },
   {
@@ -1896,7 +1908,8 @@
       { "u_teleport": { "context_val": "player_teleport_loc" }, "fail_message": "Nope!", "force": true },
       { "math": [ "ls_exit_control_locked = 0" ] },
       { "clear_dimension": "netherum_labyrinth" },
-      { "remove_active_mission": "MISSION_nl_boiler" }
+      { "remove_active_mission": "MISSION_nl_boiler" },
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
     ]
   },
   {
@@ -1931,7 +1944,8 @@
       },
       { "u_teleport": { "context_val": "player_teleport_loc" }, "fail_message": "Nope!", "force": true },
       { "math": [ "ls_exit_control_locked = 0" ] },
-      { "clear_dimension": "netherum_labyrinth2" }
+      { "clear_dimension": "netherum_labyrinth2" },
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
     ]
   }
 ]
