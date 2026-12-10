@@ -467,10 +467,14 @@
         "target_var": { "context_val": "loc" },
         "message": "Select location"
       },
+      { "math": [ "u_xe_arvore_nearby_walls = 0" ] },
+      { "math": [ "u_xe_arvore_nearby_floors = 0" ] },
       { "copy_var": { "context_val": "loc" }, "target_var": { "context_val": "loc_plus_one" } },
       { "location_variable_adjust": { "context_val": "loc_plus_one" }, "z_adjust": 1 },
       {
-        "u_map_run_eocs": [ { "id": "EOC_GROWING_WOOD_WALLS_SELECTOR_CHECK_WALLS", "effect": [ { "math": [ "_nearby_walls += 1" ] } ] } ],
+        "u_map_run_eocs": [
+          { "id": "EOC_GROWING_WOOD_WALLS_SELECTOR_CHECK_WALLS", "effect": [ { "math": [ "u_xe_arvore_nearby_walls += 1" ] } ] }
+        ],
         "range": 3,
         "store_coordinates_in": { "context_val": "nearby_walls_temp" },
         "stop_at_first": false,
@@ -478,17 +482,121 @@
         "condition": {
           "or": [
             { "map_terrain_id": "t_triffid_wood_wall", "loc": { "context_val": "nearby_walls_temp" } },
-            { "map_terrain_id": "t_triffid_bark_wall", "loc": { "context_val": "nearby_walls_temp" } }
+            { "map_terrain_id": "t_triffid_bark_wall", "loc": { "context_val": "nearby_walls_temp" } },
+            { "map_terrain_id": "t_bramble_door_c", "loc": { "context_val": "nearby_walls_temp" } },
+            { "map_terrain_id": "t_bramble_door_o", "loc": { "context_val": "nearby_walls_temp" } }
           ]
         }
       },
+      { "u_message": "There are <context_val:nearby_walls> walls within 3 squares.", "type": "debug" },
       {
-        "u_map_run_eocs": [ { "id": "EOC_GROWING_WOOD_WALLS_SELECTOR_CHECK_ABOVE_FLOORS", "effect": [ { "math": [ "_nearby_floors += 1" ] } ] } ],
+        "u_map_run_eocs": [
+          {
+            "id": "EOC_GROWING_WOOD_WALLS_SELECTOR_CHECK_ABOVE_FLOORS",
+            "effect": [ { "math": [ "u_xe_arvore_nearby_floors += 1" ] } ]
+          }
+        ],
         "range": 1,
         "store_coordinates_in": { "context_val": "nearby_floors_temp" },
         "stop_at_first": false,
         "target_var": { "context_val": "loc_plus_one" },
         "condition": { "map_terrain_with_flag": "FLAT", "loc": { "context_val": "nearby_floors_temp" } }
+      },
+      {
+        "u_message": "There are <context_val:nearby_floors> floors within 1 square on the z level above.",
+        "type": "debug"
+      },
+      {
+        "if": {
+          "or": [
+            { "map_terrain_id": "t_triffid_wood_wall", "loc": { "context_val": "loc" } },
+            { "map_terrain_id": "t_triffid_bark_wall", "loc": { "context_val": "loc" } }
+          ]
+        },
+        "then": [
+          {
+            "run_eoc_selector": [
+              "EOC_GROWING_WOOD_WALL_REMOVE_BARK_FROM_WALL",
+              "EOC_GROWING_WOOD_WALL_ADD_BARK_TO_WALL",
+              "EOC_GROWING_WOOD_WALL_TURN_WALL_INTO_DOOR",
+              "EOC_GROWING_WOOD_WALL_TURN_WALL_INTO_FLOOR"
+            ],
+            "names": [ "Remove Bark from the Wall", "Regrow Bark on the Wall", "Turn the Wall into a Door", "Return the Wall to a Floor" ],
+            "keys": [ "1", "2", "3", "4" ],
+            "descriptions": [
+              "Remove the bark from the wooden wall.",
+              "Add bark to the bare wooden wall.",
+              "Turn the wall into a tangled root door.",
+              "Return the wall to a bark-covered floor."
+            ],
+            "allow_cancel": true,
+            "hide_failing": true,
+            "variables": [ { "loc": { "context_val": "loc" }, "loc_plus_one": { "context_val": "loc_plus_one" } } ]
+          }
+        ],
+        "else": {
+          "if": { "map_terrain_id": "t_barkfloor_noroof", "loc": { "context_val": "loc" } },
+          "then": [
+            {
+              "run_eoc_selector": [
+                "EOC_GROWING_WOOD_WALL_GROW_WALL",
+                "EOC_GROWING_WOOD_WALL_GROW_ROOF",
+                "EOC_GROWING_WOOD_WALL_GROW_BRANCHES",
+                "EOC_GROWING_WOOD_WALL_GROW_GLOWBULB"
+              ],
+              "names": [ "Grow Bark Wall", "Grow Roof Above", "Grow Leafy Branches", "Grow Glowbulb" ],
+              "keys": [ "1", "2", "3", "4" ],
+              "descriptions": [
+                "Grow a bark-covered wall of solid wood from the bark floor.",
+                "Grow a roof above the bark floor.",
+                "Grow branches and leaves from the bark floor.",
+                "Grow a a softly-glowing plant from the bark floor."
+              ],
+              "allow_cancel": true,
+              "hide_failing": true,
+              "variables": [
+                {
+                  "loc": { "context_val": "loc" },
+                  "loc_plus_one": { "context_val": "loc_plus_one" },
+                  "nearby_floors": { "context_val": "nearby_floors" },
+                  "nearby_walls": { "context_val": "nearby_walls" }
+                }
+              ]
+            }
+          ],
+          "else": {
+            "if": { "map_terrain_id": "t_triffid_leaves", "loc": { "context_val": "loc" } },
+            "then": [
+              {
+                "run_eoc_selector": [ "EOC_GROWING_WOOD_WALL_REMOVE_BRANCHES", "EOC_GROWING_WOOD_WALL_GROW_EXTRA_BRANCHES" ],
+                "names": [ "Remove Branches and Leaves", "Extend Branches and Leaves" ],
+                "keys": [ "1", "2" ],
+                "descriptions": [ "Remove the growth of branches and leaves.", "Extend the growth of the branches and leaves." ],
+                "allow_cancel": true,
+                "hide_failing": true,
+                "variables": [ { "loc": { "context_val": "loc" }, "loc_plus_one": { "context_val": "loc_plus_one" } } ]
+              }
+            ],
+            "else": [
+              {
+                "if": {
+                  "or": [
+                    { "map_terrain_id": "t_bramble_door_c", "loc": { "context_val": "loc" } },
+                    { "map_terrain_id": "t_bramble_door_o", "loc": { "context_val": "loc" } }
+                  ]
+                },
+                "then": [
+                  { "set_terrain": "t_triffid_bark_wall", "location": { "context_val": "loc" }, "radius": 0 },
+                  { "set_terrain": "t_barkfloor_noroof", "location": { "context_val": "loc_plus_one" }, "radius": 0 },
+                  {
+                    "u_message": "The roots of the door surge into motion, growing together thicker and more tangled until a bark-covered wall of solid wood is all that remains.",
+                    "type": "good"
+                  }
+                ]
+              }
+            ]
+          }
+        }
       },
       {
         "if": {
@@ -517,96 +625,6 @@
           {
             "u_message": "The tree twists like a snake, broadening and flattening into a solid wall of wood.",
             "type": "good"
-          }
-        ]
-      },
-      {
-        "if": {
-          "or": [
-            { "map_terrain_id": "t_bramble_door_c", "loc": { "context_val": "loc" } },
-            { "map_terrain_id": "t_bramble_door_o", "loc": { "context_val": "loc" } }
-          ]
-        },
-        "then": [
-          { "set_terrain": "t_triffid_bark_wall", "location": { "context_val": "loc" }, "radius": 0 },
-          { "set_terrain": "t_barkfloor_noroof", "location": { "context_val": "loc_plus_one" }, "radius": 0 },
-          {
-            "u_message": "The roots of the door surge into motion, growing together thicker and more tangled until a bark-covered wall of solid wood is all that remains.",
-            "type": "good"
-          }
-        ]
-      },
-      {
-        "if": { "map_terrain_id": "t_barkfloor_noroof", "loc": { "context_val": "loc" } },
-        "then": [
-          {
-            "run_eoc_selector": [
-              "EOC_GROWING_WOOD_WALL_GROW_WALL",
-              "EOC_GROWING_WOOD_WALL_GROW_ROOF",
-              "EOC_GROWING_WOOD_WALL_GROW_BRANCHES",
-              "EOC_GROWING_WOOD_WALL_GROW_GLOWBULB"
-            ],
-            "names": [ "Grow Bark Wall", "Grow Roof Above", "Grow Leafy Branches", "Grow Glowbulb" ],
-            "keys": [ "1", "2", "3", "4" ],
-            "descriptions": [
-              "Grow a bark-covered wall of solid wood from the bark floor.",
-              "Grow a roof above the bark floor.",
-              "Grow branches and leaves from the bark floor.",
-              "Grow a a softly-glowing plant from the bark floor."
-            ],
-            "allow_cancel": true,
-            "hide_failing": true,
-            "variables": [
-              {
-                "loc": { "context_val": "loc" },
-                "loc_plus_one": { "context_val": "loc_plus_one" },
-                "nearby_floors": { "context_val": "nearby_floors" },
-                "nearby_walls": { "context_val": "nearby_walls" }
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "if": { "map_terrain_id": "t_triffid_leaves", "loc": { "context_val": "loc" } },
-        "then": [
-          {
-            "run_eoc_selector": [ "EOC_GROWING_WOOD_WALL_REMOVE_BRANCHES", "EOC_GROWING_WOOD_WALL_GROW_EXTRA_BRANCHES" ],
-            "names": [ "Remove Branches and Leaves", "Extend Branches and Leaves" ],
-            "keys": [ "1", "2" ],
-            "descriptions": [ "Remove the growth of branches and leaves.", "Extend the growth of the branches and leaves." ],
-            "allow_cancel": true,
-            "hide_failing": true,
-            "variables": [ { "loc": { "context_val": "loc" }, "loc_plus_one": { "context_val": "loc_plus_one" } } ]
-          }
-        ]
-      },
-      {
-        "if": {
-          "or": [
-            { "map_terrain_id": "t_triffid_wood_wall", "loc": { "context_val": "loc" } },
-            { "map_terrain_id": "t_triffid_bark_wall", "loc": { "context_val": "loc" } }
-          ]
-        },
-        "then": [
-          {
-            "run_eoc_selector": [
-              "EOC_GROWING_WOOD_WALL_REMOVE_BARK_FROM_WALL",
-              "EOC_GROWING_WOOD_WALL_ADD_BARK_TO_WALL",
-              "EOC_GROWING_WOOD_WALL_TURN_WALL_INTO_DOOR",
-              "EOC_GROWING_WOOD_WALL_TURN_WALL_INTO_FLOOR"
-            ],
-            "names": [ "Remove Bark from the Wall", "Regrow Bark on the Wall", "Turn the Wall into a Door", "Return the Wall to a Floor" ],
-            "keys": [ "1", "2", "3", "4" ],
-            "descriptions": [
-              "Remove the bark from the wooden wall.",
-              "Add bark to the bare wooden wall.",
-              "Turn the wall into a tangled root door.",
-              "Return the wall to a bark-covered floor."
-            ],
-            "allow_cancel": true,
-            "hide_failing": true,
-            "variables": [ { "loc": { "context_val": "loc" }, "loc_plus_one": { "context_val": "loc_plus_one" } } ]
           }
         ]
       }
@@ -667,6 +685,7 @@
   {
     "type": "effect_on_condition",
     "id": "EOC_GROWING_WOOD_WALL_GROW_ROOF",
+    "condition": { "and": [ { "math": [ "u_xe_arvore_nearby_walls >= 3" ] }, { "math": [ "u_xe_arvore_nearby_floors > 1" ] } ] },
     "effect": [
       { "set_terrain": "t_barkfloor_noroof", "location": { "context_val": "loc_plus_one" }, "radius": 0 },
       { "u_message": "Branches twine together and form a roof overhead.", "type": "good" }
