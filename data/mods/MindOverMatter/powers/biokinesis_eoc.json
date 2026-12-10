@@ -4,17 +4,17 @@
     "id": "EOC_BIOKIN_HURLING_PUNCH",
     "//": "A strength 8 psion with power level 1 can punch a human-sized target 1 square away, plus 1 square per four power levels",
     "effect": [
-      { "math": [ "_target_kg_weight = weight() / 1000000" ] },
+      { "math": [ "_target_kg_weight = u_weight() / 1000000" ] },
       { "math": [ "_psion_strength = n_val('strength')" ] },
       {
         "math": [
-          "_base_distance = (81.50 / _target_kg_weight) * (_psion_strength / 8) * ( 1 + ( ( u_spell_level('biokin_hurling_punch') - 1 ) / 4 ) * psionic_power_modifiers()"
+          "_base_distance = (81.50 / _target_kg_weight) * (_psion_strength / 8) * min( ( ( 1 + ( ( u_spell_level('biokin_hurling_punch') - 1 ) / 4 ) ) ), 1) * psionic_power_modifiers_npc()"
         ]
       },
-      { "u_message": "Base throw distance is <context_val:base_distance>.", "type": "debug" },
+      { "message": "Base throw distance is <context_val:base_distance>.", "type": "debug" },
       { "npc_location_variable": { "context_val": "player_position" } },
       {
-        "if": { "math": [ "_base_distance > 0" ] },
+        "if": { "math": [ "_base_distance >= 1" ] },
         "then": [
           { "npc_message": "You hit <u_name> and sent them flying!", "type": "info" },
           {
