@@ -4788,12 +4788,18 @@ void trap::examine( const tripoint_bub_ms &examp ) const
         if( !query_yn( _( "There is a %s there.  Take down?" ), name() ) ) {
             return;
         }
-        add_msg( _( "The %s is taken down." ), name() );
-        on_disarmed( here, examp );
+        if( g->warn_player_maybe_anger_local_faction( ) ) {
+            add_msg( _( "The %s is taken down." ), name() );
+            on_disarmed( here, examp );
+        }
         return;
     }
 
     if( query_yn( _( "There is a %s there.  Disarm?" ), name() ) ) {
+        // Extra anger for taking down traps that should be there defending the faction
+        if( !g->warn_player_maybe_anger_local_faction( true ) ) {
+            return;
+        }
         const float traps_skill_level = player_character.get_skill_level( skill_traps );
         const float traps_knowledge_level = player_character.get_knowledge_level( skill_traps );
         const float weighted_stat_average = ( 2.0f * player_character.get_per() + 3.0f *
