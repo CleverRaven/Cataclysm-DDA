@@ -302,8 +302,6 @@
     "max_level": 15,
     "difficulty": 4,
     "base_casting_time": 12000,
-    "magic_type": "xedra_arvore_magick",
-    "base_energy_cost": { "math": [ "max( (500 + (u_spell_count('school': 'ARVORE') * -8.2) + (u_skill('gramarye') * -11) ), 250)" ] },
     "min_duration": {
       "math": [
         "( 22845 + (u_spell_count('school': 'ARVORE') * 2548) + (u_skill('gramarye') * 8165) ) * scaling_factor(u_val('perception') ) * paraclesian_post_threshold_doubler(1)"
@@ -314,6 +312,8 @@
         "( 49285 + (u_spell_count('school': 'ARVORE') * 5942) + (u_skill('gramarye') * 14953) ) * scaling_factor(u_val('perception') ) * paraclesian_post_threshold_doubler(1)"
       ]
     },
+    "magic_type": "xedra_arvore_magick",
+    "base_energy_cost": { "math": [ "max( (500 + (u_spell_count('school': 'ARVORE') * -8.2) + (u_skill('gramarye') * -11) ), 250)" ] },
     "learn_spells": { "arvore_restore_rot_fruits_spell": 5, "arvore_summon_preservation_container": 8 }
   },
   {
@@ -597,8 +597,8 @@
     "magic_type": "xedra_arvore_magick",
     "spell_class": "ARVORE",
     "difficulty": 5,
-    "base_casting_time": { "math": [ "max( (150 + (u_spell_count('school': 'ARVORE') * 2.1) + (u_skill('gramarye') * -4.5) ), 75)" ] },
-    "base_energy_cost": { "math": [ "max( (550 + (u_spell_count('school': 'ARVORE') * 9.8) + (u_skill('gramarye') * -15.2) ), 250)" ] },
+    "base_casting_time": { "math": [ "max( (150 + (u_spell_count('school': 'ARVORE') * -2.1) + (u_skill('gramarye') * -4.5) ), 75)" ] },
+    "base_energy_cost": { "math": [ "max( (550 + (u_spell_count('school': 'ARVORE') * -9.8) + (u_skill('gramarye') * -15.2) ), 250)" ] },
     "learn_spells": { "arvore_roots_spell": 6, "arvore_thorn_spray_spell": 9, "arvore_tree_singing_spell": 12 }
   },
   {
@@ -703,8 +703,8 @@
       ]
     },
     "magic_type": "xedra_arvore_magick",
-    "base_energy_cost": { "math": [ "max( (400 + (u_spell_count('school': 'ARVORE') * 6.1) + (u_skill('gramarye') * -8.5) ), 150)" ] },
-    "base_casting_time": { "math": [ "max( (200 + (u_spell_count('school': 'ARVORE') * 2.1) + (u_skill('gramarye') * -5.5) ), 100)" ] },
+    "base_energy_cost": { "math": [ "max( (400 + (u_spell_count('school': 'ARVORE') * -6.1) + (u_skill('gramarye') * -8.5) ), 150)" ] },
+    "base_casting_time": { "math": [ "max( (200 + (u_spell_count('school': 'ARVORE') * -2.1) + (u_skill('gramarye') * -5.5) ), 100)" ] },
     "learn_spells": { "arvore_turn_into_tree": 15 }
   },
   {
@@ -806,7 +806,7 @@
     },
     "magic_type": "xedra_arvore_magick",
     "base_casting_time": { "math": [ "max( (720000 + (u_spell_count('school': 'ARVORE') * -2315) + (u_skill('gramarye') * -16103) ), 360000)" ] },
-    "base_energy_cost": { "math": [ "max( (4000 + (u_spell_count('school': 'ARVORE') * 83.4) + (u_skill('gramarye') * -143.1) ), 2500)" ] }
+    "base_energy_cost": { "math": [ "max( (4000 + (u_spell_count('school': 'ARVORE') * -83.4) + (u_skill('gramarye') * -143.1) ), 2500)" ] }
   },
   {
     "id": "arvore_growing_wood_walls",
@@ -825,7 +825,7 @@
     "effect_str": "EOC_GROWING_WOOD_WALLS_SELECTOR",
     "magic_type": "xedra_arvore_magick",
     "base_casting_time": { "math": [ "max( (30000 + (u_spell_count('school': 'ARVORE') * -762) + (u_skill('gramarye') * -1315) ), 12000)" ] },
-    "base_energy_cost": { "math": [ "max( (600 + (u_spell_count('school': 'ARVORE') * 8.5) + (u_skill('gramarye') * -18.4) ), 350)" ] },
+    "base_energy_cost": { "math": [ "max( (600 + (u_spell_count('school': 'ARVORE') * -8.5) + (u_skill('gramarye') * -18.4) ), 350)" ] },
     "learn_spells": { "arvore_tree_singing_spell": 6, "arvore_create_living_tent_spell": 8, "arvore_turn_into_tree": 12 }
   },
   {
@@ -1074,8 +1074,8 @@
     "magic_type": "xedra_arvore_magick",
     "min_aoe": { "math": [ "min( (1 + (u_spell_count('school': 'ARVORE') * 0.15) + (u_skill('gramarye') * 0.3) ), 5)" ] },
     "max_aoe": { "math": [ "min( (1 + (u_spell_count('school': 'ARVORE') * 0.15) + (u_skill('gramarye') * 0.3) ), 5)" ] },
-    "base_casting_time": { "math": [ "max( (120 + (u_spell_count('school': 'ARVORE') * 2.5) + (u_skill('gramarye') * -4.3) ), 80)" ] },
-    "base_energy_cost": { "math": [ "max( (125 + (u_spell_count('school': 'ARVORE') * 3.2) + (u_skill('gramarye') * -5.6) ), 60)" ] }
+    "base_casting_time": { "math": [ "max( (120 + (u_spell_count('school': 'ARVORE') * -2.5) + (u_skill('gramarye') * -4.3) ), 80)" ] },
+    "base_energy_cost": { "math": [ "max( (125 + (u_spell_count('school': 'ARVORE') * -3.2) + (u_skill('gramarye') * -5.6) ), 60)" ] }
   },
   {
     "id": "arvore_thorn_spray_spell_real",
@@ -1205,7 +1205,7 @@
       ]
     },
     "magic_type": "xedra_arvore_magick",
-    "base_casting_time": { "math": [ "max( (150 + (u_spell_count('school': 'ARVORE') * 2.1) + (u_skill('gramarye') * -4.5) ), 75)" ] },
+    "base_casting_time": { "math": [ "max( (150 + (u_spell_count('school': 'ARVORE') * -2.1) + (u_skill('gramarye') * -4.5) ), 75)" ] },
     "base_energy_cost": { "math": [ "max( (1000 + (u_spell_count('school': 'ARVORE') * -25.9) + (u_skill('gramarye') * -31.3) ), 500)" ] },
     "learn_spells": { "arvore_damage_zombies_heal_living": 7 }
   },
@@ -1226,8 +1226,8 @@
     "teachable": false,
     "max_level": 15,
     "magic_type": "xedra_arvore_magick",
-    "base_casting_time": { "math": [ "max( (250 + (u_spell_count('school': 'ARVORE') * 4.1) + (u_skill('gramarye') * -6.8) ), 125)" ] },
-    "base_energy_cost": { "math": [ "max( (250 + (u_spell_count('school': 'ARVORE') * 5.3) + (u_skill('gramarye') * -7.6) ), 80)" ] }
+    "base_casting_time": { "math": [ "max( (250 + (u_spell_count('school': 'ARVORE') * -4.1) + (u_skill('gramarye') * -6.8) ), 125)" ] },
+    "base_energy_cost": { "math": [ "max( (250 + (u_spell_count('school': 'ARVORE') * -5.3) + (u_skill('gramarye') * -7.6) ), 80)" ] }
   },
   {
     "id": "arvore_forest_translocate",
@@ -1282,7 +1282,7 @@
     "min_range": 1,
     "base_energy_cost": 0,
     "base_casting_time": {
-      "math": [ "max( (2880000 + (u_spell_count('school': 'ARVORE') * 59341) + (u_skill('gramarye') * -98963) ), 180000)" ]
+      "math": [ "max( (2880000 + (u_spell_count('school': 'ARVORE') * -59341) + (u_skill('gramarye') * -98963) ), 180000)" ]
     }
   },
   {
@@ -1315,8 +1315,8 @@
       ]
     },
     "magic_type": "xedra_arvore_magick",
-    "base_casting_time": { "math": [ "max( (200 + (u_spell_count('school': 'ARVORE') * 2.1) + (u_skill('gramarye') * -2.9) ), 100)" ] },
-    "base_energy_cost": { "math": [ "max( (1750 + (u_spell_count('school': 'ARVORE') * 27.4) + (u_skill('gramarye') * -38.1) ), 850)" ] },
+    "base_casting_time": { "math": [ "max( (200 + (u_spell_count('school': 'ARVORE') * -2.1) + (u_skill('gramarye') * -2.9) ), 100)" ] },
+    "base_energy_cost": { "math": [ "max( (1750 + (u_spell_count('school': 'ARVORE') * -27.4) + (u_skill('gramarye') * -38.1) ), 850)" ] },
     "ignored_monster_species": [ "NETHER_EMANATION", "ROBOT", "ROBOT_FLYING" ]
   },
   {
@@ -1371,7 +1371,7 @@
       ]
     },
     "magic_type": "xedra_arvore_magick",
-    "base_casting_time": { "math": [ "max( (350 + (u_spell_count('school': 'ARVORE') * 6.3) + (u_skill('gramarye') * -8.6) ), 100)" ] },
-    "base_energy_cost": { "math": [ "max( (2200 + (u_spell_count('school': 'ARVORE') * 25.6) + (u_skill('gramarye') * -37.9) ), 1500)" ] }
+    "base_casting_time": { "math": [ "max( (350 + (u_spell_count('school': 'ARVORE') * -6.3) + (u_skill('gramarye') * -8.6) ), 100)" ] },
+    "base_energy_cost": { "math": [ "max( (2200 + (u_spell_count('school': 'ARVORE') * -25.6) + (u_skill('gramarye') * -37.9) ), 1500)" ] }
   }
 ]
