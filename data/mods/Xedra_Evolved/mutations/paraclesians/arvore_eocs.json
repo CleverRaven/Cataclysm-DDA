@@ -467,6 +467,29 @@
         "target_var": { "context_val": "loc" },
         "message": "Select location"
       },
+      { "copy_var": { "context_val": "loc" }, "target_var": { "context_val": "loc_plus_one" } },
+      { "location_variable_adjust": { "context_val": "loc_plus_one" }, "z_adjust": 1 },
+      {
+        "u_map_run_eocs": [ { "id": "EOC_GROWING_WOOD_WALLS_SELECTOR_CHECK_WALLS", "effect": [ { "math": [ "_nearby_walls += 1" ] } ] } ],
+        "range": 3,
+        "store_coordinates_in": { "context_val": "nearby_walls_temp" },
+        "stop_at_first": false,
+        "target_var": { "context_val": "loc" },
+        "condition": {
+          "or": [
+            { "map_terrain_id": "t_triffid_wood_wall", "loc": { "context_val": "nearby_walls_temp" } },
+            { "map_terrain_id": "t_triffid_bark_wall", "loc": { "context_val": "nearby_walls_temp-" } }
+          ]
+        }
+      },
+      {
+        "u_map_run_eocs": [ { "id": "EOC_GROWING_WOOD_WALLS_SELECTOR_CHECK_ABOVE_FLOORS", "effect": [ { "math": [ "_nearby_floors += 1" ] } ] } ],
+        "range": 1,
+        "store_coordinates_in": { "context_val": "nearby_floors_temp" },
+        "stop_at_first": false,
+        "target_var": { "context_val": "loc_plus_one" },
+        "condition": { "map_terrain_with_flag": "FLAT", "loc": { "context_val": "nearby_floors_temp" } }
+      },
       {
         "if": {
           "and": [
@@ -476,20 +499,83 @@
         },
         "then": [
           { "set_terrain": "t_barkfloor_noroof", "location": { "context_val": "loc" }, "radius": 0 },
-          { "npc_message": "A coating of bark grows over the ground.", "type": "good" }
+          {
+            "u_message": "The ground churns as bark-covered roots erupt from it and form into a solid bark-covered floor.",
+            "type": "good"
+          }
+        ]
+      },
+      {
+        "if": {
+          "or": [
+            { "map_terrain_with_flag": "TREE", "loc": { "context_val": "loc" } },
+            { "map_terrain_with_flag": "YOUNG", "loc": { "context_val": "loc" } }
+          ]
+        },
+        "then": [
+          { "set_terrain": "t_triffid_bark_wall", "location": { "context_val": "loc" }, "radius": 0 },
+          {
+            "u_message": "The tree twists like a snake, broadening and flattening into a solid wall of wood.",
+            "type": "good"
+          }
+        ]
+      },
+      {
+        "if": {
+          "or": [
+            { "map_terrain_id": "t_bramble_door_c", "loc": { "context_val": "loc" } },
+            { "map_terrain_id": "t_bramble_door_o", "loc": { "context_val": "loc" } }
+          ]
+        },
+        "then": [
+          { "set_terrain": "t_triffid_bark_wall", "location": { "context_val": "loc" }, "radius": 0 },
+          { "set_terrain": "t_barkfloor_noroof", "location": { "context_val": "loc_plus_one" }, "radius": 0 },
+          {
+            "u_message": "The roots of the door surge into motion, growing together thicker and more tangled until a bark-covered wall of solid wood is all that remains.",
+            "type": "good"
+          }
         ]
       },
       {
         "if": { "map_terrain_id": "t_barkfloor_noroof", "loc": { "context_val": "loc" } },
         "then": [
           {
-            "run_eoc_selector": [ "EOC_GROWING_WOOD_WALL_GROW_WALL", "EOC_GROWING_WOOD_WALL_GROW_GLOWBULB" ],
-            "names": [ "Grow Bark Wall", "Grow Glowbulb" ],
-            "keys": [ "1", "2" ],
-            "descriptions": [ "Grow a bark-covered wall of solid wood from the bark floor.", "Grow a a softly-glowing plant from the bark floor." ],
+            "run_eoc_selector": [
+              "EOC_GROWING_WOOD_WALL_GROW_WALL",
+              "EOC_GROWING_WOOD_WALL_GROW_ROOF",
+              "EOC_GROWING_WOOD_WALL_GROW_BRANCHES",
+              "EOC_GROWING_WOOD_WALL_GROW_GLOWBULB"
+            ],
+            "names": [ "Grow Bark Wall", "Grow Roof Above", "Grow Leafy Branches", "Grow Glowbulb" ],
+            "keys": [ "1", "2", "3", "4" ],
+            "descriptions": [
+              "Grow a bark-covered wall of solid wood from the bark floor.",
+              "Grow a roof above the bark floor.",
+              "Grow branches and leaves from the bark floor.",
+              "Grow a a softly-glowing plant from the bark floor."
+            ],
             "allow_cancel": true,
             "hide_failing": true,
-            "variables": { "loc": { "context_val": "loc" } }
+            "variables": {
+              "loc": { "context_val": "loc" },
+              "loc_plus_one": { "context_val": "loc_plus_one" },
+              "nearby_floors": { "context_val": "nearby_floors" },
+              "nearby_walls": { "context_val": "nearby_walls" }
+            }
+          }
+        ]
+      },
+      {
+        "if": { "map_terrain_id": "t_triffid_leaves", "loc": { "context_val": "loc" } },
+        "then": [
+          {
+            "run_eoc_selector": [ "EOC_GROWING_WOOD_WALL_REMOVE_BRANCHES", "EOC_GROWING_WOOD_WALL_GROW_EXTRA_BRANCHES" ],
+            "names": [ "Extend Branches and Leaves", "Remove Branches and Leaves", "Grow Glowbulb" ],
+            "keys": [ "1", "2", "3" ],
+            "descriptions": [ "Extend the growth of the branches and leaves.", "Remove the growth of branches and leaves." ],
+            "allow_cancel": true,
+            "hide_failing": true,
+            "variables": { "loc": { "context_val": "loc" }, "loc_plus_one": { "context_val": "loc_plus_one" } }
           }
         ]
       },
@@ -501,13 +587,60 @@
           ]
         },
         "then": [
-          { "set_terrain": "t_triffid_bark_wall", "location": { "context_val": "loc" }, "radius": 0 },
           {
-            "npc_message": "The bark grows upward and forms a wall, twisting and curving like the trunk of a tree.",
-            "type": "good"
+            "run_eoc_selector": [
+              "EOC_GROWING_WOOD_WALL_REMOVE_BARK_FROM_WALL",
+              "EOC_GROWING_WOOD_WALL_ADD_BARK_TO_WALL",
+              "EOC_GROWING_WOOD_WALL_TURN_WALL_INTO_DOOR",
+              "EOC_GROWING_WOOD_WALL_TURN_WALL_INTO_FLOOR"
+            ],
+            "names": [ "Remove Bark from the Wall", "Regrow Bark on the Wall", "Turn the Wall into a Door", "Return the Wall to a Floor" ],
+            "keys": [ "1", "2", "3", "4" ],
+            "descriptions": [
+              "Remove the bark from the wooden wall.",
+              "Add bark to the bare wooden wall.",
+              "Turn the wall into a tangled root door.",
+              "Return the wall to a bark-covered floor."
+            ],
+            "allow_cancel": true,
+            "hide_failing": true,
+            "variables": { "loc": { "context_val": "loc" }, "loc_plus_one": { "context_val": "loc_plus_one" } }
           }
         ]
       }
+    ]
+  },
+  {
+    "id": "EOC_GROWING_WOOD_WALL_REMOVE_BRANCHES",
+    "effect": [
+      { "set_terrain": "t_barkfloor_noroof", "location": { "context_val": "loc" }, "radius": 0 },
+      {
+        "u_message": "The branches wither and shrink as the leaves fall, leaving a bark-covered floor behind.",
+        "type": "good"
+      }
+    ]
+  },
+  {
+    "id": "EOC_GROWING_WOOD_WALL_GROW_EXTRA_BRANCHES",
+    "effect": [
+      {
+        "if": {
+          "u_choose_adjacent_highlight": { "context_val": "adjacent_loc" },
+          "target_var": { "context_val": "loc" },
+          "condition": {
+            "or": [
+              { "map_terrain_id": "t_barkfloor_noroof" },
+              { "map_terrain_id": "t_open_air" },
+              { "map_terrain_with_flag": "GRAZABLE" }
+            ]
+          },
+          "allow_vertical": true,
+          "message": "Select tile for new growth."
+        },
+        "then": [  ]
+      },
+      { "set_terrain": "t_triffid_leaves", "location": { "context_val": "adjacent_loc" }, "radius": 0 },
+      { "u_message": "The branches writhe like snakes as they grow, putting forth even more leaves", "type": "good" }
     ]
   },
   {
@@ -518,9 +651,24 @@
         "u_message": "The bark grows upward and forms a wall, twisting and curving like the trunk of a tree.",
         "type": "good"
       },
-      { "copy_var": { "context_val": "loc" }, "target_var": { "context_val": "loc_plus_one" } },
-      { "location_variable_adjust": { "context_val": "loc_plus_one" }, "z_adjust": 1 },
       { "set_terrain": "t_barkfloor_noroof", "location": { "context_val": "loc_plus_one" }, "radius": 0 }
+    ]
+  },
+  {
+    "id": "EOC_GROWING_WOOD_WALL_GROW_ROOF",
+    "effect": [
+      { "set_terrain": "t_barkfloor_noroof", "location": { "context_val": "loc_plus_one" }, "radius": 0 },
+      { "u_message": "Branches twine together and form a roof overhead.", "type": "good" }
+    ]
+  },
+  {
+    "id": "EOC_GROWING_WOOD_WALL_GROW_BRANCHES",
+    "effect": [
+      { "set_terrain": "t_triffid_leaves", "location": { "context_val": "loc" }, "radius": 0 },
+      {
+        "u_message": "The ground shudders as thin branches sprout from it, leaves already growing and unfurling, and soon a thicket of dense leaves covers the area.",
+        "type": "good"
+      }
     ]
   },
   {
@@ -535,24 +683,50 @@
     ]
   },
   {
+    "id": "EOC_GROWING_WOOD_WALL_REMOVE_BARK_FROM_WALL",
+    "condition": { "map_terrain_id": "t_triffid_bark_wall", "loc": { "context_val": "loc" } },
     "effect": [
+      { "set_furniture": "t_triffid_wood_wall", "location": { "context_val": "loc" }, "radius": 0, "avoid_creatures": true },
+      { "u_message": "The bark on the wall flakes off in sheets, leaving gnarled wood behind.", "type": "good" }
+    ]
+  },
+  {
+    "id": "EOC_GROWING_WOOD_WALL_ADD_BARK_TO_WALL",
+    "condition": { "map_terrain_id": "t_triffid_wood_wall", "loc": { "context_val": "loc" } },
+    "effect": [
+      { "set_furniture": "t_triffid_bark_wall", "location": { "context_val": "loc" }, "radius": 0, "avoid_creatures": true },
+      { "u_message": "The wood of the wall grows a thick coating of bark.", "type": "good" }
+    ]
+  },
+  {
+    "id": "EOC_GROWING_WOOD_WALL_TURN_WALL_INTO_DOOR",
+    "condition": {
+      "or": [
+        { "map_terrain_id": "t_triffid_wood_wall", "loc": { "context_val": "loc" } },
+        { "map_terrain_id": "t_triffid_bark_wall", "loc": { "context_val": "loc" } }
+      ]
+    },
+    "effect": [
+      { "set_furniture": "t_bramble_door_c", "location": { "context_val": "loc" }, "radius": 0, "avoid_creatures": true },
       {
-        "run_eoc_selector": [
-          "EOC_GROWING_WOOD_WALLS",
-          "EOC_GROWING_WOOD_FLOORS",
-          "EOC_GROWING_WOOD_DOORS",
-          "EOC_GROWING_WOOD_BRANCHES",
-          "EOC_NONE"
-        ],
-        "names": [ "Grow Wooden Wall", "Grow Wooden Floor", "Grow Wooden Door", "Grow Leafy Branch", "Do nothing" ],
-        "keys": [ "1", "2", "3", "4", "5" ],
-        "descriptions": [
-          "Grow a wall of solid wood from the earth, grow or remove bark from a wall, or turn one of your wooden floors into a bark wall.",
-          "Grow a floor of bark from the earth, roof over a bark floor, or turn one of your wooden walls into a bark floor.",
-          "Grow a bramble door from a wooden wall or return the wall to solid wood.",
-          "Grow a leafy branch.  It won't provide shelter but it helps it feel like home.",
-          "Do nothing."
-        ]
+        "u_message": "The wall trembles and splits apart into a tangle of gnarled roots, waving in the air like monstrous tentacles.  They weave together into a sturdy door before ceasing their motion.",
+        "type": "good"
+      }
+    ]
+  },
+  {
+    "id": "EOC_GROWING_WOOD_WALL_TURN_WALL_INTO_FLOOR",
+    "condition": {
+      "or": [
+        { "map_terrain_id": "t_triffid_wood_wall", "loc": { "context_val": "loc" } },
+        { "map_terrain_id": "t_triffid_bark_wall", "loc": { "context_val": "loc" } }
+      ]
+    },
+    "effect": [
+      { "set_furniture": "t_barkfloor_noroof", "location": { "context_val": "loc" }, "radius": 0, "avoid_creatures": true },
+      {
+        "u_message": "The wall trembles and writhes as it slowly sinks back down into a floor of bark.",
+        "type": "good"
       }
     ]
   },
