@@ -460,7 +460,7 @@
   {
     "id": "mon_cow_level_cow",
     "type": "MONSTER",
-    "name": { "str": "belligerant bovine" },
+    "name": { "str": "belligerent bovine" },
     "description": "A standard domestic cow, except one standing on its hind legs and with a pugnacious expression.  It's anatomically impossible, and also completely ridiculous, but you have the distinct impression that its front hooves are balled up into fists.",
     "//": "Faction here is just to make them hate everything",
     "default_faction": "zombie",
