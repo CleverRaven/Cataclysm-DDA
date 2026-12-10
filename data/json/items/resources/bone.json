@@ -247,7 +247,7 @@
     "type": "ITEM",
     "id": "skull_humanoid",
     "look_like": "skull_human",
-    "subtypes": [ "COMESTIBLE" ],
+    "subtypes": [ "MILLING", " COMESTIBLE" ],
     "name": { "str": "humanoid skull" },
     "description": {
       "str": "The skull of something that looks very similar to a human being.  Carrying this around probably isn't going to win you any friends.",
@@ -283,7 +283,7 @@
     "type": "ITEM",
     "id": "skull_inhuman",
     "look_like": "skull_human",
-    "subtypes": [ "COMESTIBLE" ],
+    "subtypes": [ "MILLING", "COMESTIBLE" ],
     "name": { "str": "inhuman skull" },
     "description": {
       "str": "The skull of something that looks almost but not like a human being.  Carrying this around probably isn't going to win you any friends.",
