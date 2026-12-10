@@ -225,10 +225,6 @@ void liquid_wrapper::deserialize( const JsonValue &jsin )
         liquid_source_item = std::make_shared<item>( fake_item );
     }
 }
-liquid_dest dest_opt = LD_NULL;
-tripoint_bub_ms pos;
-item_location item_loc;
-size_t vp_index; // of vehicle at pos
 
 void liquid_dest_opt::serialize( JsonOut &jsout ) const
 {
@@ -623,7 +619,7 @@ static bool liquid_destination_full( const liquid_wrapper &source,
         case LD_KEG: {
             units::volume keg_cap = 0_ml;
             if( iexamine::has_keg( destination.pos ) ) {
-                const furn_t &furn = get_map().furn( pos ).obj();
+                const furn_t &furn = get_map().furn( destination.pos ).obj();
                 keg_cap = furn.keg_capacity;
             }
             return keg_cap <= 0_ml;
