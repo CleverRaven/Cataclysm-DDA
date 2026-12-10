@@ -478,7 +478,7 @@
         "condition": {
           "or": [
             { "map_terrain_id": "t_triffid_wood_wall", "loc": { "context_val": "nearby_walls_temp" } },
-            { "map_terrain_id": "t_triffid_bark_wall", "loc": { "context_val": "nearby_walls_temp-" } }
+            { "map_terrain_id": "t_triffid_bark_wall", "loc": { "context_val": "nearby_walls_temp" } }
           ]
         }
       },
@@ -700,7 +700,7 @@
     "id": "EOC_GROWING_WOOD_WALL_REMOVE_BARK_FROM_WALL",
     "condition": { "map_terrain_id": "t_triffid_bark_wall", "loc": { "context_val": "loc" } },
     "effect": [
-      { "set_furniture": "t_triffid_wood_wall", "location": { "context_val": "loc" }, "radius": 0, "avoid_creatures": true },
+      { "set_terrain": "t_triffid_wood_wall", "location": { "context_val": "loc" }, "radius": 0 },
       { "u_message": "The bark on the wall flakes off in sheets, leaving gnarled wood behind.", "type": "good" }
     ]
   },
@@ -709,7 +709,7 @@
     "id": "EOC_GROWING_WOOD_WALL_ADD_BARK_TO_WALL",
     "condition": { "map_terrain_id": "t_triffid_wood_wall", "loc": { "context_val": "loc" } },
     "effect": [
-      { "set_furniture": "t_triffid_bark_wall", "location": { "context_val": "loc" }, "radius": 0, "avoid_creatures": true },
+      { "set_terrain": "t_triffid_bark_wall", "location": { "context_val": "loc" }, "radius": 0 },
       { "u_message": "The wood of the wall grows a thick coating of bark.", "type": "good" }
     ]
   },
@@ -723,7 +723,7 @@
       ]
     },
     "effect": [
-      { "set_furniture": "t_bramble_door_c", "location": { "context_val": "loc" }, "radius": 0, "avoid_creatures": true },
+      { "set_terrain": "t_bramble_door_c", "location": { "context_val": "loc" }, "radius": 0 },
       {
         "u_message": "The wall trembles and splits apart into a tangle of gnarled roots, waving in the air like monstrous tentacles.  They weave together into a sturdy door before ceasing their motion.",
         "type": "good"
@@ -740,7 +740,7 @@
       ]
     },
     "effect": [
-      { "set_furniture": "t_barkfloor_noroof", "location": { "context_val": "loc" }, "radius": 0, "avoid_creatures": true },
+      { "set_terrain": "t_barkfloor_noroof", "location": { "context_val": "loc" }, "radius": 0 },
       {
         "u_message": "The wall trembles and writhes as it slowly sinks back down into a floor of bark.",
         "type": "good"
