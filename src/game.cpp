@@ -5636,22 +5636,12 @@ void game::examine( const tripoint_bub_ms &examp, bool with_pickup )
 
     const tripoint_bub_ms player_pos = u.pos_bub();
 
-    // Normally examining terrain or furniture is a "minor" offense, but some might be flagged differently.
-    const bool extra_alarming_action = here.has_flag( "FACTION_SECURITY", examp );
     if( here.has_furn( examp ) ) {
         if( !u.cant_do_mounted() ) {
-            if( !here.has_flag( "FREE_TO_EXAMINE", examp ) &&
-                !warn_player_maybe_anger_local_faction( extra_alarming_action, true ) ) {
-                return; // player declined to mess with faction's stuff
-            }
             xfurn_t.examine( u, examp );
         }
     } else {
         if( xter_t.can_examine( examp ) && !u.is_mounted() ) {
-            if( !here.has_flag( "FREE_TO_EXAMINE", examp ) &&
-                !warn_player_maybe_anger_local_faction( extra_alarming_action, true ) ) {
-                return; // player declined to mess with faction's stuff
-            }
             xter_t.examine( u, examp );
         }
     }
@@ -5705,6 +5695,20 @@ void game::examine( const tripoint_bub_ms &examp, bool with_pickup )
             }
         }
     }
+}
+
+bool game::examine_ter_furn_faction_anger_check( const tripoint_bub_ms &examp,
+        std::optional<bool> alarming_action, std::optional<bool> public_goods )
+{
+    map &here = get_map();
+    bool is_alarming_action = alarming_action.value_or( here.has_flag( "FACTION_SECURITY", examp ) );
+    // this could be a default false parameter instead but I went with optional so this logic could be expanded in the future
+    bool is_public_goods = public_goods.value_or( false );
+    if( !here.has_flag( "FREE_TO_EXAMINE", examp ) &&
+        !warn_player_maybe_anger_local_faction( is_alarming_action, is_public_goods ) ) {
+        return false;
+    }
+    return true;
 }
 
 bool game::warn_player_maybe_anger_local_faction( bool really_bad_offense,
