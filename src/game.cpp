@@ -4371,24 +4371,27 @@ void game::use_computer( const tripoint_bub_ms &p )
         return;
     }
 
-    computer *used = here.computer_at( p );
+    if( examine_ter_furn_faction_anger_check( p ) ) {
+        computer *used = here.computer_at( p );
 
-    if( used == nullptr ) {
-        if( here.has_flag( ter_furn_flag::TFLAG_CONSOLE, p ) ) { //Console without map data
-            add_msg( m_bad, _( "The console doesn't display anything coherent." ) );
-        } else {
-            dbg( D_ERROR ) << "game:use_computer: Tried to use computer at (" <<
-                           p.x() << ", " << p.y() << ", " << p.z() << ") - none there";
-            debugmsg( "Tried to use computer at (%d, %d, %d) - none there", p.x(), p.y(), p.z() );
+        if( used == nullptr ) {
+            if( here.has_flag( ter_furn_flag::TFLAG_CONSOLE, p ) ) { //Console without map data
+                add_msg( m_bad, _( "The console doesn't display anything coherent." ) );
+            } else {
+                dbg( D_ERROR ) << "game:use_computer: Tried to use computer at (" <<
+                               p.x() << ", " << p.y() << ", " << p.z() << ") - none there";
+                debugmsg( "Tried to use computer at (%d, %d, %d) - none there", p.x(), p.y(), p.z() );
+            }
+            return;
         }
-        return;
-    }
-    if( used->eocs.empty() ) {
-        computer_session( *used ).use();
-    } else {
-        dialogue d( get_talker_for( get_avatar() ), get_talker_for( used ) );
-        for( const effect_on_condition_id &eoc : used->eocs ) {
-            eoc->activate( d );
+
+        if( used->eocs.empty() ) {
+            computer_session( *used ).use();
+        } else {
+            dialogue d( get_talker_for( get_avatar() ), get_talker_for( used ) );
+            for( const effect_on_condition_id &eoc : used->eocs ) {
+                eoc->activate( d );
+            }
         }
     }
 }
