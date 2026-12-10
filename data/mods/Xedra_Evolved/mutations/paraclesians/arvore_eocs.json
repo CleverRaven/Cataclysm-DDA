@@ -632,9 +632,9 @@
         "target_var": { "context_val": "loc" },
         "condition": {
           "or": [
-            { "map_terrain_id": "t_barkfloor_noroof" },
-            { "map_terrain_id": "t_open_air" },
-            { "map_terrain_with_flag": "GRAZABLE" }
+            { "map_terrain_id": "t_barkfloor_noroof", "loc": { "context_val": "loc" } },
+            { "map_terrain_id": "t_open_air", "loc": { "context_val": "loc" } },
+            { "map_terrain_with_flag": "GRAZABLE", "loc": { "context_val": "loc" } }
           ]
         },
         "allow_vertical": true,
