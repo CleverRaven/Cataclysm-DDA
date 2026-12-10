@@ -49,8 +49,6 @@ dbl_or_var get_dbl_or_var( const JsonObject &jo, std::string_view member, bool r
 duration_or_var get_duration_or_var( const JsonObject &jo, std::string_view member,
                                      bool required = true,
                                      time_duration default_val = 0_seconds );
-// DEPRECATED. use mandatory/optional, deserialize, or JsonValue::read
-var_info read_var_info( const JsonObject &jo );
 void write_var_value( var_type type, const std::string &name, dialogue *d,
                       const std::string &value );
 void write_var_value( var_type type, const std::string &name, dialogue *d,

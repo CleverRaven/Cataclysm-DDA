@@ -274,13 +274,6 @@ void var_info::_deserialize( JsonObject const &jo )
     }
 }
 
-var_info read_var_info( const JsonObject &jo )
-{
-    var_info temp;
-    temp._deserialize( jo );
-    return temp;
-}
-
 namespace
 {
 
@@ -1873,8 +1866,13 @@ conditional_t::func f_one_in_chance( const JsonObject &jo, std::string_view memb
 conditional_t::func f_line_of_sight( const JsonObject &jo, std::string_view member )
 {
     dbl_or_var range = get_dbl_or_var( jo, member );
-    var_info loc_var_1 = read_var_info( jo.get_object( "loc_1" ) );
-    var_info loc_var_2 = read_var_info( jo.get_object( "loc_2" ) );
+
+    var_info loc_var_1;
+    mandatory( jo, false, "loc_1", loc_var_1 );
+
+    var_info loc_var_2;
+    mandatory( jo, false, "loc_2", loc_var_2 );
+
     bool with_fields = true;
     if( jo.has_bool( "with_fields" ) ) {
         with_fields = jo.get_bool( "with_fields" );
@@ -1925,7 +1923,8 @@ conditional_t::func f_is_weather( const JsonObject &jo, std::string_view member 
 conditional_t::func f_map_ter_furn_with_flag( const JsonObject &jo, std::string_view member )
 {
     str_or_var furn_type = get_str_or_var( jo.get_member( member ), member, true );
-    var_info loc_var = read_var_info( jo.get_object( "loc" ) );
+    var_info loc_var;
+    mandatory( jo, false, "loc", loc_var );
     bool terrain = true;
     if( member == "map_terrain_with_flag" ) {
         terrain = true;
@@ -1945,7 +1944,8 @@ conditional_t::func f_map_ter_furn_with_flag( const JsonObject &jo, std::string_
 
 conditional_t::func f_map_is_passable( const JsonObject &jo, std::string_view member )
 {
-    var_info loc_var = read_var_info( jo.get_object( member ) );
+    var_info loc_var;
+    mandatory( jo, false, member, loc_var );
     return [loc_var]( const_dialogue const & d ) {
         map &here = get_map();
         const tripoint_bub_ms loc = here.get_bub( read_var_value( loc_var, d ).tripoint() );
@@ -1956,7 +1956,8 @@ conditional_t::func f_map_is_passable( const JsonObject &jo, std::string_view me
 conditional_t::func f_map_ter_furn_id( const JsonObject &jo, std::string_view member )
 {
     str_or_var furn_type = get_str_or_var( jo.get_member( member ), member, true );
-    var_info loc_var = read_var_info( jo.get_object( "loc" ) );
+    var_info loc_var;
+    mandatory( jo, false, "loc", loc_var );
 
     return [member, furn_type, loc_var]( const_dialogue const & d ) {
         map &here = get_map();
@@ -1977,7 +1978,8 @@ conditional_t::func f_map_ter_furn_id( const JsonObject &jo, std::string_view me
 
 conditional_t::func f_map_in_city( const JsonObject &jo, std::string_view member )
 {
-    var_info target = read_var_info( jo.get_member( member ) );
+    var_info target;
+    mandatory( jo, false, member, target );
     return [target]( const_dialogue const & d ) {
         tripoint_abs_omt target_pos = project_to<coords::omt>( read_var_value( target, d ).tripoint() );
 
@@ -1992,7 +1994,8 @@ conditional_t::func f_map_in_city( const JsonObject &jo, std::string_view member
 
 conditional_t::func f_map_is_outside( const JsonObject &jo, std::string_view member )
 {
-    var_info loc_var = read_var_info( jo.get_member( member ) );
+    var_info loc_var;
+    mandatory( jo, false, member, loc_var );
     return [loc_var]( const_dialogue const & d ) {
         map &here = get_map();
         tripoint_bub_ms loc = here.get_bub( read_var_value( loc_var, d ).tripoint() );
@@ -2332,7 +2335,8 @@ conditional_t::func f_has_move_mode( const JsonObject &jo, std::string_view memb
 conditional_t::func f_can_see_location( const JsonObject &jo, std::string_view member,
                                         bool is_npc )
 {
-    var_info target = read_var_info( jo.get_member( member ) );
+    var_info target;
+    mandatory( jo, false, member, target );
     return [is_npc, target]( const_dialogue const & d ) {
         tripoint_abs_ms const &target_pos = read_var_value( target, d ).tripoint();
         return d.const_actor( is_npc )->can_see_location( get_map().get_bub( target_pos ) );
