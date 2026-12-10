@@ -43,4 +43,10 @@
     <Type Name="translation">
         <DisplayString>{raw}</DisplayString>
     </Type>
+    <Type Name="int_id&lt;*&gt;">
+        <DisplayString>{id().str()}</DisplayString>
+    </Type>
+    <Type Name="string_id&lt;*&gt;">
+        <DisplayString>{str()}</DisplayString>
+    </Type>
 </AutoVisualizer>

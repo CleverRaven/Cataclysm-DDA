@@ -8,5 +8,25 @@
       { "item": "nl_chem_thrower_mag", "prob": 100, "charges": [ 1, 57 ] },
       { "item": "nl_chem_thrower_mag", "prob": 66, "charges": 57 }
     ]
+  },
+  {
+    "type": "item_group",
+    "subtype": "collection",
+    "id": "mon_bronze_fleshborg_1_2_drops",
+    "entries": [
+      { "item": "armor_thessalonian", "prob": 100, "damage": [ 0, 4 ] },
+      { "item": "leggings_thessalonian", "prob": 100, "damage": [ 0, 4 ] }
+    ]
+  },
+  {
+    "type": "item_group",
+    "subtype": "collection",
+    "id": "mon_nl_bronze_fleshborg_1_2_drops",
+    "entries": [
+      { "item": "armor_nl_bronze_chestplate", "prob": 100, "damage": [ 0, 4 ] },
+      { "item": "armor_nl_bronze_armguard", "prob": 100, "damage": [ 0, 4 ] },
+      { "item": "armor_nl_bronze_leg_guard", "prob": 100, "damage": [ 0, 4 ] },
+      { "item": "armor_nl_bronze_helmet", "prob": 100, "damage": [ 0, 4 ] }
+    ]
   }
 ]

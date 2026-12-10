@@ -6,7 +6,7 @@
     "container-item": "ifak_pouch",
     "items": [
       { "group": "medical_tape_roll_part" },
-      { "item": "tourniquet_upper" },
+      { "item": "tourniquet" },
       { "group": "quikclot_bag_plastic_5" },
       { "item": "bandages", "count": 9 },
       { "item": "medical_gauze", "count": 3 },
