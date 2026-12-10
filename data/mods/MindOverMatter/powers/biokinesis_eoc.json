@@ -8,20 +8,22 @@
       { "math": [ "_psion_strength = n_val('strength')" ] },
       {
         "math": [
-          "_base_distance = (81.50 / _target_kg_weight) * (_psion_strength / 8) * ( 1 + ( ( u_spell_level('biokin_hurling_punch') - 1 ) / 4 )"
+          "_base_distance = (81.50 / _target_kg_weight) * (_psion_strength / 8) * ( 1 + ( ( u_spell_level('biokin_hurling_punch') - 1 ) / 4 ) * psionic_power_modifiers()"
         ]
       },
       { "u_message": "Base throw distance is <context_val:base_distance>.", "type": "debug" },
       { "npc_location_variable": { "context_val": "player_position" } },
       {
-        "u_knockback": { "math": [ "_base_distance" ] },
-        "stun": 2,
-        "dam_mult": 1,
-        "direction_var": { "context_val": "player_position" }
-      },
-      {
         "if": { "math": [ "_base_distance > 0" ] },
-        "then": { "npc_message": "You hit <u_name> and sent them flying!", "type": "info" },
+        "then": [
+          { "npc_message": "You hit <u_name> and sent them flying!", "type": "info" },
+          {
+            "u_knockback": { "math": [ "_base_distance" ] },
+            "stun": 2,
+            "dam_mult": 1,
+            "direction_var": { "context_val": "player_position" }
+          }
+        ],
         "else": { "npc_message": "You strike <u_name> but they stand firm.", "type": "info" }
       }
     ]

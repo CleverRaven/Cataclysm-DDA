@@ -195,7 +195,7 @@
     "shape": "blast",
     "base_energy_cost": 2500,
     "final_energy_cost": 750,
-    "energy_increment": -85,
+    "energy_increment": -95,
     "base_casting_time": { "math": [ "u_speed() * 0.75" ] }
   },
   {

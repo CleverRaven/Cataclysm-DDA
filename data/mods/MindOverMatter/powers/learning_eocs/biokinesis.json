@@ -117,6 +117,43 @@
   },
   {
     "type": "effect_on_condition",
+    "id": "EOC_BIOKIN_LEARNING_HURLING_PUNCH",
+    "recurrence": [
+      { "math": [ "jmath_biokinesis_learning_eocs_modifiers(global_tier_one_power_learning_time_low)" ] },
+      { "math": [ "jmath_biokinesis_learning_eocs_modifiers(global_tier_one_power_learning_time_high)" ] }
+    ],
+    "condition": {
+      "and": [
+        { "u_has_trait": "BIOKINETIC" },
+        { "math": [ "u_vitamin('vitamin_psi_learning_counter') == 1" ] },
+        {
+          "or": [
+            { "test_eoc": "EOC_CONDITION_ODDS_OF_RANDOM_TIER_ONE_POWER_INSIGHT" },
+            {
+              "or": [
+                { "math": [ "u_spell_level('biokin_physical_enhance') >= 10" ] },
+                { "math": [ "u_spell_level('biokin_hammerhand') >= 5" ] }
+              ]
+            }
+          ]
+        },
+        { "test_eoc": "EOC_PSI_LEARNING_BANNED_EFFECTS" },
+        { "math": [ "u_spell_level('biokin_hurling_punch') <= 0" ] },
+        { "not": { "u_know_recipe": "practice_biokin_hurling_punch" } }
+      ]
+    },
+    "deactivate_condition": { "or": [ { "not": { "u_has_trait": "BIOKINETIC" } }, { "math": [ "u_spell_level('biokin_hurling_punch') >= 1" ] } ] },
+    "effect": [
+      { "math": [ "u_vitamin('vitamin_psi_learning_counter') = 0" ] },
+      { "u_learn_recipe": "practice_biokin_hurling_punch" },
+      {
+        "u_message": "Use of your powers has led to an insight.  You could concentrate and enhance the force of your unarmed attacks, sending a target flying, if you can figure out the technique.",
+        "popup": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
     "id": "EOC_BIOKIN_LEARNING_ARMOR_SKIN",
     "recurrence": [
       { "math": [ "jmath_biokinesis_learning_eocs_modifiers(global_tier_two_power_learning_time_low)" ] },
