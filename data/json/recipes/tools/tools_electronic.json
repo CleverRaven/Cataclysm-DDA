@@ -546,7 +546,11 @@
     "//": "30cm weld",
     "using": [ [ "welding_standard", 30 ] ],
     "qualities": [ { "id": "SAW_M", "level": 1 } ],
-    "proficiencies": [ { "proficiency": "prof_welding_basic" }, { "proficiency": "prof_metalworking", "required": true } ],
+    "proficiencies": [
+      { "proficiency": "prof_welding_basic" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_wiremaking", "required": true }
+    ],
     "components": [
       [ [ "motor_small", 1 ] ],
       [ [ "jerrycan", 1 ] ],
