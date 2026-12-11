@@ -1924,7 +1924,7 @@ static float bash_conversion( const damage_type_id &dt )
     } else if( dt == damage_stab ) {
         return 0.10f;
     } else if( dt == damage_cut ) {
-        return 0.5f;
+        return 0.05f;
     }
     return 0.0f;
 }
@@ -2002,10 +2002,15 @@ void outfit::absorb_damage( Character &guy, damage_unit &elem, bodypart_id bp,
             if( !destroy ) {
                 const float before = elem.amount;
                 destroy = absorb_through( elem );
-                // rigid armors don't transform some % of non-bash damage to bash damage - they just block it
-                if( bash_conversion_factor > 0.0f && before > elem.amount && !armor.is_rigid() ) {
-                    carried.amount += ( before - elem.amount ) *
-                                      bash_conversion_factor * elem.damage_multiplier * elem.unconditional_damage_mult;
+                // TODO: material-specific conversion factors.  For now, rigid armors transform half as much damage
+                if( bash_conversion_factor > 0.0f && before > elem.amount ) {
+                    if( armor.is_rigid() ) {
+                        carried.amount += ( before - elem.amount ) *
+                                          ( bash_conversion_factor / 2.0f ) * elem.damage_multiplier * elem.unconditional_damage_mult;
+                    } else {
+                        carried.amount += ( before - elem.amount ) *
+                                          bash_conversion_factor * elem.damage_multiplier * elem.unconditional_damage_mult;
+                    }
                 }
             }
         }
