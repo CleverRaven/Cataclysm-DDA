@@ -235,10 +235,7 @@
           },
           {
             "if": { "math": [ "_applied_seconds > 0" ] },
-            "then": [
-              { "math": [ "u_val('power') -= energy('15 kJ')" ] },
-              { "math": [ "_worked = 1" ] }
-            ]
+            "then": [ { "math": [ "u_val('power') -= energy('15 kJ')" ] }, { "math": [ "_worked = 1" ] } ]
           }
         ]
       },
