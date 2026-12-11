@@ -355,20 +355,24 @@ void map::smash_items( const tripoint_bub_ms &p, int power, const std::string &c
                 // Extremely funny implementation: Making a fake monster and splattering it.
                 monster mon( i->get_corpse_mon()->id );
                 // Remove the corpse first, to make sure we have space for the resulting gibs.
-                i = i_rem( p, i );
+                const std::size_t next = items.get_index_from_iterator( i );
+                i_rem( p, i );
                 mon.set_hp( mon.get_hp_max() * -2 );
                 mon.setpos( get_abs( p ) );
                 mdeath::splatter( this, mon );
+                i = items.get_iterator_from_index( next );
             } else if( i->is_salvageable() ) {
                 damaged_item_name = i->tname();
                 items_damaged++;
                 items_destroyed++;
                 item_location there( map_cursor( this, p ), &*i );
                 std::map<itype_id, int> salvage = salvage_actor::salvage_results( there, /*efficiency =*/ 0.1 );
-                i = i_rem( p, i ); // Remove item we just fake "cut up" and preserve our iterator
+                const std::size_t next = items.get_index_from_iterator( i );
+                i_rem( p, i ); // Remove item we just fake "cut up"
                 for( std::pair<const itype_id, int> pair : salvage ) {
                     add_item_or_charges( p, item( pair.first ), pair.second );
                 }
+                i = items.get_iterator_from_index( next );
             } else {
                 // Small chance: Eject item away from wheel
                 if( one_in( 5 ) ) {
