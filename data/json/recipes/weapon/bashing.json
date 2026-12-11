@@ -276,14 +276,14 @@
         "activity_level": "BRISK_EXERCISE",
         "tools": [ [ [ "swage", -1 ] ] ],
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_metalworking" }, { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_metalworking", "required": true }, { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Shaping and normalizing head",
         "time": "2 h 20 m",
         "activity_level": "MODERATE_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 }, { "id": "GRIND", "level": 2 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_toolsmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_toolsmithing" } ]
       },
       {
         "name": "Final shaping and filing",
@@ -328,14 +328,14 @@
         "activity_level": "BRISK_EXERCISE",
         "using": [ [ "hotcut_any", 1 ] ],
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_metalworking" }, { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_metalworking", "required": true }, { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Truing and normalizing studs",
         "time": "1 h",
         "activity_level": "MODERATE_EXERCISE",
         "qualities": [ { "id": "GRIND", "level": 2 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Final club shaping and filing",
@@ -375,7 +375,7 @@
         "time": "1 h 30 m",
         "activity_level": "MODERATE_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Cutting off excess and squaring the steel stock",
@@ -383,7 +383,7 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Punching and drifting eye",
@@ -396,21 +396,21 @@
         "time": "40 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Forming hammer head.  Hotcutting grooves in the head",
         "time": "1 h 50 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_toolsmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_toolsmithing" } ]
       },
       {
         "name": "Forge welding steel for top spike and langets",
         "time": "2 h",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Forming top spike socket and drawing out spike and langets.  Punching sockets",
@@ -418,14 +418,14 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "tools": [ [ [ "drift", -1 ] ], [ [ "hammer", -1 ] ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Shrink fitting head to spike socket and forge welding them together",
         "time": "30 m",
         "activity_level": "MODERATE_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       { "name": "Normalizing the fused head", "time": "40 m", "activity_level": "NO_EXERCISE" },
       {
@@ -433,7 +433,7 @@
         "time": "2 h 30 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "GRIND", "level": 2 }, { "id": "FILE", "level": 2 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Final grind and polish",
@@ -669,7 +669,7 @@
         "time": "2 h",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Hotcutting steel inserts",
@@ -728,7 +728,7 @@
         "time": "1 h 30 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Hotcutting and shaping steel teeth",
@@ -747,7 +747,7 @@
         "name": "Normalizing the steel teeth",
         "time": "1 h",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Final edge honing",
@@ -795,7 +795,7 @@
         "time": "1 h 40 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Hotcutting and shaping steel teeth",
@@ -814,7 +814,7 @@
         "name": "Annealing the steel teeth to prevent shattering",
         "time": "2 h",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Final shaping and edge honing",
@@ -863,7 +863,7 @@
         "time": "1 h 40 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Hotcutting and shaping steel teeth",
@@ -875,7 +875,7 @@
         "name": "Normalizing steel to prepare for hardening",
         "time": "1 h 30 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Rough grinding",
@@ -888,7 +888,7 @@
         "name": "Heating the steel teeth and edge quenching",
         "time": "2 h",
         "activity_level": "LIGHT_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_hardening" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_hardening" } ]
       },
       {
         "name": "Waiting for spine to cool slightly.  Softening edge slightly through residual heat and watching steel color",
@@ -900,7 +900,7 @@
         "name": "Quenching spine of teeth carefully",
         "time": "1 h",
         "activity_level": "LIGHT_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_hardening" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_hardening" } ]
       },
       {
         "name": "Final shaping and carefully honing hardened steel",
@@ -949,7 +949,7 @@
         "time": "1 h 40 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Hotcutting and shaping steel teeth",
@@ -961,7 +961,7 @@
         "name": "Normalizing steel to prepare for hardening",
         "time": "1 h 30 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Rough grinding",
@@ -974,7 +974,7 @@
         "name": "Heating the steel and thorough hardening",
         "time": "1 h 20 m",
         "activity_level": "LIGHT_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_hardening" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_hardening" } ]
       },
       {
         "name": "Tempering",
@@ -1073,7 +1073,7 @@
         "name": "Flattening and drawing out steel",
         "time": "1 h",
         "activity_level": "BRISK_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Hotcutting steel inserts",
@@ -1132,7 +1132,7 @@
         "time": "1 h 10 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Hotcutting and shaping steel teeth",
@@ -1151,7 +1151,7 @@
         "name": "Normalizing the steel teeth",
         "time": "50 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Final edge honing",
@@ -1199,7 +1199,7 @@
         "time": "1 h 10 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Hotcutting and shaping steel teeth",
@@ -1218,7 +1218,7 @@
         "name": "Annealing the steel teeth to prevent shattering",
         "time": "1 h 40 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Final shaping and edge honing",
@@ -1267,20 +1267,20 @@
         "time": "1 h 30 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Hotcutting and shaping steel teeth",
         "time": "50 m",
         "activity_level": "LIGHT_EXERCISE",
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Normalizing steel to prepare for hardening",
         "time": "30 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Rough grinding",
@@ -1293,7 +1293,7 @@
         "name": "Heating the steel teeth and edge quenching",
         "time": "2 h",
         "activity_level": "LIGHT_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_hardening" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_hardening" } ]
       },
       {
         "name": "Waiting for spine to cool slightly.  Watch edge for temper",
@@ -1305,7 +1305,7 @@
         "name": "Quenching spine of teeth carefully",
         "time": "1 h",
         "activity_level": "LIGHT_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_hardening" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_hardening" } ]
       },
       {
         "name": "Final shaping and carefully honing hardened steel",
@@ -1354,7 +1354,7 @@
         "time": "1 h 10 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Hotcutting and shaping steel teeth",
@@ -1366,7 +1366,7 @@
         "name": "Normalizing steel to prepare for hardening",
         "time": "30 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Rough grinding",
@@ -1379,7 +1379,7 @@
         "name": "Heating the steel and thorough hardening",
         "time": "1 h",
         "activity_level": "LIGHT_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_hardening" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_hardening" } ]
       },
       {
         "name": "Tempering",
@@ -1539,7 +1539,7 @@
     "skill_used": "fabrication",
     "skills_required": [ "bashing", 1 ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
+      { "proficiency": "prof_metalworking", "required": true },
       { "proficiency": "prof_blacksmithing" },
       { "proficiency": "prof_toolsmithing" }
     ],
@@ -1578,7 +1578,7 @@
     "skill_used": "fabrication",
     "skills_required": [ "bashing", 1 ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
+      { "proficiency": "prof_metalworking", "required": true },
       { "proficiency": "prof_redsmithing", "required": true },
       { "proficiency": "prof_redsmithing_adv" },
       { "proficiency": "prof_toolsmithing" }
@@ -1758,7 +1758,7 @@
         "time": "1 h",
         "activity_level": "MODERATE_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Cutting off excess and squaring the steel stock",
@@ -1766,7 +1766,7 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Punching and drifting the eye",
@@ -1780,21 +1780,21 @@
         "time": "1 h",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Forming the hammer face and chiseling grooves",
         "time": "45 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 }, { "id": "CHISEL", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_toolsmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_toolsmithing" } ]
       },
       {
         "name": "Rough grinding and shaping the spike and face",
         "time": "2 h 30 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "GRIND", "level": 2 }, { "id": "FILE", "level": 2 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Final grind and polish",
@@ -1826,7 +1826,7 @@
         "time": "1 h",
         "activity_level": "MODERATE_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Cutting off excess and squaring the steel stock",
@@ -1834,7 +1834,7 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Punching and drifting the eye",
@@ -1848,21 +1848,21 @@
         "time": "1 h 10 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Drawing out langets and forge welding them to the head",
         "time": "1 h",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Forming the hammer face and chiseling grooves",
         "time": "40 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 }, { "id": "CHISEL", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_toolsmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_toolsmithing" } ]
       },
       { "name": "Normalizing the hammer head", "time": "50 m", "activity_level": "NO_EXERCISE" },
       {
@@ -1870,7 +1870,7 @@
         "time": "2 h",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "GRIND", "level": 2 }, { "id": "FILE", "level": 2 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Final grind and polish",
@@ -1903,7 +1903,7 @@
         "time": "1 h",
         "activity_level": "MODERATE_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Cutting off excess and squaring the steel stock",
@@ -1911,7 +1911,7 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Punching and drifting the eye",
@@ -1925,21 +1925,21 @@
         "time": "1 h 20 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Drawing out langets and forge welding them to the head",
         "time": "1 h",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Forming the hammer face and chiseling grooves",
         "time": "40 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 }, { "id": "CHISEL", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_toolsmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_toolsmithing" } ]
       },
       { "name": "Normalizing the hammer head", "time": "40 m", "activity_level": "NO_EXERCISE" },
       {
@@ -1947,7 +1947,7 @@
         "time": "2 h 30 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "GRIND", "level": 2 }, { "id": "FILE", "level": 2 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Final grind and polish",
@@ -1981,7 +1981,7 @@
         "time": "1 h",
         "activity_level": "MODERATE_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Cutting off excess and squaring the steel stock",
@@ -1989,7 +1989,7 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Punching and drifting the eye",
@@ -2003,21 +2003,21 @@
         "time": "2 h",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Drawing out langets and forge welding them to the head",
         "time": "1 h 20 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Forming the hammer face and chiseling grooves",
         "time": "1 h 20 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 }, { "id": "CHISEL", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_toolsmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_toolsmithing" } ]
       },
       { "name": "Normalizing the hammer head", "time": "40 m", "activity_level": "NO_EXERCISE" },
       {
@@ -2025,13 +2025,13 @@
         "time": "2 h 20 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "GRIND", "level": 2 }, { "id": "FILE", "level": 2 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Another normalizing cycle before hardening",
         "time": "20 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_hardening" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_hardening" } ]
       },
       {
         "name": "Carefully heating and quenching the hammer head face, and the beak's edge",
@@ -2050,7 +2050,7 @@
         "time": "1 h 40 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "FILE", "level": 2 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Fitting and wedging the head to the handle.  Attaching langets",
@@ -2078,7 +2078,7 @@
         "time": "1 h",
         "activity_level": "MODERATE_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Cutting off excess and squaring the steel stock",
@@ -2086,7 +2086,7 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Carefully punching and drifting the eye",
@@ -2100,21 +2100,21 @@
         "time": "1 h 50 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Drawing out langets and forge welding them to the head",
         "time": "1 h 40 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Forming the hammer face and chiseling grooves.  Chiseling your touchmark on the hammer",
         "time": "1 h 50 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 }, { "id": "CHISEL", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_toolsmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_toolsmithing" } ]
       },
       { "name": "Normalizing the hammer head", "time": "40 m", "activity_level": "NO_EXERCISE" },
       {
@@ -2122,7 +2122,7 @@
         "time": "2 h 30 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "GRIND", "level": 2 }, { "id": "FILE", "level": 2 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Heating and thorough-hardening of the hammer head",
@@ -2135,7 +2135,7 @@
         "time": "30 m",
         "activity_level": "MODERATE_EXERCISE",
         "qualities": [ { "id": "GRIND", "level": 2 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Tempering",
@@ -2189,8 +2189,8 @@
     "book_learn": [ [ "textbook_weapwest", 2 ], [ "recipe_melee", 2 ], [ "textbook_weparabic", 2 ], [ "textbook_armschina", 2 ] ],
     "using": [ [ "blacksmithing_standard", 12 ], [ "lc_steel_standard", 3 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_carving", "skill_penalty": 0 },
       { "proficiency": "prof_leatherworking_basic", "skill_penalty": 0 }
     ],
@@ -2210,8 +2210,8 @@
     "book_learn": [ [ "textbook_weapwest", 3 ], [ "recipe_melee", 3 ], [ "textbook_weparabic", 3 ], [ "textbook_armschina", 3 ] ],
     "using": [ [ "blacksmithing_standard", 12 ], [ "mc_steel_standard", 3 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_carving", "skill_penalty": 0 },
       { "proficiency": "prof_leatherworking_basic", "skill_penalty": 0 }
     ],
@@ -2231,8 +2231,8 @@
     "book_learn": [ [ "textbook_weapwest", 3 ], [ "recipe_melee", 3 ], [ "textbook_weparabic", 3 ], [ "textbook_armschina", 3 ] ],
     "using": [ [ "blacksmithing_standard", 12 ], [ "hc_steel_standard", 3 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_carving", "skill_penalty": 0 },
       { "proficiency": "prof_leatherworking_basic", "skill_penalty": 0 }
     ],
@@ -2258,28 +2258,28 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Forging and shaping symmetrical flanges",
         "time": "3 h",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Cutting slots in flanges",
         "time": "1 h 20 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "SAW_M", "level": 2 } ],
-        "proficiencies": [ { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Sliding flanges in handle divots and forge welding them together",
         "time": "1 h",
         "activity_level": "BRISK_EXERCISE",
         "tools": [ [ [ "hammer", -1 ] ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       { "name": "Normalizing mace", "time": "40 m", "activity_level": "NO_EXERCISE" },
       {
@@ -2287,7 +2287,7 @@
         "time": "3 h",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "GRIND", "level": 2 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Carefully differentially hardening all flanges.  Hardening handle.",
@@ -2300,7 +2300,7 @@
         "time": "1 h 30 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "FILE", "level": 2 } ],
-        "proficiencies": [ { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Wrapping grip with leather",
@@ -2330,28 +2330,28 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Forging and shaping symmetrical flanges",
         "time": "3 h 10 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Cutting slots in flanges",
         "time": "1 h 20 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "SAW_M", "level": 2 } ],
-        "proficiencies": [ { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Sliding flanges in handle divots and forge welding them together",
         "time": "1 h",
         "activity_level": "BRISK_EXERCISE",
         "tools": [ [ [ "hammer", -1 ] ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       { "name": "Normalizing mace", "time": "40 m", "activity_level": "NO_EXERCISE" },
       {
@@ -2359,7 +2359,7 @@
         "time": "3 h",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "GRIND", "level": 2 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Thorough hardening of the mace",
@@ -2372,7 +2372,7 @@
         "time": "30 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "GRIND", "level": 2 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Tempering",
@@ -2386,7 +2386,7 @@
         "time": "1 h 10 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "FILE", "level": 2 } ],
-        "proficiencies": [ { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Wrapping grip with leather",
@@ -2502,7 +2502,7 @@
     "book_learn": [ [ "bronze_book", 2 ], [ "bronze_mag", 2 ] ],
     "autolearn": true,
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
+      { "proficiency": "prof_metalworking", "required": true },
       { "proficiency": "prof_redsmithing" },
       { "proficiency": "prof_carving", "skill_penalty": 0 }
     ],
@@ -2523,8 +2523,8 @@
     "book_learn": [ [ "textbook_weapwest", 5 ] ],
     "using": [ [ "blacksmithing_standard", 16 ], [ "steel_standard", 4 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_toolsmithing" },
       { "proficiency": "prof_carving", "skill_penalty": 0 },
       { "proficiency": "prof_leatherworking_basic", "skill_penalty": 0 }
@@ -2627,7 +2627,7 @@
     "book_learn": [ [ "textbook_weapwest", 1 ], [ "recipe_melee", 2 ] ],
     "using": [ [ "blacksmithing_standard", 3 ], [ "lc_steel_standard", 3 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
+      { "proficiency": "prof_metalworking", "required": true },
       { "proficiency": "prof_blacksmithing" },
       { "proficiency": "prof_toolsmithing" }
     ],
@@ -2646,7 +2646,7 @@
     "book_learn": [ [ "textbook_weapwest", 2 ], [ "recipe_melee", 3 ] ],
     "using": [ [ "blacksmithing_standard", 3 ], [ "mc_steel_standard", 3 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
+      { "proficiency": "prof_metalworking", "required": true },
       { "proficiency": "prof_blacksmithing" },
       { "proficiency": "prof_toolsmithing" }
     ],
@@ -2665,7 +2665,7 @@
     "book_learn": [ [ "textbook_weapwest", 2 ], [ "recipe_melee", 3 ] ],
     "using": [ [ "blacksmithing_standard", 4 ], [ "hc_steel_standard", 1 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
+      { "proficiency": "prof_metalworking", "required": true },
       { "proficiency": "prof_blacksmithing" },
       { "proficiency": "prof_toolsmithing" }
     ],
@@ -2690,13 +2690,13 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Normalizing the steel rings",
         "time": "30 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Heating and quenching the caps and rings to harden them against impacts",
@@ -2708,7 +2708,7 @@
         "name": "Grinding and filing the bands to remove scale and shape them",
         "time": "1 h",
         "activity_level": "BRISK_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Lining bands with strong glue.  Wedging bands into wood.  Cold driving them in place",
@@ -2737,13 +2737,13 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Normalizing the steel rings",
         "time": "40 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Heating and thorough quenching of the rings",
@@ -2756,7 +2756,7 @@
         "time": "30 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "GRIND", "level": 2 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Tempering",
@@ -2769,13 +2769,13 @@
         "name": "Grinding and filing the bands to remove scale and shape",
         "time": "1 h",
         "activity_level": "BRISK_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Carefully chiseling bands to fit perfectly in the staff.  Chiseling intricate motifs on each band",
         "time": "1 h",
         "activity_level": "MODERATE_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ],
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ],
         "quality": { "id": "CHISEL", "level": 3 }
       },
       {
@@ -2813,8 +2813,8 @@
     "autolearn": true,
     "using": [ [ "blacksmithing_standard", 4 ], [ "steel_standard", 1 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_articulation" }
     ]
   },
@@ -2843,8 +2843,8 @@
     "time": "8 h",
     "autolearn": true,
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_toolsmithing" }
     ],
     "using": [ [ "blacksmithing_standard", 12 ], [ "steel_standard", 4 ] ],

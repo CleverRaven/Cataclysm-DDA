@@ -10,8 +10,8 @@
     "time": "360 m",
     "book_learn": [ [ "textbook_weapwest", 6 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 8 ], [ "lc_steel_standard", 2 ] ],
@@ -35,20 +35,20 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Forging the knucklebow and guard assembly",
         "time": "1 h 10 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Normalizing the blade",
         "time": "40 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Rough grinding the bevels and fullers",
@@ -69,7 +69,7 @@
         "time": "40 m",
         "activity_level": "LIGHT_EXERCISE",
         "tools": [ [ [ "hammer", -1 ] ] ],
-        "proficiencies": [ { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_metalworking", "required": true } ]
       }
     ]
   },
@@ -103,20 +103,20 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Forging the guard from remaining steel",
         "time": "1 h 50 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Normalizing the blade",
         "time": "40 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Rough grinding and establishing the edge geometry.  Truing",
@@ -143,7 +143,7 @@
         "time": "1 h",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "GRIND", "level": 2 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_hardening" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_hardening" } ]
       },
       {
         "name": "Final sanding and polishing",
@@ -180,20 +180,20 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Forging intricate guard from remaining steel",
         "time": "2 h",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Normalizing the blade",
         "time": "40 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Rough grinding and establishing the edge geometry",
@@ -250,7 +250,7 @@
     "time": "3 h",
     "book_learn": [ [ "bronze_book", 4 ], [ "bronze_mag", 5 ], [ "textbook_armschina", 5 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
+      { "proficiency": "prof_metalworking", "required": true },
       { "proficiency": "prof_redsmithing" },
       { "proficiency": "prof_redsmithing_adv" }
     ],
@@ -292,7 +292,7 @@
     "time": "3 h",
     "book_learn": [ [ "bronze_book", 4 ], [ "bronze_mag", 5 ], [ "textbook_weapwest", 4 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
+      { "proficiency": "prof_metalworking", "required": true },
       { "proficiency": "prof_redsmithing" },
       { "proficiency": "prof_redsmithing_adv" }
     ],
@@ -322,7 +322,7 @@
     "time": "3 h",
     "book_learn": [ [ "bronze_book", 4 ], [ "bronze_mag", 5 ], [ "textbook_weapwest", 5 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
+      { "proficiency": "prof_metalworking", "required": true },
       { "proficiency": "prof_redsmithing", "required": true },
       { "proficiency": "prof_redsmithing_adv" },
       { "proficiency": "prof_bladesmith", "required": true }
@@ -353,8 +353,8 @@
     "time": "3 h",
     "book_learn": [ [ "bronze_book", 6 ], [ "bronze_mag", 6 ], [ "textbook_weapwest", 6 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith", "required": true }
     ],
     "using": [ [ "blacksmithing_standard", 12 ], [ "lc_steel_standard", 3 ] ],
@@ -372,8 +372,8 @@
     "time": "4 h",
     "book_learn": [ [ "bronze_book", 7 ], [ "bronze_mag", 7 ], [ "textbook_weapwest", 7 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith", "required": true }
     ],
     "using": [ [ "blacksmithing_standard", 16 ], [ "mc_steel_standard", 4 ] ],
@@ -392,8 +392,8 @@
     "time": "4 h",
     "book_learn": [ [ "bronze_book", 7 ], [ "bronze_mag", 7 ], [ "textbook_weapwest", 7 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith", "required": true }
     ],
     "using": [ [ "blacksmithing_standard", 16 ], [ "hc_steel_standard", 4 ] ],
@@ -412,8 +412,8 @@
     "time": "16 h",
     "book_learn": [ [ "bronze_book", 8 ], [ "bronze_mag", 8 ], [ "textbook_weapwest", 8 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith", "required": true },
       { "proficiency": "prof_hardening" }
     ],
@@ -433,8 +433,8 @@
     "time": "21 h",
     "book_learn": [ [ "bronze_book", 9 ], [ "bronze_mag", 9 ], [ "textbook_weapwest", 9 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith", "required": true },
       { "proficiency": "prof_tempering" }
     ],
@@ -455,7 +455,7 @@
     "book_learn": [ [ "bronze_book", 4 ], [ "bronze_mag", 5 ] ],
     "autolearn": true,
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
+      { "proficiency": "prof_metalworking", "required": true },
       { "proficiency": "prof_redsmithing" },
       { "proficiency": "prof_redsmithing_adv" }
     ],
@@ -485,8 +485,8 @@
     "time": "6 h",
     "book_learn": [ [ "textbook_weapwest", 6 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_carving", "skill_penalty": 0 }
     ],
@@ -557,8 +557,8 @@
     "time": "7 h 40 m",
     "autolearn": true,
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_carving", "skill_penalty": 0 }
     ],
@@ -593,8 +593,8 @@
     "time": "6 h",
     "book_learn": [ [ "manual_knives", 7 ], [ "textbook_weapeast", 6 ], [ "textbook_weparabic", 6 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_carving", "skill_penalty": 0 },
       { "proficiency": "prof_bladesmith" }
     ],
@@ -620,20 +620,20 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Forging the belly and hammering in the bevels",
         "time": "1 h",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Normalizing the blade to relieve forging stress",
         "time": "30 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Rough grinding the bevels to establish the heavy chopping geometry",
@@ -647,7 +647,7 @@
         "time": "20 m",
         "activity_level": "MODERATE_EXERCISE",
         "qualities": [ { "id": "GRIND", "level": 2 } ],
-        "proficiencies": [ { "proficiency": "prof_metalworking" } ]
+        "proficiencies": [ { "proficiency": "prof_metalworking", "required": true } ]
       },
       {
         "name": "Final sharpening, sanding, and polishing",
@@ -696,20 +696,20 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Forging an exaggerated forward belly to counteract thermal shock bending",
         "time": "1 h 30 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Normalizing the blade",
         "time": "40 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Rough grinding and filing the notch",
@@ -735,7 +735,7 @@
         "name": "Waiting for spine to air cool slightly before quenching",
         "time": "20 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Final sharpening, sanding, and polishing",
@@ -772,20 +772,20 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Forging an exaggerated forward belly to counteract thermal shock bending",
         "time": "1 h",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Normalizing the blade",
         "time": "40 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Rough grinding and filing the notch",
@@ -810,7 +810,7 @@
         "time": "20 m",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "GRIND", "level": 2 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Tempering",
@@ -846,8 +846,8 @@
     "time": "9 h",
     "book_learn": [ [ "textbook_weapeast", 6 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_carving", "time_multiplier": 1.5, "skill_penalty": 0 }
     ],
@@ -907,8 +907,8 @@
     "time": "6 h 40 m",
     "book_learn": [ [ "textbook_weapwest", 6 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_carving", "time_multiplier": 1.2, "learning_time_multiplier": 0.2, "skill_penalty": 0 }
     ],
@@ -928,8 +928,8 @@
     "time": "5 h 40 m",
     "book_learn": [ [ "textbook_weapwest", 5 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 12 ], [ "lc_steel_standard", 3 ] ],
@@ -947,8 +947,8 @@
     "time": "6 h 40 m",
     "book_learn": [ [ "textbook_weapwest", 6 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 12 ], [ "mc_steel_standard", 3 ] ],
@@ -967,8 +967,8 @@
     "time": "6 h 40 m",
     "book_learn": [ [ "textbook_weapwest", 6 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 12 ], [ "hc_steel_standard", 3 ] ],
@@ -1013,8 +1013,8 @@
     "time": "7 h",
     "book_learn": [ [ "textbook_weapwest", 6 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 12 ], [ "lc_steel_standard", 3 ] ],
@@ -1032,8 +1032,8 @@
     "time": "8 h",
     "book_learn": [ [ "textbook_weapwest", 7 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_leatherworking_basic", "skill_penalty": 0.15 }
     ],
@@ -1053,8 +1053,8 @@
     "time": "8 h",
     "book_learn": [ [ "textbook_weapwest", 7 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_leatherworking_basic", "skill_penalty": 0.15 }
     ],
@@ -1099,8 +1099,8 @@
     "time": "6 h",
     "book_learn": [ [ "textbook_weapwest", 6 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 12 ], [ "lc_steel_standard", 3 ] ],
@@ -1118,8 +1118,8 @@
     "time": "7 h",
     "book_learn": [ [ "textbook_weapwest", 7 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 12 ], [ "mc_steel_standard", 3 ] ],
@@ -1138,8 +1138,8 @@
     "time": "7 h",
     "book_learn": [ [ "textbook_weapwest", 7 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 12 ], [ "hc_steel_standard", 3 ] ],
@@ -1165,7 +1165,7 @@
         "activity_level": "MODERATE_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Drawing out steel, forging the blade blank, and drawing out the hidden tang.  Using remaining steel to forge simple pommel",
@@ -1173,13 +1173,13 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Normalizing the blade",
         "time": "40 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Rough grinding and filing the fuller",
@@ -1192,7 +1192,7 @@
         "name": "Heating the entire blade evenly to critical temperature",
         "time": "30 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Differentially hardening by edge-quenching in water.  Pulling the blade from the water while the thick spine still retains heat.",
@@ -1235,7 +1235,7 @@
         "activity_level": "MODERATE_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Drawing out steel, forging the blade blank, and drawing out the hidden threaded tang.  Using remaining steel to forge pommel",
@@ -1243,13 +1243,13 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Normalizing the blade",
         "time": "40 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Rough grinding and filing the fuller",
@@ -1262,7 +1262,7 @@
         "name": "Heating the entire blade to critical temperature",
         "time": "30 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Thorough hardening",
@@ -1385,7 +1385,7 @@
     "time": "5 h",
     "autolearn": true,
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
+      { "proficiency": "prof_metalworking", "required": true },
       { "proficiency": "prof_blacksmithing" },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_carving", "time_multiplier": 1.2, "learning_time_multiplier": 0.2, "skill_penalty": 0 }
@@ -1406,7 +1406,7 @@
     "time": "7 h",
     "autolearn": true,
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
+      { "proficiency": "prof_metalworking", "required": true },
       { "proficiency": "prof_blacksmithing" },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_carving", "time_multiplier": 1.2, "learning_time_multiplier": 0.2, "skill_penalty": 0 }
@@ -1427,8 +1427,8 @@
     "time": "8 h",
     "book_learn": [ [ "textbook_weapwest", 8 ], [ "recipe_melee", 7 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_carving", "time_multiplier": 1.2, "learning_time_multiplier": 0.2, "skill_penalty": 0 }
     ],
@@ -1448,8 +1448,8 @@
     "time": "7 h",
     "book_learn": [ [ "textbook_weapwest", 7 ], [ "recipe_melee", 6 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_carving", "time_multiplier": 1.2, "learning_time_multiplier": 0.2, "skill_penalty": 0 }
     ],
@@ -1469,8 +1469,8 @@
     "time": "8 h",
     "book_learn": [ [ "textbook_weapwest", 8 ], [ "recipe_melee", 7 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_carving", "time_multiplier": 1.2, "learning_time_multiplier": 0.2, "skill_penalty": 0 }
     ],
@@ -1490,8 +1490,8 @@
     "time": "8 h",
     "book_learn": [ [ "textbook_weapwest", 8 ], [ "recipe_melee", 7 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_carving", "time_multiplier": 1.2, "learning_time_multiplier": 0.2, "skill_penalty": 0 }
     ],
@@ -1511,8 +1511,8 @@
     "time": "20 h",
     "book_learn": [ [ "textbook_weapwest", 9 ], [ "recipe_melee", 8 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_carving", "time_multiplier": 1.2, "learning_time_multiplier": 0.2, "skill_penalty": 0 },
       { "proficiency": "prof_hardening" }
@@ -1533,8 +1533,8 @@
     "time": "24 h",
     "book_learn": [ [ "textbook_weapwest", 10 ], [ "recipe_melee", 8 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_carving", "time_multiplier": 1.2, "learning_time_multiplier": 0.2, "skill_penalty": 0 },
       { "proficiency": "prof_tempering" }
@@ -1555,8 +1555,8 @@
     "time": "7 h",
     "book_learn": [ [ "textbook_armschina", 8 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 12 ], [ "lc_steel_standard", 3 ] ],
@@ -1574,8 +1574,8 @@
     "time": "8 h",
     "book_learn": [ [ "textbook_armschina", 7 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 12 ], [ "mc_steel_standard", 3 ] ],
@@ -1594,8 +1594,8 @@
     "time": "8 h",
     "book_learn": [ [ "textbook_armschina", 7 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 16 ], [ "hc_steel_standard", 4 ] ],
@@ -1614,8 +1614,8 @@
     "time": "20 h",
     "book_learn": [ [ "textbook_armschina", 8 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_hardening" }
     ],
@@ -1635,8 +1635,8 @@
     "time": "1 d",
     "book_learn": [ [ "textbook_armschina", 9 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_tempering" }
     ],
@@ -1656,8 +1656,8 @@
     "time": "6 h",
     "book_learn": [ [ "textbook_weparabic", 6 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 12 ], [ "lc_steel_standard", 3 ] ],
@@ -1723,8 +1723,8 @@
     "time": "7 h 10 m",
     "book_learn": [ [ "textbook_weapwest", 6 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 12 ], [ "lc_steel_standard", 3 ] ],
@@ -1742,8 +1742,8 @@
     "time": "8 h 10 m",
     "book_learn": [ [ "textbook_weapwest", 7 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 12 ], [ "mc_steel_standard", 3 ] ],
@@ -1762,8 +1762,8 @@
     "time": "8 h 10 m",
     "book_learn": [ [ "textbook_weapwest", 7 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 12 ], [ "hc_steel_standard", 3 ] ],
@@ -1808,8 +1808,8 @@
     "time": "6 h",
     "book_learn": [ [ "textbook_weapwest", 6 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 12 ], [ "lc_steel_standard", 3 ] ],
@@ -1827,8 +1827,8 @@
     "time": "7 h",
     "book_learn": [ [ "textbook_weapwest", 7 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 16 ], [ "mc_steel_standard", 4 ] ],
@@ -1847,8 +1847,8 @@
     "time": "7 h",
     "book_learn": [ [ "textbook_weapwest", 7 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 16 ], [ "hc_steel_standard", 4 ] ],
@@ -1873,7 +1873,7 @@
         "activity_level": "MODERATE_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Drawing out steel, forging the blade blank, and drawing out the hidden threaded tang.  Using remaining steel to forge pommel",
@@ -1881,13 +1881,13 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Normalizing the blade",
         "time": "40 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Rough grinding and filing the fuller",
@@ -1930,7 +1930,7 @@
         "activity_level": "MODERATE_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Drawing out steel, forging the blade blank, and drawing out the hidden threaded tang.  Using remaining steel to forge pommel",
@@ -1938,13 +1938,13 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Normalizing the blade",
         "time": "40 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Rough grinding and filing the fuller",
@@ -1957,7 +1957,7 @@
         "name": "Heating the entire blade to critical temperature",
         "time": "30 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Thorough hardening",
@@ -2000,8 +2000,8 @@
     "time": "4 h",
     "book_learn": [ [ "textbook_weapwest", 4 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 12 ], [ "lc_steel_standard", 3 ] ],
@@ -2019,8 +2019,8 @@
     "time": "5 h",
     "book_learn": [ [ "textbook_weapwest", 5 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 12 ], [ "mc_steel_standard", 3 ] ],
@@ -2039,8 +2039,8 @@
     "time": "5 h",
     "book_learn": [ [ "textbook_weapwest", 5 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 12 ], [ "hc_steel_standard", 3 ] ],
@@ -2059,8 +2059,8 @@
     "time": "17 h",
     "book_learn": [ [ "textbook_weapwest", 6 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_hardening" }
     ],
@@ -2080,8 +2080,8 @@
     "time": "21 h",
     "book_learn": [ [ "textbook_weapwest", 7 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_tempering" }
     ],
@@ -2101,8 +2101,8 @@
     "time": "6 h",
     "book_learn": [ [ "textbook_weapwest", 5 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 16 ], [ "lc_steel_standard", 4 ] ],
@@ -2120,8 +2120,8 @@
     "time": "7 h",
     "book_learn": [ [ "textbook_weapwest", 6 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 16 ], [ "mc_steel_standard", 4 ] ],
@@ -2140,8 +2140,8 @@
     "time": "7 h",
     "book_learn": [ [ "textbook_weapwest", 6 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 16 ], [ "hc_steel_standard", 4 ] ],
@@ -2160,8 +2160,8 @@
     "time": "19 h",
     "book_learn": [ [ "textbook_weapwest", 7 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_hardening" }
     ],
@@ -2181,8 +2181,8 @@
     "time": "23 h",
     "book_learn": [ [ "textbook_weapwest", 8 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_tempering" }
     ],
@@ -2202,8 +2202,8 @@
     "time": "7 h",
     "book_learn": [ [ "textbook_weapwest", 7 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 16 ], [ "lc_steel_standard", 4 ] ],
@@ -2221,8 +2221,8 @@
     "time": "8 h",
     "book_learn": [ [ "textbook_weapwest", 8 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 16 ], [ "mc_steel_standard", 4 ] ],
@@ -2241,8 +2241,8 @@
     "time": "8 h",
     "book_learn": [ [ "textbook_weapwest", 8 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 16 ], [ "hc_steel_standard", 4 ] ],
@@ -2261,8 +2261,8 @@
     "time": "20 h",
     "book_learn": [ [ "textbook_weapwest", 9 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_hardening" }
     ],
@@ -2282,8 +2282,8 @@
     "time": "1 d",
     "book_learn": [ [ "textbook_weapwest", 10 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_tempering" }
     ],
@@ -2303,8 +2303,8 @@
     "time": "6 h",
     "book_learn": [ [ "textbook_weapeast", 6 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 8 ], [ "lc_steel_standard", 2 ] ],
@@ -2322,8 +2322,8 @@
     "time": "7 h",
     "book_learn": [ [ "textbook_weapeast", 7 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 8 ], [ "mc_steel_standard", 2 ] ],
@@ -2342,8 +2342,8 @@
     "time": "7 h",
     "book_learn": [ [ "textbook_weapeast", 7 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 16 ], [ "hc_steel_standard", 4 ] ],
@@ -2369,13 +2369,13 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Normalizing blade",
         "time": "40 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Truing the profile and rough grinding the bevels",
@@ -2437,13 +2437,13 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Normalizing blade",
         "time": "40 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Truing the profile and rough grinding the bevels",
@@ -2492,8 +2492,8 @@
     "time": "7 h",
     "book_learn": [ [ "textbook_weapeast", 7 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 8 ], [ "lc_steel_standard", 2 ] ],
@@ -2511,8 +2511,8 @@
     "time": "8 h",
     "book_learn": [ [ "textbook_weapeast", 8 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 8 ], [ "mc_steel_standard", 2 ] ],
@@ -2531,8 +2531,8 @@
     "time": "8 h",
     "book_learn": [ [ "textbook_weapeast", 8 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 8 ], [ "hc_steel_standard", 2 ] ],
@@ -2563,13 +2563,13 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Normalizing blade",
         "time": "40 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Truing the profile and rough grinding the bevels",
@@ -2631,13 +2631,13 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Normalizing blade",
         "time": "40 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Truing the profile and rough grinding the bevels",
@@ -2686,8 +2686,8 @@
     "time": "8 h 40 m",
     "book_learn": [ [ "textbook_weapeast", 7 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 20 ], [ "lc_steel_standard", 5 ] ],
@@ -2705,8 +2705,8 @@
     "time": "9 h 40 m",
     "book_learn": [ [ "textbook_weapeast", 8 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 20 ], [ "mc_steel_standard", 5 ] ],
@@ -2725,8 +2725,8 @@
     "time": "9 h 40 m",
     "book_learn": [ [ "textbook_weapeast", 8 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 20 ], [ "hc_steel_standard", 5 ] ],
@@ -2745,8 +2745,8 @@
     "time": "21 h 40 m",
     "book_learn": [ [ "textbook_weapeast", 9 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_hardening" }
     ],
@@ -2772,13 +2772,13 @@
         "time": "6 h",
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Normalizing the steel",
         "time": "1 h",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Rough grinding",
@@ -2828,8 +2828,8 @@
     "book_learn": [ [ "textbook_weapeast", 9 ], [ "recipe_melee", 4 ] ],
     "using": [ [ "blacksmithing_standard", 3 ], [ "steel_chunk_any", 3 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "qualities": [ { "id": "GRIND", "level": 2 } ],
@@ -2847,8 +2847,8 @@
     "book_learn": [ [ "textbook_weapeast", 6 ] ],
     "using": [ [ "blacksmithing_standard", 3 ], [ "steel_chunk_any", 3 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "qualities": [ { "id": "GRIND", "level": 2 } ],
@@ -2872,13 +2872,13 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Normalizing",
         "time": "40 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Rough grinding the bevels and filing the socket",
@@ -2920,13 +2920,13 @@
         "activity_level": "BRISK_EXERCISE",
         "qualities": [ { "id": "HAMMER", "level": 3 } ],
         "using": [ [ "hotcut_any", 1 ] ],
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" }, { "proficiency": "prof_bladesmith" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true }, { "proficiency": "prof_bladesmith" } ]
       },
       {
         "name": "Normalizing",
         "time": "40 m",
         "activity_level": "NO_EXERCISE",
-        "proficiencies": [ { "proficiency": "prof_blacksmithing" } ]
+        "proficiencies": [ { "proficiency": "prof_blacksmithing", "required": true } ]
       },
       {
         "name": "Rough grinding the bevels and filing the socket",
@@ -2962,8 +2962,8 @@
     "time": "9 h",
     "book_learn": [ [ "textbook_weapwest", 6 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_carving", "time_multiplier": 1.5, "skill_penalty": 0 }
     ],
@@ -2983,8 +2983,8 @@
     "time": "6 h 40 m",
     "book_learn": [ [ "textbook_weapeast", 6 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_carving", "time_multiplier": 1.5, "skill_penalty": 0 }
     ],
@@ -3006,8 +3006,8 @@
     "book_learn": [ [ "textbook_weapeast", 6 ] ],
     "using": [ [ "blacksmithing_standard", 5 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_carving", "time_multiplier": 1.5, "skill_penalty": 0 }
     ],
@@ -3083,8 +3083,8 @@
     "time": "6 h",
     "book_learn": [ [ "textbook_weparabic", 6 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 12 ], [ "lc_steel_standard", 3 ] ],
@@ -3102,8 +3102,8 @@
     "time": "7 h",
     "book_learn": [ [ "textbook_weparabic", 7 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 16 ], [ "mc_steel_standard", 4 ] ],
@@ -3122,8 +3122,8 @@
     "time": "7 h",
     "book_learn": [ [ "textbook_weparabic", 7 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 16 ], [ "hc_steel_standard", 4 ] ],
@@ -3142,8 +3142,8 @@
     "time": "19 h",
     "book_learn": [ [ "textbook_weparabic", 8 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_hardening" }
     ],
@@ -3163,8 +3163,8 @@
     "time": "23 h",
     "book_learn": [ [ "textbook_weparabic", 9 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_tempering" }
     ],
@@ -3184,8 +3184,8 @@
     "time": "8 h 40 m",
     "book_learn": [ [ "textbook_weparabic", 7 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 20 ], [ "lc_steel_standard", 5 ] ],
@@ -3203,8 +3203,8 @@
     "time": "9 h 40 m",
     "book_learn": [ [ "textbook_weparabic", 8 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 20 ], [ "mc_steel_standard", 5 ] ],
@@ -3223,8 +3223,8 @@
     "time": "9 h 40 m",
     "book_learn": [ [ "textbook_weparabic", 8 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" }
     ],
     "using": [ [ "blacksmithing_standard", 20 ], [ "hc_steel_standard", 5 ] ],
@@ -3243,8 +3243,8 @@
     "time": "21 h 40 m",
     "book_learn": [ [ "textbook_weparabic", 9 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_hardening" }
     ],
@@ -3264,8 +3264,8 @@
     "time": "1d 1 h 40 m",
     "book_learn": [ [ "textbook_weparabic", 10 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
-      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing", "required": true },
       { "proficiency": "prof_bladesmith" },
       { "proficiency": "prof_tempering" }
     ],
