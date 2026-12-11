@@ -118,6 +118,7 @@ jobs:
           - name: Windows Tiles x64 MSVC
             artifact: windows-with-graphics-x64
             arch: x64
+            triplet: x64-windows-static
             os: windows-2022
             ext: zip
             content: application/zip
@@ -126,7 +127,26 @@ jobs:
           - name: Windows Tiles Sounds x64 MSVC
             artifact: windows-with-graphics-and-sounds-x64
             arch: x64
+            triplet: x64-windows-static
             os: windows-2022
+            ext: zip
+            content: application/zip
+            tiles: 1
+            sound: 1
+          - name: Windows Tiles ARM64 MSVC
+            artifact: windows-with-graphics-arm64
+            arch: ARM64
+            triplet: arm64-windows-static
+            os: windows-11-arm
+            ext: zip
+            content: application/zip
+            tiles: 1
+            sound: 0
+          - name: Windows Tiles Sounds ARM64 MSVC
+            artifact: windows-with-graphics-and-sounds-arm64
+            arch: ARM64
+            triplet: arm64-windows-static
+            os: windows-11-arm
             ext: zip
             content: application/zip
             tiles: 1
@@ -266,7 +286,7 @@ jobs:
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: msvc-full-features/vcpkg_installed
-          key: vcpkg-installed-sdl3-${{ hashFiles('msvc-full-features/vcpkg.json', '.github/vcpkg_triplets/x64-windows-static.cmake') }}-f6672d8e480ccdecddfad3fd1b838ba369ffe6cd
+          key: vcpkg-installed-sdl3-${{ hashFiles('msvc-full-features/vcpkg.json', format('.github/vcpkg_triplets/{0}.cmake', matrix.triplet)) }}-f6672d8e480ccdecddfad3fd1b838ba369ffe6cd
       - name: Install dependencies (Linux, curses)
         if: runner.os == 'Linux' && matrix.android == 'none' && !matrix.wasm && matrix.tiles != 1
         run: |
