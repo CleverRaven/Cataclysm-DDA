@@ -319,6 +319,7 @@ struct dialogue: public const_dialogue {
 
         // FIXME: Use real null IDs not std::optional juggling :(
         std::optional<character_portrait_id> portrait_or_nullopt() const;
+        ascii_art_id ascii_portrait_id() const;
         // Display name for the NPC in conversation history. Uses
         // remote_name from dialogue_window when set (intercom etc.),
         // falls back to NPC display name, empty if not a conversation.
