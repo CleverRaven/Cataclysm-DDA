@@ -161,6 +161,9 @@ static const crafting_category_id crafting_category_CC_FOOD( "CC_FOOD" );
 static const damage_type_id damage_bash( "bash" );
 static const damage_type_id damage_cut( "cut" );
 
+static const effect_on_condition_id effect_on_condition_EOC_jet_injector_use(
+    "EOC_jet_injector_use" );
+
 static const efftype_id effect_adrenaline( "adrenaline" );
 static const efftype_id effect_antibiotic( "antibiotic" );
 static const efftype_id effect_antibiotic_visible( "antibiotic_visible" );
@@ -247,8 +250,6 @@ static const efftype_id effect_visuals( "visuals" );
 static const efftype_id effect_weak_antibiotic( "weak_antibiotic" );
 static const efftype_id effect_weak_antibiotic_visible( "weak_antibiotic_visible" );
 static const efftype_id effect_webbed( "webbed" );
-static const effect_on_condition_id effect_on_condition_EOC_jet_injector_use(
-    "EOC_jet_injector_use" );
 static const efftype_id effect_weed_high( "weed_high" );
 
 static const flag_id json_flag_NO_MANUAL_ACTIVATION( "NO_MANUAL_ACTIVATION" );
