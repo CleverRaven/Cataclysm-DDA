@@ -237,7 +237,6 @@
             "if": { "math": [ "_applied_seconds > 0" ] },
             "then": [
               { "math": [ "u_val('power') -= energy('15 kJ')" ] },
-              { "math": [ "u_calories('dont_affect_weariness': true) -= 10" ] },
               { "math": [ "_worked = 1" ] }
             ]
           }
