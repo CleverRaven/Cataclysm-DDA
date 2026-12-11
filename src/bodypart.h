@@ -510,7 +510,7 @@ class bodypart
 
         void add_or_worsen_wound( wound_type_id wd, const Character *who, dealt_damage_instance &ddi );
         void add_or_worsen_wound( const wound &wd, const Character *who, dealt_damage_instance &ddi );
-
+        int get_wound_hp_damage() const;
         void add_wound( const wound &wd );
         void add_wound( wound_type_id wd, const Character &who, float damage );
         void add_wound( wound_type_id wd, const Character &who, dealt_damage_instance &ddi );

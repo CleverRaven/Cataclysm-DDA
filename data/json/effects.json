@@ -6057,5 +6057,48 @@
       "pain_amount": [ 2, 5 ],
       "pain_chance": [ 5 ]
     }
+  },
+  {
+    "type": "effect_type",
+    "id": "ra21e_healing",
+    "name": [ "RA21E active" ],
+    "desc": [ "The cellular repair compounds are actively healing your wounds." ],
+    "rating": "good",
+    "max_duration": "120 minutes"
+  },
+  {
+    "type": "effect_type",
+    "id": "ra21e_overdose",
+    "name": [ "RA21E overdose", "Severe RA21E overdose" ],
+    "desc": [
+      "Severe cardiovascular strain and feverish tremors are sapping your strength.",
+      "Your whole body is screaming in pain from the chemical overload!"
+    ],
+    "rating": "bad",
+    "show_intensity": true,
+    "max_intensity": 2,
+    "int_decay_step": -1,
+    "int_decay_tick": 14400,
+    "base_mods": {
+      "speed_mod": [ -10 ],
+      "str_mod": [ -2 ],
+      "dex_mod": [ -1 ],
+      "stamina_min": [ -50 ],
+      "stamina_chance": [ 30 ],
+      "pain_min": [ 1 ],
+      "pain_chance": [ 60 ],
+      "pain_max_val": [ 15 ],
+      "stim_min": [ 1 ],
+      "stim_tick": [ 300 ]
+    },
+    "scaling_mods": {
+      "speed_mod": [ -10 ],
+      "str_mod": [ -1 ],
+      "dex_mod": [ -2 ],
+      "stamina_min": [ -100 ],
+      "pain_min": [ 2 ],
+      "pain_max_val": [ 30 ],
+      "stim_tick": [ -150 ]
+    }
   }
 ]

@@ -160,5 +160,64 @@
     "apply_message": "",
     "remove_message": "",
     "enchantments": [ { "values": [ { "value": "STAMINA_REGEN_MOD", "multiply": -0.5 }, { "value": "SLEEPINESS", "multiply": 1 } ] } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_jet_injector_use",
+    "effect": [
+      { "u_message": "You inject yourself with the jet injector." },
+      { "u_add_effect": "jetinjector", "duration": "15 minutes", "intensity": 2 },
+      { "u_add_effect": "ra21e_healing", "duration": "60 minutes" },
+      { "math": [ "u_val('pkill') += 20" ] },
+      { "math": [ "u_val('stim') += 10" ] },
+      { "math": [ "u_ra21e_doses_24h += 1" ] },
+      { "run_eocs": "EOC_ra21e_dose_decay", "time_in_future": "24 hours" },
+      {
+        "if": { "math": [ "u_ra21e_doses_24h == 2" ] },
+        "then": {
+          "u_message": "Your heart skips a few beats, and there's a metallic taste in your mouth. You've hit the safe daily limit for RA21E.",
+          "type": "info"
+        }
+      },
+      {
+        "if": { "math": [ "u_ra21e_doses_24h == 3" ] },
+        "then": [
+          { "u_message": "Your heart is beating alarmingly fast!!", "type": "warning" },
+          { "u_add_effect": "ra21e_overdose", "duration": "4 hours", "intensity": 1 },
+          { "u_add_effect": "nausea", "duration": "30 minutes" }
+        ]
+      },
+      {
+        "if": { "math": [ "u_ra21e_doses_24h >= 4" ] },
+        "then": [
+          { "u_message": "Your chest seizes in agony the second the injector fires!", "type": "bad" },
+          { "u_add_effect": "ra21e_overdose", "duration": "8 hours", "intensity": 2 },
+          { "u_add_effect": "nausea", "duration": "1 hour" },
+          { "u_add_effect": "shakes", "duration": "1 hour" },
+          { "u_add_effect": "downed", "duration": "5 seconds" },
+          { "math": [ "u_val('stamina') -= 3500" ] },
+          { "math": [ "u_val('pain') += 20" ] }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_ra21e_healing_tick",
+    "recurrence": "1 minute",
+    "condition": { "u_has_effect": "ra21e_healing" },
+    "effect": [
+      {
+        "u_mod_wounds": "40 minutes",
+        "whitelist_timer_flags": [ "NATURAL_HEALING" ],
+        "blacklist_bp_flags": [ "BIONIC_LIMB" ],
+        "excluded_wound_flags": [ "BONE_WOUND" ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_ra21e_dose_decay",
+    "effect": [ { "math": [ "u_ra21e_doses_24h = max(0, u_ra21e_doses_24h - 1)" ] } ]
   }
 ]
