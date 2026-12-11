@@ -404,6 +404,7 @@
         [ "EOC_NETHER_EFFECT_CHECK_ATTENUATION", 8 ],
         [ "EOC_NETHER_EFFECT_CHECK_BREATHING", 5 ],
         [ "EOC_NETHER_EFFECT_CHECK_FORCE_WAVE", 5 ],
+        [ "EOC_NETHER_EFFECT_CHECK_ELECTROKINETIC_EMP_WAVE", 4 ],
         [ "EOC_NETHER_EFFECT_CHECK_TELEPORT_MISJUMP", 4 ],
         [ "EOC_NETHER_EFFECT_CHECK_TELEPORT_ABYSS", 3 ],
         [ "EOC_NETHER_EFFECT_CHECK_PHOTOKIN_EMP", 3 ],
@@ -1270,6 +1271,36 @@
         "then": [
           { "u_message": "A soundless explosion hurls you off your feet.", "type": "bad" },
           { "u_cast_spell": { "id": "nether_attunement_everyone_downed", "hit_self": true } }
+        ]
+      }
+    ],
+    "false_effect": [ { "run_eocs": "EOC_PSIONICS_NETHER_ATTUNEMENT_CONSEQUENCES" } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NETHER_EFFECT_CHECK_ELECTROKINETIC_EMP_WAVE",
+    "//": "Base is 3% chance from 125 attunement to 160 attunement, then scaling up 0.15% per attunement up to 9.75% chance at 205 attunement, then scaling up 0.45% chance per attunement up to 30% chance at max, plus 1/10th the Difficulty squared.",
+    "condition": {
+      "and": [
+        { "compare_string": [ "ELECTROKINETIC", { "context_val": "school" } ] },
+        { "math": [ "u_vitamin('vitamin_psionic_drain') >= 125" ] }
+      ]
+    },
+    "effect": [
+      {
+        "if": {
+          "x_in_y_chance": {
+            "x": {
+              "math": [
+                "( clamp( ( (u_vitamin('vitamin_psionic_drain') * 1.5) - 160), 0, 67.5) + clamp( ( (u_vitamin('vitamin_psionic_drain') - 205) * 4.5 ), 0, 300) + (nether_attune_difficulty_scaler(u_latest_channeled_power_difficulty)) + 30) + nether_attune_torrential_channeling_influence()"
+              ]
+            },
+            "y": 1000
+          }
+        },
+        "then": [
+          { "u_message": "Lightning briefly crackles on the gorund around you!", "type": "bad" },
+          { "u_cast_spell": { "id": "nether_attunement_electrokinetic_faults_and_cyborgs", "hit_self": true } }
         ]
       }
     ],
