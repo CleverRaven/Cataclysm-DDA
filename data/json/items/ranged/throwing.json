@@ -109,7 +109,7 @@
     "material": [ "steel", "wood" ],
     "volume": "3058 ml",
     "weight": "635 g",
-    "longest_side": "40 cm",
+    "longest_side": "41 cm",
     "//": "https://www.amazon.com/WICING-16-2-inch-Tomahawks-Recreation-Competition/dp/B09ZQSVX8G",
     "to_hit": { "grip": "weapon", "length": "short", "surface": "line", "balance": "uneven" },
     "weapon_category": [ "HAND_AXES" ],
