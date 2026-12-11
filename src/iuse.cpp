@@ -47,6 +47,7 @@
 #include "cursesdef.h"
 #include "damage.h"
 #include "debug.h"
+#include "dialogue.h"
 #include "effect.h" // for weed_msg
 #include "effect_on_condition.h"
 #include "enums.h"
@@ -246,10 +247,9 @@ static const efftype_id effect_visuals( "visuals" );
 static const efftype_id effect_weak_antibiotic( "weak_antibiotic" );
 static const efftype_id effect_weak_antibiotic_visible( "weak_antibiotic_visible" );
 static const efftype_id effect_webbed( "webbed" );
-static const efftype_id effect_weed_high( "weed_high" );
-
 static const effect_on_condition_id effect_on_condition_EOC_jet_injector_use(
     "EOC_jet_injector_use" );
+static const efftype_id effect_weed_high( "weed_high" );
 
 static const flag_id json_flag_NO_MANUAL_ACTIVATION( "NO_MANUAL_ACTIVATION" );
 

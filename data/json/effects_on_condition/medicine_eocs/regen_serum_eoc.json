@@ -175,7 +175,7 @@
       {
         "if": { "math": [ "u_ra21e_doses_24h == 2" ] },
         "then": {
-          "u_message": "Your heart skips a few beats, and there's a metallic taste in your mouth. You've hit the safe daily limit for RA21E.",
+          "u_message": "Your heart skips a few beats, and there's a metallic taste in your mouth.  You've hit the safe daily limit for RA21E.",
           "type": "info"
         }
       },
