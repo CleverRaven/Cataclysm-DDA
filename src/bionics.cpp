@@ -5,7 +5,6 @@
 #include <cmath>
 #include <cstdint>
 #include <cstdlib>
-#include <forward_list>
 #include <functional>
 #include <iterator>
 #include <list>
@@ -36,7 +35,6 @@
 #include "dialogue.h"
 #include "dialogue_helpers.h"
 #include "dispersion.h"
-#include "effect.h"
 #include "effect_on_condition.h"
 #include "effect_source.h"
 #include "enums.h"
