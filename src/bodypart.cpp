@@ -1131,10 +1131,10 @@ void bodypart::add_or_worsen_wound( const wound_type_id wd, const Character *who
 int bodypart::get_wound_hp_damage() const
 {
     float total = 0.f;
-    for (const wound& wd : wounds) {
+    for( const wound &wd : wounds ) {
         total += wd.get_hp_damage();
     }
-    return static_cast<int>(std::lround(total));
+    return static_cast<int>( std::lround( total ) );
 }
 
 void bodypart::add_or_worsen_wound( const wound &wd, const Character *who,
@@ -1316,12 +1316,12 @@ float bodypart::advance_wounds( const Character &who, const float dt_seconds,
         add_wound( new_wound );
     }
 
-    if (restore_hp && total_used > 0.f && get_hp_cur() > 0) {
+    if( restore_hp && total_used > 0.f && get_hp_cur() > 0 ) {
         const int dmg_after = get_wound_hp_damage();
         const int unlocked = dmg_before - dmg_after;
         const int cap = get_hp_max() - dmg_after;
-        if (unlocked > 0 && get_hp_cur() < cap) {
-            set_hp_cur(std::min(cap, get_hp_cur() + unlocked));
+        if( unlocked > 0 && get_hp_cur() < cap ) {
+            set_hp_cur( std::min( cap, get_hp_cur() + unlocked ) );
         }
     }
     return total_used;

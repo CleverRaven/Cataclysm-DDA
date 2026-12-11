@@ -1195,8 +1195,8 @@ void Character::regen( int rate_multiplier )
         int healing_apply = roll_remainder( rate_multiplier * heal_rate );
         if( healing_apply > 0 ) {
             for( const bodypart_id &healed_part : get_all_body_parts() ) {
-                const int hp_max = get_part_hp_max(healed_part) -
-                    get_part(healed_part)->get_wound_hp_damage();
+                const int hp_max = get_part_hp_max( healed_part ) -
+                                   get_part( healed_part )->get_wound_hp_damage();
                 int part_healing = std::min( healing_apply, hp_max - get_part_hp_cur( healed_part ) );;
                 if( part_healing > 0 ) {
                     mod_part_healed_total( healed_part, part_healing );
@@ -1219,7 +1219,7 @@ void Character::regen( int rate_multiplier )
     for( const bodypart_id &bp : get_all_body_parts( get_body_part_flags::only_main ) ) {
         float healing = healing_rate_medicine( rest, bp ) * to_turns<int>( 5_minutes );
 
-        const int hp_max = get_part_hp_max(bp) - get_part(bp)->get_wound_hp_damage();
+        const int hp_max = get_part_hp_max( bp ) - get_part( bp )->get_wound_hp_damage();
         int healing_apply = static_cast<int>( std::min( roll_remainder( healing ),
                                               hp_max - get_part_hp_cur( bp ) ) );
         mod_part_healed_total( bp, healing_apply );

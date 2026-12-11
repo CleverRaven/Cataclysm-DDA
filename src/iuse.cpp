@@ -249,7 +249,7 @@ static const efftype_id effect_webbed( "webbed" );
 static const efftype_id effect_weed_high( "weed_high" );
 
 static const effect_on_condition_id effect_on_condition_EOC_jet_injector_use(
-    "EOC_jet_injector_use");
+    "EOC_jet_injector_use" );
 
 static const flag_id json_flag_NO_MANUAL_ACTIVATION( "NO_MANUAL_ACTIVATION" );
 
@@ -4859,19 +4859,19 @@ std::optional<int> iuse::adrenaline_injector( Character *p, item_location &it,
 
 std::optional<int> iuse::jet_injector( Character *p, item_location &it, const tripoint_bub_ms & )
 {
-    if(!it->ammo_sufficient(p)) {
-        p->add_msg_if_player(m_info, _("The jet injector is empty."));
+    if( !it->ammo_sufficient( p ) ) {
+        p->add_msg_if_player( m_info, _( "The jet injector is empty." ) );
         return std::nullopt;
     }
 
-    if (!it->activation_success()) {
-        p->add_msg_if_player(m_bad, _("You try to inject yourself with the %s, but nothing happens."),
-            it->tname());
+    if( !it->activation_success() ) {
+        p->add_msg_if_player( m_bad, _( "You try to inject yourself with the %s, but nothing happens." ),
+                              it->tname() );
         return std::nullopt;
     }
 
-    dialogue d(get_talker_for(*p), get_talker_for(it));
-    effect_on_condition_EOC_jet_injector_use->activate(d);
+    dialogue d( get_talker_for( *p ), get_talker_for( it ) );
+    effect_on_condition_EOC_jet_injector_use->activate( d );
     return 1;
 }
 

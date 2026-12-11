@@ -224,12 +224,7 @@
       },
       {
         "//": "2. Bionic wounds, No calorie drain but high energy drain",
-        "if": {
-          "and": [
-            { "math": [ "_worked == 0" ] },
-            { "math": [ "u_val('power') >= energy('20 kJ')" ] }
-          ]
-        },
+        "if": { "and": [ { "math": [ "_worked == 0" ] }, { "math": [ "u_val('power') >= energy('20 kJ')" ] } ] },
         "then": [
           {
             "u_mod_wounds": "10 minutes",
