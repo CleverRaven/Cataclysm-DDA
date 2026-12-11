@@ -43,5 +43,137 @@
         "|": [ [ "f_null", 200 ], [ "f_boulder_small", 6 ], "f_boulder_medium", "f_boulder_large" ]
       }
     }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "mx_gozu_hell_wanderer_corpse",
+    "object": {
+      "rows": [
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "            1           ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "flags": [ "ALLOW_TERRAIN_UNDER_OTHER_DATA" ],
+      "nested": { "1": { "chunks": [ "corpse_gozu_hell_wanderer" ] } }
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "corpse_gozu_hell_wanderer",
+    "object": {
+      "mapgensize": [ 1, 1 ],
+      "place_items": [
+        {
+          "item": {
+            "subtype": "collection",
+            "entries": [
+              { "item": "bone_human", "count": [ 10, 30 ] },
+              { "group": "gozu_hell_map_extra_corpse_skulls", "prob": 100 },
+              { "group": "gozu_hell_map_extra_corpse_gear", "prob": 100 }
+            ]
+          },
+          "x": 0,
+          "y": 0,
+          "chance": 100
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "mx_gozu_hell_floating_sand",
+    "object": {
+      "rows": [
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                  .     ",
+        "               sssss    ",
+        "         .    s .ss.    ",
+        "            ssssss ssss.",
+        "          sss       ss  ",
+        "    .   .s           sss",
+        "   ss   s              s",
+        " ss  ss s             s ",
+        "ss    sss              s",
+        " ss  ss s             s ",
+        "   ss   s              s",
+        "    .   .s           sss",
+        "          ss        ss  ",
+        "            ssssss ssss.",
+        "         .     s .ss.   ",
+        "                sssss   ",
+        "                  .     ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "flags": [ "ALLOW_TERRAIN_UNDER_OTHER_DATA" ],
+      "terrain": { ".": "t_sand", "s": "t_sand_fractal_ground" },
+      "fields": {
+        "s": { "field": "fd_gozu_hell_floating_sand", "intensity": 2 },
+        ".": { "field": "fd_gozu_hell_floating_sand", "intensity": 2 }
+      }
+    }
+  },
+  {
+    "//": "Currently, including this mapgen above the floating sand extra causes a silent crash.",
+    "type": "mapgen",
+    "nested_mapgen_id": "mx_gozu_hell_floating_sand_z1",
+    "object": {
+      "mapgensize": [ 24, 24 ],
+      "rows": [
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "               sssss    ",
+        "              s  ss     ",
+        "            ssssss ssss ",
+        "          sss       ss  ",
+        "         s           sss",
+        "   ss   s              s",
+        " ss  ss s             s ",
+        "ss    sss              s",
+        " ss  ss s             s ",
+        "   ss   s              s",
+        "         s           sss",
+        "          ss        ss  ",
+        "            ssssss ssss ",
+        "               s  ss    ",
+        "                sssss   ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "flags": [ "ALLOW_TERRAIN_UNDER_OTHER_DATA" ],
+      "terrain": { " ": "t_open_air", "s": "t_open_air" },
+      "fields": { "s": { "field": "fd_gozu_hell_floating_sand", "intensity": 2 } },
+      "place_nested": [ { "chunks": [ "mx_gozu_hell_floating_sand_z1" ], "x": 0, "y": 0, "z": 2 } ]
+    }
   }
 ]

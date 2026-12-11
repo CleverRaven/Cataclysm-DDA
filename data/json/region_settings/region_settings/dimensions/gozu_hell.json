@@ -105,6 +105,6 @@
     "type": "map_extra_collection",
     "id": "default_gozu_hell_map_extras",
     "chance": 25,
-    "extras": [ [ "mx_bare_rock", 1 ] ]
+    "extras": [ [ "mx_bare_rock", 10 ], [ "mx_gozu_hell_floating_sand", 5 ], [ "mx_gozu_hell_wanderer_corpse", 1 ] ]
   }
 ]

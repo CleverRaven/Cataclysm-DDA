@@ -45,5 +45,28 @@
     "color": "dark_gray",
     "min_max_zlevel": [ 0, 0 ],
     "flags": [ "GOZU_HELL" ]
+  },
+  {
+    "id": "mx_gozu_hell_wanderer_corpse",
+    "type": "map_extra",
+    "name": { "str": "corpse" },
+    "description": "A dead wanderer.",
+    "generator": { "generator_method": "update_mapgen", "generator_id": "mx_gozu_hell_wanderer_corpse" },
+    "sym": "@",
+    "color": "dark_gray",
+    "min_max_zlevel": [ 0, 0 ],
+    "flags": [ "GOZU_HELL" ]
+  },
+  {
+    "id": "mx_gozu_hell_floating_sand",
+    "type": "map_extra",
+    "name": { "str": "floating sand" },
+    "description": "Patterns of sand float in the air here.",
+    "generator": { "generator_method": "update_mapgen", "generator_id": "mx_gozu_hell_floating_sand" },
+    "sym": "@",
+    "color": "dark_gray",
+    "min_max_zlevel": [ 0, 0 ],
+    "autonote_visibility": "details",
+    "flags": [ "GOZU_HELL" ]
   }
 ]

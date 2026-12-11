@@ -1,0 +1,96 @@
+[
+  {
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "id": "gozu_hell_broken_blaster_rifle",
+    "name": { "str": "futuristic rifle" },
+    "description": "What was once, before time and the elements took their toll, some kind of high-tech ranged weapon.  There are a series of cracked displays facing the wielder and no place you can see that would accept a magazine or ammo of any kind, despite a familiar-looking grip and stock.  The barrel is long but fat, as big as a grown man's forearm, and ends in a flat black plate with several reddish discolorations on it.  Whatever battles this was once used in, it'll only serve you now as a club.",
+    "weight": "2950 g",
+    "volume": "3 L",
+    "longest_side": "900 mm",
+    "price": "850000 USD",
+    "price_postapoc": "2 USD",
+    "material": [ "steel", "plastic" ],
+    "symbol": "(",
+    "color": "yellow",
+    "looks_like": "laser_rifle",
+    "weapon_category": [ "MACES" ],
+    "to_hit": { "grip": "solid", "length": "short", "surface": "any", "balance": "uneven" },
+    "melee_damage": { "bash": 12 }
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "id": "gozu_hell_futuristic_insigna",
+    "name": { "str": "insignia" },
+    "description": "Some kind of rank insignia or identifying badge, badly damaged by sand and time.",
+    "weight": "4 g",
+    "volume": "10 ml",
+    "price": "5 USD",
+    "price_postapoc": "10 cent",
+    "material": [ "steel" ],
+    "symbol": "[",
+    "color": "light_gray",
+    "material_thickness": 2,
+    "flags": [ "ALLOWS_NATURAL_ATTACKS", "BELTED", "OVERSIZE", "WATER_FRIENDLY" ],
+    "copy-from": "badge_abstract",
+    "max_worn": 2147483647,
+    "variant_type": "generic",
+    "variants": [
+      {
+        "id": "gozu_hell_futuristic_insigna_chevrons",
+        "description": "This one has three triangles that touch in the middle, with a wreathe of leaves around them.",
+        "append": true,
+        "weight": 10
+      },
+      {
+        "id": "gozu_hell_futuristic_insigna_supercontinent",
+        "description": "This one is blue, with a planet surrounded by olive branches that looks very familiar until you realize that the planet has a single supercontinent.",
+        "append": true,
+        "weight": 5
+      },
+      {
+        "id": "gozu_hell_futuristic_insigna_stars",
+        "description": "This one has a field of stars, in no obvious pattern.",
+        "append": true,
+        "weight": 5
+      },
+      {
+        "id": "gozu_hell_futuristic_insigna_vampire",
+        "description": "This one has a pair of fangs dripping blood.",
+        "append": true,
+        "weight": 5
+      },
+      {
+        "id": "gozu_hell_futuristic_insigna_language_unknown",
+        "description": "This one has letters in a language you've never seen before.",
+        "append": true,
+        "weight": 25
+      },
+      {
+        "id": "gozu_hell_futuristic_insigna_language_unknown_arabic",
+        "description": "This one has letters that look vaguely Arabic, but much more blocky.",
+        "append": true,
+        "weight": 10
+      },
+      {
+        "id": "gozu_hell_futuristic_insigna_language_unknown_wingdings",
+        "description": "This one has letters that remind you of Wingdings.",
+        "append": true,
+        "weight": 5
+      },
+      {
+        "id": "gozu_hell_futuristic_insigna_language_unknown_dots",
+        "description": "This one has a series of dots on it, almost like Braille.",
+        "append": true,
+        "weight": 10
+      },
+      {
+        "id": "gozu_hell_futuristic_insigna_flag",
+        "description": "This one has a flag of some kind, though it's no flag you've ever seen.",
+        "append": true,
+        "weight": 30
+      }
+    ]
+  }
+]
