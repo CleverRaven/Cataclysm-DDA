@@ -4371,24 +4371,27 @@ void game::use_computer( const tripoint_bub_ms &p )
         return;
     }
 
-    computer *used = here.computer_at( p );
+    if( examine_ter_furn_faction_anger_check( p ) ) {
+        computer *used = here.computer_at( p );
 
-    if( used == nullptr ) {
-        if( here.has_flag( ter_furn_flag::TFLAG_CONSOLE, p ) ) { //Console without map data
-            add_msg( m_bad, _( "The console doesn't display anything coherent." ) );
-        } else {
-            dbg( D_ERROR ) << "game:use_computer: Tried to use computer at (" <<
-                           p.x() << ", " << p.y() << ", " << p.z() << ") - none there";
-            debugmsg( "Tried to use computer at (%d, %d, %d) - none there", p.x(), p.y(), p.z() );
+        if( used == nullptr ) {
+            if( here.has_flag( ter_furn_flag::TFLAG_CONSOLE, p ) ) { //Console without map data
+                add_msg( m_bad, _( "The console doesn't display anything coherent." ) );
+            } else {
+                dbg( D_ERROR ) << "game:use_computer: Tried to use computer at (" <<
+                               p.x() << ", " << p.y() << ", " << p.z() << ") - none there";
+                debugmsg( "Tried to use computer at (%d, %d, %d) - none there", p.x(), p.y(), p.z() );
+            }
+            return;
         }
-        return;
-    }
-    if( used->eocs.empty() ) {
-        computer_session( *used ).use();
-    } else {
-        dialogue d( get_talker_for( get_avatar() ), get_talker_for( used ) );
-        for( const effect_on_condition_id &eoc : used->eocs ) {
-            eoc->activate( d );
+
+        if( used->eocs.empty() ) {
+            computer_session( *used ).use();
+        } else {
+            dialogue d( get_talker_for( get_avatar() ), get_talker_for( used ) );
+            for( const effect_on_condition_id &eoc : used->eocs ) {
+                eoc->activate( d );
+            }
         }
     }
 }
@@ -5636,22 +5639,12 @@ void game::examine( const tripoint_bub_ms &examp, bool with_pickup )
 
     const tripoint_bub_ms player_pos = u.pos_bub();
 
-    // Normally examining terrain or furniture is a "minor" offense, but some might be flagged differently.
-    const bool extra_alarming_action = here.has_flag( "FACTION_SECURITY", examp );
     if( here.has_furn( examp ) ) {
         if( !u.cant_do_mounted() ) {
-            if( !here.has_flag( "FREE_TO_EXAMINE", examp ) &&
-                !warn_player_maybe_anger_local_faction( extra_alarming_action, true ) ) {
-                return; // player declined to mess with faction's stuff
-            }
             xfurn_t.examine( u, examp );
         }
     } else {
         if( xter_t.can_examine( examp ) && !u.is_mounted() ) {
-            if( !here.has_flag( "FREE_TO_EXAMINE", examp ) &&
-                !warn_player_maybe_anger_local_faction( extra_alarming_action, true ) ) {
-                return; // player declined to mess with faction's stuff
-            }
             xter_t.examine( u, examp );
         }
     }
@@ -5705,6 +5698,20 @@ void game::examine( const tripoint_bub_ms &examp, bool with_pickup )
             }
         }
     }
+}
+
+bool game::examine_ter_furn_faction_anger_check( const tripoint_bub_ms &examp,
+        std::optional<bool> alarming_action, std::optional<bool> public_goods )
+{
+    map &here = get_map();
+    bool is_alarming_action = alarming_action.value_or( here.has_flag( "FACTION_SECURITY", examp ) );
+    // this could be a default false parameter instead but I went with optional so this logic could be expanded in the future
+    bool is_public_goods = public_goods.value_or( false );
+    if( !here.has_flag( "FREE_TO_EXAMINE", examp ) &&
+        !warn_player_maybe_anger_local_faction( is_alarming_action, is_public_goods ) ) {
+        return false;
+    }
+    return true;
 }
 
 bool game::warn_player_maybe_anger_local_faction( bool really_bad_offense,
