@@ -1475,14 +1475,13 @@
     "id": "f_aut_gas_console",
     "name": "automated gas console",
     "looks_like": "f_console",
-    "description": "An automated gas flow control console.",
+    "description": "An automated gas flow control console.  Inoperable due to loss of power.",
     "symbol": "9",
     "color": "blue",
     "move_cost_mod": -1,
     "coverage": 40,
     "required_str": -1,
-    "flags": [ "SEALED", "ALARMED", "BLOCKSDOOR" ],
-    "examine_action": "pay_gas",
+    "flags": [ "SEALED", "BLOCKSDOOR" ],
     "bash": { "str_min": 7, "str_max": 30, "sound": "glass breaking!", "sound_fail": "whack!", "furn_set": "f_aut_gas_console_o" }
   },
   {
