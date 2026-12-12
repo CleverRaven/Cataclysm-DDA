@@ -2114,7 +2114,7 @@ std::unordered_set<bodypart_id> outfit::where_discomfort( const Character &guy )
 }
 
 void outfit::fire_options( Character &guy, std::vector<std::string> &options,
-                           std::vector<std::function<void()>> &actions ) const
+                           std::vector<std::pair<item_location, bool>> &actions ) const
 {
     for( item_location &clothing : worn_locations( guy ) ) {
         std::vector<item_location> guns;
@@ -2133,12 +2133,13 @@ void outfit::fire_options( Character &guy, std::vector<std::string> &options,
                                               clothing->type_name(),
                                               guns.front()->ammo_remaining( ) ) );
 
-            actions.emplace_back( [&] { guy.invoke_item( clothing, "holster" ); } );
+            // bool indicates whether item is a holster
+            actions.emplace_back( std::make_pair( clothing, true ) );
 
         } else if( clothing->is_gun() && clothing->gunmod_find_by_flag( flag_BELTED ) ) {
             // wield item currently worn using shoulder strap
             options.push_back( clothing->display_name() );
-            actions.emplace_back( [&] { guy.wield( clothing ); } );
+            actions.emplace_back( std::make_pair( clothing, false ) );
         }
     }
 }

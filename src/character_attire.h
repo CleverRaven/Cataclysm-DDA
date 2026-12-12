@@ -232,7 +232,7 @@ class outfit
         void add_AIM_items_from_area( avatar &you, advanced_inv_area &square,
                                       advanced_inventory_pane &pane );
         void fire_options( Character &guy, std::vector<std::string> &options,
-                           std::vector<std::function<void()>> &actions ) const;
+                           std::vector<std::pair<item_location, bool>> &actions ) const;
         // an extension of Character::best_pocket()
         void best_pocket( Character &guy, const item &it, const item *avoid,
                           std::pair<item_location, item_pocket *> &current_best,
