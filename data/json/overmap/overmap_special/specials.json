@@ -1573,6 +1573,7 @@
     "locations": [ "forest" ],
     "city_distance": [ 8, -1 ],
     "occurrences": [ 0, 5 ],
+    "spawns": { "group": "GROUP_WILDERNESS_OUTCROP", "population": [ 15, 30 ], "radius": [ 2, 5 ] },
     "flags": [ "CLASSIC", "WILDERNESS" ]
   },
   {
@@ -1586,6 +1587,7 @@
     "locations": [ "forest" ],
     "city_distance": [ 8, -1 ],
     "occurrences": [ 10, 100 ],
+    "spawns": { "group": "GROUP_WILDERNESS_OUTCROP", "population": [ 15, 30 ], "radius": [ 2, 5 ] },
     "flags": [ "WILDERNESS", "OVERMAP_UNIQUE" ]
   },
   {
@@ -3946,6 +3948,7 @@
     "locations": [ "wilderness" ],
     "city_distance": [ 30, -1 ],
     "occurrences": [ 0, 10 ],
+    "spawns": { "group": "GROUP_WILDERNESS_OUTCROP", "population": [ 15, 30 ], "radius": [ 2, 5 ] },
     "flags": [ "CLASSIC", "WILDERNESS" ]
   },
   {
