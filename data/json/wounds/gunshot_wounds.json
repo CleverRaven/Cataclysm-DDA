@@ -111,7 +111,7 @@
     "progress_timer": [
       {
         "to_wound": "gunshot_generic",
-        "time": [ "5 minutes", "10 minutes" ],
+        "time": [ "4 minutes", "4 minutes" ],
         "message": "The gunshot wound on your %s stops bleeding."
       }
     ]
@@ -162,7 +162,7 @@
     "progress_timer": [
       {
         "to_wound": "gunshot_generic",
-        "time": [ "5 minutes", "10 minutes" ],
+        "time": [ "7 minutes", "7 minutes" ],
         "message": "Your gunshot wound on your %s stops bleeding."
       }
     ]
@@ -229,7 +229,7 @@
     "progress_timer": [
       {
         "to_wound": "gunshot_large",
-        "time": [ "7 minutes", "15 minutes" ],
+        "time": [ "13 minutes", "13 minutes" ],
         "message": "The gunshot wound on your %s stops bleeding."
       }
     ]
@@ -397,7 +397,7 @@
     "progress_timer": [
       {
         "to_wound": "gunshot_generic",
-        "time": [ "5 minutes", "10 minutes" ],
+        "time": [ "5 minutes", "5 minutes" ],
         "message": "The gunshot wound on your %s stops bleeding."
       }
     ]
@@ -452,7 +452,7 @@
     "progress_timer": [
       {
         "to_wound": "gunshot_generic",
-        "time": [ "5 minutes", "10 minutes" ],
+        "time": [ "7 minutes", "7 minutes" ],
         "message": "Your gunshot wound on your %s stops bleeding."
       }
     ]
