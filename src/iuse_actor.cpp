@@ -5680,15 +5680,17 @@ std::optional<int> weigh_self_actor::use( Character *p, item_location &, map *,
         p->add_msg_if_player( m_info, _( "You cannot weigh yourself while mounted." ) );
         return std::nullopt;
     }
-    // this is a weight, either in kgs or in lbs.
-    double weight = convert_weight( p->get_weight() );
-    if( weight > convert_weight( max_weight ) ) {
+    // these are weights with no attached unit, could be kg or lbs
+    double total_weight = convert_weight( p->get_weight() );
+    double body_weight = convert_weight( p->bodyweight_with_bionic() );
+    if( total_weight > convert_weight( max_weight ) || body_weight > convert_weight( max_weight ) ) {
         popup( _( "ERROR: Max weight of %.0f %s exceeded" ), convert_weight( max_weight ), weight_units() );
     } else {
         p->set_value( "last_weighting_weight_kg", units::to_kilogram( p->bodyweight_with_bionic() ) );
         p->set_value( "last_weighting_time", to_turn<int>( calendar::turn ) );
 
-        popup( "%.0f %s", weight, weight_units() );
+        popup( "%.0f %s body weight (%.0f %s total)", body_weight, weight_units(), total_weight,
+               weight_units() );
     }
     return 0;
 }
