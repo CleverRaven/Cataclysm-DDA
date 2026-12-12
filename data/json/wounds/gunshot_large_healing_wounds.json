@@ -1,0 +1,1437 @@
+[
+  {
+    "id": "dirty_gunshot_large_healing_1",
+    "copy-from": "gunshot_large",
+    "type": "wound",
+    "name": { "str": "dirty large gunshot wound" },
+    "description": "Your gunshot is healing.  It would be better to keep it clean and bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_2",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "dirty_gunshot_large_healing_2",
+    "copy-from": "dirty_gunshot_large_healing_1",
+    "type": "wound",
+    "name": { "str": "dirty large gunshot wound" },
+    "description": "Your gunshot is healing.  It would be better to keep it clean and bandaged.",
+    "pain": [ 13, 18 ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.25 },
+      { "score": "block", "mod": 0.25 },
+      { "score": "grip", "mod": 0.25 },
+      { "score": "lift", "mod": 0.25 },
+      { "score": "swim", "mod": 0.25 },
+      { "score": "crawl", "mod": 0.25 },
+      { "score": "balance", "mod": 0.25 },
+      { "score": "footing", "mod": 0.25 },
+      { "score": "move_speed", "mod": 0.25 }
+    ],
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_3",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "dirty_gunshot_large_healing_3",
+    "copy-from": "dirty_gunshot_large_healing_2",
+    "type": "wound",
+    "name": { "str": "dirty large gunshot wound" },
+    "description": "Your gunshot is healing.  It would be better to keep it clean and bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_4",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "dirty_gunshot_large_healing_4",
+    "copy-from": "dirty_gunshot_large_healing_3",
+    "type": "wound",
+    "name": { "str": "dirty large gunshot wound" },
+    "description": "Your gunshot is healing.  It would be better to keep it clean and bandaged.",
+    "pain": [ 6, 9 ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.125 },
+      { "score": "block", "mod": 0.125 },
+      { "score": "grip", "mod": 0.125 },
+      { "score": "lift", "mod": 0.125 },
+      { "score": "swim", "mod": 0.125 },
+      { "score": "crawl", "mod": 0.125 },
+      { "score": "balance", "mod": 0.125 },
+      { "score": "footing", "mod": 0.125 },
+      { "score": "move_speed", "mod": 0.125 }
+    ],
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_5",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "dirty_gunshot_large_healing_5",
+    "copy-from": "dirty_gunshot_large_healing_4",
+    "type": "wound",
+    "name": { "str": "dirty large gunshot wound" },
+    "description": "Your gunshot is healing.  It would be better to keep it clean and bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_6",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "dirty_gunshot_large_healing_6",
+    "copy-from": "dirty_gunshot_large_healing_5",
+    "type": "wound",
+    "name": { "str": "dirty large gunshot wound" },
+    "description": "Your gunshot is healing.  It would be better to keep it clean and bandaged.",
+    "pain": [ 3, 5 ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.06 },
+      { "score": "block", "mod": 0.06 },
+      { "score": "grip", "mod": 0.06 },
+      { "score": "lift", "mod": 0.06 },
+      { "score": "swim", "mod": 0.06 },
+      { "score": "crawl", "mod": 0.06 },
+      { "score": "balance", "mod": 0.06 },
+      { "score": "footing", "mod": 0.06 },
+      { "score": "move_speed", "mod": 0.06 }
+    ],
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_7",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "dirty_gunshot_large_healing_7",
+    "copy-from": "dirty_gunshot_large_healing_6",
+    "type": "wound",
+    "name": { "str": "dirty large gunshot wound" },
+    "description": "Your gunshot is healing.  It would be better to keep it clean and bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_8",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "dirty_gunshot_large_healing_8",
+    "copy-from": "dirty_gunshot_large_healing_7",
+    "type": "wound",
+    "name": { "str": "dirty large gunshot wound" },
+    "description": "Your gunshot is healing.  It would be better to keep it clean and bandaged.",
+    "pain": [ 1, 3 ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.03 },
+      { "score": "block", "mod": 0.03 },
+      { "score": "grip", "mod": 0.03 },
+      { "score": "lift", "mod": 0.03 },
+      { "score": "swim", "mod": 0.03 },
+      { "score": "crawl", "mod": 0.03 },
+      { "score": "balance", "mod": 0.03 },
+      { "score": "footing", "mod": 0.03 },
+      { "score": "move_speed", "mod": 0.03 }
+    ],
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_9",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "dirty_gunshot_large_healing_9",
+    "copy-from": "dirty_gunshot_large_healing_8",
+    "type": "wound",
+    "name": { "str": "dirty large gunshot wound" },
+    "description": "Your gunshot is healing.  It would be better to keep it clean and bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_10",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "dirty_gunshot_large_healing_10",
+    "copy-from": "dirty_gunshot_large_healing_9",
+    "type": "wound",
+    "name": { "str": "dirty large gunshot wound" },
+    "description": "Your gunshot is about halfway healed.  It would be better to keep it clean and bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_11",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "dirty_gunshot_large_healing_11",
+    "copy-from": "dirty_gunshot_large_healing_10",
+    "type": "wound",
+    "name": { "str": "dirty large gunshot wound" },
+    "description": "Your gunshot is about halfway healed.  It would be better to keep it clean and bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_12",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "dirty_gunshot_large_healing_12",
+    "copy-from": "dirty_gunshot_large_healing_11",
+    "type": "wound",
+    "name": { "str": "dirty large gunshot wound" },
+    "description": "Your gunshot is more than halfway healed.  It would be better to keep it clean and bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_13",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "dirty_gunshot_large_healing_13",
+    "copy-from": "dirty_gunshot_large_healing_12",
+    "type": "wound",
+    "name": { "str": "dirty large gunshot wound" },
+    "description": "Your gunshot is more than halfway healed.  It would be better to keep it clean and bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_14",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "dirty_gunshot_large_healing_14",
+    "copy-from": "dirty_gunshot_large_healing_13",
+    "type": "wound",
+    "name": { "str": "dirty large gunshot wound" },
+    "description": "Your gunshot is more than halfway healed.  It would be better to keep it clean and bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_15",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "dirty_gunshot_large_healing_15",
+    "copy-from": "dirty_gunshot_large_healing_14",
+    "type": "wound",
+    "name": { "str": "dirty large gunshot wound" },
+    "description": "Your gunshot is more than halfway healed.  It would be better to keep it clean and bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_16",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "dirty_gunshot_large_healing_16",
+    "copy-from": "dirty_gunshot_large_healing_15",
+    "type": "wound",
+    "name": { "str": "dirty large gunshot wound" },
+    "description": "Your gunshot is more than halfway healed.  It would be better to keep it clean and bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_17",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "dirty_gunshot_large_healing_17",
+    "copy-from": "dirty_gunshot_large_healing_16",
+    "type": "wound",
+    "name": { "str": "dirty large gunshot wound" },
+    "description": "Your gunshot is more than halfway healed.  It would be better to keep it clean and bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_18",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "dirty_gunshot_large_healing_18",
+    "copy-from": "dirty_gunshot_large_healing_17",
+    "type": "wound",
+    "name": { "str": "dirty large gunshot wound" },
+    "description": "Your gunshot is more than halfway healed.  It would be better to keep it clean and bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_19",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "dirty_gunshot_large_healing_19",
+    "copy-from": "dirty_gunshot_large_healing_18",
+    "type": "wound",
+    "name": { "str": "dirty large gunshot wound" },
+    "description": "Your gunshot is more than halfway healed.  It would be better to keep it clean and bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_20",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "dirty_gunshot_large_healing_20",
+    "copy-from": "dirty_gunshot_large_healing_19",
+    "type": "wound",
+    "name": { "str": "dirty large gunshot wound" },
+    "description": "Your gunshot is almost healed.  It would be better to keep it clean and bandaged.",
+    "pain": [ 0, 0 ],
+    "limb_scores": [  ],
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_21",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "dirty_gunshot_large_healing_21",
+    "copy-from": "dirty_gunshot_large_healing_20",
+    "type": "wound",
+    "name": { "str": "dirty large gunshot wound" },
+    "description": "Your gunshot is almost healed.  It would be better to keep it clean and bandaged.",
+    "progress_timer": [ { "//": "removes wound", "time": [ "1 days", "2 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ]
+  },
+  {
+    "id": "clean_gunshot_large",
+    "copy-from": "gunshot_large",
+    "type": "wound",
+    "name": { "str": "clean large gunshot wound" },
+    "description": "You've been shot!  The wound is clean and bleeding has stopped.  All that's left is to bandage it and wait for it to heal.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_1",
+        "time": [ "24 hours", "36 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "clean_gunshot_large_healing_1",
+    "copy-from": "gunshot_large",
+    "type": "wound",
+    "name": { "str": "clean large gunshot wound" },
+    "description": "Your gunshot is healing.  It would be better to keep it bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_2",
+        "time": [ "24 hours", "36 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "clean_gunshot_large_healing_2",
+    "copy-from": "clean_gunshot_large_healing_1",
+    "type": "wound",
+    "name": { "str": "clean large gunshot wound" },
+    "description": "Your gunshot is healing.  It would be better to keep it bandaged.",
+    "pain": [ 13, 18 ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.25 },
+      { "score": "block", "mod": 0.25 },
+      { "score": "grip", "mod": 0.25 },
+      { "score": "lift", "mod": 0.25 },
+      { "score": "swim", "mod": 0.25 },
+      { "score": "crawl", "mod": 0.25 },
+      { "score": "balance", "mod": 0.25 },
+      { "score": "footing", "mod": 0.25 },
+      { "score": "move_speed", "mod": 0.25 }
+    ],
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_3",
+        "time": [ "24 hours", "36 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "clean_gunshot_large_healing_3",
+    "copy-from": "clean_gunshot_large_healing_2",
+    "type": "wound",
+    "name": { "str": "clean large gunshot wound" },
+    "description": "Your gunshot is healing.  It would be better to keep it bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_4",
+        "time": [ "24 hours", "36 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "clean_gunshot_large_healing_4",
+    "copy-from": "clean_gunshot_large_healing_3",
+    "type": "wound",
+    "name": { "str": "clean large gunshot wound" },
+    "description": "Your gunshot is healing.  It would be better to keep it bandaged.",
+    "pain": [ 6, 9 ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.125 },
+      { "score": "block", "mod": 0.125 },
+      { "score": "grip", "mod": 0.125 },
+      { "score": "lift", "mod": 0.125 },
+      { "score": "swim", "mod": 0.125 },
+      { "score": "crawl", "mod": 0.125 },
+      { "score": "balance", "mod": 0.125 },
+      { "score": "footing", "mod": 0.125 },
+      { "score": "move_speed", "mod": 0.125 }
+    ],
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_5",
+        "time": [ "24 hours", "36 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "clean_gunshot_large_healing_5",
+    "copy-from": "clean_gunshot_large_healing_4",
+    "type": "wound",
+    "name": { "str": "clean large gunshot wound" },
+    "description": "Your gunshot is healing.  It would be better to keep it bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_6",
+        "time": [ "24 hours", "36 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "clean_gunshot_large_healing_6",
+    "copy-from": "clean_gunshot_large_healing_5",
+    "type": "wound",
+    "name": { "str": "clean large gunshot wound" },
+    "description": "Your gunshot is healing.  It would be better to keep it bandaged.",
+    "pain": [ 3, 5 ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.06 },
+      { "score": "block", "mod": 0.06 },
+      { "score": "grip", "mod": 0.06 },
+      { "score": "lift", "mod": 0.06 },
+      { "score": "swim", "mod": 0.06 },
+      { "score": "crawl", "mod": 0.06 },
+      { "score": "balance", "mod": 0.06 },
+      { "score": "footing", "mod": 0.06 },
+      { "score": "move_speed", "mod": 0.06 }
+    ],
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_7",
+        "time": [ "24 hours", "36 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "clean_gunshot_large_healing_7",
+    "copy-from": "clean_gunshot_large_healing_6",
+    "type": "wound",
+    "name": { "str": "clean large gunshot wound" },
+    "description": "Your gunshot is healing.  It would be better to keep it bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_8",
+        "time": [ "24 hours", "36 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "clean_gunshot_large_healing_8",
+    "copy-from": "clean_gunshot_large_healing_7",
+    "type": "wound",
+    "name": { "str": "clean large gunshot wound" },
+    "description": "Your gunshot is healing.  It would be better to keep it bandaged.",
+    "pain": [ 1, 3 ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.03 },
+      { "score": "block", "mod": 0.03 },
+      { "score": "grip", "mod": 0.03 },
+      { "score": "lift", "mod": 0.03 },
+      { "score": "swim", "mod": 0.03 },
+      { "score": "crawl", "mod": 0.03 },
+      { "score": "balance", "mod": 0.03 },
+      { "score": "footing", "mod": 0.03 },
+      { "score": "move_speed", "mod": 0.03 }
+    ],
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_9",
+        "time": [ "24 hours", "36 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "clean_gunshot_large_healing_9",
+    "copy-from": "clean_gunshot_large_healing_8",
+    "type": "wound",
+    "name": { "str": "clean large gunshot wound" },
+    "description": "Your gunshot is healing.  It would be better to keep it bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_10",
+        "time": [ "24 hours", "36 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "clean_gunshot_large_healing_10",
+    "copy-from": "clean_gunshot_large_healing_9",
+    "type": "wound",
+    "name": { "str": "clean large gunshot wound" },
+    "description": "Your gunshot is about halfway healed.  It would be better to keep it bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_11",
+        "time": [ "24 hours", "36 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "clean_gunshot_large_healing_11",
+    "copy-from": "clean_gunshot_large_healing_10",
+    "type": "wound",
+    "name": { "str": "clean large gunshot wound" },
+    "description": "Your gunshot is about halfway healed.  It would be better to keep it bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_12",
+        "time": [ "24 hours", "36 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "clean_gunshot_large_healing_12",
+    "copy-from": "clean_gunshot_large_healing_11",
+    "type": "wound",
+    "name": { "str": "clean large gunshot wound" },
+    "description": "Your gunshot is more than halfway healed.  It would be better to keep it bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_13",
+        "time": [ "24 hours", "36 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "clean_gunshot_large_healing_13",
+    "copy-from": "clean_gunshot_large_healing_12",
+    "type": "wound",
+    "name": { "str": "clean large gunshot wound" },
+    "description": "Your gunshot is more than halfway healed.  It would be better to keep it bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_14",
+        "time": [ "24 hours", "36 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "clean_gunshot_large_healing_14",
+    "copy-from": "clean_gunshot_large_healing_13",
+    "type": "wound",
+    "name": { "str": "clean large gunshot wound" },
+    "description": "Your gunshot is more than halfway healed.  It would be better to keep it bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_15",
+        "time": [ "24 hours", "36 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "clean_gunshot_large_healing_15",
+    "copy-from": "clean_gunshot_large_healing_14",
+    "type": "wound",
+    "name": { "str": "clean large gunshot wound" },
+    "description": "Your gunshot is more than halfway healed.  It would be better to keep it bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_16",
+        "time": [ "24 hours", "36 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "clean_gunshot_large_healing_16",
+    "copy-from": "clean_gunshot_large_healing_15",
+    "type": "wound",
+    "name": { "str": "clean large gunshot wound" },
+    "description": "Your gunshot is more than halfway healed.  It would be better to keep it bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_17",
+        "time": [ "24 hours", "36 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "clean_gunshot_large_healing_17",
+    "copy-from": "clean_gunshot_large_healing_16",
+    "type": "wound",
+    "name": { "str": "clean large gunshot wound" },
+    "description": "Your gunshot is more than halfway healed.  It would be better to keep it bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_18",
+        "time": [ "24 hours", "36 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "clean_gunshot_large_healing_18",
+    "copy-from": "clean_gunshot_large_healing_17",
+    "type": "wound",
+    "name": { "str": "clean large gunshot wound" },
+    "description": "Your gunshot is more than halfway healed.  It would be better to keep it bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_19",
+        "time": [ "24 hours", "36 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "clean_gunshot_large_healing_19",
+    "copy-from": "clean_gunshot_large_healing_18",
+    "type": "wound",
+    "name": { "str": "clean large gunshot wound" },
+    "description": "Your gunshot is more than halfway healed.  It would be better to keep it bandaged.",
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_20",
+        "time": [ "24 hours", "36 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "clean_gunshot_large_healing_20",
+    "copy-from": "clean_gunshot_large_healing_19",
+    "type": "wound",
+    "name": { "str": "clean large gunshot wound" },
+    "description": "Your gunshot is almost healed.  It would be better to keep it bandaged.",
+    "pain": [ 0, 0 ],
+    "limb_scores": [  ],
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_21",
+        "time": [ "24 hours", "36 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "clean_gunshot_large_healing_21",
+    "copy-from": "clean_gunshot_large_healing_20",
+    "type": "wound",
+    "name": { "str": "clean large gunshot wound" },
+    "description": "Your gunshot is almost healed.  It would be better to keep it bandaged.",
+    "progress_timer": [ { "//": "removes wound", "time": [ "24 hours", "36 hours" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ]
+  },
+  {
+    "id": "bandaged_gunshot_large",
+    "copy-from": "clean_gunshot_large",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound" },
+    "description": "You've done all you can for the gunshot wound, and can only wait for it to heal.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_1",
+        "time": [ "1 days", "1 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_healing_1",
+    "copy-from": "gunshot_large",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound" },
+    "description": "You've done all you can for the gunshot wound, and can only wait for it to heal.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_2",
+        "time": [ "1 days", "1 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_healing_2",
+    "copy-from": "bandaged_gunshot_large_healing_1",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound" },
+    "description": "You've done all you can for the gunshot wound, and can only wait for it to heal.",
+    "pain": [ 13, 18 ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.25 },
+      { "score": "block", "mod": 0.25 },
+      { "score": "grip", "mod": 0.25 },
+      { "score": "lift", "mod": 0.25 },
+      { "score": "swim", "mod": 0.25 },
+      { "score": "crawl", "mod": 0.25 },
+      { "score": "balance", "mod": 0.25 },
+      { "score": "footing", "mod": 0.25 },
+      { "score": "move_speed", "mod": 0.25 }
+    ],
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_3",
+        "time": [ "1 days", "1 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_healing_3",
+    "copy-from": "bandaged_gunshot_large_healing_2",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound" },
+    "description": "You've done all you can for the gunshot wound, and can only wait for it to heal.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_4",
+        "time": [ "1 days", "1 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_healing_4",
+    "copy-from": "bandaged_gunshot_large_healing_3",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound" },
+    "description": "You've done all you can for the gunshot wound, and can only wait for it to heal.",
+    "pain": [ 6, 9 ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.125 },
+      { "score": "block", "mod": 0.125 },
+      { "score": "grip", "mod": 0.125 },
+      { "score": "lift", "mod": 0.125 },
+      { "score": "swim", "mod": 0.125 },
+      { "score": "crawl", "mod": 0.125 },
+      { "score": "balance", "mod": 0.125 },
+      { "score": "footing", "mod": 0.125 },
+      { "score": "move_speed", "mod": 0.125 }
+    ],
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_5",
+        "time": [ "1 days", "1 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_healing_5",
+    "copy-from": "bandaged_gunshot_large_healing_4",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound" },
+    "description": "You've done all you can for the gunshot wound, and can only wait for it to heal.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_6",
+        "time": [ "1 days", "1 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_healing_6",
+    "copy-from": "bandaged_gunshot_large_healing_5",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound" },
+    "description": "You've done all you can for the gunshot wound, and can only wait for it to heal.",
+    "pain": [ 3, 5 ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.06 },
+      { "score": "block", "mod": 0.06 },
+      { "score": "grip", "mod": 0.06 },
+      { "score": "lift", "mod": 0.06 },
+      { "score": "swim", "mod": 0.06 },
+      { "score": "crawl", "mod": 0.06 },
+      { "score": "balance", "mod": 0.06 },
+      { "score": "footing", "mod": 0.06 },
+      { "score": "move_speed", "mod": 0.06 }
+    ],
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_7",
+        "time": [ "1 days", "1 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_healing_7",
+    "copy-from": "bandaged_gunshot_large_healing_6",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound" },
+    "description": "You've done all you can for the gunshot wound, and can only wait for it to heal.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_8",
+        "time": [ "1 days", "1 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_healing_8",
+    "copy-from": "bandaged_gunshot_large_healing_7",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound" },
+    "description": "You've done all you can for the gunshot wound, and can only wait for it to heal.",
+    "pain": [ 1, 3 ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.03 },
+      { "score": "block", "mod": 0.03 },
+      { "score": "grip", "mod": 0.03 },
+      { "score": "lift", "mod": 0.03 },
+      { "score": "swim", "mod": 0.03 },
+      { "score": "crawl", "mod": 0.03 },
+      { "score": "balance", "mod": 0.03 },
+      { "score": "footing", "mod": 0.03 },
+      { "score": "move_speed", "mod": 0.03 }
+    ],
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_9",
+        "time": [ "1 days", "1 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_healing_9",
+    "copy-from": "bandaged_gunshot_large_healing_8",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound" },
+    "description": "You've done all you can for the gunshot wound, and can only wait for it to heal.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_10",
+        "time": [ "1 days", "1 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_healing_10",
+    "copy-from": "bandaged_gunshot_large_healing_9",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound" },
+    "description": "You've done all you can for the gunshot wound, and can only wait for it to heal.  It's about halfway healed.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_11",
+        "time": [ "1 days", "1 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_healing_11",
+    "copy-from": "bandaged_gunshot_large_healing_10",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound" },
+    "description": "You've done all you can for the gunshot wound, and can only wait for it to heal.  It's about halfway healed.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_12",
+        "time": [ "1 days", "1 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_healing_12",
+    "copy-from": "bandaged_gunshot_large_healing_11",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound" },
+    "description": "You've done all you can for the gunshot wound, and can only wait for it to heal.  It's more than halfway healed.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_13",
+        "time": [ "1 days", "1 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_healing_13",
+    "copy-from": "bandaged_gunshot_large_healing_12",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound" },
+    "description": "You've done all you can for the gunshot wound, and can only wait for it to heal.  It's more than halfway healed.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_14",
+        "time": [ "1 days", "1 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_healing_14",
+    "copy-from": "bandaged_gunshot_large_healing_13",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound" },
+    "description": "You've done all you can for the gunshot wound, and can only wait for it to heal.  It's more than halfway healed.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_15",
+        "time": [ "1 days", "1 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_healing_15",
+    "copy-from": "bandaged_gunshot_large_healing_14",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound" },
+    "description": "You've done all you can for the gunshot wound, and can only wait for it to heal.  It's more than halfway healed.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_16",
+        "time": [ "1 days", "1 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_healing_16",
+    "copy-from": "bandaged_gunshot_large_healing_15",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound" },
+    "description": "You've done all you can for the gunshot wound, and can only wait for it to heal.  It's more than halfway healed.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_17",
+        "time": [ "1 days", "1 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_healing_17",
+    "copy-from": "bandaged_gunshot_large_healing_16",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound" },
+    "description": "You've done all you can for the gunshot wound, and can only wait for it to heal.  It's more than halfway healed.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_18",
+        "time": [ "1 days", "1 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_healing_18",
+    "copy-from": "bandaged_gunshot_large_healing_17",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound" },
+    "description": "You've done all you can for the gunshot wound, and can only wait for it to heal.  It's more than halfway healed.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_19",
+        "time": [ "1 days", "1 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_healing_19",
+    "copy-from": "bandaged_gunshot_large_healing_18",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound" },
+    "description": "You've done all you can for the gunshot wound, and can only wait for it to heal.  It's more than halfway healed.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_20",
+        "time": [ "1 days", "1 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_healing_20",
+    "copy-from": "bandaged_gunshot_large_healing_19",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound" },
+    "description": "You've done all you can for the gunshot wound, and can only wait for it to heal.  It's almost healed.",
+    "pain": [ 0, 0 ],
+    "limb_scores": [  ],
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_21",
+        "time": [ "1 days", "1 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_healing_21",
+    "copy-from": "bandaged_gunshot_large_healing_20",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound" },
+    "description": "You've done all you can for the gunshot wound, and can only wait for it to heal.  It's almost healed.",
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "1 days", "1 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s has healed."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_old_1",
+    "copy-from": "bandaged_gunshot_large",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound (old)", "str_pl": "bandaged large gunshot wounds (old)" },
+    "description": "The bandages on your gunshot wound need changing.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_2",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_old_2",
+    "copy-from": "bandaged_gunshot_large_old_1",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound (old)", "str_pl": "bandaged large gunshot wounds (old)" },
+    "description": "The bandages on your gunshot wound need changing.",
+    "pain": [ 13, 18 ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.25 },
+      { "score": "block", "mod": 0.25 },
+      { "score": "grip", "mod": 0.25 },
+      { "score": "lift", "mod": 0.25 },
+      { "score": "swim", "mod": 0.25 },
+      { "score": "crawl", "mod": 0.25 },
+      { "score": "balance", "mod": 0.25 },
+      { "score": "footing", "mod": 0.25 },
+      { "score": "move_speed", "mod": 0.25 }
+    ],
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_3",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_old_3",
+    "copy-from": "bandaged_gunshot_large_old_2",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound (old)", "str_pl": "bandaged large gunshot wounds (old)" },
+    "description": "The bandages on your gunshot wound need changing.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_4",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_old_4",
+    "copy-from": "bandaged_gunshot_large_old_3",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound (old)", "str_pl": "bandaged large gunshot wounds (old)" },
+    "description": "The bandages on your gunshot wound need changing.",
+    "pain": [ 6, 9 ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.125 },
+      { "score": "block", "mod": 0.125 },
+      { "score": "grip", "mod": 0.125 },
+      { "score": "lift", "mod": 0.125 },
+      { "score": "swim", "mod": 0.125 },
+      { "score": "crawl", "mod": 0.125 },
+      { "score": "balance", "mod": 0.125 },
+      { "score": "footing", "mod": 0.125 },
+      { "score": "move_speed", "mod": 0.125 }
+    ],
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_5",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_old_5",
+    "copy-from": "bandaged_gunshot_large_old_4",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound (old)", "str_pl": "bandaged large gunshot wounds (old)" },
+    "description": "The bandages on your gunshot wound need changing.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_6",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_old_6",
+    "copy-from": "bandaged_gunshot_large_old_5",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound (old)", "str_pl": "bandaged large gunshot wounds (old)" },
+    "description": "The bandages on your gunshot wound need changing.",
+    "pain": [ 3, 5 ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.06 },
+      { "score": "block", "mod": 0.06 },
+      { "score": "grip", "mod": 0.06 },
+      { "score": "lift", "mod": 0.06 },
+      { "score": "swim", "mod": 0.06 },
+      { "score": "crawl", "mod": 0.06 },
+      { "score": "balance", "mod": 0.06 },
+      { "score": "footing", "mod": 0.06 },
+      { "score": "move_speed", "mod": 0.06 }
+    ],
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_7",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_old_7",
+    "copy-from": "bandaged_gunshot_large_old_6",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound (old)", "str_pl": "bandaged large gunshot wounds (old)" },
+    "description": "The bandages on your gunshot wound need changing.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_8",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_old_8",
+    "copy-from": "bandaged_gunshot_large_old_7",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound (old)", "str_pl": "bandaged large gunshot wounds (old)" },
+    "description": "The bandages on your gunshot wound need changing.",
+    "pain": [ 1, 3 ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.03 },
+      { "score": "block", "mod": 0.03 },
+      { "score": "grip", "mod": 0.03 },
+      { "score": "lift", "mod": 0.03 },
+      { "score": "swim", "mod": 0.03 },
+      { "score": "crawl", "mod": 0.03 },
+      { "score": "balance", "mod": 0.03 },
+      { "score": "footing", "mod": 0.03 },
+      { "score": "move_speed", "mod": 0.03 }
+    ],
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_9",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_old_9",
+    "copy-from": "bandaged_gunshot_large_old_8",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound (old)", "str_pl": "bandaged large gunshot wounds (old)" },
+    "description": "The bandages on your gunshot wound need changing.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_10",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_old_10",
+    "copy-from": "bandaged_gunshot_large_old_9",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound (old)", "str_pl": "bandaged large gunshot wounds (old)" },
+    "description": "The bandages on your gunshot wound need changing.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_11",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_old_11",
+    "copy-from": "bandaged_gunshot_large_old_10",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound (old)", "str_pl": "bandaged large gunshot wounds (old)" },
+    "description": "The bandages on your gunshot wound need changing.  It's about halfway healed.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_12",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_old_12",
+    "copy-from": "bandaged_gunshot_large_old_11",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound (old)", "str_pl": "bandaged large gunshot wounds (old)" },
+    "description": "The bandages on your gunshot wound need changing.  It's about halfway healed.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_13",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_old_13",
+    "copy-from": "bandaged_gunshot_large_old_12",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound (old)", "str_pl": "bandaged large gunshot wounds (old)" },
+    "description": "The bandages on your gunshot wound need changing.  It's more than halfway healed.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_14",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_old_14",
+    "copy-from": "bandaged_gunshot_large_old_13",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound (old)", "str_pl": "bandaged large gunshot wounds (old)" },
+    "description": "The bandages on your gunshot wound need changing.  It's more than halfway healed.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_15",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_old_15",
+    "copy-from": "bandaged_gunshot_large_old_14",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound (old)", "str_pl": "bandaged large gunshot wounds (old)" },
+    "description": "The bandages on your gunshot wound need changing.  It's more than halfway healed.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_16",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_old_16",
+    "copy-from": "bandaged_gunshot_large_old_15",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound (old)", "str_pl": "bandaged large gunshot wounds (old)" },
+    "description": "The bandages on your gunshot wound need changing.  It's more than halfway healed.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_17",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_old_17",
+    "copy-from": "bandaged_gunshot_large_old_16",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound (old)", "str_pl": "bandaged large gunshot wounds (old)" },
+    "description": "The bandages on your gunshot wound need changing.  It's more than halfway healed.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_18",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_old_18",
+    "copy-from": "bandaged_gunshot_large_old_17",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound (old)", "str_pl": "bandaged large gunshot wounds (old)" },
+    "description": "The bandages on your gunshot wound need changing.  It's more than halfway healed.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_19",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_old_19",
+    "copy-from": "bandaged_gunshot_large_old_18",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound (old)", "str_pl": "bandaged large gunshot wounds (old)" },
+    "description": "The bandages on your gunshot wound need changing.  It's more than halfway healed.",
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_20",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_old_20",
+    "copy-from": "bandaged_gunshot_large_old_19",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound (old)", "str_pl": "bandaged large gunshot wounds (old)" },
+    "description": "The bandages on your gunshot wound need changing.  It's almost healed.",
+    "pain": [ 0, 0 ],
+    "limb_scores": [  ],
+    "progress_timer": [
+      {
+        "to_wound": "bandaged_gunshot_large_old_21",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s is healing, but the bandages need changing."
+      }
+    ]
+  },
+  {
+    "id": "bandaged_gunshot_large_old_21",
+    "copy-from": "bandaged_gunshot_large_old_20",
+    "type": "wound",
+    "name": { "str": "bandaged large gunshot wound (old)", "str_pl": "bandaged large gunshot wounds (old)" },
+    "description": "The bandages on your gunshot wound need changing.  It's almost healed.",
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The gunshot wound on your %s has healed."
+      }
+    ]
+  }
+]
