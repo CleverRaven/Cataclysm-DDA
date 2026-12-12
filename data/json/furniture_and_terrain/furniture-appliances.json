@@ -278,7 +278,7 @@
     "flags": [
       "PLACE_ITEM",
       "TRANSPARENT",
-      "NO_DECONSTRUCT",
+      "EASY_DECONSTRUCT",
       "CONTAINER",
       "BLOCKSDOOR",
       "FIRE_CONTAINER",
