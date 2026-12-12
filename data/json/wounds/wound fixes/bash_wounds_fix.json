@@ -11,7 +11,7 @@
   },
   {
     "id": "bleed_laceration_2_fix",
-    "copy-from": "bleed_wound_bad",
+    "copy-from": "bleed_wound_3",
     "type": "wound_fix",
     "name": "Staunch the bleeding",
     "description": "Use an absorbant material to apply pressure to your badly torn skin and stop the bleeding.",
@@ -31,7 +31,7 @@
   },
   {
     "id": "clean_laceration_2_fix",
-    "copy-from": "clean_wound_bad",
+    "copy-from": "clean_wound_3",
     "type": "wound_fix",
     "name": "Flush your badly torn skin",
     "description": "Use water to flush foreign contaminants out of where the skin has ripped apart.",
