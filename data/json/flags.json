@@ -3159,5 +3159,10 @@
     "id": "BRUISE_IMMUNE",
     "type": "json_flag",
     "info": "You cannot suffer from bruise wounds."
+  },
+  {
+    "id": "BONE_WOUND",
+    "type": "json_flag",
+    "info": "An injury to a bone"
   }
 ]

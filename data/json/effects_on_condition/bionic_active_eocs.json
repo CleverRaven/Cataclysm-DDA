@@ -191,5 +191,81 @@
         "else": { "u_add_effect": "bio_creeyncaggii_bonus_human", "duration": "12 h" }
       }
     ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_bio_nanobots",
+    "condition": {
+      "and": [
+        { "math": [ "time('now') >= u_nanobots_next_tick" ] },
+        { "math": [ "u_val('power') >= energy('10 kJ')" ] },
+        { "math": [ "u_calories() >= 10" ] }
+      ]
+    },
+    "effect": [
+      { "math": [ "u_nanobots_next_tick = time('now') + time('1 m')" ] },
+      { "math": [ "_worked = 0" ] },
+      {
+        "//": "1. Soft tissue wounds (always runs first)",
+        "u_mod_wounds": "6 minutes",
+        "max_targets": 3,
+        "whitelist_timer_flags": [ "NATURAL_HEALING" ],
+        "blacklist_bp_flags": [ "BIONIC_LIMB" ],
+        "excluded_wound_flags": [ "BONE_WOUND" ],
+        "out_var": { "context_val": "applied_seconds" }
+      },
+      {
+        "if": { "math": [ "_applied_seconds > 0" ] },
+        "then": [
+          { "math": [ "u_val('power') -= energy('10 kJ')" ] },
+          { "math": [ "u_calories('dont_affect_weariness': true) -= 5" ] },
+          { "math": [ "_worked = 1" ] }
+        ]
+      },
+      {
+        "//": "2. Bionic wounds, No calorie drain but high energy drain",
+        "if": { "and": [ { "math": [ "_worked == 0" ] }, { "math": [ "u_val('power') >= energy('20 kJ')" ] } ] },
+        "then": [
+          {
+            "u_mod_wounds": "10 minutes",
+            "max_targets": 2,
+            "whitelist_bp_flags": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ],
+            "whitelist_timer_flags": [ "NO_PASSIVE_PROGRESS" ],
+            "out_var": { "context_val": "applied_seconds" }
+          },
+          {
+            "if": { "math": [ "_applied_seconds > 0" ] },
+            "then": [ { "math": [ "u_val('power') -= energy('15 kJ')" ] }, { "math": [ "_worked = 1" ] } ]
+          }
+        ]
+      },
+      {
+        "//": "3. Broken limbs. Slower, more expensive (Step 1 already cleared all non-bone NATURAL_HEALING wounds)",
+        "if": {
+          "and": [
+            { "math": [ "_worked == 0" ] },
+            { "math": [ "u_val('power') >= energy('20 kJ')" ] },
+            { "math": [ "u_calories() >= 15" ] }
+          ]
+        },
+        "then": [
+          {
+            "u_mod_wounds": "10 minutes",
+            "max_targets": 1,
+            "whitelist_timer_flags": [ "NATURAL_HEALING" ],
+            "blacklist_bp_flags": [ "BIONIC_LIMB" ],
+            "out_var": { "context_val": "applied_seconds" }
+          },
+          {
+            "if": { "math": [ "_applied_seconds > 0" ] },
+            "then": [
+              { "math": [ "u_val('power') -= energy('20 kJ')" ] },
+              { "math": [ "u_calories('dont_affect_weariness': true) -= 15" ] },
+              { "math": [ "_worked = 1" ] }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]
