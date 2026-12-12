@@ -214,7 +214,7 @@
   {
     "id": "eyes",
     "type": "body_part",
-    "name": "eyes",
+    "name_multiple": "eyes",
     "accusative": { "ctxt": "bodypart_accusative", "str": "eyes" },
     "heading": "eyes",
     "heading_multiple": "eyes",
@@ -222,6 +222,7 @@
     "encumbrance_limit": 60,
     "main_part": "head",
     "opposite_part": "eyes",
+    "multiples_of": 2,
     "hit_size": 0.5,
     "hit_difficulty": 1.15,
     "limb_types": "sensor",
