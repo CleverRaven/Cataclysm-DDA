@@ -1,0 +1,99 @@
+[
+  {
+    "type": "overmap_special",
+    "id": "electric_forest_mutable",
+    "subtype": "mutable",
+    "locations": [ "radiosphere_towers" ],
+    "occurrences": [ 10, 20 ],
+    "flags": [ "RADIOSPHERE", "EXTRADIMENSIONAL" ],
+    "check_for_locations_area": [ { "type": [ "radiosphere_towers" ], "from": [ 5, 5, 6 ], "to": [ -5, -5, 6 ] } ],
+    "joins": [ "forest_to_forest" ],
+    "overmaps": {
+      "forest_core": {
+        "overmap": "radiosphere_radio_tower_forest",
+        "north": "forest_to_forest",
+        "east": "forest_to_forest",
+        "south": "forest_to_forest",
+        "west": "forest_to_forest"
+      },
+      "forest_end": { "overmap": "radiosphere_radio_tower_forest", "north": "forest_to_forest" },
+      "forest_fill": {
+        "overmap": "radiosphere_radio_tower_forest",
+        "north": { "id": "forest_to_forest", "type": "available" },
+        "east": { "id": "forest_to_forest", "type": "available" },
+        "west": { "id": "forest_to_forest", "type": "available" }
+      }
+    },
+    "root": "forest_core",
+    "phases": [
+      [ { "overmap": "forest_core", "max": 50 } ],
+      [ { "overmap": "forest_end", "weight": 200 }, { "overmap": "forest_fill", "weight": 1000 } ]
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": [ "radiosphere_radio_tower_forest" ],
+    "vision_levels": "isolated_tower",
+    "name": "electric forest",
+    "sym": "#",
+    "color": "blue",
+    "see_cost": "all_clear",
+    "flags": [ "NO_ROTATE" ]
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "radiosphere_radio_tower_forest",
+    "object": {
+      "fill_ter": "t_open_air",
+      "rows": [
+        "  g,,g    g,gg,g    gg,g",
+        "  g,g     g,gg,g   g,gg ",
+        "   g,g   ,,,,,,,, gg,g  ",
+        "]gggggggg,gg,,gg,gg,gggg",
+        ",,,,,,,,,,g,,,,g,,,,,,,,",
+        "ggggggggg,,,UU,,,ggggggg",
+        "ggggggggg,,,UU,,,ggggggg",
+        ",,,,,,,,,,g,,,,g,,,,,,,,",
+        "]gggggggg,gg,,gg,ggggggg",
+        "gg,g     ,,,,,,,,    g,g",
+        "g,ggg     g,gg,g   g,ggg",
+        "ggg,g,ggggg,gg,ggg,ggg, ",
+        "   gg,g,g,g,gg,g,gg,    ",
+        "       g,gg,gg,gg,    ,g",
+        "  ggg,g,g,g,gg,ggg,g,ggg",
+        "g,g,    g,g,gg,gg,      ",
+        "      gg,gg,gg,g,gg,g   ",
+        "   gg,gg,gg,gg,gg,ggggg ",
+        " g,ggg    ],gg,]   g,g,g",
+        "gg        g,gg,g     ggg",
+        "         gg,gg,g        ",
+        "        g,g,gg,g        ",
+        "       ,g g,gg,g        ",
+        "      gg, g,gg,g        "
+      ],
+      "palettes": [ "roof_palette" ],
+      "terrain": {
+        "U": [ [ "t_radio_tower", 90 ], [ "t_radiosphere_radio_tower_liminal_light", 4 ] ],
+        "]": [ [ "t_grate", 50 ], [ "t_open_air", 25 ] ],
+        ",": "t_metal_floor_no_roof",
+        "g": [ [ "t_radiosphere_moss", 95 ], [ "t_radiosphere_bush", 10 ], [ "t_radiosphere_tree", 1 ], [ "t_open_air", 25 ] ]
+      },
+      "item": { ",": [ { "item": "dead_solar_beetle_radiosphere", "chance": 1 }, { "item": "rock_electric", "chance": 1 } ] },
+      "furniture": { "U": [ [ "f_null", 40 ], [ "f_cellphone_booster", 20 ], [ "f_small_satellite_dish", 20 ] ] },
+      "place_nested": [
+        {
+          "chunks": [
+            [ "null", 180 ],
+            [ "radio_tower_starving_beetles", 40 ],
+            [ "radio_tower_flailer", 15 ],
+            [ "mx_radiosphere_radio_tower", 5 ]
+          ],
+          "x": 9,
+          "y": 2
+        },
+        { "chunks": [ [ "null", 90 ], [ "radio_tower_2x2_holdout", 10 ] ], "x": 10, "y": 5 },
+        { "chunks": [ [ "null", 95 ], [ "radio_tower_forest", 5 ] ], "x": 0, "y": 0 }
+      ]
+    }
+  }
+]
