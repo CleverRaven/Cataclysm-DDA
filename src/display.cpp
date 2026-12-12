@@ -19,6 +19,7 @@
 #include "creature.h"
 #include "debug.h"
 #include "effect.h"
+#include "enums.h"
 #include "faction.h"
 #include "game.h"
 #include "game_constants.h"
@@ -945,7 +946,7 @@ nc_color display::bodytemp_color( const Character &u, const bodypart_id &bp )
 {
     nc_color color = c_light_gray; // default
     const units::temperature temp_conv = u.get_part_temp_conv( bp );
-    if( bp == body_part_eyes ) {
+    if( bp->has_type( bp_type::sensor ) ) {
         color = c_light_gray;    // Eyes don't count towards warmth
     } else if( temp_conv  > BODYTEMP_SCORCHING ) {
         color = c_red;

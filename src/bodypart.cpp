@@ -323,7 +323,7 @@ void body_part_type::load( const JsonObject &jo, std::string_view )
 {
     mandatory( jo, was_loaded, "id", id );
 
-    mandatory( jo, was_loaded, "name", name );
+    optional( jo, was_loaded, "name", name );
     // This is NOT the plural of `name`; it's a name referring to the pair of
     // bodyparts which this bodypart belongs to, and thus should not be implemented
     // using "n_gettext" or "translation::make_plural". Otherwise, in languages
@@ -359,6 +359,7 @@ void body_part_type::load( const JsonObject &jo, std::string_view )
 
     optional( jo, was_loaded, "is_limb", is_limb, false );
     optional( jo, was_loaded, "is_vital", is_vital, false );
+    optional( jo, was_loaded, "multiples_of", multiples_of, 1 );
 
     mandatory( jo, was_loaded, "limb_types", limbtypes, limb_type_reader{ _primary_limb_type, 1.0f } );
 
@@ -549,6 +550,14 @@ void body_part_type::check_consistency()
 
 void body_part_type::check() const
 {
+    if( multiples_of > 1 && name_multiple.empty() ) {
+        debugmsg( "Body part %s misses mandatory field 'name_multiple'", id.c_str() );
+    }
+
+    if( multiples_of == 1 && name.empty() ) {
+        debugmsg( "Body part %s misses mandatory field 'name'", id.c_str() );
+    }
+
     const body_part_type &under_token = convert_bp( token ).obj();
     if( this != &under_token && token != body_part::num_bp ) {
         debugmsg( "Body part %s has duplicate token %d, mapped to %s", id.c_str(), token,
@@ -873,23 +882,38 @@ bool encumbrance_data::add_sub_location(
 
 std::string body_part_name( const bodypart_id &bp, int number )
 {
+    const int final_amount = bp->multiples_of * number;
+
     // See comments in `body_part_type::load` about why these two strings are
     // not a single translation object with plural enabled.
-    return number > 1 ? bp->name_multiple.translated() : bp->name.translated();
+    return final_amount > 1 ? bp->name_multiple.translated() : bp->name.translated();
 }
 
 std::string body_part_name_accusative( const bodypart_id &bp, int number )
 {
+    const int final_amount = bp->multiples_of * number;
+
     // See comments in `body_part_type::load` about why these two strings are
     // not a single translation object with plural enabled.
-    return number > 1 ? bp->accusative_multiple.translated() : bp->accusative.translated();
+    return final_amount > 1 ? bp->accusative_multiple.translated() : bp->accusative.translated();
 }
 
 std::string body_part_name_as_heading( const bodypart_id &bp, int number )
 {
+    const int final_amount = bp->multiples_of * number;
+
     // See comments in `body_part_type::load` about why these two strings are
     // not a single translation object with plural enabled.
-    return number > 1 ? bp->name_as_heading_multiple.translated() : bp->name_as_heading.translated();
+    return final_amount > 1 ? bp->name_as_heading_multiple.translated() :
+           bp->name_as_heading.translated();
+}
+
+std::string n_gettext_bp( const bodypart_id &bp, const char *msg, const char *msg_plural,
+                          std::size_t amt )
+{
+    const int final_amount = bp->multiples_of * n;
+
+    return n_gettext( msg, msg_plural, final_amount );
 }
 
 std::string body_part_hp_bar_ui_text( const bodypart_id &bp )

@@ -863,6 +863,9 @@ class Creature : public viewer
         std::vector<bodypart_id> get_all_body_parts_of_type(
             bp_type part_type,
             get_body_part_flags flags = get_body_part_flags::none ) const;
+        // Used when game, at this moment, have only one bodytype of this type on character,
+        // but in the future may have more than one active at once
+        // debugmsg inside should signal that code that uses this needs to be updated
         bodypart_id get_only_body_part_of_type( bp_type part_type ) const;
         bodypart_id get_random_body_part_of_type( bp_type part_type ) const;
         bodypart_id get_root_body_part() const;
