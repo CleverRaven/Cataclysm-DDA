@@ -1,0 +1,512 @@
+[
+  {
+    "id": "bleeding_gunshot_glancing",
+    "type": "wound",
+    "name": { "str": "bleeding superficial gunshot wound" },
+    "description": "By way of armor, luck, or poor aim, a bullet has caused only superficial damage.  It's currently bleeding.",
+    "weight": 50,
+    "damage_types": [ "bullet" ],
+    "//": "Any damage hitting below the base damage of .22 LR FMJ.  TODO: eyes need their own handling at all levels except gunshot_headshot.",
+    "damage_required": [ 1, 10 ],
+    "pain": [ 2, 6 ],
+    "severity": "MAJOR",
+    "limb_scores": [
+      { "score": "manip", "mod": 0.1 },
+      { "score": "block", "mod": 0.1 },
+      { "score": "grip", "mod": 0.1 },
+      { "score": "lift", "mod": 0.1 },
+      { "score": "swim", "mod": 0.1 },
+      { "score": "crawl", "mod": 0.1 },
+      { "score": "balance", "mod": 0.05 },
+      { "score": "footing", "mod": 0.05 }
+    ],
+    "mod_values": [
+      { "type": "BLEED", "rate": "5 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -3 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -3 }
+    ],
+    "periodic_message": { "message": "The superficial gunshot wound on your %s is bleeding!", "rate": "60 seconds" },
+    "blacklist_body_part_types": [ "sensor" ],
+    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
+  },
+  {
+    "id": "gunshot_glancing",
+    "copy-from": "bleeding_gunshot_glancing",
+    "type": "wound",
+    "name": { "str": "superficial gunshot wound" },
+    "description": "You have been shot, but it's left only superficial damage.  While you've managed to stop the bleeding, the site is still dirty and an infection risk.",
+    "weight": 0,
+    "mod_values": [  ],
+    "periodic_message": {  },
+    "progress_timer": [ { "//": "removes wound", "time": [ "2 days", "4 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ]
+  },
+  {
+    "id": "emergency_gunshot_glancing",
+    "copy-from": "bleeding_gunshot_glancing",
+    "type": "wound",
+    "name": { "str": "superficial gunshot wound (emergency bandaged)", "str_pl": "superficial gunshot wounds (emergency bandaged)" },
+    "description": "The emergency bandage is applying pressure.  The bleeding should stop soon.  The wound is still dirty.",
+    "weight": 0,
+    "mod_values": [
+      { "type": "BLEED", "rate": "7 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -2 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -2 }
+    ],
+    "periodic_message": { "message": "", "rate": "999 hours" },
+    "progress_timer": [
+      {
+        "to_wound": "gunshot_glancing",
+        "time": [ "2 minutes", "2 minutes" ],
+        "message": "The superficial gunshot wound on your %s stops bleeding."
+      }
+    ]
+  },
+  {
+    "id": "bleeding_gunshot_soft_tissue",
+    "type": "wound",
+    "name": { "str": "bleeding gunshot wound (soft tissue)", "str_pl": "bleeding gunshot wounds (soft tissue)" },
+    "description": "You've been shot!  It's bleeding badly, but the damage is mostly to fat and muscle.  Get it under control and you may survive.",
+    "weight": 50,
+    "damage_types": [ "bullet" ],
+    "//": "Any bullet hitting with at least the base damage of .22 LR FMJ",
+    "damage_required": [ 11, 29 ],
+    "pain": [ 10, 14 ],
+    "severity": "CRITICAL",
+    "limb_scores": [
+      { "score": "manip", "mod": 0.2 },
+      { "score": "block", "mod": 0.2 },
+      { "score": "grip", "mod": 0.2 },
+      { "score": "lift", "mod": 0.2 },
+      { "score": "swim", "mod": 0.2 },
+      { "score": "crawl", "mod": 0.2 },
+      { "score": "balance", "mod": 0.15 },
+      { "score": "footing", "mod": 0.15 },
+      { "score": "move_speed", "mod": 0.15 }
+    ],
+    "mod_values": [
+      { "type": "BLEED", "rate": "3 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -10 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -10 }
+    ],
+    "periodic_message": { "message": "The gunshot wound on your %s is bleeding!", "rate": "40 seconds" },
+    "blacklist_body_part_types": [ "sensor", "torso", "head" ],
+    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
+  },
+  {
+    "id": "emergency_gunshot_soft_tissue",
+    "copy-from": "bleeding_gunshot_soft_tissue",
+    "type": "wound",
+    "name": {
+      "str": "gunshot wound (soft tissue) (emergency bandaged)",
+      "str_pl": "gunshot wounds (soft tissue) (emergency bandaged)"
+    },
+    "description": "The emergency bandage is applying pressure, it should stop bleeding before it becomes too much of a problem.  The site of the injury is still dirty.",
+    "weight": 0,
+    "mod_values": [
+      { "type": "BLEED", "rate": "6 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -6 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -6 }
+    ],
+    "periodic_message": { "message": "The emergency bandage maintains pressure on your bleeding gunshot wound.", "rate": "1 minutes" },
+    "progress_timer": [
+      {
+        "to_wound": "gunshot_generic",
+        "time": [ "5 minutes", "10 minutes" ],
+        "message": "The gunshot wound on your %s stops bleeding."
+      }
+    ]
+  },
+  {
+    "id": "bleeding_gunshot_arteriovenous",
+    "type": "wound",
+    "name": { "str": "bleeding gunshot wound" },
+    "description": "You have been shot, and large blood vessels were affected!  Blood is pouring from the wound!",
+    "weight": 50,
+    "damage_types": [ "bullet" ],
+    "damage_required": [ 11, 29 ],
+    "pain": [ 15, 19 ],
+    "severity": "CRITICAL",
+    "limb_scores": [
+      { "score": "manip", "mod": 0.35 },
+      { "score": "block", "mod": 0.35 },
+      { "score": "grip", "mod": 0.35 },
+      { "score": "lift", "mod": 0.35 },
+      { "score": "swim", "mod": 0.35 },
+      { "score": "crawl", "mod": 0.35 },
+      { "score": "balance", "mod": 0.2 },
+      { "score": "footing", "mod": 0.2 },
+      { "score": "move_speed", "mod": 0.2 }
+    ],
+    "mod_values": [
+      { "type": "BLEED", "rate": "2 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -17 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -17 }
+    ],
+    "periodic_message": { "message": "The gunshot wound on your %s is bleeding!", "rate": "20 seconds" },
+    "blacklist_body_part_types": [ "sensor", "head", "torso" ],
+    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
+  },
+  {
+    "id": "emergency_gunshot_arteriovenous",
+    "copy-from": "bleeding_gunshot_arteriovenous",
+    "type": "wound",
+    "name": { "str": "gunshot wound (emergency bandaged)", "str_pl": "gunshot wounds (emergency bandaged)" },
+    "description": "The emergency bandage is applying pressure - you can only hope it will stop the bleeding in time.  The site is still dirty and at risk of infection.",
+    "weight": 0,
+    "mod_values": [
+      { "type": "BLEED", "rate": "2 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -14 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -14 }
+    ],
+    "periodic_message": { "message": "Your wound is still bleeding under the emergency bandage.", "rate": "1 minutes" },
+    "progress_timer": [
+      {
+        "to_wound": "gunshot_generic",
+        "time": [ "5 minutes", "10 minutes" ],
+        "message": "Your gunshot wound on your %s stops bleeding."
+      }
+    ]
+  },
+  {
+    "id": "bleeding_gunshot_large",
+    "type": "wound",
+    "name": { "str": "bleeding large gunshot wound" },
+    "description": "You have been shot and your life is in immediate danger!  The wound is hemorrhaging catastrophically.",
+    "damage_types": [ "bullet" ],
+    "damage_required": [ 30, 9999 ],
+    "pain": [ 26, 36 ],
+    "severity": "CRITICAL",
+    "limb_scores": [
+      { "score": "manip", "mod": 0.5 },
+      { "score": "block", "mod": 0.5 },
+      { "score": "grip", "mod": 0.5 },
+      { "score": "lift", "mod": 0.5 },
+      { "score": "swim", "mod": 0.5 },
+      { "score": "crawl", "mod": 0.5 },
+      { "score": "balance", "mod": 0.5 },
+      { "score": "footing", "mod": 0.5 },
+      { "score": "move_speed", "mod": 0.5 }
+    ],
+    "mod_values": [
+      { "type": "BLEED", "rate": "1 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -46 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -46 }
+    ],
+    "periodic_message": { "message": "The gunshot wound on your %s is bleeding!", "rate": "10 seconds" },
+    "blacklist_body_part_types": [ "sensor", "head", "torso" ],
+    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
+  },
+  {
+    "id": "gunshot_large",
+    "copy-from": "bleeding_gunshot_large",
+    "type": "wound",
+    "name": { "str": "dirty large gunshot wound" },
+    "description": "You have been shot!  While you're no longer losing blood, the wound is still dirty and needs to be cleaned.",
+    "weight": 0,
+    "mod_values": [  ],
+    "periodic_message": {  },
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_large_healing_1",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  },
+  {
+    "id": "emergency_gunshot_large",
+    "copy-from": "bleeding_gunshot_large",
+    "type": "wound",
+    "name": { "str": "large gunshot wound (emergency bandaged)", "str_pl": "large gunshot wounds (emergency bandaged)" },
+    "description": "The emergency bandage is applying pressure, but you're still in serious danger.  You'll need to thoroughly clean it after it stops bleeding.",
+    "weight": 0,
+    "mod_values": [
+      { "type": "BLEED", "rate": "1 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -20 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -20 }
+    ],
+    "periodic_message": { "message": "The emergency bandage keeps pressure on your gunshot wound, slowing the bleeding.", "rate": "30 seconds" },
+    "progress_timer": [
+      {
+        "to_wound": "gunshot_large",
+        "time": [ "7 minutes", "15 minutes" ],
+        "message": "The gunshot wound on your %s stops bleeding."
+      }
+    ]
+  },
+  {
+    "id": "bleeding_gunshot_soft_tissue_head",
+    "type": "wound",
+    "name": { "str": "bleeding gunshot wound (soft tissue)", "str_pl": "bleeding gunshot wounds (soft tissue)" },
+    "description": "You've been shot in the head!  It's bleeding badly, but it somehow missed your brain and critical vasculature.  Get it under control and you may survive.",
+    "weight": 10,
+    "damage_types": [ "bullet" ],
+    "//": "Any bullet hitting with at least the base damage of .22 LR FMJ",
+    "damage_required": [ 11, 29 ],
+    "pain": [ 10, 14 ],
+    "severity": "CRITICAL",
+    "limb_scores": [
+      { "score": "manip", "mod": 0.2 },
+      { "score": "block", "mod": 0.2 },
+      { "score": "grip", "mod": 0.2 },
+      { "score": "lift", "mod": 0.2 },
+      { "score": "swim", "mod": 0.2 },
+      { "score": "crawl", "mod": 0.2 },
+      { "score": "balance", "mod": 0.2 },
+      { "score": "footing", "mod": 0.2 },
+      { "score": "move_speed", "mod": 0.2 },
+      { "score": "consume_liquid", "mod": 0.2 },
+      { "score": "consume_solid", "mod": 0.2 },
+      { "score": "breathing", "mod": 0.2 },
+      { "score": "vision", "mod": 0.2 },
+      { "score": "night_vis", "mod": 0.2 },
+      { "score": "reaction", "mod": 0.2 }
+    ],
+    "mod_values": [
+      { "type": "BLEED", "rate": "1 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -20 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -20 }
+    ],
+    "periodic_message": { "message": "The gunshot wound on your %s is bleeding!", "rate": "6 seconds" },
+    "whitelist_body_part_types": [ "head" ],
+    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
+  },
+  {
+    "id": "bleeding_gunshot_arteriovenous_head",
+    "type": "wound",
+    "name": { "str": "bleeding gunshot wound" },
+    "description": "You have been shot in the head!  It didn't hit your brain, but blood is pouring from the wound!",
+    "weight": 65,
+    "damage_types": [ "bullet" ],
+    "damage_required": [ 11, 29 ],
+    "pain": [ 15, 19 ],
+    "severity": "CRITICAL",
+    "limb_scores": [
+      { "score": "manip", "mod": 0.35 },
+      { "score": "block", "mod": 0.35 },
+      { "score": "grip", "mod": 0.35 },
+      { "score": "lift", "mod": 0.35 },
+      { "score": "swim", "mod": 0.35 },
+      { "score": "crawl", "mod": 0.35 },
+      { "score": "balance", "mod": 0.35 },
+      { "score": "footing", "mod": 0.35 },
+      { "score": "move_speed", "mod": 0.35 },
+      { "score": "consume_liquid", "mod": 0.35 },
+      { "score": "consume_solid", "mod": 0.35 },
+      { "score": "breathing", "mod": 0.35 },
+      { "score": "vision", "mod": 0.35 },
+      { "score": "night_vis", "mod": 0.35 },
+      { "score": "reaction", "mod": 0.35 }
+    ],
+    "mod_values": [
+      { "type": "BLEED", "rate": "1 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -100 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -100 }
+    ],
+    "periodic_message": { "message": "The gunshot wound on your %s is bleeding!", "rate": "6 seconds" },
+    "whitelist_body_part_types": [ "head" ],
+    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
+  },
+  {
+    "id": "gunshot_headshot",
+    "type": "wound",
+    "name": { "str": "catastrophic headshot" },
+    "description": "You've been shot in the head.  <color_red> Death approaches</color>.",
+    "weight": 25,
+    "damage_types": [ "bullet" ],
+    "damage_required": [ 11, 9999 ],
+    "pain": [ 26, 36 ],
+    "severity": "CRITICAL",
+    "limb_scores": [
+      { "score": "manip", "mod": 1 },
+      { "score": "block", "mod": 1 },
+      { "score": "grip", "mod": 1 },
+      { "score": "lift", "mod": 1 },
+      { "score": "swim", "mod": 1 },
+      { "score": "crawl", "mod": 1 },
+      { "score": "balance", "mod": 1 },
+      { "score": "footing", "mod": 1 },
+      { "score": "move_speed", "mod": 1 },
+      { "score": "consume_liquid", "mod": 1 },
+      { "score": "consume_solid", "mod": 1 },
+      { "score": "breathing", "mod": 1 },
+      { "score": "vision", "mod": 1 },
+      { "score": "night_vis", "mod": 1 },
+      { "score": "reaction", "mod": 1 }
+    ],
+    "mod_values": [
+      { "type": "BLEED", "rate": "1 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -5000 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -5000 }
+    ],
+    "periodic_message": { "message": "The gunshot wound on your %s is bleeding!", "rate": "1 seconds" },
+    "whitelist_body_part_types": [ "sensor", "head" ],
+    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
+  },
+  {
+    "id": "bleeding_gunshot_soft_tissue_torso",
+    "type": "wound",
+    "name": { "str": "bleeding gunshot wound (soft tissue)", "str_pl": "bleeding gunshot wounds (soft tissue)" },
+    "description": "You've been shot!  It's bleeding badly, but the damage is mostly to fat and muscle.  Get it under control and you may survive.",
+    "weight": 25,
+    "damage_types": [ "bullet" ],
+    "//": "Any bullet hitting with at least the base damage of .22 LR FMJ",
+    "damage_required": [ 11, 29 ],
+    "pain": [ 10, 14 ],
+    "severity": "CRITICAL",
+    "limb_scores": [
+      { "score": "manip", "mod": 0.2 },
+      { "score": "block", "mod": 0.2 },
+      { "score": "grip", "mod": 0.2 },
+      { "score": "lift", "mod": 0.2 },
+      { "score": "swim", "mod": 0.2 },
+      { "score": "crawl", "mod": 0.2 },
+      { "score": "balance", "mod": 0.2 },
+      { "score": "footing", "mod": 0.2 },
+      { "score": "move_speed", "mod": 0.2 },
+      { "score": "consume_liquid", "mod": 0.2 },
+      { "score": "consume_solid", "mod": 0.2 },
+      { "score": "breathing", "mod": 0.2 },
+      { "score": "reaction", "mod": 0.2 }
+    ],
+    "mod_values": [
+      { "type": "BLEED", "rate": "3 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -10 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -10 }
+    ],
+    "periodic_message": { "message": "The gunshot wound on your %s is bleeding!", "rate": "40 seconds" },
+    "whitelist_body_part_types": [ "torso" ],
+    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
+  },
+  {
+    "id": "emergency_gunshot_soft_tissue_torso",
+    "copy-from": "bleeding_gunshot_soft_tissue_torso",
+    "type": "wound",
+    "name": {
+      "str": "gunshot wound (soft tissue) (emergency bandaged)",
+      "str_pl": "gunshot wounds (soft tissue) (emergency bandaged)"
+    },
+    "description": "The emergency bandage is applying pressure, it should stop bleeding before it becomes too much of a problem.  The site of the injury is still dirty.",
+    "weight": 0,
+    "mod_values": [
+      { "type": "BLEED", "rate": "6 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -6 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -6 }
+    ],
+    "periodic_message": { "message": "The emergency bandage maintains pressure on your bleeding gunshot wound.", "rate": "1 minutes" },
+    "progress_timer": [
+      {
+        "to_wound": "gunshot_generic",
+        "time": [ "5 minutes", "10 minutes" ],
+        "message": "The gunshot wound on your %s stops bleeding."
+      }
+    ]
+  },
+  {
+    "id": "bleeding_gunshot_arteriovenous_torso",
+    "type": "wound",
+    "name": { "str": "bleeding gunshot wound" },
+    "description": "You have been shot, and large blood vessels were affected!  Blood is pouring from the wound!",
+    "weight": 65,
+    "damage_types": [ "bullet" ],
+    "damage_required": [ 11, 29 ],
+    "pain": [ 15, 19 ],
+    "severity": "CRITICAL",
+    "limb_scores": [
+      { "score": "manip", "mod": 0.35 },
+      { "score": "block", "mod": 0.35 },
+      { "score": "grip", "mod": 0.35 },
+      { "score": "lift", "mod": 0.35 },
+      { "score": "swim", "mod": 0.35 },
+      { "score": "crawl", "mod": 0.35 },
+      { "score": "balance", "mod": 0.35 },
+      { "score": "footing", "mod": 0.35 },
+      { "score": "move_speed", "mod": 0.35 },
+      { "score": "consume_liquid", "mod": 0.35 },
+      { "score": "consume_solid", "mod": 0.35 },
+      { "score": "breathing", "mod": 0.35 },
+      { "score": "reaction", "mod": 0.35 }
+    ],
+    "mod_values": [
+      { "type": "BLEED", "rate": "2 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -17 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -17 }
+    ],
+    "periodic_message": { "message": "The gunshot wound on your %s is bleeding!", "rate": "20 seconds" },
+    "whitelist_body_part_types": [ "torso" ],
+    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
+  },
+  {
+    "id": "emergency_gunshot_arteriovenous_torso",
+    "copy-from": "bleeding_gunshot_arteriovenous_torso",
+    "type": "wound",
+    "name": { "str": "gunshot wound (emergency bandaged)", "str_pl": "gunshot wounds (emergency bandaged)" },
+    "description": "The emergency bandage is applying pressure - you can only hope it will stop the bleeding in time.  The site is still dirty and at risk of infection.",
+    "weight": 0,
+    "mod_values": [
+      { "type": "BLEED", "rate": "2 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -14 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -14 }
+    ],
+    "periodic_message": { "message": "Your wound is still bleeding under the emergency bandage.", "rate": "1 minutes" },
+    "progress_timer": [
+      {
+        "to_wound": "gunshot_generic",
+        "time": [ "5 minutes", "10 minutes" ],
+        "message": "Your gunshot wound on your %s stops bleeding."
+      }
+    ]
+  },
+  {
+    "id": "gunshot_torsoshot",
+    "type": "wound",
+    "name": { "str": "catastrophic gunshot" },
+    "description": "A gunshot has caused significant damage to your internal organs.  <color_red> Death approaches</color>.",
+    "weight": 10,
+    "damage_types": [ "bullet" ],
+    "damage_required": [ 11, 9999 ],
+    "pain": [ 26, 36 ],
+    "severity": "CRITICAL",
+    "limb_scores": [
+      { "score": "manip", "mod": 1 },
+      { "score": "block", "mod": 1 },
+      { "score": "grip", "mod": 1 },
+      { "score": "lift", "mod": 1 },
+      { "score": "swim", "mod": 1 },
+      { "score": "crawl", "mod": 1 },
+      { "score": "balance", "mod": 1 },
+      { "score": "footing", "mod": 1 },
+      { "score": "move_speed", "mod": 1 },
+      { "score": "consume_liquid", "mod": 1 },
+      { "score": "consume_solid", "mod": 1 },
+      { "score": "breathing", "mod": 1 },
+      { "score": "reaction", "mod": 1 }
+    ],
+    "mod_values": [
+      { "type": "BLEED", "rate": "1 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -5000 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -5000 }
+    ],
+    "periodic_message": { "message": "The gunshot wound on your %s is bleeding!", "rate": "1 seconds" },
+    "whitelist_body_part_types": [ "torso" ],
+    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
+  },
+  {
+    "id": "gunshot_generic",
+    "copy-from": "bleeding_gunshot_soft_tissue",
+    "type": "wound",
+    "name": { "str": "gunshot wound" },
+    "//": "7 to 14 days to heal.  Will eventually need a chance to turn into infected wounds, if not cleaned.",
+    "description": "You've been shot!  While you've managed to stop the bleeding, the site is still dirty and at risk of infection.",
+    "weight": 0,
+    "mod_values": [  ],
+    "periodic_message": {  },
+    "progress_timer": [
+      {
+        "to_wound": "dirty_gunshot_generic_healing_1",
+        "time": [ "1 days", "2 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
+      }
+    ]
+  }
+]
