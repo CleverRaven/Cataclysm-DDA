@@ -184,7 +184,7 @@ ret_val<void> Character::can_wear( const item &it, bool with_equip_change ) cons
                                                     it.type_name() );
             }
         }
-        if( it.covers( body_part_head ) && !it.has_flag( flag_SEMITANGIBLE ) &&
+        if( it.covers( *this, bp_type::head ) && !it.has_flag( flag_SEMITANGIBLE ) &&
             it.is_rigid() &&
             ( has_trait( trait_HORNS_POINTED ) || has_trait( trait_ANTENNAE ) ||
               has_trait( trait_ANTLERS ) ) ) {
@@ -243,7 +243,7 @@ ret_val<void> Character::can_wear( const item &it, bool with_equip_change ) cons
     }
 
     {
-        ret_val<void> power_armor_conflicts = worn.power_armor_conflicts( it );
+        ret_val<void> power_armor_conflicts = worn.power_armor_conflicts( it, *this );
         if( !power_armor_conflicts.success() ) {
             return power_armor_conflicts;
         }
@@ -919,7 +919,7 @@ bool Character::change_side( item_location &loc, bool interactive )
 
 bool Character::is_wearing_power_armor( bool *hasHelmet ) const
 {
-    return worn.is_wearing_power_armor( hasHelmet );
+    return worn.is_wearing_power_armor( *this, hasHelmet );
 }
 
 bool Character::is_wearing_active_power_armor() const
@@ -1320,7 +1320,7 @@ units::mass outfit::weight_carried_with_tweaks( const std::map<const item *, int
     return ret;
 }
 
-ret_val<void> outfit::power_armor_conflicts( const item &clothing ) const
+ret_val<void> outfit::power_armor_conflicts( const item &clothing, const Character &who ) const
 {
     if( clothing.is_power_armor() ) {
         for( const item &elem : worn ) {
@@ -1356,16 +1356,17 @@ ret_val<void> outfit::power_armor_conflicts( const item &clothing ) const
         bool has_helmet = false;
         if( !clothing.get_covered_body_parts().none() && !clothing.has_flag( flag_POWERARMOR_COMPATIBLE ) &&
             !clothing.has_flag( flag_AURA ) &&
-            ( is_wearing_power_armor( &has_helmet ) &&
-              ( has_helmet || !( clothing.covers( body_part_head ) || clothing.covers( body_part_mouth ) ||
-                                 clothing.covers( body_part_eyes ) ) ) ) ) {
+            ( is_wearing_power_armor( who, &has_helmet ) &&
+              ( has_helmet || !( clothing.covers( who, bp_type::head ) ||
+                                 clothing.covers( who, bp_type::mouth ) ||
+                                 clothing.covers( who, bp_type::sensor ) ) ) ) ) {
             return ret_val<void>::make_failure( _( "Can't wear %s with power armor!" ), clothing.tname() );
         }
     }
     return ret_val<void>::make_success();
 }
 
-bool outfit::is_wearing_power_armor( bool *has_helmet ) const
+bool outfit::is_wearing_power_armor( const Character &who, bool *has_helmet ) const
 {
     bool result = false;
     for( const item &elem : worn ) {
@@ -1378,7 +1379,7 @@ bool outfit::is_wearing_power_armor( bool *has_helmet ) const
         }
         // found power armor, continue search for helmet
         result = true;
-        if( elem.covers( body_part_head ) ) {
+        if( elem.covers( who, bp_type::head ) ) {
             *has_helmet = true;
             return true;
         }
@@ -2323,16 +2324,16 @@ void outfit::prepare_bodymap_info( bodygraph_info &info, const bodypart_id &bp,
             // some clothing flags provide warmth without providing coverage or encumbrance
             // these are included in the worn list so that players aren't confused about why body parts are warm
             // but not included in the later coverage and encumbrance calculations
-            if( ( bp == body_part_hand_l || bp == body_part_hand_r ) && armor.has_flag( flag_POCKETS ) &&
+            if( bp->has_type( bp_type::hand ) && armor.has_flag( flag_POCKETS ) &&
                 person.can_use_pockets() ) {
                 //~ name of a clothing/armor item, indicating it has pockets providing hand warmth
                 info.worn_names.push_back( string_format( _( "%s (pockets)" ), armor.tname() ) );
             }
-            if( bp == body_part_head && armor.has_flag( flag_HOOD ) && person.can_use_hood() ) {
+            if( bp->has_type( bp_type::head ) && armor.has_flag( flag_HOOD ) && person.can_use_hood() ) {
                 //~ name of a clothing/armor item, indicating it has a hood providing head warmth
                 info.worn_names.push_back( string_format( _( "%s (hood)" ), armor.tname() ) );
             }
-            if( bp == body_part_mouth && armor.has_flag( flag_COLLAR ) && person.can_use_collar() ) {
+            if( bp->has_type( bp_type::mouth ) && armor.has_flag( flag_COLLAR ) && person.can_use_collar() ) {
                 // collars don't cover or encumber, but do conditionally provide warmth
                 //~ name of a clothing/armor item, indicating it has a collar providing mouth warmth
                 info.worn_names.push_back( string_format( _( "%s (collar)" ), armor.tname() ) );

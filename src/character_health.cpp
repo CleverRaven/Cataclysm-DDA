@@ -393,7 +393,7 @@ void Character::calc_all_parts_hp( float hp_mod, float hp_adjustment, int str_ma
                         part.first->hp_mods.per_mod + part.first->hp_mods.health_mod * healthy_mod + fat_to_max_hp +
                         hp_adjustment ) * hp_mod;
 
-        if( has_trait( trait_GLASSJAW ) && part.first == body_part_head ) {
+        if( has_trait( trait_GLASSJAW ) && part.first->has_type( bp_type::head ) ) {
             new_max *= 0.8;
         }
 
@@ -2034,10 +2034,10 @@ float Character::healing_rate_medicine( float at_rest_quality, const bodypart_id
             float tmp_rate = static_cast<float>( eff.get_amount( "HEAL_RATE" ) ) / to_turns<int>
                              ( 24_hours );
 
-            if( bp == body_part_head ) {
+            if( bp->has_type( bp_type::head ) ) {
                 tmp_rate *= eff.get_amount( "HEAL_HEAD" ) / 100.0f;
             }
-            if( bp == body_part_torso ) {
+            if( bp->has_type( bp_type::torso ) ) {
                 tmp_rate *= eff.get_amount( "HEAL_TORSO" ) / 100.0f;
             }
             rate_medicine += tmp_rate;
@@ -2859,19 +2859,13 @@ dealt_damage_instance Character::deal_damage( Creature *source, bodypart_id bp,
         damage_instance acidblood_damage;
         // FIXME: Hardcoded damage type
         acidblood_damage.add_damage( damage_acid, rng( 4, 16 ) );
-        if( !one_in( 4 ) ) {
-            source->deal_damage( this, body_part_arm_l, acidblood_damage );
-            source->deal_damage( this, body_part_arm_r, acidblood_damage );
-        } else {
-            source->deal_damage( this, body_part_torso, acidblood_damage );
-            source->deal_damage( this, body_part_head, acidblood_damage );
-        }
+        const bodypart_id target_bp = source->get_random_body_part();
+        source->deal_damage( this, target_bp, acidblood_damage );
     }
 
     int recoil_mul = 100;
 
-    if( bp == body_part_hand_l || bp == body_part_arm_l ||
-        bp == body_part_hand_r || bp == body_part_arm_r ) {
+    if( bp->has_type( bp_type::arm ) || bp->has_type( bp_type::hand ) ) {
         recoil_mul = 200;
     } else if( bp == bodypart_str_id::NULL_ID() ) {
         debugmsg( "Wacky body part hit!" );
@@ -3039,8 +3033,8 @@ void Character::on_hurt( Creature *source, bool disturb /*= true*/ )
     }
 
     if( has_trait( trait_ADRENALINE ) && !has_effect( effect_adrenaline ) &&
-        ( get_part_hp_cur( body_part_head ) < 25 ||
-          get_part_hp_cur( body_part_torso ) < 15 ) ) {
+        ( get_part_hp_cur( get_only_body_part_of_type( bp_type::head ) ) < 25 ||
+          get_part_hp_cur( get_only_body_part_of_type( bp_type::torso ) ) < 15 ) ) {
         add_effect( effect_adrenaline, 20_minutes );
     }
 

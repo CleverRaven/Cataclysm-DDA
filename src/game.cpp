@@ -7583,15 +7583,16 @@ std::vector<std::string> game::get_dangerous_tile( const tripoint_bub_ms &dest_l
         }
     }
 
-    static const std::set< bodypart_str_id > sharp_bps = {
-        body_part_eyes, body_part_mouth, body_part_head,
-        body_part_leg_l, body_part_leg_r, body_part_foot_l,
-        body_part_foot_r, body_part_arm_l, body_part_arm_r,
-        body_part_hand_l, body_part_hand_r, body_part_torso
+    std::vector<bodypart_id> u_all_bps = u.get_all_body_parts();
+    const auto sharp_bp_check = [this]( const bodypart_id & bp ) {
+        return u.immune_to( bp, { damage_cut, 10 } );
     };
 
-    const auto sharp_bp_check = [this]( bodypart_id bp ) {
-        return u.immune_to( bp, { damage_cut, 10 } );
+    std::vector<bodypart_id> legs_and_feets = u.get_all_body_parts_of_type( bp_type::leg );
+    const std::vector<bodypart_id> feets = u.get_all_body_parts_of_type( bp_type::foot );
+    legs_and_feets.insert( legs_and_feets.end(), feets.begin(), feets.end() );
+    const auto bash_legs_check = [this]( const bodypart_id & bp ) {
+        return u.get_armor_type( damage_bash, bp ) >= 5;
     };
 
     // For future reference... It turns out that 78 is exactly the dex required to avoid all damage at the function call used elsewhere.
@@ -7599,21 +7600,37 @@ std::vector<std::string> game::get_dangerous_tile( const tripoint_bub_ms &dest_l
     // x_in_y(1+u.get_dex()/2, 40)
     const int magic_number_78 = 78;
 
-    if( here.has_flag( ter_furn_flag::TFLAG_ROUGH, dest_loc ) &&
-        !here.has_flag( ter_furn_flag::TFLAG_ROUGH, u.pos_bub() ) &&
-        !u.has_flag( json_flag_ALL_TERRAIN_NAVIGATION ) &&
+    const bool dest_is_rough = here.has_flag( ter_furn_flag::TFLAG_ROUGH, dest_loc );
+    const bool current_is_rough = !here.has_flag( ter_furn_flag::TFLAG_ROUGH, u.pos_bub() );
+    const bool u_have_all_ter_nav = !u.has_flag( json_flag_ALL_TERRAIN_NAVIGATION );
+
+    const bool u_leg_armor_is_sufficient = std::all_of(
+            legs_and_feets.begin(), legs_and_feets.end(), bash_legs_check );
+
+    const bool dest_is_sharp = here.has_flag( ter_furn_flag::TFLAG_SHARP, dest_loc );
+    const bool current_is_sharp = !here.has_flag( ter_furn_flag::TFLAG_SHARP, u.pos_bub() );
+    const bool move_is_within_the_veh = !( u.in_vehicle || here.veh_at( dest_loc ) );
+    // me no liking this bit here
+    const bool u_dex_is_78 = u.get_dex() >= magic_number_78;
+    // none is a dummy part here, since only monsters can be mounted, and monsters do not have bp
+    const bool mount_protects_u = !( u.is_mounted() &&
+                                     u.mounted_creature->get_armor_type( damage_cut, bodypart_id( "none" ) ) >= 10 );
+    const bool u_are_immune_to_damage = !std::all_of(
+                                            u_all_bps.begin(), u_all_bps.end(), sharp_bp_check );
+
+    if( dest_is_rough &&
+        !current_is_rough &&
+        !u_have_all_ter_nav &&
         !veh_dest &&
-        ( u.get_armor_type( damage_bash, bodypart_id( "foot_l" ) ) < 5 ||
-          u.get_armor_type( damage_bash, bodypart_id( "foot_r" ) ) < 5 ) ) { // NOLINT(bugprone-branch-clone)
+        u_leg_armor_is_sufficient ) {
         harmful_stuff.emplace_back( here.name( dest_loc ) );
-    } else if( here.has_flag( ter_furn_flag::TFLAG_SHARP, dest_loc ) &&
-               !here.has_flag( ter_furn_flag::TFLAG_SHARP, u.pos_bub() ) &&
-               !u.has_flag( json_flag_ALL_TERRAIN_NAVIGATION ) &&
-               !( u.in_vehicle || here.veh_at( dest_loc ) ) &&
-               u.get_dex() < magic_number_78 &&
-               !( u.is_mounted() &&
-                  u.mounted_creature->get_armor_type( damage_cut, bodypart_id( "torso" ) ) >= 10 ) &&
-               !std::all_of( sharp_bps.begin(), sharp_bps.end(), sharp_bp_check ) ) {
+    } else if( dest_is_sharp &&
+               !current_is_sharp &&
+               !u_have_all_ter_nav &&
+               !move_is_within_the_veh &&
+               !u_dex_is_78 &&
+               !mount_protects_u &&
+               !u_are_immune_to_damage ) {
         harmful_stuff.push_back( here.name( dest_loc ) );
     }
 
