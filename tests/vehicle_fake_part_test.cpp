@@ -1,3 +1,4 @@
+#include <array>
 #include <cmath>
 #include <cstddef>
 #include <set>
@@ -25,7 +26,7 @@
 #include "vehicle.h"
 #include "vpart_position.h"
 #include "vpart_range.h"
-
+class Creature;
 static const ter_str_id ter_t_concrete_wall( "t_concrete_wall" );
 
 static const vproto_id vehicle_prototype_bicycle( "bicycle" );
