@@ -34,7 +34,7 @@
     "copy-from": "bleeding_gunshot_glancing",
     "type": "wound",
     "name": { "str": "superficial gunshot wound" },
-    "description": "You have been shot, but it's left only superficial damage.  While you've managed to stop the bleeding, the site is still dirty and an infection risk.",
+    "description": "You have been shot, but it's left only superficial damage.  You've managed to stop the bleeding.",
     "weight": 0,
     "mod_values": [  ],
     "periodic_message": {  },
@@ -45,7 +45,7 @@
     "copy-from": "bleeding_gunshot_glancing",
     "type": "wound",
     "name": { "str": "superficial gunshot wound (emergency bandaged)", "str_pl": "superficial gunshot wounds (emergency bandaged)" },
-    "description": "The emergency bandage is applying pressure.  The bleeding should stop soon.  The wound is still dirty.",
+    "description": "The emergency bandage is applying pressure.  The bleeding should stop soon.",
     "weight": 0,
     "mod_values": [
       { "type": "BLEED", "rate": "7 seconds" },
@@ -73,20 +73,20 @@
     "pain": [ 10, 14 ],
     "severity": "CRITICAL",
     "limb_scores": [
-      { "score": "manip", "mod": 0.2 },
-      { "score": "block", "mod": 0.2 },
-      { "score": "grip", "mod": 0.2 },
-      { "score": "lift", "mod": 0.2 },
-      { "score": "swim", "mod": 0.2 },
-      { "score": "crawl", "mod": 0.2 },
-      { "score": "balance", "mod": 0.15 },
-      { "score": "footing", "mod": 0.15 },
-      { "score": "move_speed", "mod": 0.15 }
+      { "score": "manip", "mod": 0.275 },
+      { "score": "block", "mod": 0.275 },
+      { "score": "grip", "mod": 0.275 },
+      { "score": "lift", "mod": 0.275 },
+      { "score": "swim", "mod": 0.275 },
+      { "score": "crawl", "mod": 0.275 },
+      { "score": "balance", "mod": 0.175 },
+      { "score": "footing", "mod": 0.175 },
+      { "score": "move_speed", "mod": 0.175 }
     ],
     "mod_values": [
       { "type": "BLEED", "rate": "3 seconds" },
-      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -10 },
-      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -10 }
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -13 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -13 }
     ],
     "periodic_message": { "message": "The gunshot wound on your %s is bleeding!", "rate": "40 seconds" },
     "blacklist_body_part_types": [ "sensor", "torso", "head" ],
@@ -100,12 +100,12 @@
       "str": "gunshot wound (soft tissue) (emergency bandaged)",
       "str_pl": "gunshot wounds (soft tissue) (emergency bandaged)"
     },
-    "description": "The emergency bandage is applying pressure, it should stop bleeding before it becomes too much of a problem.  The site of the injury is still dirty.",
+    "description": "The emergency bandage is applying pressure to a gunshot wound.  It should stop bleeding before it becomes too much of a problem.",
     "weight": 0,
     "mod_values": [
       { "type": "BLEED", "rate": "6 seconds" },
-      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -6 },
-      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -6 }
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -10 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -10 }
     ],
     "periodic_message": { "message": "The emergency bandage maintains pressure on your bleeding gunshot wound.", "rate": "1 minutes" },
     "progress_timer": [
@@ -151,7 +151,7 @@
     "copy-from": "bleeding_gunshot_arteriovenous",
     "type": "wound",
     "name": { "str": "gunshot wound (emergency bandaged)", "str_pl": "gunshot wounds (emergency bandaged)" },
-    "description": "The emergency bandage is applying pressure - you can only hope it will stop the bleeding in time.  The site is still dirty and at risk of infection.",
+    "description": "The emergency bandage is applying pressure to a gunshot wound - you can only hope it will stop the bleeding in time.",
     "weight": 0,
     "mod_values": [
       { "type": "BLEED", "rate": "2 seconds" },
@@ -171,7 +171,7 @@
     "id": "bleeding_gunshot_large",
     "type": "wound",
     "name": { "str": "bleeding large gunshot wound" },
-    "description": "You have been shot and your life is in immediate danger!  The wound is hemorrhaging catastrophically.",
+    "description": "You have been shot and your life is in immediate danger!  Blood pours from the wound!",
     "damage_types": [ "bullet" ],
     "damage_required": [ 30, 9999 ],
     "pain": [ 26, 36 ],
@@ -189,8 +189,8 @@
     ],
     "mod_values": [
       { "type": "BLEED", "rate": "1 seconds" },
-      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -46 },
-      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -46 }
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -23 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -23 }
     ],
     "periodic_message": { "message": "The gunshot wound on your %s is bleeding!", "rate": "10 seconds" },
     "blacklist_body_part_types": [ "sensor", "head", "torso" ],
@@ -200,18 +200,11 @@
     "id": "gunshot_large",
     "copy-from": "bleeding_gunshot_large",
     "type": "wound",
-    "name": { "str": "dirty large gunshot wound" },
-    "description": "You have been shot!  While you're no longer losing blood, the wound is still dirty and needs to be cleaned.",
+    "name": { "str": "large gunshot wound" },
+    "description": "You have been shot!  It's no longer bleeding, but the wound is still open.",
     "weight": 0,
     "mod_values": [  ],
-    "periodic_message": {  },
-    "progress_timer": [
-      {
-        "to_wound": "dirty_gunshot_large_healing_1",
-        "time": [ "1 days", "2 days" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
-      }
-    ]
+    "periodic_message": {  }
   },
   {
     "id": "emergency_gunshot_large",
@@ -264,8 +257,8 @@
     ],
     "mod_values": [
       { "type": "BLEED", "rate": "1 seconds" },
-      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -20 },
-      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -20 }
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -26 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -26 }
     ],
     "periodic_message": { "message": "The gunshot wound on your %s is bleeding!", "rate": "6 seconds" },
     "whitelist_body_part_types": [ "head" ],
@@ -371,8 +364,8 @@
     ],
     "mod_values": [
       { "type": "BLEED", "rate": "3 seconds" },
-      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -10 },
-      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -10 }
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -13 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -13 }
     ],
     "periodic_message": { "message": "The gunshot wound on your %s is bleeding!", "rate": "40 seconds" },
     "whitelist_body_part_types": [ "torso" ],
@@ -386,12 +379,12 @@
       "str": "gunshot wound (soft tissue) (emergency bandaged)",
       "str_pl": "gunshot wounds (soft tissue) (emergency bandaged)"
     },
-    "description": "The emergency bandage is applying pressure, it should stop bleeding before it becomes too much of a problem.  The site of the injury is still dirty.",
+    "description": "The emergency bandage is applying pressure.  It should stop bleeding before it becomes too much of a problem.",
     "weight": 0,
     "mod_values": [
       { "type": "BLEED", "rate": "6 seconds" },
-      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -6 },
-      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -6 }
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -10 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -10 }
     ],
     "periodic_message": { "message": "The emergency bandage maintains pressure on your bleeding gunshot wound.", "rate": "1 minutes" },
     "progress_timer": [
@@ -429,8 +422,8 @@
     ],
     "mod_values": [
       { "type": "BLEED", "rate": "2 seconds" },
-      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -17 },
-      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -17 }
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -34 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -34 }
     ],
     "periodic_message": { "message": "The gunshot wound on your %s is bleeding!", "rate": "20 seconds" },
     "whitelist_body_part_types": [ "torso" ],
@@ -441,12 +434,12 @@
     "copy-from": "bleeding_gunshot_arteriovenous_torso",
     "type": "wound",
     "name": { "str": "gunshot wound (emergency bandaged)", "str_pl": "gunshot wounds (emergency bandaged)" },
-    "description": "The emergency bandage is applying pressure - you can only hope it will stop the bleeding in time.  The site is still dirty and at risk of infection.",
+    "description": "The emergency bandage is applying pressure - you can only hope it will stop the bleeding in time.",
     "weight": 0,
     "mod_values": [
       { "type": "BLEED", "rate": "2 seconds" },
-      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -14 },
-      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -14 }
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -28 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -28 }
     ],
     "periodic_message": { "message": "Your wound is still bleeding under the emergency bandage.", "rate": "1 minutes" },
     "progress_timer": [
@@ -461,7 +454,7 @@
     "id": "gunshot_torsoshot",
     "type": "wound",
     "name": { "str": "catastrophic gunshot" },
-    "description": "A gunshot has caused significant damage to your internal organs.  <color_red>Death approaches</color>.",
+    "description": "A gunshot has caused significant damage to your torso.  You're losing a lot of blood.  <color_red>Death approaches</color>.",
     "weight": 10,
     "damage_types": [ "bullet" ],
     "damage_required": [ 11, 9999 ],
@@ -496,17 +489,9 @@
     "copy-from": "bleeding_gunshot_soft_tissue",
     "type": "wound",
     "name": { "str": "gunshot wound" },
-    "//": "7 to 14 days to heal.  Will eventually need a chance to turn into infected wounds, if not cleaned.",
-    "description": "You've been shot!  While you've managed to stop the bleeding, the site is still dirty and at risk of infection.",
+    "description": "You've been shot!  You've managed to stop the bleeding, but the wound is still open.",
     "weight": 0,
     "mod_values": [  ],
-    "periodic_message": {  },
-    "progress_timer": [
-      {
-        "to_wound": "dirty_gunshot_generic_healing_1",
-        "time": [ "1 days", "2 days" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
-      }
-    ]
+    "periodic_message": {  }
   }
 ]
