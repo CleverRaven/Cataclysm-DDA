@@ -1134,7 +1134,7 @@
     "longest_side": "160 cm",
     "to_hit": { "grip": "weapon", "length": "long", "surface": "line", "balance": "neutral" },
     "price_postapoc": "50 USD",
-    "qualities": [ [ "CUT", 1 ], [ "BUTCHER", -70 ] [ "COOK", 1 ] ],
+    "qualities": [ [ "CUT", 1 ], [ "BUTCHER", -70 ], [ "COOK", 1 ] ],
     "use_action": [ "HEAT_SOLID_ITEMS" ],
     "melee_damage": { "bash": 28, "cut": 31 }
   },
