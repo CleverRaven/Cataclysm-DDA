@@ -474,7 +474,15 @@ Sign-off with `bundletool build-apks --bundle .../app.aab --output app.apks --co
 
 ### Additional notes
 
-The app stores data files on the device in `/sdcard/Android/data/com.cleverraven.cataclysmdda/files`. Saves are backwards compatible with the desktop version.
+The app stores data files in `/sdcard/Android/data/com.cleverraven.cataclysmdda/files`.
+User files (saves, configuration, mods and custom tilesets) are stored in `/sdcard/Android/media/com.cleverraven.cataclysmdda/files`.
+List of directories, considered as user files: `config`, `save`, `mods`, `sound`, `font`, `templates`, `memorial`, `achievements`, `graveyard`, `gfx`.
+
+Existing installations, which have user files in `/sdcard/Android/data`, are migrated automatically on the first launch after updating.
+
+On Android 9 and older, both data files and user files remain in the app specific storage directory.
+
+All data is backwards compatible with the desktop version.
 
 To override Gradle defaults locally without editing `gradle.properties`, drop a `local.properties` file in `android/`:
 
