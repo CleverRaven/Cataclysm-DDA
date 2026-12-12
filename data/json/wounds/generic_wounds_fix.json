@@ -1,6 +1,6 @@
 [
   {
-    "abstract": "clean_wound_small",
+    "abstract": "clean_wound_1",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -10,7 +10,7 @@
     "proficiencies": [ { "proficiency": "prof_wound_care", "time_save": 0.9 } ]
   },
   {
-    "abstract": "clean_wound_medium",
+    "abstract": "clean_wound_2",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -20,7 +20,7 @@
     "proficiencies": [ { "proficiency": "prof_wound_care", "time_save": 0.9 } ]
   },
   {
-    "abstract": "clean_wound_bad",
+    "abstract": "clean_wound_3",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -30,7 +30,7 @@
     "proficiencies": [ { "proficiency": "prof_wound_care", "time_save": 0.9 } ]
   },
   {
-    "abstract": "clean_wound_terrible",
+    "abstract": "clean_wound_4",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -40,7 +40,7 @@
     "proficiencies": [ { "proficiency": "prof_wound_care", "time_save": 0.9 } ]
   },
   {
-    "abstract": "bandage_wound_small",
+    "abstract": "bandage_wound_1",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -49,7 +49,7 @@
     "requirements": [ [ "wound_bandage_small", 1 ] ]
   },
   {
-    "abstract": "bandage_wound_medium",
+    "abstract": "bandage_wound_2",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -59,7 +59,7 @@
     "proficiencies": [ { "proficiency": "prof_wound_care", "time_save": 0.8 } ]
   },
   {
-    "abstract": "bandage_wound_bad",
+    "abstract": "bandage_wound_3",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -69,7 +69,7 @@
     "proficiencies": [ { "proficiency": "prof_wound_care", "time_save": 0.7 } ]
   },
   {
-    "abstract": "bandage_wound_terrible",
+    "abstract": "bandage_wound_4",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -79,7 +79,7 @@
     "proficiencies": [ { "proficiency": "prof_wound_care", "time_save": 0.7 } ]
   },
   {
-    "abstract": "bleed_wound_medium",
+    "abstract": "bleed_wound_2",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -92,7 +92,7 @@
     ]
   },
   {
-    "abstract": "bleed_wound_bad",
+    "abstract": "bleed_wound_3",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -105,7 +105,7 @@
     ]
   },
   {
-    "abstract": "bleed_wound_terrible",
+    "abstract": "bleed_wound_4",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -118,7 +118,7 @@
     ]
   },
   {
-    "abstract": "bleed_wound_difficult_medium",
+    "abstract": "bleed_wound_difficult_2",
     "//0": "difficult as in: stab wounds, bullet wounds, or similar things.  wounds that probably require packing or relatively advanced firstaid",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
@@ -132,7 +132,7 @@
     ]
   },
   {
-    "abstract": "bleed_wound_difficult_bad",
+    "abstract": "bleed_wound_difficult_3",
     "//0": "difficult as in: stab wounds, bullet wounds, or similar things.",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
@@ -146,7 +146,7 @@
     ]
   },
   {
-    "abstract": "bleed_wound_difficult_terrible",
+    "abstract": "bleed_wound_difficult_4",
     "//0": "difficult as in: stab wounds, bullet wounds, or similar things.",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
@@ -160,7 +160,7 @@
     ]
   },
   {
-    "abstract": "bleed_wound_medium_alternate",
+    "abstract": "bleed_wound_2_alternate",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -173,7 +173,7 @@
     ]
   },
   {
-    "abstract": "bleed_wound_bad_alternate",
+    "abstract": "bleed_wound_3_alternate",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -186,7 +186,7 @@
     ]
   },
   {
-    "abstract": "bleed_wound_terrible_alternate",
+    "abstract": "bleed_wound_4_alternate",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -199,7 +199,7 @@
     ]
   },
   {
-    "abstract": "bleed_wound_difficult_medium_alternate",
+    "abstract": "bleed_wound_difficult_2_alternate",
     "//0": "difficult as in: stab wounds, bullet wounds, or similar things.  wounds that probably require packing or relatively advanced firstaid",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
@@ -213,7 +213,7 @@
     ]
   },
   {
-    "abstract": "bleed_wound_difficult_bad_alternate",
+    "abstract": "bleed_wound_difficult_3_alternate",
     "//0": "difficult as in: stab wounds, bullet wounds, or similar things.",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
@@ -227,7 +227,7 @@
     ]
   },
   {
-    "abstract": "bleed_wound_difficult_terrible_alternate",
+    "abstract": "bleed_wound_difficult_4_alternate",
     "//0": "difficult as in: stab wounds, bullet wounds, or similar things.",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
@@ -241,7 +241,7 @@
     ]
   },
   {
-    "abstract": "bleed_wound_medium_bandages",
+    "abstract": "bleed_wound_2_bandages",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -254,7 +254,7 @@
     ]
   },
   {
-    "abstract": "bleed_wound_bad_bandages",
+    "abstract": "bleed_wound_3_bandages",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -267,7 +267,7 @@
     ]
   },
   {
-    "abstract": "bleed_wound_terrible_bandages",
+    "abstract": "bleed_wound_4_bandages",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -293,7 +293,7 @@
     ]
   },
   {
-    "abstract": "bleed_wound_medium_pressure",
+    "abstract": "bleed_wound_2_pressure",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -305,7 +305,7 @@
     ]
   },
   {
-    "abstract": "bleed_wound_bad_pressure",
+    "abstract": "bleed_wound_3_pressure",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -317,7 +317,7 @@
     ]
   },
   {
-    "abstract": "bleed_wound_terrible_pressure",
+    "abstract": "bleed_wound_4_pressure",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -329,7 +329,7 @@
     ]
   },
   {
-    "abstract": "bleed_wound_difficult_medium_bandages",
+    "abstract": "bleed_wound_difficult_2_bandages",
     "//0": "difficult as in: stab wounds, bullet wounds, or similar things.  wounds that probably require packing or relatively advanced firstaid",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
@@ -343,7 +343,7 @@
     ]
   },
   {
-    "abstract": "bleed_wound_difficult_bad_bandages",
+    "abstract": "bleed_wound_difficult_3_bandages",
     "//0": "difficult as in: stab wounds, bullet wounds, or similar things.",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
@@ -357,7 +357,7 @@
     ]
   },
   {
-    "abstract": "bleed_wound_difficult_terrible_bandages",
+    "abstract": "bleed_wound_difficult_4_bandages",
     "//0": "difficult as in: stab wounds, bullet wounds, or similar things.",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
@@ -371,7 +371,7 @@
     ]
   },
   {
-    "abstract": "bleed_wound_difficult_medium_pressure",
+    "abstract": "bleed_wound_difficult_2_pressure",
     "//0": "difficult as in: stab wounds, bullet wounds, or similar things.  wounds that probably require packing or relatively advanced firstaid",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
@@ -384,7 +384,7 @@
     ]
   },
   {
-    "abstract": "bleed_wound_difficult_bad_pressure",
+    "abstract": "bleed_wound_difficult_3_pressure",
     "//0": "difficult as in: stab wounds, bullet wounds, or similar things.",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
@@ -397,7 +397,7 @@
     ]
   },
   {
-    "abstract": "bleed_wound_difficult_terrible_pressure",
+    "abstract": "bleed_wound_difficult_4_pressure",
     "//0": "difficult as in: stab wounds, bullet wounds, or similar things.",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",

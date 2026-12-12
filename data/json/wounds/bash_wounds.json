@@ -1,6 +1,6 @@
 [
   {
-    "id": "bruise_small",
+    "id": "bruise_1",
     "type": "wound",
     "name": { "str_sp": "light bruising" },
     "description": "A small patch of your skin has been left off color and slightly tender.",
@@ -10,7 +10,7 @@
     "damage_required": [ 1, 10 ],
     "pain": [ 1, 2 ],
     "progress_timer": [ { "//": "removes wound", "time": [ "2 days", "4 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
-    "wound_progression": [ { "id": "bruise_medium", "chance": 50 } ],
+    "wound_progression": [ { "id": "bruise_2", "chance": 50 } ],
     "limb_scores": [
       { "score": "manip", "mod": 0.05 },
       { "score": "block", "mod": 0.05 },
@@ -27,7 +27,7 @@
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
   },
   {
-    "id": "bruise_medium",
+    "id": "bruise_2",
     "type": "wound",
     "name": { "str_sp": "bruising" },
     "description": "Parts of your skin are a light reddish color, and it's rather tender to the touch.",
@@ -36,10 +36,10 @@
     "damage_types": [ "bash" ],
     "damage_required": [ 10, 14 ],
     "pain": [ 5, 8 ],
-    "wound_progression": [ { "id": "bruise_bad", "chance": 70 } ],
+    "wound_progression": [ { "id": "bruise_3", "chance": 70 } ],
     "progress_timer": [
       {
-        "to_wound": "bruise_small",
+        "to_wound": "bruise_1",
         "time": [ "2 days", "3 days 12 hours" ],
         "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
         "message": "The bruising on your %s is faint now, and will soon disappear."
@@ -61,7 +61,7 @@
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
   },
   {
-    "id": "bruise_bad",
+    "id": "bruise_3",
     "type": "wound",
     "name": { "str_sp": "heavy bruising" },
     "description": "The skin here is a deep purple, and a sharp painful jolt shoots through you whenever you touch the area.",
@@ -70,10 +70,10 @@
     "damage_types": [ "bash" ],
     "damage_required": [ 15, 25 ],
     "pain": [ 10, 15 ],
-    "wound_progression": [ { "id": "bruise_terrible", "chance": 70 }, { "id": "bleeding_laceration_medium", "chance": 50 } ],
+    "wound_progression": [ { "id": "bruise_4", "chance": 70 }, { "id": "bleeding_laceration_1", "chance": 50 } ],
     "progress_timer": [
       {
-        "to_wound": "bruise_medium",
+        "to_wound": "bruise_2",
         "time": [ "2 days 12 hours", "4 days" ],
         "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
         "message": "The heavy bruising on your %s has lessened in color, and is no longer as painful."
@@ -95,7 +95,7 @@
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
   },
   {
-    "id": "bruise_terrible",
+    "id": "bruise_4",
     "type": "wound",
     "name": { "str_sp": "severe bruising" },
     "description": "The skin here is a terrifying patchwork of red, purple, blue, and almost black.  Every small movement and touch brings aftershocks of pain to the area you can feel all the way to your bones.  Getting hit again here could be very bad.",
@@ -104,10 +104,10 @@
     "damage_types": [ "bash" ],
     "damage_required": [ 26, 34 ],
     "pain": [ 16, 21 ],
-    "wound_progression": [ { "id": "bone_fractured", "chance": 50 }, { "id": "bleeding_laceration_bad", "chance": 80 } ],
+    "wound_progression": [ { "id": "bone_fractured", "chance": 50 }, { "id": "bleeding_laceration_2", "chance": 80 } ],
     "progress_timer": [
       {
-        "to_wound": "bruise_bad",
+        "to_wound": "bruise_3",
         "time": [ "3 days", "4 days 12 hours" ],
         "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
         "message": "It still hurts quite a bit, but the color on your %s has faded and the pain lessened somewhat."
@@ -129,7 +129,7 @@
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
   },
   {
-    "id": "bleeding_laceration_medium",
+    "id": "bleeding_laceration_1",
     "type": "wound",
     "name": { "str": "bleeding torn skin", "str_pl": "bleeding torn skin sections" },
     "description": "A tender part of your skin has been hit hard enough to tear it open, causing blood to drip out.",
@@ -139,7 +139,7 @@
     "damage_required": [ 20, 25 ],
     "pain": [ 14, 20 ],
     "severity": "MAJOR",
-    "wound_progression": [ { "id": "laceration_bad", "chance": 70 } ],
+    "wound_progression": [ { "id": "laceration_2", "chance": 70 } ],
     "limb_scores": [
       { "score": "manip", "mod": 0.3 },
       { "score": "block", "mod": 0.3 },
@@ -161,7 +161,7 @@
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
   },
   {
-    "id": "bleeding_laceration_bad",
+    "id": "bleeding_laceration_2",
     "type": "wound",
     "name": { "str": "bleeding badly torn skin", "str_pl": "bleeding badly torn skin sections" },
     "description": "A tender part of your skin has been hit hard enough to tear it open completely, causing blood to flow out.",
@@ -359,44 +359,44 @@
     "wound_progression": [ { "id": "bone_fractured", "chance": 100 } ]
   },
   {
-    "id": "laceration_medium",
-    "copy-from": "bleeding_laceration_medium",
+    "id": "laceration_1",
+    "copy-from": "bleeding_laceration_1",
     "type": "wound",
     "name": { "str": "torn skin" },
     "description": "Your skin has been torn open, but the bleeding has stopped.  It's still dirty and needs to be cleaned out.",
     "weight": 0,
     "mod_values": [  ],
     "periodic_message": {  },
-    "wound_progression": [ { "id": "bleeding_laceration_medium", "chance": 40 } ]
+    "wound_progression": [ { "id": "bleeding_laceration_1", "chance": 40 } ]
   },
   {
-    "id": "laceration_bad",
-    "copy-from": "bleeding_laceration_bad",
+    "id": "laceration_2",
+    "copy-from": "bleeding_laceration_2",
     "type": "wound",
     "name": { "str": "badly torn skin" },
     "description": "Your skin has been ripped open, but you've managed to staunch the bleeding.  It's still dirty and needs to be cleaned out.",
     "weight": 0,
     "mod_values": [  ],
     "periodic_message": {  },
-    "wound_progression": [ { "id": "bleeding_laceration_bad", "chance": 45 } ]
+    "wound_progression": [ { "id": "bleeding_laceration_2", "chance": 45 } ]
   },
   {
-    "id": "clean_laceration_medium",
-    "copy-from": "laceration_medium",
+    "id": "clean_laceration_1",
+    "copy-from": "laceration_1",
     "type": "wound",
     "name": { "str": "clean torn skin" },
     "description": "Your skin has been torn open, but the bleeding has stopped and the wound is clean.",
     "progress_timer": [ { "//": "removes wound", "time": [ "3 days", "5 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ]
   },
   {
-    "id": "clean_laceration_bad",
-    "copy-from": "laceration_bad",
+    "id": "clean_laceration_2",
+    "copy-from": "laceration_2",
     "type": "wound",
     "name": { "str": "clean badly torn skin" },
     "description": "Your skin has been ripped open, but the bleeding has stopped and the wound is clean.",
     "progress_timer": [
       {
-        "to_wound": "clean_laceration_medium",
+        "to_wound": "clean_laceration_1",
         "time": [ "2 days 12 hours", "4 days 12 hours" ],
         "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
         "message": "The badly torn skin on your %s has started to close up, though a bandage would still help it heal."
@@ -404,8 +404,8 @@
     ]
   },
   {
-    "id": "bandaged_laceration_medium",
-    "copy-from": "laceration_medium",
+    "id": "bandaged_laceration_1",
+    "copy-from": "laceration_1",
     "type": "wound",
     "name": { "str": "bandaged torn skin" },
     "description": "Your torn skin has been cleaned and bandaged.  All that's left is to wait for it to heal.",
@@ -418,14 +418,14 @@
     ]
   },
   {
-    "id": "bandaged_laceration_bad",
-    "copy-from": "laceration_bad",
+    "id": "bandaged_laceration_2",
+    "copy-from": "laceration_2",
     "type": "wound",
     "name": { "str": "bandaged badly torn skin" },
     "description": "Your ripped skin has been cleaned and bandaged.  All that's left is to wait for it to heal.",
     "progress_timer": [
       {
-        "to_wound": "bandaged_laceration_old_medium",
+        "to_wound": "bandaged_laceration_old_1",
         "time": [ "2 days", "3 days 12 hours" ],
         "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
         "message": "The badly torn skin on your %s has started to close up, but the dressing has grown old and is in need of replacing."
@@ -433,8 +433,8 @@
     ]
   },
   {
-    "id": "bandaged_laceration_old_medium",
-    "copy-from": "clean_laceration_medium",
+    "id": "bandaged_laceration_old_1",
+    "copy-from": "clean_laceration_1",
     "type": "wound",
     "name": { "str": "bandaged torn skin (old dressing)", "str_pl": "bandaged torn skin sections (old dressing)" },
     "description": "Your torn skin is starting to close up. It will heal soon, but the dressing has grown old and is in need of replacing."
