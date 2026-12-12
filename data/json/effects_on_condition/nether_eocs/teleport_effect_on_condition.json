@@ -2,7 +2,10 @@
   {
     "type": "effect_on_condition",
     "id": "EOC_DIMENSION_TELE_SICKNESS",
-    "effect": [
+    "//": "for uncontrolled/wild teleports across dimensions - anywhere you'd expect there to be very bad effects",
+    "condition": { "u_has_trait": "PORTAL_DEPENDENT" },
+    "effect": { "u_message": "You shrug off a brief moment of disorientation.  You're somewhere else.", "type": "good" },
+    "false_effect": [
       { "math": [ "_tele_sickness_dur = time(' 20 minutes')" ] },
       { "if": { "u_has_worn_with_flag": "PORTAL_PROOF" }, "then": { "math": [ "_tele_sickness_dur *= 0.5" ] } },
       { "if": { "u_has_worn_with_flag": "PSYSHIELD_PARTIAL" }, "then": { "math": [ "_tele_sickness_dur *= 0.5" ] } },
@@ -17,9 +20,29 @@
       },
       { "u_add_effect": "teleglow", "duration": { "context_val": "tele_sickness_dur" } },
       {
-        "if": { "not": { "u_has_trait": "anti_shape" } },
-        "then": { "u_add_effect": "nausea", "duration": { "context_val": "tele_sickness_dur" } }
+        "if": { "math": [ "_tele_sickness_dur < time(' 20 minutes')" ] },
+        "then": {
+          "u_message": "Something assaults your senses and they prickle.  You feel partially protected from it, but something is still off.",
+          "type": "good"
+        },
+        "else": { "u_message": "All of your senses prickle.  Something is wrong.", "type": "bad" }
+      },
+      {
+        "if": { "u_has_trait": "anti_shape" },
+        "then": { "u_message": "You shrug off a brief wave of nausea.", "type": "good" },
+        "else": [
+          { "u_add_effect": "nausea", "duration": { "context_val": "tele_sickness_dur" } },
+          { "u_message": "You feel nauseated.", "type": "bad" }
+        ]
       }
     ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_DIMENSION_TELE_SICKNESS_WEAK",
+    "//": "for 'controlled' teleports, like those between parts of the Labyrinth, or via the Portal Storm Entity - where you just get physically disoriented",
+    "condition": { "or": [ { "u_has_trait": "anti_shape" }, { "u_has_trait": "PORTAL_DEPENDENT" } ] },
+    "effect": { "u_message": "You shrug off a brief wave of nausea.", "type": "good" },
+    "false_effect": [ { "u_add_effect": "nausea", "duration": 60 }, { "u_message": "You feel nauseated.", "type": "bad" } ]
   }
 ]
