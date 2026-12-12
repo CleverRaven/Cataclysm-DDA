@@ -64,5 +64,54 @@
     "min_field_intensity": 4,
     "max_field_intensity": 7,
     "field_chance": 2
+  },
+  {
+    "id": "nether_attunement_electrokinetic_faults_and_cyborgs",
+    "type": "SPELL",
+    "name": { "str": "Nether Attunement Apply Faults Damage Cyborgs", "//~": "NO_I18N" },
+    "valid_targets": [ "self" ],
+    "description": { "str": "Shorts out electronics and damages cyborgs, including the player if they're a cyborg.", "//~": "NO_I18N" },
+    "message": "",
+    "flags": [ "PSIONIC", "SILENT", "NO_EXPLOSION_SFX" ],
+    "effect": "effect_on_condition",
+    "shape": "EOC_NETHER_ATTUNEMENT_ELECTROKINETIC_FAULTS_AND_CYBORGS"
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NETHER_ATTUNEMENT_ELECTROKINETIC_FAULTS_AND_CYBORGS",
+    "effect": [
+      { "math": [ "u_rand_aoe = (rand(10) + 10) * max( (u_vitamin('vitamin_psionic_drain') / 2), 1)" ] },
+      { "u_cast_spell": { "id": "nether_attunement_electrokinetic_faults_and_cyborgs_cause_faults" } },
+      { "u_cast_spell": { "id": "nether_attunement_electrokinetic_faults_and_cyborgs_damage_cyborgs" } }
+    ]
+  },
+  {
+    "id": "nether_attunement_electrokinetic_faults_and_cyborgs_damage_cyborgs",
+    "type": "SPELL",
+    "name": { "str": "Nether Attunement Electrokinetic Fault Damage Cyborgs", "//~": "NO_I18N" },
+    "description": { "str": "Causes lightning damage to cyborgs, including NPCs with cyberframes, or you.", "//~": "NO_I18N" },
+    "valid_targets": [ "self", "ally", "hostile" ],
+    "target_condition": {
+      "or": [
+        { "npc_has_species": "CYBORG" },
+        { "npc_has_bionics": "bio_exodii_cyberframe_1a" },
+        { "npc_has_bionics": "bio_exodii_cyberframe_1b" },
+        { "npc_has_bionics": "bio_creeyncaggii" },
+        { "npc_has_any_trait": [ "EXODII_BODY_1" ] }
+      ]
+    },
+    "message": "",
+    "flags": [ "PSIONIC", "SILENT", "NO_EXPLOSION_SFX", "RANDOM_DAMAGE", "IGNORE_WALLS", "SPLIT_DAMAGE" ],
+    "effect": "attack",
+    "shape": "blast",
+    "min_aoe": { "math": [ "u_rand_aoe" ] },
+    "max_aoe": { "math": [ "u_rand_aoe" ] },
+    "damage_type": "electric",
+    "min_damage": { "math": [ "40 * max( (u_vitamin('vitamin_psionic_drain') / 2), 1)" ] },
+    "max_damage": { "math": [ "120 * max( (u_vitamin('vitamin_psionic_drain') / 2), 1)" ] },
+    "field_id": "fd_electricity",
+    "min_field_intensity": 4,
+    "max_field_intensity": 7,
+    "field_chance": 2
   }
 ]
