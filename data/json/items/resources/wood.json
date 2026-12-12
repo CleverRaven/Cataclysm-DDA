@@ -127,7 +127,7 @@
     "weapon_category": [ "POLEARMS" ],
     "price": "40 USD",
     "price_postapoc": "50 cent",
-    "to_hit": { "grip": "weapon", "length": "long", "surface": "point", "balance": "good" },
+    "to_hit": { "grip": "weapon", "length": "long", "surface": "point", "balance": "uneven" },
     "qualities": [ [ "HAMMER", 1 ] ],
     "melee_damage": { "bash": 19 }
   },
