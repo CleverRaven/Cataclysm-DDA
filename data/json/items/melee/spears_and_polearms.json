@@ -623,7 +623,7 @@
       { "fault_group": "steel_smithed_craft_failures" }
     ],
     "price_postapoc": "100 USD",
-    "qualities": [ [ "COOK", 1 ], [ "BUTCHER", -70 ] ],
+    "qualities": [ [ "COOK", 1 ], [ "CUT", 1 ], [ "BUTCHER", -70 ] ],
     "use_action": [ "HEAT_SOLID_ITEMS" ],
     "category": "weapons",
     "melee_damage": { "bash": 15, "cut": 49 }
@@ -663,7 +663,7 @@
     "to_hit": { "grip": "solid", "length": "long", "surface": "line", "balance": "uneven" },
     "faults": [ { "fault_group": "handle_long", "weight_mult": 4 }, { "fault_group": "blade_general" } ],
     "price_postapoc": "10 USD",
-    "qualities": [ [ "BUTCHER", -70 ], [ "AXE", 2 ] ],
+    "qualities": [ [ "CUT", 1 ], [ "BUTCHER", -70 ], [ "AXE", 2 ] ],
     "category": "weapons",
     "melee_damage": { "bash": 14, "cut": 26 }
   },
@@ -1134,7 +1134,7 @@
     "longest_side": "160 cm",
     "to_hit": { "grip": "weapon", "length": "long", "surface": "line", "balance": "neutral" },
     "price_postapoc": "50 USD",
-    "qualities": [ [ "COOK", 1 ] ],
+    "qualities": [ [ "CUT", 1 ], [ "BUTCHER", -70 ] [ "COOK", 1 ] ],
     "use_action": [ "HEAT_SOLID_ITEMS" ],
     "melee_damage": { "bash": 28, "cut": 31 }
   },
