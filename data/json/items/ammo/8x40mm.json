@@ -9,7 +9,7 @@
     "weight": "12 g",
     "volume": "150 ml",
     "price": "116 USD",
-    "price_postapoc": "80 USD",
+    "price_postapoc": "9 USD",
     "flags": [ "IRREPLACEABLE_CONSUMABLE", "CASELESS_ROUNDS" ],
     "material": [ { "type": "steel", "portion": 33 }, { "type": "plastic", "portion": 50 }, { "type": "powder", "portion": 17 } ],
     "symbol": "=",
