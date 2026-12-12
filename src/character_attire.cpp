@@ -47,7 +47,11 @@
 #include "value_ptr.h"
 #include "viewer.h"
 
+static const damage_type_id damage_bash( "bash" );
+static const damage_type_id damage_bullet( "bullet" );
+static const damage_type_id damage_cut( "cut" );
 static const damage_type_id damage_heat( "heat" );
+static const damage_type_id damage_stab( "stab" );
 
 static const efftype_id effect_heating_bionic( "heating_bionic" );
 static const efftype_id effect_incorporeal( "incorporeal" );
@@ -1914,8 +1918,20 @@ item &outfit::front()
     return worn.front();
 }
 
+static float bash_conversion( const damage_type_id &dt )
+{
+    if( dt == damage_bullet ) {
+        return 0.30f;
+    } else if( dt == damage_stab ) {
+        return 0.10f;
+    } else if( dt == damage_cut ) {
+        return 0.05f;
+    }
+    return 0.0f;
+}
+
 void outfit::absorb_damage( Character &guy, damage_unit &elem, bodypart_id bp,
-                            std::list<item> &worn_remains, bool &armor_destroyed )
+                            std::list<item> &worn_remains, bool &armor_destroyed, float &bash_out )
 {
     const map &here = get_map();
 
@@ -1930,6 +1946,10 @@ void outfit::absorb_damage( Character &guy, damage_unit &elem, bodypart_id bp,
 
     // generate a single roll for determining if hit
     int roll = rng( 1, 100 );
+
+    // Blunt damage created by outer layers stopping damage of other types
+    const float bash_conversion_factor = bash_conversion( elem.type );
+    damage_unit carried( damage_bash, 0.0f );
 
     // Only the outermost armor can be set on fire
     bool outermost = true;
@@ -1960,17 +1980,39 @@ void outfit::absorb_damage( Character &guy, damage_unit &elem, bodypart_id bp,
             }
         }
 
-        if( !destroy ) {
+        const auto absorb_through = [&]( damage_unit & du ) {
             // if the armor location has ablative armor apply that first
             if( armor.is_ablative() ) {
-                guy.ablative_armor_absorb( elem, armor, sbp, roll );
+                guy.ablative_armor_absorb( du, armor, sbp, roll );
             }
-
             // if not already destroyed to an armor absorb
-            destroy = guy.armor_absorb( elem, armor, bp, sbp, roll );
+            bool destroyed = guy.armor_absorb( du, armor, bp, sbp, roll );
             // for the torso we also need to consider if it hits anything hanging off the character or their neck
-            if( secondary_sbp != sub_bodypart_id() && !destroy ) {
-                destroy = guy.armor_absorb( elem, armor, bp, secondary_sbp, roll );
+            if( secondary_sbp != sub_bodypart_id() && !destroyed ) {
+                destroyed = guy.armor_absorb( du, armor, bp, secondary_sbp, roll );
+            }
+            return destroyed;
+        };
+
+        if( !destroy ) {
+            // blunt carried from previous layer
+            if( carried.amount > 0.0f ) {
+                destroy = absorb_through( carried );
+            }
+            // incoming damage
+            if( !destroy ) {
+                const float before = elem.amount;
+                destroy = absorb_through( elem );
+                // TODO: material-specific conversion factors.  For now, rigid armors transform half as much damage
+                if( bash_conversion_factor > 0.0f && before > elem.amount ) {
+                    if( armor.is_rigid() ) {
+                        carried.amount += ( before - elem.amount ) *
+                                          ( bash_conversion_factor / 2.0f ) * elem.damage_multiplier * elem.unconditional_damage_mult;
+                    } else {
+                        carried.amount += ( before - elem.amount ) *
+                                          bash_conversion_factor * elem.damage_multiplier * elem.unconditional_damage_mult;
+                    }
+                }
             }
         }
 
@@ -1999,6 +2041,9 @@ void outfit::absorb_damage( Character &guy, damage_unit &elem, bodypart_id bp,
             outermost = false;
         }
     }
+
+    // whatever final but of extra blunt damage made it through
+    bash_out += carried.amount;
 }
 
 float outfit::damage_resist( const damage_type_id &dt, const bodypart_id &bp,
