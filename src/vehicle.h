@@ -608,7 +608,7 @@ struct vehicle_part {
         int fake_protrusion_on = -1; // NOLINT(cata-serialize)
         bool has_fake = false; // NOLINT(cata-serialize)
         int fake_part_at = -1; // NOLINT(cata-serialize)
-        bool is_active_fake_next = false; ; // NOLINT(cata-serialize)
+        bool is_active_fake_next = false; // NOLINT(cata-serialize)
 
         bool is_real_or_active_fake() const {
             return !is_fake || is_active_fake;

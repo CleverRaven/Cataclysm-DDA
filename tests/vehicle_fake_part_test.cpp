@@ -78,7 +78,7 @@ static tripoint_rel_ms project_vehicle_turn( map &here, vehicle &veh, const trip
 static std::set<tripoint_abs_ms> find_newly_activating_fake_only_tiles( const vehicle &veh,
         const tripoint_rel_ms &dp1 )
 {
-    const std::set<tripoint_abs_ms> cur_points = veh.get_points( true );
+    const std::set<tripoint_abs_ms> &cur_points = veh.get_points( true );
     std::set<tripoint_abs_ms> real_projected_points;
     for( const vpart_reference &vp : veh.get_all_parts() ) {
         real_projected_points.insert( veh.pos_abs() + dp1 + vp.part().precalc[1] );
@@ -101,7 +101,7 @@ static std::set<tripoint_abs_ms> find_newly_activating_fake_only_tiles( const ve
 static std::set<tripoint_abs_ms> find_newly_deactivating_fake_only_tiles( const vehicle &veh,
         const tripoint_rel_ms &dp1 )
 {
-    const std::set<tripoint_abs_ms> cur_points = veh.get_points( true );
+    const std::set<tripoint_abs_ms> &cur_points = veh.get_points( true );
     const std::set<tripoint_abs_ms> projected_points = veh.get_projected_part_points();
 
     std::set<tripoint_abs_ms> result;
