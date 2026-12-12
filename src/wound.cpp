@@ -725,7 +725,7 @@ void wound::deserialize( const JsonObject &jsin )
     jsin.allow_omitted_members();
     jsin.read( "type", type );
 
-    //to be removed in the future
+    // migration, remove these two lines in 0.L
     const bool had_legacy_timers = jsin.has_array( "wound_progress_timer" );
     const bool read_timers = jsin.read( "progress_timer", progress_timer );
     jsin.read( "hp_damage", hp_damage );
@@ -750,10 +750,6 @@ void wound::deserialize( const JsonObject &jsin )
         return wt.find_progress_timer( wpt.id ) == nullptr;
     } ),
     progress_timer.end() );
-
-    jsin.read( "progress_timer", progress_timer );
-    jsin.read( "hp_damage", hp_damage );
-    jsin.read( "pain", pain );
 }
 
 float wound::healing_percentage() const
