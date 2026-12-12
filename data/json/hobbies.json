@@ -545,8 +545,8 @@
     "type": "profession",
     "subtype": "hobby",
     "id": "canning_food",
-    "name": "Home canning",
-    "description": "Whether it was something practiced in your family or something you took it up to extend the shelf life of your groceries, you know how to preserve produce and meat in cans or mason jars.  With the electricity down and refrigerators dead, saying your skills could come in handy is an understatement.",
+    "name": "Home Canning",
+    "description": "Whether it was something practiced in your family or something you took up to extend the shelf life of your groceries, you know how to preserve produce and meat in cans or mason jars.  With the electricity down and refrigerators dead, saying your skills could come in handy is an understatement.",
     "points": 4,
     "proficiencies": [ "prof_food_prep", "prof_preservation", "prof_food_canning" ],
     "skills": [ { "level": 4, "name": "cooking" } ]
@@ -619,6 +619,16 @@
     "points": 2,
     "skills": [ { "level": 3, "name": "throw" } ],
     "proficiencies": [ "prof_knives_familiar" ]
+  },
+  {
+    "type": "profession",
+    "subtype": "hobby",
+    "id": "axe_throwing",
+    "name": "Axe Throwing",
+    "description": "Knife throwing just wasn't a cool enough of a hobby for you.  Landing a stick on a zombie might be a tad harder than plywood targets.",
+    "points": 2,
+    "skills": [ { "level": 3, "name": "throw" } ],
+    "proficiencies": [ "prof_hand_axes_familiar" ]
   },
   {
     "type": "profession",
