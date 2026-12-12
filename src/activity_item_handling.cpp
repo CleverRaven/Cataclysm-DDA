@@ -294,7 +294,8 @@ static bool same_type( const std::list<item> &items )
 static bool handle_spillable_contents( Character &c, item &it, map &m )
 {
     if( it.is_bucket_nonempty() ) {
-        it.spill_open_pockets( c, /*avoid=*/&it );
+        item_location legacy_loc = item_location::form_loc( &c, &m, c.pos_bub(), it );
+        it.spill_open_pockets( c, legacy_loc );
 
         // If bucket is still not empty then player opted not to handle the
         // rest of the contents

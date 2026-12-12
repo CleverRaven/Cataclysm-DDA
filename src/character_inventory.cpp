@@ -174,9 +174,13 @@ void Character::handle_contents_changed( const std::vector<item_location> &conta
             if( pocket && handle_drop && pocket->will_spill() ) {
                 // the pocket's contents (with a larger depth value) are not
                 // inside `sorted_containers` and can be safely disposed of.
-                pocket->handle_liquid_or_spill( *this, /*avoid=*/&*loc );
+                bool assigned = pocket->handle_liquid_or_spill( *this, loc );
+                // npc liquid handling dropped `loc`
+                if( !loc ) {
+                    continue;
+                }
                 // drop the container instead if canceled.
-                if( !pocket->empty() ) {
+                if( !assigned ) {
                     // drop later since we still need to access the container item
                     drop_unhandled = true;
                     // canceling one pocket cancels spilling for the whole container
@@ -812,7 +816,7 @@ bool Character::dispose_item( item_location &&obj, const std::string &prompt )
         can_stash( *obj ), '1',
         item_handling_cost( *obj ),
         [this, bucket, &obj] {
-            if( bucket && !obj->spill_open_pockets( *this, obj.get_item() ) )
+            if( bucket && !obj->spill_open_pockets( *this, obj ) )
             {
                 return false;
             }
@@ -2460,8 +2464,9 @@ bool Character::add_or_drop_with_msg( item &it, const bool /*unloading*/, const 
                                       const item *original_inventory_item )
 {
     if( it.made_of( phase_id::LIQUID ) ) {
-        liquid_handler::consume_liquid( it, 1, avoid );
-        return it.charges <= 0;
+        if( liquid_handler::handle_liquid( liquid_wrapper( it ), std::nullopt, 1 ) ) {
+            return true;
+        }
     }
     if( !this->can_pickVolume( it, false, avoid ) ) {
         put_into_vehicle_or_drop( *this, item_drop_reason::too_large, { it } );
@@ -2498,6 +2503,19 @@ bool Character::add_or_drop_with_msg( item &it, const bool /*unloading*/, const 
         }
     }
     return true;
+}
+
+bool Character::add_or_drop_with_msg( item_location &it, const bool /*unloading*/,
+                                      const item *avoid,
+                                      const item *original_inventory_item )
+{
+    if( it->made_of( phase_id::LIQUID ) ) {
+        liquid_wrapper handled_liquid = liquid_wrapper( it );
+        if( liquid_handler::handle_liquid( *this, handled_liquid, std::nullopt, 1 ) ) {
+            return true;
+        }
+    }
+    return add_or_drop_with_msg( *it, false, avoid, original_inventory_item );
 }
 
 static bool has_drainable_integral_pocket( const item &target )
@@ -2724,7 +2742,8 @@ bool Character::unload( item_location &loc, bool bypass_activity,
             }
         }
         for( item *mag : mags_to_eject ) {
-            if( !this->add_or_drop_with_msg( *mag, true, nullptr, mag ) ) {
+            item_location magazine_loc( targloc, mag );
+            if( !this->add_or_drop_with_msg( magazine_loc, true, nullptr, mag ) ) {
                 return false;
             }
             // Eject magazine consuming half as much time as required to insert it
@@ -2777,13 +2796,7 @@ bool Character::unload( item_location &loc, bool bypass_activity,
         }
 
         if( ammo.made_of_from_type( phase_id::LIQUID ) ) {
-            if( !this->add_or_drop_with_msg( ammo ) ) {
-                qty -= ammo.charges; // only handled part (or none) of the liquid
-            }
-            if( qty <= 0 ) {
-                return false; // no liquid was moved
-            }
-
+            return liquid_handler::handle_liquid( liquid_wrapper( loc ), std::nullopt, 1 );
         } else if( !this->add_or_drop_with_msg( ammo, qty > 1 ) ) {
             return false;
         }

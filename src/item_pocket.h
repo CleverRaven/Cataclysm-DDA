@@ -15,6 +15,7 @@
 
 #include "coords_fwd.h"
 #include "enums.h"
+#include "item_location.h"
 #include "flat_set.h"
 #include "pocket_type.h"
 #include "ret_val.h"
@@ -306,9 +307,10 @@ class item_pocket
         void overflow( map &here, const tripoint_bub_ms &pos, const item_location &loc );
         bool spill_contents( const tripoint_bub_ms &pos );
         bool spill_contents( map *here, const tripoint_bub_ms &pos );
-        void on_pickup( Character &guy, item *avoid = nullptr );
+        void on_pickup( Character &guy, const item_location &parent_container = item_location::nowhere );
         void on_contents_changed();
-        void handle_liquid_or_spill( Character &guy, const item *avoid = nullptr );
+        // @return true if all handle_liquid returned true
+        bool handle_liquid_or_spill( Character &guy, const item_location &parent_container );
         void clear_items();
         bool has_item( const item &it ) const;
         item *get_item_with( const std::function<bool( const item & )> &filter );

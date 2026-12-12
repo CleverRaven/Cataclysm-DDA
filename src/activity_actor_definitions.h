@@ -1966,7 +1966,7 @@ class close_tile_activity_actor : public activity_actor
 class consume_activity_actor : public activity_actor
 {
     private:
-        item_location consume_location;
+        liquid_wrapper consume_location;
         item consume_item;
         bool was_canceled = false;
         // whether to show the consume menu after this activity finishes
@@ -1977,7 +1977,7 @@ class consume_activity_actor : public activity_actor
          */
         bool can_resume_with_internal( const activity_actor &other, const Character & ) const override {
             const consume_activity_actor &c_actor = static_cast<const consume_activity_actor &>( other );
-            return consume_location == c_actor.consume_location &&
+            return consume_location.standard_item == c_actor.consume_location.standard_item &&
                    was_canceled == c_actor.was_canceled && &consume_item == &c_actor.consume_item;
         }
     public:
@@ -1988,8 +1988,14 @@ class consume_activity_actor : public activity_actor
         explicit consume_activity_actor( const item &consume_item, bool reprompt_consume_menu = false ) :
             consume_item( consume_item ), reprompt_consume_menu( reprompt_consume_menu ) {}
 
+        //explicitly copies the item from the liquid_wrapper but decrements the wrapper item's charges
+        explicit consume_activity_actor( const liquid_wrapper &consume_location,
+                                         bool reprompt_consume_menu = false ) :
+            consume_location( consume_location ), reprompt_consume_menu( reprompt_consume_menu ) {
+        }
+
         const item_location &location() const {
-            return consume_location;
+            return consume_location.standard_item;
         }
         // false once food is gone, taken or not found by a load
         bool has_food() const {
@@ -2142,6 +2148,48 @@ class unload_activity_actor : public activity_actor
 
         std::unique_ptr<activity_actor> clone() const override {
             return std::make_unique<unload_activity_actor>( *this );
+        }
+
+        void serialize( JsonOut &jsout ) const override;
+        static std::unique_ptr<activity_actor> deserialize( JsonValue &jsin );
+};
+
+/**
+* moving a liquid from a source to a destination
+* see handle_liquid.cpp
+* TODO: this activity is effectively unused; once we have better activity queueing,
+* it needs to handle liquids on a per-turn basis instead of instantaneously;
+* construct an actor and call actor.handle_liquid() directly
+*/
+class fill_liquid_activity_actor : public activity_actor
+{
+    private:
+        fill_liquid_activity_actor() = default;
+        liquid_wrapper source;
+        liquid_dest_opt destination;
+        int dest_container_search_radius;
+
+    public:
+        explicit fill_liquid_activity_actor( const liquid_wrapper &source,
+                                             const liquid_dest_opt &destination, int dest_container_search_radius = 0 ) :
+            source( source ), destination( destination ),
+            dest_container_search_radius( dest_container_search_radius ) {
+        };
+        const activity_id &get_type() const override {
+            static const activity_id ACT_FILL_LIQUID( "ACT_FILL_LIQUID" );
+            return ACT_FILL_LIQUID;
+        }
+
+        void start( player_activity &, Character & ) override {};
+        void do_turn( player_activity &, Character &who ) override;
+        void handle_liquid( Character &who );
+        void finish( player_activity &, Character & ) override {};
+        void finish();
+
+        void reprompt();
+
+        std::unique_ptr<activity_actor> clone() const override {
+            return std::make_unique<fill_liquid_activity_actor>( *this );
         }
 
         void serialize( JsonOut &jsout ) const override;
@@ -2469,20 +2517,20 @@ class milk_activity_actor : public activity_actor
 {
     public:
         milk_activity_actor() = default;
-        milk_activity_actor( int moves, int moves_per_unit, tripoint_abs_ms coords,
-                             liquid_dest_opt &target, bool milking_tie = true ) : total_moves( moves ),
-            moves_per_unit( moves_per_unit ), monster_coords( coords ), target( target ),
-            milking_tie( milking_tie ) {}
-
+        milk_activity_actor( int target_units, time_duration time_per_unit, tripoint_abs_ms coords,
+                             liquid_dest_opt &target, bool milking_tie = true ) : target_units( target_units ),
+            time_per_unit( time_per_unit ), monster_coords( coords ), target( target ),
+            milking_tie( milking_tie ) {
+        };
         const activity_id &get_type() const override {
             static const activity_id ACT_MILK( "ACT_MILK" );
             return ACT_MILK;
         }
 
-        void start( player_activity &act, Character &/*who*/ ) override;
-        void do_turn( player_activity &/*act*/, Character &/*who*/ ) override;
+        void start( player_activity &, Character & ) override;
+        void do_turn( player_activity &, Character & ) override;
         void finish( player_activity &act, Character &who ) override;
-        void canceled( player_activity &/*act*/, Character &/*who*/ ) override {}
+        void canceled( player_activity &, Character & ) override {};
 
         std::unique_ptr<activity_actor> clone() const override {
             return std::make_unique<milk_activity_actor>( *this );
@@ -2492,12 +2540,12 @@ class milk_activity_actor : public activity_actor
         static std::unique_ptr<activity_actor> deserialize( JsonValue &jsin );
 
     private:
-        int total_moves {};
-        int moves_per_unit;
+        int target_units;
+        time_duration time_per_unit;
         tripoint_abs_ms monster_coords;
         liquid_dest_opt target;
-        bool milking_tie; // was the monster tied due to milking.
-        time_point next_unit_move;
+        bool milking_tie = true; // was the monster tied due to milking.
+        int turns_until_next_unit = 0;
 };
 
 class shearing_activity_actor : public activity_actor

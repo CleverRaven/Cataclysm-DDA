@@ -63,7 +63,7 @@ TEST_CASE( "handle_liquid_returns_false_when_target_container_is_full",
     const int moves_before = dummy.get_moves();
     const int charges_before = liquid.charges;
 
-    bool result = liquid_handler::handle_liquid( liquid, target, nullptr, 0 );
+    bool result = liquid_handler::handle_liquid( liquid_wrapper( liquid ), target );
 
     CHECK_FALSE( result );
     CHECK( liquid.charges == charges_before );

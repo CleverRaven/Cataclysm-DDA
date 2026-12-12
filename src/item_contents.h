@@ -356,7 +356,7 @@ class item_contents
         void favorite_settings_menu( item_location il );
 
         item_pocket *contained_where( const item &contained );
-        void on_pickup( Character &guy, item *avoid = nullptr );
+        void on_pickup( Character &guy, const item_location &parent_container = item_location::nowhere );
         bool spill_contents( const tripoint_bub_ms &pos );
         bool spill_contents( map *here, const tripoint_bub_ms &pos );
         /** Spill items that don't fit in the container. */
@@ -397,11 +397,13 @@ class item_contents
          * in the container if the player cancels spilling. Removing liquid from
          * a magazine requires unload logic.
          */
-        void handle_liquid_or_spill( Character &guy, const item *avoid = nullptr );
+        void handle_liquid_or_spill( Character &guy,
+                                     const item_location &parent_container = item_location::nowhere );
         /** Return true if any of the pockets will spill if placed into a pocket. */
         bool will_spill() const;
         bool will_spill_if_unsealed() const;
-        bool spill_open_pockets( Character &guy, const item *avoid = nullptr );
+        bool spill_open_pockets( Character &guy,
+                                 const item_location &parent_container = item_location::nowhere );
         void casings_handle( const std::function<bool( item & )> &func );
 
         /** Get the item contained IFF one item is contained in a CONTAINER pocket, otherwise a null item reference. */

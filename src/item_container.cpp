@@ -634,7 +634,7 @@ std::pair<item_location, item_pocket *> item::best_pocket( const item &it, item_
                                  nested, ignore_rigidity, allow_nested );
 }
 
-bool item::spill_contents( Character &c )
+bool item::spill_contents( Character &c, const item_location &parent_container )
 {
     if( ( !is_container() && !is_magazine() && !uses_magazine() ) ||
         is_container_empty() ) {
@@ -645,7 +645,7 @@ bool item::spill_contents( Character &c )
         return spill_contents( c.pos_bub() );
     }
 
-    contents.handle_liquid_or_spill( c, /*avoid=*/this );
+    contents.handle_liquid_or_spill( c, parent_container );
     on_contents_changed();
 
     return is_container_empty();
@@ -669,9 +669,9 @@ bool item::spill_contents( map *here, const tripoint_bub_ms &pos )
     return contents.spill_contents( here, pos );
 }
 
-bool item::spill_open_pockets( Character &guy, const item *avoid )
+bool item::spill_open_pockets( Character &guy, const item_location &parent_container )
 {
-    return contents.spill_open_pockets( guy, avoid );
+    return contents.spill_open_pockets( guy, parent_container );
 }
 
 void item::overflow( map &here, const tripoint_bub_ms &pos, const item_location &loc )
@@ -679,9 +679,9 @@ void item::overflow( map &here, const tripoint_bub_ms &pos, const item_location 
     contents.overflow( here, pos, loc );
 }
 
-void item::handle_liquid_or_spill( Character &guy, const item *avoid )
+void item::handle_liquid_or_spill( Character &guy, const item_location &parent_container )
 {
-    contents.handle_liquid_or_spill( guy, avoid );
+    contents.handle_liquid_or_spill( guy, parent_container );
 }
 
 units::volume item::get_volume_capacity( const std::function<bool( const item_pocket & )>

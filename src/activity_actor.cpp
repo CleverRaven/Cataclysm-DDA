@@ -183,6 +183,7 @@ static const activity_id ACT_E_FILE( "ACT_E_FILE" );
 static const activity_id ACT_FERTILIZE_PLANT( "ACT_FERTILIZE_PLANT" );
 static const activity_id ACT_FETCH_REQUIRED( "ACT_FETCH_REQUIRED" );
 static const activity_id ACT_FIELD_DRESS( "ACT_FIELD_DRESS" );
+static const activity_id ACT_FILL_LIQUID( "ACT_FILL_LIQUID" );
 static const activity_id ACT_FIND_MOUNT( "ACT_FIND_MOUNT" );
 static const activity_id ACT_FIRSTAID( "ACT_FIRSTAID" );
 static const activity_id ACT_FISH( "ACT_FISH" );
@@ -313,7 +314,12 @@ static const fault_id fault_fail_to_feed( "fault_fail_to_feed" );
 static const flag_id json_flag_ALWAYS_AIMED( "ALWAYS_AIMED" );
 static const flag_id json_flag_NO_RELOAD( "NO_RELOAD" );
 
+static const furn_str_id furn_f_compost_empty( "f_compost_empty" );
+static const furn_str_id furn_f_compost_full( "f_compost_full" );
 static const furn_str_id furn_f_crate_o( "f_crate_o" );
+static const furn_str_id furn_f_fvat_empty( "f_fvat_empty" );
+static const furn_str_id furn_f_fvat_wood_empty( "f_fvat_wood_empty" );
+static const furn_str_id furn_f_fvat_wood_full( "f_fvat_wood_full" );
 static const furn_str_id furn_f_gunsafe_mj( "f_gunsafe_mj" );
 static const furn_str_id furn_f_gunsafe_ml( "f_gunsafe_ml" );
 static const furn_str_id furn_f_kiln_empty( "f_kiln_empty" );
@@ -6258,12 +6264,11 @@ void consume_activity_actor::start( player_activity &act, Character &guy )
         }
     };
 
-    if( consume_location ) {
-        will_eat( *consume_location );
+    if( !consume_location.is_null() ) {
+        will_eat( *consume_location.get_item() );
     } else if( !consume_item.is_null() ) {
         will_eat( consume_item );
     } else {
-        debugmsg( "Item/location to be consumed should not be null." );
         was_canceled = true;
     }
 
@@ -6278,22 +6283,30 @@ void consume_activity_actor::finish( player_activity &act, Character &who )
     // too late; we've already consumed).
     act.interruptable = false;
 
-    item_location consume_loc = consume_location;
+    bool liquid_source_valid = !!consume_location;
 
-    // food that changed hands, was claimed or serves no need is left uneaten
-    if( !was_canceled && consume_loc && who.is_npc() && !who.as_npc()->may_eat_from( consume_loc ) ) {
-        was_canceled = true;
-    }
     if( !was_canceled ) {
-        if( consume_loc ) {
-            who.consume( consume_loc, /*force=*/true );
-        } else if( !consume_item.is_null() ) {
-            who.consume( consume_item, /*force=*/true );
+        if( !consume_item.is_null() ) {
+            who.consume( consume_item, true );
+        } else if( liquid_source_valid ) {
+            if( !consume_location.standard_item ) {
+                who.consume( *consume_location.get_item(), true );
+            } else {
+                // food that changed hands, was claimed or serves no need is left uneaten
+                // only applicable for item_location
+                item_location consume_loc = consume_location.standard_item;
+                if( !was_canceled && consume_loc && who.is_npc() &&
+                    !who.as_npc()->may_eat_from( consume_loc ) ) {
+                    was_canceled = true;
+                }
+                if( !was_canceled ) {
+                    who.consume( consume_loc, true );
+                }
+            }
         } else {
             debugmsg( "Item location/name to be consumed should not be null." );
         }
     }
-
     /*
     At this point, this consume_activity_actor may have been cancelled
     and a new activity (e.g. firstaid_activity_actor) assigned.
@@ -6306,8 +6319,9 @@ void consume_activity_actor::finish( player_activity &act, Character &who )
     if( !who.is_avatar() ) {
         return;
     }
-    if( act.id() == ACT_FIRSTAID && consume_loc ) {
-        uistate.consume_uistate.consume_menu_selected_items = { consume_loc };
+    if( act.id() == ACT_FIRSTAID && liquid_source_valid &&
+        consume_location.type != liquid_source_type::NEW_ITEM ) {
+        uistate.consume_uistate.consume_menu_selected_items = { consume_location.standard_item };
     }
 
     avatar &player_character = *who.as_avatar();
@@ -6330,7 +6344,7 @@ void consume_activity_actor::serialize( JsonOut &jsout ) const
 {
     jsout.start_object();
 
-    jsout.member( "consume_location", consume_location );
+    jsout.member( "consume_liquid_wrapper", consume_location );
     jsout.member( "consume_item", consume_item );
     jsout.member( "canceled", was_canceled );
     jsout.member( "reprompt_consume_menu", reprompt_consume_menu );
@@ -6340,12 +6354,19 @@ void consume_activity_actor::serialize( JsonOut &jsout ) const
 
 std::unique_ptr<activity_actor> consume_activity_actor::deserialize( JsonValue &jsin )
 {
-    item_location null;
-    consume_activity_actor actor( null );
-
+    liquid_wrapper consume_wrapper;
     JsonObject data = jsin.get_object();
 
-    data.read( "consume_location", actor.consume_location );
+    // Remove item_location read after 0.J
+    if( data.has_member( "consume_location" ) ) {
+        item_location migrated_loc;
+        data.read( "consume_location", migrated_loc );
+        consume_wrapper = liquid_wrapper( migrated_loc );
+    } else {
+        data.read( "consume_liquid_wrapper", consume_wrapper );
+    }
+    consume_activity_actor actor( consume_wrapper );
+
     data.read( "consume_item", actor.consume_item );
     data.read( "canceled", actor.was_canceled );
     if( data.has_member( "reprompt_consume_menu" ) ) {
@@ -6649,12 +6670,14 @@ void unload_activity_actor::unload( Character &who, item_location &target )
 
             for( item *contained : it.all_items_top( ptype, true ) ) {
                 int old_charges = contained->charges;
-                const bool consumed = who.add_or_drop_with_msg( *contained, true, &it, contained );
+                item_location contained_loc( target, contained );
+                const bool consumed = who.add_or_drop_with_msg( contained_loc, true, &it, contained );
                 if( consumed || contained->charges != old_charges ) {
                     changed = true;
                     handler.unseal_pocket_containing( item_location( target, contained ) );
                 }
-                if( consumed ) {
+                // handle_liquid handles removal
+                if( consumed && !contained->made_of( phase_id::LIQUID ) ) {
                     target.remove_item( *contained );
                 }
             }
@@ -6681,10 +6704,14 @@ void unload_activity_actor::unload( Character &who, item_location &target )
         if( contained->ammo_type() == ammo_plutonium ) {
             contained->charges /= PLUTONIUM_CHARGES;
         }
-        if( who.add_or_drop_with_msg( *contained, true, &it, contained.get_item() ) ) {
-            qty += contained->charges;
-            remove_contained.push_back( contained );
-            actually_unloaded = true;
+        if( who.add_or_drop_with_msg( contained, true, &it, contained.get_item() ) ) {
+            if( !contained->made_of_from_type( phase_id::LIQUID ) ) {
+                qty += contained->charges;
+                remove_contained.push_back( contained );
+                actually_unloaded = true;
+            } else {
+                return VisitResponse::ABORT;
+            }
         }
 
         return VisitResponse::SKIP;
@@ -6737,6 +6764,229 @@ std::unique_ptr<activity_actor> unload_activity_actor::deserialize( JsonValue &j
 
     data.read( "moves_total", actor.moves_total );
     data.read( "target", actor.target );
+
+    return actor.clone();
+}
+
+void fill_liquid_activity_actor::reprompt()
+{
+    //act.set_to_null();
+    if( source.source_item_was_new() ) {
+        liquid_handler::handle_liquid( source, std::nullopt, dest_container_search_radius );
+    }
+}
+
+void fill_liquid_activity_actor::do_turn( player_activity &, Character &who )
+{
+    handle_liquid( who );
+}
+
+void fill_liquid_activity_actor::handle_liquid( Character &who )
+{
+    try {
+        // 1. Gather the source item.
+        if( source.is_null( true ) ) {
+            return;
+        }
+
+        item &liquid = *source.get_item();
+        map &here = get_map();
+        const tripoint_bub_ms source_pos = source.get_item_pos_bub(
+                                               here );
+        const liquid_source_type source_type = source.type;
+
+        // we can't (currently) specify a charge amount for the pour_into functions
+        // so make a copy of the liquid transferred and find how many charges were removed
+        item liquid_copy = liquid;
+        static const units::volume volume_per_second = units::from_liter( 4.0F / 6.0F );
+        const int charges_per_second = std::max( 1, liquid.charges_per_volume( volume_per_second ) );
+        const int original_charges = liquid.charges;
+        if( liquid.has_temperature() && units::to_joule_per_gram( liquid.specific_energy ) < 0 ) {
+            liquid.set_item_temperature( std::max( get_weather().get_temperature( who.pos_bub() ),
+                                                   temperatures::cold ) );
+        }
+
+        // 2. Transfer charges.
+
+        const vehicle *veh = nullptr;
+        size_t part;
+        switch( destination.dest_opt ) {
+            case liquid_dest::LD_VEH: {
+                const optional_vpart_position vp = here.veh_at( destination.pos );
+                if( vp ) {
+                    std::function<bool ( const vehicle_part & )> match_vp = [&veh, &part]( const vehicle_part & pa ) {
+                        return &veh->part( part ) != &pa;
+                    };
+
+                    const vpart_reference vpr( vp->vehicle(), destination.vp_index );
+                    veh = &vp->vehicle();
+                    if( source.type == liquid_source_type::VEHICLE &&
+                        here.veh_at( *source.as_vehicle_part )->vehicle().fuel_left( here, liquid.typeId(),
+                                ( veh ? match_vp : return_true<const vehicle_part &> ) ) <= 0 ) {
+                        // there is no liquid to transfer at source, cancel activity
+                        //act.set_to_null();
+                        return;
+                    }
+                    who.pour_into( vpr, liquid_copy );
+
+                } else {
+                    throw std::runtime_error( "could not find target vehicle for liquid transfer" );
+                }
+                break;
+            }
+            case liquid_dest::LD_ITEM:
+                who.pour_into( destination.item_loc, liquid_copy, true, true );
+                break;
+            case liquid_dest::LD_GROUND:
+            case liquid_dest::LD_KEG:
+                if( iexamine::has_keg( destination.pos ) ) {
+                    iexamine::pour_into_keg( destination.pos, liquid_copy, false );
+                } else {
+                    here.add_item_or_charges( destination.pos, liquid_copy );
+                    who.add_msg_if_player( _( "You pour %1$s onto the ground." ), liquid.tname() );
+                    liquid_copy.charges = 0;
+                }
+                break;
+            default:
+                debugmsg( "invalid liquid destination provided to fill_liquid_activity_actor" );
+                break;
+        }
+
+        const int removed_charges = original_charges - liquid_copy.charges;
+        if( removed_charges == 0 ) {
+            // Nothing has been transferred, target must be full.
+            reprompt();
+            return;
+        }
+
+        // successfully completing a liquid transfer uses all moves
+        who.set_moves( 0 );
+
+        // 3. Remove charges from source.
+
+        switch( source_type ) {
+            case liquid_source_type::VEHICLE: {
+                vehicle &source_veh = here.veh_at( source_pos )->vehicle();
+
+                const size_t vp_index = source.vp_index;
+                const vehicle_part &pt = source_veh.part( vp_index );
+                if( pt.is_leaking() && !pt.ammo_remaining() ) {
+                    // leaky tank spilled while we were transferring; source liquid gone
+                    //act.set_to_null();
+                    return;
+                }
+                source_veh.drain( here, vp_index, removed_charges );
+                liquid.charges -= removed_charges;
+                // If there's no liquid left in this tank we're done, otherwise
+                // we need to update our liquid serialization to reflect how
+                // many charges are actually left for the next time we come
+                // around this loop.
+                if( !liquid.charges ) {
+                    //act.set_to_null();
+                }
+
+                break;
+            }
+            case liquid_source_type::MAP_ITEM: {
+                liquid.charges -= removed_charges;
+                if( liquid.charges <= 0 ) {
+                    source.standard_item.remove_item();
+                    if( here.ter( source_pos )->has_examine( iexamine::gaspump ) ) {
+                        add_msg( _( "With a clang and a shudder, the %s pump goes silent." ),
+                                 liquid.type_name( 1 ) );
+                    } else if( const furn_id &f = here.furn( source_pos ); f->has_examine( iexamine::fvat_full ) ) {
+                        add_msg( _( "You squeeze the last drops of %s from the vat." ),
+                                 liquid.type_name( 1 ) );
+                        map_stack items_here = here.i_at( source_pos );
+                        if( items_here.empty() ) {
+                            if( f == furn_f_fvat_wood_full ) {
+                                here.furn_set( source_pos, furn_f_fvat_wood_empty );
+                            } else {
+                                here.furn_set( source_pos, furn_f_fvat_empty );
+                            }
+                        }
+                    } else if( f->has_examine( iexamine::compost_full ) ) {
+                        add_msg( _( "You squeeze the last drops of %s from the tank." ),
+                                 liquid.type_name( 1 ) );
+                        map_stack items_here = here.i_at( source_pos );
+                        if( items_here.empty() ) {
+                            if( f == furn_f_compost_full ) {
+                                here.furn_set( source_pos, furn_f_compost_empty );
+                            }
+                        }
+                    }
+                    //act.set_to_null();
+                }
+                break;
+            }
+            case liquid_source_type::INFINITE_MAP:
+                // nothing, the liquid source is infinite
+                break;
+            case liquid_source_type::MONSTER:
+            case liquid_source_type::NEW_ITEM:
+                // liquid source charges handled in monexamine::milk_source
+                liquid.charges -= removed_charges;
+                if( liquid.charges == 0 ) {
+                    //act.set_to_null();
+                }
+                break;
+            default:
+                debugmsg( "invalid liquid wrapper provided to fill_liquid_activity_actor" );
+                break;
+        }
+
+        if( removed_charges < original_charges ) {
+            // Transferred less than the available charges -> target must be full
+            reprompt();
+        }
+
+    } catch( const std::runtime_error &err ) {
+        debugmsg( "error in activity data: \"%s\"", err.what() );
+        //act.set_to_null();
+        return;
+    }
+    finish();
+}
+
+void fill_liquid_activity_actor::finish()
+{
+    /*
+        item_location &dest_loc = destination.item_loc;
+        if( dest_loc != item_location::nowhere ) {
+            if( ( destination.dest_opt == LD_ITEM &&
+                  dest_loc->is_watertight_container() ) || destination.dest_opt == LD_KEG ) {
+                //dest_loc->unset_flag(flag_id(json_flag_FROM_FROZEN_LIQUID));
+                if( dest_loc.where() == item_location::type::container ) {
+                    dest_loc.parent_item().on_contents_changed();
+                }
+                if( dest_loc->charges == 0 ) {
+                    dest_loc.remove_item();
+                }
+            }
+        }*/
+
+}
+
+void fill_liquid_activity_actor::serialize( JsonOut &jsout ) const
+{
+    jsout.start_object();
+
+    jsout.member( "source", source );
+    jsout.member( "destination", destination );
+    jsout.member( "dest_container_search_radius", dest_container_search_radius );
+
+    jsout.end_object();
+}
+
+std::unique_ptr<activity_actor> fill_liquid_activity_actor::deserialize( JsonValue &jsin )
+{
+    fill_liquid_activity_actor actor;
+
+    JsonObject data = jsin.get_object();
+
+    data.read( "source", actor.source );
+    data.read( "destination", actor.destination );
+    data.read( "dest_container_search_radius", actor.dest_container_search_radius );
 
     return actor.clone();
 }
@@ -8782,15 +9032,17 @@ std::unique_ptr<activity_actor> reload_activity_actor::deserialize( JsonValue &j
     return actor.clone();
 }
 
-void milk_activity_actor::start( player_activity &act, Character &/*who*/ )
+void milk_activity_actor::start( player_activity &, Character & )
 {
-    act.moves_total = total_moves;
-    act.moves_left = total_moves;
-    next_unit_move = calendar::turn + time_duration::from_moves( moves_per_unit );
+    turns_until_next_unit = to_turns<int>( time_per_unit );
 }
 
 void milk_activity_actor::do_turn( player_activity &act, Character &who )
 {
+    if( target.dest_opt == LD_NULL ) {
+        act.set_to_null();
+        return;
+    }
     map &here = get_map();
     const tripoint_bub_ms source_pos = here.get_bub( monster_coords );
     monster *source_mon = get_creature_tracker().creature_at<monster>( source_pos );
@@ -8800,26 +9052,31 @@ void milk_activity_actor::do_turn( player_activity &act, Character &who )
         act.set_to_null();
         return;
     }
+    if( target_units == 0 ) {
+        finish( act, who );
+        return;
+    }
 
-    if( target.dest_opt != LD_NULL ) { // Backward compatibility check 2025-04-29.
-        if( calendar::turn >= next_unit_move ) {
-            // Add one since we've included that in next_unit_move.
-            int units = to_moves<int>( calendar::turn - next_unit_move ) / moves_per_unit + 1;
-            next_unit_move += time_duration::from_moves( moves_per_unit );
+    if( turns_until_next_unit == 0 ) {
+        target_units--;
+        turns_until_next_unit = to_turns<int>( time_per_unit );
 
-            auto milked_item = source_mon->ammo.find( source_mon->type->starting_ammo.begin()->first );
-            units = std::min( units, milked_item->second );
-            item milk( milked_item->first, calendar::turn, units );
-            milk.set_item_temperature( units::from_celsius( 38.6 ) );
+        auto milked_item = source_mon->ammo.find( source_mon->type->starting_ammo.begin()->first );
+        item milk( milked_item->first, calendar::turn, 1 );
+        milk.set_item_temperature( units::from_celsius( 38.6 ) );
 
-            if( liquid_handler::handle_liquid( milk, target, nullptr, 1, nullptr, nullptr, -1,
-                                               source_mon, true ) ) {
-                milked_item->second--;
-                if( milked_item->second == 0 ) {
-                    who.add_msg_if_player( _( "The %s's udders run dry." ), source_mon->get_name() );
-                }
+        act.auto_resume = true;
+        if( liquid_handler::handle_liquid( liquid_wrapper( *source_mon, milk ), target, 1 ) ) {
+            // resume milking once done
+            milked_item->second--;
+            if( milked_item->second == 0 ) {
+                // end activity, but not directly -- `act` may no longer be this activity
+                who.add_msg_if_player( _( "The %s's udders run dry." ), source_mon->get_name() );
+                target_units = 0;
             }
         }
+    } else {
+        turns_until_next_unit--;
     }
 }
 
@@ -8833,59 +9090,18 @@ void milk_activity_actor::finish( player_activity &act, Character &who )
         debugmsg( "could not find source creature for liquid transfer" );
         return;
     }
-    auto milked_item = source_mon->ammo.find( source_mon->type->starting_ammo.begin()->first );
-    if( milked_item == source_mon->ammo.end() ) {
-        debugmsg( "animal has no milkable ammo type" );
-        return;
-    }
-    if( milked_item->second <= 0 ) {
-        debugmsg( "started milking but udders are now empty before milking finishes" );
-        return;
-    }
-    item milk( milked_item->first, calendar::turn, milked_item->second );
-    milk.set_item_temperature( units::from_celsius( 38.6 ) );
-    if( liquid_handler::handle_liquid( milk, target, nullptr, 1, nullptr, nullptr, -1,
-                                       source_mon ) ) {
-        milked_item->second = 0;
-        if( milk.charges > 0 ) {
-            milked_item->second = milk.charges;
-        } else {
-            who.add_msg_if_player( _( "The %s's udders run dry." ), source_mon->get_name() );
-        }
-    }
-    // if the monster was not manually tied up, but needed to be fixed in place temporarily then
-    // remove that now.
-    if( milking_tie ) {
-        source_mon->remove_effect( effect_tied );
-    }
 }
 
 void milk_activity_actor::serialize( JsonOut &jsout ) const
 {
     jsout.start_object();
 
-    jsout.member( "total_moves", total_moves );
     jsout.member( "monster_coords", monster_coords );
     jsout.member( "milking_tie", milking_tie );
-    jsout.member( "targer_dest_opt", static_cast<int>( target.dest_opt ) );
-
-    switch( target.dest_opt ) {
-        case LD_ITEM:
-            jsout.member( "target_item_loc", target.item_loc );
-            break;
-
-        case LD_KEG:
-            jsout.member( "target_pos", target.pos );
-            break;
-
-        case LD_NULL:
-        case LD_CONSUME:
-        case LD_GROUND:
-        case LD_VEH:
-            break;
-    }
-    jsout.member( "moves_per_unit", moves_per_unit );
-    jsout.member( "next_unit_move", next_unit_move );
+    jsout.member( "target", target );
+    jsout.member( "target_units", target_units );
+    jsout.member( "time_per_unit", time_per_unit );
+    jsout.member( "turns_until_next_unit", turns_until_next_unit );
 
     jsout.end_object();
 }
@@ -8895,41 +9111,18 @@ std::unique_ptr<activity_actor> milk_activity_actor::deserialize( JsonValue &jsi
     milk_activity_actor actor;
     JsonObject data = jsin.get_object();
 
-    data.read( "moves_total", actor.total_moves );
     data.read( "monster_coords", actor.monster_coords );
     // Backward compatibility introduced 2025-04-29.
     // When removing it, there's no need for the 'if' check.
-    if( data.read( "milking_tie", actor.milking_tie ) ) {
-        int temp;
-        data.read( "target_dest_opt", temp );
-        actor.target.dest_opt = static_cast<liquid_dest>( temp );
-
-        switch( actor.target.dest_opt ) {
-            case LD_ITEM:
-                data.read( "target_item_loc", actor.target.item_loc );
-                break;
-
-            case LD_KEG:
-                data.read( "target_pos", actor.target.pos );
-                break;
-
-            case LD_NULL:
-            case LD_CONSUME:
-            case LD_GROUND:
-            case LD_VEH:
-                actor.target.dest_opt = LD_NULL;
-                break;
-        }
-
-        data.read( "moves_per_unit", actor.moves_per_unit );
-        data.read( "next_unit_move", actor.next_unit_move );
+    if( !data.read( "milking_tie", actor.milking_tie ) ||
+        !data.read( "time_per_unit", actor.time_per_unit ) ) {
+        actor.target.dest_opt = LD_NULL; // cancel activity
     } else {
-        std::string temp;
-        data.read( "string_values", temp );
-        actor.milking_tie = !temp.empty();
-        actor.target.dest_opt = LD_NULL;
-        actor.moves_per_unit = 3000;
-        actor.next_unit_move = calendar::turn;
+        data.read( "target", actor.target );
+        data.read( "target_units", actor.target_units );
+        data.read( "milking_tie", actor.milking_tie );
+        data.read( "time_per_unit", actor.time_per_unit );
+        data.read( "turns_until_next_unit", actor.turns_until_next_unit );
     }
 
     return actor.clone();
@@ -12909,14 +13102,14 @@ void heat_activity_actor::finish( player_activity &act, Character &p )
                 cold_item.remove_item();
             }
             if( copy.made_of( phase_id::LIQUID ) ) {
-                liquid_handler::handle_all_liquid( copy, PICKUP_RANGE );
+                liquid_handler::handle_liquid( liquid_wrapper( copy ), std::nullopt, PICKUP_RANGE );
             } else {
                 p.i_add_or_drop( copy );
             }
         } else {
             cold_item->heat_up();
             if( cold_item.get_item()->made_of( phase_id::LIQUID ) ) {
-                liquid_handler::handle_all_liquid( *cold_item, PICKUP_RANGE );
+                liquid_handler::handle_liquid( liquid_wrapper( *cold_item ), std::nullopt, PICKUP_RANGE );
             } else {
                 p.i_add_or_drop( *cold_item );
                 cold_item.remove_item();
@@ -15744,6 +15937,7 @@ deserialize_functions = {
     { ACT_FERTILIZE_PLANT, &fertilize_plant_activity_actor::deserialize },
     { ACT_FETCH_REQUIRED, &fetch_required_activity_actor::deserialize },
     { ACT_FIELD_DRESS, &butchery_activity_actor::deserialize },
+    { ACT_FILL_LIQUID, &fill_liquid_activity_actor::deserialize },
     { ACT_FIND_MOUNT, &find_mount_activity_actor::deserialize },
     { ACT_FIRSTAID, &firstaid_activity_actor::deserialize },
     { ACT_FISH, &fish_activity_actor::deserialize },
