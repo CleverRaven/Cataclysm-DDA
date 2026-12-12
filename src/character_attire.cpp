@@ -389,10 +389,10 @@ std::optional<std::list<item>::iterator> outfit::wear_item( Character &guy, cons
         if( !quiet ) {
             for( const bodypart_id &bp : guy.get_all_body_parts() ) {
                 if( to_wear.covers( bp ) && guy.encumb( bp ) >= 40 ) {
-                    guy.add_msg_if_player( m_warning,
-                                           bp == body_part_eyes ?
-                                           _( "Your %s are very encumbered!  %s" ) : _( "Your %s is very encumbered!  %s" ),
-                                           body_part_name( bp ), encumb_text( bp ) );
+                    guy.add_msg_if_player( m_warning, string_format( n_gettext_bp( bp,
+                                           _( "Your %s is very encumbered!  %s" ),
+                                           _( "Your %s are very encumbered!  %s" ), 1 ),
+                                           body_part_name( bp ), encumb_text( bp ) ) );
                 }
             }
             if( !was_deaf && guy.is_deaf() ) {
@@ -2013,12 +2013,12 @@ float outfit::damage_resist( const damage_type_id &dt, const bodypart_id &bp,
     return ret;
 }
 
-int outfit::get_env_resist( bodypart_id bp ) const
+int outfit::get_env_resist( const Character &guy, bodypart_id bp ) const
 {
     int ret = 0;
     for( const item &i : worn ) {
         // Head protection works on eyes too (e.g. baseball cap)
-        if( i.covers( bp ) || ( bp == body_part_eyes && i.covers( body_part_head ) ) ) {
+        if( i.covers( bp ) || ( bp->has_type( bp_type::sensor ) && i.covers( guy, bp_type::head ) ) ) {
             ret += i.get_env_resist();
         }
     }

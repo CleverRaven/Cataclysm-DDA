@@ -975,7 +975,7 @@ void avatar::vomit()
 
 bool avatar::try_break_relax_gas( const std::string &msg_success, const std::string &msg_failure )
 {
-    const effect &pacify = get_effect( effect_relax_gas, body_part_mouth );
+    const effect &pacify = get_effect( effect_relax_gas, get_only_body_part_of_type( bp_type::mouth ) );
     if( pacify.is_null() ) {
         return true;
     } else if( one_in( pacify.get_intensity() ) ) {

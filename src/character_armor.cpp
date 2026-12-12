@@ -42,7 +42,6 @@ static const damage_type_id damage_stab( "stab" );
 
 static const json_character_flag json_flag_BIONIC_ARMOR_INTERFACE( "BIONIC_ARMOR_INTERFACE" );
 static const json_character_flag json_flag_INTANGIBLE_ARMOR( "INTANGIBLE_ARMOR" );
-static const json_character_flag json_flag_SEESLEEP( "SEESLEEP" );
 
 bool Character::can_interface_armor() const
 {
@@ -103,7 +102,7 @@ std::map<bodypart_id, int> Character::get_all_armor_type( const damage_type_id &
 
 int Character::get_env_resist( bodypart_id bp ) const
 {
-    float ret = worn.get_env_resist( bp );
+    float ret = worn.get_env_resist( *this, bp );
 
     for( const bionic_id &bid : get_bionics() ) {
         const auto EP = bid->env_protec.find( bp.id() );
@@ -112,9 +111,6 @@ int Character::get_env_resist( bodypart_id bp ) const
         }
     }
 
-    if( bp == body_part_eyes && has_flag( json_flag_SEESLEEP ) ) {
-        ret += 8;
-    }
     return ret;
 }
 
