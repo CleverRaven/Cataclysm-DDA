@@ -89,11 +89,13 @@
     "id": "nether_attunement_electrokinetic_faults_and_cyborgs_damage_cyborgs",
     "type": "SPELL",
     "name": { "str": "Nether Attunement Electrokinetic Fault Damage Cyborgs", "//~": "NO_I18N" },
-    "description": { "str": "Causes lightning damage to cyborgs, including NPCs with cyberframes, or you.", "//~": "NO_I18N" },
+    "description": { "str": "Causes lightning damage to cyborgs and robots, including NPCs with cyberframes, or you.", "//~": "NO_I18N" },
     "valid_targets": [ "self", "ally", "hostile" ],
     "target_condition": {
       "or": [
         { "npc_has_species": "CYBORG" },
+        { "npc_has_species": "ROBOT" },
+        { "npc_has_species": "ROBOT_FLYING" },
         { "npc_has_bionics": "bio_exodii_cyberframe_1a" },
         { "npc_has_bionics": "bio_exodii_cyberframe_1b" },
         { "npc_has_bionics": "bio_creeyncaggii" },

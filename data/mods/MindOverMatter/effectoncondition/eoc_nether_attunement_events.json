@@ -396,6 +396,7 @@
         [ "EOC_NETHER_EFFECT_CHECK_TELEPORTATION_INCORPOREALITY", 4 ],
         [ "EOC_DRAIN_EFFECT_CHECK_TELEPORT_LOCK", 5 ],
         [ "EOC_NETHER_EFFECT_CHECK_BIOKIN_METABOLIC_INVERSION", 5 ],
+        [ "EOC_NETHER_EFFECT_CHECK_VITAKIN_ACCELERATED_ROT", 5 ],
         [ "EOC_NETHER_EFFECT_CHECK_ELECTROKINETIC_POWER_DRAIN", 5 ],
         [ "EOC_DRAIN_EFFECT_CHECK_WEAKNESS", 5 ],
         [ "EOC_NETHER_EFFECT_CHECK_PYROKINETIC_FOG", 4 ],
@@ -993,6 +994,47 @@
   },
   {
     "type": "effect_on_condition",
+    "id": "EOC_NETHER_EFFECT_CHECK_VITAKIN_ACCELERATED_ROT",
+    "//": "Base is 2% chance from 85 attunement to 150 attunement, then scaling up 0.2% per attunement up to 16% chance at 220 attunement, then scaling up 0.5% chance per attunement up to 31% chance at max, plus 1/10th the Difficulty squared.",
+    "condition": {
+      "and": [
+        { "compare_string": [ "VITAKINETIC", { "context_val": "school" } ] },
+        { "math": [ "u_vitamin('vitamin_psionic_drain') >= 85" ] }
+      ]
+    },
+    "effect": [
+      {
+        "if": {
+          "x_in_y_chance": {
+            "x": {
+              "math": [
+                "( clamp( ( ( u_vitamin('vitamin_psionic_drain') - 150) * 2), 0, 140) + clamp( ( (u_vitamin('vitamin_psionic_drain') - 220) * 5 ), 0, 300) + (nether_attune_difficulty_scaler(u_latest_channeled_power_difficulty)) + 20) + nether_attune_torrential_channeling_influence()"
+              ]
+            },
+            "y": 1000
+          }
+        },
+        "then": [
+          { "u_message": "A foul smell briefly fills the air.", "type": "bad" },
+          {
+            "u_run_inv_eocs": "all",
+            "search_data": [ { "category": "food" } ],
+            "true_eocs": [ { "id": "EOC_NETHER_EFFECT_VITAKIN_ACCELERATED_ROT_FOOD_INV", "effect": [ { "math": [ "n_rot_timer() *= 10" ] } ] } ]
+          },
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 1,
+            "max_radius": { "math": [ "u_vitamin('vitamin_psionic_drain') / 85" ] },
+            "search_data": [ { "category": "food" } ],
+            "true_eocs": [ { "id": "EOC_NETHER_EFFECT_VITAKIN_ACCELERATED_ROT_FOOD_MAP", "effect": [ { "math": [ "n_rot_timer() *= 10" ] } ] } ]
+          }
+        ]
+      }
+    ],
+    "false_effect": [ { "run_eocs": "EOC_PSIONICS_NETHER_ATTUNEMENT_CONSEQUENCES" } ]
+  },
+  {
+    "type": "effect_on_condition",
     "id": "EOC_NETHER_EFFECT_CHECK_ELECTROKINETIC_POWER_DRAIN",
     "//": "Base is 1% chance from 85 attunement to 120 attunement, then scaling up 0.1% per attunement up to 8% chance at 190 attunement, then scaling up 0.35% chance per attunement up to 29% chance at max, plus 1/10th the Difficulty squared.",
     "condition": {
@@ -1299,7 +1341,7 @@
           }
         },
         "then": [
-          { "u_message": "Lightning briefly crackles on the gorund around you!", "type": "bad" },
+          { "u_message": "Lightning briefly crackles on the ground around you!", "type": "bad" },
           { "u_cast_spell": { "id": "nether_attunement_electrokinetic_faults_and_cyborgs", "hit_self": true } }
         ]
       }
