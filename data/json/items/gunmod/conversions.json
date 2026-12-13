@@ -47,9 +47,9 @@
       [
         "223",
         [
-          "stanag30",
           "stanag5",
           "stanag10",
+          "stanag30",
           "stanag20",
           "stanag40",
           "stanag50",
@@ -69,9 +69,9 @@
       {
         "pocket_type": "MAGAZINE_WELL",
         "item_restriction": [
-          "stanag30",
           "stanag5",
           "stanag10",
+          "stanag30",
           "stanag20",
           "stanag40",
           "stanag50",
@@ -173,9 +173,9 @@
       [
         "223",
         [
-          "stanag30",
           "stanag5",
           "stanag10",
+          "stanag30",
           "stanag20",
           "stanag40",
           "stanag50",
@@ -195,9 +195,9 @@
       {
         "pocket_type": "MAGAZINE_WELL",
         "item_restriction": [
-          "stanag30",
           "stanag5",
           "stanag10",
+          "stanag30",
           "stanag20",
           "stanag40",
           "stanag50",
@@ -488,9 +488,9 @@
       [
         "223",
         [
-          "stanag30",
           "stanag5",
           "stanag10",
+          "stanag30",
           "stanag20",
           "stanag40",
           "stanag50",
@@ -508,9 +508,9 @@
       {
         "pocket_type": "MAGAZINE_WELL",
         "item_restriction": [
-          "stanag30",
           "stanag5",
           "stanag10",
+          "stanag30",
           "stanag20",
           "stanag40",
           "stanag50",
@@ -588,9 +588,9 @@
       [
         "300blk",
         [
-          "stanag30",
           "stanag5",
           "stanag10",
+          "stanag30",
           "stanag20",
           "stanag40",
           "stanag50",
@@ -608,9 +608,9 @@
       {
         "pocket_type": "MAGAZINE_WELL",
         "item_restriction": [
-          "stanag30",
           "stanag5",
           "stanag10",
+          "stanag30",
           "stanag20",
           "stanag40",
           "stanag50",
@@ -653,11 +653,11 @@
     "mod_targets": [ "mdrx" ],
     "install_time": "5 m",
     "ammo_modifier": [ "308" ],
-    "magazine_adaptor": [ [ "308", [ "ar10mag_20rd", "ar10mag_10rd", "ar10mag_25rd", "ar10mag_50rd", "ar10_makeshiftmag" ] ] ],
+    "magazine_adaptor": [ [ "308", [ "ar10mag_10rd", "ar10mag_20rd", "ar10mag_25rd", "ar10mag_50rd", "ar10_makeshiftmag" ] ] ],
     "pocket_mods": [
       {
         "pocket_type": "MAGAZINE_WELL",
-        "item_restriction": [ "ar10mag_20rd", "ar10mag_10rd", "ar10mag_25rd", "ar10mag_50rd", "ar10_makeshiftmag" ]
+        "item_restriction": [ "ar10mag_10rd", "ar10mag_20rd", "ar10mag_25rd", "ar10mag_50rd", "ar10_makeshiftmag" ]
       }
     ],
     "//": "Stats taken from the ported barrel to provide a compensated effect.",

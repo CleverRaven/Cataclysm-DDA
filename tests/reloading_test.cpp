@@ -59,7 +59,7 @@ static const itype_id itype_jug_plastic( "jug_plastic" );
 static const itype_id itype_m203( "m203" );
 static const itype_id itype_milk( "milk" );
 static const itype_id itype_pebble( "pebble" );
-static const itype_id itype_stanag30( "stanag30" );
+static const itype_id itype_stanag30( "stanag5" );
 static const itype_id itype_sw_610( "sw_610" );
 static const itype_id itype_sw_619( "sw_619" );
 static const itype_id itype_water_clean( "water_clean" );
