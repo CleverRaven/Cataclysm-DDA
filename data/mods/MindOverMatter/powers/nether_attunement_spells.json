@@ -74,7 +74,8 @@
     "message": "",
     "flags": [ "PSIONIC", "SILENT", "NO_EXPLOSION_SFX" ],
     "effect": "effect_on_condition",
-    "shape": "EOC_NETHER_ATTUNEMENT_ELECTROKINETIC_FAULTS_AND_CYBORGS"
+    "effect_str": "EOC_NETHER_ATTUNEMENT_ELECTROKINETIC_FAULTS_AND_CYBORGS",
+    "shape": "blast"
   },
   {
     "type": "effect_on_condition",
@@ -126,7 +127,8 @@
     "message": "",
     "flags": [ "PSIONIC", "SILENT", "NO_EXPLOSION_SFX", "RANDOM_DAMAGE", "IGNORE_WALLS", "SPLIT_DAMAGE" ],
     "effect": "effect_on_condition",
-    "shape": "EOC_NETHER_ATTUNEMENT_ELECTROKINETIC_FAULTS_AND_CYBORGS_CAUSE_FAULTS",
+    "effect_str": "EOC_NETHER_ATTUNEMENT_ELECTROKINETIC_FAULTS_AND_CYBORGS_CAUSE_FAULTS",
+    "shape": "blast",
     "min_aoe": { "math": [ "u_rand_aoe" ] },
     "max_aoe": { "math": [ "u_rand_aoe" ] }
   },
