@@ -26,32 +26,26 @@
     "type": "scenario",
     "copy-from": "migo_prisoner",
     "id": "migo_prisoner",
-    "extend": {
-    "professions": [ "captive", "rescuer", "prof_species_gracken" ]
-  }
+    "extend": { "professions": [ "captive", "rescuer", "prof_species_gracken" ] }
   },
   {
     "type": "scenario",
     "copy-from": "wilderness",
     "id": "wilderness",
-    "extend": {
-    "professions": [ "prof_species_gracken" ]
-  }
+    "extend": { "professions": [ "prof_species_gracken" ] }
   },
   {
     "type": "scenario",
     "copy-from": "beach_day",
     "id": "beach_day",
-    "extend": {
-    "professions": [ "prof_species_gracken" ]
-  }
+    "extend": { "professions": [ "prof_species_gracken" ] }
   },
   {
     "type": "scenario",
     "copy-from": "trapped_in_labyrinth",
     "id": "trapped_in_labyrinth",
     "extend": {
-    "professions": [
+      "professions": [
         "zebra_investigator",
         "spy",
         "fbi_investigator",
@@ -67,7 +61,7 @@
         "xe_hedge_mage_magic_squares",
         "prof_species_gracken"
       ]
-  }
+    }
   },
   {
     "type": "scenario",
