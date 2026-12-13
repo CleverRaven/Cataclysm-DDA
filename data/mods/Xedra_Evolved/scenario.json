@@ -26,7 +26,7 @@
     "type": "scenario",
     "copy-from": "migo_prisoner",
     "id": "migo_prisoner",
-    "extend": { "professions": [ "captive", "rescuer", "prof_species_gracken" ] }
+    "extend": { "professions": [ "prof_species_gracken" ] }
   },
   {
     "type": "scenario",
