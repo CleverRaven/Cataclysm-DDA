@@ -88,7 +88,7 @@
   {
     "id": "nether_attunement_electrokinetic_faults_and_cyborgs_damage_cyborgs",
     "type": "SPELL",
-    "name": { "str": "Nether Attunement Electrokinetic Fault Damage Cyborgs", "//~": "NO_I18N" },
+    "name": { "str": "Nether Attunement Electrokinetic Damage Cyborgs", "//~": "NO_I18N" },
     "description": { "str": "Causes lightning damage to cyborgs and robots, including NPCs with cyberframes, or you.", "//~": "NO_I18N" },
     "valid_targets": [ "self", "ally", "hostile" ],
     "target_condition": {
@@ -115,5 +115,35 @@
     "min_field_intensity": 4,
     "max_field_intensity": 7,
     "field_chance": 2
+  },
+  {
+    "id": "nether_attunement_electrokinetic_faults_and_cyborgs_cause_faults",
+    "type": "SPELL",
+    "name": { "str": "Nether Attunement Electrokinetic Cause Faults", "//~": "NO_I18N" },
+    "description": { "str": "Shorts out all electronics any NPCs in the radius are carrying.", "//~": "NO_I18N" },
+    "valid_targets": [ "self", "ally", "hostile" ],
+    "target_condition": "npc_is_character",
+    "message": "",
+    "flags": [ "PSIONIC", "SILENT", "NO_EXPLOSION_SFX", "RANDOM_DAMAGE", "IGNORE_WALLS", "SPLIT_DAMAGE" ],
+    "effect": "effect_on_condition",
+    "shape": "EOC_NETHER_ATTUNEMENT_ELECTROKINETIC_FAULTS_AND_CYBORGS_CAUSE_FAULTS",
+    "min_aoe": { "math": [ "u_rand_aoe" ] },
+    "max_aoe": { "math": [ "u_rand_aoe" ] }
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NETHER_ATTUNEMENT_ELECTROKINETIC_FAULTS_AND_CYBORGS_CAUSE_FAULTS",
+    "effect": [
+      {
+        "u_run_inv_eocs": "all",
+        "search_data": [ { "uses_energy": true } ],
+        "true_eocs": [
+          {
+            "id": "EOC_NETHER_ATTUNEMENT_ELECTROKINETIC_FAULTS_AND_CYBORGS_CAUSE_FAULTS_FAULT",
+            "effect": [ { "npc_set_random_fault_of_type": "shorted" } ]
+          }
+        ]
+      }
+    ]
   }
 ]
