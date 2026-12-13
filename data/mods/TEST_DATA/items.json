@@ -6774,5 +6774,65 @@
     "color": "light_gray",
     "qualities": [ [ "TEST_RESERVE_A", 1 ] ],
     "flags": [ "PSEUDO" ]
+  },
+  {
+    "id": "test_rough_boots",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str": "test rough boots" },
+    "description": "Test boots providing >= 5 bash armor on both feet.  For terrain testing",
+    "weight": "100 g",
+    "volume": "100 ml",
+    "symbol": "[",
+    "color": "light_gray",
+    "material": [ "steel" ],
+    "armor": [
+      {
+        "covers": [ "foot_l", "foot_r" ],
+        "coverage": 100,
+        "encumbrance": 0,
+        "material": [ { "type": "steel", "covered_by_mat": 100, "thickness": 10.0 } ]
+      }
+    ]
+  },
+  {
+    "id": "test_rough_legguards",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str": "test rough legguards" },
+    "description": "Test leg guards providing >= 5 bash armor on both legs.  For terrain testing",
+    "weight": "100 g",
+    "volume": "100 ml",
+    "symbol": "[",
+    "color": "light_gray",
+    "material": [ "steel" ],
+    "armor": [
+      {
+        "covers": [ "leg_l", "leg_r" ],
+        "coverage": 100,
+        "encumbrance": 0,
+        "material": [ { "type": "steel", "covered_by_mat": 100, "thickness": 10.0 } ]
+      }
+    ]
+  },
+  {
+    "id": "test_sharp_full_armor",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str": "test sharp full armor" },
+    "description": "Full body suit with 10 cut and >= 5 bash protection on all body parts.  For terrain testing",
+    "weight": "100 g",
+    "volume": "100 ml",
+    "symbol": "[",
+    "color": "light_gray",
+    "material": [ "steel" ],
+    "armor": [
+      {
+        "covers": [ "head", "eyes", "mouth", "torso", "arm_l", "arm_r", "hand_l", "hand_r", "leg_l", "leg_r", "foot_l", "foot_r" ],
+        "coverage": 100,
+        "encumbrance": 0,
+        "material": [ { "type": "steel", "covered_by_mat": 100, "thickness": 10.0 } ]
+      }
+    ]
   }
 ]

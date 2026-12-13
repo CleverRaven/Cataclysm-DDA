@@ -7601,28 +7601,28 @@ std::vector<std::string> game::get_dangerous_tile( const tripoint_bub_ms &dest_l
     const int magic_number_78 = 78;
 
     const bool dest_is_rough = here.has_flag( ter_furn_flag::TFLAG_ROUGH, dest_loc );
-    const bool current_is_rough = !here.has_flag( ter_furn_flag::TFLAG_ROUGH, u.pos_bub() );
-    const bool u_have_all_ter_nav = !u.has_flag( json_flag_ALL_TERRAIN_NAVIGATION );
+    const bool current_is_rough = here.has_flag( ter_furn_flag::TFLAG_ROUGH, u.pos_bub() );
+    const bool u_have_all_ter_nav = u.has_flag( json_flag_ALL_TERRAIN_NAVIGATION );
 
     const bool u_leg_armor_is_sufficient = std::all_of(
             legs_and_feets.begin(), legs_and_feets.end(), bash_legs_check );
 
     const bool dest_is_sharp = here.has_flag( ter_furn_flag::TFLAG_SHARP, dest_loc );
-    const bool current_is_sharp = !here.has_flag( ter_furn_flag::TFLAG_SHARP, u.pos_bub() );
-    const bool move_is_within_the_veh = !( u.in_vehicle || here.veh_at( dest_loc ) );
+    const bool current_is_sharp = here.has_flag( ter_furn_flag::TFLAG_SHARP, u.pos_bub() );
+    const bool move_is_within_the_veh = u.in_vehicle || here.veh_at( dest_loc );
     // me no liking this bit here
     const bool u_dex_is_78 = u.get_dex() >= magic_number_78;
     // none is a dummy part here, since only monsters can be mounted, and monsters do not have bp
-    const bool mount_protects_u = !( u.is_mounted() &&
-                                     u.mounted_creature->get_armor_type( damage_cut, bodypart_id( "none" ) ) >= 10 );
-    const bool u_are_immune_to_damage = !std::all_of(
+    const bool mount_protects_u = u.is_mounted() &&
+                                  u.mounted_creature->get_armor_type( damage_cut, bodypart_id( "none" ) ) >= 10;
+    const bool u_are_immune_to_damage = std::all_of(
                                             u_all_bps.begin(), u_all_bps.end(), sharp_bp_check );
 
     if( dest_is_rough &&
         !current_is_rough &&
         !u_have_all_ter_nav &&
         !veh_dest &&
-        u_leg_armor_is_sufficient ) {
+        !u_leg_armor_is_sufficient ) {
         harmful_stuff.emplace_back( here.name( dest_loc ) );
     } else if( dest_is_sharp &&
                !current_is_sharp &&
@@ -7633,7 +7633,6 @@ std::vector<std::string> game::get_dangerous_tile( const tripoint_bub_ms &dest_l
                !u_are_immune_to_damage ) {
         harmful_stuff.push_back( here.name( dest_loc ) );
     }
-
     return harmful_stuff;
 }
 
