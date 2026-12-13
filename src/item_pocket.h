@@ -30,7 +30,6 @@ class JsonArray;
 class JsonObject;
 class JsonOut;
 class item;
-class item_location;
 class map;
 class pocket_data;
 struct iteminfo;

@@ -1,11 +1,7 @@
 #include "activity_handlers.h"
 
-#include <algorithm>
-#include <cstdlib>
-#include <iterator>
 #include <optional>
 #include <set>
-#include <stdexcept>
 #include <string>
 #include <unordered_set>
 #include <utility>
@@ -15,24 +11,17 @@
 #include "cata_utility.h"
 #include "character.h"
 #include "coordinates.h"
-#include "creature.h"
-#include "creature_tracker.h"
 #include "cuboid_rectangle.h"
 #include "debug.h"
 #include "enums.h"
 #include "flag.h"
-#include "game_constants.h"
 #include "game_inventory.h"
-#include "iexamine.h"
 #include "item.h"
 #include "item_location.h"
 #include "itype.h"
 #include "iuse.h"
 #include "iuse_actor.h"
 #include "map.h"
-#include "mapdata.h"
-#include "messages.h"
-#include "monster.h"
 #include "overmap_ui.h"
 #include "pathfinding.h"
 #include "player_activity.h"
@@ -45,10 +34,8 @@
 #include "translations.h"
 #include "type_id.h"
 #include "uilist.h"
-#include "units.h"
 #include "vehicle.h"
 #include "vpart_position.h"
-#include "weather.h"
 
 static const activity_id ACT_TRAVELLING( "ACT_TRAVELLING" );
 

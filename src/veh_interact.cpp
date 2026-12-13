@@ -1990,7 +1990,7 @@ void veh_interact::do_siphon( map &here )
         hide_ui( here, true );
         const item &base = pt.get_base();
         const int idx = veh->index_of_part( &pt );
-        item liquid( base.legacy_front() );
+        const item &liquid = base.legacy_front();
         const int liq_charges = liquid.charges;
         liquid_dest_opt liquid_target;
         if( liquid_handler::handle_liquid( liquid_wrapper(

@@ -16,6 +16,7 @@
 #include <ostream>
 #include <queue>
 #include <set>
+#include <stdexcept>
 #include <string>
 #include <tuple>
 #include <unordered_set>
@@ -6819,8 +6820,6 @@ void fill_liquid_activity_actor::handle_liquid( Character &who )
         // we can't (currently) specify a charge amount for the pour_into functions
         // so make a copy of the liquid transferred and find how many charges were removed
         item liquid_copy = liquid;
-        static const units::volume volume_per_second = units::from_liter( 4.0F / 6.0F );
-        const int charges_per_second = std::max( 1, liquid.charges_per_volume( volume_per_second ) );
         const int original_charges = liquid.charges;
         if( liquid.has_temperature() && units::to_joule_per_gram( liquid.specific_energy ) < 0 ) {
             liquid.set_item_temperature( std::max( get_weather().get_temperature( who.pos_bub() ),
@@ -9101,7 +9100,7 @@ void milk_activity_actor::do_turn( player_activity &act, Character &who )
     }
 }
 
-void milk_activity_actor::finish( player_activity &act, Character &who )
+void milk_activity_actor::finish( player_activity &act, Character & )
 {
     act.set_to_null();
     map &here = get_map();

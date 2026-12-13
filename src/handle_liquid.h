@@ -2,9 +2,14 @@
 #ifndef CATA_SRC_HANDLE_LIQUID_H
 #define CATA_SRC_HANDLE_LIQUID_H
 
+#include <cstddef>
+#include <memory>
+#include <optional>
+#include <string>
+
 #include "coordinates.h"
-#include "creature_tracker.h"
 #include "enums.h"
+#include "item.h"
 #include "item_location.h"
 #include "monster.h"
 #include "point.h"
@@ -12,9 +17,9 @@
 #include "vpart_position.h"
 
 class Character;
-class item;
-class monster;
-class vehicle;
+class JsonOut;
+class JsonValue;
+class map;
 
 enum liquid_dest : int {
     LD_NULL,
@@ -45,7 +50,7 @@ struct liquid_wrapper {
     std::optional<tripoint_abs_ms> as_monster;
 
     // this wrapper was not created from a previously existing source item
-    bool source_item_new;
+    bool source_item_new; // NOLINT(cata-serialize)
 
     explicit liquid_wrapper( const item_location &source_loc ) : type( liquid_source_type::MAP_ITEM ),
         standard_item( source_loc ), source_item_new( false ) {

@@ -12,6 +12,7 @@
 
 #include "coords_fwd.h"
 #include "enums.h"
+#include "item_location.h"
 #include "item_pocket.h"
 #include "pocket_type.h"
 #include "ret_val.h"
@@ -23,7 +24,6 @@ class Character;
 class JsonObject;
 class JsonOut;
 class item;
-class item_location;
 class iteminfo_query;
 class map;
 struct iteminfo;

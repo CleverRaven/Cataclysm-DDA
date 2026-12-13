@@ -1,3 +1,5 @@
+#include <optional>
+
 #include "avatar.h"
 #include "cached_options.h"
 #include "cata_catch.h"

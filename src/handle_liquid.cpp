@@ -1,9 +1,8 @@
 #include "handle_liquid.h"
 
 #include <algorithm>
-#include <cstddef>
+#include <cstdint>
 #include <functional>
-#include <iterator>
 #include <list>
 #include <optional>
 #include <ostream>
@@ -16,29 +15,27 @@
 #include "cached_options.h"
 #include "cata_utility.h"
 #include "character.h"
-#include "color.h"
 #include "coordinates.h"
+#include "creature_tracker.h"
 #include "debug.h"
 #include "enums.h"
+#include "flexbuffer_json.h"
 #include "game_inventory.h"
 #include "iexamine.h"
 #include "item.h"
 #include "item_location.h"
-#include "itype.h"
+#include "json.h"
 #include "line.h"
 #include "map.h"
 #include "map_iterator.h"
 #include "map_selector.h"
+#include "mapdata.h"
 #include "messages.h"
 #include "monster.h"
-#include "player_activity.h"
 #include "string_formatter.h"
 #include "translations.h"
-#include "type_id.h"
 #include "uilist.h"
 #include "units.h"
-#include "veh_interact.h"
-#include "veh_type.h"
 #include "vehicle.h"
 #include "vehicle_selector.h"
 #include "visitable.h"
@@ -112,7 +109,6 @@ std::string liquid_wrapper::get_menu_prompt() const
         map &here = get_map();
         const item &liquid_item = *liquid_source_item;
         const std::string &liquid_name = liquid_item.display_name();
-        const tripoint_bub_ms liquid_pos = get_item_pos_bub( here );
 
         if( type == liquid_source_type::INFINITE_MAP ) {
             prompt_text = string_format( prompt_base,
@@ -647,8 +643,6 @@ static bool liquid_destination_full( const liquid_wrapper &source,
         // you can always pour liquids onto the ground
         // TODO: but how much?
         case LD_GROUND:
-            return false;
-        // forward to consume_activity_actor
         case LD_CONSUME:
             return false;
         default:
