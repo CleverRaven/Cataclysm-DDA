@@ -961,7 +961,7 @@
     "//": "Base is 1% chance from 85 attunement to 120 attunement, then scaling up 0.1% per attunement up to 8% chance at 190 attunement, then scaling up 0.35% chance per attunement up to 29% chance at max, plus 1/10th the Difficulty squared.",
     "condition": {
       "and": [
-        { "compare_string": [ "BIOKINETIC", { "context_val": "school" } ] },
+        { "test_eoc": "EOC_CONDITION_BIOKINESIS_NETHER_ATTUNEMENT_BACKLASH" },
         { "math": [ "u_vitamin('vitamin_psionic_drain') >= 85" ] }
       ]
     },

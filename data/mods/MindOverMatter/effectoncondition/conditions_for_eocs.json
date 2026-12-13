@@ -195,6 +195,27 @@
   },
   {
     "type": "effect_on_condition",
+    "id": "EOC_CONDITION_BIOKINESIS_NETHER_ATTUNEMENT_BACKLASH",
+    "condition": {
+      "or": [
+        { "compare_string": [ "BIOKINETIC", { "context_val": "school" } ] },
+        {
+          "and": [
+            { "compare_string": [ "PSYCHIC_KNACK", { "context_val": "school" } ] },
+            {
+              "or": [
+                { "compare_string": [ "biokin_flexibility_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "biokin_adrenaline_knack", { "context_val": "spell" } ] }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "effect": [  ]
+  },
+  {
+    "type": "effect_on_condition",
     "id": "EOC_CONDITION_AWAKENING_X_IN_Y_CHANCE",
     "condition": { "x_in_y_chance": { "x": { "math": [ "u_awakening_reducer" ] }, "y": 100 } },
     "effect": [  ]
