@@ -1019,14 +1019,24 @@
           {
             "u_run_inv_eocs": "all",
             "search_data": [ { "category": "food" } ],
-            "true_eocs": [ { "id": "EOC_NETHER_EFFECT_VITAKIN_ACCELERATED_ROT_FOOD_INV", "effect": [ { "math": [ "n_rot_timer() *= 10" ] } ] } ]
+            "true_eocs": [
+              {
+                "id": "EOC_NETHER_EFFECT_VITAKIN_ACCELERATED_ROT_FOOD_INV",
+                "effect": [ { "math": [ "n_rot_timer() += 1000" ] }, { "math": [ "n_rot_timer() *= 10" ] } ]
+              }
+            ]
           },
           {
             "u_map_run_item_eocs": "all",
             "min_radius": 1,
             "max_radius": { "math": [ "u_vitamin('vitamin_psionic_drain') / 85" ] },
             "search_data": [ { "category": "food" } ],
-            "true_eocs": [ { "id": "EOC_NETHER_EFFECT_VITAKIN_ACCELERATED_ROT_FOOD_MAP", "effect": [ { "math": [ "n_rot_timer() *= 10" ] } ] } ]
+            "true_eocs": [
+              {
+                "id": "EOC_NETHER_EFFECT_VITAKIN_ACCELERATED_ROT_FOOD_MAP",
+                "effect": [ { "math": [ "n_rot_timer() += 1000" ] }, { "math": [ "n_rot_timer() *= 10" ] } ]
+              }
+            ]
           }
         ]
       }

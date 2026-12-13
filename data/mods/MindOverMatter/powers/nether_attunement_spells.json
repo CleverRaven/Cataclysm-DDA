@@ -100,7 +100,7 @@
         { "npc_has_bionics": "bio_exodii_cyberframe_1a" },
         { "npc_has_bionics": "bio_exodii_cyberframe_1b" },
         { "npc_has_bionics": "bio_creeyncaggii" },
-        { "npc_has_any_trait": [ "EXODII_BODY_1" ] }
+        { "npc_has_any_trait": [ "EXODII_BODY_1", "EXODII_BODY_1b", "EXODII_BODY_2" ] }
       ]
     },
     "message": "",
