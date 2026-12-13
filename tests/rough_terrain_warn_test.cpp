@@ -1,4 +1,6 @@
 #include <algorithm>
+#include <memory>
+#include <string>
 #include <vector>
 
 #include "avatar.h"
@@ -6,7 +8,7 @@
 #include "cata_catch.h"
 #include "coordinates.h"
 #include "damage.h"
-#include "flag.h"
+#include "enums.h"
 #include "game.h"
 #include "item.h"
 #include "map.h"
