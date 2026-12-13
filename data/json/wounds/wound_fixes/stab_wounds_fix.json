@@ -11,7 +11,7 @@
   },
   {
     "id": "bleed_stab_2_fix",
-    "copy-from": "bleed_wound_difficult_2",
+    "copy-from": "bleed_wound_difficult_3",
     "type": "wound_fix",
     "name": "Staunch the bleeding",
     "description": "Use an absorbent material to pack the deep puncture and stop the bleeding.",
@@ -51,7 +51,7 @@
   },
   {
     "id": "bleed_stab_2_alternate_fix",
-    "copy-from": "bleed_wound_difficult_2_alternate",
+    "copy-from": "bleed_wound_difficult_3_alternate",
     "type": "wound_fix",
     "name": "Staunch the bleeding",
     "description": "Use an absorbent material to apply pressure to the deep puncture and stop the bleeding.",
@@ -91,7 +91,7 @@
   },
   {
     "id": "bleed_stab_2_bandages_fix",
-    "copy-from": "bleed_wound_difficult_2_bandages",
+    "copy-from": "bleed_wound_difficult_3_bandages",
     "type": "wound_fix",
     "name": "Staunch the bleeding with bandages",
     "description": "Use bandages to apply pressure to the deep puncture and stop the bleeding.",
@@ -131,7 +131,7 @@
   },
   {
     "id": "bleed_stab_2_pressure_fix",
-    "copy-from": "bleed_wound_difficult_2_pressure",
+    "copy-from": "bleed_wound_difficult_3_pressure",
     "type": "wound_fix",
     "name": "Apply pressure with your hands",
     "description": "Apply pressure to the deep puncture and stop the bleeding, you should really be doing this with a bandage.",

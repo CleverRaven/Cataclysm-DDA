@@ -1,7 +1,7 @@
 [
   {
     "id": "bleed_scratch_3_fix",
-    "copy-from": "bleed_wound_1",
+    "copy-from": "bleed_wound_2",
     "type": "wound_fix",
     "name": "Staunch the bleeding",
     "description": "Use an absorbent material to apply pressure to the gouge and stop the bleeding.",
@@ -11,7 +11,7 @@
   },
   {
     "id": "bleed_cut_1_fix",
-    "copy-from": "bleed_wound_1",
+    "copy-from": "bleed_wound_2",
     "type": "wound_fix",
     "name": "Staunch the bleeding",
     "description": "Use an absorbent material to apply pressure to the cut and stop the bleeding.",
@@ -21,7 +21,7 @@
   },
   {
     "id": "bleed_cut_2_fix",
-    "copy-from": "bleed_wound_2",
+    "copy-from": "bleed_wound_3",
     "type": "wound_fix",
     "name": "Staunch the bleeding",
     "description": "Use an absorbent material to apply pressure to the gash and stop the bleeding.",
@@ -31,7 +31,7 @@
   },
   {
     "id": "bleed_cut_3_fix",
-    "copy-from": "bleed_wound_3",
+    "copy-from": "bleed_wound_4",
     "type": "wound_fix",
     "name": "Staunch the bleeding",
     "description": "Use an absorbent material to apply pressure to the life-threatening gash and stop the bleeding.",
@@ -41,7 +41,7 @@
   },
   {
     "id": "bleed_scratch_3_alternate_fix",
-    "copy-from": "bleed_wound_1_alternate",
+    "copy-from": "bleed_wound_2_alternate",
     "type": "wound_fix",
     "name": "Staunch the bleeding",
     "description": "Use an absorbent material to apply pressure to the gouge and stop the bleeding.",
@@ -51,7 +51,7 @@
   },
   {
     "id": "bleed_cut_1_alternate_fix",
-    "copy-from": "bleed_wound_1_alternate",
+    "copy-from": "bleed_wound_2_alternate",
     "type": "wound_fix",
     "name": "Staunch the bleeding",
     "description": "Use an absorbent material to apply pressure to the cut and stop the bleeding.",
@@ -61,7 +61,7 @@
   },
   {
     "id": "bleed_cut_2_alternate_fix",
-    "copy-from": "bleed_wound_2_alternate",
+    "copy-from": "bleed_wound_3_alternate",
     "type": "wound_fix",
     "name": "Staunch the bleeding",
     "description": "Use an absorbent material to apply pressure to the gash and stop the bleeding.",
@@ -71,7 +71,7 @@
   },
   {
     "id": "bleed_cut_3_alternate_fix",
-    "copy-from": "bleed_wound_3_alternate",
+    "copy-from": "bleed_wound_4_alternate",
     "type": "wound_fix",
     "name": "Staunch the bleeding",
     "description": "Use an absorbent material to apply pressure to the life-threatening gash and stop the bleeding.",
@@ -81,7 +81,7 @@
   },
   {
     "id": "bleed_scratch_3_bandages_fix",
-    "copy-from": "bleed_wound_1_bandages",
+    "copy-from": "bleed_wound_2_bandages",
     "type": "wound_fix",
     "name": "Staunch the bleeding with bandages",
     "description": "Use bandages to apply pressure to the gouge and stop the bleeding.",
@@ -91,7 +91,7 @@
   },
   {
     "id": "bleed_cut_1_bandages_fix",
-    "copy-from": "bleed_wound_1_bandages",
+    "copy-from": "bleed_wound_2_bandages",
     "type": "wound_fix",
     "name": "Staunch the bleeding with bandages",
     "description": "Use bandages to apply pressure to the cut and stop the bleeding.",
@@ -101,7 +101,7 @@
   },
   {
     "id": "bleed_cut_2_bandages_fix",
-    "copy-from": "bleed_wound_2_bandages",
+    "copy-from": "bleed_wound_3_bandages",
     "type": "wound_fix",
     "name": "Staunch the bleeding with bandages",
     "description": "Use bandages to apply pressure to the gash and stop the bleeding.",
@@ -111,7 +111,7 @@
   },
   {
     "id": "bleed_cut_3_bandages_fix",
-    "copy-from": "bleed_wound_3_bandages",
+    "copy-from": "bleed_wound_4_bandages",
     "type": "wound_fix",
     "name": "Staunch the bleeding with bandages",
     "description": "Use bandages to apply pressure to the life-threatening gash and stop the bleeding.",
@@ -121,7 +121,7 @@
   },
   {
     "id": "bleed_scratch_3_pressure_fix",
-    "copy-from": "bleed_wound_1_pressure",
+    "copy-from": "bleed_wound_2_pressure",
     "type": "wound_fix",
     "name": "Apply pressure with your hands",
     "description": "Apply pressure to the gouge and stop the bleeding.",
@@ -131,7 +131,7 @@
   },
   {
     "id": "bleed_cut_1_pressure_fix",
-    "copy-from": "bleed_wound_1_pressure",
+    "copy-from": "bleed_wound_2_pressure",
     "type": "wound_fix",
     "name": "Apply pressure with your hands",
     "description": "Apply pressure to the cut and stop the bleeding.",
@@ -151,7 +151,7 @@
   },
   {
     "id": "bleed_cut_3_pressure_fix",
-    "copy-from": "bleed_wound_3_pressure",
+    "copy-from": "bleed_wound_4_pressure",
     "type": "wound_fix",
     "name": "Apply pressure with your hands",
     "description": "Apply pressure to the life-threatening gash and stop the bleeding, you should really be doing this with a bandage.",
