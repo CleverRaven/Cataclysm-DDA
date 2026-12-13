@@ -31,7 +31,7 @@ static const itype_id itype_test_sharp_full_armor( "test_sharp_full_armor" );
 static const ter_str_id ter_t_grass( "t_grass" );
 static const ter_str_id ter_t_shrub_blackberry( "t_shrub_blackberry" );
 
-static const proficiency_id proficiency_parkour( "prof_parkour" );
+static const proficiency_id proficiency_prof_parkour( "prof_parkour" );
 
 static bool has_sufficient_leg_bash_armor( const avatar &u )
 {
@@ -86,7 +86,7 @@ TEST_CASE( "dangerous_terrain_rough_and_sharp_warnings", "[dangerous_terrain][ma
         }
 
         SECTION( "still warns with parkour prof" ) {
-            u.add_proficiency( proficiency_parkour, true );
+            u.add_proficiency( proficiency_prof_parkour, true );
             CHECK( g->is_dangerous_tile( dest ) );
         }
 
@@ -120,7 +120,7 @@ TEST_CASE( "dangerous_terrain_rough_and_sharp_warnings", "[dangerous_terrain][ma
         }
 
         SECTION( "still warn with parkour prof" ) {
-            u.add_proficiency( proficiency_parkour, true );
+            u.add_proficiency( proficiency_prof_parkour, true );
             CHECK( g->is_dangerous_tile( dest ) );
         }
 
