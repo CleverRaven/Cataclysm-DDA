@@ -1536,7 +1536,7 @@
           { "type": "nylon", "covered_by_mat": 100, "thickness": 1.0 },
           { "type": "kevlar_layered", "covered_by_mat": 100, "thickness": 4.4 }
         ],
-        "encumbrance": 13,
+        "encumbrance": 6,
         "coverage": 90,
         "covers": [ "head" ],
         "specifically_covers": [ "head_throat", "head_nape" ],
