@@ -28,10 +28,10 @@ static const itype_id itype_test_rough_boots( "test_rough_boots" );
 static const itype_id itype_test_rough_legguards( "test_rough_legguards" );
 static const itype_id itype_test_sharp_full_armor( "test_sharp_full_armor" );
 
+static const proficiency_id proficiency_prof_parkour( "prof_parkour" );
+
 static const ter_str_id ter_t_grass( "t_grass" );
 static const ter_str_id ter_t_shrub_blackberry( "t_shrub_blackberry" );
-
-static const proficiency_id proficiency_prof_parkour( "prof_parkour" );
 
 static bool has_sufficient_leg_bash_armor( const avatar &u )
 {
