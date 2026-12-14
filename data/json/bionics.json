@@ -1086,6 +1086,36 @@
     "flags": [ "BIONIC_NPC_USABLE" ]
   },
   {
+    "id": "bio_power_storage_mkIII",
+    "type": "bionic",
+    "name": { "str": "Power Storage Mk. III" },
+    "capacity": "100 kJ",
+    "dupes_allowed": true,
+    "description": "Upgrades your bionic power capacity by 500 kJ.  It can be recharged via other CBMs that function as power supplies.",
+    "occupied_bodyparts": [ [ "torso", 2 ] ],
+    "flags": [ "BIONIC_NPC_USABLE" ]
+  },
+  {
+    "id": "bio_power_storage_mkIII",
+    "type": "bionic",
+    "name": { "str": "Power Storage Mk. III" },
+    "capacity": "500 kJ",
+    "dupes_allowed": true,
+    "description": "Upgrades your bionic power capacity by 500 kJ.  It can be recharged via other CBMs that function as power supplies.",
+    "occupied_bodyparts": [ [ "torso", 2 ] ],
+    "flags": [ "BIONIC_NPC_USABLE" ]
+  },
+  {
+    "id": "bio_power_storage_mkIV",
+    "type": "bionic",
+    "name": { "str": "Power Storage Mk. IV" },
+    "capacity": "1000 kJ",
+    "dupes_allowed": true,
+    "description": "Upgrades your bionic power capacity by 1000 kJ.  It can be recharged via other CBMs that function as power supplies.",
+    "occupied_bodyparts": [ [ "torso", 2 ] ],
+    "flags": [ "BIONIC_NPC_USABLE" ]
+  },
+  {
     "id": "bio_power_weakness",
     "type": "bionic",
     "name": { "str": "Power Overload" },
