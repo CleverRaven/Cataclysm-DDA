@@ -30,6 +30,12 @@
         "faults": [ { "id": [ "fault_bionic_salvaged" ], "chance": 50 } ],
         "prob": 25
       },
+      {
+        "item": "bio_power_storage_mkIII",
+        "custom-flags": [ "NO_PACKED", "NO_STERILE" ],
+        "faults": [ { "id": [ "fault_bionic_salvaged" ], "chance": 50 } ],
+        "prob": 15
+      },
       { "item": "burnt_out_bionic", "prob": 50 }
     ]
   }
