@@ -65,7 +65,7 @@
     "prereqs": [ "AFS_BATEARS" ],
     "category": [ "AFS_MAMMAL" ],
     "flags": [ "SAFECRACK_NO_TOOL" ],
-    "threshreq": [ "AFS_THRESH_MAMMAL" ],
+    "threshreq": [ "THRESH_AFS_MAMMAL" ],
     "active": true
   }
 ]
