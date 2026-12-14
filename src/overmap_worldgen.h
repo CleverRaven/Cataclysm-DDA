@@ -8,6 +8,7 @@
 #include "weighted_list.h"
 
 #include <memory>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <unordered_map>
@@ -15,6 +16,7 @@
 #include <vector>
 
 class JsonObject;
+class JsonOut;
 template <typename T> struct enum_traits;
 
 using Region_map = std::unordered_map<tripoint_abs_om, region_settings_id>;
@@ -25,6 +27,15 @@ enum class regions_generation_mode : int {
     RANDOM = 2, // DYNAMIC; each overmap generated picks a random region from the provided set of regions
     ANGLES = 3, // DYNAMIC; divides world map into equal pie-chart-like sectors
     last = 4
+};
+
+//Pretty self explanatory I hope
+enum class planned_landmark_status : int {
+    PLANNED = 0,
+    PLACED = 1,
+    FAILED = 2,
+    SKIPPED = 3,
+    LAST = 4
 };
 
 template<>
@@ -78,6 +89,13 @@ class dimension_world
         static void finalize_all();
         static const std::vector<dimension_world> &get_all();
         static void load_dimensions( const JsonObject &jo, const std::string &src );
+        const std::vector<overmap_landmark_id>& get_landmarks() const {
+            return landmarks;
+        }
+
+    private:
+        std::vector<overmap_landmark_id> landmarks;
+
 };
 
 class dimension_region_layout_generator
@@ -194,4 +212,45 @@ class dimension_region_layout
 
         void load( const JsonObject &jo, const std::string_view &src );
         static void load_dimension_regions( const JsonObject &jo, const std::string &src );
+};
+
+template<>
+struct enum_traits<planned_landmark_status> {
+    static constexpr planned_landmark_status last = planned_landmark_status::LAST;
+};
+
+struct overmap_landmark
+{
+    overmap_landmark_id id;
+    bool was_loaded = false;
+
+    overmap_special_id special_id;
+    std::optional<region_settings_id> region_settings;
+    std::vector<inclusive_rectangle<point_abs_om>> allowed_areas;
+    std::vector<inclusive_rectangle<point_abs_om>> excluded_areas;
+    float max_water_fraction = 0.5f;
+    bool exclusive_overmap = true;
+    int max_placement_attempts = 5;
+
+    void load(const JsonObject& jo, std::string_view src);
+    void finalize();
+    void check() const;
+
+    static void load_landmark(const JsonObject& jo, const std::string&);
+    static void finalize_all();
+    static void check_consistency();
+    static void reset();
+    static const std::vector<overmap_landmark>& get_all();
+};
+
+struct planned_landmark
+{
+    overmap_landmark_id id;
+    overmap_special_id special;
+    point_abs_om location;
+    std::optional<region_settings_id> region_override;
+    planned_landmark_status status = planned_landmark_status::PLANNED;
+
+    void serialize(JsonOut& json) const;
+    void deserialize(const JsonObject& json);
 };

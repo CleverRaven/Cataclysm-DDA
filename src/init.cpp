@@ -445,6 +445,7 @@ void DynamicDataLoader::initialize()
     add( "region_settings", &region_settings::load_region_settings );
     add( "dimension", &dimension_world::load_dimensions );
     add( "dimension_region_layout", &dimension_region_layout::load_dimension_regions );
+    add( "overmap_landmark", &overmap_landmark::load_landmark );
 
     add( "ITEM_BLACKLIST", []( const JsonObject & jo ) {
         item_controller->load_item_blacklist( jo );
@@ -793,6 +794,7 @@ void DynamicDataLoader::unload_data()
     weather_types::reset();
     widget::reset();
     zone_type::reset();
+    overmap_landmark::reset();
 }
 
 // void DynamicDataLoader::finalize_loaded_data()
@@ -833,6 +835,7 @@ void DynamicDataLoader::finalize_loaded_data()
             { _( "Damage Types" ), &damage_type::finalize_all },
             { _( "Damage info orders" ), &damage_info_order::finalize_all },
             { _( "Dimensions" ), &dimension_world::finalize_all },
+            { _( "Overmap Landmarks" ), &overmap_landmark::finalize_all },        
             { _( "Diseases" ), &disease_type::finalize_all },
             { _( "Weather types" ), &weather_types::finalize_all },
             { _( "Weather generators" ), &weather_generator::finalize_all },
@@ -1012,6 +1015,7 @@ void DynamicDataLoader::check_consistency()
             { _( "Overmap locations" ), &overmap_locations::check_consistency },
             { _( "Cities" ), &city::check_consistency },
             { _( "Overmap specials" ), &overmap_specials::check_consistency },
+            { _( "Overmap landmarks" ), &overmap_landmark::check_consistency },
             { _( "Map extras" ), &MapExtras::check_consistency },
             { _( "Scenarios" ), &scenario::check_all },
             { _( "Shop rates" ), &shopkeeper_cons_rates::check_all },

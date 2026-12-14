@@ -2038,6 +2038,7 @@ void overmap_global_state::serialize( JsonOut &json ) const
     json.member( "major_river_count", major_river_count );
     json.member( "unique_special_decks", unique_special_decks );
     json.member( "placed_regions", placed_regions );
+    json.member( "planned_landmarks", planned_landmarks );
 
     json.end_object();
 }
@@ -2065,6 +2066,10 @@ void overmap_global_state::deserialize( const JsonObject &json )
         highway_intersections.set_grid_origin( highway_global_offset );
     } else {
         json.read( "overmap_highway_intersection_grid", highway_intersections );
+    }
+    planned_landmarks.clear();
+    if( json.has_member( "planned_landmarks" ) ) {
+        json.read( "planned_landmarks", planned_landmarks );
     }
     json.read( "major_river_count", major_river_count );
     unique_special_decks.clear();

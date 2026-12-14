@@ -6,6 +6,7 @@
 #include "game.h"
 #include "generic_factory.h"
 #include "imgui/imgui.h"
+#include "json.h"
 
 // IWYU pragma: begin_keep
 #define JC_VORONOI_IMPLEMENTATION // NOLINT(clang-diagnostic-unused-macros)
@@ -21,6 +22,7 @@
 #include "translations.h"
 #include "units.h"
 
+#include <algorithm>
 #include <cstring>
 #include <unordered_set>
 #include <utility>
@@ -196,12 +198,30 @@ std::string enum_to_string<regions_generation_mode>( regions_generation_mode dat
     }
     cata_fatal( "Invalid regions_generation_mode" );
 }
+template<>
+std::string enum_to_string<planned_landmark_status>( planned_landmark_status data )
+{
+    switch( data ) {
+        case planned_landmark_status::PLANNED:
+            return "PLANNED";
+        case planned_landmark_status::PLACED:
+            return "PLACED";
+        case planned_landmark_status::FAILED:
+            return "FAILED";
+        case planned_landmark_status::SKIPPED:
+            return "SKIPPED";
+        case planned_landmark_status::LAST:
+            return "LAST";
+    }
+    cata_fatal( "Invalid planned_landmark_status" );
+}
 } // namespace io
 
 namespace
 {
 generic_factory<dimension_region_layout> dimension_regions_factory( "dimension_region_layout" );
 generic_factory<dimension_world> dimension_factory( "dimension" );
+generic_factory<overmap_landmark> overmap_landmark_factory( "overmap_landmark" );
 } // namespace
 
 template<>
@@ -215,6 +235,11 @@ const dimension_world &string_id<dimension_world>::obj() const
     return dimension_factory.obj( *this );
 }
 template<>
+const overmap_landmark &string_id<overmap_landmark>::obj() const
+{
+    return overmap_landmark_factory.obj( *this );
+}
+template<>
 bool string_id<dimension_region_layout>::is_valid() const
 {
     return dimension_regions_factory.is_valid( *this );
@@ -223,6 +248,11 @@ template<>
 bool string_id<dimension_world>::is_valid() const
 {
     return dimension_factory.is_valid( *this );
+}
+template<>
+bool string_id<overmap_landmark>::is_valid() const
+{
+    return overmap_landmark_factory.is_valid( *this );
 }
 void dimension_region_layout::load_dimension_regions( const JsonObject &jo,
         const std::string &src )
@@ -238,6 +268,7 @@ void dimension_world::load_dimensions( const JsonObject &jo,
 void dimension_world::load( const JsonObject &jo, const std::string_view & )
 {
     jo.read( "region_layout", region_layout );
+    optional( jo, was_loaded, "landmarks", landmarks );
 }
 
 const std::vector<dimension_world> &dimension_world::get_all()
@@ -293,6 +324,37 @@ void dimension_region_layout::load( const JsonObject &jo, const std::string_view
             break;
     }
 }
+namespace
+{
+struct om_rect_reader_normalize : generic_typed_reader<om_rect_reader_normalize> {
+    inclusive_rectangle<point_abs_om> get_next( const JsonValue &jv ) const {
+        const JsonObject jo = jv.get_object();
+        point_abs_om raw_min;
+        point_abs_om raw_max;
+        mandatory( jo, false, "min", raw_min );
+        mandatory( jo, false, "max", raw_max );
+
+        const point_abs_om norm_min( std::min( raw_min.x(), raw_max.x() ),
+                                     std::min( raw_min.y(), raw_max.y() ) );
+        const point_abs_om norm_max( std::max( raw_min.x(), raw_max.x() ),
+                                     std::max( raw_min.y(), raw_max.y() ) );
+        return inclusive_rectangle<point_abs_om>( norm_min, norm_max );
+    }
+};
+} // namespace
+
+void overmap_landmark::load( const JsonObject &jo, std::string_view src )
+{
+    mandatory( jo, was_loaded, "overmap_special_id", special_id );
+    optional( jo, was_loaded, "region_settings", region_settings );
+    mandatory( jo, was_loaded, "allowed_areas", allowed_areas, om_rect_reader_normalize{} );
+    optional( jo, was_loaded, "excluded_areas", excluded_areas, om_rect_reader_normalize{} );
+    optional( jo, was_loaded, "max_water_fraction", max_water_fraction );
+    optional( jo, was_loaded, "exclusive_overmap", exclusive_overmap );
+    optional( jo, was_loaded, "max_placement_attempts", max_placement_attempts );
+}
+
+
 
 void dimension_region_layout_generator_uniform::deserialize( const JsonObject &jo )
 {
@@ -407,4 +469,135 @@ void region_point_set::deserialize( const JsonObject &jo )
     optional( jo, false, "remove_region", remove_region );
     optional( jo, false, "default_region", default_region );
     optional( jo, false, "region_point_variance", region_point_variance );
+}
+void planned_landmark::serialize( JsonOut &json ) const
+{
+    json.start_object();
+    json.member( "id", id );
+    json.member( "special_id", special );
+    json.member( "location", location );
+    if( region_override.has_value() ) {
+        json.member( "region_override", *region_override );
+    }
+    json.member( "status", io::enum_to_string( status ) );
+    json.end_object();
+}
+
+void planned_landmark::deserialize( const JsonObject &json )
+{
+    json.read( "id", id );
+    json.read( "special_id", special );
+    json.read( "location", location );
+    region_override.reset();
+    if( json.has_member( "region_override" ) ) {
+        region_settings_id reg;
+        if( json.read( "region_override", reg ) ) {
+            region_override = reg;
+        }
+    }
+    json.read( "status", status );
+}
+
+void overmap_landmark::load_landmark( const JsonObject &jo, const std::string &src )
+{
+    overmap_landmark_factory.load( jo, src );
+}
+
+void overmap_landmark::reset()
+{
+    overmap_landmark_factory.reset();
+}
+
+const std::vector<overmap_landmark> &overmap_landmark::get_all()
+{
+    return overmap_landmark_factory.get_all();
+}
+
+void overmap_landmark::finalize()
+{
+    // Reserved for Pass 3 proximity dependency resolution.
+}
+
+void overmap_landmark::finalize_all()
+{
+    overmap_landmark_factory.finalize();
+}
+
+void overmap_landmark::check() const
+{
+    if( !special_id.is_valid() ) {
+        debugmsg( "overmap_landmark %s references invalid overmap_special %s",
+                  id.str(), special_id.str() );
+    } else if( !special_id->has_flag( "PLANNED_PLACEMENT" ) ) {
+        debugmsg( "overmap_landmark %s references overmap_special %s without PLANNED_PLACEMENT flag",
+                  id.str(), special_id.str() );
+    }
+
+    if( region_settings.has_value() && !region_settings->is_valid() ) {
+        debugmsg( "overmap_landmark %s references invalid region_settings %s",
+                  id.str(), region_settings->str() );
+    }
+
+    if( max_water_fraction < 0.0f || max_water_fraction > 1.0f ) {
+        debugmsg( "overmap_landmark %s has max_water_fraction %.2f outside [0.0, 1.0]",
+                  id.str(), max_water_fraction );
+    }
+
+    if( max_placement_attempts <= 0 ) {
+        debugmsg( "overmap_landmark %s has non-positive max_placement_attempts %d",
+                  id.str(), max_placement_attempts );
+    }
+
+    bool has_valid_point = false;
+    for( const inclusive_rectangle<point_abs_om> &rect : allowed_areas ) {
+        for( int y = rect.p_min.y(); y <= rect.p_max.y() && !has_valid_point; ++y ) {
+            for( int x = rect.p_min.x(); x <= rect.p_max.x(); ++x ) {
+                const point_abs_om pt( x, y );
+                const bool excluded = std::any_of(
+                                          excluded_areas.begin(), excluded_areas.end(),
+                [&pt]( const inclusive_rectangle<point_abs_om> &ex ) {
+                    return ex.contains( pt );
+                } );
+                if( !excluded ) {
+                    has_valid_point = true;
+                    break;
+                }
+            }
+        }
+        if( has_valid_point ) {
+            break;
+        }
+    }
+
+    if( !has_valid_point ) {
+        debugmsg( "overmap_landmark %s has no valid overmap coordinates after applying excluded_areas",
+                  id.str() );
+    }
+}
+
+void overmap_landmark::check_consistency()
+{
+    overmap_landmark_factory.check();
+
+    std::unordered_set<overmap_special_id> referenced_specials;
+    for( const overmap_landmark &lm : overmap_landmark_factory.get_all() ) {
+        referenced_specials.insert( lm.special_id );
+    }
+
+    for( const overmap_special &special : overmap_specials::get_all() ) {
+        if( special.has_flag( "PLANNED_PLACEMENT" ) &&
+            !referenced_specials.count( special.id ) ) {
+            debugmsg( "overmap_special %s has PLANNED_PLACEMENT flag but no overmap_landmark references it",
+                      special.id.str() );
+        }
+    }
+
+    for( const dimension_world &dim : dimension_factory.get_all() ) {
+        for( const overmap_landmark_id &lm_id : dim.get_landmarks() ) {
+            if( !lm_id.is_valid() ) {
+                debugmsg( "dimension %s references invalid overmap_landmark %s",
+                          dim.id.str(), lm_id.str() );
+            }
+        }
+    }
 }
