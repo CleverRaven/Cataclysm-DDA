@@ -844,6 +844,21 @@
     ]
   },
   {
+    "id": "health_books",
+    "type": "item_group",
+    "subtype": "distribution",
+    "entries": [
+      { "group": "SUS_book_nonf_hard_psych", "prob": 160 },
+      { "item": "mag_firstaid", "prob": 50 },
+      { "item": "textbook_firstaid", "prob": 200 },
+      { "item": "manual_swimming", "prob": 50 },
+      { "item": "manual_first_aid", "prob": 200 },
+      { "item": "pocket_firstaid", "prob": 100 },
+      { "item": "emergency_book", "prob": 200 },
+      { "item": "reference_firstaid1", "prob": 15 }
+    ]
+  },
+  {
     "id": "doctors_books",
     "type": "item_group",
     "subtype": "distribution",
