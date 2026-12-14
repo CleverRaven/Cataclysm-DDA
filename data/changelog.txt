@@ -129,6 +129,9 @@ New wound system, cut, bash, and stab wounds
 Add zone 'Work: Dissect Corpses'
 Implement partial dodge, make it possible to shield vital bodyparts, and make those bodyparts more fragile
 Some vanilla monsters can block
+ASCII dialogue portraits
+Android: store saves and mods in Android/media
+RA21E and Repair Nanobots are no longer hardcoded. Also, wounds healing heals HP
 
 
 ## Content:
@@ -235,6 +238,15 @@ Sci-fi horrors from imagined wars.
 Add Marloss evangelists.
 Marloss Evangelists
 Labyrinth monsters: Fleshborg edition
+and standard handles and make weapons swap over to them
+Labyrinth enemies: armor-clad fleshborg and bronze-plated figure
+add ASCII art for sponge
+Physical & environmental bionic wounds
+Scarlet Sea/Scarlet Storm wounds
+Add more Gozu Hell map extras
+Add tail sleeves
+Axe throwing background
+Outcrop wilderness spawns
 
 
 ## Interface:
@@ -409,6 +421,14 @@ New Crafting System for Isolation Protocol
 Aftershock: Give UICA a military Aerodyne (potentially very stealable?)
 Aftershock: Pirate faction & Integrate them with  Smuggler scenario
 [Xedra Evolved] Rework elemental fae passive spell XP gain
+[MoM] Fix Leukocyte Accumulation
+[MoM] If you use Sense Minds on Baltharzar, you learn something's up
+Aftershock: Rare ruined cars for roads
+[Xedra Evolved] Rework The Forest Offers Shelter
+[MoM] Add Catapult Strike biokinetic power
+[MoM] Add caster condition to Loci Technique
+[Xedra Evolved] Minor lilin tweaks
+Aftershock: Unify tail mutations
 
 ## Balance:
 Fitness bands and smart watches are more common, while pocket watches and game watches are rarer.
@@ -481,6 +501,9 @@ Wounds stage down when healing
 Bruises stage down when healing
 Add actual weariness to life-or-death combat
 Bypassing faction security is shoot on sight
+make metalworking and blacksmithing required for smithing armor
+Make metalworking and blacksmithing required proficiencies for weaponsmithing recipes
+reduce price of caseless guns
 
 ## Bugfixes:
 Fix forced traits being applied to NPCs
@@ -697,6 +720,20 @@ Wounds with only progress timer doesn't get updated
 Allow mutations to destroy all conflicting bionics
 Stop non mycus from auto eating mycus comestibles
 Monsters no longer discount terrain movement penalties when stumbling
+[MoM] Fix Leukocyte Accumulation XP
+Fix qt steel spear chip resist caused by leather riser
+Fixed a crash from missing or legacy wound progress timers and prevented cross-wound timer ID collisions
+[Sky Island] Restore the map function after player dies in portal storm dungeon
+labyrinth doesn't use default weather
+[MoM] Fix Leukocyte Accumulation XP
+[Xedra Evolved] Fix Arvore spell math signs
+Fix incorrect deconstruction flags
+Smokes offers a reward for delivering FEMA data again
+I forgot to delete old calls after rewriting deserialize in #89891
+Ignore empty terms in overmap searches
+Fix stale fake part activation during projected vehicle movement
+steel chain doesn't fit its item description
+Fix regression caused by #89893
 
 ## Performance:
 can_contain: calculate pocket volume once (huge speed up in special cases)
@@ -725,6 +762,8 @@ Slightly reduce RAM usage of item class
 Lightweight game metrics report.
 Faster sleep by not drawing frames during sleep
 Fix the mess causing most of the lag in the crafting menu
+Improve performance for some vehicle related functions
+#89765
 
 
 ## Infrastructure:
