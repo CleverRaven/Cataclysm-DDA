@@ -35,7 +35,6 @@
 #include "overmapbuffer.h"
 #include "player_activity.h"
 #include "power_network.h"
-#include "rng.h"
 #include "sounds.h"
 #include "string_formatter.h"
 #include "submap.h"

@@ -133,10 +133,13 @@ TEST_CASE( "vehicle_wheel_splashes", "[vehicle][sound]" )
         ride( 1000, 0 );
     }
     SECTION( "puddle before and after draining" ) {
+        // Clear weather can still be cold enough to freeze newly placed water.
+        item water( itype_water, calendar::turn, 10 );
+        water.set_item_temperature( 20_C );
         // Place the water first, as swimmable terrain rejects dropped liquids.
-        here.add_item( front, item( itype_water, calendar::turn, 10 ) );
+        const item &placed_water = here.add_item( front, std::move( water ) );
+        REQUIRE( placed_water.made_of( phase_id::LIQUID ) );
         here.ter_set( front, ter_t_puddle );
-        REQUIRE( !here.i_at( front ).empty() );
         ride( 1000, 1 );
         here.i_clear( front );
         ride( 1000, 0 );
