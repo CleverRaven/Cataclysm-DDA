@@ -11442,6 +11442,15 @@ void fix_wound_activity_actor::finish( player_activity &act, Character &who )
         who.practice_proficiency( wound_prof.prof, fix.time );
     }
 
+    for( const wound_type_progress_timer_id &t : fix.timers_added ) {
+        wound *wd_instance = bp->get_wound( mended_wound );
+        if( wd_instance == nullptr ) {
+            continue;
+        }
+
+        wd_instance->add_progress_timer( t );
+    }
+
     for( int i = 0; i < amount; i++ ) {
         for( const wound_type_id &id : fix.wounds_removed ) {
             bp->remove_wound( id );
@@ -11466,7 +11475,7 @@ void fix_wound_activity_actor::finish( player_activity &act, Character &who )
         who.takeoff( t_loc );
     }
 
-    if( who.has_wounds( healed_bp.id() ) ) {
+    if( who.has_fixable_wounds( healed_bp.id() ) ) {
         who.pick_wound_fix( healed_bp );
     }
 }
