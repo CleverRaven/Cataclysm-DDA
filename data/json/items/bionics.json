@@ -865,6 +865,7 @@
     "description": "A Compact Bionic Module, its shiny metallic casing is covered in stamped markings.  One end has interface ports for connecting other bionics.  Multiple Power Storage units can be implanted - their side connectors allow them to link together into a single power network.\n\nThis module upgrades the user's bionic power capacity by a whopping 1000 kJ, which is required to use any powered bionics.  It can be recharged via other CBMs that function as power supplies.",
     "price": "30 kUSD",
     "price_postapoc": "25 USD",
+    "weight": "70 g",
     "difficulty": 1
   },
   {

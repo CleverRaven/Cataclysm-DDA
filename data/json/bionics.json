@@ -1092,7 +1092,7 @@
     "capacity": "500 kJ",
     "dupes_allowed": true,
     "description": "Upgrades your bionic power capacity by 500 kJ.  It can be recharged via other CBMs that function as power supplies.",
-    "occupied_bodyparts": [ [ "torso", 2 ] ],
+    "occupied_bodyparts": [ [ "torso", 5 ] ],
     "flags": [ "BIONIC_NPC_USABLE" ]
   },
   {
@@ -1102,7 +1102,7 @@
     "capacity": "1000 kJ",
     "dupes_allowed": true,
     "description": "Upgrades your bionic power capacity by 1000 kJ.  It can be recharged via other CBMs that function as power supplies.",
-    "occupied_bodyparts": [ [ "torso", 2 ] ],
+    "occupied_bodyparts": [ [ "torso", 8 ] ],
     "flags": [ "BIONIC_NPC_USABLE" ]
   },
   {
