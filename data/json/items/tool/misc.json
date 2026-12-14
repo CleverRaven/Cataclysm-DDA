@@ -55,7 +55,6 @@
     "price": "2 USD",
     "price_postapoc": "50 cent",
     "material": [ "wood" ],
-    "flags": [ "WATER_FRIENDLY" ],
     "symbol": "[",
     "use_action": {
       "type": "manualnoise",
