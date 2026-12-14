@@ -297,6 +297,7 @@
       [ "bio_heatsink", 10 ],
       [ "bio_climate", 10 ],
       [ "bio_leukocyte", 10 ],
+      [ "bio_power_storage_mkIII", 10 ],
       [ "bio_adrenaline", 10 ],
       [ "bio_blood_anal", 10 ],
       [ "bio_carbon", 10 ],

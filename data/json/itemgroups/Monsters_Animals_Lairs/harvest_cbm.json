@@ -16,7 +16,7 @@
     "entries": [
       { "group": "Zomborg_CBM_harvest_charging_tools", "prob": 25 },
       {
-        "distribution": [ { "item": "bio_power_storage", "prob": 90 }, { "item": "bio_power_storage_mkII", "prob": 10 } ],
+        "distribution": [ { "item": "bio_power_storage", "prob": 90 }, { "item": "bio_power_storage_mkII", "prob": 10 }, { "item": "bio_power_storage_mkIII", "prob": 5 } ],
         "prob": 50
       },
       { "item": "bio_power_storage", "prob": 20 },

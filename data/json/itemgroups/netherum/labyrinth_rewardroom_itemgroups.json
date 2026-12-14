@@ -41,6 +41,7 @@
     "items": [
       [ "bio_power_storage", 10 ],
       [ "bio_power_storage_mkII", 3 ],
+      [ "bio_power_storage_mkIII", 2 ],
       [ "bio_batteries", 10 ],
       [ "bio_lockpick", 10 ],
       [ "bio_watch", 10 ],
@@ -160,6 +161,7 @@
       [ "bio_nl_laser_reader", 10 ],
       [ "bio_nl_psyshield", 10 ],
       [ "bio_nl_hair", 10 ],
+      [ "bio_power_storage_mkIV", 10 ],
       [ "bio_nl_blood_factory", 10 ],
       [ "bio_nl_antigravity_jump", 10 ]
     ]
