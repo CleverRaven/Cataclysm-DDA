@@ -846,7 +846,7 @@
     "id": "bio_power_storage_mkIII",
     "copy-from": "bionic_general_npc_usable",
     "type": "ITEM",
-    "subtype": [ "BIONIC_ITEM" ],
+    "subtypes": [ "BIONIC_ITEM" ],
     "name": { "str": "Power Storage Mk. III CBM" },
     "looks_like": "bio_int_enhancer",
     "description": "A Compact Bionic Module, its shiny metallic casing is covered in stamped markings.  One end has interface ports for connecting other bionics.  Multiple Power Storage units can be implanted - their side connectors allow them to link together into a single power network.\n\nThis module upgrades the user's bionic power capacity by 500 kJ, which is required to use any powered bionics.  It can be recharged via other CBMs that function as power supplies.",
