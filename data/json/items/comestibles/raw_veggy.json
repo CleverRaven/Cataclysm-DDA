@@ -1168,7 +1168,7 @@
     "flags": [ "EATEN_HOT", "CATTLE", "MOUSE", "RAT", "MOUSE" ],
     "smoking_result": "dry_veggy",
     "vitamins": [ [ "vitC", "35100 μg" ], [ "iron", "700 μg" ], [ "calcium", "31400 μg" ], [ "veggy_allergen", 1 ] ],
-	"fun": -2
+    "fun": -2
   },
   {
     "type": "ITEM",
