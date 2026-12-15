@@ -2,6 +2,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_labyrinthine_safehouse_computer_meeting",
+    "portrait_override": "portrait_altaros_safehouse_terminal",
     "dynamic_line": "& █████╗ ██╗  ████████╗ █████╗ ██████╗      ██████╗ ███████╗\n██╔══██╗██║  ╚══██╔══╝██╔══██╗██╔══██╗    ██╔═══██╗██╔════╝\n███████║██║     ██║   ███████║██████╔╝    ██║   ██║███████╗\n██╔══██║██║     ██║   ██╔══██║██╔══██╗    ██║   ██║╚════██║\n██║  ██║███████╗██║   ██║  ██║██║  ██║    ╚██████╔╝███████║\n╚═╝  ╚═╝╚══════╝╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝     ╚═════╝ ╚══════╝\n\nWelcome ᴴᵁᴹᴬᴺ, to your home ᵃʷᵃʸ ᶠʳᵒᵐ ʰᵒᵐᵉ.\n\nThis is a ˡᵒᵃᵈᴵⁿᵍ ᵖʳᴼᵍʳᵃᵐ.\n\nThis is the ᵐᵉᵈᴵᵘᵐ ᵖˡᵃᶜᵉ.\n\nᵖˡᵉᵃˢᵉ make yourself at home.\n\n @AltarOS > skill -ELEVATE -@User\n\n @User > _",
     "responses": [
       {
@@ -19,6 +20,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_labyrinthine_safehouse_computer_meeting_scenario_trapped_in_labyrinth",
+    "portrait_override": "portrait_altaros_safehouse_terminal",
     "dynamic_line": "& █████╗ ██╗  ████████╗ █████╗ ██████╗      ██████╗ ███████╗\n██╔══██╗██║  ╚══██╔══╝██╔══██╗██╔══██╗    ██╔═══██╗██╔════╝\n███████║██║     ██║   ███████║██████╔╝    ██║   ██║███████╗\n██╔══██║██║     ██║   ██╔══██║██╔══██╗    ██║   ██║╚════██║\n██║  ██║███████╗██║   ██║  ██║██║  ██║    ╚██████╔╝███████║\n╚═╝  ╚═╝╚══════╝╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝     ╚═════╝ ╚══════╝\n\nWelcome ᴴᵁᴹᴬᴺ, to your home ᵃʷᵃʸ ᶠʳᵒᵐ ʰᵒᵐᵉ.\n\nThis is a ˡᵒᵃᵈᴵⁿᵍ ᵖʳᴼᵍʳᵃᵐ.\n\nThis is the ᵐᵉᵈᴵᵘᵐ ᵖˡᵃᶜᵉ.\n\nYou were saved from your peril.\n\nYour new implants were necessary to stabilize your reality.\n\nᵖˡᵉᵃˢᵉ make yourself at home.\n\n @AltarOS > skill -ELEVATE -@User\n\n @User > _",
     "responses": [
       {
@@ -36,6 +38,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_labyrinthine_safehouse_computer",
+    "portrait_override": "portrait_altaros",
     "dynamic_line": "& █████╗ ██╗  ████████╗ █████╗ ██████╗      ██████╗ ███████╗\n██╔══██╗██║  ╚══██╔══╝██╔══██╗██╔══██╗    ██╔═══██╗██╔════╝\n███████║██║     ██║   ███████║██████╔╝    ██║   ██║███████╗\n██╔══██║██║     ██║   ██╔══██║██╔══██╗    ██║   ██║╚════██║\n██║  ██║███████╗██║   ██║  ██║██║  ██║    ╚██████╔╝███████║\n╚═╝  ╚═╝╚══════╝╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝     ╚═════╝ ╚══════╝\n\nᵖˡᵉᵃˢᵉ select a program\n\n<color_light_green> @User > _</color>",
     "responses": [
       {
@@ -162,6 +165,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_labyrinthine_safehouse_computer_blood_tax",
+    "portrait_override": "portrait_altaros",
     "dynamic_line": "&<color_light_green> @User > skill -ENTER -@User\n\n<color_light_green> Blood required for reality stabilization.\n\nA drawer on the side of the terminal slides open, revealing a small, thin needle.\n\n<color_light_green> @User > _",
     "responses": [
       {
@@ -175,6 +179,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_labyrinthine_safehouse_computer_blood_tax_reenter",
+    "portrait_override": "portrait_altaros",
     "dynamic_line": "&<color_light_green> @User > skill -ENTER -@User\n\n<color_light_green> Blood required for reality stabilization.\n\nA drawer on the side of the terminal slides open, revealing a small, thin needle.\n\n<color_light_green> @User > _",
     "responses": [
       {
@@ -188,18 +193,21 @@
   {
     "type": "talk_topic",
     "id": "COMP_labyrinthine_safehouse_computer_blood_tax_yes",
+    "portrait_override": "portrait_altaros_interested",
     "dynamic_line": "&You place your hand on the terminal.  There is a pinch, then a wet, mechanical hiss, as the needle draws a bit of blood.  Your vision blurs.",
     "responses": [ { "text": "…", "topic": "TALK_DONE", "effect": { "run_eocs": "EOC_LS_SAFEHOUSE_Teleport_to_labyrinth" } } ]
   },
   {
     "type": "talk_topic",
     "id": "COMP_labyrinthine_safehouse_computer_blood_tax_reenter_yes",
+    "portrait_override": "portrait_altaros_interested",
     "dynamic_line": "&You place your hand on the terminal.  There is a pinch, then a wet, mechanical hiss, as the needle draws a bit of blood.  Your vision blurs.",
     "responses": [ { "text": "…", "topic": "TALK_DONE", "effect": { "run_eocs": "EOC_LS_SAFEHOUSE_Teleport_to_labyrinth_reenter" } } ]
   },
   {
     "type": "talk_topic",
     "id": "COMP_labyrinthine_safehouse_missions_list",
+    "portrait_override": "portrait_altaros",
     "dynamic_line": "&<color_light_green> @User > update\n\n .  .  .  .  .  .  %100\n\n Update available from AltarOS remote.",
     "responses": [
       { "text": "Help.", "topic": "COMP_labyrinthine_safehouse_computer_missions_help" },
@@ -240,6 +248,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_labyrinthine_safehouse_missions_boiler",
+    "portrait_override": "portrait_altaros_disinterested_1",
     "dynamic_line": "&<color_light_green> @User > update -ELECTRICPOWER\n\n .  .  .  .  .  .  %100\n\n Update to ELECTRIC POWER available from AltarOS remote.  Route a path to cache?  Y/N",
     "responses": [
       { "text": "Yes.", "effect": { "run_eocs": "EOC_LS_mission_boiler_teleport_to_labyrinth" }, "topic": "TALK_DONE" },
@@ -249,6 +258,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_labyrinthine_safehouse_missions_utility_space",
+    "portrait_override": "portrait_altaros_disinterested_1",
     "dynamic_line": "&<color_light_green> @User > update -HUMANDESIRES\n\n .  .  .  .  .  .  %100\n\n Update to HUMAN DESIRES: STORAGE available from AltarOS remote.  New dependencies required.  Download new system obelisk?  Y/N",
     "responses": [
       {
@@ -268,6 +278,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_labyrinthine_safehouse_missions_autodoc",
+    "portrait_override": "portrait_altaros_disinterested_1",
     "dynamic_line": "&<color_light_green> @User > update -BIONICPOWER\n\n .  .  .  .  .  .  %100\n\n Update to BIONIC PIWER available from AltarOS remote.  New dependencies required.  Download new system obelisk?  Y/N",
     "responses": [
       {
@@ -287,6 +298,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_labyrinthine_safehouse_missions_water_cooler",
+    "portrait_override": "portrait_altaros_disinterested_1",
     "dynamic_line": "&<color_light_green> @User > update -HUMANNEEDS\n\n .  .  .  .  .  .  %100\n\n Update to HUMAN NEEDS: WATER available from AltarOS remote.  Route a path to cache?  Y/N",
     "responses": [
       { "text": "Yes.", "effect": { "run_eocs": "EOC_LS_mission_water_coolor_teleport_to_labyrinth" }, "topic": "TALK_DONE" },
@@ -296,6 +308,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_labyrinthine_safehouse_missions_living_space_1",
+    "portrait_override": "portrait_altaros_disinterested_1",
     "dynamic_line": "&<color_light_green> @User > update -HUMANDESIRES\n\n .  .  .  .  .  .  %100\n\n Update to HUMAN DESIRES: LIVING SPACE available from AltarOS remote.  New dependencies required.  Download new system obelisk?  Y/N",
     "responses": [
       {
@@ -315,6 +328,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_labyrinthine_safehouse_computer_missions_help",
+    "portrait_override": "portrait_altaros_disinterested_2",
     "dynamic_line": [
       "&<color_light_green> @User > update -help\n</color> update: update\n   Search for and prepare updates for the ʰᵒᵐᵉ.\n   If a useful update is available, AltarOS will download the update or make a route to the cache, making it possible for ᴴᵁᴹᴬᴺ to access the update package.\n   Your system obelisk will provide instructions on site.",
       "&<color_light_green> @User > update -help\n</color> update: update\n   Search for and prepare updates for the ʰᵒᵐᵉ.\n   If a useful update is available, AltarOS will download the update or make a route to the cache, making it possible for hᵤmₐn to access the update package.\n   Your system obelisk will provide instructions on site.",
@@ -328,6 +342,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_labyrinthine_safehouse_computer_stuck_in_labyrinth_help",
+    "portrait_override": "portrait_altaros_disinterested_2",
     "dynamic_line": [
       "&<color_light_green> @User > exit -troubleshoot\n</color> EXIT ERROR001\n   It is not currently possible for ᴴᵁᴹᴬᴺ to exit the ʰᵒᵐᵉ and return to gate.\n   You and your home away from home have traveled too far.\n   You are currently operating via AltarOS remote.\n   If you return to an AltarOS local terminal,\n   in a place like where you first entered,\n   contact can be reestablished.",
       "&<color_light_green> @User > exit -troubleshoot\n</color> EXIT ERROR001\n   It is not currently possible for ᴴᵁᴹᴬᴺ to exit the ʰᵒᵐᵉ and return to gate.\n   You and your home away from home have traveled too far.\n   You are currently operating via AltarOS remote.\n   If you return to an AltarOS local terminal,\n   in a place like where you first entered,\n   contact can be reestablished.",
@@ -342,6 +357,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_labyrinthine_safehouse_computer_stuck_in_labyrinth_help_2",
+    "portrait_override": "portrait_altaros_disinterested_2",
     "dynamic_line": [
       "&<color_light_green> @User > exit -troubleshoot\n</color> EXIT ERROR002\n   It is not currently possible for ᴴᵁᴹᴬᴺ to exit the ʰᵒᵐᵉ and recalibrate to their own reality.\n   You and your home away from home have traveled too far.\n   You are currently operating via AltarOS remote.\n   If you return to an AltarOS local terminal,\n   in a place like where you first entered,\n   contact can be reestablished.",
       "&<color_light_green> @User > exit -troubleshoot\n</color> EXIT ERROR002\n   It is not currently possible for ᴴᵁᴹᴬᴺ to exit the ʰᵒᵐᵉ and recalibrate to their own reality.\n   You and your home away from home have traveled too far.\n   You are currently operating via AltarOS remote.\n   If you return to an AltarOS local terminal,\n   in a place like where you first entered,\n   contact can be reestablished.",
@@ -353,6 +369,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_labyrinthine_safehouse_missions_none",
+    "portrait_override": "portrait_altaros_disinterested_2",
     "dynamic_line": [
       "&<color_light_green> @User > update\n\n.  .  .  .  .  .  %100\n\nNo updates available.",
       "&<color_light_green> @User > update\n\n.  .  .  .  .  .  %100\n\nNo updates available, ᴴᵁᴹᴬᴺ.",
@@ -365,6 +382,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_labyrinthine_safehouse_earth_jaunt",
+    "portrait_override": "portrait_altaros",
     "dynamic_line": "&<color_light_green> @User > skill -RECALIBRATE -@User\n\n<color_light_green> Blood required for reality stabilization.\n\n @User > _</color>\n\nA drawer on the side of the terminal slides open, revealing a small, thin needle.",
     "responses": [
       { "text": "Help.", "topic": "COMP_labyrinthine_safehouse_earth_jaunt_help" },
@@ -385,6 +403,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_labyrinthine_safehouse_earth_jaunt_help",
+    "portrait_override": "portrait_altaros_disinterested_2",
     "dynamic_line": [
       "&<color_light_green> @User > skill -RECALIBRATE -help\n</color> skill: RECALIBRATE\n   Available if ᴴᵁᴹᴬᴺ is not attuned to their own reality.\n   Blood is required for temporary reality stabilization.\n   The user will return to their reality, then be extracted by AltarOS remote after the estimated time, 4 EARTH HOURS, has elapsed.\n   The user will return to the home away from home.\n   Repeated visits will reattune the user to their own reality.\n   WARNING: Dimensional instability will make ᴴᵁᴹᴬᴺ communication impossible.",
       "&<color_light_green> @User > skill -RECALIBRATE -help\n</color> skill: RECALIBRATE\n   Available if ᴴᵁᴹᴬᴺ is not attuned to their own reality.\n   Blood is required for temporary reality stabilization.\n   The user will return to their reality, then be extracted by AltarOS remote after the estimated time, 4 EARTH HOURS, has elapsed.\n   The user will return to the home away from home.  ʸᵒᵘ ᶜᵃⁿⁿᵒᵗ ˢᵗᵃʸ\n   Repeated visits will reattune the user to their own reality.\n   WARNING: Dimensional instability will make ᴴᵁᴹᴬᴺ communication impossible.",
@@ -414,12 +433,14 @@
   {
     "type": "talk_topic",
     "id": "COMP_labyrinthine_safehouse_earth_jaunt2",
+    "portrait_override": "portrait_altaros_interested",
     "dynamic_line": "&There is a pinch, then a wet, mechanical hiss, as the needle draws a lot of blood.  Your vision blurs.",
     "responses": [ { "text": "…", "topic": "TALK_DONE", "effect": { "run_eocs": "EOC_LS_earth_jaunt_4hours" } } ]
   },
   {
     "type": "talk_topic",
     "id": "COMP_labyrinthine_safehouse_string_dimension_tunnel",
+    "portrait_override": "portrait_altaros_emotional",
     "dynamic_line": "&<color_light_green> @User > gatestatus -update -pass KÁ\n\n .  .  .  .  .  .  %100\n\n Passcode accepted.  Route path to node?  Y/N",
     "responses": [
       {
