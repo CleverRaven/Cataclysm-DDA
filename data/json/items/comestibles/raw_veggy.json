@@ -684,7 +684,7 @@
     "volume": "1850 ml",
     "flags": [ "FREEZERBURN", "INEDIBLE", "RAW", "CATTLE", "RABBIT", "RAT", "MOUSE" ],
     "vitamins": [ [ "vitC", "14 mg" ], [ "iron", "2100 μg" ], [ "calcium", "91 mg" ], [ "veggy_allergen", 1 ] ],
-	"fun": -2
+    "fun": -2
   },
   {
     "type": "ITEM",
