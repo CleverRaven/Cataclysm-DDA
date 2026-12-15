@@ -1495,7 +1495,7 @@ The purpose of these flags is to allow reuse of blueprints to create the "same" 
 
 ### Profession
 
-- ```SCEN_ONLY``` Profession can be chosen only as part of the appropriate scenario.
+- ```SCEN_ONLY``` Profession (or hobby subtype) can be chosen only as part of the appropriate scenario.  Profession has to be added to the `professions`/`hobbies` property of the scenario.
 - ```SKIP_DEFAULT_BACKGROUND``` This profession will not add the default background package of hobbies (`adult_basic_background`).
 
 
