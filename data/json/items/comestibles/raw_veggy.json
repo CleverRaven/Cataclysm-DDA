@@ -939,8 +939,8 @@
     "volume": "250 ml",
     "fun": -12,
     "flags": [ "FREEZERBURN", "RAW" ],
-	"use_action": [ "POISON" ],
-	"//": "Raw bamboo shoots contain high levels of cyanogen, which is quite poisonous"
+    "use_action": [ "POISON" ],
+    "//": "Raw bamboo shoots contain high levels of cyanogen, which is quite poisonous",
     "smoking_result": "dry_veggy",
     "vitamins": [ [ "vitC", "6 mg" ], [ "iron", "1 mg" ], [ "calcium", "20 mg" ], [ "veggy_allergen", 1 ] ]
   },
