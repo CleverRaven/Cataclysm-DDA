@@ -62,6 +62,7 @@
   - ["path_settings"](#path_settings)
   - ["move_skills"](#move_skills)
   - ["special_attacks"](#special_attacks)
+  - ["reanimation_times"](#reanimation_times)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -179,6 +180,8 @@ Property                 | Description
 `split_move_cost`        | (int) For monsters with the `SPLIT` special attack. Determines the move cost when splitting into a copy of itself.
 `revive_forms`           | (array of objects) allows to define conditional monster
 `move_skills`           | (object with optional members) allows to define how well the monster moves on difficult terrain. Skill can range from 0-10.
+`minimum_reanimation_hours`        | (int) Minimum number of hours before the zombie can reanimate.
+`maximium_reanimation_hours`        | (int) Maximum number of hours before the zombie is guaranteed to reanimate.
 
 Properties in the above tables are explained in more detail in the sections below.
 
@@ -787,3 +790,10 @@ Field                | Description
 ## "special_attacks"
 
 See [MONSTER_SPECIAL_ATTACKS.md](MONSTER_SPECIAL_ATTACKS.md)
+
+## "reanimation_times"
+(int, optional)
+
+A pair of properties, both optional. `minimum_reanimation_hours` and `maximium_reanimation_hours`.
+Both are a number of hours defining the minimum and maximum hours of the range where a monster can reanimate.  When defined, these values will override the external options `MINIMUM_CORPSE_REANIMATION_HOURS` and `MAXIMUM_CORPSE_REANIMATION_HOURS` respectively. They are required to be 0 or greater and maximum >= minimum.
+The amount of damage a corpse has and the amount of burn it has will both degrade the minimum value, making it take longer before the corpse is allowed to reanimate.
