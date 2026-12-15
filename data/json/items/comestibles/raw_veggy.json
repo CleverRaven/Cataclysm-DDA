@@ -1547,7 +1547,7 @@
     "flags": [ "RAW" ],
     "smoking_result": "dry_veggy",
     "vitamins": [ [ "vitC", 4 ], [ "iron", 1 ], [ "calcium", 1 ], [ "veggy_allergen", 1 ] ],
-	"fun": -1
+    "fun": -1
   },
   {
     "type": "ITEM",
