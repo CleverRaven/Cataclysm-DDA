@@ -1724,10 +1724,7 @@
     "type": "ITEM",
     "subtypes": [ "COMESTIBLE" ],
     "id": "pea",
-    "name": { 
-	  "str": "handful of peas",
-	  "str_pl": "handfuls of peas"
-	},
+    "name": { "str": "handful of peas", "str_pl": "handfuls of peas" },
     "weight": "10 g",
     "color": "green",
     "spoils_in": "2 days",
