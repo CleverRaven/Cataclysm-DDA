@@ -60,7 +60,7 @@
     "symbol": ",",
     "flags": [ "RAW", "RAT" ],
     "vitamins": [ [ "calcium", 10 ], [ "iron", 8 ], [ "veggy_allergen", 1 ] ],
-	"fun": -1
+    "fun": -1
   },
   {
     "type": "ITEM",
