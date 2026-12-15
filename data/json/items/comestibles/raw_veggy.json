@@ -1655,7 +1655,7 @@
     "flags": [ "FREEZERBURN", "CATTLE", "RABBIT", "RAT", "MOUSE" ],
     "smoking_result": "dry_veggy",
     "vitamins": [ [ "calcium", 2 ], [ "iron", 4 ], [ "vitC", 3 ], [ "veggy_allergen", 1 ] ],
-	"fun": -1
+    "fun": -1
   },
   {
     "type": "ITEM",
