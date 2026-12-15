@@ -874,12 +874,11 @@
       { "item": "adv_chemistry", "prob": 200 },
       { "item": "emergency_book", "prob": 200 },
       { "item": "record_patient", "prob": 100 },
-      { "item": "recipe_medicalmut", "prob": 10 },
-      { "item": "recipe_serum", "prob": 10 },
-      { "item": "recipe_labchem", "prob": 100 },
-      { "item": "recipe_augs", "prob": 100 },
-      { "item": "reference_firstaid1", "prob": 15 },
-      { "item": "textbook_toxicology", "prob": 15 }
+      { "item": "recipe_medicalmut", "prob": 20 },
+      { "item": "recipe_serum", "prob": 20 },
+      { "item": "recipe_labchem", "prob": 10 },
+      { "item": "reference_firstaid1", "prob": 80 },
+      { "item": "textbook_toxicology", "prob": 50 }
     ]
   },
   {
