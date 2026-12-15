@@ -3313,7 +3313,7 @@ Open a menu, that allow to select one of multiple options
 | "hide_failing" | optional | boolean | if true, the options, that fail their check, would be completely removed from the list, instead of being grayed out |
 | "allow_cancel" | optional | boolean | if true, you can quit the menu without selecting an option, no effect will occur |
 | "hilight_disabled" | optional | boolean | if true, the option, that fail their check, would still be navigateable, meaning you can highlight it and read it's description. If `allow_cancel` is true, picking it would be considered same as quitting |
-| "variables" | optional | pair of `"variable_name": "variable"` | variables, that would be passed to the EoCs; can be either a [variable object](#variable-object), or an [inline variable](#inline-variables); `expects_vars` condition can be used to ensure every variable exist before the EoC is run |
+| "variables" | optional | pair of `"variable_name": "variable"` | variables, that would be passed to the EoCs; can be either a [variable object](#variable-object), or an [inline variable](#inline-variables); `expects_vars` condition can be used to ensure every variable exist before the EoC is run | An array of either size 1 (same vars passed to all EoCs) or equal to the number of EoCs (separate vars passed to each separate EoC).
 ##### Valid talkers:
 
 | Avatar | NPC | Monster | Furniture | Item | Vehicle |
@@ -3328,6 +3328,7 @@ you can pick one of four options from `Choose your destiny` list;
   "names": [ "Option 1", "Option 2", "Option 3", "Option 4" ],
   "keys": [ "a", "b", "1", "2" ],
   "title": "Choose your destiny",
+  "variables": [ { "var": 8 , "loc": { "context_val": "loc" } } ],
   "descriptions": [
     "Gives you something good",
     "Gives you something bad",

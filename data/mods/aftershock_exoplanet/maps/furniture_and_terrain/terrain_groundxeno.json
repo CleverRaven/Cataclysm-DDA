@@ -34,7 +34,7 @@
     "symbol": ".",
     "color": "light_blue",
     "move_cost": 2,
-    "flags": [ "TRANSPARENT", "DIGGABLE", "SNOW_SOURCE", "FLAT", "ROUGH" ],
+    "flags": [ "TRANSPARENT", "DIGGABLE", "SNOW_SOURCE", "FLAT" ],
     "bash": {
       "str_min": 800,
       "str_max": 1000,
@@ -54,7 +54,7 @@
     "symbol": ".",
     "color": "dark_gray",
     "move_cost": 2,
-    "flags": [ "TRANSPARENT", "DIGGABLE", "FLAT", "ROUGH" ],
+    "flags": [ "TRANSPARENT", "DIGGABLE", "FLAT" ],
     "bash": {
       "str_min": 50,
       "str_max": 100,
@@ -74,7 +74,7 @@
     "symbol": ".",
     "color": "dark_gray",
     "move_cost": 2,
-    "flags": [ "TRANSPARENT", "DIGGABLE", "FLAT", "ROUGH" ],
+    "flags": [ "TRANSPARENT", "DIGGABLE", "FLAT" ],
     "bash": {
       "str_min": 50,
       "str_max": 100,
@@ -177,7 +177,7 @@
     "color": "light_red",
     "move_cost": 2,
     "emissions": [ "weak_toxic_dust" ],
-    "flags": [ "TRANSPARENT", "DIGGABLE", "FLAT", "ROUGH" ],
+    "flags": [ "TRANSPARENT", "DIGGABLE", "FLAT" ],
     "bash": {
       "str_min": 8,
       "str_max": 100,
@@ -196,7 +196,7 @@
     "symbol": ".",
     "color": "light_blue",
     "move_cost": 2,
-    "flags": [ "TRANSPARENT", "DIGGABLE", "SNOW_SOURCE", "FLAT", "ROUGH" ],
+    "flags": [ "TRANSPARENT", "DIGGABLE", "SNOW_SOURCE", "FLAT" ],
     "bash": {
       "str_min": 8,
       "str_max": 100,
@@ -215,7 +215,7 @@
     "symbol": ".",
     "color": "light_blue",
     "move_cost": 2,
-    "flags": [ "TRANSPARENT", "SNOW_SOURCE", "FLAT", "ROUGH" ],
+    "flags": [ "TRANSPARENT", "SNOW_SOURCE", "FLAT" ],
     "bash": {
       "str_min": 8,
       "str_max": 100,
@@ -480,7 +480,7 @@
     "color": "light_red",
     "move_cost": 3,
     "coverage": 40,
-    "flags": [ "DIGGABLE", "FLAT", "ROUGH", "FLAMMABLE_ASH", "TRANSPARENT" ],
+    "flags": [ "DIGGABLE", "FLAT", "FLAMMABLE_ASH", "TRANSPARENT" ],
     "bash": { "str_min": 4, "str_max": 30, "sound": "splosh.", "sound_fail": "brush.", "ter_set": "t_deaddirt" }
   },
   {

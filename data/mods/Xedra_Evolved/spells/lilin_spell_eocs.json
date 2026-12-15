@@ -568,34 +568,21 @@
         "if": "u_is_character",
         "then": [
           {
-            "u_deal_damage": "biological",
-            "amount": { "math": [ "rng(4,8) * max( (n_vitamin('lilin_ruach_vitamin') / 3000), 1)" ] },
-            "bodypart": "head"
-          },
-          {
-            "u_deal_damage": "biological",
-            "amount": { "math": [ "rng(4,8) * max( (n_vitamin('lilin_ruach_vitamin') / 3000), 1)" ] },
-            "bodypart": "arm_l"
-          },
-          {
-            "u_deal_damage": "biological",
-            "amount": { "math": [ "rng(4,8) * max( (n_vitamin('lilin_ruach_vitamin') / 3000), 1)" ] },
-            "bodypart": "arm_r"
-          },
-          {
-            "u_deal_damage": "biological",
-            "amount": { "math": [ "rng(4,8) * max( (n_vitamin('lilin_ruach_vitamin') / 3000), 1)" ] },
-            "bodypart": "torso"
-          },
-          {
-            "u_deal_damage": "biological",
-            "amount": { "math": [ "rng(4,8) * max( (n_vitamin('lilin_ruach_vitamin') / 3000), 1)" ] },
-            "bodypart": "leg_r"
-          },
-          {
-            "u_deal_damage": "biological",
-            "amount": { "math": [ "rng(4,8) * max( (n_vitamin('lilin_ruach_vitamin') / 3000), 1)" ] },
-            "bodypart": "leg_l"
+            "foreach": "ids",
+            "target": "bodypart",
+            "var": { "context_val": "bodypart" },
+            "effect": [
+              {
+                "if": { "u_has_body_part": { "context_val": "bodypart" } },
+                "then": [
+                  {
+                    "u_deal_damage": "biological",
+                    "amount": { "math": [ "rng(4,8) * max( (n_vitamin('lilin_ruach_vitamin') / 3000), 1)" ] },
+                    "bodypart": { "context_val": "bodypart" }
+                  }
+                ]
+              }
+            ]
           }
         ],
         "else": [
@@ -719,12 +706,8 @@
           {
             "if": { "u_has_body_part": { "context_val": "bodypart" } },
             "then": {
-              "run_eocs": "EOC_GENERIC_SUPERNATURAL_WOUND_HEALING",
-              "variables": {
-                "bodypart": { "context_val": "bodypart" },
-                "minimum_healing_pool": { "math": [ "25 * (u_vitamin('lilin_ruach_vitamin') / 1250)" ] },
-                "maximum_healing_pool": { "math": [ "65 * (u_vitamin('lilin_ruach_vitamin') / 650)" ] }
-              }
+              "u_mod_wounds": { "math": [ "( (u_vitamin('lilin_ruach_vitamin') + 1200) * rng(30,60))" ] },
+              "target_part": { "context_val": "bodypart" }
             }
           }
         ]

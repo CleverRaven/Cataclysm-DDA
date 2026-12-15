@@ -44,9 +44,14 @@ import com.cleverraven.cataclysmdda.CataclysmDDA_Helpers;
 public class SplashScreen extends Activity {
     private static final String TAG = "Splash";
     private static final int INSTALL_DIALOG_ID = 0;
+    private static final int MIGRATE_DIALOG_ID = 1;
     private ProgressDialog installDialog;
 
     private AlertDialog accessibilityServicesAlert;
+
+    private boolean migrating = false;
+    private boolean migrationFailed = false;
+    private boolean gameStarting = false;
 
     public boolean[] mSettingsValues = { false, true, true };
     private int mSystemUiModeIndex = 0;
@@ -64,8 +69,8 @@ public class SplashScreen extends Activity {
     }
 
     private void showCrashAlert() {
-        String externalFilesDir = getExternalFilesDir(null).getPath();
-        File crashAlertPrompt = new File(externalFilesDir + "/config/crash.log.prompt");
+        String userDir = GamePaths.activeUserRoot(this).getPath();
+        File crashAlertPrompt = new File(userDir + "/config/crash.log.prompt");
         try {
             crashAlertPrompt.delete();
             if(crashAlertPrompt.exists()) { // Sometimes .delete() doesn't really delete the file and I don't know why
@@ -74,7 +79,7 @@ public class SplashScreen extends Activity {
         } catch(IOException e) {
             return;
         }
-        File crashLog = new File(externalFilesDir + "/config/crash.log");
+        File crashLog = new File(userDir + "/config/crash.log");
         StringBuilder text = new StringBuilder();
         text.append(getString(R.string.crashMessage));
         text.append("\n\n");
@@ -137,11 +142,18 @@ public class SplashScreen extends Activity {
     protected void installOrRun() {
         Log.e(TAG, "onCreate()");
         accessibilityServicesAlert.dismiss();
+        if (!migrationFailed && !GamePaths.isUserDirMigrated(this)) {
+            if (!migrating) {
+                migrating = true;
+                new MigrateUserDirTask().execute();
+            }
+            return;
+        }
         // Start the game if already installed, otherwise start installing...
         if (getVersionName().equals(PreferenceManager.getDefaultSharedPreferences(getApplicationContext()).getString("installed", ""))) {
             // Show an alert box if the game crashed last time
-            String externalFilesDir = getExternalFilesDir(null).getPath();
-            File crashAlertPrompt = new File(externalFilesDir + "/config/crash.log.prompt");
+            String userDir = GamePaths.activeUserRoot(this).getPath();
+            File crashAlertPrompt = new File(userDir + "/config/crash.log.prompt");
             if(crashAlertPrompt.exists()) {
                 showCrashAlert();
             } else {
@@ -196,12 +208,24 @@ public class SplashScreen extends Activity {
                 installDialog.setIndeterminate(true);
                 installDialog.setCancelable(false);
                 return installDialog;
+            case MIGRATE_DIALOG_ID:
+                ProgressDialog migrateDialog = new ProgressDialog(this);
+                migrateDialog.setTitle(getString(R.string.migratingUserData));
+                migrateDialog.setMessage(getString(R.string.migratingUserDataMessage));
+                migrateDialog.setIndeterminate(true);
+                migrateDialog.setCancelable(false);
+                return migrateDialog;
             default:
                 return null;
         }
     }
 
     private void startGameActivity(boolean delay) {
+        if (gameStarting) {
+            // Prevent starting SDL more than once.
+            return;
+        }
+        gameStarting = true;
         if (!delay) {
             runOnUiThread(new StartGameRunnable());
         }
@@ -226,6 +250,39 @@ public class SplashScreen extends Activity {
             startActivity(intent);
             finish();
             overridePendingTransition(0, 0);
+        }
+    }
+
+    private class MigrateUserDirTask extends AsyncTask<Void, Integer, Boolean> {
+        @Override
+        protected void onPreExecute() {
+            showDialog(MIGRATE_DIALOG_ID);
+        }
+
+        @Override
+        protected Boolean doInBackground(Void... params) {
+            return GamePaths.migrateUserDir(getApplicationContext());
+        }
+
+        @Override
+        protected void onPostExecute(Boolean result) {
+            removeDialog(MIGRATE_DIALOG_ID);
+            migrating = false;
+            if (result) {
+                installOrRun();
+                return;
+            }
+            migrationFailed = true;
+            new AlertDialog.Builder(SplashScreen.this)
+            .setTitle(getString(R.string.migrationFailedTitle))
+            .setCancelable(false)
+            .setMessage(getString(R.string.migrationFailedMessage))
+            .setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface dialog, int id) {
+                    installOrRun();
+                    return;
+                }
+            }).show();
         }
     }
 
@@ -442,7 +499,7 @@ public class SplashScreen extends Activity {
         @Override
         protected Boolean doInBackground(Void... params) {
             AssetManager assetManager = getAssets();
-            String externalFilesDir = getExternalFilesDir(null).getPath();
+            String externalFilesDir = GamePaths.installRoot(SplashScreen.this).getPath();
 
             long deleteMillis;
             long copyMillis;

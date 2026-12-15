@@ -47,7 +47,9 @@
 #include "cursesdef.h"
 #include "damage.h"
 #include "debug.h"
+#include "dialogue.h"
 #include "effect.h" // for weed_msg
+#include "effect_on_condition.h"
 #include "enums.h"
 #include "event.h"
 #include "event_bus.h"
@@ -159,6 +161,9 @@ static const crafting_category_id crafting_category_CC_FOOD( "CC_FOOD" );
 static const damage_type_id damage_bash( "bash" );
 static const damage_type_id damage_cut( "cut" );
 
+static const effect_on_condition_id effect_on_condition_EOC_jet_injector_use(
+    "EOC_jet_injector_use" );
+
 static const efftype_id effect_adrenaline( "adrenaline" );
 static const efftype_id effect_antibiotic( "antibiotic" );
 static const efftype_id effect_antibiotic_visible( "antibiotic_visible" );
@@ -198,7 +203,6 @@ static const efftype_id effect_haslight( "haslight" );
 static const efftype_id effect_high( "high" );
 static const efftype_id effect_in_pit( "in_pit" );
 static const efftype_id effect_infected( "infected" );
-static const efftype_id effect_jetinjector( "jetinjector" );
 static const efftype_id effect_lack_sleep( "lack_sleep" );
 static const efftype_id effect_laserlocked( "laserlocked" );
 static const efftype_id effect_lying_down( "lying_down" );
@@ -4859,26 +4863,16 @@ std::optional<int> iuse::jet_injector( Character *p, item_location &it, const tr
     if( !it->ammo_sufficient( p ) ) {
         p->add_msg_if_player( m_info, _( "The jet injector is empty." ) );
         return std::nullopt;
+    }
 
-    } else if( !it->activation_success() ) {
+    if( !it->activation_success() ) {
         p->add_msg_if_player( m_bad, _( "You try to inject yourself with the %s, but nothing happens." ),
                               it->tname() );
         return std::nullopt;
-
-    } else {
-        p->add_msg_if_player( _( "You inject yourself with the jet injector." ) );
-        // Intensity is 2 here because intensity = 1 is the comedown
-        p->add_effect( effect_jetinjector, 20_minutes, false, 2 );
-        p->mod_painkiller( 20 );
-        p->mod_stim( 10 );
-        p->healall( 20 );
     }
 
-    if( p->has_effect( effect_jetinjector ) ) {
-        if( p->get_effect_dur( effect_jetinjector ) > 20_minutes ) {
-            p->add_msg_if_player( m_warning, _( "Your heart is beating alarmingly fast!" ) );
-        }
-    }
+    dialogue d( get_talker_for( *p ), get_talker_for( it ) );
+    effect_on_condition_EOC_jet_injector_use->activate( d );
     return 1;
 }
 
