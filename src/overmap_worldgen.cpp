@@ -15,12 +15,11 @@
 #include "line.h"
 #include "map_iterator.h"
 #include "output.h"
-#include "overmap.h",
+#include "overmap.h"
 #include "overmap_worldgen.h"
 #include "omdata.h"
 #include "overmapbuffer.h"
 #include "regional_settings.h"
-#include "overmap_noise.h"
 #include "hash_utils.h"
 #include "rng.h"
 #include "string_formatter.h"
@@ -32,8 +31,8 @@
 #include <unordered_set>
 #include <utility>
 #include <vector>
-
-struct region_settings;
+#include <limits>
+#include <tuple>
 
 static const dimension_region_layout_id dimension_region_layout_default( "default" );
 
@@ -46,12 +45,14 @@ void overmapbuffer::init_region_layout()
     if( !layout_generator ) {
         debugmsg( string_format( "no region layout generator defined/loaded for dimension %s",
                                  current_dimension.str() ) );
+        return;
     }
     layout_generator->init();
     if( global_state.planned_landmarks.empty() ) {
         current_dimension->plan_dimension_landmarks(
             global_state, *layout_generator, g->get_seed() );
     }
+    global_state.landmarks_place;
 }
 
 void region_voronoi_point::deserialize( const JsonObject &jo )

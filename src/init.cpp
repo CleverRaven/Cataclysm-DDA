@@ -835,7 +835,6 @@ void DynamicDataLoader::finalize_loaded_data()
             { _( "Damage Types" ), &damage_type::finalize_all },
             { _( "Damage info orders" ), &damage_info_order::finalize_all },
             { _( "Dimensions" ), &dimension_world::finalize_all },
-            { _( "Overmap Landmarks" ), &overmap_landmark::finalize_all },
             { _( "Diseases" ), &disease_type::finalize_all },
             { _( "Weather types" ), &weather_types::finalize_all },
             { _( "Weather generators" ), &weather_generator::finalize_all },

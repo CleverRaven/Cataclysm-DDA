@@ -243,11 +243,9 @@ struct overmap_landmark {
     int max_placement_attempts = 10;
 
     void load( const JsonObject &jo, std::string_view src );
-    void finalize();
     void check() const;
 
     static void load_landmark( const JsonObject &jo, const std::string & );
-    static void finalize_all();
     static void check_consistency();
     static void reset();
     static const std::vector<overmap_landmark> &get_all();

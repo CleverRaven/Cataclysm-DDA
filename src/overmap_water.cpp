@@ -399,55 +399,6 @@ float overmap::calculate_ocean_gradient( const point_om_omt &p, const point_abs_
     return ocean_gradient_at( p, this_om, settings->get_settings_ocean() );
 }
 
-void overmap::place_planned_landmarks( const std::vector<const planned_landmark *>
-                                       &pending_landmarks, om_special_sectors &sectors )
-{
-    for( const planned_landmark *planned : pending_landmarks ) {
-        if( !planned->special.is_valid() ) {
-            debugmsg( "Planned landmark %s references invalid overmap_special %s",
-                      planned->id.str(), planned->special.str() );
-            overmap_buffer.set_planned_landmark_status(
-                planned->id, planned_landmark_status::FAILED );
-            continue;
-        }
-
-        const overmap_special &special = *planned->special;
-        if( special.has_flag( "GLOBALLY_UNIQUE" ) &&
-            overmap_buffer.contains_unique_special( planned->special ) ) {
-            overmap_buffer.set_planned_landmark_status(
-                planned->id, planned_landmark_status::SKIPPED );
-            continue;
-        }
-
-        const int max_attempts = planned->id.is_valid()
-                                 ? std::max( 1, planned->id->max_placement_attempts )
-                                 : 1;
-
-        overmap_special_batch single_batch( pos(), { &special } );
-        const int max_occ = special.get_constraints().occurrences.max;
-        single_batch.begin()->instances_placed = max_occ - 1;
-
-        bool placed = false;
-        for( int attempt = 0; attempt < max_attempts && !placed; ++attempt ) {
-            place_specials_pass( single_batch, sectors, true, false );
-            if( single_batch.empty() || single_batch.begin()->instances_placed >= max_occ ) {
-                placed = true;
-            }
-        }
-
-        overmap_buffer.set_planned_landmark_status(
-            planned->id,
-            placed ? planned_landmark_status::PLACED : planned_landmark_status::FAILED );
-
-        if( !placed ) {
-            add_msg_debug( debugmode::DF_OVERMAP,
-                           "Failed to place planned landmark %s on overmap %s",
-                           planned->id.str(), planned->special.str(),
-                           pos().to_string_writable() );
-        }
-    }
-}
-
 float overmap::estimate_water_fraction( const point_abs_om &om_pos,
                                         const region_settings &settings,
                                         const unsigned int world_seed )
