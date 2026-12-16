@@ -1360,7 +1360,7 @@
     "symbol": "6",
     "quench": 2,
     "calories": 60,
-    "fun": -6,
+    "fun": -8,
     "description": "A vegetable from the gourd family, bottle gourds were brought to the Americas by the first Native American settlers crossing the Bering strait.  It can be further prepared to produce a hard, watertight shell, usable as a biodegradable liquid container.  Eating it doesn't look worth it.",
     "volume": "4500 ml",
     "flags": [ "FREEZERBURN", "RAW", "CATTLE", "RABBIT", "RAT" ],
