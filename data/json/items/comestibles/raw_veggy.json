@@ -60,7 +60,7 @@
     "symbol": ",",
     "flags": [ "RAW", "RAT" ],
     "vitamins": [ [ "calcium", 10 ], [ "iron", 8 ], [ "veggy_allergen", 1 ] ],
-	"fun": -1
+    "fun": -1
   },
   {
     "type": "ITEM",
@@ -684,7 +684,7 @@
     "volume": "1850 ml",
     "flags": [ "FREEZERBURN", "INEDIBLE", "RAW", "CATTLE", "RABBIT", "RAT", "MOUSE" ],
     "vitamins": [ [ "vitC", "14 mg" ], [ "iron", "2100 μg" ], [ "calcium", "91 mg" ], [ "veggy_allergen", 1 ] ],
-	"fun": -2
+    "fun": -2
   },
   {
     "type": "ITEM",
@@ -939,8 +939,8 @@
     "volume": "250 ml",
     "fun": -12,
     "flags": [ "FREEZERBURN", "RAW" ],
-	"use_action": [ "POISON" ],
-	"//": "Raw bamboo shoots contain high levels of cyanogen, which is quite poisonous"
+    "use_action": [ "POISON" ],
+    "//": "Raw bamboo shoots contain high levels of cyanogen, which is quite poisonous",
     "smoking_result": "dry_veggy",
     "vitamins": [ [ "vitC", "6 mg" ], [ "iron", "1 mg" ], [ "calcium", "20 mg" ], [ "veggy_allergen", 1 ] ]
   },
@@ -1168,7 +1168,7 @@
     "flags": [ "EATEN_HOT", "CATTLE", "MOUSE", "RAT", "MOUSE" ],
     "smoking_result": "dry_veggy",
     "vitamins": [ [ "vitC", "35100 μg" ], [ "iron", "700 μg" ], [ "calcium", "31400 μg" ], [ "veggy_allergen", 1 ] ],
-	"fun": -2
+    "fun": -2
   },
   {
     "type": "ITEM",
@@ -1547,7 +1547,7 @@
     "flags": [ "RAW" ],
     "smoking_result": "dry_veggy",
     "vitamins": [ [ "vitC", 4 ], [ "iron", 1 ], [ "calcium", 1 ], [ "veggy_allergen", 1 ] ],
-	"fun": -1
+    "fun": -1
   },
   {
     "type": "ITEM",
@@ -1655,7 +1655,7 @@
     "flags": [ "FREEZERBURN", "CATTLE", "RABBIT", "RAT", "MOUSE" ],
     "smoking_result": "dry_veggy",
     "vitamins": [ [ "calcium", 2 ], [ "iron", 4 ], [ "vitC", 3 ], [ "veggy_allergen", 1 ] ],
-	"fun": -1
+    "fun": -1
   },
   {
     "type": "ITEM",
@@ -1724,10 +1724,7 @@
     "type": "ITEM",
     "subtypes": [ "COMESTIBLE" ],
     "id": "pea",
-    "name": { 
-	  "str": "handful of peas",
-	  "str_pl": "handfuls of peas"
-	},
+    "name": { "str": "handful of peas", "str_pl": "handfuls of peas" },
     "weight": "10 g",
     "color": "green",
     "spoils_in": "2 days",
