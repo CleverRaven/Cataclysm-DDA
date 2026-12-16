@@ -38,7 +38,7 @@ void overmapbuffer::init_region_layout()
         region_layout->get_generator();
     if( !layout_generator ) {
         debugmsg( "no region layout generator defined/loaded for dimension %s",
-                                 current_dimension.str() );
+                  current_dimension.str() );
     } else {
         region_layout->get_generator()->init();
     }
@@ -249,7 +249,7 @@ void dimension_world::finalize()
 {
     if( !region_layout.is_valid() ) {
         debugmsg( "invalid region layout %s loaded for dimension %s; switching to default",
-                                 region_layout.str(), id.str() );
+                  region_layout.str(), id.str() );
         region_layout = dimension_region_layout_default;
     }
 }
