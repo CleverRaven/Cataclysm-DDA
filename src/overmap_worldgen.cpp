@@ -16,7 +16,11 @@
 #include "map_iterator.h"
 #include "output.h"
 #include "overmap_worldgen.h"
+#include "omdata.h"
 #include "overmapbuffer.h"
+#include "regional_settings.h"
+#include "overmap_noise.h"
+#include "hash_utils.h"
 #include "rng.h"
 #include "string_formatter.h"
 #include "translations.h"
@@ -29,6 +33,7 @@
 #include <vector>
 
 struct region_settings;
+class overmap;
 
 static const dimension_region_layout_id dimension_region_layout_default( "default" );
 
@@ -43,6 +48,10 @@ void overmapbuffer::init_region_layout()
                                  current_dimension.str() ) );
     } else {
         region_layout->get_generator()->init();
+    }
+    if (global_state.planned_landmarks.empty())
+    {
+        current_dimension->plan_dimension_landmarks(global_state, *layout_generator, g->get_seed());
     }
 }
 
@@ -166,8 +175,13 @@ region_settings_id dimension_region_layout_static::get_overmap_region(
 region_settings_id dimension_region_layout_dynamic::get_overmap_region(
     const tripoint_abs_om &om_point )
 {
-    generate_dynamic( overmap_buffer.global_state.placed_regions, om_point );
-    return overmap_buffer.global_state.placed_regions[om_point];
+    Region_map &placed_regions = overmap_buffer.global_state.placed_regions;
+    const auto it = placed_regions.find( om_point );
+    if( it != placed_regions.end() ) {
+        return it->second;
+    }
+    generate_dynamic( placed_regions, om_point );
+    return placed_regions[om_point];
 }
 
 region_settings_id overmapbuffer::get_overmap_region( tripoint_abs_om om_point )
@@ -288,6 +302,25 @@ void dimension_world::finalize()
 void dimension_world::finalize_all()
 {
     dimension_factory.finalize();
+}
+
+void dimension_world::check() const
+{
+    std::unordered_set<overmap_landmark_id> seen;
+    for( const overmap_landmark_id &lm_id : landmarks ) {
+        if( !lm_id.is_valid() ) {
+            debugmsg( "dimension %s references invalid overmap_landmark %s",
+                      id.str(), lm_id.str() );
+        } else if( !seen.insert( lm_id ).second ) {
+            debugmsg( "dimension %s lists duplicate overmap_landmark %s",
+                      id.str(), lm_id.str() );
+        }
+    }
+}
+
+void dimension_world::check_consistency()
+{
+    dimension_factory.check();
 }
 
 template<typename T>
@@ -513,15 +546,6 @@ const std::vector<overmap_landmark> &overmap_landmark::get_all()
     return overmap_landmark_factory.get_all();
 }
 
-void overmap_landmark::finalize()
-{
-    // Reserved for Pass 3 proximity dependency resolution.
-}
-
-void overmap_landmark::finalize_all()
-{
-    overmap_landmark_factory.finalize();
-}
 
 void overmap_landmark::check() const
 {
@@ -591,13 +615,161 @@ void overmap_landmark::check_consistency()
                       special.id.str() );
         }
     }
+}
 
-    for( const dimension_world &dim : dimension_factory.get_all() ) {
-        for( const overmap_landmark_id &lm_id : dim.get_landmarks() ) {
-            if( !lm_id.is_valid() ) {
-                debugmsg( "dimension %s references invalid overmap_landmark %s",
-                          dim.id.str(), lm_id.str() );
+void dimension_world::plan_dimension_landmarks( overmap_global_state &state,
+        dimension_region_layout_generator &layout_generator,
+        unsigned int world_seed ) const
+{
+    const std::vector<overmap_landmark_id> &landmark_ids = landmarks;
+    if( landmark_ids.empty() ) {
+        return;
+    }
+
+    std::size_t seed = world_seed;
+    cata::hash_combine( seed, id.str() );
+    cata_default_random_engine rng(
+        static_cast<cata_default_random_engine::result_type>( seed ) );
+
+    struct landmark_candidates {
+        const overmap_landmark *lm;
+        std::vector<point_abs_om> candidates;
+    };
+
+    std::vector<landmark_candidates> entries;
+    entries.reserve( landmark_ids.size() );
+
+    for( const overmap_landmark_id &lm_id : landmark_ids ) {
+        if( !lm_id.is_valid() ) {
+            debugmsg( "Dimension %s references invalid overmap_landmark %s",
+                      id.str(), lm_id.str() );
+            continue;
+        }
+        const overmap_landmark &lm = *lm_id;
+
+        std::vector<point_abs_om> pts;
+        for( const inclusive_rectangle<point_abs_om> &rect : lm.allowed_areas ) {
+            for( int y = rect.p_min.y(); y <= rect.p_max.y(); ++y ) {
+                for( int x = rect.p_min.x(); x <= rect.p_max.x(); ++x ) {
+                    const point_abs_om pt( x, y );
+                    const bool excluded = std::any_of( lm.excluded_areas.begin(),
+                                                       lm.excluded_areas.end(),
+                    [&]( const inclusive_rectangle<point_abs_om> &ex ) {
+                        return ex.contains( pt );
+                    } );
+                    if( !excluded ) {
+                        pts.push_back( pt );
+                    }
+                }
             }
+        }
+
+        std::sort( pts.begin(), pts.end() );
+        pts.erase( std::unique( pts.begin(), pts.end() ), pts.end() );
+
+        entries.push_back( landmark_candidates{ &lm, std::move( pts ) } );
+    }
+
+    // tie-break by exclusivity, region override then ID.
+    std::sort( entries.begin(), entries.end(),
+    []( const landmark_candidates & lhs, const landmark_candidates & rhs ) {
+        return std::make_tuple( lhs.candidates.size(), !lhs.lm->exclusive_overmap,
+                                !lhs.lm->region_settings.has_value(), lhs.lm->id ) <
+               std::make_tuple( rhs.candidates.size(), !rhs.lm->exclusive_overmap,
+                                !rhs.lm->region_settings.has_value(), rhs.lm->id );
+    } );
+
+    std::unordered_set<point_abs_om> any_occupied;
+    std::unordered_set<point_abs_om> exclusive_occupied;
+    std::unordered_map<point_abs_om, region_settings_id> overridden_regions;
+
+    //so worst-case scenario is capped at 64 x 900 =~ 57k noise evaluations per landmark. Could be higher but worst case cost rises exponentially.
+    constexpr size_t max_water_samples =
+        64;
+
+    for( const landmark_candidates &entry : entries ) {
+        const overmap_landmark &lm = *entry.lm;
+
+        std::vector<point_abs_om> available;
+        available.reserve( entry.candidates.size() );
+        for( const point_abs_om &pt : entry.candidates ) {
+            const bool occupied = any_occupied.count( pt ) > 0;
+            if( lm.exclusive_overmap ) {
+                if( occupied ) {
+                    continue;
+                }
+            } else {
+                if( exclusive_occupied.count( pt ) > 0 ) {
+                    continue;
+                }
+                if( occupied && lm.region_settings.has_value() ) {
+                    const auto reg_it = overridden_regions.find( pt );
+                    if( reg_it == overridden_regions.end() || reg_it->second != *lm.region_settings ) {
+                        continue;
+                    }
+                }
+            }
+            available.push_back( pt );
+        }
+
+        if( available.empty() ) {
+            debugmsg( "No valid candidate overmaps for landmark %s in dimension %s",
+                      lm.id.str(), id.str() );
+            continue;
+        }
+
+        std::shuffle( available.begin(), available.end(), rng );
+
+        const size_t sample_limit = std::min( available.size(), max_water_samples );
+        point_abs_om chosen_loc = available.front();
+        float best_water = std::numeric_limits<float>::infinity();
+
+        for( size_t i = 0; i < sample_limit; ++i ) {
+            const point_abs_om &poi = available[i];
+
+            region_settings_id effective_region;
+            if( lm.region_settings.has_value() ) {
+                effective_region = *lm.region_settings;
+            } else {
+                const tripoint_abs_om om_3d( poi, 0 );
+                const auto placed_it = state.placed_regions.find( om_3d );
+                effective_region = placed_it != state.placed_regions.end()
+                                   ? placed_it->second
+                                   : layout_generator.get_overmap_region( om_3d );
+            }
+
+            if( !effective_region.is_valid() ) {
+                debugmsg( "Invalid region_settings %s while planning landmark %s",
+                          effective_region.str(), lm.id.str() );
+                continue;
+            }
+            const float water_fraction = overmap::estimate_water_fraction( poi, *effective_region,
+                                         world_seed );
+            if( water_fraction < best_water ) {
+                best_water = water_fraction;
+                chosen_loc = poi;
+            }
+            if( water_fraction <= lm.max_water_fraction ) {
+                break;
+            }
+        }
+
+        planned_landmark planned;
+        planned.id = lm.id;
+        planned.special = lm.special_id;
+        planned.location = chosen_loc;
+        planned.region_override = lm.region_settings;
+        planned.status = planned_landmark_status::PLANNED;
+        state.planned_landmarks.emplace( lm.id, std::move( planned ) );
+
+        any_occupied.insert( chosen_loc );
+        if( lm.exclusive_overmap ) {
+            exclusive_occupied.insert( chosen_loc );
+        }
+        if( lm.region_settings.has_value() ) {
+            overridden_regions.insert_or_assign( chosen_loc, *lm.region_settings );
+            state.placed_regions.insert_or_assign( tripoint_abs_om( chosen_loc, 0 ),
+                                                   *lm.region_settings );
         }
     }
 }

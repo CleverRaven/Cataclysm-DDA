@@ -58,6 +58,8 @@ class monster;
 class npc;
 class overmap_connection;
 struct horde_entity;
+struct planned_landmark;
+struct region_settings_ocean;
 struct pp_resolved_generator;
 struct map_data_summary;
 struct region_settings;
@@ -467,6 +469,16 @@ class overmap
         //does the overmap have at least one lake OMT?
         //TODO: extend pre-determined lake generation so we know instead of guess
         static bool guess_has_lake( const point_abs_om &p, double noise_threshold, int tile_count );
+
+        static float calculate_ocean_gradient( const point_om_omt &p, const point_abs_om &this_om,
+                                               const region_settings_ocean &settings_ocean );
+
+        void place_planned_landmarks( const std::vector<const planned_landmark *> &pending_landmarks,
+                                      om_special_sectors &sectors );
+
+        static float estimate_water_fraction( const point_abs_om &om_pos,
+                                              const region_settings &settings,
+                                              unsigned int world_seed );
 
         void save() const;
 

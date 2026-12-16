@@ -15,8 +15,10 @@
 #include <unordered_set>
 #include <vector>
 
+struct region_settings;
 class JsonObject;
 class JsonOut;
+struct overmap_global_state;
 template <typename T> struct enum_traits;
 
 using Region_map = std::unordered_map<tripoint_abs_om, region_settings_id>;
@@ -87,11 +89,16 @@ class dimension_world
         void load( const JsonObject &jo, const std::string_view &src );
         void finalize();
         static void finalize_all();
+        void check() const;
+        static void check_consistency();
         static const std::vector<dimension_world> &get_all();
         static void load_dimensions( const JsonObject &jo, const std::string &src );
         const std::vector<overmap_landmark_id>& get_landmarks() const {
             return landmarks;
         }
+        void plan_dimension_landmarks( overmap_global_state &state,
+                                       dimension_region_layout_generator &layout_generator,
+                                       unsigned int world_seed ) const;
 
     private:
         std::vector<overmap_landmark_id> landmarks;
@@ -109,7 +116,7 @@ class dimension_region_layout_generator
         virtual region_settings_id get_overmap_region( const tripoint_abs_om &om_point ) = 0;
         virtual bool is_static_generation() const = 0;
         // generate for one overmap, which will generate the entire layout for static layouts
-        void init() {
+        virtual void init() {
             get_overmap_region( tripoint_abs_om( 0, 0, 0 ) );
         }
 };
@@ -149,6 +156,9 @@ class dimension_region_layout_static : public dimension_region_layout_generator
         };
         bool is_static_generation() const override {
             return true;
+        }
+        void init() override {
+            get_overmap_region( generated_bounds.p_min );
         }
 };
 
@@ -219,8 +229,7 @@ struct enum_traits<planned_landmark_status> {
     static constexpr planned_landmark_status last = planned_landmark_status::LAST;
 };
 
-struct overmap_landmark
-{
+struct overmap_landmark {
     overmap_landmark_id id;
     bool was_loaded = false;
 
@@ -232,25 +241,24 @@ struct overmap_landmark
     bool exclusive_overmap = true;
     int max_placement_attempts = 5;
 
-    void load(const JsonObject& jo, std::string_view src);
+    void load( const JsonObject &jo, std::string_view src );
     void finalize();
     void check() const;
 
-    static void load_landmark(const JsonObject& jo, const std::string&);
+    static void load_landmark( const JsonObject &jo, const std::string & );
     static void finalize_all();
     static void check_consistency();
     static void reset();
-    static const std::vector<overmap_landmark>& get_all();
+    static const std::vector<overmap_landmark> &get_all();
 };
 
-struct planned_landmark
-{
+struct planned_landmark {
     overmap_landmark_id id;
     overmap_special_id special;
     point_abs_om location;
     std::optional<region_settings_id> region_override;
     planned_landmark_status status = planned_landmark_status::PLANNED;
 
-    void serialize(JsonOut& json) const;
-    void deserialize(const JsonObject& json);
+    void serialize( JsonOut &json ) const;
+    void deserialize( const JsonObject &json );
 };

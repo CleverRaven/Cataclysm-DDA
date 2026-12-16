@@ -731,12 +731,12 @@ class overmapbuffer
          */
         void deserialize_placed_unique_specials( const JsonValue &jsin );
 
-        const planned_landmark* get_planned_landmark(const overmap_landmark_id& id) const;
+        const planned_landmark *get_planned_landmark( const overmap_landmark_id &id ) const;
 
-        const std::vector<const planned_landmark*> get_planned_landmarks_at(const point_abs_om) const;
+        std::vector<const planned_landmark *> get_planned_landmarks_at( const point_abs_om &om_pos ) const;
 
-        void set_planned_landmark_status(const overmap_landmark_id& id,
-            planned_landmark_status status);
+        void set_planned_landmark_status( const overmap_landmark_id &id,
+                                          planned_landmark_status status );
     private:
         /**
          * Go thorough the monster groups of the overmap and move out-of-bounds

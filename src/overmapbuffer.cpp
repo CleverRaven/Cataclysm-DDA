@@ -1314,6 +1314,38 @@ bool overmapbuffer::is_findable_location( const tripoint_abs_omt &location,
     return true;
 }
 
+const planned_landmark *overmapbuffer::get_planned_landmark( const overmap_landmark_id &id ) const
+{
+    const auto it = global_state.planned_landmarks.find( id );
+    return it != global_state.planned_landmarks.end() ? &it->second : nullptr;
+}
+
+std::vector<const planned_landmark *> overmapbuffer::get_planned_landmarks_at(
+    const point_abs_om &om_pos ) const
+{
+    std::vector<const planned_landmark *> result;
+    for( const auto &entry : global_state.planned_landmarks ) {
+        if( entry.second.location == om_pos ) {
+            result.push_back( &entry.second );
+        }
+    }
+    std::sort( result.begin(), result.end(),
+    []( const planned_landmark * lhs, const planned_landmark * rhs ) {
+        return lhs->id < rhs->id;
+    } );
+    return result;
+}
+
+void overmapbuffer::set_planned_landmark_status( const overmap_landmark_id &id,
+        planned_landmark_status status )
+{
+    const auto it = global_state.planned_landmarks.find( id );
+    if( it == global_state.planned_landmarks.end() ) {
+        debugmsg( "Attempted to update status of unknown planned_landmark %s", id.str() );
+        return;
+    }
+    it->second.status = status;
+}
 tripoint_abs_omt overmapbuffer::find_closest(
     const tripoint_abs_omt &origin, const std::string &type, int const radius, bool must_be_seen,
     ot_match_type match_type, bool existing_overmaps_only,

@@ -3263,6 +3263,10 @@ void overmap::place_specials( overmap_special_batch &enabled_specials )
         // If this special has the LAKE flag and the overmap doesn't have any
         // lake terrain, then remove this special from the candidates for this
         // overmap.
+        if( iter->special_details->has_flag( "PLANNED_PLACEMENT " ) ) {
+            iter = enabled_specials.erase( iter );
+            continue;
+        }
         if( iter->special_details->has_flag( "LAKE" ) && !overmap_has_lake ) {
             iter = enabled_specials.erase( iter );
             continue;
@@ -3328,11 +3332,17 @@ void overmap::place_specials( overmap_special_batch &enabled_specials )
     // Bail out early if we have nothing to place.  Deck-draw losers stay in
     // the batch (instances_placed == max) for chain-spawned descendants, so
     // check for actual candidates rather than batch emptiness.
+    std::vector<const planned_landmark *> pending_landmarks;
+    for( const planned_landmark *lm : overmap_buffer.get_planned_landmarks_at( pos() ) ) {
+        if( lm->status == planned_landmark_status::PLANNED ) {
+            pending_landmarks.push_back( lm );
+        }
+    }
     const bool any_candidates = std::any_of( enabled_specials.begin(), enabled_specials.end(),
     []( const overmap_special_placement & p ) {
         return p.instances_placed < p.special_details->get_constraints().occurrences.max;
     } );
-    if( !any_candidates ) {
+    if( !any_candidates && pending_landmarks.empty() ) {
         return;
     }
     om_special_sectors sectors = get_sectors( OMSPEC_FREQ );
