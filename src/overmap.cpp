@@ -3190,7 +3190,7 @@ bool overmap::place_special_attempt(
             place_special( special, p, rotation, nearest_city, false, must_be_unexplored );
 
             // Only this call site participates in deck accounting.
-            if( special.has_flag( "OVERMAP_UNIQUE" ) || special.has_flag( "GLOBALLY_UNIQUE" ) ) {
+            if(( special.has_flag( "OVERMAP_UNIQUE" ) || special.has_flag( "GLOBALLY_UNIQUE" )) && !special.has_flag( "PLANNED_PLACEMENT" )) {
                 overmap_buffer.consume_deck_placement( special.id );
             }
 
@@ -3263,7 +3263,7 @@ void overmap::place_specials( overmap_special_batch &enabled_specials )
         // If this special has the LAKE flag and the overmap doesn't have any
         // lake terrain, then remove this special from the candidates for this
         // overmap.
-        if( iter->special_details->has_flag( "PLANNED_PLACEMENT " ) ) {
+        if( iter->special_details->has_flag( "PLANNED_PLACEMENT" ) ) {
             iter = enabled_specials.erase( iter );
             continue;
         }
@@ -3346,6 +3346,13 @@ void overmap::place_specials( overmap_special_batch &enabled_specials )
         return;
     }
     om_special_sectors sectors = get_sectors( OMSPEC_FREQ );
+
+    if (!pending_landmarks.empty()) {
+        place_planned_landmarks(pending_landmarks, sectors);
+    }
+    if (!any_candidates) {
+        return;
+    }
 
     // First, place the mandatory specials to ensure that all minimum instance
     // counts are met.

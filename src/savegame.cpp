@@ -2039,6 +2039,7 @@ void overmap_global_state::serialize( JsonOut &json ) const
     json.member( "unique_special_decks", unique_special_decks );
     json.member( "placed_regions", placed_regions );
     json.member( "planned_landmarks", planned_landmarks );
+    json.member( "landmark_place", landmarks_place);
 
     json.end_object();
 }

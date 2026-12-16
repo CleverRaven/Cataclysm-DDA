@@ -193,6 +193,9 @@ struct overmap_global_state {
     //predetermined landmarks
     std::unordered_map<overmap_landmark_id, planned_landmark> planned_landmarks;
 
+    //for pre existing saves
+    bool landmarks_place = false;
+
     void clear();
     void reset();
     void deserialize( const JsonObject &json );

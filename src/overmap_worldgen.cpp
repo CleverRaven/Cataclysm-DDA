@@ -15,6 +15,7 @@
 #include "line.h"
 #include "map_iterator.h"
 #include "output.h"
+#include "overmap.h",
 #include "overmap_worldgen.h"
 #include "omdata.h"
 #include "overmapbuffer.h"
@@ -33,7 +34,6 @@
 #include <vector>
 
 struct region_settings;
-class overmap;
 
 static const dimension_region_layout_id dimension_region_layout_default( "default" );
 
@@ -46,12 +46,11 @@ void overmapbuffer::init_region_layout()
     if( !layout_generator ) {
         debugmsg( string_format( "no region layout generator defined/loaded for dimension %s",
                                  current_dimension.str() ) );
-    } else {
-        region_layout->get_generator()->init();
     }
-    if (global_state.planned_landmarks.empty())
-    {
-        current_dimension->plan_dimension_landmarks(global_state, *layout_generator, g->get_seed());
+    layout_generator->init();
+    if( global_state.planned_landmarks.empty() ) {
+        current_dimension->plan_dimension_landmarks(
+            global_state, *layout_generator, g->get_seed() );
     }
 }
 

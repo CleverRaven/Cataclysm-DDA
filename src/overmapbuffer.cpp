@@ -277,6 +277,12 @@ void overmap_global_state::clear()
     overmap_count = 0;
     major_river_count = 0;
     planned_landmarks.clear();
+    landmarks_place = false;
+}
+
+void overmap_global_state::reset()
+{
+    overmap_global_state::clear();
 }
 
 const region_settings &overmapbuffer::get_settings( const tripoint_abs_omt &p )

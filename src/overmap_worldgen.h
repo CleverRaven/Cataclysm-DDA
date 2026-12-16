@@ -18,6 +18,7 @@
 struct region_settings;
 class JsonObject;
 class JsonOut;
+class dimension_region_layout_generator;
 struct overmap_global_state;
 template <typename T> struct enum_traits;
 
@@ -93,7 +94,7 @@ class dimension_world
         static void check_consistency();
         static const std::vector<dimension_world> &get_all();
         static void load_dimensions( const JsonObject &jo, const std::string &src );
-        const std::vector<overmap_landmark_id>& get_landmarks() const {
+        const std::vector<overmap_landmark_id> &get_landmarks() const {
             return landmarks;
         }
         void plan_dimension_landmarks( overmap_global_state &state,
@@ -239,7 +240,7 @@ struct overmap_landmark {
     std::vector<inclusive_rectangle<point_abs_om>> excluded_areas;
     float max_water_fraction = 0.5f;
     bool exclusive_overmap = true;
-    int max_placement_attempts = 5;
+    int max_placement_attempts = 10;
 
     void load( const JsonObject &jo, std::string_view src );
     void finalize();
