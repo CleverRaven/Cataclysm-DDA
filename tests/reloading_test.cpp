@@ -649,7 +649,7 @@ TEST_CASE( "gunmod_reloading", "[reload] [gun]" )
 
         SECTION( "full magazine for the gun" ) {
             item mag( itype_stanag5 );
-            mag.put_in( item( itype_556, calendar::turn, 30 ), pocket_type::MAGAZINE );
+            mag.put_in( item( itype_556, calendar::turn, 5 ), pocket_type::MAGAZINE );
 
             test_reloading( gun, mag );
         }
@@ -677,7 +677,7 @@ TEST_CASE( "gunmod_reloading", "[reload] [gun]" )
 
         SECTION( "full magazine for the gun" ) {
             item mag( itype_stanag5 );
-            mag.put_in( item( itype_556, calendar::turn, 30 ), pocket_type::MAGAZINE );
+            mag.put_in( item( itype_556, calendar::turn, 5 ), pocket_type::MAGAZINE );
 
             test_reloading( gun, mag );
         }
@@ -712,7 +712,7 @@ TEST_CASE( "gunmod_reloading", "[reload] [gun]" )
 
         SECTION( "full magazine for the gun" ) {
             item mag( itype_stanag5 );
-            mag.put_in( item( itype_556, calendar::turn, 30 ), pocket_type::MAGAZINE );
+            mag.put_in( item( itype_556, calendar::turn, 5 ), pocket_type::MAGAZINE );
 
             test_reloading( gun, mag );
         }
@@ -748,7 +748,7 @@ TEST_CASE( "gunmod_reloading", "[reload] [gun]" )
 
         SECTION( "full magazine for the gun" ) {
             item mag( itype_stanag5 );
-            mag.put_in( item( itype_556, calendar::turn, 30 ), pocket_type::MAGAZINE );
+            mag.put_in( item( itype_556, calendar::turn, 5 ), pocket_type::MAGAZINE );
 
             test_reloading( gun, mag );
         }
@@ -770,7 +770,7 @@ TEST_CASE( "gunmod_reloading", "[reload] [gun]" )
         item gun( itype_debug_modular_m4_carbine );
         item mod( itype_m203 );
         item mag1( itype_stanag5 );
-        mag1.put_in( item( itype_556, calendar::turn, 30 ), pocket_type::MAGAZINE );
+        mag1.put_in( item( itype_556, calendar::turn, 5 ), pocket_type::MAGAZINE );
 
         gun.force_insert_item( mod, pocket_type::MOD );
         gun.put_in( mag1, pocket_type::MAGAZINE_WELL );
@@ -782,7 +782,7 @@ TEST_CASE( "gunmod_reloading", "[reload] [gun]" )
 
         SECTION( "full magazine for the gun" ) {
             item mag( itype_stanag5 );
-            mag.put_in( item( itype_556, calendar::turn, 30 ), pocket_type::MAGAZINE );
+            mag.put_in( item( itype_556, calendar::turn, 5 ), pocket_type::MAGAZINE );
 
             test_reloading( gun, mag, false );
         }
