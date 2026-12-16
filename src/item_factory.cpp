@@ -4125,7 +4125,7 @@ void Item_factory::check_and_create_magazine_pockets( itype &def )
         }
     }
     def.pockets.push_back( mag_data );
-    debugmsg( _( "%s needs pocket definitions" ), def.get_id().str() );
+    debugmsg( "%s needs pocket definitions" ), def.get_id().str();
 }
 
 void Item_factory::add_special_pockets( itype &def )

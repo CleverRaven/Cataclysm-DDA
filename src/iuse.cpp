@@ -2163,7 +2163,7 @@ std::optional<int> iuse::purify_water( Character *p, item *purifier, item_locati
     double max_water_per_tablet_d = purifier->get_var( "water_per_tablet", default_ratio );
     const int max_water_per_tablet = static_cast<int>( std::lround( max_water_per_tablet_d ) );
     if( max_water_per_tablet < 1 ) {
-        debugmsg( _( "ERROR: %s set to purify only %d water each.  Nothing was purified." ),
+        debugmsg( "ERROR: %s set to purify only %d water each.  Nothing was purified.",
                   purifier->typeId().str(), max_water_per_tablet );
         return std::nullopt;
     }
@@ -7816,7 +7816,7 @@ bool item::release_monster( const tripoint_bub_ms &target, const int radius )
     try {
         ::deserialize_from_string( *new_monster, get_var( "contained_json", "" ) );
     } catch( const std::exception &e ) {
-        debugmsg( _( "Error restoring monster: %s" ), e.what() );
+        debugmsg( "Error restoring monster: %s", e.what() );
         return false;
     }
     if( !g->place_critter_around( new_monster, target, radius ) ) {

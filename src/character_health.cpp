@@ -326,7 +326,7 @@ bool Character::is_dead_state() const
         }
     }
     if( !has_vitals ) {
-        debugmsg( _( "WARNING!  %s has no vital part and is invincible." ), disp_name() );
+        debugmsg( "WARNING!  %s has no vital part and is invincible.", disp_name() );
     }
     return false;
 }
