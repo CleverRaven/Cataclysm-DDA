@@ -665,7 +665,7 @@ TEST_CASE( "gunmod_reloading", "[reload] [gun]" )
         item gun( itype_debug_modular_m4_carbine );
         item mod( itype_m203 );
         item mag1( itype_stanag5 );
-        mag1.put_in( item( itype_556, calendar::turn, 10 ), pocket_type::MAGAZINE );
+        mag1.put_in( item( itype_556, calendar::turn, 3 ), pocket_type::MAGAZINE );
 
         gun.force_insert_item( mod, pocket_type::MOD );
         gun.put_in( mag1, pocket_type::MAGAZINE_WELL );
@@ -699,7 +699,7 @@ TEST_CASE( "gunmod_reloading", "[reload] [gun]" )
         item gun( itype_debug_modular_m4_carbine );
         item mod( itype_m203 );
         item mag1( itype_stanag5 );
-        mag1.put_in( item( itype_556, calendar::turn, 10 ), pocket_type::MAGAZINE );
+        mag1.put_in( item( itype_556, calendar::turn, 3 ), pocket_type::MAGAZINE );
         mod.put_in( item( itype_40x46mm_m433, calendar::turn, 1 ), pocket_type::MAGAZINE );
 
         gun.force_insert_item( mod, pocket_type::MOD );
@@ -734,7 +734,7 @@ TEST_CASE( "gunmod_reloading", "[reload] [gun]" )
         item gun( itype_debug_modular_m4_carbine );
         item mod( itype_m203 );
         item mag1( itype_stanag5 );
-        mag1.put_in( item( itype_556, calendar::turn, 10 ), pocket_type::MAGAZINE );
+        mag1.put_in( item( itype_556, calendar::turn, 3 ), pocket_type::MAGAZINE );
         mod.force_insert_item( item( itype_40x46mm_m118_casing ).set_flag( json_flag_CASING ),
                                pocket_type::MAGAZINE );
 
