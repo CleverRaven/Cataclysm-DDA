@@ -3568,7 +3568,7 @@ talk_effect_fun_t::func f_query_tile( const JsonObject &jo, std::string_view mem
                     loc = traj.back();
                 }
             } else {
-                debugmsg( string_format( "Invalid selection type: %s", type ) );
+                debugmsg( "Invalid selection type: %s", type );
             }
 
         }
