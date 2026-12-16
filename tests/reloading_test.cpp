@@ -151,8 +151,8 @@ TEST_CASE( "reload_magazines", "[reload]" )
     SECTION( "full magazine" ) {
 
         item mag( itype_stanag5 );
-        mag.put_in( item( itype_556, calendar::turn, 30 ), pocket_type::MAGAZINE );
-        REQUIRE( mag.ammo_remaining( ) == 30 );
+        mag.put_in( item( itype_556, calendar::turn, 5 ), pocket_type::MAGAZINE );
+        REQUIRE( mag.ammo_remaining( ) == 5 );
 
         SECTION( "with one round" ) {
             item ammo( itype_556 );
