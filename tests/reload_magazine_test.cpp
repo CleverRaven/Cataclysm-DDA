@@ -36,7 +36,7 @@ TEST_CASE( "reload_magazine", "[magazine] [visitable] [item] [item_location] [re
     const itype_id bad_ammo = itype_9mm; // any type of incompatible ammo
     const itype_id mag_id = itype_stanag5; // must be set to default magazine
     const itype_id bad_mag = itype_glockmag; // any incompatible magazine
-    const int mag_cap = 30; // amount of bullets that fit into default magazine
+    const int mag_cap = 5; // amount of bullets that fit into default magazine
 
     CHECK( ammo_id != alt_ammo );
     CHECK( ammo_id != bad_ammo );
