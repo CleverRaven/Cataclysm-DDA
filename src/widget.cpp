@@ -1920,8 +1920,8 @@ std::string widget::layout( const avatar &ava, unsigned int max_width, int label
                     total_width += cur_width;
                 }
                 if( total_width > max_width ) {
-                    debugmsg( string_format( "widget layout is wider (%d) than sidebar allows (%d) for %s.",
-                                             total_width, max_width, debug_widths ) );
+                    debugmsg( "widget layout is wider (%d) than sidebar allows (%d) for %s.",
+                              total_width, max_width, debug_widths );
                 }
                 const bool skip_pad_this = skip_pad || wid->has_flag( json_flag_W_NO_PADDING );
                 // Layout child in this column

@@ -4102,7 +4102,7 @@ void item::final_info( std::vector<iteminfo> &info, const iteminfo_query *parts,
             const recipe rec = *mdata.recipe_;
 
             if( rec.is_null() ) {
-                debugmsg( _( "Failed to find milling recipe for %s." ),
+                debugmsg( "Failed to find milling recipe for %s.",
                           this->tname( 1, false ) );
             } else {
                 const int product_size = rec.makes_amount();
@@ -4126,7 +4126,7 @@ void item::final_info( std::vector<iteminfo> &info, const iteminfo_query *parts,
                 }
 
                 if( lot_size == 0 ) {
-                    debugmsg( _( "Failed to find milling recipe for %s. It can't be milled." ),
+                    debugmsg( "Failed to find milling recipe for %s. It can't be milled.",
                               this->display_name().c_str() );
                 } else {
                     std::string rate_info = string_format(

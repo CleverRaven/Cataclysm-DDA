@@ -4129,7 +4129,7 @@ void game::knockback( std::vector<tripoint_bub_ms> &traj, int stun, int dam_mult
 
     creature_tracker &creatures = get_creature_tracker();
     if( !creatures.creature_at( tp ) ) {
-        debugmsg( _( "Nothing at (%d,%d,%d) to knockback!" ), tp.x(), tp.y(), tp.z() );
+        debugmsg( "Nothing at (%d,%d,%d) to knockback!", tp.x(), tp.y(), tp.z() );
         return;
     }
     std::size_t force_remaining = traj.size();

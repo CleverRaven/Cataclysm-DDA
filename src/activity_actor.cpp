@@ -1694,7 +1694,7 @@ void bionic_operation_activity_actor::do_turn( player_activity &act, Character &
             if( std::optional<bionic *> bio = who.find_bionic_by_uid( uninstalled_bionic ) ) {
                 who.perform_uninstall( **bio, operation_difficulty, operation_success, operation_skill );
             } else {
-                debugmsg( _( "Tried to uninstall bionic with UID %u, but you don't have this bionic installed." ),
+                debugmsg( "Tried to uninstall bionic with UID %u, but you don't have this bionic installed.",
                           uninstalled_bionic );
                 who.remove_effect( effect_under_operation );
                 act.set_to_null();
@@ -1715,7 +1715,7 @@ void bionic_operation_activity_actor::do_turn( player_activity &act, Character &
                 who.perform_install( bid, upbio_uid, operation_difficulty, operation_success, operation_skill,
                                      installer_name, bid->canceled_mutations, actor_pos );
             } else {
-                debugmsg( _( "%s is not a valid bionic_id" ), bid.c_str() );
+                debugmsg( "%s is not a valid bionic_id", bid.c_str() );
                 who.remove_effect( effect_under_operation );
                 act.set_to_null();
             }
@@ -13878,7 +13878,7 @@ bool pulp_activity_actor::can_pulp( item &corpse, Character &you )
 
     const mtype *corpse_mtype = corpse.get_mtype();
     if( corpse_mtype == nullptr ) {
-        debugmsg( string_format( "Tried to pulp not-a-corpse (id %s)", corpse.typeId().c_str() ) );
+        debugmsg( "Tried to pulp not-a-corpse (id %s)", corpse.typeId().c_str() );
         return false;
     }
 

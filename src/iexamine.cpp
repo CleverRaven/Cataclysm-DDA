@@ -3585,7 +3585,7 @@ void iexamine::stook_full( Character &, const tripoint_bub_ms &examp )
     }
     map_stack items = here.i_at( examp );
     if( items.empty() ) {
-        debugmsg( _( "Examined furniture is stook_full but doesn't contain any grain." ) );
+        debugmsg( "Examined furniture is stook_full but doesn't contain any grain." );
         here.furn_set( examp, next_stook_type );
         return;
     }
@@ -6168,7 +6168,7 @@ static void mill_activate( Character &you, const tripoint_bub_ms &examp )
         const recipe rec = *source.type->milling_data->recipe_;
 
         if( rec.is_null() ) {
-            debugmsg( _( "Failed to find milling recipe for %s." ),
+            debugmsg( "Failed to find milling recipe for %s.",
                       source.tname( 1, false ) );
             add_msg( m_bad, _( "This mill contains %s, which can't be milled!" ), source.tname( 1, false ) );
             add_msg( _( "You remove the %s from the mill." ), source.tname() );
@@ -6205,7 +6205,7 @@ static void mill_activate( Character &you, const tripoint_bub_ms &examp )
             }
 
             if( lot_size == 0 ) {
-                debugmsg( _( "Failed to find milling recipe for %s. It can't be milled." ),
+                debugmsg( "Failed to find milling recipe for %s. It can't be milled.",
                           source.display_name().c_str() );
                 add_msg( m_bad, _( "This mill contains %s, which can't be milled!" ), source.tname( 1, false ) );
                 add_msg( _( "You remove the %s from the mill." ), source.tname() );
@@ -6485,7 +6485,7 @@ void iexamine::mill_finalize( Character &, map &here, const tripoint_bub_ms &exa
         const recipe rec = *source.type->milling_data->recipe_;
 
         if( rec.is_null() ) {
-            debugmsg( _( "Failed to find milling recipe for %s. It wasn't milled." ),
+            debugmsg( "Failed to find milling recipe for %s. It wasn't milled.",
                       source.display_name().c_str() );
 
         } else {
@@ -6509,7 +6509,7 @@ void iexamine::mill_finalize( Character &, map &here, const tripoint_bub_ms &exa
             }
 
             if( lot_size == 0 ) {
-                debugmsg( _( "Failed to find milling recipe for %s. Milling of it failed." ),
+                debugmsg( "Failed to find milling recipe for %s. Milling of it failed.",
                           source.display_name().c_str() );
                 mill_type_count.second = 0;
             } else {
@@ -6695,7 +6695,7 @@ static void mill_load_food( Character &you, const tripoint_bub_ms &examp,
         const recipe rec = *it.type->milling_data->recipe_;
 
         if( rec.is_null() ) {
-            debugmsg( _( "Failed to find milling recipe for %s. It can't be inserted into the mill." ),
+            debugmsg( "Failed to find milling recipe for %s. It can't be inserted into the mill.",
                       it.display_name().c_str() );
             return false;
         }
@@ -6713,7 +6713,7 @@ static void mill_load_food( Character &you, const tripoint_bub_ms &examp,
             }
         }
 
-        debugmsg( _( "Failed to find milling recipe for %s. Cannot be placed into the mill." ),
+        debugmsg( "Failed to find milling recipe for %s. Cannot be placed into the mill.",
                   it.display_name().c_str() );
 
         return false;
