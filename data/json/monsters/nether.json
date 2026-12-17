@@ -1574,7 +1574,7 @@
         "hit_dmg_npc": "%1$s engulfs %2$s!",
         "miss_msg_u": "",
         "miss_msg_npc": "",
-        "no_dmg_msg_u": "%1$s engulfs you but take no damge.",
+        "no_dmg_msg_u": "%1$s engulfs you but you take no damage.",
         "no_dmg_msg_npc": "%1$s engulfs <npcname> but they seem unharmed."
       }
     ],
