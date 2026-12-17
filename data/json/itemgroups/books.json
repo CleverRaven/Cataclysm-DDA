@@ -848,7 +848,7 @@
     "type": "item_group",
     "subtype": "distribution",
     "entries": [
-      { "group": "SUS_book_soft_hard_psych", "prob": 160 },
+      { "group": "SUS_book_nonf_hard_psych", "prob": 160 },
       { "item": "mag_firstaid", "prob": 80 },
       { "item": "textbook_firstaid", "prob": 20 },
       { "item": "manual_first_aid", "prob": 100 },
