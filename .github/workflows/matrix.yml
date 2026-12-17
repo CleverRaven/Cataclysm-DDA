@@ -290,6 +290,8 @@ jobs:
       run: |
           HOMEBREW_NO_AUTO_UPDATE=yes HOMEBREW_NO_INSTALL_CLEANUP=yes \
               brew install pkgconf sdl3 sdl3_image sdl3_ttf sdl3_mixer
+          # readline is keg-only, but sdl3-mixer needs its .pc file through fluidsynth
+          echo "PKG_CONFIG_PATH=$(brew --prefix readline)/lib/pkgconfig:$PKG_CONFIG_PATH" >> "$GITHUB_ENV"
     - name: prepare
       if: ${{ env.SKIP == 'false' }}
       run: bash ./build-scripts/requirements.sh
