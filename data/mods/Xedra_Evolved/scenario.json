@@ -39,7 +39,16 @@
       "paraclesian_homullus"
     ],
     "eoc": [ "scenario_paraclesian_birth" ],
-    "traits": [ "ELEMENTAL_MANA1", "ELEMENTAL_MANA2", "HOMULLUS_SOCIAL", "UNDINE_MOVEMENT", "IERDE_MEDITATION", "SALAMANDER_FIRE_DANCE", "ARVORE_NURTURE_GREEN", "SYLPH_EVERYWHERE_NOWHERE" ],
+    "traits": [
+      "ELEMENTAL_MANA1",
+      "ELEMENTAL_MANA2",
+      "HOMULLUS_SOCIAL",
+      "UNDINE_MOVEMENT",
+      "IERDE_MEDITATION",
+      "SALAMANDER_FIRE_DANCE",
+      "ARVORE_NURTURE_GREEN",
+      "SYLPH_EVERYWHERE_NOWHERE"
+    ],
     "reveal_locale": false
   },
   {
