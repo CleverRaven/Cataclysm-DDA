@@ -27,6 +27,12 @@
     "forest_threshold_limit": 0.6
   },
   {
+    "type": "region_terrain_furniture",
+    "id": "default_t_region_groundcover",
+    "ter_id": "t_region_groundcover",
+    "replace_with_terrain": [ [ "t_grass", 12000 ], [ "t_grass_dead", 2000 ], [ "t_dirt", 1000 ] ]
+  },
+  {
     "type": "region_settings_city",
     "id": "default",
     "copy-from": "default",
