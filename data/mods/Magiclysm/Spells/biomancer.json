@@ -17,7 +17,7 @@
     "id": "light_healing",
     "type": "SPELL",
     "name": "Knit the Rent Flesh",
-    "description": "Cause the target's wounds to writhe, the flesh to crawl back together, and their injuries to heal.  Disturbing, and painful, but effective.",
+    "description": "Cause the target's wounds to writhe, the flesh to crawl back together, and their injuries to heal.  Disturbing, and painful, but effective.\n\nCurrent spell level: <u_spell_level:light_healing>.\nHealing per body part with no wounds remaining (spell level: HP):\n0: 1-4   1: 1-5   2: 2-6   3: 2-7\n4: 3-8   5: 3-9   6: 4-10   7: 4-11\n8: 5-12   9: 5-13   10: 6-15   11: 6-16\n12: 7-17   13: 7-18   14: 8-19   15: 8-20",
     "valid_targets": [ "self", "ally" ],
     "max_level": 15,
     "min_range": 0,
@@ -44,7 +44,7 @@
       { "math": [ "_hp_before_knitting = u_hp('ALL')" ] },
       { "math": [ "_knit_wound_groups = 0" ] },
       { "math": [ "_minimum_healing_pool = floor(max(0, n_spell_level('light_healing')) * 0.5 + 1)" ] },
-      { "math": [ "_maximum_healing_pool = floor(max(0, n_spell_level('light_healing')) * 1.1 + 4)" ] },
+      { "math": [ "_maximum_healing_pool = floor(max(0, n_spell_level('light_healing')) * 11 / 10) + 4" ] },
       {
         "if": "u_is_monster",
         "then": { "math": [ "u_hp('ALL') = min(u_hp_max('ALL'), u_hp('ALL') + rng(_minimum_healing_pool, _maximum_healing_pool))" ] },
