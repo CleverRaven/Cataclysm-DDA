@@ -41,8 +41,8 @@
       "and": [ { "or": [ "u_is_avatar", "u_is_npc", "u_is_monster" ] }, { "not": { "u_has_flag": "BLOCK_SUPERNATURAL_HEALING" } } ]
     },
     "effect": [
-      { "math": [ "_minimum_healing_pool = floor(max(0, npc_spell_level('light_healing')) * 0.5 + 1)" ] },
-      { "math": [ "_maximum_healing_pool = floor(max(0, npc_spell_level('light_healing')) * 1.1 + 4)" ] },
+      { "math": [ "_minimum_healing_pool = floor(max(0, n_spell_level('light_healing')) * 0.5 + 1)" ] },
+      { "math": [ "_maximum_healing_pool = floor(max(0, n_spell_level('light_healing')) * 1.1 + 4)" ] },
       {
         "if": "u_is_monster",
         "then": { "math": [ "u_hp('ALL') = min(u_hp_max('ALL'), u_hp('ALL') + rng(_minimum_healing_pool, _maximum_healing_pool))" ] },
