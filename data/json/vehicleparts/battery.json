@@ -149,11 +149,11 @@
     "flags": [ "BATTERY", "NEEDS_BATTERY_MOUNT" ]
   },
   {
-    "id": "battery_v12_rv",
+    "id": "battery_12v_rv",
     "copy-from": "battery_car",
     "type": "vehicle_part",
     "name": { "str": "12v AGM battery" },
-    "item": "battery_v12_rv",
+    "item": "battery_12v_rv",
     "requirements": {
       "install": { "skills": [ [ "mechanics", 2 ] ], "time": "25 m", "using": [ [ "welding_standard", 50 ] ] },
       "removal": { "skills": [ [ "mechanics", 2 ] ], "time": "5 m", "using": "vehicle_weld_removal" }
