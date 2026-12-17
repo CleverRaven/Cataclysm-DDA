@@ -3133,12 +3133,12 @@ static VisitResponse add_firestarter( item_location it,
                                       std::multimap<int, item_location> &firestarters,
                                       Character &you, const tripoint_bub_ms &examp )
 {
-    if( !it->has_flag( flag_FIRESTARTER ) || !it->has_flag( flag_FIRE ) ) {
+    if( !it->has_flag( flag_FIRESTARTER ) && !it->has_flag( flag_FIRE ) ) {
         return VisitResponse::NEXT;
     }
 
     const use_function *usef = it->type->get_use( "firestarter" );
-    if( usef != nullptr && usef->get_actor_ptr() != nullptr ) {
+    if( usef == nullptr || usef->get_actor_ptr() == nullptr ) {
         return VisitResponse::NEXT;
     }
 
