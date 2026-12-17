@@ -12,6 +12,7 @@
 #include "cata_catch.h"
 #include "debug.h"
 #include "debug_capture.h"
+#include "path_info.h"
 
 TEST_CASE( "capture_json_escape_round_trip", "[debug_capture]" )
 {
@@ -100,7 +101,7 @@ TEST_CASE( "capture_jsonl_byte_counter_rebase_on_existing_file", "[debug_capture
 {
     // Write a placeholder file, then attach JSONL output to it -- the byte
     // counter should reflect existing file size, not zero.
-    const std::string path = "test_jsonl_rebase.jsonl";
+    const std::string path = PATH_INFO::user_dir() + "test_jsonl_rebase.jsonl";
     {
         std::ofstream pre( path, std::ios::trunc );
         for( int i = 0; i < 100; i++ ) {
@@ -117,13 +118,14 @@ TEST_CASE( "capture_jsonl_byte_counter_rebase_on_existing_file", "[debug_capture
     cap.flush_trace_file();
     // Verify file size grew vs placeholder size (counter was rebased; new
     // line appended).
-    std::ifstream f( path, std::ios::ate );
-    const auto sz = f.tellg();
-    CHECK( sz > 100 );
+    {
+        std::ifstream f( path, std::ios::ate );
+        const auto sz = f.tellg();
+        CHECK( sz > 100 );
+    }
     cap.settings().trace_file.enabled = false;
     cap.on_game_shutdown();
-    const int rm_rc = std::remove( path.c_str() );
-    ( void )rm_rc;
+    CHECK( std::remove( path.c_str() ) == 0 );
 }
 
 TEST_CASE( "capture_json_escape_produces_valid_json", "[debug_capture]" )
@@ -175,7 +177,7 @@ TEST_CASE( "capture_resize_feed_generation", "[debug_capture]" )
 
 TEST_CASE( "capture_trace_file_rotation", "[debug_capture]" )
 {
-    const std::string base = "test_trace_rotate.jsonl";
+    const std::string base = PATH_INFO::user_dir() + "test_trace_rotate.jsonl";
     const std::string r1 = base + ".1";
     const std::string r2 = base + ".2";
     const std::string r2_tmp = r2 + ".tmp";
@@ -197,10 +199,12 @@ TEST_CASE( "capture_trace_file_rotation", "[debug_capture]" )
     cap.push_debug_log( debugmode::DF_GAME, "second" );
     cap.flush_trace_file();
     // base rolled to .1; no stray .tmp left behind.
-    std::ifstream rolled( r1 );
-    CHECK( rolled.good() );
-    std::ifstream tmp( r2_tmp );
-    CHECK_FALSE( tmp.good() );
+    {
+        std::ifstream rolled( r1 );
+        CHECK( rolled.good() );
+        std::ifstream tmp( r2_tmp );
+        CHECK_FALSE( tmp.good() );
+    }
     cap.settings().trace_file.enabled = false;
     cap.settings().trace_file.rotate_mib = 50;
     cap.on_game_shutdown();
@@ -209,5 +213,6 @@ TEST_CASE( "capture_trace_file_rotation", "[debug_capture]" )
          } ) {
         const int rc = std::remove( p.c_str() );
         ( void )rc;
+        CHECK_FALSE( std::ifstream( p ).good() );
     }
 }
