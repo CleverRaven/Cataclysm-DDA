@@ -483,7 +483,6 @@
     "dodge": 2,
     "path_settings": { "max_dist": 10 },
     "anger_triggers": [ "HURT", "PLAYER_WEAK" ],
-    "zombify_into": "mon_zow",
     "harvest": "cow_with_skull",
     "dissect": "dissect_cattle_sample_small",
     "weakpoint_sets": [ "wps_animal_quadruped", "wps_vital_organs", "wps_eyes" ],
