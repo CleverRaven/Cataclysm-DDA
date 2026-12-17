@@ -17,7 +17,7 @@
     "id": "light_healing",
     "type": "SPELL",
     "name": "Knit the Rent Flesh",
-    "description": "Cause the target's wounds to writhe, the flesh to crawl back together, and their injuries to heal.  Disturbing, and painful, but effective.\n\nCurrent spell level: <u_spell_level:light_healing>.\nHealing per body part with no wounds remaining (spell level: HP):\n0: 1-4   1: 1-5   2: 2-6   3: 2-7\n4: 3-8   5: 3-9   6: 4-10   7: 4-11\n8: 5-12   9: 5-13   10: 6-15   11: 6-16\n12: 7-17   13: 7-18   14: 8-19   15: 8-20",
+    "description": "Cause the target's wounds to writhe, the flesh to crawl back together, and their injuries to heal.  Disturbing, and painful, but effective.\n\nCurrent spell level: <u_spell_level:light_healing>.\nHealing per body part with no wounds remaining (spell level: range; negative values mean healing):\n0: -1--4   1: -1--5   2: -2--6   3: -2--7\n4: -3--8   5: -3--9   6: -4--10   7: -4--11\n8: -5--12   9: -5--13   10: -6--15   11: -6--16\n12: -7--17   13: -7--18   14: -8--19   15: -8--20",
     "valid_targets": [ "self", "ally" ],
     "max_level": 15,
     "min_range": 0,
