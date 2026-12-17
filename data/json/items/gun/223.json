@@ -404,9 +404,9 @@
       {
         "pocket_type": "MAGAZINE_WELL",
         "item_restriction": [
-          "stanag30",
           "stanag5",
           "stanag10",
+          "stanag30",
           "stanag20",
           "stanag40",
           "stanag50",
@@ -495,7 +495,7 @@
       [ "stock mount", 1 ],
       [ "underbarrel mount", 1 ]
     ],
-    "pocket_data": [ { "pocket_type": "MAGAZINE_WELL", "item_restriction": [ "zpap85mag", "zpap85mag_10rd" ] } ]
+    "pocket_data": [ { "pocket_type": "MAGAZINE_WELL", "item_restriction": [ "zpap85mag_10rd", "zpap85mag" ] } ]
   },
   {
     "id": "mdrx",
@@ -538,9 +538,9 @@
       {
         "pocket_type": "MAGAZINE_WELL",
         "item_restriction": [
-          "stanag30",
           "stanag5",
           "stanag10",
+          "stanag30",
           "stanag20",
           "stanag40",
           "stanag50",
@@ -600,9 +600,9 @@
       {
         "pocket_type": "MAGAZINE_WELL",
         "item_restriction": [
-          "stanag30",
           "stanag5",
           "stanag10",
+          "stanag30",
           "stanag20",
           "stanag40",
           "stanag50",
@@ -658,9 +658,9 @@
       {
         "pocket_type": "MAGAZINE_WELL",
         "item_restriction": [
-          "stanag30",
           "stanag5",
           "stanag10",
+          "stanag30",
           "stanag20",
           "stanag40",
           "stanag50",
@@ -706,9 +706,9 @@
       {
         "pocket_type": "MAGAZINE_WELL",
         "item_restriction": [
-          "stanag30",
           "stanag5",
           "stanag10",
+          "stanag30",
           "stanag20",
           "stanag40",
           "stanag50",
@@ -762,9 +762,9 @@
       {
         "pocket_type": "MAGAZINE_WELL",
         "item_restriction": [
-          "stanag30",
           "stanag5",
           "stanag10",
+          "stanag30",
           "stanag20",
           "stanag40",
           "stanag50",
