@@ -37,41 +37,47 @@
   {
     "id": "EOC_MAGICLYSM_KNIT_THE_RENT_FLESH",
     "type": "effect_on_condition",
-    "condition": { "and": [ { "or": [ "u_is_avatar", "u_is_npc" ] }, { "not": { "u_has_flag": "BLOCK_SUPERNATURAL_HEALING" } } ] },
+    "condition": {
+      "and": [ { "or": [ "u_is_avatar", "u_is_npc", "u_is_monster" ] }, { "not": { "u_has_flag": "BLOCK_SUPERNATURAL_HEALING" } } ]
+    },
     "effect": [
-      { "math": [ "_minimum_healing_pool = floor(npc_spell_level('light_healing') * 0.5 + 1)" ] },
-      { "math": [ "_maximum_healing_pool = floor(npc_spell_level('light_healing') * 1.1 + 4)" ] },
+      { "math": [ "_minimum_healing_pool = floor(max(0, npc_spell_level('light_healing')) * 0.5 + 1)" ] },
+      { "math": [ "_maximum_healing_pool = floor(max(0, npc_spell_level('light_healing')) * 1.1 + 4)" ] },
       {
-        "foreach": "ids",
-        "target": "bodypart",
-        "var": { "context_val": "bodypart" },
-        "effect": [
-          {
-            "if": { "u_has_body_part": { "context_val": "bodypart" } },
-            "then": [
-              {
-                "run_eocs": "EOC_GENERIC_SUPERNATURAL_WOUND_HEALING",
-                "variables": {
-                  "bodypart": { "context_val": "bodypart" },
-                  "minimum_healing_pool": { "context_val": "minimum_healing_pool" },
-                  "maximum_healing_pool": { "context_val": "maximum_healing_pool" }
-                }
-              },
-              {
-                "//": "Remaining wounds can reserve HP, so only apply direct healing once the body part is clear.",
-                "if": {
-                  "and": [
-                    { "not": { "u_bodypart_is_wounded": { "context_val": "bodypart" }, "check_sublimbs": true } },
-                    { "math": [ "u_hp(_bodypart) > 0" ] }
-                  ]
+        "if": "u_is_monster",
+        "then": { "math": [ "u_hp('ALL') = min(u_hp_max('ALL'), u_hp('ALL') + rng(_minimum_healing_pool, _maximum_healing_pool))" ] },
+        "else": {
+          "foreach": "ids",
+          "target": "bodypart",
+          "var": { "context_val": "bodypart" },
+          "effect": [
+            {
+              "if": { "u_has_body_part": { "context_val": "bodypart" } },
+              "then": [
+                {
+                  "run_eocs": "EOC_GENERIC_SUPERNATURAL_WOUND_HEALING",
+                  "variables": {
+                    "bodypart": { "context_val": "bodypart" },
+                    "minimum_healing_pool": { "context_val": "minimum_healing_pool" },
+                    "maximum_healing_pool": { "context_val": "maximum_healing_pool" }
+                  }
                 },
-                "then": {
-                  "math": [ "u_hp(_bodypart) = min(u_hp_max(_bodypart), u_hp(_bodypart) + rng(_minimum_healing_pool, _maximum_healing_pool))" ]
+                {
+                  "//": "Remaining wounds can reserve HP, so only apply direct healing once the body part is clear.",
+                  "if": {
+                    "and": [
+                      { "not": { "u_bodypart_is_wounded": { "context_val": "bodypart" }, "check_sublimbs": true } },
+                      { "math": [ "u_hp(_bodypart) > 0" ] }
+                    ]
+                  },
+                  "then": {
+                    "math": [ "u_hp(_bodypart) = min(u_hp_max(_bodypart), u_hp(_bodypart) + rng(_minimum_healing_pool, _maximum_healing_pool))" ]
+                  }
                 }
-              }
-            ]
-          }
-        ]
+              ]
+            }
+          ]
+        }
       }
     ]
   },
