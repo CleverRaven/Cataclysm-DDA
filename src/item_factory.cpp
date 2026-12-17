@@ -62,7 +62,6 @@
 #include "subbodypart.h"
 #include "text_snippets.h"
 #include "translation.h"
-#include "translations.h"
 #include "units.h"
 #include "value_ptr.h"
 #include "veh_type.h"
