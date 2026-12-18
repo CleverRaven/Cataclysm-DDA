@@ -206,12 +206,12 @@
             "npc_add_effect": "effect_lilin_mesmerize_tracker",
             "duration": { "math": [ "npc_lilin_mesmerize_duration" ] }
           },
-          { "math": [ "(u_vitamin('lilin_ruach_vitamin') -= 320 * lilin_has_ruach_efficiency()" ] }
+          { "math": [ "u_vitamin('lilin_ruach_vitamin') -= (320 * lilin_has_ruach_efficiency() )" ] }
         ],
         "condition": {
           "and": [
             { "math": [ "u_spell_level('lilin_mesmerize_target_spell') > -1" ] },
-            { "math": [ "(u_vitamin('lilin_ruach_vitamin') > 320 * lilin_has_ruach_efficiency()" ] },
+            { "math": [ "u_vitamin('lilin_ruach_vitamin') > 320 * lilin_has_ruach_efficiency()" ] },
             { "not": { "npc_has_worn_with_flag": "WARDING_SYMBOL" } }
           ]
         }

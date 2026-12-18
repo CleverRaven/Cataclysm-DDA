@@ -212,7 +212,7 @@
                 "then": [
                   {
                     "if": { "x_in_y_chance": { "x": { "math": [ "90 + u_val('perception')" ] }, "y": 100 } },
-                    "then": [ { "run_eocs": "EOC_XE_LILIN_DRAIN_NPC_TARGET_GOES_HOSTILE", "alpha_talker": "u", "beta_talker": "npc" } ]
+                    "then": [ { "run_eocs": "EOC_XE_LILIN_DRAIN_NPC_TARGET_GOES_HOSTILE", "alpha_talker": "npc", "beta_talker": "u" } ]
                   }
                 ],
                 "else": [
@@ -230,8 +230,8 @@
                             "y": 100
                           }
                         },
-                        "then": [ { "run_eocs": "EOC_XE_LILIN_DRAIN_NPC_TARGET_GOES_HOSTILE", "alpha_talker": "u", "beta_talker": "npc" } ],
-                        "else": [ { "u_add_effect": "effect_lilin_drained_wariness", "duration": "1 year" } ]
+                        "then": [ { "run_eocs": "EOC_XE_LILIN_DRAIN_NPC_TARGET_GOES_HOSTILE", "alpha_talker": "npc", "beta_talker": "u" } ],
+                        "else": [ { "u_add_effect": "effect_lilin_drained_wariness", "duration": "365 days" } ]
                       }
                     ]
                   }
@@ -282,19 +282,19 @@
     "id": "EOC_XE_LILIN_DRAIN_NPC_TARGET_GOES_HOSTILE",
     "condition": {
       "or": [
-        { "compare_string": [ "yes", { "u_val": "xe_lilin_no_second_chances" } ] },
-        { "and": [ { "math": [ "u_npc_trust() <= 5" ] }, { "math": [ "u_npc_value() <= 5" ] } ] }
+        { "compare_string": [ "yes", { "npc_val": "xe_lilin_no_second_chances" } ] },
+        { "and": [ { "math": [ "n_npc_trust() <= 5" ] }, { "math": [ "n_npc_value() <= 5" ] } ] }
       ]
     },
     "effect": [
-      { "math": [ "u_npc_fear() += 2" ] },
-      { "math": [ "u_npc_trust() -= 5" ] },
-      { "math": [ "u_npc_value() -= 5" ] },
-      { "math": [ "u_npc_anger() += 5" ] },
-      { "u_location_variable": { "context_val": "target" } },
-      { "npc_cast_spell": { "id": "lilin_ruach_drain_damage_spell" }, "loc": { "context_val": "target" } }
+      { "math": [ "n_npc_fear() += 2" ] },
+      { "math": [ "n_npc_trust() -= 5" ] },
+      { "math": [ "n_npc_value() -= 5" ] },
+      { "math": [ "n_npc_anger() += 5" ] },
+      { "npc_location_variable": { "context_val": "target" } },
+      { "u_cast_spell": { "id": "lilin_ruach_drain_damage_spell" }, "loc": { "context_val": "target" } }
     ],
-    "else": [ { "open_dialogue": { "topic": "XE_LILIN_DRAIN_NPC_CONFRONT" } } ]
+    "false_effect": [ { "open_dialogue": { "topic": "XE_LILIN_DRAIN_NPC_CONFRONT" } } ]
   },
   {
     "type": "effect_on_condition",
