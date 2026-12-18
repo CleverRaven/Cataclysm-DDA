@@ -5,6 +5,7 @@
 #include "flexbuffer_json.h"
 #include "game.h"
 #include "generic_factory.h"
+#include "hash_utils.h"
 #include "imgui/imgui.h"
 #include "json.h"
 
@@ -14,25 +15,25 @@
 #include "jc_voronoi/jc_voronoi.h"
 #include "line.h"
 #include "map_iterator.h"
+#include "omdata.h"
 #include "output.h"
 #include "overmap.h"
 #include "overmap_worldgen.h"
-#include "omdata.h"
 #include "overmapbuffer.h"
 #include "regional_settings.h"
-#include "hash_utils.h"
 #include "rng.h"
 #include "string_formatter.h"
 #include "translations.h"
 #include "units.h"
 
 #include <algorithm>
+#include <cstddef>
 #include <cstring>
+#include <limits>
+#include <tuple>
 #include <unordered_set>
 #include <utility>
 #include <vector>
-#include <limits>
-#include <tuple>
 
 static const dimension_region_layout_id dimension_region_layout_default( "default" );
 
@@ -662,6 +663,7 @@ void dimension_world::plan_dimension_landmarks( overmap_global_state &state,
 
     std::size_t seed = world_seed;
     cata::hash_combine( seed, id.str() );
+    // NOLINTNEXTLINE(cata-determinism)
     cata_default_random_engine rng(
         static_cast<cata_default_random_engine::result_type>( seed ) );
 
@@ -796,7 +798,7 @@ void dimension_world::plan_dimension_landmarks( overmap_global_state &state,
         planned.location = chosen_loc;
         planned.region_override = lm.region_settings;
         planned.status = planned_landmark_status::PLANNED;
-        state.planned_landmarks.emplace( lm.id, std::move( planned ) );
+        state.planned_landmarks.emplace( lm.id, planned );
 
         any_occupied.insert( chosen_loc );
         if( lm.exclusive_overmap ) {

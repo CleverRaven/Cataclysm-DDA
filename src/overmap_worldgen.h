@@ -15,7 +15,6 @@
 #include <unordered_set>
 #include <vector>
 
-struct region_settings;
 class JsonObject;
 class JsonOut;
 class dimension_region_layout_generator;

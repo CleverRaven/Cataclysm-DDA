@@ -4,6 +4,8 @@
 #include <optional>
 #include <sstream>
 #include <string>
+#include <unordered_map>
+#include <unordered_set>
 #include <utility>
 #include <vector>
 
@@ -11,10 +13,12 @@
 #include "cata_scope_helpers.h"
 #include "character.h"
 #include "city.h"
+#include "common_types.h"
 #include "coordinates.h"
 #include "cuboid_rectangle.h"
 #include "debug.h"
 #include "dialogue.h"
+#include "dialogue_helpers.h"
 #include "flexbuffer_json.h"
 #include "json.h"
 #include "json_loader.h"
@@ -31,14 +35,14 @@
 #include "talker.h"
 #include "type_id.h"
 
-static const dimension_id dimension_test_dim_det( "test_dim_det" );
-static const dimension_id dimension_test_dim_excl( "test_dim_excl" );
-static const dimension_id dimension_test_dim_hole( "test_dim_hole" );
-static const dimension_id dimension_test_dim_override( "test_dim_override" );
-static const dimension_id dimension_test_dim_reg_conflict( "test_dim_reg_conflict" );
-static const dimension_id dimension_test_dim_reg_conflict_rev( "test_dim_reg_conflict_rev" );
-static const dimension_id dimension_test_dim_share( "test_dim_share" );
-static const dimension_id dimension_test_dim_water( "test_dim_water" );
+static const dimension_id dimension_world_test_dim_det( "test_dim_det" );
+static const dimension_id dimension_world_test_dim_excl( "test_dim_excl" );
+static const dimension_id dimension_world_test_dim_hole( "test_dim_hole" );
+static const dimension_id dimension_world_test_dim_override( "test_dim_override" );
+static const dimension_id dimension_world_test_dim_reg_conflict( "test_dim_reg_conflict" );
+static const dimension_id dimension_world_test_dim_reg_conflict_rev( "test_dim_reg_conflict_rev" );
+static const dimension_id dimension_world_test_dim_share( "test_dim_share" );
+static const dimension_id dimension_world_test_dim_water( "test_dim_water" );
 
 static const overmap_landmark_id overmap_landmark_test_landmark_det_a( "test_landmark_det_a" );
 static const overmap_landmark_id overmap_landmark_test_landmark_det_b( "test_landmark_det_b" );
@@ -59,7 +63,8 @@ static const overmap_landmark_id overmap_landmark_test_landmark_share_b( "test_l
 static const overmap_landmark_id overmap_landmark_test_landmark_water_avoid(
     "test_landmark_water_avoid" );
 static const overmap_landmark_id overmap_landmark_test_landmark_withreg( "test_landmark_withreg" );
-static const overmap_landmark_id overmap_landmark_test_nonexistent( "test_nonexistent_landmark" );
+static const overmap_landmark_id overmap_landmark_test_nonexistent_landmark(
+    "test_nonexistent_landmark" );
 
 static const overmap_special_id overmap_special_test_excl_allowed_special(
     "test_excl_allowed_special" );
@@ -203,15 +208,16 @@ TEST_CASE( "overmap_landmark_load_normalizes_rectangles", "[overmap][landmark]" 
 TEST_CASE( "plan_dimension_landmarks_is_deterministic", "[overmap][landmark]" )
 {
     const dimension_world dim = make_test_dimension(
-                                    dimension_test_dim_det,
+                                    dimension_world_test_dim_det,
     { overmap_landmark_test_landmark_det_a, overmap_landmark_test_landmark_det_b } );
     stub_region_layout_generator layout( region_settings_default );
 
     constexpr unsigned int seed = 133742u;
     overmap_global_state state_first;
+    // NOLINTNEXTLINE(cata-determinism)
     const cata_default_random_engine rng_before = rng_get_engine();
     dim.plan_dimension_landmarks( state_first, layout, seed );
-    const bool rng_unchanged = ( rng_get_engine() == rng_before );
+    const bool rng_unchanged = rng_get_engine() == rng_before;
     CHECK( rng_unchanged );
 
     // Advance the global RNG to verify planning uses its own seeded RNG, not the global one.
@@ -250,7 +256,7 @@ TEST_CASE( "plan_dimension_landmarks_enforces_constraints", "[overmap][landmark]
 
     SECTION( "excluded_areas carves out disallowed coordinates" ) {
         const dimension_world dim = make_test_dimension(
-                                        dimension_test_dim_hole, { overmap_landmark_test_landmark_hole } );
+                                        dimension_world_test_dim_hole, { overmap_landmark_test_landmark_hole } );
         overmap_global_state state;
         dim.plan_dimension_landmarks( state, layout, test_seed );
 
@@ -261,7 +267,7 @@ TEST_CASE( "plan_dimension_landmarks_enforces_constraints", "[overmap][landmark]
 
     SECTION( "exclusive_overmap prevents another landmark from sharing the slot" ) {
         const dimension_world dim = make_test_dimension(
-                                        dimension_test_dim_excl,
+                                        dimension_world_test_dim_excl,
         { overmap_landmark_test_landmark_excl_a, overmap_landmark_test_landmark_excl_b } );
         overmap_global_state state;
         dim.plan_dimension_landmarks( state, layout, test_seed );
@@ -274,7 +280,7 @@ TEST_CASE( "plan_dimension_landmarks_enforces_constraints", "[overmap][landmark]
 
     SECTION( "non-exclusive landmarks with identical region_settings can share an overmap" ) {
         const dimension_world dim = make_test_dimension(
-                                        dimension_test_dim_share,
+                                        dimension_world_test_dim_share,
         { overmap_landmark_test_landmark_share_a, overmap_landmark_test_landmark_share_b } );
         overmap_global_state state;
         dim.plan_dimension_landmarks( state, layout, test_seed );
@@ -290,7 +296,7 @@ TEST_CASE( "plan_dimension_landmarks_enforces_constraints", "[overmap][landmark]
 
     SECTION( "region_settings override does not share with an unoverridden occupied overmap" ) {
         const dimension_world dim = make_test_dimension(
-                                        dimension_test_dim_reg_conflict,
+                                        dimension_world_test_dim_reg_conflict,
         { overmap_landmark_test_landmark_noreg, overmap_landmark_test_landmark_withreg } );
         overmap_global_state state;
         dim.plan_dimension_landmarks( state, layout, test_seed );
@@ -306,7 +312,7 @@ TEST_CASE( "plan_dimension_landmarks_enforces_constraints", "[overmap][landmark]
 
     SECTION( "unoverridden landmark does not share with an overridden occupied overmap" ) {
         const dimension_world dim = make_test_dimension(
-                                        dimension_test_dim_reg_conflict_rev,
+                                        dimension_world_test_dim_reg_conflict_rev,
         { overmap_landmark_test_landmark_reg_first, overmap_landmark_test_landmark_noreg_second } );
         for( unsigned int seed = 1u; seed <= 16u; ++seed ) {
             CAPTURE( seed );
@@ -322,7 +328,7 @@ TEST_CASE( "plan_dimension_landmarks_enforces_constraints", "[overmap][landmark]
 
     SECTION( "water fraction filtering avoids ocean overmaps" ) {
         const dimension_world dim = make_test_dimension(
-                                        dimension_test_dim_water, { overmap_landmark_test_landmark_water_avoid } );
+                                        dimension_world_test_dim_water, { overmap_landmark_test_landmark_water_avoid } );
         for( unsigned int seed = 1u; seed <= 16u; ++seed ) {
             CAPTURE( seed );
             overmap_global_state state;
@@ -342,10 +348,11 @@ TEST_CASE( "estimate_water_fraction_is_deterministic_and_bounded", "[overmap][la
     const region_settings &default_reg = region_settings_default.obj();
     constexpr unsigned int seed = 98765u;
 
+    // NOLINTNEXTLINE(cata-determinism)
     const cata_default_random_engine rng_before = rng_get_engine();
     const float w_origin =
         overmap::estimate_water_fraction( point_abs_om( 0, 0 ), default_reg, seed );
-    const bool rng_unchanged = ( rng_get_engine() == rng_before );
+    const bool rng_unchanged = rng_get_engine() == rng_before;
     CHECK( rng_unchanged );
     CHECK( w_origin >= 0.0f );
     CHECK( w_origin <= 1.0f );
@@ -491,7 +498,8 @@ TEST_CASE( "planned_landmark_serialization_and_overmapbuffer_integration",
             planned_landmark_status::PLANNED
         } );
 
-        CHECK( overmap_buffer.get_planned_landmark( overmap_landmark_test_nonexistent ) == nullptr );
+        CHECK( overmap_buffer.get_planned_landmark( overmap_landmark_test_nonexistent_landmark ) ==
+               nullptr );
         const std::vector<const planned_landmark *> at_target =
             overmap_buffer.get_planned_landmarks_at( target_om );
         REQUIRE( at_target.size() == 2 );
@@ -527,7 +535,7 @@ TEST_CASE( "landmark_region_override_applies_whitelist_and_city_size_range",
     overmap_buffer.global_state.landmarks_planned = true;
 
     const dimension_world dim = make_test_dimension(
-                                    dimension_test_dim_override, { overmap_landmark_test_landmark_override_om } );
+                                    dimension_world_test_dim_override, { overmap_landmark_test_landmark_override_om } );
     stub_region_layout_generator layout( region_settings_default );
     dim.plan_dimension_landmarks( overmap_buffer.global_state, layout, test_seed );
 

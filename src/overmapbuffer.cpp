@@ -44,6 +44,7 @@
 #include "overmap.h"
 #include "overmap_connection.h"
 #include "overmap_types.h"
+#include "overmap_worldgen.h"
 #include "path_info.h"
 #include "perf.h"
 #include "point.h"
