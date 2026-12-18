@@ -1039,10 +1039,11 @@ void cata_tiles::draw( const point &dest, const tripoint_bub_ms &center, int wid
     color_blocks = here.color_blocks_cache;
 
     // List all layers for a single z-level
-    const std::array<decltype( &cata_tiles::draw_furniture ), 11> drawing_layers = {{
+    const std::array<decltype( &cata_tiles::draw_furniture ), 12> drawing_layers = {{
             &cata_tiles::draw_terrain, &cata_tiles::draw_furniture, &cata_tiles::draw_graffiti, &cata_tiles::draw_trap, &cata_tiles::draw_part_con,
             &cata_tiles::draw_field_or_item,
             &cata_tiles::draw_vpart_no_roof, &cata_tiles::draw_vpart_roof,
+            &cata_tiles::draw_vpart_secondary,
             &cata_tiles::draw_critter_at, &cata_tiles::draw_zone_mark,
             &cata_tiles::draw_zombie_revival_indicators
         }
@@ -1176,7 +1177,8 @@ void cata_tiles::draw( const point &dest, const tripoint_bub_ms &center, int wid
                         lit_level ll = var->ll;
                         std::array<bool, 5> invisible = var->invisible;
 
-                        if( f == &cata_tiles::draw_vpart_no_roof || f == &cata_tiles::draw_vpart_roof ) {
+                        if( f == &cata_tiles::draw_vpart_no_roof || f == &cata_tiles::draw_vpart_secondary ||
+                            f == &cata_tiles::draw_vpart_roof ) {
                             int temp_height_3d = p.com.height_3d;
                             // Reset height_3d to base when drawing vehicles
                             p.com.height_3d = ( cur_zlevel - center.z() ) * zlevel_height;
@@ -1540,6 +1542,7 @@ void cata_tiles::draw( const point &dest, const tripoint_bub_ms &center, int wid
                 draw_part_con( p, lighting, height_3d, invisible, true );
                 draw_vpart_no_roof( p, lighting, height_3d, invisible, true );
                 draw_vpart_roof( p, lighting, height_3d, invisible, true );
+                draw_vpart_secondary( p, lighting, height_3d, invisible, true );
                 here.memory_cache_dec_set_dirty( p, false );
             }
         }
@@ -4180,17 +4183,23 @@ bool cata_tiles::draw_field_or_item( const tripoint_bub_ms &p, const lit_level l
 bool cata_tiles::draw_vpart_no_roof( const tripoint_bub_ms &p, lit_level ll, int &height_3d,
                                      const std::array<bool, 5> &invisible, const bool memorize_only )
 {
-    return draw_vpart( p, ll, height_3d, invisible, false, memorize_only );
+    return draw_vpart( p, ll, height_3d, invisible, false, false, memorize_only );
+}
+
+bool cata_tiles::draw_vpart_secondary( const tripoint_bub_ms &p, lit_level ll, int &height_3d,
+                                       const std::array<bool, 5> &invisible, const bool memorize_only )
+{
+    return draw_vpart( p, ll, height_3d, invisible, false, true, memorize_only );
 }
 
 bool cata_tiles::draw_vpart_roof( const tripoint_bub_ms &p, lit_level ll, int &height_3d,
                                   const std::array<bool, 5> &invisible, const bool memorize_only )
 {
-    return draw_vpart( p, ll, height_3d, invisible, true, memorize_only );
+    return draw_vpart( p, ll, height_3d, invisible, true, false, memorize_only );
 }
 
 bool cata_tiles::draw_vpart( const tripoint_bub_ms &p, lit_level ll, int &height_3d,
-                             const std::array<bool, 5> &invisible, bool roof, const bool memorize_only )
+                             const std::array<bool, 5> &invisible, bool roof, bool secondary, const bool memorize_only )
 {
     const auto override = vpart_override.find( p );
     const bool overridden = override != vpart_override.end();
@@ -4199,7 +4208,12 @@ bool cata_tiles::draw_vpart( const tripoint_bub_ms &p, lit_level ll, int &height
     const optional_vpart_position ovp = here.veh_at( p );
     if( ovp && !invisible[0] ) {
         const vehicle &veh = ovp->vehicle();
-        const vpart_display vd = veh.get_display_of_tile( ovp->mount_pos() );
+        std::optional<vpart_display> opt_display = !secondary ? veh.get_display_of_tile(
+                    ovp->mount_pos() ) : veh.get_secondary_display_of_tile( ovp->mount_pos() );
+        if( opt_display == std::nullopt ) {
+            return false;
+        }
+        const vpart_display vd = *opt_display;
         if( !vd.id.is_null() ) {
             const int subtile = vd.is_open ? open_ : vd.is_broken ? broken : 0;
             const int rotation = angle_to_dir4( veh.face.dir() - 270_degrees );
