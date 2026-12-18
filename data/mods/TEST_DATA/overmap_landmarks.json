@@ -12,9 +12,7 @@
   {
     "type": "overmap_special",
     "id": "test_planned_special",
-    "overmaps": [
-      { "point": [ 0, 0, 0 ], "overmap": "test_planned_landmark_oter" }
-    ],
+    "overmaps": [ { "point": [ 0, 0, 0 ], "overmap": "test_planned_landmark_oter" } ],
     "locations": [ "wilderness" ],
     "occurrences": [ 0, 0 ],
     "flags": [ "PLANNED_PLACEMENT", "GLOBALLY_UNIQUE" ]
@@ -22,9 +20,7 @@
   {
     "type": "overmap_special",
     "id": "test_excl_blocked_special",
-    "overmaps": [
-      { "point": [ 0, 0, 0 ], "overmap": "field" }
-    ],
+    "overmaps": [ { "point": [ 0, 0, 0 ], "overmap": "field" } ],
     "locations": [ "wilderness" ],
     "occurrences": [ 0, 0 ],
     "flags": [ "TEST_EXCL_RADIUS_FLAG" ]
@@ -32,9 +28,7 @@
   {
     "type": "overmap_special",
     "id": "test_excl_allowed_special",
-    "overmaps": [
-      { "point": [ 0, 0, 0 ], "overmap": "field" }
-    ],
+    "overmaps": [ { "point": [ 0, 0, 0 ], "overmap": "field" } ],
     "locations": [ "wilderness" ],
     "occurrences": [ 0, 0 ]
   },
@@ -71,10 +65,7 @@
     "id": "test_landmark_hole",
     "overmap_special_id": "test_planned_special",
     "allowed_areas": [ { "min": [ 0, 0 ], "max": [ 1, 1 ] } ],
-    "excluded_areas": [
-      { "min": [ 0, 0 ], "max": [ 0, 1 ] },
-      { "min": [ 1, 0 ], "max": [ 1, 0 ] }
-    ],
+    "excluded_areas": [ { "min": [ 0, 0 ], "max": [ 0, 1 ] }, { "min": [ 1, 0 ], "max": [ 1, 0 ] } ],
     "max_water_fraction": 1.0
   },
   {
@@ -149,10 +140,7 @@
     "type": "overmap_landmark",
     "id": "test_landmark_water_avoid",
     "overmap_special_id": "test_planned_special",
-    "allowed_areas": [
-      { "min": [ 0, 0 ], "max": [ 0, 0 ] },
-      { "min": [ 25, 0 ], "max": [ 25, 0 ] }
-    ],
+    "allowed_areas": [ { "min": [ 0, 0 ], "max": [ 0, 0 ] }, { "min": [ 25, 0 ], "max": [ 25, 0 ] } ],
     "max_water_fraction": 0.5
   },
   {
@@ -161,10 +149,7 @@
     "overmap_special_id": "test_planned_special",
     "allowed_areas": [ { "min": [ 0, 0 ], "max": [ 0, 0 ] } ],
     "max_water_fraction": 1.0,
-    "exclusion_zone": {
-      "radius": 45,
-      "flags": [ "TEST_EXCL_RADIUS_FLAG" ]
-    }
+    "exclusion_zone": { "radius": 45, "flags": [ "TEST_EXCL_RADIUS_FLAG" ] }
   },
   {
     "type": "overmap_landmark",

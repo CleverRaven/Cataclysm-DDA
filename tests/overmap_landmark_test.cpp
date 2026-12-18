@@ -387,7 +387,7 @@ TEST_CASE( "planned_landmark_serialization_and_overmapbuffer_integration",
         CHECK( loaded.region_override == with_reg.region_override );
         CHECK( loaded.status == planned_landmark_status::PLACED );
 
-        // Deserializing an entry without region_override must clear 
+        // Deserializing an entry without region_override must clear
         planned_landmark no_reg{
             overmap_landmark_test_landmark_det_b,
             overmap_special_test_planned_special,
@@ -408,13 +408,13 @@ TEST_CASE( "planned_landmark_serialization_and_overmapbuffer_integration",
         original.landmarks_planned = true;
         original.planned_landmarks.emplace(
             overmap_landmark_test_landmark_det_a,
-            planned_landmark{
-                overmap_landmark_test_landmark_det_a,
-                overmap_special_test_planned_special,
-                point_abs_om( 1, 2 ),
-                region_settings_default,
-                planned_landmark_status::PLANNED
-            } );
+        planned_landmark{
+            overmap_landmark_test_landmark_det_a,
+            overmap_special_test_planned_special,
+            point_abs_om( 1, 2 ),
+            region_settings_default,
+            planned_landmark_status::PLANNED
+        } );
 
         overmap_global_state restored;
         round_trip_json( original, restored );
@@ -428,7 +428,7 @@ TEST_CASE( "planned_landmark_serialization_and_overmapbuffer_integration",
         CHECK( lm.region_override == region_settings_default );
         CHECK( lm.status == planned_landmark_status::PLANNED );
 
-        // Legacy JSON missing planned_landmarks 
+        // Legacy JSON missing planned_landmarks
         const JsonValue legacy_jv = json_loader::from_string( "{}" );
         restored.deserialize( legacy_jv.get_object() );
         CHECK( restored.planned_landmarks.empty() );
@@ -448,13 +448,13 @@ TEST_CASE( "planned_landmark_serialization_and_overmapbuffer_integration",
 
         overmap_buffer.global_state.planned_landmarks.emplace(
             overmap_landmark_test_landmark_det_a,
-            planned_landmark{
-                overmap_landmark_test_landmark_det_a,
-                overmap_special_test_planned_special,
-                point_abs_om( -2, -2 ),
-                std::nullopt,
-                planned_landmark_status::PLANNED
-            } );
+        planned_landmark{
+            overmap_landmark_test_landmark_det_a,
+            overmap_special_test_planned_special,
+            point_abs_om( -2, -2 ),
+            std::nullopt,
+            planned_landmark_status::PLANNED
+        } );
         overmap_buffer.init_region_layout();
         CHECK( overmap_buffer.global_state.landmarks_planned );
         const planned_landmark *kept =
@@ -474,22 +474,22 @@ TEST_CASE( "planned_landmark_serialization_and_overmapbuffer_integration",
         const point_abs_om target_om( -5, -5 );
         overmap_buffer.global_state.planned_landmarks.emplace(
             overmap_landmark_test_landmark_det_b,
-            planned_landmark{
-                overmap_landmark_test_landmark_det_b,
-                overmap_special_test_planned_special,
-                target_om,
-                std::nullopt,
-                planned_landmark_status::PLANNED
-            } );
+        planned_landmark{
+            overmap_landmark_test_landmark_det_b,
+            overmap_special_test_planned_special,
+            target_om,
+            std::nullopt,
+            planned_landmark_status::PLANNED
+        } );
         overmap_buffer.global_state.planned_landmarks.emplace(
             overmap_landmark_test_landmark_det_a,
-            planned_landmark{
-                overmap_landmark_test_landmark_det_a,
-                overmap_special_test_planned_special,
-                target_om,
-                std::nullopt,
-                planned_landmark_status::PLANNED
-            } );
+        planned_landmark{
+            overmap_landmark_test_landmark_det_a,
+            overmap_special_test_planned_special,
+            target_om,
+            std::nullopt,
+            planned_landmark_status::PLANNED
+        } );
 
         CHECK( overmap_buffer.get_planned_landmark( overmap_landmark_test_nonexistent ) == nullptr );
         const std::vector<const planned_landmark *> at_target =
@@ -596,13 +596,13 @@ TEST_CASE( "mission_util_om_landmark_lookup", "[overmap][landmark]" )
 
     overmap_buffer.global_state.planned_landmarks.emplace(
         overmap_landmark_test_landmark_det_a,
-        planned_landmark{
-            overmap_landmark_test_landmark_det_a,
-            overmap_special_test_planned_special,
-            target_om,
-            std::nullopt,
-            planned_landmark_status::PLANNED
-        } );
+    planned_landmark{
+        overmap_landmark_test_landmark_det_a,
+        overmap_special_test_planned_special,
+        target_om,
+        std::nullopt,
+        planned_landmark_status::PLANNED
+    } );
 
     SECTION( "parse_mission_om_target parses om_landmark and empty om_terrain does not generate OM" ) {
         const JsonValue jv = json_loader::from_string( R"({
@@ -675,13 +675,13 @@ TEST_CASE( "mission_util_om_landmark_lookup", "[overmap][landmark]" )
         REQUIRE_FALSE( overmap_buffer.has( skipped_om ) );
         overmap_buffer.global_state.planned_landmarks.emplace(
             overmap_landmark_test_landmark_det_b,
-            planned_landmark{
-                overmap_landmark_test_landmark_det_b,
-                overmap_special_test_planned_special,
-                skipped_om,
-                std::nullopt,
-                planned_landmark_status::SKIPPED
-            } );
+        planned_landmark{
+            overmap_landmark_test_landmark_det_b,
+            overmap_special_test_planned_special,
+            skipped_om,
+            std::nullopt,
+            planned_landmark_status::SKIPPED
+        } );
 
         const JsonValue jv = json_loader::from_string( R"({
             "om_landmark": "test_landmark_det_b",
@@ -704,13 +704,13 @@ TEST_CASE( "mission_util_om_landmark_lookup", "[overmap][landmark]" )
     SECTION( "FAILED or missing landmark falls back cleanly without generating target OM" ) {
         overmap_buffer.global_state.planned_landmarks.emplace(
             overmap_landmark_test_landmark_det_b,
-            planned_landmark{
-                overmap_landmark_test_landmark_det_b,
-                overmap_special_test_planned_special,
-                target_om,
-                std::nullopt,
-                planned_landmark_status::FAILED
-            } );
+        planned_landmark{
+            overmap_landmark_test_landmark_det_b,
+            overmap_special_test_planned_special,
+            target_om,
+            std::nullopt,
+            planned_landmark_status::FAILED
+        } );
 
         const JsonValue jv_failed = json_loader::from_string( R"({
             "om_landmark": "test_landmark_det_b",
@@ -793,13 +793,13 @@ TEST_CASE( "landmark_exclusion_zone_matches_and_blocks_specials", "[overmap][lan
         // while non-matching specials remain unaffected.
         overmap_buffer.global_state.planned_landmarks.emplace(
             overmap_landmark_test_landmark_excl_radius,
-            planned_landmark{
-                overmap_landmark_test_landmark_excl_radius,
-                overmap_special_test_planned_special,
-                target_om,
-                std::nullopt,
-                planned_landmark_status::PLANNED
-            } );
+        planned_landmark{
+            overmap_landmark_test_landmark_excl_radius,
+            overmap_special_test_planned_special,
+            target_om,
+            std::nullopt,
+            planned_landmark_status::PLANNED
+        } );
 
         const overmap_special blocked_copy =
             copy_special_with_max_occurrences( overmap_special_test_excl_blocked_special, 20 );

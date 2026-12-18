@@ -3295,9 +3295,9 @@ std::optional<point_om_omt> overmap::place_single_special(
 }
 
 std::vector<std::pair<const planned_landmark *, point_om_omt>>
-overmap::place_planned_landmarks(
-    const std::vector<const planned_landmark *> &pending_landmarks,
-    om_special_sectors &sectors )
+        overmap::place_planned_landmarks(
+            const std::vector<const planned_landmark *> &pending_landmarks,
+            om_special_sectors &sectors )
 {
     std::vector<std::pair<const planned_landmark *, point_om_omt>> placed_landmarks;
     for( const planned_landmark *planned : pending_landmarks ) {

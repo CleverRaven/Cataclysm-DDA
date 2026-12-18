@@ -129,9 +129,9 @@ void overmap::place_cities()
                                  : max_city_size;
     tripoint_range city_candidates_range = points_in_radius_where(
             tripoint_om_omt( OMAPX / 2, OMAPY / 2, 0 ),
-            OMAPX / 2 - candidate_margin, [&]( const tripoint_om_omt & p ) {
-                return ter( p ) == settings->default_oter[OVERMAP_DEPTH];
-            } );
+    OMAPX / 2 - candidate_margin, [&]( const tripoint_om_omt & p ) {
+        return ter( p ) == settings->default_oter[OVERMAP_DEPTH];
+    } );
     std::vector<tripoint_om_omt> city_candidates( city_candidates_range.begin(),
             city_candidates_range.end() );
 
@@ -284,8 +284,8 @@ overmap_special_id overmap::pick_random_building_to_place( int town_dist, int to
             existing_unique = false;
         }
     } while( existing_unique || !ret->get_constraints().city_size.contains( town_size ) );
-            return ret;
-        }
+    return ret;
+}
 
 void overmap::place_building( const tripoint_om_omt &p, om_direction::type dir, const city &town,
                               std::unordered_set<overmap_special_id> &placed_unique_buildings )

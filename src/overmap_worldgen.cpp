@@ -44,7 +44,7 @@ void overmapbuffer::init_region_layout()
         region_layout->get_generator();
     if( !layout_generator ) {
         debugmsg( "no region layout generator defined/loaded for dimension %s",
-                                 current_dimension.str() );
+                  current_dimension.str() );
         return;
     }
     layout_generator->init();
