@@ -148,7 +148,7 @@ class outfit
         std::map<bodypart_id, int> warmth( const Character &guy ) const;
         /** Returns wind resistance provided by worn items. */
         std::map<bodypart_id, int> wind_resistance( const Character &guy ) const;
-        int get_env_resist( bodypart_id bp ) const;
+        int get_env_resist( const Character &guy, bodypart_id bp ) const;
         int sum_filthy_cover( bool ranged, bool melee, bodypart_id bp ) const;
         ret_val<void> power_armor_conflicts( const item &clothing, const Character &who ) const;
         bool is_wearing_power_armor( const Character &who, bool *has_helmet = nullptr ) const;
@@ -204,7 +204,7 @@ class outfit
         void insert_item_at_index( const item &clothing, int index );
         void check_and_recover_morale( player_morale &test_morale ) const;
         void absorb_damage( Character &guy, damage_unit &elem, bodypart_id bp,
-                            std::list<item> &worn_remains, bool &armor_destroyed );
+                            std::list<item> &worn_remains, bool &armor_destroyed, float &bash_out );
         /** Draws the UI and handles player input for the armor re-ordering window */
         void sort_armor( Character &guy );
         void sort();

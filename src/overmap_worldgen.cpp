@@ -293,8 +293,8 @@ const std::vector<dimension_world> &dimension_world::get_all()
 void dimension_world::finalize()
 {
     if( !region_layout.is_valid() ) {
-        debugmsg( string_format( "invalid region layout %s loaded for dimension %s; switching to default",
-                                 region_layout.str(), id.str() ) );
+        debugmsg( "invalid region layout %s loaded for dimension %s; switching to default",
+                  region_layout.str(), id.str() );
         region_layout = dimension_region_layout_default;
     }
 }

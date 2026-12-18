@@ -788,7 +788,7 @@ void iexamine::gaspump( Character &you, const tripoint_bub_ms &examp )
 
             } else {
                 item_location loc( map_cursor( examp ), &*item_it );
-                liquid_handler::handle_liquid( loc, nullptr, 1 );
+                liquid_handler::handle_liquid( liquid_wrapper( loc ) );
             }
             return;
         }
@@ -2139,7 +2139,7 @@ void iexamine::locked_object_pickable( Character &you, const tripoint_bub_ms &ex
     you.visit_items( [&picklocks, &you]( const item_location & node ) {
 
         // Don't include worn items such as hairpins
-        if( !you.is_worn( *node ) ) {
+        if( you.is_worn( *node ) ) {
             return VisitResponse::NEXT;
         }
 
@@ -3133,12 +3133,12 @@ static VisitResponse add_firestarter( item_location it,
                                       std::multimap<int, item_location> &firestarters,
                                       Character &you, const tripoint_bub_ms &examp )
 {
-    if( !it->has_flag( flag_FIRESTARTER ) || !it->has_flag( flag_FIRE ) ) {
+    if( !it->has_flag( flag_FIRESTARTER ) && !it->has_flag( flag_FIRE ) ) {
         return VisitResponse::NEXT;
     }
 
     const use_function *usef = it->type->get_use( "firestarter" );
-    if( usef != nullptr && usef->get_actor_ptr() != nullptr ) {
+    if( usef == nullptr || usef->get_actor_ptr() == nullptr ) {
         return VisitResponse::NEXT;
     }
 
@@ -3585,7 +3585,7 @@ void iexamine::stook_full( Character &, const tripoint_bub_ms &examp )
     }
     map_stack items = here.i_at( examp );
     if( items.empty() ) {
-        debugmsg( _( "Examined furniture is stook_full but doesn't contain any grain." ) );
+        debugmsg( "Examined furniture is stook_full but doesn't contain any grain." );
         here.furn_set( examp, next_stook_type );
         return;
     }
@@ -3988,7 +3988,7 @@ void iexamine::fvat_empty( Character &you, const tripoint_bub_ms &examp )
             }
             case REMOVE_BREW: {
                 item_location loc( map_cursor( examp ), &*here.i_at( examp ).begin() );
-                liquid_handler::handle_liquid( loc );
+                liquid_handler::handle_liquid( liquid_wrapper( loc ) );
                 return;
             }
             case START_FERMENT: {
@@ -4123,7 +4123,7 @@ void iexamine::fvat_full( Character &you, const tripoint_bub_ms &examp )
 
     const std::string booze_name = brew_i.tname();
     item_location loc( map_cursor( examp ), &*items_here.begin() );
-    if( liquid_handler::handle_liquid( loc ) && loc->charges == 0 ) {
+    if( liquid_handler::handle_liquid( liquid_wrapper( loc ) ) && loc->charges == 0 ) {
         fvat_set_empty( examp );
         add_msg( _( "You squeeze the last drops of %s from the vat." ), booze_name );
     }
@@ -4228,7 +4228,7 @@ void iexamine::compost_empty( Character &you, const tripoint_bub_ms &examp )
             }
             case REMOVE_COMPOST: {
                 item_location loc( map_cursor( examp ), &*here.i_at( examp ).begin() );
-                liquid_handler::handle_liquid( loc );
+                liquid_handler::handle_liquid( liquid_wrapper( loc ) );
                 return;
             }
             case START_FERMENT: {
@@ -4418,7 +4418,7 @@ void iexamine::compost_full( Character &you, const tripoint_bub_ms &examp )
 
     const std::string compost_name = compost_i.tname();
     item_location loc( map_cursor( examp ), &*items_here.begin() );
-    if( liquid_handler::handle_liquid( loc ) && loc->charges == 0 ) {
+    if( liquid_handler::handle_liquid( liquid_wrapper( loc ) ) && loc->charges == 0 ) {
         compost_set_empty( examp );
         add_msg( _( "You squeeze the last drops of %s from the tank." ), compost_name );
     }
@@ -4588,7 +4588,7 @@ void iexamine::keg( Character &you, const tripoint_bub_ms &examp )
                     return;
                 }
                 item_location loc( map_cursor( examp ), &*items.begin() );
-                liquid_handler::handle_liquid( loc );
+                liquid_handler::handle_liquid( liquid_wrapper( loc ) );
                 return;
             }
             case HAVE_A_DRINK:
@@ -5120,8 +5120,8 @@ void iexamine::water_source( Character &, const tripoint_bub_ms &examp )
         return;
     }
     item water = here.liquid_from( examp );
-    liquid_dest_opt liquid_target;
-    liquid_handler::handle_liquid( water, liquid_target, nullptr, 0, &examp );
+    const tripoint_abs_ms source_pos = here.get_abs( examp );
+    liquid_handler::handle_liquid( liquid_wrapper( source_pos, water ) );
 }
 
 void iexamine::finite_water_source( Character &, const tripoint_bub_ms &examp )
@@ -5134,7 +5134,7 @@ void iexamine::finite_water_source( Character &, const tripoint_bub_ms &examp )
     for( item &it : items ) {
         if( it.made_of( phase_id::LIQUID ) ) {
             item_location loc( map_cursor( examp ), &it );
-            liquid_handler::handle_liquid( loc );
+            liquid_handler::handle_liquid( liquid_wrapper( loc ) );
             break;
         }
     }
@@ -6168,7 +6168,7 @@ static void mill_activate( Character &you, const tripoint_bub_ms &examp )
         const recipe rec = *source.type->milling_data->recipe_;
 
         if( rec.is_null() ) {
-            debugmsg( _( "Failed to find milling recipe for %s." ),
+            debugmsg( "Failed to find milling recipe for %s.",
                       source.tname( 1, false ) );
             add_msg( m_bad, _( "This mill contains %s, which can't be milled!" ), source.tname( 1, false ) );
             add_msg( _( "You remove the %s from the mill." ), source.tname() );
@@ -6205,7 +6205,7 @@ static void mill_activate( Character &you, const tripoint_bub_ms &examp )
             }
 
             if( lot_size == 0 ) {
-                debugmsg( _( "Failed to find milling recipe for %s. It can't be milled." ),
+                debugmsg( "Failed to find milling recipe for %s. It can't be milled.",
                           source.display_name().c_str() );
                 add_msg( m_bad, _( "This mill contains %s, which can't be milled!" ), source.tname( 1, false ) );
                 add_msg( _( "You remove the %s from the mill." ), source.tname() );
@@ -6485,7 +6485,7 @@ void iexamine::mill_finalize( Character &, map &here, const tripoint_bub_ms &exa
         const recipe rec = *source.type->milling_data->recipe_;
 
         if( rec.is_null() ) {
-            debugmsg( _( "Failed to find milling recipe for %s. It wasn't milled." ),
+            debugmsg( "Failed to find milling recipe for %s. It wasn't milled.",
                       source.display_name().c_str() );
 
         } else {
@@ -6509,7 +6509,7 @@ void iexamine::mill_finalize( Character &, map &here, const tripoint_bub_ms &exa
             }
 
             if( lot_size == 0 ) {
-                debugmsg( _( "Failed to find milling recipe for %s. Milling of it failed." ),
+                debugmsg( "Failed to find milling recipe for %s. Milling of it failed.",
                           source.display_name().c_str() );
                 mill_type_count.second = 0;
             } else {
@@ -6695,7 +6695,7 @@ static void mill_load_food( Character &you, const tripoint_bub_ms &examp,
         const recipe rec = *it.type->milling_data->recipe_;
 
         if( rec.is_null() ) {
-            debugmsg( _( "Failed to find milling recipe for %s. It can't be inserted into the mill." ),
+            debugmsg( "Failed to find milling recipe for %s. It can't be inserted into the mill.",
                       it.display_name().c_str() );
             return false;
         }
@@ -6713,7 +6713,7 @@ static void mill_load_food( Character &you, const tripoint_bub_ms &examp,
             }
         }
 
-        debugmsg( _( "Failed to find milling recipe for %s. Cannot be placed into the mill." ),
+        debugmsg( "Failed to find milling recipe for %s. Cannot be placed into the mill.",
                   it.display_name().c_str() );
 
         return false;

@@ -2,6 +2,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_LS_Exit_Controls",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": {
       "math": [ "ls_exit_control_locked == 1" ],
       "yes": "&You see a strangely mundane black computer screen, displaying a static line of text:\n\n<color_light_green> TERMINAL LOCKED - DIMENSIONAL RECALIBRATION IN PROCESS.  IF THIS IS AN EMERGENCY, PLEASE LOCATE AN ALTERNATIVE AltarOS TERMINAL TO INITIATE EXIT PROTOCOLS.",
@@ -44,6 +45,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_LS_Exit_Controls2_safehouse",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "&<color_light_green> @User > skill -EXIT -@User\n<color_light_green>Really exit?  You will not be able to return to the same place.",
     "responses": [
       {
@@ -57,6 +59,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_LS_Exit_Controls2_home",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "&<color_light_green> @User > skill -EXIT -@User\n<color_light_green>Really exit?  You will not be able to return to the same place.",
     "responses": [
       {
@@ -70,6 +73,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_LS_Exit_Controls2_string_dimension",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "&<color_light_green> @User > skill -EXIT -@User\n<color_light_green>Really exit?  You will not be able to return to the same place.",
     "responses": [
       {
@@ -83,6 +87,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_LS_Exit_Controls_Temp_labyrinth2",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": {
       "compare_string": [ "yes", { "u_val": "traveled_safehouse_to_labyrinth" } ],
       "yes": [
@@ -118,6 +123,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_LS_Exit_Controls_Temp_labyrinth2_safehouse",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "&<color_light_green> @User > skill -EXIT -@User\n\n<color_light_green> Really exit?  You </color><color_white>will</color><color_light_green> be able to return to this place, but </color><color_white>only</color><color_light_green> to this place.",
     "responses": [
       {
@@ -135,6 +141,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_LS_Exit_Controls_Temp_overgrown",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": {
       "compare_string": [ "yes", { "u_val": "traveled_safehouse_to_labyrinth" } ],
       "yes": [
@@ -170,6 +177,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_LS_Exit_Controls_Temp_overgrown2_safehouse",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "&<color_light_green> @User > skill -EXIT -@User\n\n<color_light_green> Really exit?  You </color><color_white>will</color><color_light_green> be able to return to this place, but </color><color_white>only</color><color_light_green> to this place.",
     "responses": [
       {
@@ -187,12 +195,14 @@
   {
     "type": "talk_topic",
     "id": "COMP_LS2_MAP",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "&<color_light_green> AltarOS map-node ONLINE.\n<color_light_green> Connection to AltarOS remote FAILED.\n<color_light_green> @User > _",
     "responses": [ { "text": "Download map data.", "topic": "COMP_LS2_MAP_2" }, { "text": "Log off.", "topic": "TALK_DONE" } ]
   },
   {
     "type": "talk_topic",
     "id": "COMP_LS2_MAP_2",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "&<color_light_green> @User > map get --update\n<color_light_green> Error: Insufficient confidence.  Blood tax requested.\n\n</color>A drawer on the side of the terminal slides open, revealing a a bloodstained stone with the outline of a human hand.",
     "responses": [
       {
@@ -214,6 +224,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_LS_Passcode_Door",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "&You see a strangely mundane black computer screen, with a blinking green cursor awaiting input.\n\n<color_light_green> @User > _</color>",
     "responses": [
       {
@@ -244,6 +255,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_LS_Passcode_Door2",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "&<color_light_green> @User > doorstatus --update=unlock\n<color_light_green>Command accepted.\n<color_light_green>Nearby doors unlocked.\n<color_light_green>Thank you for using AltarOS.\n\n<color_light_green> @User > _",
     "responses": [
       { "text": "Log off.", "effect": { "run_eocs": [ "EOC_LS_Unlock", "EOC_LS_Passcode_Generator" ] }, "topic": "TALK_DONE" }
@@ -252,12 +264,14 @@
   {
     "type": "talk_topic",
     "id": "COMP_LS_Passcode_Door3",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "&<color_light_green> @User > doorstatus --update=lock\n<color_light_green>Command accepted.\n<color_light_green>Nearby doors locked.\n<color_light_green>Warning: What is done cannot be undone.  This does not represent a return to how things were.  You can never go back.\n\n<color_light_green> @User > _",
     "responses": [ { "text": "Log off.", "effect": { "run_eocs": [ "EOC_LS_Lock" ] }, "topic": "TALK_DONE" } ]
   },
   {
     "type": "talk_topic",
     "id": "COMP_LS_Passcode_Door4",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "&<color_light_green> @User > doorstatus --update=unlock\n<color_light_green>Bad command or file name.\n<color_light_green>What is done cannot be undone.  Please see prior user warning.\n\n<color_light_green> @User > _",
     "responses": [
       { "text": "There must be some way to force the computer to do it.", "topic": "COMP_LS_Passcode_Door4sudo" },
@@ -267,6 +281,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_LS_Passcode_Door4sudo",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "&<color_light_green> @User > doorstatus --update=unlock --force\n<color_light_green>Error: Insufficient confidence.\n<color_light_green>Aborted: No forceable process.\n @User > sudo doorstatus --update=unlock\n<color_light_green>Oh, is that how it will be?  Very well.\n<color_light_green>Blood tax requested.\nA drawer on the side of the terminal slides open, revealing a small, thin needle.\n\n<color_light_green> @User > _",
     "responses": [
       {
@@ -284,12 +299,14 @@
   {
     "type": "talk_topic",
     "id": "COMP_LS_Passcode_Door4blood",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "&As it enters your skin, the thin needle seems to pulse, greedily gulping from your offered hand, and you feel abruptly dizzy and lightheaded.  It feels like it took a *lot* of blood.\n\n<color_light_green> @User > Inflict --damage=lifeblood\n<color_light_green>Processing contribution of reality ||||||||| 100%\n<color_light_green>Nearby doors unlocked.\n\n<color_light_green> @User > _",
     "responses": [ { "text": "Log off.", "effect": { "run_eocs": [ "EOC_LS_ReallyUnlock" ] }, "topic": "TALK_DONE" } ]
   },
   {
     "type": "talk_topic",
     "id": "COMP_LS_Passcode_Door5",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "&<color_light_green> @User > doorstatus --list\n<color_light_green>12 drwxr-xr-x 1 @User\n<color_light_green>File lost or deleted.\n<color_light_green>A new, stronger reality has supplanted the previous.  Thank you for using AltarOS.\n<color_light_green> @User > _",
     "responses": [ { "text": "Log off.", "topic": "TALK_DONE" } ]
   },
@@ -300,6 +317,7 @@
       "COMP_LS_Bridge_control_deadend_1_Retract",
       "COMP_LS_Bridge_control_deadend_1_Extend_nopasscode"
     ],
+    "portrait_override": "portrait_altaros_terminal",
     "responses": [
       {
         "text": "Enter the Thief's Passcode to extend the bridge.",
@@ -352,40 +370,47 @@
   {
     "type": "talk_topic",
     "id": "COMP_LS_Bridge_control_deadend_1",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "&You see a strangely mundane black computer screen, with a blinking green cursor awaiting input.\n\n<color_light_green> @User > _</color>"
   },
   {
     "type": "talk_topic",
     "id": "COMP_LS_Bridge_control_deadend_1_Extend_nopasscode",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "&<color_light_green> @User > bridge --update=extend\n<color_light_green>Error: No PASSCODE or CONFIDENCE.\n<color_light_green>If you have a PASSCODE, please enter using syntax --pass=\"your password\"\n<color_light_green>If you have not been granted a PASSCODE, contact your system obelisk for help.\n\n<color_light_green> @User > _"
   },
   {
     "type": "talk_topic",
     "id": "COMP_LS_Bridge_control_deadend_1_Extend_passcode0",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "&<color_light_green> @User > bridge --update=extend --pass=\"<ls_passcode0>\"\n<color_light_green>Command accepted.\n<color_light_green>Extending bridge.\n<color_light_green>Watch your step.\n\n<color_light_green> @User > _</color>",
     "responses": [ { "text": "Log off.", "effect": { "run_eocs": "EOC_LS_Bridge_control_deadend_1_Passcode0" }, "topic": "TALK_DONE" } ]
   },
   {
     "type": "talk_topic",
     "id": "COMP_LS_Bridge_control_deadend_1_Extend_passcode1",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "&<color_light_green> @User > bridge --update=extend --pass=\"<ls_passcode1>\"\n<color_light_green>Command accepted.\n<color_light_green>Extending bridge.\n<color_light_green>You are free.\n\n<color_light_green> @User > _</color>",
     "responses": [ { "text": "Log off.", "effect": { "run_eocs": "EOC_LS_Bridge_control_deadend_1_Passcode1" }, "topic": "TALK_DONE" } ]
   },
   {
     "type": "talk_topic",
     "id": "COMP_LS_Bridge_control_deadend_1_Extend_passcode2",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "&<color_light_green> @User > bridge --update=extend --pass=\"<ls_passcode2>\"\n<color_light_green>Command accepted.\n<color_light_green>Extending bridge.\n<color_light_green>Kick some ass.\n\n<color_light_green> @User > _</color>",
     "responses": [ { "text": "Log off.", "effect": { "run_eocs": "EOC_LS_Bridge_control_deadend_1_Passcode2" }, "topic": "TALK_DONE" } ]
   },
   {
     "type": "talk_topic",
     "id": "COMP_LS_Bridge_control_deadend_1_Extend_passcode3",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "&<color_light_green> @User > bridge --update=extend --pass=\"<ls_passcode3>\"\n<color_light_green>Command accepted.\n<color_light_green>Extending bridge.\n<color_light_green>Asshole.\n\n<color_light_green> @User > _</color>",
     "responses": [ { "text": "Log off.", "effect": { "run_eocs": "EOC_LS_Bridge_control_deadend_1_Passcode3" }, "topic": "TALK_DONE" } ]
   },
   {
     "type": "talk_topic",
     "id": "COMP_LS_Bridge_control_deadend_1_Extend_passcode_fixbot",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "&<color_light_green> @User > bridge --update=extend --pass=\"<ls_passcode_fixbot>\"\n<color_light_green>Command accepted.\n<color_light_green>Extending bridge.\n<color_light_green>Are we still friends?\n\n<color_light_green> @User > _</color>",
     "responses": [
       {
@@ -398,18 +423,21 @@
   {
     "type": "talk_topic",
     "id": "COMP_LS_Bridge_control_deadend_1_Retract",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "&<color_light_green> @User > bridge --update=retract\n<color_light_green>Error: Insufficient confidence.\n<color_light_green>What is done cannot be undone.\n\n<color_light_green> @User > _</color>",
     "speaker_effect": { "effect": { "math": [ "n_LS_bridge_requests = 2" ] } }
   },
   {
     "type": "talk_topic",
     "id": "COMP_LS_Bridge_control_deadend_1_force",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "&<color_light_green> @User > help --retract\n<color_light_green>Help?  @User help request logged.\n<color_light_green>Error: \"Help\" - implied payment|cost detected.\n<color_light_green>Error: Payment|cost not implemented.  Try again some day.\n\n<color_light_green> @User > _</color>",
     "responses": [ { "text": "Log off.", "topic": "TALK_DONE" } ]
   },
   {
     "type": "talk_topic",
     "id": "COMP_LS_Boiler_Exit_Controls",
+    "portrait_override": "portrait_altaros_interested",
     "dynamic_line": "& ▄▄▄· ▄▄▌  ▄▄▄▄▄ ▄▄▄· ▄▄▄            .▄▄ ·\n▐█ ▀█ ██•  •██  ▐█ ▀█ ▀▄ █·    ▪     ▐█ ▀.\n▄█▀▀█ ██▪   ▐█.▪▄█▀▀█ ▐▀▀▄      ▄█▀▄ ▄▀▀▀█▄\n▐█ ▪▐▌▐█▌▐▌ ▐█▌·▐█ ▪▐▌▐█•█▌    ▐█▌.▐▌▐█▄▪▐█\n ▀  ▀ .▀▀▀  ▀▀▀  ▀  ▀ .▀  ▀     ▀█▄▀▪ ▀▀▀▀\n\n @AltarOS > echo -anchor -cargo -nt AUTO\n\n ANCHOR:CARGO RESONANCE LOCK = true.\n\n Start exit protocol.       ᵖˡᵉᵃˢᵉ\n\n @AltarOS > skill -ELEVATE -@User\n\n<color_light_green> @User > _</color>",
     "responses": [
       {
@@ -422,6 +450,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_LS_Boiler_Exit_Controls2",
+    "portrait_override": "portrait_altaros_interested",
     "dynamic_line": "&<color_light_green> @User > sudo skill -EXIT -@User -RESONANCE_ANCHOR</color>\n\n Exit with the coupled device?  You will <color_red>never</color> see this exact place again.",
     "responses": [
       { "text": "Yes.", "effect": { "run_eocs": "EOC_LS_mission_boiler_teleport_to_safehouse" }, "topic": "TALK_DONE" },
@@ -431,6 +460,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_LS_Water_Cooler_Exit_Controls",
+    "portrait_override": "portrait_altaros_interested",
     "dynamic_line": "&This would almost look like an earthly water cooler, except the base is made up of cobbled together scrap metal, and the tank is a clouded fishbowl of green liquid.  Where the tap would be is a thin, sharp spike, feeding a dribble-tube that vanishes into the tank.  As you approach, some lights flicker, and a beam of light from some unseen projector casts an image upon the bulbous tank.\n\n\n\u00A0\u00A0▄▄▄\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0██▓\u00A0\u00A0▄▄▄█████▓\u00A0▄▄▄\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0██▀███\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0▒█████\u00A0\u00A0\u00A0\u00A0██████\u00A0\n▒████▄\u00A0\u00A0\u00A0\u00A0▓██▒\u00A0\u00A0▓\u00A0\u00A0██▒\u00A0▓▒▒████▄\u00A0\u00A0\u00A0\u00A0▓██\u00A0▒\u00A0██▒\u00A0\u00A0\u00A0▒██▒\u00A0\u00A0██▒▒██\u00A0\u00A0\u00A0\u00A0▒\u00A0\n▒██\u00A0\u00A0▀█▄\u00A0\u00A0▒██░\u00A0\u00A0▒\u00A0▓██░\u00A0▒░▒██\u00A0\u00A0▀█▄\u00A0\u00A0▓██\u00A0░▄█\u00A0▒\u00A0\u00A0\u00A0▒██░\u00A0\u00A0██▒░\u00A0▓██▄\u00A0\u00A0\u00A0\n░██▄▄▄▄██\u00A0▒██░\u00A0\u00A0░\u00A0▓██▓\u00A0░\u00A0░██▄▄▄▄██\u00A0▒██▀▀█▄\u00A0\u00A0\u00A0\u00A0\u00A0▒██\u00A0\u00A0\u00A0██░\u00A0\u00A0▒\u00A0\u00A0\u00A0██▒\n\u00A0▓█\u00A0\u00A0\u00A0▓██▒░██████▒▒██▒\u00A0░\u00A0\u00A0▓█\u00A0\u00A0\u00A0▓██▒░██▓\u00A0▒██▒\u00A0\u00A0\u00A0░\u00A0████▓▒░▒██████▒▒\n\u00A0▒▒\u00A0\u00A0\u00A0▓▒█░░\u00A0▒░▓\u00A0\u00A0░▒\u00A0░░\u00A0\u00A0\u00A0\u00A0▒▒\u00A0\u00A0\u00A0▓▒█░░\u00A0▒▓\u00A0░▒▓░\u00A0\u00A0\u00A0░\u00A0▒░▒░▒░\u00A0▒\u00A0▒▓▒\u00A0▒\u00A0░\n\u00A0\u00A0▒\u00A0\u00A0\u00A0▒▒\u00A0░░\u00A0░\u00A0▒\u00A0\u00A0░\u00A0\u00A0░\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0▒\u00A0\u00A0\u00A0▒▒\u00A0░\u00A0\u00A0░▒\u00A0░\u00A0▒░\u00A0\u00A0\u00A0\u00A0\u00A0░\u00A0▒\u00A0▒░\u00A0░\u00A0░▒\u00A0\u00A0░\u00A0░\n\u00A0\u00A0░\u00A0\u00A0\u00A0▒\u00A0\u00A0\u00A0\u00A0\u00A0░\u00A0░\u00A0\u00A0\u00A0░\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0░\u00A0\u00A0\u00A0▒\u00A0\u00A0\u00A0\u00A0\u00A0░░\u00A0\u00A0\u00A0░\u00A0\u00A0\u00A0\u00A0░\u00A0░\u00A0░\u00A0▒\u00A0\u00A0░\u00A0\u00A0░\u00A0\u00A0░\u00A0\u00A0\n\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0░\u00A0\u00A0░\u00A0\u00A0\u00A0\u00A0░\u00A0\u00A0░\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0░\u00A0\u00A0░\u00A0\u00A0\u00A0░\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0░\u00A0░\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0░\u00A0\u00A0\n\n @AltarOS > Bringing us here is a great service hᵤmₐn.  A blood tax is required to attune the object, and return it to your home ᵃʷᵃʸ ᶠʳᵒᵐ ʰᵒᵐᵉ.",
     "responses": [
       {
@@ -444,6 +474,7 @@
   {
     "type": "talk_topic",
     "id": "EOC_LS_Computer_teleports_1",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": {
       "math": [ "nl_been_to_fixbot == 1" ],
       "yes": "&You see a strangely mundane black computer screen, with a blinking green cursor awaiting input.\n\n<color_light_green>Connection established to AtlarOS remote.  Extending the bridge will initiate reality stabilization.\n\n<color_light_green> @User > _</color>",
@@ -468,6 +499,7 @@
   {
     "type": "talk_topic",
     "id": "EOC_LS_Computer_teleport_bridge",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "&You see a strangely mundane black computer screen, with a blinking green cursor awaiting input.\n\n<color_light_green>Connection established to AtlarOS remote.  Extending the bridge will initiate reality stabilization.\n\n<color_light_green> @User > _</color>",
     "responses": [
       {

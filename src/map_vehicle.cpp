@@ -12,11 +12,13 @@
 #include <utility>
 
 #include "avatar.h"
+#include "cached_options.h"
 #include "calendar.h"
 #include "cata_assert.h"
 #include "character.h"
 #include "character_id.h"
 #include "clzones.h"
+#include "color.h"
 #include "coordinates.h"
 #include "creature.h"
 #include "creature_tracker.h"
@@ -24,14 +26,15 @@
 #include "do_turn.h"
 #include "enums.h"
 #include "game.h"
+#include "item.h"
 #include "line.h"
 #include "mapdata.h"
 #include "math_defines.h"
 #include "messages.h"
+#include "options.h"
 #include "overmapbuffer.h"
 #include "player_activity.h"
 #include "power_network.h"
-#include "rng.h"
 #include "sounds.h"
 #include "string_formatter.h"
 #include "submap.h"
@@ -544,6 +547,46 @@ static bool sees_veh( const Creature &c, vehicle &veh, bool force_recalc )
     } );
 }
 
+static bool has_splash_water( map &here, const tripoint_bub_ms &p )
+{
+    if( !here.has_flag_ter( ter_furn_flag::TFLAG_SHALLOW_WATER, p ) ||
+        here.has_flag_furn( "BRIDGE", p ) ) {
+        return false;
+    }
+    // Drained puddles keep their terrain, even when the last of the water is gone.
+    if( here.has_flag_ter( ter_furn_flag::TFLAG_LIQUIDCONT, p ) ) {
+        const map_stack items = here.i_at( p );
+        return std::any_of( items.begin(), items.end(), []( const item & it ) {
+            return it.made_of( phase_id::LIQUID );
+        } );
+    }
+    return true;
+}
+
+static void draw_wheel_splash( map &here, const tripoint_bub_ms &p, const tripoint_rel_ms &dp,
+                               bool spray )
+{
+    const avatar &viewer = get_avatar();
+    if( test_mode || !get_option<bool>( "ANIMATIONS" ) || viewer.posz() != p.z() ||
+        !viewer.sees( here, p ) ) {
+        return;
+    }
+    const auto draw_drop = [&]( const tripoint_bub_ms & pos ) {
+        if( !get_creature_tracker().creature_at( pos, true ) ) {
+            g->draw_async_anim( pos, "weather_rain_drop", spray ? "*" : ",", c_light_cyan );
+        }
+    };
+    draw_drop( p );
+    if( spray ) {
+        const tripoint_rel_ms side( -dp.y(), dp.x(), 0 );
+        for( const tripoint_bub_ms &adj : std::array{ p + side, p - side } ) {
+            if( here.inbounds( adj ) && has_splash_water( here, adj ) && viewer.sees( here, adj ) ) {
+                draw_drop( adj );
+            }
+        }
+    }
+}
+
 vehicle *map::move_vehicle( vehicle &veh, const tripoint_rel_ms &dp, const tileray &facing )
 {
     if( dp == tripoint_rel_ms::zero ) {
@@ -748,12 +791,21 @@ vehicle *map::move_vehicle( vehicle &veh, const tripoint_rel_ms &dp, const tiler
         const float weight_to_damage_factor = 0.05f; // Nobody likes a magic number.
         const float vehicle_mass_kg = to_kilogram( veh.total_mass( *this ) );
 
+        const bool can_splash = !veh.is_flying_in_air() && !veh.is_falling && this == &reality_bubble();
+        const double speed_mps = vmiph_to_mps( std::abs( velocity_after ) );
+        bool splashed = false;
         for( const int vp_wheel_idx : wheel_indices ) {
             vehicle_part &vp_wheel = veh.part( vp_wheel_idx );
             const tripoint_bub_ms wheel_p = veh.bub_part_pos( *this, vp_wheel );
-            if( one_in( 2 ) && displace_water( wheel_p ) ) {
-                sounds::sound( wheel_p, 4, sounds::sound_t::movement, _( "splash!" ), false,
-                               "environment", "splash" );
+            if( can_splash && has_splash_water( *this, wheel_p ) ) {
+                // One sound per vehicle step, even when several wheels are in the water.
+                if( !splashed ) {
+                    const int volume = std::min( 40, 4 + static_cast<int>( 3 * speed_mps ) );
+                    sounds::sound( wheel_p, volume, sounds::sound_t::movement, _( "splash!" ), false,
+                                   "environment", "splash" );
+                    splashed = true;
+                }
+                draw_wheel_splash( *this, wheel_p, dp, speed_mps >= 5.0 );
             }
 
             veh.handle_trap( this, wheel_p, vp_wheel );

@@ -1169,7 +1169,7 @@ conditional_t::func f_expects_vars( const JsonObject &jo, std::string_view membe
             }
         }
         if( !missing_variables.empty() ) {
-            debugmsg( string_format( "Missing required variables: %s", missing_variables ) );
+            debugmsg( "Missing required variables: %s", missing_variables );
             return false;
         }
         return true;

@@ -104,7 +104,7 @@
     "name": { "str": "Fluffy Tail" },
     "description": "You have a long, fluffy-furred tail.  Prevents wearing non-fabric pants.",
     "copy-from": "AFS_TAIL_ABSTRACT",
-    "prereqs": [ "AFS_TAIL_LONG" ]
+    "prereqs": [ "AFS_TAIL_STUB" ]
   },
   {
     "type": "mutation",

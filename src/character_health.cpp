@@ -326,7 +326,7 @@ bool Character::is_dead_state() const
         }
     }
     if( !has_vitals ) {
-        debugmsg( _( "WARNING!  %s has no vital part and is invincible." ), disp_name() );
+        debugmsg( "WARNING!  %s has no vital part and is invincible.", disp_name() );
     }
     return false;
 }
@@ -1851,7 +1851,8 @@ void Character::get_sick( bool is_flu )
     // Health is in the range [-200,200].
     // Diseases are half as common for every 50 health you gain.
     const float health_factor = std::pow( 2.0f, get_lifestyle() / 50.0f );
-    const float env_factor = 2.0f + std::pow( get_env_resist( body_part_mouth ), 0.3f );
+    const float env_factor = 2.0f + std::pow( get_env_resist( get_only_body_part_of_type(
+                                 bp_type::mouth ) ), 0.3f );
     const int disease_rarity = static_cast<int>( health_factor + env_factor );
     add_msg_debug( debugmode::DF_CHAR_HEALTH, "disease_rarity = %d", disease_rarity );
 

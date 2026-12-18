@@ -129,6 +129,8 @@ New wound system, cut, bash, and stab wounds
 Add zone 'Work: Dissect Corpses'
 Implement partial dodge, make it possible to shield vital bodyparts, and make those bodyparts more fragile
 Some vanilla monsters can block
+ASCII dialogue portraits
+Android: store saves and mods in Android/media
 
 
 ## Content:
@@ -235,6 +237,7 @@ Sci-fi horrors from imagined wars.
 Add Marloss evangelists.
 Marloss Evangelists
 Labyrinth monsters: Fleshborg edition
+Physical & environmental bionic wounds
 
 
 ## Interface:
@@ -725,6 +728,7 @@ Slightly reduce RAM usage of item class
 Lightweight game metrics report.
 Faster sleep by not drawing frames during sleep
 Fix the mess causing most of the lag in the crafting menu
+Improve performance for some vehicle related functions
 
 
 ## Infrastructure:

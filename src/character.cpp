@@ -3195,11 +3195,14 @@ void Character::mut_cbm_encumb( std::map<bodypart_id, encumbrance_data> &vals ) 
         }
     }
 
+    // todo: replace with json if/when bionic `encumbrance` can select body part types instead of specific body parts
     if( has_active_bionic( bio_shock_absorber ) ) {
         for( std::pair<const bodypart_id, encumbrance_data> &val : vals ) {
-            val.second.encumbrance += 3; // Slight encumbrance to all parts except eyes
+            // Slight encumbrance to all parts except eyes
+            if( !val.first->has_type( bp_type::sensor ) ) {
+                val.second.encumbrance += 3;
+            }
         }
-        vals[body_part_eyes].encumbrance -= 3;
     }
 
     apply_mut_encumbrance( vals );
@@ -5786,7 +5789,7 @@ std::list<item> Character::use_charges( const itype_id &what, int qty, const int
 
     } else if( what == itype_UPS ) {
         // Fairly sure that nothing comes here. But handle it anyways.
-        debugmsg( _( "This UPS use needs updating.  Create issue on github." ) );
+        debugmsg( "This UPS use needs updating.  Create issue on github." );
         consume_ups( units::from_kilojoule( static_cast<std::int64_t>( qty ) ), radius );
         return res;
     }
