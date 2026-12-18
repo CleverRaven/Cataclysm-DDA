@@ -147,15 +147,6 @@
   },
   {
     "type": "overmap_landmark",
-    "id": "test_landmark_reg_alt",
-    "overmap_special_id": "test_planned_special",
-    "region_settings": "test_region_landmark_override",
-    "allowed_areas": [ { "min": [ 0, 0 ], "max": [ 1, 0 ] } ],
-    "exclusive_overmap": false,
-    "max_water_fraction": 1.0
-  },
-  {
-    "type": "overmap_landmark",
     "id": "test_landmark_water_avoid",
     "overmap_special_id": "test_planned_special",
     "allowed_areas": [

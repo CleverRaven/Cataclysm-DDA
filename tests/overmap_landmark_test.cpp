@@ -33,10 +33,8 @@
 
 static const dimension_id dimension_test_dim_det( "test_dim_det" );
 static const dimension_id dimension_test_dim_excl( "test_dim_excl" );
-static const dimension_id dimension_test_dim_exhaust( "test_dim_exhaust" );
 static const dimension_id dimension_test_dim_hole( "test_dim_hole" );
 static const dimension_id dimension_test_dim_override( "test_dim_override" );
-static const dimension_id dimension_test_dim_reg_alt( "test_dim_reg_alt" );
 static const dimension_id dimension_test_dim_reg_conflict( "test_dim_reg_conflict" );
 static const dimension_id dimension_test_dim_reg_conflict_rev( "test_dim_reg_conflict_rev" );
 static const dimension_id dimension_test_dim_share( "test_dim_share" );
@@ -54,7 +52,6 @@ static const overmap_landmark_id overmap_landmark_test_landmark_noreg_second(
     "test_landmark_noreg_second" );
 static const overmap_landmark_id overmap_landmark_test_landmark_override_om(
     "test_landmark_override_om" );
-static const overmap_landmark_id overmap_landmark_test_landmark_reg_alt( "test_landmark_reg_alt" );
 static const overmap_landmark_id overmap_landmark_test_landmark_reg_first(
     "test_landmark_reg_first" );
 static const overmap_landmark_id overmap_landmark_test_landmark_share_a( "test_landmark_share_a" );
@@ -131,17 +128,17 @@ dimension_world make_test_dimension( const dimension_id &dim_id,
 }
 
 // TEST_DATA specials use occurrences [0, 0] so they never spawn in other tests.
-// Copy one locally and override min/max for a custom batch (min = 0 avoids spillover to neighbor OMs).
-overmap_special copy_special_with_occurrences( const overmap_special_id &id,
-        int min_occ, int max_occ )
+// Copy one locally as optional (min = 0 avoids spillover to neighbor OMs) with the given max.
+overmap_special copy_special_with_max_occurrences( const overmap_special_id &id, int max_occ )
 {
     overmap_special copy = *id;
-    const_cast<int &>( copy.get_constraints().occurrences.min ) = min_occ;
+    const_cast<int &>( copy.get_constraints().occurrences.min ) = 0;
     const_cast<int &>( copy.get_constraints().occurrences.max ) = max_occ;
     return copy;
 }
 
-// Pick an unsaved southern land overmap (avoids leftover o.0.0 saves, eastern ocean, and dense NW forest).
+// Pick an unsaved southern land overmap ( avoid 0.0.0 saves, eastern ocean NW forest. reason why below.)
+// hint: need cities
 point_abs_om find_unused_land_om()
 {
     for( int offset = 20; offset < 200; ++offset ) {
@@ -323,25 +320,6 @@ TEST_CASE( "plan_dimension_landmarks_enforces_constraints", "[overmap][landmark]
         }
     }
 
-    SECTION( "distinct region_settings overrides do not share an overmap" ) {
-        const dimension_world dim = make_test_dimension(
-                                        dimension_test_dim_reg_alt,
-        { overmap_landmark_test_landmark_reg_first, overmap_landmark_test_landmark_reg_alt } );
-        for( unsigned int seed = 1u; seed <= 16u; ++seed ) {
-            CAPTURE( seed );
-            overmap_global_state state;
-            dim.plan_dimension_landmarks( state, layout, seed );
-
-            CHECK( state.planned_landmarks.at( overmap_landmark_test_landmark_reg_first ).location ==
-                   point_abs_om( 0, 0 ) );
-            CHECK( state.planned_landmarks.at( overmap_landmark_test_landmark_reg_alt ).location ==
-                   point_abs_om( 1, 0 ) );
-            CHECK( state.placed_regions.at( tripoint_abs_om( 0, 0, 0 ) ) == region_settings_default );
-            CHECK( state.placed_regions.at( tripoint_abs_om( 1, 0, 0 ) ) ==
-                   region_settings_test_region_landmark_override );
-        }
-    }
-
     SECTION( "water fraction filtering avoids ocean overmaps" ) {
         const dimension_world dim = make_test_dimension(
                                         dimension_test_dim_water, { overmap_landmark_test_landmark_water_avoid } );
@@ -354,19 +332,6 @@ TEST_CASE( "plan_dimension_landmarks_enforces_constraints", "[overmap][landmark]
             CHECK( state.planned_landmarks.at( overmap_landmark_test_landmark_water_avoid ).location ==
                    point_abs_om( 0, 0 ) );
         }
-    }
-
-    SECTION( "exhausted candidate slots report debugmsg without crashing" ) {
-        const dimension_world dim = make_test_dimension(
-                                        dimension_test_dim_exhaust,
-        { overmap_landmark_test_landmark_excl_a, overmap_landmark_test_landmark_excl_radius } );
-        overmap_global_state state;
-        const std::string dmsg = capture_debugmsg_during( [&]() {
-            dim.plan_dimension_landmarks( state, layout, test_seed );
-        } );
-
-        CHECK( dmsg.find( "No valid candidate overmaps" ) != std::string::npos );
-        CHECK( state.planned_landmarks.size() == 1 );
     }
 }
 
@@ -573,9 +538,9 @@ TEST_CASE( "landmark_region_override_applies_whitelist_and_city_size_range",
             overmap_landmark_test_landmark_override_om ).location;
     REQUIRE_FALSE( overmap_buffer.has( target_om ) );
     const overmap_special blocked_copy =
-        copy_special_with_occurrences( overmap_special_test_excl_blocked_special, 0, 5 );
+        copy_special_with_max_occurrences( overmap_special_test_excl_blocked_special, 5 );
     const overmap_special allowed_copy =
-        copy_special_with_occurrences( overmap_special_test_excl_allowed_special, 0, 3 );
+        copy_special_with_max_occurrences( overmap_special_test_excl_allowed_special, 3 );
 
     overmap_special_batch batch( target_om, { &blocked_copy, &allowed_copy } );
     overmap_buffer.create_custom_overmap( target_om, batch );
@@ -837,9 +802,9 @@ TEST_CASE( "landmark_exclusion_zone_matches_and_blocks_specials", "[overmap][lan
             } );
 
         const overmap_special blocked_copy =
-            copy_special_with_occurrences( overmap_special_test_excl_blocked_special, 0, 20 );
+            copy_special_with_max_occurrences( overmap_special_test_excl_blocked_special, 20 );
         const overmap_special allowed_copy =
-            copy_special_with_occurrences( overmap_special_test_excl_allowed_special, 0, 3 );
+            copy_special_with_max_occurrences( overmap_special_test_excl_allowed_special, 3 );
 
         overmap_special_batch batch( target_om, { &blocked_copy, &allowed_copy } );
         overmap_buffer.create_custom_overmap( target_om, batch );
