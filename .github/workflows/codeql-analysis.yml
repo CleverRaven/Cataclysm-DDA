@@ -66,7 +66,7 @@ jobs:
     #    uses a compiled language
 
     - run: |
-       make RELEASE=1 TESTS=0
+       make -j$(nproc) RELEASE=1 TESTS=0
 
     - name: Perform CodeQL Analysis
       uses: github/codeql-action@b8d3b6e8af63cde30bdc382c0bc28114f4346c88 # v2
