@@ -283,7 +283,9 @@
     "condition": {
       "or": [
         { "compare_string": [ "yes", { "npc_val": "xe_lilin_no_second_chances" } ] },
-        { "and": [ { "math": [ "n_npc_trust() <= 5" ] }, { "math": [ "n_npc_value() <= 5" ] } ] }
+        {
+          "and": [ { "not": "npc_following" }, { "math": [ "n_npc_trust() <= 5" ] }, { "math": [ "n_npc_value() <= 5" ] } ]
+        }
       ]
     },
     "effect": [
