@@ -22,7 +22,6 @@
 #include "mapgen_functions.h"
 #include "output.h"
 #include "overmap.h"
-#include "overmapbuffer.h"
 #include "rng.h"
 #include "string_formatter.h"
 #include "weighted_list.h"
