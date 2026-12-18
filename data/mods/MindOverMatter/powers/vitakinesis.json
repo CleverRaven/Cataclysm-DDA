@@ -151,6 +151,8 @@
     "effect_str": "effect_vitakin_hurt",
     "shape": "blast",
     "damage_type": "biological",
+    "min_damage": 1,
+    "max_damage": 1,
     "min_dot": { "math": [ "min( ( ( (u_spell_level('vita_hurt_touch') * 0.002) + 0.03) * psionic_power_modifiers()), 0.1)" ] },
     "max_dot": { "math": [ "min( ( ( (u_spell_level('vita_hurt_touch') * 0.002) + 0.03) * psionic_power_modifiers()), 0.1)" ] },
     "min_range": 1,
