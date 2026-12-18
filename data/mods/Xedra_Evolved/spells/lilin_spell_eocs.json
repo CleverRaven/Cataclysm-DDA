@@ -188,7 +188,7 @@
         "if": { "and": [ "u_is_character", { "math": [ "u_effect_intensity('effect_lilin_ruach_drain_side_effects') >= 2" ] } ] },
         "then": [
           {
-            "if": { "math": [ "max( ( (u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 2) + (rand(4) - 5) ), 0 ) >= 1" ] },
+            "if": { "math": [ "max( ( (u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 2) + (rand(4) - 2) ), 0 ) >= 1" ] },
             "then": [
               {
                 "foreach": "ids",
@@ -200,7 +200,7 @@
                     "then": [
                       {
                         "u_deal_damage": "biological",
-                        "amount": { "math": [ "max( ( (u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 4) + (rand(5) - 3) ), 0 )" ] },
+                        "amount": { "math": [ "max( ( (u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 4) + (rand(4) - 2) ), 0 )" ] },
                         "bodypart": { "context_val": "bodypart" }
                       }
                     ]
@@ -225,7 +225,37 @@
                     ]
                   }
                 ],
-                "else": [ { "if": { "and": [ { "not": { "u_has_effect": "sleep" } }, { "math": [ "_melee_drain == 0" ] } ] }, "then": [  ] } ]
+                "else": [
+                  {
+                    "if": { "and": [ { "not": { "u_has_effect": "sleep" } }, { "math": [ "_melee_drain == 0" ] } ] },
+                    "then": [
+                      {
+                        "if": {
+                          "x_in_y_chance": {
+                            "x": {
+                              "math": [
+                                "20 + u_val('perception') + ( (u_effect_intensity('effect_lilin_ruach_drain_side_effects') - 2) * 4) + (u_effect_intensity('effect_lilin_drained_wariness') * 4) - (characters_nearby('radius': 10) * 6)"
+                              ]
+                            },
+                            "y": 100
+                          }
+                        },
+                        "then": [
+                          { "math": [ "u_npc_fear() += 2" ] },
+                          { "math": [ "u_npc_trust() -= 5" ] },
+                          { "math": [ "u_npc_value() -= 5" ] },
+                          { "math": [ "u_npc_anger() += 5" ] },
+                          { "u_location_variable": { "context_val": "target" } },
+                          {
+                            "npc_cast_spell": { "id": "lilin_ruach_drain_damage_spell" },
+                            "loc": { "context_val": "target" }
+                          }
+                        ],
+                        "else": [ { "u_add_efffect": "effect_lilin_drained_wariness", "duration": "1 year" } ]
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           },
