@@ -533,7 +533,8 @@
     "harvest": "zombie_panopticon_warden",
     "hp": 200,
     "speed": 40,
-    "color": "red_black",
+    "move_skills": { "climb": 5 },
+    "color": "black_red",
     "melee_skill": 1,
     "dodge": 1,
     "vision_day": 100,
@@ -570,14 +571,14 @@
         "//": "difficulty in melee represents the body being out of reach and more awkward to hit",
         "effects": [ { "effect": "effect_panopticon_warden_hesitance", "chance": 100, "message": "The %s recoils as several of its eyes burst!", "damage_required": [ 1, 100 ], "duration": [ "20 seconds", "30 seconds" ] } ],
         "coverage": 8,
-        "condition": "and": [ { "u_has_any_effect": [ "effect_panopticon_warden_charge_up", "effect_panopticon_warden_scream" ] }, { "not": { "u_has_any_effect": [ "maimed_leg" ] } } ]
+        "condition": { "and": [ { "u_has_any_effect": [ "effect_panopticon_warden_charge_up", "effect_panopticon_warden_scream" ] }, { "not": { "u_has_any_effect": [ "maimed_leg" ] } } ] }
       },
       {
         "name": "the eyes",
         "armor_mult": { "physical": 0 },
         "effects": [ { "effect": "effect_panopticon_warden_hesitance", "chance": 100, "message": "The %s recoils as several of its eyes burst!", "damage_required": [ 1, 100 ], "duration": [ "20 seconds", "30 seconds" ] } ],
         "coverage": 8,
-        "condition": "and": [ { "u_has_any_effect": [ "effect_panopticon_warden_charge_up", "effect_panopticon_warden_scream" ] }, { "u_has_any_effect": [ "maimed_leg" ] } ]
+        "condition": { "and": [ { "u_has_any_effect": [ "effect_panopticon_warden_charge_up", "effect_panopticon_warden_scream" ] }, { "u_has_any_effect": [ "maimed_leg" ] } ] }
       }
     ],
     "weakpoint_sets": [ ],
@@ -589,7 +590,7 @@
     "death_drops": "zed_skin",
     "burn_into": "mon_zombie_fiend",
     "fungalize_into": "mon_zombie_hulk_dusted",
-    "extend": { { "move_skills": { "climb": 5 } }, "flags": [ "PATH_AVOID_DANGER", "PACIFIST", "QUIET_MOVES", "KEEP_DISTANCE", "INFRARED_VISION", "NOHEAD" ] },
+    "extend": { "flags": [ "PATH_AVOID_DANGER", "PACIFIST", "QUIETMOVES", "KEEP_DISTANCE", "INFRARED_VISION", "NOHEAD" ] },
     "delete": { "flags": [ "STUMBLES", "GRABS", "BASHES" ] }
   },
   {
