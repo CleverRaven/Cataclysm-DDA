@@ -613,6 +613,11 @@ static void damage_targets( const spell &sp, Creature &caster,
                     }
                 }
 
+                npc *guy = creatures.creature_at<npc>( target );
+                if( guy->sees( here, caster ) ) {
+                    guy->make_angry();
+                }
+
                 if( multishot > 1 ) {
                     for( damage_unit &val : atk.proj.impact.damage_units ) {
                         val.amount = roll_remainder( val.amount / multishot );
