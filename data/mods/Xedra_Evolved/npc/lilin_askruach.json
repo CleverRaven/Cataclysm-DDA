@@ -223,7 +223,7 @@
     "type": "talk_topic",
     "id": "XE_LILIN_DRAIN_NPC_CONFRONT_PERSUADE_SUCCESS",
     "dynamic_line": [
-      "*pauses for a moment. \"That sounds ridiculous…but the dead are walking.  Still, don't do it again.  I'm not your snack, understand?",
+      "*pauses for a moment.  \"That sounds ridiculous…but the dead are walking.  Still, don't do it again.  I'm not your snack, understand?",
       "You're what??  Okay, okay…but never again, you get it?  Never.",
       "Fine, whatever, but this does not happen again."
     ],
