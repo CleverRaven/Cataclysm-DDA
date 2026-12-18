@@ -5735,7 +5735,7 @@
     "qualities": [ [ "SCREW", 1 ] ],
     "charged_qualities": [ { "id": "CUT", "level": 2, "speed": 0.3 } ]
   },
-    {
+  {
     "type": "ITEM",
     "subtypes": [ "COMESTIBLE" ],
     "id": "test_garlic",
