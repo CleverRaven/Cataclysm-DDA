@@ -2,6 +2,8 @@
 
 #include <algorithm>
 #include <array>
+#include <memory>
+#include <string>
 
 #include "avatar.h"
 #include "cached_options.h"
@@ -15,6 +17,7 @@
 #include "map.h"
 #include "mapdata.h"
 #include "options.h"
+#include "point.h"
 #include "type_id.h"
 
 static const json_character_flag json_flag_LEVITATION( "LEVITATION" );

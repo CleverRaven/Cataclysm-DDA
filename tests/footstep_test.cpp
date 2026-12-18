@@ -1,3 +1,5 @@
+#include <memory>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -12,6 +14,7 @@
 #include "map_helpers.h"
 #include "options_helpers.h"
 #include "player_helpers.h"
+#include "point.h"
 #include "sounds.h"
 #include "type_id.h"
 #include "units.h"
@@ -102,7 +105,8 @@ TEST_CASE( "footsteps_in_shallow_water", "[movement][sound]" )
     SECTION( "drained puddle" ) {
         item liquid( itype_water, calendar::turn, 10 );
         liquid.set_item_temperature( 20_C );
-        REQUIRE( here.add_item( water, std::move( liquid ) ).made_of( phase_id::LIQUID ) );
+        const item &placed_water = here.add_item( water, std::move( liquid ) );
+        REQUIRE( placed_water.made_of( phase_id::LIQUID ) );
         here.ter_set( water, ter_t_puddle );
         const int full = step( water );
         const int dry = step( land );
