@@ -22,7 +22,7 @@
     "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "battery": 3000 } } ]
   },
   {
-    "id": "battery_v12_rv",
+    "id": "battery_12v_rv",
     "type": "ITEM",
     "subtypes": [ "MAGAZINE" ],
     "category": "veh_parts",
