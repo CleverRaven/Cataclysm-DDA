@@ -120,8 +120,7 @@
     "locations": [ "land", "swamp", "forest" ],
     "city_distance": [ 2, 120 ],
     "city_sizes": [ 1, 12 ],
-    "occurrences": [ 1, 12 ],
-    "priority": 1,
-    "flags": [ "GLOBALLY_UNIQUE", "EXODII", "SAFE_AT_WORLDGEN" ]
+    "occurrences": [ 0, 0 ],
+    "flags": [ "PLANNED_PLACEMENT", "GLOBALLY_UNIQUE", "EXODII", "SAFE_AT_WORLDGEN" ]
   }
 ]
