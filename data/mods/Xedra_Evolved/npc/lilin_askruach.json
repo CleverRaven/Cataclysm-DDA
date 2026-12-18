@@ -243,7 +243,14 @@
     "type": "talk_topic",
     "id": "XE_LILIN_DRAIN_NPC_CONFRONT_MESMERIZED",
     "dynamic_line": "&You mesmerize <npc_name> and they stand in a stupor.",
-    "responses": [ { "text": "Heh.", "opinion": { "trust": -2, "value": -1 }, "topic": "TALK_DONE" } ]
+    "responses": [
+      {
+        "text": "Heh.",
+        "effect": { "npc_add_effect": "effect_lilin_drained_wariness", "duration": "365 days" },
+        "opinion": { "trust": -2, "value": -1 },
+        "topic": "TALK_DONE"
+      }
+    ]
   },
   {
     "type": "effect_on_condition",
