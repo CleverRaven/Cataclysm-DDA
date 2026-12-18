@@ -21,7 +21,6 @@
 #include "flexbuffer_json.h"
 #include "game.h"
 #include "generic_factory.h"
-#include "line.h"
 #include "map_iterator.h"
 #include "map_scale_constants.h"
 #include "mapgen_functions.h"

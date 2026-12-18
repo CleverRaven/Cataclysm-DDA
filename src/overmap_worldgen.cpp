@@ -20,20 +20,20 @@
 #include "overmap.h"
 #include "overmap_worldgen.h"
 #include "overmapbuffer.h"
-#include "regional_settings.h"
 #include "rng.h"
 #include "string_formatter.h"
 #include "translations.h"
 #include "units.h"
 
 #include <algorithm>
-#include <cstddef>
 #include <cstring>
 #include <limits>
 #include <tuple>
 #include <unordered_set>
 #include <utility>
 #include <vector>
+
+struct region_settings;
 
 static const dimension_region_layout_id dimension_region_layout_default( "default" );
 

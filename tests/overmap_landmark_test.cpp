@@ -1,7 +1,9 @@
 #include "cata_catch.h"
 
+#include <functional>
 #include <memory>
 #include <optional>
+#include <random>
 #include <sstream>
 #include <string>
 #include <unordered_map>
