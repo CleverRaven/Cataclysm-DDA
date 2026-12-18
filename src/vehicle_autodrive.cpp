@@ -788,8 +788,19 @@ bool vehicle::autodrive_controller::check_drivable( map &here, const tripoint_bu
     }
 
     // don't drive over junk which could damage our wheels, the player must always manually do that.
-    if( here.has_items( pt ) ) {
-        return false;
+    // Items are allowed on SEALED tiles (this allows driving over crops)
+    // Or if there's only one and it's liquid (no need to mop up after a leaking tank)
+    if( !here.has_flag( ter_furn_flag::TFLAG_SEALED, pt ) ) {
+        map_stack items_here = here.i_at( pt );
+        if( items_here.size() > 1 ) {
+            return false;
+        }
+        for( const item &it : items_here ) {
+            if( !( it.made_of_from_type( phase_id::LIQUID ) || it.made_of_from_type( phase_id::GAS ) ) ||
+                it.is_frozen_liquid() ) {
+                return false;
+            }
+        }
     }
 
     // check for furniture that hinders movement; furniture with 0 move cost
