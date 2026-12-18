@@ -13,7 +13,7 @@
     "id": "landmark_tacoma",
     "overmap_special_id": "ranch_camp",
     "allowed_areas": [ { "min": [ -6, -6 ], "max": [ 0, 0 ] } ],
-    "excluded_areas": [ { "min": [ -4, -4 ], "max": [ 4, 4 ] } ],
+    "excluded_areas": [ { "min": [ -4, -4 ], "max": [ 0, 0 ] } ],
     "exclusive_overmap": true,
     "region_settings": /////,
     "exclusion_zone": { "radius": 30, "flags": [ "FUNGAL", "MI-GO" ], "specials": [ "triffid_grove" ] }
@@ -22,7 +22,7 @@
     "type": "overmap_landmark",
     "id": "landmark_hub_01",
     "overmap_special_id": "hub_01",
-    "allowed_areas": [ { "min": [ 0, -10 ], "max": [ -6, -12 ] } ],
+    "allowed_areas": [ { "min": [ 0, -10 ], "max": [ 6, 12 ] } ],
     "exclusive_overmap": true,
       "region_settings": /////
     "exclusion_zone": { "radius": 30, "flags": [ "FUNGAL", "MI-GO" ], "specials": [ "triffid_grove" ] }
@@ -31,7 +31,7 @@
     "type": "overmap_landmark",
     "id": "landmark_exodii",
     "overmap_special_id": "exodii_base",
-    "allowed_areas": [ { "min": [ 0, 6 ], "max": [ 6, 12 ] } ],
+    "allowed_areas": [ { "min": [ 0, 6 ], "max": [ -6, -12 ] } ],
     "exclusive_overmap": true,
     "exclusion_zone": { "radius": 30, "flags": [ "FUNGAL", "MI-GO" ], "specials": [ "triffid_grove" ] }
   }
