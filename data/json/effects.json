@@ -6033,7 +6033,6 @@
     "rating": "good",
     "max_intensity": 1,
     "int_add_val": 1,
-    "show_in_info": true,
     "flags": [ "CANNOT_MOVE" ]
   },
   {
@@ -6051,6 +6050,8 @@
     "desc": [ "" ],
     "removes_effects": [ "effect_panopticon_warden_charge_up" ],
     "flags": [ "CANNOT_MOVE" ]
+  },
+  {
     "id": "effect_mom_sensed_minds",
     "//": "Used in Mind Over Matter-only dialogue choices, so the same option doesn't keep showing up after you've already done it once",
     "name": [ "" ],
