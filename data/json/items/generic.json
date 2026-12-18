@@ -327,7 +327,7 @@
     "color": "dark_gray",
     "symbol": "/",
     "material": [ "steel" ],
-    "techniques": [ "WRAP" ],
+    "techniques": [ "WRAP", "OFFHAND" ],
     "volume": "1 L",
     "price": "80 USD",
     "qualities": [ [ "ROPE", 2 ] ],
@@ -2944,22 +2944,6 @@
     "//": "Based on my own cash card that I measured with a ruler. Yes I'm professional like that. 8.4cm x 5.3cm x 0.1cm. Really it's slightly less than 5ml but we don't do volume lower than 1ml.",
     "flags": [ "CREDIT_CARD_SHAPED" ],
     "to_hit": { "grip": "bad", "length": "hand", "surface": "any", "balance": "neutral" }
-  },
-  {
-    "id": "cash_card",
-    "type": "ITEM",
-    "subtypes": [ "TOOL" ],
-    "category": "currency",
-    "copy-from": "card_plastic_abstract",
-    "symbol": "$",
-    "color": "yellow",
-    "name": { "str": "cash card" },
-    "ascii_picture": "cashcard",
-    "description": "A yellow plastic card used to electronically store money.  It holds up to 2 million dollars.",
-    "price": "10 USD",
-    "extend": { "flags": [ "NO_UNLOAD", "NO_RELOAD", "TRADER_AVOID" ] },
-    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "money": 200000000 } } ],
-    "tool_ammo": [ "money" ]
   },
   {
     "id": "credit_card",

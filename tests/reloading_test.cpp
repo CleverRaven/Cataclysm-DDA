@@ -59,7 +59,7 @@ static const itype_id itype_jug_plastic( "jug_plastic" );
 static const itype_id itype_m203( "m203" );
 static const itype_id itype_milk( "milk" );
 static const itype_id itype_pebble( "pebble" );
-static const itype_id itype_stanag30( "stanag30" );
+static const itype_id itype_stanag5( "stanag5" );
 static const itype_id itype_sw_610( "sw_610" );
 static const itype_id itype_sw_619( "sw_619" );
 static const itype_id itype_water_clean( "water_clean" );
@@ -103,7 +103,7 @@ TEST_CASE( "reload_magazines", "[reload]" )
 {
     SECTION( "empty magazine" ) {
 
-        item mag( itype_stanag30 );
+        item mag( itype_stanag5 );
 
         SECTION( "with one round" ) {
             item ammo( itype_556 );
@@ -123,7 +123,7 @@ TEST_CASE( "reload_magazines", "[reload]" )
 
     SECTION( "partially empty magazine" ) {
 
-        item mag( itype_stanag30 );
+        item mag( itype_stanag5 );
         mag.put_in( item( itype_556, calendar::turn, 1 ), pocket_type::MAGAZINE );
         REQUIRE( mag.ammo_remaining( ) == 1 );
 
@@ -150,9 +150,9 @@ TEST_CASE( "reload_magazines", "[reload]" )
 
     SECTION( "full magazine" ) {
 
-        item mag( itype_stanag30 );
-        mag.put_in( item( itype_556, calendar::turn, 30 ), pocket_type::MAGAZINE );
-        REQUIRE( mag.ammo_remaining( ) == 30 );
+        item mag( itype_stanag5 );
+        mag.put_in( item( itype_556, calendar::turn, 5 ), pocket_type::MAGAZINE );
+        REQUIRE( mag.ammo_remaining( ) == 5 );
 
         SECTION( "with one round" ) {
             item ammo( itype_556 );
@@ -648,8 +648,8 @@ TEST_CASE( "gunmod_reloading", "[reload] [gun]" )
         }
 
         SECTION( "full magazine for the gun" ) {
-            item mag( itype_stanag30 );
-            mag.put_in( item( itype_556, calendar::turn, 30 ), pocket_type::MAGAZINE );
+            item mag( itype_stanag5 );
+            mag.put_in( item( itype_556, calendar::turn, 5 ), pocket_type::MAGAZINE );
 
             test_reloading( gun, mag );
         }
@@ -664,8 +664,8 @@ TEST_CASE( "gunmod_reloading", "[reload] [gun]" )
     SECTION( "partially empty gun and empty gunmod" ) {
         item gun( itype_debug_modular_m4_carbine );
         item mod( itype_m203 );
-        item mag1( itype_stanag30 );
-        mag1.put_in( item( itype_556, calendar::turn, 10 ), pocket_type::MAGAZINE );
+        item mag1( itype_stanag5 );
+        mag1.put_in( item( itype_556, calendar::turn, 3 ), pocket_type::MAGAZINE );
 
         gun.force_insert_item( mod, pocket_type::MOD );
         gun.put_in( mag1, pocket_type::MAGAZINE_WELL );
@@ -676,8 +676,8 @@ TEST_CASE( "gunmod_reloading", "[reload] [gun]" )
         }
 
         SECTION( "full magazine for the gun" ) {
-            item mag( itype_stanag30 );
-            mag.put_in( item( itype_556, calendar::turn, 30 ), pocket_type::MAGAZINE );
+            item mag( itype_stanag5 );
+            mag.put_in( item( itype_556, calendar::turn, 5 ), pocket_type::MAGAZINE );
 
             test_reloading( gun, mag );
         }
@@ -698,8 +698,8 @@ TEST_CASE( "gunmod_reloading", "[reload] [gun]" )
     SECTION( "partially empty gun and full gunmod" ) {
         item gun( itype_debug_modular_m4_carbine );
         item mod( itype_m203 );
-        item mag1( itype_stanag30 );
-        mag1.put_in( item( itype_556, calendar::turn, 10 ), pocket_type::MAGAZINE );
+        item mag1( itype_stanag5 );
+        mag1.put_in( item( itype_556, calendar::turn, 3 ), pocket_type::MAGAZINE );
         mod.put_in( item( itype_40x46mm_m433, calendar::turn, 1 ), pocket_type::MAGAZINE );
 
         gun.force_insert_item( mod, pocket_type::MOD );
@@ -711,8 +711,8 @@ TEST_CASE( "gunmod_reloading", "[reload] [gun]" )
         }
 
         SECTION( "full magazine for the gun" ) {
-            item mag( itype_stanag30 );
-            mag.put_in( item( itype_556, calendar::turn, 30 ), pocket_type::MAGAZINE );
+            item mag( itype_stanag5 );
+            mag.put_in( item( itype_556, calendar::turn, 5 ), pocket_type::MAGAZINE );
 
             test_reloading( gun, mag );
         }
@@ -733,8 +733,8 @@ TEST_CASE( "gunmod_reloading", "[reload] [gun]" )
     SECTION( "partially empty gun and gunmod with casing" ) {
         item gun( itype_debug_modular_m4_carbine );
         item mod( itype_m203 );
-        item mag1( itype_stanag30 );
-        mag1.put_in( item( itype_556, calendar::turn, 10 ), pocket_type::MAGAZINE );
+        item mag1( itype_stanag5 );
+        mag1.put_in( item( itype_556, calendar::turn, 3 ), pocket_type::MAGAZINE );
         mod.force_insert_item( item( itype_40x46mm_m118_casing ).set_flag( json_flag_CASING ),
                                pocket_type::MAGAZINE );
 
@@ -747,8 +747,8 @@ TEST_CASE( "gunmod_reloading", "[reload] [gun]" )
         }
 
         SECTION( "full magazine for the gun" ) {
-            item mag( itype_stanag30 );
-            mag.put_in( item( itype_556, calendar::turn, 30 ), pocket_type::MAGAZINE );
+            item mag( itype_stanag5 );
+            mag.put_in( item( itype_556, calendar::turn, 5 ), pocket_type::MAGAZINE );
 
             test_reloading( gun, mag );
         }
@@ -769,8 +769,8 @@ TEST_CASE( "gunmod_reloading", "[reload] [gun]" )
     SECTION( "full gun and empty gunmod" ) {
         item gun( itype_debug_modular_m4_carbine );
         item mod( itype_m203 );
-        item mag1( itype_stanag30 );
-        mag1.put_in( item( itype_556, calendar::turn, 30 ), pocket_type::MAGAZINE );
+        item mag1( itype_stanag5 );
+        mag1.put_in( item( itype_556, calendar::turn, 5 ), pocket_type::MAGAZINE );
 
         gun.force_insert_item( mod, pocket_type::MOD );
         gun.put_in( mag1, pocket_type::MAGAZINE_WELL );
@@ -781,8 +781,8 @@ TEST_CASE( "gunmod_reloading", "[reload] [gun]" )
         }
 
         SECTION( "full magazine for the gun" ) {
-            item mag( itype_stanag30 );
-            mag.put_in( item( itype_556, calendar::turn, 30 ), pocket_type::MAGAZINE );
+            item mag( itype_stanag5 );
+            mag.put_in( item( itype_556, calendar::turn, 5 ), pocket_type::MAGAZINE );
 
             test_reloading( gun, mag, false );
         }

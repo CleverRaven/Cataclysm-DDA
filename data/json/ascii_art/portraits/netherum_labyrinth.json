@@ -1,0 +1,117 @@
+[
+  {
+    "type": "ascii_art",
+    "id": "portrait_altaros_terminal",
+    "picture": [
+      "┌──────────────────────────┐",
+      "│    ⠄---------⠄          o│",
+      "│ @ |<color_light_green>▒▒▒▒▒▒▒▒▒▒▒</color>|         O│",
+      "│ @ |<color_light_green>░░░░░░░░░░░</color>|         0│",
+      "│ @ |<color_light_green>▒▒▒▒▒▒▒▒▒▒▒</color>|          │",
+      "│ @ |<color_light_green>░░░░░░░░░░░</color>|          │",
+      "│ @ |<color_light_green>▒▒▒▒▒▒▒▒▒▒▒</color>|          │",
+      "│ @ |<color_light_green>░░░░░░░░░░░</color>|   \"\"\"\"\"\" │",
+      "│    ⠁---------⠁    \"\"\"\"\"\" │",
+      "└──────────────────────────┘"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "portrait_altaros_safehouse_terminal",
+    "picture": [
+      ".──────────────────────.",
+      "│ ⠄---------⠄         o│",
+      "│|<color_green>░░░░░░░░░░░</color>| ⠄-----⠄O│",
+      "│|<color_green>▒▒▒▒▒▒▒▒▒▒▒</color>||<color_green>▒▒▒▒▒░░</color>|│",
+      "│|<color_green>░░░░░░░░░░░</color>||<color_green>░░░░▒▒▒</color>|│",
+      "│|<color_green>▒▒▒▒▒▒▒▒▒▒▒</color>||<color_green>▒▒▒▒░░░</color>|│",
+      "│|<color_green>░░░░░░░░░░░</color>| ⠁-----⠁ │",
+      "│|<color_green>▒▒▒▒▒▒▒▒▒▒▒</color>|  ═════  │",
+      "│ ⠁---------⠁          │",
+      "⠁──────────────────────⠁",
+      "  /::::::::::::::::::\\  ",
+      " /::: .::=====:::::...\\ ",
+      " '\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"' "
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "portrait_altaros",
+    "picture": [
+      "   ⠄--------------------⠄ ",
+      "  |<color_green>░░░░░░░░░░░░░░░░░░░░░░</color>|",
+      "  |<color_light_green>░░░░░░░▓▒▓░░░░░░░░░░░░</color>|",
+      "  |<color_green>░░░░░▓▒░▒░▒▓░░░░░░░░░░</color>|",
+      "  |<color_light_green>░░░▓▒░▒▓█▓▒░▒▓░░░░░░░░</color>|",
+      "  |<color_green>░░░▓▒░▓█ █▓░▒▓░░░░░░░░</color>|",
+      "  |<color_light_green>░░░░░▓▒░▒░▒▓░░░░░░░░░░</color>|",
+      "  |<color_green>░░░░░░░▓▒▓░░░░░░░░░░░░</color>|",
+      "  |<color_light_green>░░░░░░░░░░░░░░░░░░░░░░</color>|",
+      "   ⠁--------------------⠁ "
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "portrait_altaros_disinterested_1",
+    "picture": [
+      "   ⠄--------------------⠄ ",
+      "  |<color_green>░░░░░░░░░░░░░░░░░░░░░░</color>|",
+      "  |<color_light_green>░░░░░░░▓▒▓░░░░░░░░░░░░</color>|",
+      "  |<color_green>░░░░░▓▒░▒░▒▓░░░░░░░░░░</color>|",
+      "  |<color_light_green>░░░▓▒░▒▓█▓▒░▒▓░░░░░░░░</color>|",
+      "  |<color_green>░░░▓▒░▓██▄▓░▒▓░░░░░░░░</color>|",
+      "  |<color_light_green>░░░░░▓▒░▒░▒▓░░░░░░░░░░</color>|",
+      "  |<color_green>░░░░░░░▓▒▓░░░░░░░░░░░░</color>|",
+      "  |<color_light_green>░░░░░░░░░░░░░░░░░░░░░░</color>|",
+      "   ⠁--------------------⠁ "
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "portrait_altaros_disinterested_2",
+    "picture": [
+      "   ⠄--------------------⠄ ",
+      "  |<color_green>░░░░░░░░░░░░░░░░░░░░░░</color>|",
+      "  |<color_light_green>░░░░░░░▓▒▓░░░░░░░░░░░░</color>|",
+      "  |<color_green>░░░░░▓▒░▒░▒▓░░░░░░░░░░</color>|",
+      "  |<color_light_green>░░░▓▒░▒▓█▓▒░▒▓░░░░░░░░</color>|",
+      "  |<color_green>░░░▓▒░▓▄██▓░▒▓░░░░░░░░</color>|",
+      "  |<color_light_green>░░░░░▓▒░▒░▒▓░░░░░░░░░░</color>|",
+      "  |<color_green>░░░░░░░▓▒▓░░░░░░░░░░░░</color>|",
+      "  |<color_light_green>░░░░░░░░░░░░░░░░░░░░░░</color>|",
+      "   ⠁--------------------⠁ "
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "portrait_altaros_interested",
+    "picture": [
+      "   ⠄--------------------⠄ ",
+      "  |<color_green>░░░░░░░░░░░░░░░░░░░░░░</color>|",
+      "  |<color_light_green>░░░░░░░▓▒▓░░░░░░░░░░░░</color>|",
+      "  |<color_green>░░░░░▓▒░▒░▒▓░░░░░░░░░░</color>|",
+      "  |<color_light_green>░░░▓▒░▒▓█▓▒░▒▓░░░░░░░░</color>|",
+      "  |<color_green>░░░▓▒░▓█▄█▓░▒▓░░░░░░░░</color>|",
+      "  |<color_light_green>░░░░░▓▒░▒░▒▓░░░░░░░░░░</color>|",
+      "  |<color_green>░░░░░░░▓▒▓░░░░░░░░░░░░</color>|",
+      "  |<color_light_green>░░░░░░░░░░░░░░░░░░░░░░</color>|",
+      "   ⠁--------------------⠁ "
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "portrait_altaros_emotional",
+    "picture": [
+      "   ⠄--------------------⠄ ",
+      "  |<color_red>░░░░░░░░░░░░░░░░░░░░░░</color>|",
+      "  |<color_light_red>░░░░░░░░░░░░░░░░░░░░░░</color>|",
+      "  |<color_red>░░░░░▓▓▓▓▓▓▓░░░░░░░░░░</color>|",
+      "  |<color_light_red>░░░▓▒░▒▓█▓▒░▒▓░░░░░░░░</color>|",
+      "  |<color_red>░░░▓▒░▓█▄█▓░▒▓░░░░░░░░</color>|",
+      "  |<color_light_red>░░░░░▓▓▓▓▓▓▓░░░░░░░░░░</color>|",
+      "  |<color_red>░░░░░░░░░░░░░░░░░░░░░░</color>|",
+      "  |<color_light_red>░░░░░░░░░░░░░░░░░░░░░░</color>|",
+      "   ⠁--------------------⠁ "
+    ]
+  }
+]

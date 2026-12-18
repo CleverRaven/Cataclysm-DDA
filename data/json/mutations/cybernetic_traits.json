@@ -119,15 +119,7 @@
           { "lose": "leg_l" },
           { "lose": "foot_l" },
           { "lose": "leg_r" },
-          { "lose": "foot_r" },
-          { "lose": "torso" },
-          { "gain": "torso_bionic_basic" },
-          { "lose": "head" },
-          { "gain": "head_bionic_basic" },
-          { "lose": "eyes" },
-          { "gain": "eyes_bionic_basic" },
-          { "lose": "mouth" },
-          { "gain": "mouth_bionic_basic" }
+          { "lose": "foot_r" }
         ]
       }
     ],
@@ -385,17 +377,6 @@
           { "gain": "robofac_hand_bionic_basic_l" }
         ]
       }
-    ],
-    "armor": [
-      {
-        "parts": [ "robofac_arm_bionic_basic_l", "robofac_hand_bionic_basic_l" ],
-        "cut": 5,
-        "bash": 5,
-        "stab": 5,
-        "bullet": 2,
-        "heat": 30,
-        "cold": 30
-      }
     ]
   },
   {
@@ -414,17 +395,6 @@
           { "gain": "robofac_arm_bionic_basic_r" },
           { "gain": "robofac_hand_bionic_basic_r" }
         ]
-      }
-    ],
-    "armor": [
-      {
-        "parts": [ "robofac_arm_bionic_basic_r", "robofac_hand_bionic_basic_r" ],
-        "cut": 5,
-        "bash": 5,
-        "stab": 5,
-        "bullet": 2,
-        "heat": 30,
-        "cold": 30
       }
     ]
   },
@@ -449,22 +419,6 @@
           { "gain": "robofac_arm_bionic_basic_r" },
           { "gain": "robofac_hand_bionic_basic_r" }
         ]
-      }
-    ],
-    "armor": [
-      {
-        "parts": [
-          "robofac_arm_bionic_basic_l",
-          "robofac_hand_bionic_basic_l",
-          "robofac_arm_bionic_basic_r",
-          "robofac_hand_bionic_basic_r"
-        ],
-        "cut": 5,
-        "bash": 5,
-        "stab": 5,
-        "bullet": 2,
-        "heat": 30,
-        "cold": 30
       }
     ],
     "cancels": [
@@ -512,17 +466,6 @@
           { "gain": "robofac_foot_bionic_basic_l" }
         ]
       }
-    ],
-    "armor": [
-      {
-        "parts": [ "robofac_leg_bionic_basic_l", "robofac_foot_bionic_basic_l" ],
-        "cut": 5,
-        "bash": 5,
-        "stab": 5,
-        "bullet": 2,
-        "heat": 30,
-        "cold": 30
-      }
     ]
   },
   {
@@ -541,17 +484,6 @@
           { "gain": "robofac_leg_bionic_basic_r" },
           { "gain": "robofac_foot_bionic_basic_r" }
         ]
-      }
-    ],
-    "armor": [
-      {
-        "parts": [ "robofac_leg_bionic_basic_r", "robofac_foot_bionic_basic_r" ],
-        "cut": 5,
-        "bash": 5,
-        "stab": 5,
-        "bullet": 2,
-        "heat": 30,
-        "cold": 30
       }
     ]
   },
@@ -577,22 +509,6 @@
           { "gain": "robofac_leg_bionic_basic_r" },
           { "gain": "robofac_foot_bionic_basic_r" }
         ]
-      }
-    ],
-    "armor": [
-      {
-        "parts": [
-          "robofac_leg_bionic_basic_l",
-          "robofac_foot_bionic_basic_l",
-          "robofac_leg_bionic_basic_r",
-          "robofac_foot_bionic_basic_r"
-        ],
-        "cut": 5,
-        "bash": 5,
-        "stab": 5,
-        "bullet": 2,
-        "heat": 30,
-        "cold": 30
       }
     ],
     "cancels": [

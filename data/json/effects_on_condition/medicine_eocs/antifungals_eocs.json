@@ -22,33 +22,42 @@
     "condition": {
       "and": [
         { "u_has_effect": "fungus" },
-        { "x_in_y_chance": { "x": 1, "y": { "math": [ "2 * u_effect_intensity('fungus') + 1" ] } } }
+        { "x_in_y_chance": { "x": 2, "y": { "math": [ "2 * u_effect_intensity('fungus') + 1" ] } } }
       ]
     },
     "effect": [
       {
-        "if": { "math": [ "u_effect_intensity('fungus') >= 2" ] },
+        "if": { "math": [ "u_effect_intensity('fungus') >= 3" ] },
         "then": [
           {
-            "u_message": "The fungal infection is calmed, but not removed.  You'll need something intended for this specific infection.",
+            "u_message": "The antifungal pill calms the fungal infection, but can't reduce it.  You'll need something intended to truly kill it; a vision of strange triffids briefly flash across your vision.",
             "type": "mixed"
           },
-          { "u_add_effect": "fungus", "intensity": 2, "duration": "PERMANENT" }
+          { "u_add_effect": "fungus", "intensity": 3, "duration": "PERMANENT" }
         ],
         "else": {
           "if": { "math": [ "u_effect_intensity('fungus') == 1" ] },
-          "then": [ { "u_lose_effect": "fungus" }, { "u_message": "The fungal infection is wiped from your body.", "type": "good" } ],
+          "then": [
+            { "u_lose_effect": "fungus" },
+            {
+              "u_message": "The initial effect of the antifungal pills wipe the fungal infection from your body.",
+              "type": "good"
+            }
+          ],
           "else": {
             "if": { "math": [ "u_effect_intensity('fungus') < 2" ] },
             "then": [
               { "u_add_effect": "fungus", "intensity": { "math": [ "u_effect_intensity('fungus') == 1" ] }, "duration": "PERMANENT" },
-              { "u_message": "The fungal infection is slightly quelled.", "type": "good" }
+              {
+                "u_message": "The fungal infection is slightly quelled by the initial effect of the antifungal pills.",
+                "type": "good"
+              }
             ]
           }
         }
       }
     ],
-    "false_effect": { "u_message": "The antifungal pills didn't work.", "type": "bad" }
+    "false_effect": { "u_message": "The initial effect of the antifungal pills didn't work.", "type": "bad" }
   },
   {
     "type": "effect_on_condition",
@@ -74,7 +83,7 @@
       {
         "if": {
           "and": [
-            { "x_in_y_chance": { "x": 1, "y": { "math": [ "u_effect_intensity('fungus') + 1" ] } } },
+            { "x_in_y_chance": { "x": 2, "y": { "math": [ "u_effect_intensity('fungus') + 1" ] } } },
             { "math": [ "u_effect_intensity('fungus') > 2" ] }
           ]
         },

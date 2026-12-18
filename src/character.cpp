@@ -1704,41 +1704,7 @@ void Character::forced_dismount()
         }
         const int dodge = get_dodge();
         const int damage = std::max( 0, rng( 1, 20 ) - rng( dodge, dodge * 2 ) );
-        bodypart_id hit = bodypart_str_id::NULL_ID();
-        switch( rng( 1, 10 ) ) {
-            case  1:
-                if( one_in( 2 ) ) {
-                    hit = body_part_foot_l;
-                } else {
-                    hit = body_part_foot_r;
-                }
-                break;
-            case  2:
-            case  3:
-            case  4:
-                if( one_in( 2 ) ) {
-                    hit = body_part_leg_l;
-                } else {
-                    hit = body_part_leg_r;
-                }
-                break;
-            case  5:
-            case  6:
-            case  7:
-                if( one_in( 2 ) ) {
-                    hit = body_part_arm_l;
-                } else {
-                    hit = body_part_arm_r;
-                }
-                break;
-            case  8:
-            case  9:
-                hit = body_part_torso;
-                break;
-            case 10:
-                hit = body_part_head;
-                break;
-        }
+        const bodypart_id hit = get_random_body_part();
         if( damage > 0 ) {
             add_msg_if_player( m_bad, _( "You hurt yourself!" ) );
             // FIXME: Hardcoded damage type
@@ -1844,7 +1810,7 @@ void Character::on_try_dodge()
         const float dodge_skill_modifier = ( 20.0f - get_skill_level( skill_dodge ) ) / 20.0f;
         burn_energy_legs( - std::floor( static_cast<float>( base_burn_rate ) * 6.0f *
                                         dodge_skill_modifier ) );
-        set_activity_level( EXTRA_EXERCISE );
+        set_activity_level( COMBAT_EXERCISE );
     }
 }
 
@@ -3229,11 +3195,14 @@ void Character::mut_cbm_encumb( std::map<bodypart_id, encumbrance_data> &vals ) 
         }
     }
 
+    // todo: replace with json if/when bionic `encumbrance` can select body part types instead of specific body parts
     if( has_active_bionic( bio_shock_absorber ) ) {
         for( std::pair<const bodypart_id, encumbrance_data> &val : vals ) {
-            val.second.encumbrance += 3; // Slight encumbrance to all parts except eyes
+            // Slight encumbrance to all parts except eyes
+            if( !val.first->has_type( bp_type::sensor ) ) {
+                val.second.encumbrance += 3;
+            }
         }
-        vals[body_part_eyes].encumbrance -= 3;
     }
 
     apply_mut_encumbrance( vals );
@@ -3481,8 +3450,9 @@ float Character::instantaneous_activity_level() const
 
 int Character::activity_level_index() const
 {
-    // Activity levels are 1, 2, 4, 6, 8, 10
-    // So we can easily cut them in half and round down for an index
+    // Activity levels are 1, 2, 4, 6, 8, 10, 1000
+    // So we can (mostly) easily cut them in half and round down for an index
+    // ...This function is only called for EOCs, maybe we should just return the activity level directly instead of this.
     return std::floor( instantaneous_activity_level() / 2 );
 }
 
@@ -4507,23 +4477,23 @@ void Character::burn_energy_all( int mod )
     }
 }
 
-bool Character::invoke_item( item *used )
+bool Character::invoke_item( item_location &used )
 {
     return invoke_item( used, pos_bub() );
 }
 
-bool Character::invoke_item( item *, const tripoint_bub_ms &, int )
+bool Character::invoke_item( item_location &, const tripoint_bub_ms &, int )
 {
     return false;
 }
 
-bool Character::invoke_item( item *used, const std::string &method )
+bool Character::invoke_item( item_location &used, const std::string &method )
 {
     return invoke_item( used, method, pos_bub() );
 }
 
-bool Character::invoke_item( item *used, const std::string &method, const tripoint_bub_ms &pt,
-                             int pre_obtain_moves )
+bool Character::invoke_item( item_location &used, const std::string &method,
+                             const tripoint_bub_ms &pt, int pre_obtain_moves )
 {
     if( method.empty() ) {
         return invoke_item( used, pt, pre_obtain_moves );
@@ -4573,7 +4543,7 @@ bool Character::invoke_item( item *used, const std::string &method, const tripoi
         return false;
     }
 
-    std::optional<int> charges_used = actually_used->type->invoke( this, *actually_used,
+    std::optional<int> charges_used = actually_used->type->invoke( this, used,
                                       pt, method );
     if( !charges_used.has_value() ) {
         set_moves( pre_obtain_moves );
@@ -4589,7 +4559,7 @@ bool Character::invoke_item( item *used, const std::string &method, const tripoi
     actually_used->activation_consume( charges_used.value(), pt, this );
 
     if( actually_used->has_flag( flag_SINGLE_USE ) || actually_used->is_bionic() ) {
-        i_rem( actually_used );
+        used.remove_item();
         return true;
     }
 
@@ -5122,7 +5092,7 @@ void Character::passive_absorb_hit( const bodypart_id &bp, damage_unit &du ) con
     // Thin skin check goes before subdermal armor plates because SUBdermal
     if( du.amount > 0.0f ) {
         du.amount -= mutation_armor( bp, du );
-        du.amount -= bp->damage_resistance( du );
+        du.amount -= get_part( bp )->get_damage_resistance( du );
     }
     du.amount -= bionic_armor_bonus( bp, du.type ); //Check for passive armor bionics
     du.amount -= mabuff_armor_bonus( du.type );
@@ -5389,6 +5359,12 @@ void Character::assign_activity( const player_activity &act )
     }
 }
 
+bool Character::activity_limits_rendering() const
+{
+    // NOTE WELL! Sleeping is not in itself an activity! So we must check for the effect.
+    return ( activity && activity.render_blocked() ) || has_effect( effect_sleep );
+}
+
 bool Character::has_activity( const activity_id &type ) const
 {
     return activity.id() == type;
@@ -5542,15 +5518,15 @@ std::map<bodypart_id, int> Character::bonus_item_warmth() const
     for( const bodypart_id &bp : get_all_body_parts() ) {
         ret.emplace( bp, 0 );
 
-        if( ( bp == body_part_hand_l || bp == body_part_hand_r ) && can_use_pockets() ) {
+        if( bp ->has_type( bp_type::hand ) && can_use_pockets() ) {
             ret[bp] += pocket_warmth;
         }
 
-        if( bp == body_part_head && can_use_hood() ) {
+        if( bp->has_type( bp_type::head ) && can_use_hood() ) {
             ret[bp] += hood_warmth;
         }
 
-        if( bp == body_part_mouth && can_use_collar() ) {
+        if( bp->has_type( bp_type::mouth ) && can_use_collar() ) {
             ret[bp] += collar_warmth;
         }
     }
@@ -5813,7 +5789,7 @@ std::list<item> Character::use_charges( const itype_id &what, int qty, const int
 
     } else if( what == itype_UPS ) {
         // Fairly sure that nothing comes here. But handle it anyways.
-        debugmsg( _( "This UPS use needs updating.  Create issue on github." ) );
+        debugmsg( "This UPS use needs updating.  Create issue on github." );
         consume_ups( units::from_kilojoule( static_cast<std::int64_t>( qty ) ), radius );
         return res;
     }
@@ -5921,16 +5897,16 @@ void Character::use_fire( const int quantity )
         return;
     }
 
-    const item firestarter = find_firestarter_with_charges( quantity );
-    if( firestarter.is_null() ) {
+    const item_location firestarter = find_firestarter_with_charges( quantity );
+    if( !firestarter.valid() ) {
         return;
     }
-    if( firestarter.type->has_flag( flag_USES_BIONIC_POWER ) ) {
+    if( firestarter->type->has_flag( flag_USES_BIONIC_POWER ) ) {
         mod_power_level( -quantity * 5_kJ );
         return;
     }
-    if( firestarter.ammo_sufficient( this, quantity ) ) {
-        use_charges( firestarter.typeId(), quantity );
+    if( firestarter->ammo_sufficient( this, quantity ) ) {
+        use_charges( firestarter->typeId(), quantity );
         return;
     }
 }
@@ -8135,15 +8111,7 @@ void Character::knock_back_to( const tripoint_bub_ms &to )
 
 void Character::use_wielded()
 {
-    use( -1 );
-}
-
-void Character::use( int inventory_position )
-{
-    item &used = i_at( inventory_position );
-    item_location loc = item_location( *this, &used );
-
-    use( loc );
+    use( get_wielded_item() );
 }
 
 void Character::use( item_location loc, int pre_obtain_moves, std::string const &method )
@@ -8174,10 +8142,10 @@ void Character::use( item_location loc, int pre_obtain_moves, std::string const 
             set_moves( pre_obtain_moves );
             return;
         }
-        invoke_item( &used, method, loc.pos_bub( here ), pre_obtain_moves );
+        invoke_item( loc, method, loc.pos_bub( here ), pre_obtain_moves );
 
     } else if( used.type->can_use( "PETFOOD" ) ) { // NOLINT(bugprone-branch-clone)
-        invoke_item( &used, method, loc.pos_bub( here ), pre_obtain_moves );
+        invoke_item( loc, method, loc.pos_bub( here ), pre_obtain_moves );
 
     } else if( !used.is_craft() && ( used.is_medication() || ( !used.type->has_use() &&
                                      used.is_food() ) ) ) {
@@ -8210,7 +8178,7 @@ void Character::use( item_location loc, int pre_obtain_moves, std::string const 
             }
         }
     } else if( used.type->has_use() ) {
-        invoke_item( &used, method, loc.pos_bub( here ), pre_obtain_moves );
+        invoke_item( loc, method, loc.pos_bub( here ), pre_obtain_moves );
     } else if( used.has_flag( flag_SPLINT ) ) {
         ret_val<void> need_splint = can_wear( *loc );
         if( need_splint.success() ) {
@@ -8220,7 +8188,7 @@ void Character::use( item_location loc, int pre_obtain_moves, std::string const 
             add_msg( m_info, need_splint.str() );
         }
     } else if( used.is_relic() ) {
-        invoke_item( &used, method, loc.pos_bub( here ), pre_obtain_moves );
+        invoke_item( loc, method, loc.pos_bub( here ), pre_obtain_moves );
     } else {
         if( !is_armed() ) {
             add_msg( m_info, _( "You are not wielding anything you could use." ) );
@@ -8532,4 +8500,97 @@ bool character_martial_arts::pick_style( const Character &you ) // Style selecti
     }
 
     return true;
+}
+
+namespace
+{
+struct wound_target {
+    bodypart *part = nullptr;
+    size_t index = 0;
+    bool bleeding = false;
+    wound_severity severity = wound_severity::MINOR;
+    float hp_damage = 0.f;
+};
+
+bool compare_wound_priority( const wound_target &a, const wound_target &b )
+{
+    if( a.bleeding != b.bleeding ) {
+        return a.bleeding;
+    }
+    if( a.severity != b.severity ) {
+        return a.severity > b.severity;
+    }
+    return a.hp_damage > b.hp_damage;
+}
+
+bool compare_wound_index_desc( const wound_target &a, const wound_target &b )
+{
+    return a.index > b.index;
+}
+} // namespace
+
+float Character::mod_wounds( const float dt_seconds, const wound_timer_filter &filter,
+                             const int max_targets, const std::optional<std::vector<bodypart_id>> &bp )
+{
+    if( dt_seconds == 0.f || ( bp.has_value() && bp->empty() ) ) {
+        return 0.f;
+    }
+    auto matches_bp = [&]( const bodypart_id & part_id ) {
+        if( bp.has_value() &&
+            std::find( bp->begin(), bp->end(), part_id ) == bp->end() ) {
+            return false;
+        }
+        return filter.matches_bodypart( part_id );
+    };
+
+    if( max_targets <= 0 ) {
+        float total_used = 0.f;
+        for( const bodypart_id &part_id : get_all_body_parts() ) {
+            if( !matches_bp( part_id ) ) {
+                continue;
+            }
+            total_used += get_part( part_id )->advance_wounds( *this, dt_seconds, filter );
+        }
+        return total_used;
+    }
+
+    std::vector<wound_target> candidates;
+    for( const bodypart_id &part_id : get_all_body_parts() ) {
+        if( !matches_bp( part_id ) ) {
+            continue;
+        }
+        bodypart *part = get_part( part_id );
+        const std::vector<wound> &wounds = part->get_wounds();
+        for( size_t i = 0; i < wounds.size(); ++i ) {
+            if( wounds[i].matches_filter( filter ) ) {
+                candidates.push_back( {
+                    part,
+                    i,
+                    wounds[i].type->is_bleeding_wound(),
+                    wounds[i].type->severity,
+                    wounds[i].get_hp_damage()
+                } );
+            }
+        }
+    }
+
+    if( candidates.empty() ) {
+        return 0.f;
+    }
+
+    const size_t target_count = std::min( static_cast<size_t>( max_targets ), candidates.size() );
+    if( target_count < candidates.size() ) {
+        std::partial_sort( candidates.begin(), candidates.begin() + target_count,
+                           candidates.end(), compare_wound_priority );
+        candidates.resize( target_count );
+    }
+
+    // higher indices first so erasing a finished wound never shifts lower indices on the same limb
+    std::sort( candidates.begin(), candidates.end(), compare_wound_index_desc );
+
+    float total_used = 0.f;
+    for( const wound_target &target : candidates ) {
+        total_used += target.part->advance_wounds( *this, dt_seconds, filter, target.index );
+    }
+    return total_used;
 }

@@ -1,8 +1,8 @@
 [
   {
     "type": "mapgen",
-    "om_terrain": [
-      "lake_bed",
+    "om_terrain": "lake_bed",
+    "copy_to_om_terrain": [
       "lake_shore",
       "river_center",
       "river_nw",

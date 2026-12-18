@@ -577,6 +577,7 @@ class item
                                bool debug ) const;
         void qualities_info( std::vector<iteminfo> &info, const iteminfo_query *parts, int batch,
                              bool debug ) const;
+        void use_methods_info( std::vector<iteminfo> &info, const iteminfo_query *parts, int, bool ) const;
         void bionic_info( std::vector<iteminfo> &info, const iteminfo_query *parts, int batch,
                           bool debug ) const;
         void melee_combat_info( std::vector<iteminfo> &info, const iteminfo_query *parts, int batch,
@@ -1484,7 +1485,9 @@ class item
         */
         bool activation_success() const;
 
-        /** Modifiy melee weapon damage to account for item's damage. */
+        /** Multiplier for attack speed from item's faults. Always 1.0 if faults aren't present. */
+        double attack_time_modifier_from_faults() const;
+        /** Modifiy melee weapon damage to account for item's damage, faults. */
         float damage_adjusted_melee_weapon_damage( float value, const damage_type_id &dt ) const;
         /** Modifiy gun damage to account for item's damage. */
         float damage_adjusted_gun_damage( float value ) const;
@@ -1985,7 +1988,7 @@ class item
          *          If c is the player, liquids will be handled, otherwise they will be spilled.
          * @return If the item is now empty.
          */
-        bool spill_contents( Character &c );
+        bool spill_contents( Character &c, const item_location &parent_container = item_location::nowhere );
         /**
          * Unloads the item's contents.
          * @param pos Position to dump the contents on.
@@ -1993,7 +1996,8 @@ class item
          */
         bool spill_contents( const tripoint_bub_ms &pos );
         bool spill_contents( map *here, const tripoint_bub_ms &pos );
-        bool spill_open_pockets( Character &guy, const item *avoid = nullptr );
+        bool spill_open_pockets( Character &guy,
+                                 const item_location &parent_container = item_location::nowhere );
         /** Spill items that don't fit in the container. */
         void overflow( map &here, const tripoint_bub_ms &pos,
                        const item_location &loc = item_location::nowhere );
@@ -2273,6 +2277,10 @@ class item
          */
         bool covers( const bodypart_id &bp, bool check_ablative_armor = true ) const;
         /**
+         * Returns true if all bodyparts of this type are covered
+         */
+        bool covers( const Character &p, const bp_type &bp_type, bool check_ablative_armor = true ) const;
+        /**
          * Whether this item (when worn) covers the given sub body part.
          */
         bool covers( const sub_bodypart_id &bp, bool check_ablative_armor = true ) const;
@@ -2374,6 +2382,11 @@ class item
          * is a relative value that affects the items resistance against bash / cutting / bullet damage.
          */
         float get_thickness( const sub_bodypart_id &bp ) const;
+
+        /**
+        * Used by items that do not have actual coverage, but has to cover some location still (like tourniquets)
+        */
+        std::optional<bodypart_str_id> get_pseudo_cover_location() const;
         /**
          * Returns clothing layer for item.
          */
@@ -2707,7 +2720,8 @@ class item
          * in the container if the player cancels spilling. Removing liquid from
          * a magazine requires unload logic.
          */
-        void handle_liquid_or_spill( Character &guy, const item *avoid = nullptr );
+        void handle_liquid_or_spill( Character &guy,
+                                     const item_location &parent_container = item_location::nowhere );
 
         /**
          * Check if sufficient ammo is loaded for given number of uses
@@ -3096,6 +3110,8 @@ class item
          */
         const item *get_usable_item( const std::string &use_name ) const;
         item *get_usable_item( const std::string &use_name );
+        item_location get_usable_item_loc( const item_location &loc, const std::string &use_name ) const;
+
 
         /**
          * Returns name of deceased being if it had any or empty string if not

@@ -126,6 +126,11 @@ Smooth lighting
 CBM slots enabled in main game; bionic limbs can hold more CBMs
 Followers and guards meet their needs without leaving you or their post
 New wound system, cut, bash, and stab wounds
+Add zone 'Work: Dissect Corpses'
+Implement partial dodge, make it possible to shield vital bodyparts, and make those bodyparts more fragile
+Some vanilla monsters can block
+ASCII dialogue portraits
+Android: store saves and mods in Android/media
 
 
 ## Content:
@@ -227,6 +232,12 @@ Add "serum ferals" to serum labs
 A moving, trans-dimensional event - the Scarlet Storm
 Add a second blob singularity: the Reclaimer
 Bionic wounds and ways to repair them
+Labyrinth expansion: sprawling buildings, raised walkways, and transitions to-and-fro
+Sci-fi horrors from imagined wars.
+Add Marloss evangelists.
+Marloss Evangelists
+Labyrinth monsters: Fleshborg edition
+Physical & environmental bionic wounds
 
 
 ## Interface:
@@ -289,6 +300,9 @@ Android: portrait mode, scale-from-text-size, new joystick and faster upgrades
 Scenarios are now divided into separate difficulty categories
 Display NPCs' current activity when looking at them
 Body Status Menu
+Rewrite wound text to be colorful and immersive
+Redirect to wound menu when trying to treat a bleeding wound by applying a bandage
+Faction reputation text corresponds to In-game effects
 
 
 ## Mods:
@@ -397,6 +411,7 @@ Aftershock: Remove multiverse references in high tech scrap.
 New Crafting System for Isolation Protocol
 Aftershock: Give UICA a military Aerodyne (potentially very stealable?)
 Aftershock: Pirate faction & Integrate them with  Smuggler scenario
+[Xedra Evolved] Rework elemental fae passive spell XP gain
 
 ## Balance:
 Fitness bands and smart watches are more common, while pocket watches and game watches are rarer.
@@ -465,6 +480,10 @@ Scarlet Storm is less punishing with acute exposure, more punishing with chronic
 More efficient sugar and rum from sugar beets
 Forest floors are now littered with stuff you would expect to find, in large quantities: Sticks, leaves, twigs, and rocks.
 make zombies able to move through guardrails
+Wounds stage down when healing
+Bruises stage down when healing
+Add actual weariness to life-or-death combat
+Bypassing faction security is shoot on sight
 
 ## Bugfixes:
 Fix forced traits being applied to NPCs
@@ -676,6 +695,11 @@ Factions that are mad at you won't talk to you.
 NPCs keep tasks through naps, leave other factions' stuff alone, light fires only in hearths, stop stale fights
 NPCs don't freeze when something comes up on the way to their job
 NPCs fetch construction components from containers and spread over construction sites
+Fix dragged furniture deleting every second item
+Wounds with only progress timer doesn't get updated
+Allow mutations to destroy all conflicting bionics
+Stop non mycus from auto eating mycus comestibles
+Monsters no longer discount terrain movement penalties when stumbling
 
 ## Performance:
 can_contain: calculate pocket volume once (huge speed up in special cases)
@@ -701,6 +725,10 @@ Speed up the crafting menu near large piles of items
 Smooth filtered lighting draws about as fast as smooth
 Speed up the repair and construction menus near large item piles
 Slightly reduce RAM usage of item class
+Lightweight game metrics report.
+Faster sleep by not drawing frames during sleep
+Fix the mess causing most of the lag in the crafting menu
+Improve performance for some vehicle related functions
 
 
 ## Infrastructure:
@@ -848,6 +876,9 @@ Fix GCC 9 tiles build error in cataimgui::draw_texture
 Android apk with sounds
 MSVC C used to build third-party libs
 Fix `Parameter format not correct - -Command` error
+More support for C++20
+Fixed a macro collision on CMake Windows builds
+Compile data/shaders during the Android Gradle build
 
 
 ## I18N and A11Y:

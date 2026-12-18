@@ -13,7 +13,7 @@
     "forest_composition": "no_forests",
     "map_extras": "no_map_extras",
     "terrain_furniture": "default",
-    "weather": "default",
+    "weather": "nl_weather",
     "npc_spawntime": 0,
     "place_roads": false,
     "place_specials": true,

@@ -2614,7 +2614,8 @@
     "apply_message": "",
     "remove_message": "",
     "rating": "good",
-    "max_duration": "7 days"
+    "max_duration": "7 days",
+    "enchantments": [ { "values": [ { "value": "REGEN_WOUND", "multiply": -0.99 } ] } ]
   },
   {
     "type": "effect_type",

@@ -555,7 +555,7 @@ bool monster::mating_angry() const
     return mating_angry;
 }
 
-void monster::plan()
+void monster::plan( bool check_moving_vehicles )
 {
     monster_plan mon_plan( *this );
 
@@ -725,13 +725,13 @@ void monster::plan()
         } );
     }
 
-    if( !mon_plan.target ) {
+    //check dangerous field here to skip needless scan of get_moving_vehicle for smart monsters.
+    if( !mon_plan.target && check_moving_vehicles &&
+        !get_pathfinding_settings().avoid_dangerous_fields ) {
         // No other valid targets found, maybe there's a vehicle!
         std::set<tripoint_bub_ms> target_vehicles =
             here.get_moving_vehicle_targets( *this, MAX_VIEW_DISTANCE );
-        const bool will_throw_self_at_vehicle =
-            !get_pathfinding_settings().avoid_dangerous_fields;
-        if( !target_vehicles.empty() && will_throw_self_at_vehicle ) {
+        if( !target_vehicles.empty() ) {
             tripoint_bub_ms target_pt = random_entry( target_vehicles );
             Character *driver = here.veh_at( target_pt )->vehicle().get_driver( here );
             // NOTE: no hostility check here, we already filtered for that when
@@ -2265,9 +2265,14 @@ bool monster::move_to( const tripoint_bub_ms &p, bool force,
     // the player is consistent even if the monster stumbles, and the same
     // regardless of the distance measurement mode. Note: Keep this as float here
     // or else it will cancel valid moves
-    const float cost =
-        stagger_adjustment *
+    const float raw_cost =
         static_cast<float>( calc_movecost( here, pos, destination, force ) );
+    float cost = raw_cost * stagger_adjustment;
+    // Stagger discounting should only scale the 100-move base step, not terrain/obstacle
+    // penalties, while diagonal scaling (> 1.0f) still applies to the full cost.
+    if( stagger_adjustment < 1.0f && raw_cost > 100.0f ) {
+        cost = stagger_adjustment * 100.0f + ( raw_cost - 100.0f );
+    }
     if( cost > 0.0f ) {
         mod_moves( -static_cast<int>( std::ceil( cost ) ) );
     } else {

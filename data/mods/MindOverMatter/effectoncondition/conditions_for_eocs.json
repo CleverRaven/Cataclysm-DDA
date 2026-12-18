@@ -195,6 +195,195 @@
   },
   {
     "type": "effect_on_condition",
+    "id": "EOC_CONDITION_BIOKINETIC_NETHER_ATTUNEMENT_BACKLASH",
+    "condition": {
+      "or": [
+        { "compare_string": [ "BIOKINETIC", { "context_val": "school" } ] },
+        {
+          "and": [
+            { "compare_string": [ "PSYCHIC_KNACK", { "context_val": "school" } ] },
+            {
+              "or": [
+                { "compare_string": [ "biokin_flexibility_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "biokin_adrenaline_knack", { "context_val": "spell" } ] }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "effect": [  ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_CONDITION_CLAIRSENTIENT_NETHER_ATTUNEMENT_BACKLASH",
+    "condition": {
+      "or": [
+        { "compare_string": [ "CLAIRSENTIENT", { "context_val": "school" } ] },
+        {
+          "and": [
+            { "compare_string": [ "PSYCHIC_KNACK", { "context_val": "school" } ] },
+            {
+              "or": [
+                { "compare_string": [ "clair_better_senses_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "clair_danger_sense_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "clair_examine_item_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "clair_astral_projection_knack", { "context_val": "spell" } ] }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "effect": [  ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_CONDITION_ELECTROKINETIC_NETHER_ATTUNEMENT_BACKLASH",
+    "condition": {
+      "or": [
+        { "compare_string": [ "ELECTROKINETIC", { "context_val": "school" } ] },
+        {
+          "and": [
+            { "compare_string": [ "PSYCHIC_KNACK", { "context_val": "school" } ] },
+            {
+              "or": [
+                { "compare_string": [ "electrokinetic_see_electric_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "electrokinetic_pain_immune_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "electrokinetic_hacking_interface_knack", { "context_val": "spell" } ] }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "effect": [  ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_CONDITION_PHOTOKINETIC_NETHER_ATTUNEMENT_BACKLASH",
+    "condition": {
+      "or": [
+        { "compare_string": [ "PHOTOKINETIC", { "context_val": "school" } ] },
+        {
+          "and": [
+            { "compare_string": [ "PSYCHIC_KNACK", { "context_val": "school" } ] },
+            {
+              "or": [
+                { "compare_string": [ "photokinetic_camouflage_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "photokinetic_hide_ugly_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "photokinetic_radio_knack", { "context_val": "spell" } ] }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "effect": [  ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_CONDITION_PYROKINETIC_NETHER_ATTUNEMENT_BACKLASH",
+    "condition": {
+      "or": [
+        { "compare_string": [ "PYROKINETIC", { "context_val": "school" } ] },
+        {
+          "and": [
+            { "compare_string": [ "PSYCHIC_KNACK", { "context_val": "school" } ] },
+            {
+              "or": [
+                { "compare_string": [ "pyrokinetic_flash_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "pyrokinetic_intensify_flames_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "pyrokinetic_eruption_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "pyrokinetic_call_flames_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "pyrokinetic_cloak_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "pyrokinetic_flamethrower_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "pyrokinetic_aura_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "pyrokinetic_blast_knack", { "context_val": "spell" } ] }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "effect": [  ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_CONDITION_TELEKINETIC_NETHER_ATTUNEMENT_BACKLASH",
+    "condition": {
+      "or": [
+        { "compare_string": [ "TELEKINETIC", { "context_val": "school" } ] },
+        {
+          "and": [
+            { "compare_string": [ "PSYCHIC_KNACK", { "context_val": "school" } ] },
+            {
+              "or": [
+                { "compare_string": [ "telekinetic_pull_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "telekinetic_push_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "telekinetic_slam_down_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "telekinetic_wave_knack", { "context_val": "spell" } ] }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "effect": [  ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_CONDITION_TELEPATH_NETHER_ATTUNEMENT_BACKLASH",
+    "condition": {
+      "or": [
+        { "compare_string": [ "TELEPATH", { "context_val": "school" } ] },
+        {
+          "and": [
+            { "compare_string": [ "PSYCHIC_KNACK", { "context_val": "school" } ] },
+            {
+              "or": [
+                { "compare_string": [ "telepathic_shield_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "telepathic_mind_sense_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "telepathic_morale_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "telepathic_mesmerize_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "telepathic_blast_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "telepathic_animal_mind_control_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "telepathic_invisibility_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "telepathic_blast_radius_knack", { "context_val": "spell" } ] }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "effect": [  ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_CONDITION_VITAKINETIC_NETHER_ATTUNEMENT_BACKLASH",
+    "condition": {
+      "or": [
+        { "compare_string": [ "VITAKINETIC", { "context_val": "school" } ] },
+        {
+          "and": [
+            { "compare_string": [ "PSYCHIC_KNACK", { "context_val": "school" } ] },
+            {
+              "or": [
+                { "compare_string": [ "vita_health_power_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "vita_concentrated_healing_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "vita_remove_poison_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "vita_cure_disease_knack", { "context_val": "spell" } ] },
+                { "compare_string": [ "vita_banish_illness_knack", { "context_val": "spell" } ] }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "effect": [  ]
+  },
+  {
+    "type": "effect_on_condition",
     "id": "EOC_CONDITION_AWAKENING_X_IN_Y_CHANCE",
     "condition": { "x_in_y_chance": { "x": { "math": [ "u_awakening_reducer" ] }, "y": 100 } },
     "effect": [  ]

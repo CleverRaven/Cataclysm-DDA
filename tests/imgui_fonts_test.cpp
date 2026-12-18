@@ -135,6 +135,7 @@ TEST_CASE( "imgui_font_reload_crosses_a_frame", "[imgui_fonts]" )
         ImGui::DestroyContext( ctx );
     } );
     ImGuiIO &io = ImGui::GetIO();
+    io.IniFilename = nullptr;
     // as the SDL renderer backend does: the atlas may change between frames
     io.BackendFlags |= ImGuiBackendFlags_RendererHasTextures;
     io.DisplaySize = ImVec2( 1080.0f, 1920.0f );

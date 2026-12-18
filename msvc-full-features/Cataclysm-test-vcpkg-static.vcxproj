@@ -199,4 +199,20 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
+  <PropertyGroup>
+    <TestPo>..\data\mods\TEST_DATA\lang\po\ru.po</TestPo>
+    <TestMo>..\data\mods\TEST_DATA\lang\mo\ru\LC_MESSAGES\TEST_DATA.mo</TestMo>
+  </PropertyGroup>
+  <Target Name="CompileTestTranslations" AfterTargets="Build" Inputs="$(TestPo)" Outputs="$(TestMo)">
+    <Exec Command="where msgfmt" IgnoreExitCode="true" StandardOutputImportance="low" StandardErrorImportance="low">
+      <Output TaskParameter="ExitCode" PropertyName="MsgfmtLookupExitCode" />
+    </Exec>
+    <PropertyGroup>
+      <Msgfmt Condition="'$(MsgfmtLookupExitCode)' == '0'">msgfmt</Msgfmt>
+      <Msgfmt Condition="'$(Msgfmt)' == '' And Exists('$(ProgramW6432)\Git\usr\bin\msgfmt.exe')">$(ProgramW6432)\Git\usr\bin\msgfmt.exe</Msgfmt>
+    </PropertyGroup>
+    <Warning Condition="'$(Msgfmt)' == ''" Text="msgfmt not found, $(TestMo) was not built and translation tests will fail. Install Git for Windows or add gettext to PATH." />
+    <MakeDir Condition="'$(Msgfmt)' != ''" Directories="$([System.IO.Path]::GetDirectoryName('$(TestMo)'))" />
+    <Exec Condition="'$(Msgfmt)' != ''" Command="&quot;$(Msgfmt)&quot; -f -o &quot;$(TestMo)&quot; &quot;$(TestPo)&quot;" />
+  </Target>
 </Project>

@@ -3363,6 +3363,12 @@ bool game::has_blink_curses()
 
 void game::draw( ui_adaptor &ui )
 {
+    if( u.activity_limits_rendering() ) {
+        // We still want to draw the sidebar, so the player can see the time of day and be sure the game hasn't gotten stuck.
+        // There is no measurable performance impact for drawing it, so it's free!
+        draw_panels( true );
+        return;
+    }
     map &here = get_map();
 
     if( test_mode ) {
@@ -4123,7 +4129,7 @@ void game::knockback( std::vector<tripoint_bub_ms> &traj, int stun, int dam_mult
 
     creature_tracker &creatures = get_creature_tracker();
     if( !creatures.creature_at( tp ) ) {
-        debugmsg( _( "Nothing at (%d,%d,%d) to knockback!" ), tp.x(), tp.y(), tp.z() );
+        debugmsg( "Nothing at (%d,%d,%d) to knockback!", tp.x(), tp.y(), tp.z() );
         return;
     }
     std::size_t force_remaining = traj.size();
@@ -4365,24 +4371,27 @@ void game::use_computer( const tripoint_bub_ms &p )
         return;
     }
 
-    computer *used = here.computer_at( p );
+    if( examine_ter_furn_faction_anger_check( p ) ) {
+        computer *used = here.computer_at( p );
 
-    if( used == nullptr ) {
-        if( here.has_flag( ter_furn_flag::TFLAG_CONSOLE, p ) ) { //Console without map data
-            add_msg( m_bad, _( "The console doesn't display anything coherent." ) );
-        } else {
-            dbg( D_ERROR ) << "game:use_computer: Tried to use computer at (" <<
-                           p.x() << ", " << p.y() << ", " << p.z() << ") - none there";
-            debugmsg( "Tried to use computer at (%d, %d, %d) - none there", p.x(), p.y(), p.z() );
+        if( used == nullptr ) {
+            if( here.has_flag( ter_furn_flag::TFLAG_CONSOLE, p ) ) { //Console without map data
+                add_msg( m_bad, _( "The console doesn't display anything coherent." ) );
+            } else {
+                dbg( D_ERROR ) << "game:use_computer: Tried to use computer at (" <<
+                               p.x() << ", " << p.y() << ", " << p.z() << ") - none there";
+                debugmsg( "Tried to use computer at (%d, %d, %d) - none there", p.x(), p.y(), p.z() );
+            }
+            return;
         }
-        return;
-    }
-    if( used->eocs.empty() ) {
-        computer_session( *used ).use();
-    } else {
-        dialogue d( get_talker_for( get_avatar() ), get_talker_for( used ) );
-        for( const effect_on_condition_id &eoc : used->eocs ) {
-            eoc->activate( d );
+
+        if( used->eocs.empty() ) {
+            computer_session( *used ).use();
+        } else {
+            dialogue d( get_talker_for( get_avatar() ), get_talker_for( used ) );
+            for( const effect_on_condition_id &eoc : used->eocs ) {
+                eoc->activate( d );
+            }
         }
     }
 }
@@ -5422,7 +5431,7 @@ bool game::npc_menu( npc &who )
                 u.i_rem( &used );
             }
         } else {
-            bool did_use = u.invoke_item( &used, heal_string, who.pos_bub() );
+            bool did_use = u.invoke_item( loc, heal_string, who.pos_bub() );
             if( did_use ) {
                 // Note: exiting a body part selection menu counts as use here
                 u.mod_moves( -300 );
@@ -5632,18 +5641,10 @@ void game::examine( const tripoint_bub_ms &examp, bool with_pickup )
 
     if( here.has_furn( examp ) ) {
         if( !u.cant_do_mounted() ) {
-            if( !here.has_flag( "FREE_TO_EXAMINE", examp ) &&
-                !warn_player_maybe_anger_local_faction( false, true ) ) {
-                return; // player declined to mess with faction's stuff
-            }
             xfurn_t.examine( u, examp );
         }
     } else {
         if( xter_t.can_examine( examp ) && !u.is_mounted() ) {
-            if( !here.has_flag( "FREE_TO_EXAMINE", examp ) &&
-                !warn_player_maybe_anger_local_faction( false, true ) ) {
-                return; // player declined to mess with faction's stuff
-            }
             xter_t.examine( u, examp );
         }
     }
@@ -5697,6 +5698,20 @@ void game::examine( const tripoint_bub_ms &examp, bool with_pickup )
             }
         }
     }
+}
+
+bool game::examine_ter_furn_faction_anger_check( const tripoint_bub_ms &examp,
+        std::optional<bool> alarming_action, std::optional<bool> public_goods )
+{
+    map &here = get_map();
+    bool is_alarming_action = alarming_action.value_or( here.has_flag( "FACTION_SECURITY", examp ) );
+    // this could be a default false parameter instead but I went with optional so this logic could be expanded in the future
+    bool is_public_goods = public_goods.value_or( false );
+    if( !here.has_flag( "FREE_TO_EXAMINE", examp ) &&
+        !warn_player_maybe_anger_local_faction( is_alarming_action, is_public_goods ) ) {
+        return false;
+    }
+    return true;
 }
 
 bool game::warn_player_maybe_anger_local_faction( bool really_bad_offense,
@@ -6798,12 +6813,10 @@ void game::butcher( const std::optional<tripoint_bub_ms> &p )
     };
 
     std::vector< item * > salvage_tools = u.items_with( salvage_filter );
-    int salvage_tool_index = INT_MIN;
-    item *salvage_tool = nullptr;
+    item_location salvage_tool = item_location::nowhere;
     const salvage_actor *salvage_iuse = nullptr;
     if( !salvage_tools.empty() ) {
-        salvage_tool = salvage_tools.front();
-        salvage_tool_index = u.get_item_position( salvage_tool );
+        salvage_tool = item_location( u, salvage_tools.front() );
         item *usable = salvage_tool->get_usable_item( salvage_string );
         salvage_iuse = dynamic_cast<const salvage_actor *>(
                            usable->get_use( salvage_string )->get_actor_ptr() );
@@ -6822,7 +6835,7 @@ void game::butcher( const std::optional<tripoint_bub_ms> &p )
         if( it->is_corpse() ) {
             corpses.push_back( it );
         } else {
-            if( ( salvage_tool_index != INT_MIN ) && salvage_iuse->valid_to_cut_up( nullptr, *it ) ) {
+            if( salvage_tool.valid() && salvage_iuse->valid_to_cut_up( nullptr, *it ) ) {
                 salvageables.push_back( it );
             }
             if( u.can_disassemble( *it, crafting_inv ).success() ) {
@@ -6987,7 +7000,7 @@ void game::butcher( const std::optional<tripoint_bub_ms> &p )
         case BUTCHER_OTHER:
             switch( indexer_index ) {
                 case MULTISALVAGE:
-                    u.assign_activity( longsalvage_activity_actor( salvage_tool_index ) );
+                    u.assign_activity( longsalvage_activity_actor( salvage_tool ) );
                     break;
                 case MULTIBUTCHER: {
                     const std::optional<butcher_type> bt = butcher_submenu( corpses );
@@ -7570,15 +7583,16 @@ std::vector<std::string> game::get_dangerous_tile( const tripoint_bub_ms &dest_l
         }
     }
 
-    static const std::set< bodypart_str_id > sharp_bps = {
-        body_part_eyes, body_part_mouth, body_part_head,
-        body_part_leg_l, body_part_leg_r, body_part_foot_l,
-        body_part_foot_r, body_part_arm_l, body_part_arm_r,
-        body_part_hand_l, body_part_hand_r, body_part_torso
+    std::vector<bodypart_id> u_all_bps = u.get_all_body_parts();
+    const auto sharp_bp_check = [this]( const bodypart_id & bp ) {
+        return u.immune_to( bp, { damage_cut, 10 } );
     };
 
-    const auto sharp_bp_check = [this]( bodypart_id bp ) {
-        return u.immune_to( bp, { damage_cut, 10 } );
+    std::vector<bodypart_id> legs_and_feets = u.get_all_body_parts_of_type( bp_type::leg );
+    const std::vector<bodypart_id> feets = u.get_all_body_parts_of_type( bp_type::foot );
+    legs_and_feets.insert( legs_and_feets.end(), feets.begin(), feets.end() );
+    const auto bash_legs_check = [this]( const bodypart_id & bp ) {
+        return u.get_armor_type( damage_bash, bp ) >= 5;
     };
 
     // For future reference... It turns out that 78 is exactly the dex required to avoid all damage at the function call used elsewhere.
@@ -7586,24 +7600,39 @@ std::vector<std::string> game::get_dangerous_tile( const tripoint_bub_ms &dest_l
     // x_in_y(1+u.get_dex()/2, 40)
     const int magic_number_78 = 78;
 
-    if( here.has_flag( ter_furn_flag::TFLAG_ROUGH, dest_loc ) &&
-        !here.has_flag( ter_furn_flag::TFLAG_ROUGH, u.pos_bub() ) &&
-        !u.has_flag( json_flag_ALL_TERRAIN_NAVIGATION ) &&
+    const bool dest_is_rough = here.has_flag( ter_furn_flag::TFLAG_ROUGH, dest_loc );
+    const bool current_is_rough = here.has_flag( ter_furn_flag::TFLAG_ROUGH, u.pos_bub() );
+    const bool u_have_all_ter_nav = u.has_flag( json_flag_ALL_TERRAIN_NAVIGATION );
+
+    const bool u_leg_armor_is_sufficient = std::all_of(
+            legs_and_feets.begin(), legs_and_feets.end(), bash_legs_check );
+
+    const bool dest_is_sharp = here.has_flag( ter_furn_flag::TFLAG_SHARP, dest_loc );
+    const bool current_is_sharp = here.has_flag( ter_furn_flag::TFLAG_SHARP, u.pos_bub() );
+    const bool move_is_within_the_veh = u.in_vehicle || here.veh_at( dest_loc );
+    // me no liking this bit here
+    const bool u_dex_is_78 = u.get_dex() >= magic_number_78;
+    // none is a dummy part here, since only monsters can be mounted, and monsters do not have bp
+    const bool mount_protects_u = u.is_mounted() &&
+                                  u.mounted_creature->get_armor_type( damage_cut, bodypart_id( "none" ) ) >= 10;
+    const bool u_are_immune_to_damage = std::all_of(
+                                            u_all_bps.begin(), u_all_bps.end(), sharp_bp_check );
+
+    if( dest_is_rough &&
+        !current_is_rough &&
+        !u_have_all_ter_nav &&
         !veh_dest &&
-        ( u.get_armor_type( damage_bash, bodypart_id( "foot_l" ) ) < 5 ||
-          u.get_armor_type( damage_bash, bodypart_id( "foot_r" ) ) < 5 ) ) { // NOLINT(bugprone-branch-clone)
+        !u_leg_armor_is_sufficient ) {
         harmful_stuff.emplace_back( here.name( dest_loc ) );
-    } else if( here.has_flag( ter_furn_flag::TFLAG_SHARP, dest_loc ) &&
-               !here.has_flag( ter_furn_flag::TFLAG_SHARP, u.pos_bub() ) &&
-               !u.has_flag( json_flag_ALL_TERRAIN_NAVIGATION ) &&
-               !( u.in_vehicle || here.veh_at( dest_loc ) ) &&
-               u.get_dex() < magic_number_78 &&
-               !( u.is_mounted() &&
-                  u.mounted_creature->get_armor_type( damage_cut, bodypart_id( "torso" ) ) >= 10 ) &&
-               !std::all_of( sharp_bps.begin(), sharp_bps.end(), sharp_bp_check ) ) {
+    } else if( dest_is_sharp &&
+               !current_is_sharp &&
+               !u_have_all_ter_nav &&
+               !move_is_within_the_veh &&
+               !u_dex_is_78 &&
+               !mount_protects_u &&
+               !u_are_immune_to_damage ) {
         harmful_stuff.push_back( here.name( dest_loc ) );
     }
-
     return harmful_stuff;
 }
 
