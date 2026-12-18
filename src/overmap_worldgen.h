@@ -19,6 +19,7 @@ struct region_settings;
 class JsonObject;
 class JsonOut;
 class dimension_region_layout_generator;
+class overmap_special;
 struct overmap_global_state;
 template <typename T> struct enum_traits;
 
@@ -32,7 +33,6 @@ enum class regions_generation_mode : int {
     last = 4
 };
 
-//Pretty self explanatory I hope
 enum class planned_landmark_status : int {
     PLANNED = 0,
     PLACED = 1,
@@ -230,6 +230,15 @@ struct enum_traits<planned_landmark_status> {
     static constexpr planned_landmark_status last = planned_landmark_status::LAST;
 };
 
+struct landmark_exclusion_zone {
+    int radius = 0; // in OMT, not tile
+    std::unordered_set<std::string> flags;
+    std::unordered_set<overmap_special_id> specials;
+
+    void deserialize( const JsonObject &jo );
+    bool matches( const overmap_special &special ) const;
+};
+
 struct overmap_landmark {
     overmap_landmark_id id;
     bool was_loaded = false;
@@ -242,13 +251,14 @@ struct overmap_landmark {
     bool exclusive_overmap = true;
     int max_placement_attempts = 10;
 
-    void load( const JsonObject &jo, std::string_view src );
+    void load( const JsonObject &jo, std::string_view );
     void check() const;
 
     static void load_landmark( const JsonObject &jo, const std::string & );
     static void check_consistency();
     static void reset();
     static const std::vector<overmap_landmark> &get_all();
+    std::optional<landmark_exclusion_zone> exclusion_zone;
 };
 
 struct planned_landmark {

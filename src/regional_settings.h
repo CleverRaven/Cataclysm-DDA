@@ -71,6 +71,8 @@ struct region_settings_city {
     building_bin shops;
     building_bin parks;
 
+    std::optional<std::pair<int, int>> city_size_range;
+
     overmap_special_id pick_house() const {
         return houses.pick();
     }
@@ -476,6 +478,8 @@ struct region_settings {
     std::optional<region_settings_ravine_id> overmap_ravine;
     region_settings_overmap_connection overmap_connection;
     region_settings_terrain_furniture_id region_terrain_and_furniture;
+    // Optional per-region special ID whitelist (avoids feature_flag_settings.whitelist which also filters map extras).
+    std::unordered_set<overmap_special_id> special_whitelist;
 
     bool place_swamps;
     bool place_roads;
@@ -578,6 +582,8 @@ struct region_settings {
     void load( const JsonObject &jo, std::string_view );
     void finalize();
     static void finalize_all();
+    void check() const;
+    static void check_consistency();
     static void load_region_settings( const JsonObject &jo, const std::string &src );
     static void reset();
 };

@@ -403,17 +403,26 @@ float overmap::estimate_water_fraction( const point_abs_om &om_pos,
                                         const region_settings &settings,
                                         const unsigned int world_seed )
 {
+    const bool has_lake = settings.overmap_lake.has_value();
+    const bool has_ocean = settings.overmap_ocean.has_value();
+    if( !has_lake && !has_ocean ) {
+        return 0.0f;
+    }
+
     const point_abs_omt origin = project_to<coords::omt>( om_pos );
-    const region_settings_lake &settings_lake = settings.get_settings_lake();
-    const region_settings_ocean &settings_ocean = settings.get_settings_ocean();
+    const region_settings_lake *settings_lake = has_lake ? &settings.get_settings_lake() : nullptr;
+    const region_settings_ocean *settings_ocean = has_ocean ? &settings.get_settings_ocean() : nullptr;
 
-    const bool in_ocean_zone =
-        ( settings_ocean.ocean_start_north && om_pos.y() <= -*settings_ocean.ocean_start_north ) ||
-        ( settings_ocean.ocean_start_east && om_pos.x() >= *settings_ocean.ocean_start_east ) ||
-        ( settings_ocean.ocean_start_west && om_pos.x() <= -*settings_ocean.ocean_start_west ) ||
-        ( settings_ocean.ocean_start_south && om_pos.y() >= *settings_ocean.ocean_start_south );
+    const bool in_ocean_zone = settings_ocean != nullptr && (
+                                   ( settings_ocean->ocean_start_north && om_pos.y() <= -*settings_ocean->ocean_start_north ) ||
+                                   ( settings_ocean->ocean_start_east && om_pos.x() >= *settings_ocean->ocean_start_east ) ||
+                                   ( settings_ocean->ocean_start_west && om_pos.x() <= -*settings_ocean->ocean_start_west ) ||
+                                   ( settings_ocean->ocean_start_south && om_pos.y() >= *settings_ocean->ocean_start_south ) );
 
-    const om_noise::om_noise_layer_lake lake_noise( origin, world_seed );
+    std::optional<om_noise::om_noise_layer_lake> lake_noise;
+    if( settings_lake != nullptr ) {
+        lake_noise.emplace( origin, world_seed );
+    }
     std::optional<om_noise::om_noise_layer_ocean> ocean_noise;
     if( in_ocean_zone ) {
         ocean_noise.emplace( origin, world_seed );
@@ -433,16 +442,16 @@ float overmap::estimate_water_fraction( const point_abs_om &om_pos,
 
             bool is_water = false;
             if( ocean_noise ) {
-                const float ocean_adjust = ocean_gradient_at( p, om_pos, settings_ocean );
+                const float ocean_adjust = ocean_gradient_at( p, om_pos, *settings_ocean );
                 if( ocean_adjust > 0.0f &&
-                    ocean_noise->noise_at( p ) + ocean_adjust > settings_ocean.noise_threshold_ocean ) {
+                    ocean_noise->noise_at( p ) + ocean_adjust > settings_ocean->noise_threshold_ocean ) {
                     is_water = true;
                 }
             }
-            if( !is_water ) {
+            if( !is_water && lake_noise ) {
                 const bool exceeds_threshold =
-                    lake_noise.noise_at( p ) > settings_lake.noise_threshold_lake;
-                is_water = ( settings_lake.invert_lakes != exceeds_threshold );
+                    lake_noise->noise_at( p ) > settings_lake->noise_threshold_lake;
+                is_water = ( settings_lake->invert_lakes != exceeds_threshold );
             }
             if( is_water ) {
                 ++water_samples;

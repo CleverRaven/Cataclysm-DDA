@@ -124,11 +124,14 @@ void overmap::place_cities()
                                      omts_per_city );
     }
 
+    const int candidate_margin = city_settings.city_size_range
+                                 ? city_settings.city_size_range->second
+                                 : max_city_size;
     tripoint_range city_candidates_range = points_in_radius_where(
             tripoint_om_omt( OMAPX / 2, OMAPY / 2, 0 ),
-    OMAPX / 2 - max_city_size, [&]( const tripoint_om_omt & p ) {
-        return ter( p ) == settings->default_oter[OVERMAP_DEPTH];
-    } );
+            OMAPX / 2 - candidate_margin, [&]( const tripoint_om_omt & p ) {
+                return ter( p ) == settings->default_oter[OVERMAP_DEPTH];
+            } );
     std::vector<tripoint_om_omt> city_candidates( city_candidates_range.begin(),
             city_candidates_range.end() );
 
@@ -169,16 +172,22 @@ void overmap::place_cities()
         city tmp( SNIPPET.expand( city_settings.name_snippet ) );
         tmp.pos_om = pos();
         if( use_random_cities ) {
-            // randomly make some cities smaller or larger
-            int size = rng( op_city_size - 1, max_city_size );
-            if( one_in( 3 ) ) { // 33% tiny
-                size = size * 1 / 3;
-            } else if( one_in( 2 ) ) { // 33% small
-                size = size * 2 / 3;
-            } else if( one_in( 2 ) ) { // 17% large
-                size = size * 3 / 2;
-            } else {           // 17% huge
-                size = size * 2;
+            int size;
+            if( city_settings.city_size_range ) {
+                size = rng( city_settings.city_size_range->first,
+                            city_settings.city_size_range->second );
+            } else {
+                // randomly make some cities smaller or larger
+                size = rng( op_city_size - 1, max_city_size );
+                if( one_in( 3 ) ) { // 33% tiny
+                    size = size * 1 / 3;
+                } else if( one_in( 2 ) ) { // 33% small
+                    size = size * 2 / 3;
+                } else if( one_in( 2 ) ) { // 17% large
+                    size = size * 3 / 2;
+                } else {           // 17% huge
+                    size = size * 2;
+                }
             }
             // Ensure that cities are at least size 2, as city of size 1 is just a crossroad with no buildings at all
             size = std::max( size, 2 );
@@ -275,8 +284,8 @@ overmap_special_id overmap::pick_random_building_to_place( int town_dist, int to
             existing_unique = false;
         }
     } while( existing_unique || !ret->get_constraints().city_size.contains( town_size ) );
-    return ret;
-}
+            return ret;
+        }
 
 void overmap::place_building( const tripoint_om_omt &p, om_direction::type dir, const city &town,
                               std::unordered_set<overmap_special_id> &placed_unique_buildings )

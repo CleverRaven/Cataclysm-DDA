@@ -277,7 +277,7 @@ void overmap_global_state::clear()
     overmap_count = 0;
     major_river_count = 0;
     planned_landmarks.clear();
-    landmarks_place = false;
+    landmarks_planned = false;
 }
 
 void overmap_global_state::reset()
@@ -1352,6 +1352,7 @@ void overmapbuffer::set_planned_landmark_status( const overmap_landmark_id &id,
     }
     it->second.status = status;
 }
+
 tripoint_abs_omt overmapbuffer::find_closest(
     const tripoint_abs_omt &origin, const std::string &type, int const radius, bool must_be_seen,
     ot_match_type match_type, bool existing_overmaps_only,

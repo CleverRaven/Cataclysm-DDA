@@ -46,8 +46,8 @@
 #include "overmap_map_data_cache.h"
 #include "overmap_noise.h"
 #include "overmap_types.h"
-#include "overmapbuffer.h"
 #include "overmap_worldgen.h"
+#include "overmapbuffer.h"
 #include "path_info.h"
 #include "regional_settings.h"
 #include "rng.h"
@@ -262,6 +262,7 @@ void overmap::populate( overmap_special_batch &enabled_specials )
     const region_settings_feature_flag &overmap_feature_flag = settings->overmap_feature_flag;
     const bool should_blacklist = !overmap_feature_flag.blacklist.empty();
     const bool should_whitelist = !overmap_feature_flag.whitelist.empty();
+    const bool has_id_whitelist = !settings->special_whitelist.empty();
 
     // If this region's settings has blacklisted or whitelisted overmap feature flags, let's
     // filter our default batch.
@@ -289,6 +290,18 @@ void overmap::populate( overmap_special_batch &enabled_specials )
             }
         }
     }
+
+    //For OM landmarks!! Blacklist above would work fine for hostile enemies but whitelist will nuke every map extra! Use this instead
+    if( has_id_whitelist ) {
+        for( auto it = enabled_specials.begin(); it != enabled_specials.end(); ) {
+            if( settings->special_whitelist.count( it->special_details->id ) == 0 ) {
+                it = enabled_specials.erase( it );
+            } else {
+                ++it;
+            }
+        }
+    }
+
     try {
         open( enabled_specials );
     } catch( const std::exception &err ) {
@@ -3148,13 +3161,21 @@ om_special_sectors get_sectors( const int sector_width )
 
 bool overmap::place_special_attempt(
     overmap_special_batch &enabled_specials, const point_om_omt &sector,
-    const int sector_width, const bool place_optional, const bool must_be_unexplored )
+    const int sector_width, const bool place_optional, const bool must_be_unexplored,
+    const std::vector<std::pair<point_om_omt, const landmark_exclusion_zone *>> &exclusion_zones )
 {
     const point_om_omt p2( sector );
 
     const tripoint_om_omt p( rng( p2.x(), p2.x() + sector_width - 1 ),
                              rng( p2.y(), p2.y() + sector_width - 1 ), 0 );
     const city &nearest_city = get_nearest_city( p );
+
+    std::vector<const landmark_exclusion_zone *> active_zones;
+    for( const auto &[center, zone] : exclusion_zones ) {
+        if( trig_dist( p.xy().raw(), center.raw() ) <= zone->radius ) {
+            active_zones.push_back( zone );
+        }
+    }
 
     std::shuffle( enabled_specials.begin(), enabled_specials.end(), rng_get_engine() );
     std::set<int> priorities;
@@ -3180,6 +3201,14 @@ bool overmap::place_special_attempt(
             }
             // City check is the fastest => it goes first.
             if( !special.can_belong_to_city( p, nearest_city, *this ) ) {
+                continue;
+            }
+
+            const bool excluded = std::any_of( active_zones.begin(), active_zones.end(),
+            [&special]( const landmark_exclusion_zone * zone ) {
+                return zone->matches( special );
+            } );
+            if( excluded ) {
                 continue;
             }
             // See if we can actually place the special there.
@@ -3209,7 +3238,8 @@ bool overmap::place_special_attempt(
 
 void overmap::place_specials_pass(
     overmap_special_batch &enabled_specials, om_special_sectors &sectors,
-    const bool place_optional, const bool must_be_unexplored )
+    bool place_optional, bool must_be_unexplored,
+    const std::vector<std::pair<point_om_omt, const landmark_exclusion_zone *>> &exclusion_zones )
 {
     // Walk over sectors in random order, to minimize "clumping".
     std::shuffle( sectors.sectors.begin(), sectors.sectors.end(), rng_get_engine() );
@@ -3218,7 +3248,7 @@ void overmap::place_specials_pass(
         bool placed = false;
         for( size_t i = 0; i < attempts; ++i ) {
             if( place_special_attempt( enabled_specials, *it, sectors.sector_width, place_optional,
-                                       must_be_unexplored ) ) {
+                                       must_be_unexplored, exclusion_zones ) ) {
                 placed = true;
                 it = sectors.sectors.erase( it );
                 if( enabled_specials.empty() ) {
@@ -3234,9 +3264,42 @@ void overmap::place_specials_pass(
     }
 }
 
-void overmap::place_planned_landmarks( const std::vector<const planned_landmark *>
-                                       &pending_landmarks, om_special_sectors &sectors )
+std::optional<point_om_omt> overmap::place_single_special(
+    const overmap_special &special, om_special_sectors &sectors )
 {
+    std::shuffle( sectors.sectors.begin(), sectors.sectors.end(), rng_get_engine() );
+    for( auto it = sectors.sectors.begin(); it != sectors.sectors.end(); ++it ) {
+        constexpr size_t attempts = 10;
+        for( size_t i = 0; i < attempts; ++i ) {
+            const tripoint_om_omt p( rng( it->x(), it->x() + sectors.sector_width - 1 ),
+                                     rng( it->y(), it->y() + sectors.sector_width - 1 ), 0 );
+            const city &nearest_city = get_nearest_city( p );
+            if( !special.can_belong_to_city( p, nearest_city, *this ) ) {
+                continue;
+            }
+            const om_direction::type rotation = random_special_rotation( special, p, false );
+            if( rotation == om_direction::type::invalid ) {
+                continue;
+            }
+
+            place_special( special, p, rotation, nearest_city, false, false );
+            if( ( special.has_flag( "OVERMAP_UNIQUE" ) || special.has_flag( "GLOBALLY_UNIQUE" ) ) &&
+                !special.has_flag( "PLANNED_PLACEMENT" ) ) {
+                overmap_buffer.consume_deck_placement( special.id );
+            }
+            sectors.sectors.erase( it );
+            return p.xy();
+        }
+    }
+    return std::nullopt;
+}
+
+std::vector<std::pair<const planned_landmark *, point_om_omt>>
+overmap::place_planned_landmarks(
+    const std::vector<const planned_landmark *> &pending_landmarks,
+    om_special_sectors &sectors )
+{
+    std::vector<std::pair<const planned_landmark *, point_om_omt>> placed_landmarks;
     for( const planned_landmark *planned : pending_landmarks ) {
         if( !planned->special.is_valid() ) {
             debugmsg( "Planned landmark %s references invalid overmap_special %s",
@@ -3246,7 +3309,7 @@ void overmap::place_planned_landmarks( const std::vector<const planned_landmark 
             continue;
         }
 
-        const overmap_special &special = *planned->special;
+        const overmap_special &special = planned->special.obj();
         if( special.has_flag( "GLOBALLY_UNIQUE" ) &&
             overmap_buffer.contains_unique_special( planned->special ) ) {
             overmap_buffer.set_planned_landmark_status(
@@ -3258,31 +3321,26 @@ void overmap::place_planned_landmarks( const std::vector<const planned_landmark 
                                  ? std::max( 1, planned->id->max_placement_attempts )
                                  : 1;
 
-        overmap_special_batch single_batch( pos(), { &special } );
-        const int max_occ = special.get_constraints().occurrences.max;
-        single_batch.begin()->instances_placed = max_occ - 1;
-
-        bool placed = false;
-        for( int attempt = 0; attempt < max_attempts && !placed; ++attempt ) {
-            place_specials_pass( single_batch, sectors, true, false );
-            if( single_batch.empty() || single_batch.begin()->instances_placed >= max_occ ) {
-                placed = true;
-            }
+        std::optional<point_om_omt> placed_pos;
+        for( int attempt = 0; attempt < max_attempts && !placed_pos; ++attempt ) {
+            placed_pos = place_single_special( special, sectors );
         }
-
+        const bool placed = placed_pos.has_value();
         overmap_buffer.set_planned_landmark_status(
             planned->id,
             placed ? planned_landmark_status::PLACED : planned_landmark_status::FAILED );
 
-        if( !placed ) {
+        if( placed ) {
+            placed_landmarks.emplace_back( planned, *placed_pos );
+        } else {
             add_msg_debug( debugmode::DF_OVERMAP,
                            "Failed to place planned landmark %s \"special\" %s on overmap %s",
                            planned->id.str(), planned->special.str(),
                            pos().to_string_writable() );
         }
     }
+    return placed_landmarks;
 }
-
 // Split map into sections, iterate through sections iterate through specials,
 // check if special is valid pick & place special.
 // When a sector is populated it's removed from the list,
@@ -3398,8 +3456,15 @@ void overmap::place_specials( overmap_special_batch &enabled_specials )
     }
     om_special_sectors sectors = get_sectors( OMSPEC_FREQ );
 
+    std::vector<std::pair<point_om_omt, const landmark_exclusion_zone *>> exclusion_zones;
     if( !pending_landmarks.empty() ) {
-        place_planned_landmarks( pending_landmarks, sectors );
+        for( const auto &[planned, placed_pos] :
+             place_planned_landmarks( pending_landmarks, sectors ) ) {
+            if( planned->id.is_valid() && planned->id->exclusion_zone &&
+                planned->id->exclusion_zone->radius > 0 ) {
+                exclusion_zones.emplace_back( placed_pos, &*planned->id->exclusion_zone );
+            }
+        }
     }
     if( !any_candidates ) {
         return;
@@ -3407,7 +3472,7 @@ void overmap::place_specials( overmap_special_batch &enabled_specials )
 
     // First, place the mandatory specials to ensure that all minimum instance
     // counts are met.
-    place_specials_pass( enabled_specials, sectors, false, false );
+    place_specials_pass( enabled_specials, sectors, false, false, exclusion_zones );
 
     // Snapshot remaining specials, which will be the optional specials and
     // any unplaced mandatory specials. By passing a copy into the creation of
@@ -3467,7 +3532,7 @@ void overmap::place_specials( overmap_special_batch &enabled_specials )
         }
     }
     // Then fill in non-mandatory specials.
-    place_specials_pass( enabled_specials, sectors, true, false );
+    place_specials_pass( enabled_specials, sectors, true, false, exclusion_zones );
 
     // Clean up...
     // Because we passed a copy of the specials for placement in adjacent overmaps rather than

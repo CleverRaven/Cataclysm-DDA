@@ -190,11 +190,11 @@ struct overmap_global_state {
     highway_intersection_grid highway_intersections;
     // placed regions by overmap
     std::unordered_map<tripoint_abs_om, region_settings_id> placed_regions;
-    //predetermined landmarks
+    // predetermined landmarks
     std::unordered_map<overmap_landmark_id, planned_landmark> planned_landmarks;
 
-    //for pre existing saves
-    bool landmarks_place = false;
+    // tracks whether dimension landmarks have been planned (false on legacy saves)
+    bool landmarks_planned = false;
 
     void clear();
     void reset();

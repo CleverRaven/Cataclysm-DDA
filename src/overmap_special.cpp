@@ -76,8 +76,9 @@ void overmap_specials::check_consistency()
                                 static_cast< size_t >( 0 ),
     []( size_t sum, const overmap_special & elem ) {
         size_t min_occur = static_cast<size_t>( std::max( elem.get_constraints().occurrences.min, 0 ) );
-        const bool unique = ( elem.has_flag( "OVERMAP_UNIQUE" ) || elem.has_flag( "GLOBALLY_UNIQUE" ) ) &&
-                            !elem.has_flag( "PLANNED_PLACEMENT" );
+        const bool unique = elem.has_flag( "OVERMAP_UNIQUE" ) ||
+                            elem.has_flag( "GLOBALLY_UNIQUE" ) ||
+                            elem.has_flag( "PLANNED_PLACEMENT" );
 
         //: Don't check EXTRADIMENSIONAL specials, which by definition don't spawn in the main dimension
         const bool extradimensional = elem.has_flag( "EXTRADIMENSIONAL" );

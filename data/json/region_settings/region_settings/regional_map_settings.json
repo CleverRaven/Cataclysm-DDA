@@ -1680,5 +1680,11 @@
     "base_wind": 3.4,
     "base_wind_distrib_peaks": 80,
     "base_wind_season_variation": 0
+  },
+  {
+    "type": "region_settings_city",
+    "id": "tiny",
+    "copy-from": "default",
+    "city_size_range": [ 2, 2 ]
   }
 ]

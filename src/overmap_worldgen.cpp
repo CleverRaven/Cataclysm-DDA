@@ -48,11 +48,11 @@ void overmapbuffer::init_region_layout()
         return;
     }
     layout_generator->init();
-    if( global_state.planned_landmarks.empty() ) {
+    if( !global_state.landmarks_planned ) {
         current_dimension->plan_dimension_landmarks(
             global_state, *layout_generator, g->get_seed() );
+        global_state.landmarks_planned = true;
     }
-    global_state.landmarks_place;
 }
 
 void region_voronoi_point::deserialize( const JsonObject &jo )
@@ -376,18 +376,35 @@ struct om_rect_reader_normalize : generic_typed_reader<om_rect_reader_normalize>
 };
 } // namespace
 
-void overmap_landmark::load( const JsonObject &jo, std::string_view src )
+void overmap_landmark::load( const JsonObject &jo, std::string_view )
 {
     mandatory( jo, was_loaded, "overmap_special_id", special_id );
     optional( jo, was_loaded, "region_settings", region_settings );
     mandatory( jo, was_loaded, "allowed_areas", allowed_areas, om_rect_reader_normalize{} );
     optional( jo, was_loaded, "excluded_areas", excluded_areas, om_rect_reader_normalize{} );
-    optional( jo, was_loaded, "max_water_fraction", max_water_fraction );
-    optional( jo, was_loaded, "exclusive_overmap", exclusive_overmap );
-    optional( jo, was_loaded, "max_placement_attempts", max_placement_attempts );
+    optional( jo, was_loaded, "max_water_fraction", max_water_fraction, 0.5f );
+    optional( jo, was_loaded, "exclusive_overmap", exclusive_overmap, true );
+    optional( jo, was_loaded, "max_placement_attempts", max_placement_attempts, 10 );
+    optional( jo, was_loaded, "exclusion_zone", exclusion_zone );
 }
 
+void landmark_exclusion_zone::deserialize( const JsonObject &jo )
+{
+    mandatory( jo, false, "radius", radius );
+    optional( jo, false, "flags", flags );
+    optional( jo, false, "specials", specials );
+}
 
+bool landmark_exclusion_zone::matches( const overmap_special &special ) const
+{
+    if( specials.count( special.id ) > 0 ) {
+        return true;
+    }
+    return std::any_of( flags.begin(), flags.end(),
+    [&]( const std::string & flag ) {
+        return special.has_flag( flag );
+    } );
+}
 
 void dimension_region_layout_generator_uniform::deserialize( const JsonObject &jo )
 {
@@ -597,6 +614,23 @@ void overmap_landmark::check() const
         debugmsg( "overmap_landmark %s has no valid overmap coordinates after applying excluded_areas",
                   id.str() );
     }
+
+    if( exclusion_zone ) {
+        if( exclusion_zone->radius <= 0 ) {
+            debugmsg( "overmap_landmark %s exclusion_zone radius (%d) must be nonzero positive integer",
+                      id.str(), exclusion_zone->radius );
+        }
+        if( exclusion_zone->flags.empty() && exclusion_zone->specials.empty() ) {
+            debugmsg( "overmap_landmark %s exclusion_zone must specify at least one flag or special",
+                      id.str() );
+        }
+        for( const overmap_special_id &sp_id : exclusion_zone->specials ) {
+            if( !sp_id.is_valid() ) {
+                debugmsg( "overmap_landmark %s exclusion_zone has invalid overmap_special %s",
+                          id.str(), sp_id.str() );
+            }
+        }
+    }
 }
 
 void overmap_landmark::check_consistency()
@@ -702,9 +736,11 @@ void dimension_world::plan_dimension_landmarks( overmap_global_state &state,
                 if( exclusive_occupied.count( pt ) > 0 ) {
                     continue;
                 }
-                if( occupied && lm.region_settings.has_value() ) {
+                if( occupied &&
+                    ( lm.region_settings.has_value() || overridden_regions.count( pt ) > 0 ) ) {
                     const auto reg_it = overridden_regions.find( pt );
-                    if( reg_it == overridden_regions.end() || reg_it->second != *lm.region_settings ) {
+                    if( !lm.region_settings.has_value() || reg_it == overridden_regions.end() ||
+                        reg_it->second != *lm.region_settings ) {
                         continue;
                     }
                 }
