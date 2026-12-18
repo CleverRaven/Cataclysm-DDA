@@ -300,34 +300,21 @@
         "then": { "math": [ "u_npc_value() -= 1 + (u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 2)" ] }
       },
       {
-        "u_deal_damage": "biological",
-        "amount": { "math": [ "max(((u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 2)- 3), 0 )" ] },
-        "bodypart": "head"
-      },
-      {
-        "u_deal_damage": "biological",
-        "amount": { "math": [ "max(((u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 2)- 3), 0 )" ] },
-        "bodypart": "arm_l"
-      },
-      {
-        "u_deal_damage": "biological",
-        "amount": { "math": [ "max(((u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 2)- 3), 0 )" ] },
-        "bodypart": "arm_r"
-      },
-      {
-        "u_deal_damage": "biological",
-        "amount": { "math": [ "max(((u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 2)- 3), 0 )" ] },
-        "bodypart": "torso"
-      },
-      {
-        "u_deal_damage": "biological",
-        "amount": { "math": [ "max(((u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 2)- 3), 0 )" ] },
-        "bodypart": "leg_r"
-      },
-      {
-        "u_deal_damage": "biological",
-        "amount": { "math": [ "max(((u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 2)- 3), 0 )" ] },
-        "bodypart": "leg_l"
+        "foreach": "ids",
+        "target": "bodypart",
+        "var": { "context_val": "bodypart" },
+        "effect": [
+          {
+            "if": { "u_has_body_part": { "context_val": "bodypart" } },
+            "then": [
+              {
+                "u_deal_damage": "biological",
+                "amount": { "math": [ "max( ( (u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 4) + (rand(4) - 2) ), 0 )" ] },
+                "bodypart": { "context_val": "bodypart" }
+              }
+            ]
+          }
+        ]
       },
       {
         "if": {
