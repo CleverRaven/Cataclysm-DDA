@@ -43,8 +43,8 @@ void overmapbuffer::init_region_layout()
     std::shared_ptr<dimension_region_layout_generator> layout_generator =
         region_layout->get_generator();
     if( !layout_generator ) {
-        debugmsg( string_format( "no region layout generator defined/loaded for dimension %s",
-                                 current_dimension.str() ) );
+        debugmsg( "no region layout generator defined/loaded for dimension %s",
+                                 current_dimension.str() );
         return;
     }
     layout_generator->init();
