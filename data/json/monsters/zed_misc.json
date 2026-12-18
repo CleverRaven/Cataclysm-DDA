@@ -530,6 +530,7 @@
     "volume": "875 L",
     "weight": "750 kg",
     "copy-from": "mon_zombie_base",
+    "harvest": "zombie_panopticon_warden",
     "hp": 200,
     "speed": 40,
     "color": "red_black",
@@ -585,6 +586,9 @@
     "special_attacks": [ { "id": "panopticon_warden_peer_charge_up", "cooldown": 15 }, { "id": "panopticon_warden_peer", "cooldown": 10 } ],
     "upgrades": false,
     "armor": { "bash": 8, "cut": 12, "electric": 2 },
+    "death_drops": "zed_skin",
+    "burn_into": "mon_zombie_fiend",
+    "fungalize_into": "mon_zombie_hulk_dusted",
     "extend": { { "move_skills": { "climb": 5 } }, "flags": [ "PATH_AVOID_DANGER", "PACIFIST", "QUIET_MOVES", "KEEP_DISTANCE", "INFRARED_VISION", "NOHEAD" ] },
     "delete": { "flags": [ "STUMBLES", "GRABS", "BASHES" ] }
   },
