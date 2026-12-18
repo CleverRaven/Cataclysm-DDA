@@ -38,7 +38,7 @@
     "color": "light_cyan",
     "ammo_type": [ "battery" ],
     "capacity": 8400,
-    "//1": "~163Ah @ 12VDC. Could supply ~833 watts for an hour",
+    "//1": "~163Ah @ 12VDC",
     "//2": "Approximate energy density 0.3 MJ/L / 0.14 MJ/Kg for lead-acid batteries",
     "flags": [ "NO_SALVAGE", "NO_UNLOAD", "NO_RELOAD", "RECHARGE", "NO_REPAIR" ],
     "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "battery": 8400 } } ],
