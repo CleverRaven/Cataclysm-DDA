@@ -1264,11 +1264,11 @@ size_t item_contents::num_item_stacks() const
     return num;
 }
 
-void item_contents::on_pickup( Character &guy, item *avoid )
+void item_contents::on_pickup( Character &guy, const item_location &parent_container )
 {
     for( item_pocket &pocket : contents ) {
         if( !pocket.is_type( pocket_type::MOD ) ) {
-            pocket.on_pickup( guy, avoid );
+            pocket.on_pickup( guy, parent_container );
         }
     }
 }
@@ -1571,11 +1571,11 @@ bool item_contents::will_spill_if_unsealed() const
     return false;
 }
 
-bool item_contents::spill_open_pockets( Character &guy, const item *avoid )
+bool item_contents::spill_open_pockets( Character &guy, const item_location &parent_container )
 {
     for( item_pocket &pocket : contents ) {
         if( pocket.is_standard_type() && pocket.will_spill() ) {
-            pocket.handle_liquid_or_spill( guy, avoid );
+            pocket.handle_liquid_or_spill( guy, parent_container );
             if( !pocket.empty() ) {
                 return false;
             }
@@ -1584,11 +1584,11 @@ bool item_contents::spill_open_pockets( Character &guy, const item *avoid )
     return true;
 }
 
-void item_contents::handle_liquid_or_spill( Character &guy, const item *const avoid )
+void item_contents::handle_liquid_or_spill( Character &guy, const item_location &parent_container )
 {
     for( item_pocket &pocket : contents ) {
         if( pocket.is_standard_type() ) {
-            pocket.handle_liquid_or_spill( guy, avoid );
+            pocket.handle_liquid_or_spill( guy, parent_container );
         }
     }
 }

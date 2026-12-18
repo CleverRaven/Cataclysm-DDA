@@ -85,12 +85,12 @@
     "id": "GENETECH_TAILS",
     "subtype": "distribution",
     "traits": [
-      { "trait": "TAIL_RABBIT", "prob": 100 },
-      { "trait": "TAIL_FIN", "prob": 50 },
-      { "trait": "TAIL_LONG", "prob": 100 },
-      { "trait": "TAIL_CATTLE", "prob": 50 },
-      { "trait": "TAIL_THICK", "prob": 50 },
-      { "trait": "TAIL_FLUFFY", "prob": 100 }
+      { "trait": "AFS_TAIL_STUB", "prob": 100 },
+      { "trait": "AFS_TAIL_LONG", "prob": 100 },
+      { "trait": "AFS_TAIL_CATTLE", "prob": 50 },
+      { "trait": "AFS_TAIL_RAT", "prob": 100 },
+      { "trait": "AFS_TAIL_THICK", "prob": 50 },
+      { "trait": "AFS_TAIL_FLUFFY", "prob": 100 }
     ]
   },
   {
@@ -98,14 +98,14 @@
     "id": "GENETECH_EARS",
     "subtype": "distribution",
     "traits": [
-      { "trait": "MOUSE_EARS", "prob": 100 },
-      { "trait": "ELFA_EARS", "prob": 100 },
-      { "trait": "CANINE_EARS", "prob": 100 },
-      { "trait": "LUPINE_EARS", "prob": 100 },
-      { "trait": "FELINE_EARS", "prob": 100 },
+      { "trait": "AFS_MOUSE_EARS", "prob": 100 },
+      { "trait": "AFS_CANINE_EARS", "prob": 100 },
+      { "trait": "AFS_FELINE_EARS", "prob": 100 },
+      { "trait": "AFS_BATEARS", "prob": 100 },
+      { "trait": "ECHOLOCATION", "prob": 10 },
       { "trait": "LEAVES", "prob": 100 },
       { "trait": "ROSEBUDS", "prob": 50 },
-      { "trait": "URSINE_EARS", "prob": 100 }
+      { "trait": "AFS_URSINE_EARS", "prob": 100 }
     ]
   },
   {
@@ -157,6 +157,7 @@
       { "trait": "NOPAIN", "prob": 100 },
       { "trait": "PRED1", "prob": 100 },
       { "trait": "LARGE_OK", "prob": 100 },
+      { "trait": "AFS_TAIL_STING", "prob": 50 },
       { "trait": "FLEET2", "prob": 100 }
     ]
   },

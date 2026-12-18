@@ -128,24 +128,34 @@ void wound_type::check_consistency()
 void wound_type::check() const
 {
     if( !progress_timer.empty() ) {
-
         std::unordered_set<wound_type_progress_timer_id> ids;
+        int main_amounts = 0;
+        bool has_heal_or_repair_timer = false;
+
         for( const wound_type_progress_timer &wtpt : progress_timer ) {
             if( !ids.insert( wtpt.id ).second ) {
                 debugmsg( R"(in wound %s, "progress_timer" with id "%s" appears more than once.  Use "id" field to manually assign a unique id to one of the timers)",
                           id.str(), wtpt.id );
             }
+            if( wtpt.has_flag( json_flag_MAIN_TIMER ) ) {
+                ++main_amounts;
+            }
+            if( wtpt.has_flag( json_flag_NATURAL_HEALING ) ||
+                wtpt.has_flag( json_flag_NO_PASSIVE_PROGRESS ) ) {
+                has_heal_or_repair_timer = true;
+            }
         }
 
-        int main_amounts = 0;
-        for( const wound_type_progress_timer &wtpt : progress_timer ) {
-            main_amounts += wtpt.has_flag( json_flag_MAIN_TIMER );
-        }
         if( main_amounts > 1 ) {
-            debugmsg( R"(in wound %s, more than one progress_timer has "main": true.  There should be exactly one)",
+            debugmsg( R"(in wound %s, more than one progress_timer has "MAIN_TIMER".  There should be at most one)",
+                      id.str() );
+        } else if( main_amounts == 0 && has_heal_or_repair_timer ) {
+            debugmsg( "Wound %s has a NATURAL_HEALING or NO_PASSIVE_PROGRESS timer without MAIN_TIMER.  "
+                      "Add MAIN_TIMER so healing percentage and HP scaling work.",
                       id.str() );
         }
     }
+
 }
 
 const std::vector<wound_type> &wound_type::get_all()
@@ -725,7 +735,7 @@ void wound::deserialize( const JsonObject &jsin )
     jsin.allow_omitted_members();
     jsin.read( "type", type );
 
-    //to be removed in the future
+    // migration, remove these two lines in 0.L
     const bool had_legacy_timers = jsin.has_array( "wound_progress_timer" );
     const bool read_timers = jsin.read( "progress_timer", progress_timer );
     jsin.read( "hp_damage", hp_damage );
@@ -750,10 +760,6 @@ void wound::deserialize( const JsonObject &jsin )
         return wt.find_progress_timer( wpt.id ) == nullptr;
     } ),
     progress_timer.end() );
-
-    jsin.read( "progress_timer", progress_timer );
-    jsin.read( "hp_damage", hp_damage );
-    jsin.read( "pain", pain );
 }
 
 float wound::healing_percentage() const

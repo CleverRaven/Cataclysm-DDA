@@ -22,10 +22,13 @@
 #include "map.h"
 #include "map_helpers.h"
 #include "map_scale_constants.h"
+#include "options_helpers.h"
 #include "player_activity.h"
 #include "player_helpers.h"
 #include "point.h"
 #include "ret_val.h"
+#include "sounds.h"
+#include "tileray.h"
 #include "type_id.h"
 #include "units.h"
 #include "veh_appliance.h"
@@ -33,6 +36,7 @@
 #include "vehicle.h"
 #include "vpart_position.h"
 #include "vpart_range.h"
+#include "weather_type.h"
 
 class activity_actor;
 
@@ -41,6 +45,8 @@ static const damage_type_id damage_pure( "pure" );
 static const efftype_id effect_grabbed( "grabbed" );
 
 static const flag_id json_flag_PUNCTURE_VEHICLE_WHEELS( "PUNCTURE_VEHICLE_WHEELS" );
+
+static const furn_str_id furn_f_scrap_bridge( "f_scrap_bridge" );
 
 static const itype_id itype_corpse_fake_TEST( "corpse_fake_TEST" );
 static const itype_id itype_corpse_fake_TEST_NODMG( "corpse_fake_TEST_NODMG" );
@@ -57,6 +63,10 @@ static const itype_id itype_test_guarantee_wheel_dmg( "test_guarantee_wheel_dmg"
 static const itype_id itype_test_power_cord( "test_power_cord" );
 static const itype_id itype_test_squishy_fruit( "test_squishy_fruit" );
 static const itype_id itype_test_standing_lamp( "test_standing_lamp" );
+static const itype_id itype_water( "water" );
+
+static const ter_str_id ter_t_puddle( "t_puddle" );
+static const ter_str_id ter_t_water_sh( "t_water_sh" );
 
 static const vpart_id vpart_ap_test_standing_lamp( "ap_test_standing_lamp" );
 static const vpart_id vpart_bike_rack( "bike_rack" );
@@ -69,6 +79,72 @@ static const vproto_id vehicle_prototype_unicycle_armored_wheel( "unicycle_armor
 static const vproto_id vehicle_prototype_unicycle_bike_wheel( "unicycle_bike_wheel" );
 static const vproto_id vehicle_prototype_unicycle_normal_wheel( "unicycle_normal_wheel" );
 static const vproto_id vehicle_prototype_wheelchair( "wheelchair" );
+
+TEST_CASE( "vehicle_wheel_splashes", "[vehicle][sound]" )
+{
+    clear_avatar();
+    clear_map_without_vision();
+    scoped_weather_override clear_weather( WEATHER_CLEAR );
+    map &here = get_map();
+    avatar &u = get_avatar();
+    const tripoint_bub_ms start( 60, 60, 0 );
+    const tripoint_bub_ms front = start + tripoint_rel_ms( 2, 0, 0 );
+    const auto ride = [&]( int velocity, size_t expected_sounds ) {
+        vehicle *bike = here.add_vehicle( vehicle_prototype_bicycle, start, 0_degrees, 0,
+                                          veh_spawn_status::UNDAMAGED );
+        REQUIRE( bike );
+        bike->velocity = velocity;
+        const tripoint_rel_ms step = velocity > 0 ? tripoint_rel_ms::east : tripoint_rel_ms::west;
+        const tripoint_bub_ms leading_wheel = start + step + step;
+        u.setpos( here, leading_wheel + tripoint_rel_ms::south );
+        u.volume = 0;
+        sounds::reset_sounds();
+        here.move_vehicle( *bike, step, tileray( 0_degrees ) );
+        CHECK( here.veh_at( leading_wheel ).avail_part_with_feature( "WHEEL" ) );
+        const auto positions = sounds::get_monster_sounds().first;
+        sounds::process_sound_markers( &u );
+        sounds::reset_sounds();
+        here.detach_vehicle( bike );
+        CHECK( positions.size() == expected_sounds );
+        return u.volume;
+    };
+
+    SECTION( "splash volume follows speed in either direction" ) {
+        here.ter_set( front, ter_t_water_sh );
+        here.ter_set( start - tripoint_rel_ms( 2, 0, 0 ), ter_t_water_sh );
+        const int slow = ride( 300, 1 );
+        const int fast = ride( 2200, 1 );
+        CHECK( slow > 0 );
+        CHECK( fast > slow );
+        CHECK( ride( -2200, 1 ) == fast );
+        CHECK( here.ter( front ) == ter_t_water_sh );
+    }
+    SECTION( "two wet wheels make a single splash" ) {
+        here.ter_set( front, ter_t_water_sh );
+        here.ter_set( start, ter_t_water_sh );
+        ride( 1000, 1 );
+    }
+    SECTION( "dry ground" ) {
+        ride( 1000, 0 );
+    }
+    SECTION( "bridge over shallow water" ) {
+        here.ter_set( front, ter_t_water_sh );
+        here.furn_set( front, furn_f_scrap_bridge );
+        ride( 1000, 0 );
+    }
+    SECTION( "puddle before and after draining" ) {
+        // Clear weather can still be cold enough to freeze newly placed water.
+        item water( itype_water, calendar::turn, 10 );
+        water.set_item_temperature( 20_C );
+        // Place the water first, as swimmable terrain rejects dropped liquids.
+        const item &placed_water = here.add_item( front, std::move( water ) );
+        REQUIRE( placed_water.made_of( phase_id::LIQUID ) );
+        here.ter_set( front, ter_t_puddle );
+        ride( 1000, 1 );
+        here.i_clear( front );
+        ride( 1000, 0 );
+    }
+}
 
 TEST_CASE( "detaching_vehicle_unboards_passengers", "[vehicle]" )
 {

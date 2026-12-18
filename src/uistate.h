@@ -173,8 +173,6 @@ class uistatedata
     private:
         enum side { left = 0, right = 1, NUM_PANES = 2 };
     public:
-        int ags_pay_gas_selected_pump = 0;
-
         int wishitem_selected = 0; // NOLINT(cata-serialize)
         int wishmutate_selected = 0; // NOLINT(cata-serialize)
         int wishmonster_selected = 0; // NOLINT(cata-serialize)

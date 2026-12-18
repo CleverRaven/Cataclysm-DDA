@@ -99,6 +99,13 @@ progress_timer uses next flags:
 | NATURAL_HEALING | This wound is organic, and its healing, if present, is affected by character lifestyle and REGEN_WOUND enchantment |
 | NO_PASSIVE_PROGRESS | Prevents the timer from advancing during passive time progression, while allowing it to be explicitly advanced or rewound via `u_mod_wounds` / `npc_mod_wounds`. *Bionics should have this* unless subject to `NATURAL_HEALING`. |
 
+#### wound flags
+wounds use following flags:
+
+| flag| description |
+|---|---|
+| BONE_WOUND | Used to denote bone-related wounds |
+
 ### wound_fix
 
 Wound fix is a way for wounds to be treated. You should append _fix to the end of a wound fix.

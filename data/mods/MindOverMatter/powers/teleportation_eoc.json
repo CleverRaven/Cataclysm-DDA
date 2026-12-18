@@ -1735,7 +1735,6 @@
   {
     "type": "effect_on_condition",
     "id": "EOC_TELEPORT_LOCI_TECHNIQUE",
-    "condition": { "u_has_effect": "effect_teleport_loci_establishment" },
     "effect": [
       {
         "if": {
@@ -1770,7 +1769,6 @@
         ],
         "else": { "u_message": "You feel a strange, inward force.", "type": "bad" }
       }
-    ],
-    "false_effect": [ { "u_message": "You are currently not concentrating on [Ψ]Loci Establishment!" } ]
+    ]
   }
 ]

@@ -8465,9 +8465,10 @@ const std::set<tripoint_abs_ms> &vehicle::get_points( const bool force_refresh,
 
 void vehicle::part_project_points( const tripoint_rel_ms &dp )
 {
+    update_projected_active_fakes();
     for( int p = 0; p < part_count(); p++ ) {
         vehicle_part &vp = parts.at( p );
-        if( vp.removed || !vp.is_real_or_active_fake() ) {
+        if( vp.removed || !vp.is_real_or_projected_active_fake() ) {
             continue;
         }
 
@@ -8487,6 +8488,13 @@ std::set<tripoint_abs_ms> vehicle::get_projected_part_points() const
 
     for( int p = 0; p < part_count(); p++ ) {
         const vehicle_part &vp = parts.at( p );
+        if( vp.removed || !vp.is_real_or_projected_active_fake() ) {
+            continue;
+        }
+        const vpart_info &info = vp.info();
+        if( !vp.is_fake && info.location != vpart_location_structure && !info.has_flag( VPFLAG_ROTOR ) ) {
+            continue;
+        }
         projected_points.insert( vp.next_pos );
     }
     return projected_points;
