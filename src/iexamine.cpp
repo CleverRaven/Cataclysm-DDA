@@ -2446,12 +2446,16 @@ static bool can_drink_nectar( const Character &you )
 /**
  * Consume Nectar. -15 hunger.
  */
-bool iexamine_helper::drink_nectar( Character &you )
+bool iexamine_helper::drink_nectar( Character &you, const tripoint_bub_ms &examp )
 {
+    map &here = get_map();
     if( can_drink_nectar( you ) ) {
         add_msg( _( "You drink some nectar." ) );
         item nectar( itype_nectar, calendar::turn, 1 );
-        you.assign_activity( consume_activity_actor( nectar ) );
+        map_cursor mc( here.get_abs( examp ) );
+        item_location n( mc, &nectar );
+
+        you.assign_activity( consume_activity_actor( n ) );
         return true;
     }
 
@@ -2501,7 +2505,9 @@ void iexamine::flower_poppy( Character &you, const tripoint_bub_ms &examp )
         }
         add_msg( _( "You slowly suck up the nectar." ) );
         item poppy( itype_poppy_nectar, calendar::turn, 1 );
-        you.assign_activity( consume_activity_actor( poppy ) );
+        map_cursor mc( here.get_abs( examp ) );
+        item_location p( mc, &poppy );
+        you.assign_activity( consume_activity_actor( p ) );
         you.mod_sleepiness( 20 );
         you.add_effect( effect_pkill2, 7_minutes );
         // Please drink poppy nectar responsibly.
@@ -2584,7 +2590,7 @@ void iexamine::flower_dahlia( Character &you, const tripoint_bub_ms &examp )
         return;
     }
 
-    if( iexamine_helper::drink_nectar( you ) ) {
+    if( iexamine_helper::drink_nectar( you, examp ) ) {
         return;
     }
 
@@ -4562,7 +4568,9 @@ void iexamine::keg( Character &you, const tripoint_bub_ms &examp )
         displace_items_except_one_liquid( examp );
 
         map_stack items = here.i_at( examp );
-        item &drink = items.only_item();
+
+        liquid_wrapper drink_loc( map_cursor( examp ).only_item() );
+        item &drink = *drink_loc.standard_item;
         const std::string drink_tname = drink.tname();
         const std::string drink_nname = item::nname( drink.typeId() );
         enum options {
@@ -4598,7 +4606,7 @@ void iexamine::keg( Character &you, const tripoint_bub_ms &examp )
                 if( !g->examine_ter_furn_faction_anger_check( examp ) ) {
                     return;
                 }
-                you.assign_activity( consume_activity_actor( drink ) );
+                you.assign_activity( consume_activity_actor( drink_loc ) );
                 drink.charges--;
                 if( drink.charges == 0 ) {
                     add_msg( _( "You squeeze the last drops of %1$s from the %2$s." ),

@@ -6279,8 +6279,6 @@ void consume_activity_actor::start( player_activity &act, Character &guy )
 
     if( !consume_location.is_null() ) {
         will_eat( *consume_location.get_item() );
-    } else if( !consume_item.is_null() ) {
-        will_eat( consume_item );
     } else {
         was_canceled = true;
     }
@@ -6299,11 +6297,9 @@ void consume_activity_actor::finish( player_activity &act, Character &who )
     bool liquid_source_valid = !!consume_location;
 
     if( !was_canceled ) {
-        if( !consume_item.is_null() ) {
-            who.consume( consume_item, true );
-        } else if( liquid_source_valid ) {
+        if( liquid_source_valid ) {
             if( !consume_location.standard_item ) {
-                who.consume( *consume_location.get_item(), true );
+                who.consume( consume_location.standard_item, true );
             } else {
                 // food that changed hands, was claimed or serves no need is left uneaten
                 // only applicable for item_location
@@ -6358,7 +6354,6 @@ void consume_activity_actor::serialize( JsonOut &jsout ) const
     jsout.start_object();
 
     jsout.member( "consume_liquid_wrapper", consume_location );
-    jsout.member( "consume_item", consume_item );
     jsout.member( "canceled", was_canceled );
     jsout.member( "reprompt_consume_menu", reprompt_consume_menu );
 
@@ -6380,7 +6375,6 @@ std::unique_ptr<activity_actor> consume_activity_actor::deserialize( JsonValue &
     }
     consume_activity_actor actor( consume_wrapper );
 
-    data.read( "consume_item", actor.consume_item );
     data.read( "canceled", actor.was_canceled );
     if( data.has_member( "reprompt_consume_menu" ) ) {
         data.read( "reprompt_consume_menu", actor.reprompt_consume_menu );
@@ -7934,7 +7928,7 @@ void harvest_activity_actor::finish( player_activity &act, Character &who )
 
     // If nothing can be harvested, neither can nectar
     // Incredibly low priority TODO: Allow separating nectar seasons
-    if( nectar && iexamine_helper::drink_nectar( who ) ) {
+    if( nectar && iexamine_helper::drink_nectar( who, pos ) ) {
         return;
     }
 

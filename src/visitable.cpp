@@ -796,6 +796,24 @@ item visitable::remove_item( item &it )
     }
 }
 
+item_location visitable::only_item() const
+{
+    item_location ret;
+
+    visit_items( [&ret]( const item_location & node ) {
+
+        // if got valid, it means this is at least a second loop
+        if( ret.valid() ) {
+            debugmsg( "visitable::only_item() was called with more than one item in visitable" );
+        }
+        ret = node;
+
+        return VisitResponse::NEXT;
+    } );
+
+    return ret;
+}
+
 /** @relates visitable */
 std::list<item> item_location::remove_items_with( const std::function<bool( const item &e )>
         &filter, int count )
