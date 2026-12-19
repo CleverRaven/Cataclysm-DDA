@@ -1595,7 +1595,8 @@ class item
          * should than delete the item wherever it was stored.
          * Returns false if the item is not destroyed.
          */
-        bool process( map &here, Character *carrier, const tripoint_bub_ms &pos, float insulation = 1,
+        bool process( map &here, Character *carrier, const tripoint_bub_ms &pos,
+                      const item_location &loc, float insulation = 1,
                       temperature_flag flag = temperature_flag::NORMAL, float spoil_multiplier_parent = 1.0f,
                       bool watertight_container = false, bool recursive = true );
 
@@ -3488,7 +3489,8 @@ class item
         const use_function *get_use_internal( const std::string &use_name ) const;
         template<typename Item>
         static Item *get_usable_item_helper( Item &self, const std::string &use_name );
-        bool process_internal( map &here, Character *carrier, const tripoint_bub_ms &pos, float insulation,
+        bool process_internal( map &here, Character *carrier, const tripoint_bub_ms &pos,
+                               const item_location &loc, float insulation,
                                temperature_flag flag, float spoil_modifier, bool watertight_container );
         void iterate_covered_body_parts_internal( side s,
                 const std::function<void( const bodypart_str_id & )> &cb,
@@ -3549,8 +3551,10 @@ class item
         // The interface is the same as for @ref process.
         bool process_corpse( map &here, Character *carrier, const tripoint_bub_ms &pos );
         bool process_wet( Character *carrier, const tripoint_bub_ms &pos );
-        bool process_litcig( map &here, Character *carrier, const tripoint_bub_ms &pos );
-        bool process_extinguish( map &here, Character *carrier, const tripoint_bub_ms &pos );
+        bool process_litcig( map &here, Character *carrier, const tripoint_bub_ms &pos,
+                             const item_location &loc );
+        bool process_extinguish( map &here, Character *carrier, const tripoint_bub_ms &pos,
+                                 const item_location &loc );
         // Place conditions that should remove fake smoke item in this sub-function
         bool process_fake_smoke( map &here, Character *carrier, const tripoint_bub_ms &pos );
         bool process_fake_mill( map &here, Character *carrier, const tripoint_bub_ms &pos );
@@ -3559,7 +3563,8 @@ class item
                                   link_state required_state );
         bool process_blackpowder_fouling( Character *carrier );
         bool process_gun_cooling( Character *carrier );
-        bool process_tool( Character *carrier, const tripoint_bub_ms &pos );
+        bool process_tool( map &here, Character *carrier, const tripoint_bub_ms &pos,
+                           const item_location &loc );
         bool process_decay_in_air( map &here, Character *carrier, const tripoint_bub_ms &pos,
                                    int max_air_exposure_hours,
                                    time_duration time_delta );

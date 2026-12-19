@@ -19,6 +19,7 @@
 #include "flexbuffer_json.h"
 #include "game.h"
 #include "item.h"
+#include "item_location.h"
 #include "json.h"
 #include "json_loader.h"
 #include "level_cache.h"
@@ -26,6 +27,7 @@
 #include "map_helpers.h"
 #include "map_helpers_tests.h"
 #include "map_scale_constants.h"
+#include "map_selector.h"
 #include "options_helpers.h"
 #include "player_helpers.h"
 #include "point.h"
@@ -676,7 +678,8 @@ TEST_CASE( "cable_survives_target_outside_reality_bubble", "[vehicle][power][gri
         map_cord.link().t_abs_pos = here.get_abs( empty_pos );
         map_cord.link().t_veh = safe_reference<vehicle>();
 
-        map_cord.process( here, nullptr, cord_pos );
+        map_cord.process( here, nullptr, cord_pos,
+                          item_location( map_cursor( &here, cord_pos ), &map_cord ) );
 
         CHECK_FALSE( map_cord.has_link_data() );
     }
@@ -692,7 +695,8 @@ TEST_CASE( "cable_survives_target_outside_reality_bubble", "[vehicle][power][gri
         map_cord.link().t_abs_pos = oob_pos;
         map_cord.link().t_veh = safe_reference<vehicle>();
 
-        map_cord.process( here, nullptr, cord_pos );
+        map_cord.process( here, nullptr, cord_pos,
+                          item_location( map_cursor( &here, cord_pos ), &map_cord ) );
 
         // Cable should still be connected -- target is just out of the bubble
         CHECK( map_cord.has_link_data() );
@@ -736,8 +740,10 @@ TEST_CASE( "cable_length_measured_to_socket_when_grid_origin_leaves_bubble",
         REQUIRE( hotplate.link_to( socket_vp, link_state::vehicle_port ).success() );
         REQUIRE( hotplate.max_link_length() == 3 );
         here.add_item( hotplate_pos, hotplate );
-        here.i_at( hotplate_pos ).only_item().process( here, nullptr, hotplate_pos );
-        REQUIRE( here.i_at( hotplate_pos ).only_item().link_length() == 1 );
+        item &placed_hotplate = here.i_at( hotplate_pos ).only_item();
+        placed_hotplate.process( here, nullptr, hotplate_pos,
+                                 item_location( map_cursor( &here, hotplate_pos ), &placed_hotplate ) );
+        REQUIRE( placed_hotplate.link_length() == 1 );
         const tripoint_abs_ms hotplate_abs = here.get_abs( hotplate_pos );
 
         WHEN( "the map shifts one submap east" ) {
@@ -752,7 +758,8 @@ TEST_CASE( "cable_length_measured_to_socket_when_grid_origin_leaves_bubble",
             REQUIRE( shifted.link().t_veh );
 
             AND_WHEN( "hotplate is processed where it lies" ) {
-                shifted.process( here, nullptr, shifted_pos );
+                shifted.process( here, nullptr, shifted_pos,
+                                 item_location( map_cursor( &here, shifted_pos ), &shifted ) );
                 THEN( "stays plugged in at its true length" ) {
                     CHECK( shifted.link().target == link_state::vehicle_port );
                     CHECK( shifted.link_length() == 1 );
@@ -770,21 +777,24 @@ TEST_CASE( "cable_length_measured_to_socket_when_grid_origin_leaves_bubble",
                 here.add_item( shifted_pos, loaded );
                 item &reloaded = here.i_at( shifted_pos ).only_item();
                 REQUIRE_FALSE( reloaded.link().t_veh );
-                reloaded.process( here, nullptr, shifted_pos );
+                reloaded.process( here, nullptr, shifted_pos,
+                                  item_location( map_cursor( &here, shifted_pos ), &reloaded ) );
                 THEN( "reconnects at its true length" ) {
                     CHECK( reloaded.link().target == link_state::vehicle_port );
                     CHECK( reloaded.link_length() == 1 );
                 }
             }
             AND_WHEN( "hotplate is carried one more tile from the socket" ) {
-                shifted.process( here, nullptr, shifted_pos + tripoint_rel_ms::east );
+                shifted.process( here, nullptr, shifted_pos + tripoint_rel_ms::east,
+                                 item_location( map_cursor( &here, shifted_pos ), &shifted ) );
                 THEN( "stays plugged in at the new length" ) {
                     CHECK( shifted.link().target == link_state::vehicle_port );
                     CHECK( shifted.link_length() == 2 );
                 }
             }
             AND_WHEN( "hotplate carried past its maximum length" ) {
-                shifted.process( here, nullptr, shifted_pos + tripoint_rel_ms( 3, 0, 0 ) );
+                shifted.process( here, nullptr, shifted_pos + tripoint_rel_ms( 3, 0, 0 ),
+                                 item_location( map_cursor( &here, shifted_pos ), &shifted ) );
                 THEN( "cable resets fully rather than needing to be reeled in" ) {
                     CHECK_FALSE( shifted.has_link_data() );
                 }
@@ -815,7 +825,8 @@ TEST_CASE( "cable_length_checked_when_source_moves_with_map_shift", "[vehicle][p
         REQUIRE( hotplate.max_link_length() == 3 );
         here.add_item( hotplate_pos, hotplate );
         item &placed = here.i_at( hotplate_pos ).only_item();
-        placed.process( here, nullptr, hotplate_pos );
+        placed.process( here, nullptr, hotplate_pos,
+                        item_location( map_cursor( &here, hotplate_pos ), &placed ) );
         REQUIRE( placed.link_length() == 1 );
 
         WHEN( "hotplate moves one submap east as the map shifts with it" ) {
@@ -826,7 +837,7 @@ TEST_CASE( "cable_length_checked_when_source_moves_with_map_shift", "[vehicle][p
                 here.shift( point_rel_sm::west );
             } );
             REQUIRE( here.inbounds( battery_abs ) );
-            carried.process( here, nullptr, hotplate_pos );
+            carried.process( here, nullptr, hotplate_pos, item_location::nowhere );
             THEN( "over-extended cable comes loose" ) {
                 CHECK( carried.link_length() < 0 );
             }

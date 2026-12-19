@@ -3385,7 +3385,7 @@ void monster::die( map *here, Creature *nkiller )
             corpse->set_owner( *killer->as_character() );
         }
 
-        corpse->process( *here, nullptr, corpse.pos_bub( *here ) );
+        corpse->process( *here, nullptr, corpse.pos_bub( *here ), corpse );
         if( reality_bubble().inbounds( pos_abs() ) ) {
             corpse.make_active();
         }

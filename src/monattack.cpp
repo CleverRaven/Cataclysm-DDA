@@ -4383,7 +4383,7 @@ bool mattack::kamikaze( monster *z )
                                        calendar::turn ) );
             i_explodes->active = true;
             i_explodes->countdown_point = calendar::turn_zero;
-            i_explodes->process( here, nullptr, z->pos_bub() );
+            i_explodes->process( here, nullptr, z->pos_bub(), i_explodes );
             i_explodes.remove_item();
             return false;
         }

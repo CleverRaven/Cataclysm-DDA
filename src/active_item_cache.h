@@ -18,8 +18,8 @@ class item;
 struct item_reference {
     point_rel_ms location;
     safe_reference<item> item_ref;
-    // parent invalidating would also invalidate item_ref so it's safe to use a raw pointers here
-    item *parent = nullptr;
+    // Ordered outermost-to-innermost. for anything nested 2+ containers deep
+    std::vector<item *> parent_chain;
     std::vector<item_pocket const *> pocket_chain;
 
     float spoil_multiplier() const;
@@ -63,9 +63,11 @@ class active_item_cache
          * These two operations are really the same, but tailored to their usages.
          * The submap coordinates are for submaps, and the relative ones are for vehicles.
          */
-        bool add( item &it, point_sm_ms location, item *parent = nullptr,
+        bool add( item &it, point_sm_ms location,
+                  std::vector<item *> const &parent_chain = {},
                   std::vector<item_pocket const *> const &pocket_chain = {} );
-        bool add( item &it, point_rel_ms location, item *parent = nullptr,
+        bool add( item &it, point_rel_ms location,
+                  std::vector<item *> const &parent_chain = {},
                   std::vector<item_pocket const *> const &pocket_chain = {} );
 
         /**
