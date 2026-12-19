@@ -53,7 +53,7 @@
     "weight": "17 g",
     "color": "yellow",
     "price": "2 USD",
-    "price_postapoc": "50 cent",
+    "price_postapoc": "10 cent",
     "material": [ "wood" ],
     "symbol": "[",
     "use_action": {
