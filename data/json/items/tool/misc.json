@@ -46,6 +46,30 @@
   {
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
+    "id": "whistle_wood",
+    "name": { "str": "wooden whistle" },
+    "volume": "20 ml",
+    "description": "A simple whistle carved out of hardwood.",
+    "weight": "17 g",
+    "color": "yellow",
+    "price": "2 USD",
+    "price_postapoc": "10 cent",
+    "material": [ "wood" ],
+    "symbol": "[",
+    "use_action": {
+      "type": "manualnoise",
+      "use_message": "You blow the wooden whistle.",
+      "//": "Use of %s not currently supported.",
+      "noise_message": "FWEEEET!",
+      "noise_id": "misc",
+      "noise_variant": "whistle",
+      "noise": 75,
+      "moves": 100
+    }
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
     "id": "butane_can",
     "//": "8 oz canister of butane - 227g butane",
     "name": { "str": "can of butane", "str_pl": "cans of butane" },
