@@ -1794,12 +1794,17 @@ static void fire()
     }
     // offer to draw a gun from worn holster
     std::vector<std::string> options;
-    std::vector<std::function<void()>> actions;
+    std::vector<std::pair<item_location, bool>> actions;
     you.worn.fire_options( you, options, actions );
     if( !options.empty() ) {
         int sel = uilist( _( "Draw what?" ), options );
         if( sel >= 0 ) {
-            actions[sel]();
+            // if the item is a holster or slung over the shoulder
+            if( actions[sel].second ) {
+                you.invoke_item( actions[sel].first, "holster" );
+            } else {
+                you.wield( actions[sel].first );
+            }
             return;
         }
     }
