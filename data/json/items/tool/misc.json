@@ -63,7 +63,7 @@
       "noise_message": "FWEEEET!",
       "noise_id": "misc",
       "noise_variant": "whistle",
-      "noise": 100,
+      "noise": 75,
       "moves": 100
     }
   },
