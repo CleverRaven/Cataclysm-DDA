@@ -414,8 +414,6 @@ New Crafting System for Isolation Protocol
 Aftershock: Give UICA a military Aerodyne (potentially very stealable?)
 Aftershock: Pirate faction & Integrate them with  Smuggler scenario
 [Xedra Evolved] Rework elemental fae passive spell XP gain
-[MoM] Gateway (and Loci Technique) backlash can send you to the Abyss
-[MoM] Premonition\Collapsed Tower dialogue interactions
 
 ## Balance:
 Fitness bands and smart watches are more common, while pocket watches and game watches are rarer.
@@ -488,7 +486,6 @@ Wounds stage down when healing
 Bruises stage down when healing
 Add actual weariness to life-or-death combat
 Bypassing faction security is shoot on sight
-Makes fungal infections generally easier to clear and adds some more clarity.
 Rather than all dying, some ferals become cunning
 
 ## Bugfixes:
@@ -708,14 +705,8 @@ Stop non mycus from auto eating mycus comestibles
 Monsters no longer discount terrain movement penalties when stumbling
 Don't say terrain can be deconstructed when it can't
 Can't install two seats in the same vehicle tile
-Removes the false effect for fungus lessen eoc.
 Maps that include roads should also include highways
-Fix Gozu Hell outcropping palette
-Smokes offers a reward for delivering FEMA data again
 [Xedra Evolved] Prevent changeling advancement counter from falling below 0
-Fix incorrect deconstruction flags
-Update baking soda and washing soda to match borax behavior
-Remove silly cave types
 
 ## Performance:
 can_contain: calculate pocket volume once (huge speed up in special cases)
