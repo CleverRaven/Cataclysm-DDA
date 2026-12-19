@@ -222,7 +222,6 @@
 #include "visitable.h"
 #include "vpart_position.h"
 #include "vpart_range.h"
-#include "water_splash.h"
 #include "wcwidth.h"
 #include "weakpoint.h"
 #include "weather.h"
@@ -7925,6 +7924,8 @@ bool game::walk_move( const tripoint_bub_ms &dest_loc, const bool via_ramp,
         }
     }
 
+    u.make_footstep_noise();
+
     //only clatter items every so often based on activity level
     if( to_turns<int>( calendar::turn - u.last_pocket_noise ) > std::max( static_cast<int>
             ( 10 - u.activity_level() ), 1 ) ) {
@@ -7937,9 +7938,9 @@ bool game::walk_move( const tripoint_bub_ms &dest_loc, const bool via_ramp,
     }
 
     tripoint_bub_ms oldpos = pos;
-    const tripoint_abs_ms old_abs_pos = here.get_abs( oldpos );
-    const tripoint_abs_ms dest_abs = here.get_abs( dest_loc );
-    const bool moving = dest_abs != old_abs_pos;
+    tripoint_abs_ms old_abs_pos = here.get_abs( oldpos );
+
+    bool moving = dest_loc != oldpos;
 
     point_rel_sm submap_shift = place_player( dest_loc );
     point_rel_ms ms_shift = coords::project_to<coords::ms>( submap_shift );
@@ -7947,21 +7948,9 @@ bool game::walk_move( const tripoint_bub_ms &dest_loc, const bool via_ramp,
 
     if( moving ) {
         cata_event_dispatch::avatar_moves( old_abs_pos, u, here );
-    }
 
-    // A failed move or a teleport trap can leave us somewhere other than the intended tile.
-    if( moving && u.pos_abs() == dest_abs ) {
-        u.make_footstep_noise();
-        const bool animate = get_option<bool>( "ANIMATIONS" );
-        if( animate && is_wading( u ) ) {
-            // An empty curses glyph keeps the player visible under the droplets.
-            const tripoint_bub_ms foot = u.pos_bub( here );
-            draw_async_anim( foot, "weather_rain_drop", "", c_light_cyan );
-            if( ( u.is_walking() || u.is_running() ) && has_splash_water( here, oldpos ) &&
-                !here.has_vehicle_floor( oldpos ) ) {
-                draw_water_splash( here, oldpos, foot - oldpos, u.is_running() );
-            }
-        } else if( animate && u.is_running() ) {
+        // Add trail animation when sprinting
+        if( get_option<bool>( "ANIMATIONS" ) && u.is_running() ) {
             if( pos.y() < oldpos.y() ) {
                 if( pos.x() < oldpos.x() ) {
                     draw_async_anim( oldpos, "run_nw", "\\", c_light_gray );
