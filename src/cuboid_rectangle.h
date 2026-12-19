@@ -63,6 +63,12 @@ struct inclusive_rectangle : rectangle<Point> {
                   Traits::x( p_min ) > Traits::x( r.p_max ) ||
                   Traits::y( p_min ) > Traits::y( r.p_max ) );
     }
+    constexpr bool operator==( const inclusive_rectangle &rhs ) const {
+        return p_min == rhs.p_min && p_max == rhs.p_max;
+    }
+    constexpr bool operator!=( const inclusive_rectangle &rhs ) const {
+        return !( *this == rhs );
+    }
 };
 
 template<typename Tripoint, decltype( std::declval<decltype( Tripoint::dimension )>(), int() ) = 0>

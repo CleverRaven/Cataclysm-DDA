@@ -1,0 +1,162 @@
+[
+  {
+    "type": "overmap_terrain",
+    "id": "test_planned_landmark_oter",
+    "name": "test planned landmark",
+    "sym": "L",
+    "color": "white",
+    "see_cost": "none",
+    "flags": [ "SHOULD_NOT_SPAWN", "NO_ROTATE" ],
+    "uniform_terrain": "t_soil"
+  },
+  {
+    "type": "overmap_special",
+    "id": "test_planned_special",
+    "overmaps": [ { "point": [ 0, 0, 0 ], "overmap": "test_planned_landmark_oter" } ],
+    "locations": [ "wilderness" ],
+    "occurrences": [ 0, 0 ],
+    "flags": [ "PLANNED_PLACEMENT", "GLOBALLY_UNIQUE" ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "test_excl_blocked_special",
+    "overmaps": [ { "point": [ 0, 0, 0 ], "overmap": "field" } ],
+    "locations": [ "wilderness" ],
+    "occurrences": [ 0, 0 ],
+    "flags": [ "TEST_EXCL_RADIUS_FLAG" ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "test_excl_allowed_special",
+    "overmaps": [ { "point": [ 0, 0, 0 ], "overmap": "field" } ],
+    "locations": [ "wilderness" ],
+    "occurrences": [ 0, 0 ]
+  },
+  {
+    "type": "region_settings",
+    "id": "test_region_landmark_override",
+    "copy-from": "default",
+    "cities": "tiny",
+    "special_whitelist": [ "test_excl_allowed_special" ]
+  },
+  {
+    "type": "region_settings",
+    "id": "test_region_waterless",
+    "copy-from": "default",
+    "lakes": null,
+    "ocean": null
+  },
+  {
+    "type": "overmap_landmark",
+    "id": "test_landmark_det_a",
+    "overmap_special_id": "test_planned_special",
+    "allowed_areas": [ { "min": [ -5, -5 ], "max": [ 5, 5 ] } ],
+    "max_water_fraction": 1.0
+  },
+  {
+    "type": "overmap_landmark",
+    "id": "test_landmark_det_b",
+    "overmap_special_id": "test_planned_special",
+    "allowed_areas": [ { "min": [ -5, -5 ], "max": [ 5, 5 ] } ],
+    "max_water_fraction": 1.0
+  },
+  {
+    "type": "overmap_landmark",
+    "id": "test_landmark_hole",
+    "overmap_special_id": "test_planned_special",
+    "allowed_areas": [ { "min": [ 0, 0 ], "max": [ 1, 1 ] } ],
+    "excluded_areas": [ { "min": [ 0, 0 ], "max": [ 0, 1 ] }, { "min": [ 1, 0 ], "max": [ 1, 0 ] } ],
+    "max_water_fraction": 1.0
+  },
+  {
+    "type": "overmap_landmark",
+    "id": "test_landmark_excl_a",
+    "overmap_special_id": "test_planned_special",
+    "allowed_areas": [ { "min": [ 0, 0 ], "max": [ 0, 0 ] } ],
+    "exclusive_overmap": true,
+    "max_water_fraction": 1.0
+  },
+  {
+    "type": "overmap_landmark",
+    "id": "test_landmark_excl_b",
+    "overmap_special_id": "test_planned_special",
+    "allowed_areas": [ { "min": [ 0, 0 ], "max": [ 1, 0 ] } ],
+    "exclusive_overmap": false,
+    "max_water_fraction": 1.0
+  },
+  {
+    "type": "overmap_landmark",
+    "id": "test_landmark_share_a",
+    "overmap_special_id": "test_planned_special",
+    "region_settings": "default",
+    "allowed_areas": [ { "min": [ 2, 2 ], "max": [ 2, 2 ] } ],
+    "exclusive_overmap": false,
+    "max_water_fraction": 1.0
+  },
+  {
+    "type": "overmap_landmark",
+    "id": "test_landmark_share_b",
+    "overmap_special_id": "test_planned_special",
+    "region_settings": "default",
+    "allowed_areas": [ { "min": [ 2, 2 ], "max": [ 2, 2 ] } ],
+    "exclusive_overmap": false,
+    "max_water_fraction": 1.0
+  },
+  {
+    "type": "overmap_landmark",
+    "id": "test_landmark_noreg",
+    "overmap_special_id": "test_planned_special",
+    "allowed_areas": [ { "min": [ 0, 0 ], "max": [ 0, 0 ] } ],
+    "exclusive_overmap": false,
+    "max_water_fraction": 1.0
+  },
+  {
+    "type": "overmap_landmark",
+    "id": "test_landmark_withreg",
+    "overmap_special_id": "test_planned_special",
+    "region_settings": "default",
+    "allowed_areas": [ { "min": [ 0, 0 ], "max": [ 1, 0 ] } ],
+    "exclusive_overmap": false,
+    "max_water_fraction": 1.0
+  },
+  {
+    "type": "overmap_landmark",
+    "id": "test_landmark_reg_first",
+    "overmap_special_id": "test_planned_special",
+    "region_settings": "default",
+    "allowed_areas": [ { "min": [ 0, 0 ], "max": [ 0, 0 ] } ],
+    "exclusive_overmap": false,
+    "max_water_fraction": 1.0
+  },
+  {
+    "type": "overmap_landmark",
+    "id": "test_landmark_noreg_second",
+    "overmap_special_id": "test_planned_special",
+    "allowed_areas": [ { "min": [ 0, 0 ], "max": [ 1, 0 ] } ],
+    "exclusive_overmap": false,
+    "max_water_fraction": 1.0
+  },
+  {
+    "type": "overmap_landmark",
+    "id": "test_landmark_water_avoid",
+    "overmap_special_id": "test_planned_special",
+    "allowed_areas": [ { "min": [ 0, 0 ], "max": [ 0, 0 ] }, { "min": [ 25, 0 ], "max": [ 25, 0 ] } ],
+    "max_water_fraction": 0.5
+  },
+  {
+    "type": "overmap_landmark",
+    "id": "test_landmark_excl_radius",
+    "overmap_special_id": "test_planned_special",
+    "allowed_areas": [ { "min": [ 0, 0 ], "max": [ 0, 0 ] } ],
+    "max_water_fraction": 1.0,
+    "exclusion_zone": { "radius": 45, "flags": [ "TEST_EXCL_RADIUS_FLAG" ] }
+  },
+  {
+    "type": "overmap_landmark",
+    "id": "test_landmark_override_om",
+    "overmap_special_id": "test_planned_special",
+    "region_settings": "test_region_landmark_override",
+    "allowed_areas": [ { "min": [ 0, 25 ], "max": [ 0, 25 ] } ],
+    "max_water_fraction": 1.0
+  }
+]

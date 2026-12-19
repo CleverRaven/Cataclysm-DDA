@@ -39,6 +39,7 @@ see their info later in this document.
 | `default_oter`           |  array of `oter_id`                 | Default overmap terrain for this region, listed from z=10 to z=-10    |
 | `default_groundcover`    |  weighted list of `oter_id`         | List of terrain types and weights applied as default ground cover.    |
 | `feature_flag_settings`  |  two lists of strings               | Defines operations on overmap features based on their flags.          |
+| `special_whitelist`      |  array of `overmap_special_id`      | Optional list of overmap special IDs allowed to spawn in this region. Unlike `feature_flag_settings.whitelist`, this does not filter map extras and does not block planned landmarks. |
 | `connections`            | `overmap_connection_id` fields      | Defines what overmap connections this region uses.                    |
 
 ### Example
@@ -454,6 +455,7 @@ relative placements of various classes of buildings.
 | `parks`                | Weighted list of overmap terrains and specials used for parks.                |
 | `shops`                | Weighted list of overmap terrains and specials used for shops.                |
 | `city_size`            | Required Setting. Size of cities. Larger number = bigger cities. 0 = no cities. Range: 0 - 16   |
+| `city_size_range`      | Optional `[ min, max ]` range (2 - 55) that overrides random city-size scaling. Cannot be combined with `is_megacity` or `city_size` <= 0. |
 | `city_spacing`         | Space between cities. Larger number = more space between cities. Range: 0 - 8 |
 | `is_megacity`          | Special flag to trigger special map generation. Generates a megacity.         |
 

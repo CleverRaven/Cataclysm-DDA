@@ -1,6 +1,5 @@
 #include <algorithm>
 #include <array>
-#include <climits>
 #include <cmath>
 #include <cstdlib>
 #include <memory>
@@ -368,35 +367,98 @@ void overmap::place_lakes( const std::vector<const overmap *> &neighbor_overmaps
     }
 }
 
-// helper function for code deduplication, as it is needed multiple times
-float overmap::calculate_ocean_gradient( const point_om_omt &p, const point_abs_om this_om )
+static float ocean_gradient_at( const point_om_omt &p, const point_abs_om &this_om,
+                                const region_settings_ocean &settings_ocean )
 {
-    const region_settings_ocean &settings_ocean = settings->get_settings_ocean();
-    const int northern_ocean = settings_ocean.ocean_start_north.value_or( INT_MAX );
-    const int eastern_ocean = settings_ocean.ocean_start_east.value_or( INT_MAX );
-    const int western_ocean = settings_ocean.ocean_start_west.value_or( INT_MAX );
-    const int southern_ocean = settings_ocean.ocean_start_south.value_or( INT_MAX );
-
     float ocean_adjust_N = 0.0f;
     float ocean_adjust_E = 0.0f;
     float ocean_adjust_W = 0.0f;
     float ocean_adjust_S = 0.0f;
-    if( this_om.y() <= northern_ocean * -1 ) {
+    if( settings_ocean.ocean_start_north && this_om.y() <= -*settings_ocean.ocean_start_north ) {
         ocean_adjust_N = 0.0005f * static_cast<float>( OMAPY - p.y()
-                         + std::abs( ( this_om.y() + northern_ocean ) * OMAPY ) );
+                         + std::abs( ( this_om.y() + *settings_ocean.ocean_start_north ) * OMAPY ) );
     }
-    if( this_om.x() >= eastern_ocean ) {
-        ocean_adjust_E = 0.0005f * static_cast<float>( p.x() + ( this_om.x() - eastern_ocean )
-                         * OMAPX );
+    if( settings_ocean.ocean_start_east && this_om.x() >= *settings_ocean.ocean_start_east ) {
+        ocean_adjust_E = 0.0005f * static_cast<float>( p.x()
+                         + ( this_om.x() - *settings_ocean.ocean_start_east ) * OMAPX );
     }
-    if( this_om.x() <= western_ocean * -1 ) {
+    if( settings_ocean.ocean_start_west && this_om.x() <= -*settings_ocean.ocean_start_west ) {
         ocean_adjust_W = 0.0005f * static_cast<float>( OMAPX - p.x()
-                         + std::abs( ( this_om.x() + western_ocean ) * OMAPX ) );
+                         + std::abs( ( this_om.x() + *settings_ocean.ocean_start_west ) * OMAPX ) );
     }
-    if( this_om.y() >= southern_ocean ) {
-        ocean_adjust_S = 0.0005f * static_cast<float>( p.y() + ( this_om.y() - southern_ocean ) * OMAPY );
+    if( settings_ocean.ocean_start_south && this_om.y() >= *settings_ocean.ocean_start_south ) {
+        ocean_adjust_S = 0.0005f * static_cast<float>( p.y()
+                         + ( this_om.y() - *settings_ocean.ocean_start_south ) * OMAPY );
     }
     return std::max( { ocean_adjust_N, ocean_adjust_E, ocean_adjust_W, ocean_adjust_S } );
+}
+
+float overmap::calculate_ocean_gradient( const point_om_omt &p, const point_abs_om this_om )
+{
+    return ocean_gradient_at( p, this_om, settings->get_settings_ocean() );
+}
+
+float overmap::estimate_water_fraction( const point_abs_om &om_pos,
+                                        const region_settings &settings,
+                                        const unsigned int world_seed )
+{
+    const bool has_lake = settings.overmap_lake.has_value();
+    const bool has_ocean = settings.overmap_ocean.has_value();
+    if( !has_lake && !has_ocean ) {
+        return 0.0f;
+    }
+
+    const point_abs_omt origin = project_to<coords::omt>( om_pos );
+    const region_settings_lake *settings_lake = has_lake ? &settings.get_settings_lake() : nullptr;
+    const region_settings_ocean *settings_ocean = has_ocean ? &settings.get_settings_ocean() : nullptr;
+
+    const bool in_ocean_zone = settings_ocean != nullptr && (
+                                   ( settings_ocean->ocean_start_north && om_pos.y() <= -*settings_ocean->ocean_start_north ) ||
+                                   ( settings_ocean->ocean_start_east && om_pos.x() >= *settings_ocean->ocean_start_east ) ||
+                                   ( settings_ocean->ocean_start_west && om_pos.x() <= -*settings_ocean->ocean_start_west ) ||
+                                   ( settings_ocean->ocean_start_south && om_pos.y() >= *settings_ocean->ocean_start_south ) );
+
+    std::optional<om_noise::om_noise_layer_lake> lake_noise;
+    if( settings_lake != nullptr ) {
+        lake_noise.emplace( origin, world_seed );
+    }
+    std::optional<om_noise::om_noise_layer_ocean> ocean_noise;
+    if( in_ocean_zone ) {
+        ocean_noise.emplace( origin, world_seed );
+    }
+
+    constexpr int sample_step = 6;
+    static_assert( OMAPX % sample_step == 0 && OMAPY % sample_step == 0,
+                   "sample_step must divide overmap dimensions evenly" );
+
+    int water_samples = 0;
+    int total_samples = 0;
+
+    for( int y = 0; y < OMAPY; y += sample_step ) {
+        for( int x = 0; x < OMAPX; x += sample_step ) {
+            const point_om_omt p( x, y );
+            ++total_samples;
+
+            bool is_water = false;
+            if( ocean_noise ) {
+                const float ocean_adjust = ocean_gradient_at( p, om_pos, *settings_ocean );
+                if( ocean_adjust > 0.0f &&
+                    ocean_noise->noise_at( p ) + ocean_adjust > settings_ocean->noise_threshold_ocean ) {
+                    is_water = true;
+                }
+            }
+            if( !is_water && lake_noise ) {
+                const bool exceeds_threshold =
+                    lake_noise->noise_at( p ) > settings_lake->noise_threshold_lake;
+                is_water = ( settings_lake->invert_lakes != exceeds_threshold );
+            }
+            if( is_water ) {
+                ++water_samples;
+            }
+        }
+    }
+
+    return static_cast<float>( water_samples ) / static_cast<float>( total_samples );
 }
 
 void overmap::place_oceans( const std::vector<const overmap *> &neighbor_overmaps )

@@ -582,6 +582,7 @@ void region_settings_city::load( const JsonObject &jo, std::string_view )
     optional( jo, was_loaded, "houses", houses.buildings, building_bin_reader );
     optional( jo, was_loaded, "shops", shops.buildings, building_bin_reader );
     optional( jo, was_loaded, "parks", parks.buildings, building_bin_reader );
+    optional( jo, was_loaded, "city_size_range", city_size_range );
 }
 
 void region_settings_map_extras::load( const JsonObject &jo, std::string_view )
@@ -639,6 +640,9 @@ void region_settings::load( const JsonObject &jo, std::string_view )
 
     optional( jo, was_loaded, "max_urbanity", max_urban, 8 );
     optional( jo, was_loaded, "urbanity_increase", urban_increase, { 0, 0, 0, 0 } );
+
+    optional( jo, was_loaded, "special_whitelist", special_whitelist,
+              auto_flags_reader<overmap_special_id> {} );
 }
 
 void region_settings::finalize()
@@ -672,6 +676,21 @@ void region_settings::finalize_all()
     if( !DEFAULT_REGION.is_valid() ) {
         debugmsg( "id: `default` region settings were not loaded or failed to load" );
     }
+}
+
+void region_settings::check() const
+{
+    for( const overmap_special_id &sp_id : special_whitelist ) {
+        if( !sp_id.is_valid() ) {
+            debugmsg( "region_settings %s has invalid overmap_special %s in special_whitelist",
+                      id.str(), sp_id.str() );
+        }
+    }
+}
+
+void region_settings::check_consistency()
+{
+    region_settings_factory.check();
 }
 
 void groundcover_extra::finalize()   // FIXME: return bool for failure
@@ -807,6 +826,23 @@ void region_settings_city::finalize()
         debugmsg( "region_settings_city(%s) city_spacing(%d) is outside the bounds of 0 to 8", id.c_str(),
                   city_spacing );
         city_size = std::clamp( city_spacing, 0, 8 );
+    }
+    if( city_size_range ) {
+        if( is_megacity ) {
+            debugmsg( "region_settings_city(%s) sets both is_megacity and city_size_range",
+                      id.c_str() );
+        }
+        if( city_size <= 0 ) {
+            debugmsg( "region_settings_city(%s) sets city_size_range but city_size(%d) disables cities",
+                      id.c_str(), city_size );
+        }
+        auto &[min_size, max_size] = *city_size_range;
+        if( min_size < 2 || max_size > 55 || min_size > max_size ) {
+            debugmsg( "region_settings_city(%s) city_size_range [%d, %d] must be 2 <= min <= max <= 55",
+                      id.c_str(), min_size, max_size );
+            min_size = std::clamp( min_size, 2, 55 );
+            max_size = std::clamp( max_size, min_size, 55 );
+        }
     }
     houses.finalize();
     shops.finalize();

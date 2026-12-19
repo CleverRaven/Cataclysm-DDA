@@ -65,6 +65,11 @@
   - [Cities](#cities)
     - [Fields](#fields-6)
     - [Example](#example-5)
+  - [Overmap Landmark](#overmap-landmark)
+    - [Fields](#fields-7)
+    - [Region override](#region-override)
+    - [Exclusion zone](#exclusion-zone)
+    - [Example](#example-6)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -1364,4 +1369,82 @@ Note that no random cities would be spawned if there is at least one city define
     "pos": [ 57, 94 ]
   }
 }
+```
+
+## Overmap Landmark
+
+An `overmap_landmark` reserves an overmap coordinate for a specific `overmap_special`
+when a dimension is initialized, without generating any overmaps up front.  The referenced special
+must have the `PLANNED_PLACEMENT` flag (which skips normal random placement) and the landmark ID
+must be listed in a `dimension`'s `"landmarks"` array (see [DIMENSIONS.md](DIMENSIONS.md)).  When that planned overmap is eventually generated, the landmark special is placed first,
+bypassing any `special_whitelist`, and any configured `region_settings` override or
+`exclusion_zone` is applied.
+
+### Fields
+
+| Identifier               | Description                                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| `type`                   | Must be `"overmap_landmark"`.                                                                                                 |
+| `id`                     | Unique id.                                                                                                                    |
+| `overmap_special_id`     | Required. ID of the `overmap_special` to place (must have the `PLANNED_PLACEMENT` flag).                                      |
+| `allowed_areas`          | Required. List of inclusive overmap coordinate rectangles `{ "min": [ x, y ], "max": [ x, y ] }` where the landmark may be planned. |
+| `excluded_areas`         | Optional. List of inclusive overmap coordinate rectangles carved out from `allowed_areas`.                                    |
+| `region_settings`        | Optional `region_settings` ID (see [REGION_SETTINGS.md](REGION_SETTINGS.md)) that overrides the dimension's default region for this landmark's overmap (for example, a custom region using `"cities": "tiny"` or `"special_whitelist"`). |
+| `max_water_fraction`     | Maximum estimated water fraction (`0.0` - `1.0`) for candidate overmaps; falls back to the driest sampled candidate. Default `0.5`. |
+| `exclusive_overmap`      | If `true`, no other landmark may share the chosen overmap. Default `true`.                                                    |
+| `max_placement_attempts` | Number of placement retries on the planned overmap before marking the landmark `FAILED`. Default `10`.                        |
+| `exclusion_zone`         | Optional object blocking matching specials from spawning within a radius around the placed landmark on the same overmap.      |
+
+### Region override
+
+Setting `region_settings` assigns that `region_settings` ID to the planned overmap before it is
+generated, replacing the dimension's normal region for that entire overmap.  This lets a landmark
+control its surrounding terrain without affecting the rest of the world, for example copying
+`"default"` with `"cities": "tiny"` so large cities do not crowd out the landmark, tuning
+forests or water, or setting `"special_whitelist"` to limit which other specials can spawn on
+that overmap (planned landmarks themselves bypass `special_whitelist`).
+
+During planning, the overridden `region_settings` is used to estimate `max_water_fraction`.
+Two non-exclusive (`"exclusive_overmap": false`) landmarks can share an overmap only if neither
+sets `region_settings` or both specify the same `region_settings` ID.
+
+### Exclusion zone
+
+| Identifier | Description                                                                                          |
+| ---------- | ---------------------------------------------------------------------------------------------------- |
+| `radius`   | Required positive integer radius in overmap terrain tiles (OMT) around the placed landmark.          |
+| `flags`    | Optional list of `overmap_special` flags to exclude within `radius`.                                 |
+| `specials` | Optional list of `overmap_special` IDs to exclude within `radius`. At least one flag or special is required. |
+
+### Example
+
+Region Override:
+```jsonc
+[
+  {
+    "type": "region_settings",
+    "id": "example_landmark_region",
+    "copy-from": "default",
+    "cities": "tiny",
+    "special_whitelist": [ "Cabin", "Farm" ]
+  },
+```
+Full landmark definition:
+```jsonc
+  {
+    "type": "overmap_landmark",
+    "id": "example_landmark",
+    "overmap_special_id": "example_planned_special",
+    "region_settings": "example_landmark_region",
+    "allowed_areas": [ { "min": [ -4, -4 ], "max": [ 4, 4 ] } ],
+    "excluded_areas": [ { "min": [ -1, -1 ], "max": [ 1, 1 ] } ],
+    "max_water_fraction": 0.4,
+    "exclusive_overmap": true,
+    "exclusion_zone": {
+      "radius": 30,
+      "flags": [ "FUNGAL", "MI-GO" ],
+      "specials": [ "triffid_grove" ]
+    }
+  }
+]
 ```
