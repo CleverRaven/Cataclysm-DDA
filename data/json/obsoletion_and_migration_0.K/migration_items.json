@@ -13,5 +13,35 @@
     "type": "MIGRATION",
     "id": "homemade_polehammer_makeshift",
     "replace": "homemade_polehammer"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "tourniquet_upper",
+    "replace": "tourniquet"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "tourniquet_upper_XL",
+    "replace": "tourniquet"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "tourniquet_upper_XS",
+    "replace": "tourniquet"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "tourniquet_lower",
+    "replace": "tourniquet"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "tourniquet_lower_XL",
+    "replace": "tourniquet"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "tourniquet_lower_XS",
+    "replace": "tourniquet"
   }
 ]

@@ -202,6 +202,7 @@
     "damage_required": [ 35, 59 ],
     "pain": [ 35, 45 ],
     "wound_progression": [ { "id": "bone_broken", "chance": 95 } ],
+    "flags": [ "BONE_WOUND" ],
     "limb_scores": [
       { "score": "manip", "mod": 1 },
       { "score": "block", "mod": 1 },
@@ -227,6 +228,7 @@
     "damage_types": [ "bash" ],
     "damage_required": [ 60, 120 ],
     "pain": [ 40, 49 ],
+    "flags": [ "BONE_WOUND" ],
     "limb_scores": [
       { "score": "manip", "mod": 1 },
       { "score": "block", "mod": 1 },

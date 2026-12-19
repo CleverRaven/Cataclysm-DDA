@@ -10,7 +10,15 @@
       { "text": "Why don't these robots attack me?", "topic": "TALK_BALTHAZAR_MEET_ROBOT_WEAK" },
       { "text": "Hold on, why are you locked in here?", "topic": "TALK_BALTHAZAR_MEET_BUNKER_WEAK" },
       { "text": "So who are you?", "topic": "TALK_BALTHAZAR_MEET_BALTHAZAR_WEAK" },
-      { "text": "Walk away.", "topic": "TALK_DONE" }
+      { "text": "Walk away.", "topic": "TALK_DONE" },
+      {
+        "text": "[Sense Minds] *Try to find Balthazar in the bunker*",
+        "topic": "TALK_BALTHAZAR_MEET_WEAK_SENSE_MINDS",
+        "condition": {
+          "and": [ { "not": { "u_has_effect": "effect_mom_sensed_minds" } }, { "test_eoc": "EOC_CONDITION_MOM_TELEPATH_SENSE_MINDS" } ]
+        },
+        "effect": { "u_add_effect": "effect_mom_sensed_minds", "duration": 1 }
+      }
     ]
   },
   {
@@ -138,7 +146,15 @@
     "//": "This never happened, Balthazar took advantage of the confusion that the Cataclysm brought and shot the guards in its lucidity.",
     "responses": [
       { "text": "That sounds rough.", "topic": "TALK_BALTHAZAR_MEET_BUNKER_FOLLOWUP_WEAK" },
-      { "text": "So who are you?", "topic": "TALK_BALTHAZAR_MEET_BALTHAZAR_WEAK" }
+      { "text": "So who are you?", "topic": "TALK_BALTHAZAR_MEET_BALTHAZAR_WEAK" },
+      {
+        "text": "[Sense Minds] *Try to find Balthazar in the bunker*",
+        "topic": "TALK_BALTHAZAR_MEET_BUNKER_WEAK_SENSE_MINDS",
+        "condition": {
+          "and": [ { "not": { "u_has_effect": "effect_mom_sensed_minds" } }, { "test_eoc": "EOC_CONDITION_MOM_TELEPATH_SENSE_MINDS" } ]
+        },
+        "effect": { "u_add_effect": "effect_mom_sensed_minds", "duration": 1 }
+      }
     ]
   },
   {

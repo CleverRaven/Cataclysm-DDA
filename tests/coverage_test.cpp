@@ -307,7 +307,7 @@ TEST_CASE( "Off_Limb_Ghost_ablative_vest", "[coverage]" )
         dude.wear_item( full, false );
         damage_instance du_full = damage_instance( damage_bullet, 100.0f );
         dude.absorb_hit( weakpoint_attack(), bodypart_id( "leg_l" ), du_full );
-        check_near( "Damage Protected", du_full.total_damage(), 0.0f, 0.1f );
+        check_near( "Bullet Damage Protected", du_full.type_damage( damage_bullet ), 0.0f, 0.1f );
     }
 }
 

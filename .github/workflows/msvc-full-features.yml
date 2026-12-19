@@ -114,7 +114,7 @@ jobs:
     - name: Install ccache
       id: install-ccache
       run: |
-        unzip ccache-4.6.1-windows-x86_64.zip
+        Expand-Archive -Path ccache-4.6.1-windows-x86_64.zip -DestinationPath ./
         cp ccache-4.6.1-windows-x86_64/ccache.exe ccache-4.6.1-windows-x86_64/cl.exe
         cp ccache-4.6.1-windows-x86_64/ccache.exe ccache-4.6.1-windows-x86_64/clang-cl.exe
         mv ccache-4.6.1-windows-x86_64 $env:CDDA_CCACHE_PATH

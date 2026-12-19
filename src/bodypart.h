@@ -220,8 +220,6 @@ struct body_part_type {
 
     public:
         bodypart_str_id id;
-        // Legacy "string id"
-        std::string legacy_id;
         // "Parent" of this part for damage purposes - main parts are their own "parents"
         bodypart_str_id main_part;
         // "Parent" of this part for connectedness - should be next part towards head.
@@ -336,6 +334,9 @@ struct body_part_type {
 
     public:
         stat_hp_mods hp_mods;
+        // this bodypart is actually multiples of some smaller limbs, like eyes.
+        // Currently used for proper plural of limbs
+        int multiples_of = 1;
         bool unarmed_bonus = false;
         // if a limb is vital and at 0 hp, you die.
         bool is_vital = false;
@@ -391,6 +392,8 @@ struct body_part_type {
                 &covered );
 
         std::vector<bodypart_str_id> get_all_combined_similar_bodyparts() const;
+        bool can_bleed() const;
+        bool support_using_tourniquet() const;
 };
 
 struct layer_details {
@@ -510,7 +513,7 @@ class bodypart
 
         void add_or_worsen_wound( wound_type_id wd, const Character *who, dealt_damage_instance &ddi );
         void add_or_worsen_wound( const wound &wd, const Character *who, dealt_damage_instance &ddi );
-
+        int get_wound_hp_damage() const;
         void add_wound( const wound &wd );
         void add_wound( wound_type_id wd, const Character &who, float damage );
         void add_wound( wound_type_id wd, const Character &who, dealt_damage_instance &ddi );
@@ -602,6 +605,11 @@ std::string body_part_name_accusative( const bodypart_id &bp, int number = 1 );
 /** Returns the name of the body parts in a context where the name is used as
  * a heading or title e.g. "Left Arm". */
 std::string body_part_name_as_heading( const bodypart_id &bp, int number );
+
+// equivalent of n_gettext() function, that selects the message depending on the amount provided
+// but works with bodypart weird plural interactions
+std::string n_gettext_bp( const bodypart_id &bp, const char *msg, const char *msg_plural,
+                          std::size_t amt = 1 );
 
 /** Returns the body part text to be displayed in the HP bar */
 std::string body_part_hp_bar_ui_text( const bodypart_id &bp );

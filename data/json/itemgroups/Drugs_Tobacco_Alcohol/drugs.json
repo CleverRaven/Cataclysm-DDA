@@ -916,7 +916,7 @@
     "subtype": "collection",
     "container-item": { "item": "ipok", "variant": "bleed_control" },
     "entries": [
-      { "item": "tourniquet_upper" },
+      { "item": "tourniquet" },
       { "item": "emergency_bandage" },
       { "item": "bandages", "count": 2 },
       { "item": "medical_gauze", "count": 4 },

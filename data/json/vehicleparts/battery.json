@@ -149,6 +149,25 @@
     "flags": [ "BATTERY", "NEEDS_BATTERY_MOUNT" ]
   },
   {
+    "id": "battery_12v_rv",
+    "copy-from": "battery_car",
+    "type": "vehicle_part",
+    "name": { "str": "12v AGM battery" },
+    "item": "battery_12v_rv",
+    "requirements": {
+      "install": { "skills": [ [ "mechanics", 2 ] ], "time": "25 m", "using": [ [ "welding_standard", 50 ] ] },
+      "removal": { "skills": [ [ "mechanics", 2 ] ], "time": "5 m", "using": "vehicle_weld_removal" }
+    },
+    "breaks_into": [
+      { "item": "lead", "count": [ 1680, 2380 ] },
+      { "item": "chem_sulphuric_acid", "count": [ 5, 8 ], "container-item": "null" },
+      { "item": "plastic_chunk", "count": [ 14, 20 ] },
+      { "item": "scrap", "count": [ 2, 3 ] },
+      { "item": "shredded_rubber", "count": [ 10, 14 ] }
+    ],
+    "flags": [ "BATTERY" ]
+  },
+  {
     "id": "car_light_minus_battery_cell",
     "copy-from": "battery_car",
     "type": "vehicle_part",

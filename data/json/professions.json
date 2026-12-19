@@ -789,7 +789,7 @@
     "description": "At the start of the Cataclysm, you hunkered down in a bomb shelter.  You've spent the past months eating canned food, reading books, and tinkering.  Now it is winter - time to face the world above.",
     "npc_background": "BG_survival_story_EVACUEE",
     "points": 4,
-    "proficiencies": [ "prof_fibers", "prof_knitting", "prof_carving" ],
+    "proficiencies": [ "prof_fibers", "prof_knitting", "prof_carving", "prof_emergency_wound_care" ],
     "skills": [
       { "level": 3, "name": "fabrication" },
       { "level": 3, "name": "mechanics" },
@@ -1427,7 +1427,8 @@
       "prof_knives_familiar",
       "prof_gross_anatomy",
       "prof_auto_rifles_familiar",
-      "prof_auto_pistols_familiar"
+      "prof_auto_pistols_familiar",
+      "prof_emergency_wound_care"
     ],
     "skills": [
       { "level": 5, "name": "gun" },
@@ -1492,7 +1493,8 @@
       "prof_metalworking",
       "prof_welding_basic",
       "prof_welding",
-      "prof_gun_cleaning"
+      "prof_gun_cleaning",
+      "prof_emergency_wound_care"
     ],
     "skills": [
       { "level": 5, "name": "mechanics" },
@@ -1549,7 +1551,8 @@
       "prof_knives_familiar",
       "prof_gross_anatomy",
       "prof_auto_rifles_familiar",
-      "prof_auto_pistols_familiar"
+      "prof_auto_pistols_familiar",
+      "prof_emergency_wound_care"
     ],
     "skills": [
       { "level": 7, "name": "swimming" },
@@ -1595,7 +1598,7 @@
     "description": "After being discharged from the armed forces, you were sent to a veterans' hospital for treatment.  Just when you thought you'd overcome your traumas and readjusted to civilian life, the world has come to an end and your worst nightmare has become a reality: life in an endless battlefield.",
     "npc_background": "BG_survival_story_SOLDIER",
     "points": 3,
-    "proficiencies": [ "prof_gunsmithing_basic", "prof_gun_cleaning" ],
+    "proficiencies": [ "prof_gunsmithing_basic", "prof_gun_cleaning", "prof_emergency_wound_care" ],
     "skills": [
       { "level": 4, "name": "gun" },
       { "level": 4, "name": "rifle" },
@@ -1749,7 +1752,15 @@
     "description": "Your job was simple: Keep the army moving.  You built bridges, you built roads, you destroyed fortifications, and you cleared mines.  It has been years since you last handled a rifle in basic training; now might be the time to dust off those skills.",
     "npc_background": "BG_survival_story_SOLDIER",
     "points": 7,
-    "proficiencies": [ "prof_gunsmithing_basic", "prof_traps", "prof_trapsetting", "prof_disarming", "prof_spotting", "prof_gun_cleaning" ],
+    "proficiencies": [
+      "prof_gunsmithing_basic",
+      "prof_traps",
+      "prof_trapsetting",
+      "prof_disarming",
+      "prof_spotting",
+      "prof_gun_cleaning",
+      "prof_emergency_wound_care"
+    ],
     "skills": [
       { "level": 7, "name": "traps" },
       { "level": 6, "name": "fabrication" },
@@ -1806,7 +1817,8 @@
       "prof_gun_cleaning",
       "prof_knives_familiar",
       "prof_auto_rifles_familiar",
-      "prof_auto_pistols_familiar"
+      "prof_auto_pistols_familiar",
+      "prof_emergency_wound_care"
     ],
     "skills": [
       { "level": 6, "name": "speech" },
@@ -1870,7 +1882,8 @@
       "prof_gun_cleaning",
       "prof_knives_familiar",
       "prof_auto_rifles_familiar",
-      "prof_auto_pistols_familiar"
+      "prof_auto_pistols_familiar",
+      "prof_emergency_wound_care"
     ],
     "skills": [
       { "level": 4, "name": "gun" },
@@ -1929,6 +1942,7 @@
       "prof_gunsmithing_basic",
       "prof_spotting",
       "prof_wound_care",
+      "prof_emergency_wound_care",
       "prof_gun_cleaning",
       "prof_knives_familiar",
       "prof_gross_anatomy",
@@ -1995,7 +2009,8 @@
       "prof_knives_familiar",
       "prof_gross_anatomy",
       "prof_auto_rifles_familiar",
-      "prof_auto_pistols_familiar"
+      "prof_auto_pistols_familiar",
+      "prof_emergency_wound_care"
     ],
     "skills": [
       { "level": 7, "name": "gun" },
@@ -2063,7 +2078,8 @@
       "prof_gun_cleaning",
       "prof_knives_familiar",
       "prof_gross_anatomy",
-      "prof_auto_rifles_familiar"
+      "prof_auto_rifles_familiar",
+      "prof_emergency_wound_care"
     ],
     "skills": [
       { "level": 7, "name": "gun" },
@@ -2217,6 +2233,7 @@
     "proficiencies": [
       "prof_wound_care",
       "prof_wound_care_expert",
+      "prof_emergency_wound_care",
       "prof_intro_biology",
       "prof_intro_chemistry",
       "prof_physiology",
@@ -2266,6 +2283,7 @@
     "proficiencies": [
       "prof_wound_care",
       "prof_wound_care_expert",
+      "prof_emergency_wound_care",
       "prof_intro_biology",
       "prof_intro_chemistry",
       "prof_physiology",
@@ -2318,6 +2336,7 @@
     "skills": [ { "level": 5, "name": "firstaid" }, { "level": 1, "name": "speech" }, { "level": 5, "name": "chemistry" } ],
     "proficiencies": [
       "prof_wound_care",
+      "prof_emergency_wound_care",
       "prof_intro_biology",
       "prof_intro_chemistry",
       "prof_organic_chemistry",
@@ -2521,7 +2540,7 @@
     "npc_background": "BG_survival_story_MEDICAL",
     "points": 1,
     "skills": [ { "level": 3, "name": "firstaid" }, { "level": 3, "name": "cooking" }, { "level": 3, "name": "speech" } ],
-    "proficiencies": [ "prof_wound_care" ],
+    "proficiencies": [ "prof_wound_care", "prof_emergency_wound_care" ],
     "items": {
       "both": {
         "entries": [
@@ -2568,7 +2587,8 @@
       "prof_fletching",
       "prof_carving",
       "prof_gun_cleaning",
-      "prof_knives_familiar"
+      "prof_knives_familiar",
+      "prof_emergency_wound_care"
     ],
     "skills": [
       { "level": 6, "name": "survival" },
@@ -3627,6 +3647,8 @@
     "proficiencies": [
       "prof_wound_care",
       "prof_wound_care_expert",
+      "prof_emergency_wound_care",
+      "prof_emergency_wound_care_expert",
       "prof_burn_care",
       "prof_gross_anatomy",
       "prof_intro_biology",
@@ -3831,7 +3853,7 @@
     "description": "Your days of patrolling the park and protecting people and wildlife from each other have taught you many useful skills.  After finding a gruesome scene at a campsite and getting no response when you radioed for help, you stockpiled as many supplies as possible and set out in your pickup looking for answers.",
     "npc_background": "BG_survival_story_WORKER_PUBLIC",
     "points": 5,
-    "proficiencies": [ "prof_driver", "prof_wound_care" ],
+    "proficiencies": [ "prof_driver", "prof_wound_care", "prof_emergency_wound_care" ],
     "skills": [
       { "level": 5, "name": "survival" },
       { "level": 5, "name": "firstaid" },
@@ -4556,7 +4578,7 @@
       { "level": 3, "name": "swimming" },
       { "level": 4, "name": "driving" }
     ],
-    "proficiencies": [ "prof_burn_care", "prof_wound_care" ],
+    "proficiencies": [ "prof_burn_care", "prof_wound_care", "prof_emergency_wound_care" ],
     "items": {
       "both": {
         "entries": [
@@ -5341,7 +5363,7 @@
       { "level": 2, "name": "bashing" },
       { "level": 2, "name": "swimming" }
     ],
-    "proficiencies": [ "prof_wound_care", "prof_gun_cleaning" ],
+    "proficiencies": [ "prof_wound_care", "prof_gun_cleaning", "prof_emergency_wound_care" ],
     "items": {
       "both": {
         "entries": [
@@ -5428,7 +5450,8 @@
       "prof_gun_cleaning",
       "prof_knives_familiar",
       "prof_auto_rifles_familiar",
-      "prof_auto_pistols_familiar"
+      "prof_auto_pistols_familiar",
+      "prof_emergency_wound_care"
     ],
     "skills": [
       { "level": 4, "name": "gun" },
@@ -5817,7 +5840,7 @@
       { "level": 3, "name": "firstaid" },
       { "level": 3, "name": "traps" }
     ],
-    "proficiencies": [ "prof_fibers", "prof_fibers_rope", "prof_lockpicking", "prof_gun_cleaning" ],
+    "proficiencies": [ "prof_fibers", "prof_fibers_rope", "prof_lockpicking", "prof_gun_cleaning", "prof_emergency_wound_care" ],
     "items": {
       "both": {
         "entries": [
@@ -6530,7 +6553,8 @@
       "prof_knives_familiar",
       "prof_auto_rifles_familiar",
       "prof_auto_pistols_familiar",
-      "prof_gross_anatomy"
+      "prof_gross_anatomy",
+      "prof_emergency_wound_care"
     ],
     "skills": [
       { "level": 4, "name": "gun" },
@@ -6588,7 +6612,8 @@
       "prof_gun_cleaning",
       "prof_knives_familiar",
       "prof_auto_rifles_familiar",
-      "prof_auto_pistols_familiar"
+      "prof_auto_pistols_familiar",
+      "prof_emergency_wound_care"
     ],
     "skills": [
       { "level": 4, "name": "gun" },
@@ -6649,7 +6674,8 @@
       "prof_gun_cleaning",
       "prof_knives_familiar",
       "prof_auto_rifles_familiar",
-      "prof_auto_pistols_familiar"
+      "prof_auto_pistols_familiar",
+      "prof_emergency_wound_care"
     ],
     "skills": [
       { "level": 4, "name": "gun" },
@@ -6718,7 +6744,8 @@
       "prof_gun_cleaning",
       "prof_knives_familiar",
       "prof_auto_rifles_familiar",
-      "prof_auto_pistols_familiar"
+      "prof_auto_pistols_familiar",
+      "prof_emergency_wound_care"
     ],
     "skills": [
       { "level": 4, "name": "gun" },
@@ -6782,7 +6809,8 @@
       "prof_knives_familiar",
       "prof_auto_rifles_familiar",
       "prof_auto_pistols_familiar",
-      "prof_gross_anatomy"
+      "prof_gross_anatomy",
+      "prof_emergency_wound_care"
     ],
     "skills": [
       { "level": 7, "name": "gun" },
@@ -6848,7 +6876,8 @@
       "prof_gun_cleaning",
       "prof_knives_familiar",
       "prof_auto_rifles_familiar",
-      "prof_auto_pistols_familiar"
+      "prof_auto_pistols_familiar",
+      "prof_emergency_wound_care"
     ],
     "skills": [
       { "level": 7, "name": "computer" },
@@ -6903,7 +6932,13 @@
     "description": "You've been tailing your target for months, and now he's a zombie.  So much for that lead.  Command isn't responding to your calls for an evac, so you'll have to make do with what you have on you.",
     "npc_background": "BG_survival_story_SOLDIER",
     "points": 5,
-    "proficiencies": [ "prof_gunsmithing_basic", "prof_gun_cleaning", "prof_knives_familiar", "prof_auto_pistols_familiar" ],
+    "proficiencies": [
+      "prof_gunsmithing_basic",
+      "prof_gun_cleaning",
+      "prof_knives_familiar",
+      "prof_auto_pistols_familiar",
+      "prof_emergency_wound_care"
+    ],
     "skills": [
       { "level": 4, "name": "gun" },
       { "level": 4, "name": "pistol" },
@@ -6964,7 +6999,13 @@
       { "level": 2, "name": "throw" },
       { "level": 1, "name": "swimming" }
     ],
-    "proficiencies": [ "prof_helicopter_pilot", "prof_spotting", "prof_gun_cleaning", "prof_auto_pistols_familiar" ],
+    "proficiencies": [
+      "prof_helicopter_pilot",
+      "prof_spotting",
+      "prof_gun_cleaning",
+      "prof_auto_pistols_familiar",
+      "prof_emergency_wound_care"
+    ],
     "items": {
       "both": {
         "entries": [
@@ -7004,7 +7045,14 @@
     "points": 3,
     "starting_trauma": 100,
     "skills": [ { "level": 5, "name": "firstaid" }, { "level": 4, "name": "driving" } ],
-    "proficiencies": [ "prof_wound_care", "prof_wound_care_expert", "prof_burn_care", "prof_driver" ],
+    "proficiencies": [
+      "prof_wound_care",
+      "prof_wound_care_expert",
+      "prof_emergency_wound_care",
+      "prof_emergency_wound_care_expert",
+      "prof_burn_care",
+      "prof_driver"
+    ],
     "vehicle": "ambulance",
     "items": {
       "both": {
@@ -7038,6 +7086,8 @@
     "proficiencies": [
       "prof_wound_care",
       "prof_wound_care_expert",
+      "prof_emergency_wound_care",
+      "prof_emergency_wound_care_expert",
       "prof_burn_care",
       "prof_gross_anatomy",
       "prof_intro_biology",
@@ -7093,6 +7143,8 @@
       "prof_spotting",
       "prof_wound_care",
       "prof_wound_care_expert",
+      "prof_emergency_wound_care",
+      "prof_emergency_wound_care_expert",
       "prof_burn_care",
       "prof_gun_cleaning",
       "prof_knives_familiar",
@@ -7215,6 +7267,7 @@
     "proficiencies": [
       "prof_wound_care",
       "prof_wound_care_expert",
+      "prof_emergency_wound_care",
       "prof_intro_biology",
       "prof_intro_chemistry",
       "prof_physiology",
@@ -7675,7 +7728,7 @@
     "points": 2,
     "skills": [ { "level": 4, "name": "firstaid" }, { "level": 4, "name": "swimming" } ],
     "traits": [ "OUTDOORSMAN" ],
-    "proficiencies": [ "prof_wound_care" ],
+    "proficiencies": [ "prof_wound_care", "prof_emergency_wound_care" ],
     "items": {
       "both": { "entries": [ { "item": "whistle" }, { "item": "sunglasses" }, { "item": "diving_watch" } ] },
       "male": {
@@ -7865,7 +7918,13 @@
       { "level": 2, "name": "throw" },
       { "level": 1, "name": "survival" }
     ],
-    "proficiencies": [ "prof_gunsmithing_basic", "prof_spotting", "prof_gun_cleaning", "prof_auto_rifles_familiar" ],
+    "proficiencies": [
+      "prof_gunsmithing_basic",
+      "prof_spotting",
+      "prof_gun_cleaning",
+      "prof_auto_rifles_familiar",
+      "prof_emergency_wound_care"
+    ],
     "items": {
       "both": {
         "entries": [
@@ -8051,7 +8110,8 @@
       "prof_disarming",
       "prof_trapsetting",
       "prof_auto_rifles_familiar",
-      "prof_auto_pistols_familiar"
+      "prof_auto_pistols_familiar",
+      "prof_emergency_wound_care"
     ],
     "skills": [
       { "level": 6, "name": "traps" },

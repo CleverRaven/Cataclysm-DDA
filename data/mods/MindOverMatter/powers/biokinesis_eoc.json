@@ -1,6 +1,50 @@
 [
   {
     "type": "effect_on_condition",
+    "id": "EOC_BIOKIN_HURLING_PUNCH",
+    "//": "A strength 8 psion with power level 1 can punch a human-sized target 1 square away, plus 1 square per four power levels",
+    "effect": [
+      { "math": [ "_target_kg_weight = u_weight() / 1000000" ] },
+      { "math": [ "_psion_strength = n_val('strength')" ] },
+      {
+        "math": [
+          "_base_distance = (81.50 / _target_kg_weight) * (_psion_strength / 8) * min( ( ( 1 + ( ( u_spell_level('biokin_hurling_punch') - 1 ) / 4 ) ) ), 1) * psionic_power_modifiers_npc()"
+        ]
+      },
+      { "message": "Base throw distance is <context_val:base_distance>.", "type": "debug" },
+      { "npc_location_variable": { "context_val": "player_position" } },
+      {
+        "if": { "math": [ "_base_distance >= 1" ] },
+        "then": [
+          { "npc_message": "You hit <u_name> and sent them flying!", "type": "info" },
+          {
+            "u_knockback": { "math": [ "_base_distance" ] },
+            "stun": 2,
+            "dam_mult": 1,
+            "direction_var": { "context_val": "player_position" }
+          }
+        ],
+        "else": [ { "npc_message": "You strike <u_name> but they stand firm.", "type": "info" } ]
+      },
+      {
+        "if": { "npc_has_trait": "VERDANT_HAND_PROTOCOLS" },
+        "then": [
+          { "math": [ "_verdant_adjustments_add = n_skill('unarmed') / 2" ] },
+          {
+            "math": [ "_verdant_hand_adjustments_multiply = 1 + ( n_spell_level_sum('school': 'BIOKINETIC') * 0.01)" ]
+          }
+        ]
+      },
+      {
+        "u_deal_damage": "bash",
+        "amount": {
+          "math": [ "(4 + (_psion_strength / 3) + _verdant_adjustments_add ) * _verdant_hand_adjustments_multiply * rng(0.7,1.3)" ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
     "id": "EOC_BIOKIN_CHANGE_APPEARANCE",
     "effect": [ "barber_hair", "barber_beard", { "u_activate": "change_appearance" } ]
   },

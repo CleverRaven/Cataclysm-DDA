@@ -215,7 +215,8 @@
       { "math": [ "interstice_counter = 600" ] },
       { "math": [ "previous_interstice_counter = 600" ] },
       { "u_add_trait": "INTERSTICE_SHRINKING" },
-      { "run_eocs": "EOC_INNER_CABINS_INTERSTICE_COUNTER", "time_in_future": [ "1 minutes", "2 minutes" ] }
+      { "run_eocs": "EOC_INNER_CABINS_INTERSTICE_COUNTER", "time_in_future": [ "1 minutes", "2 minutes" ] },
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
     ]
   },
   {
@@ -232,7 +233,8 @@
         "popup_w_interrupt_query": true
       },
       { "run_eocs": "EOC_PORTAL_CABINS_RETURN", "time_in_future": [ "6 hours", "12 hours" ] },
-      { "run_eocs": [ "EOC_CABIN_DAY_CYCLE_OR_KILL_CYCLE" ] }
+      { "run_eocs": [ "EOC_CABIN_DAY_CYCLE_OR_KILL_CYCLE" ] },
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
     ],
     "false_effect": { "u_message": "Standing at the edge of the void tickles your senses.", "popup": false }
   },
@@ -404,7 +406,8 @@
       {
         "u_message": "You step through the swirling vortex and into a cabin, which quickly unfolds itself in space and time, dizzying your senses.  Then, you find your footing.",
         "popup": true
-      }
+      },
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
     ],
     "false_effect": { "u_message": "Something tickles at the edge of your senses." }
   },

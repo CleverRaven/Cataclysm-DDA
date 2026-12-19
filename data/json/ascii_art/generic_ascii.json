@@ -2166,5 +2166,32 @@
       "                                         ",
       "                                         "
     ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "sponge",
+    "picture": [
+      "                    <color_yellow>█</color><color_magenta>┌</color>                   ",
+      "                  <color_magenta>╘</color><color_yellow>█▒▒▒██</color>                ",
+      "                <color_yellow>███▒█</color><color_light_gray>┌</color><color_yellow>█▒</color><color_magenta>▀</color><color_yellow>▓▓█</color>             ",
+      "              <color_yellow>░██░██▒▒</color><color_magenta>▀</color><color_yellow>████</color><color_light_gray>┌</color><color_yellow>██</color>           ",
+      "            <color_magenta>┘</color><color_yellow>███░</color><color_light_gray>╘</color><color_yellow>░█▄▓▓▓█▄███</color><color_magenta>┘</color><color_yellow>███</color>        ",
+      "          <color_yellow>░██▒██</color><color_light_gray>╘</color><color_yellow>░█▄▄█</color><color_light_gray>┌</color><color_yellow>██</color><color_dark_gray>█</color><color_magenta>┘</color><color_yellow>██</color><color_light_gray>┌┌</color><color_yellow>▒▒██</color><color_magenta>┘</color>     ",
+      "        <color_yellow>█</color><color_magenta>╘</color><color_yellow>██▒</color><color_light_gray>┌</color><color_yellow>▒███</color><color_dark_gray>█</color><color_yellow>██▒</color><color_magenta>▀</color><color_yellow>▒███</color><color_magenta>┘</color><color_yellow>█▓</color><color_magenta>▀</color><color_yellow>██▒████</color><color_magenta>╘</color>  ",
+      "      <color_yellow>░████</color><color_magenta>▀</color><color_yellow>▄▒██</color><color_light_gray>┌</color><color_yellow>██▒</color><color_light_gray>┌</color><color_yellow>██░▒▒▄█▄▄▓▒▒██</color><color_light_gray>┌</color><color_yellow>█▄█</color><color_brown>▓▄",
+      "</color>    <color_magenta>╘</color><color_yellow>██▒█</color><color_dark_gray>█</color><color_yellow>██</color><color_dark_gray>▀</color><color_yellow>██</color><color_magenta>▀</color><color_yellow>█</color><color_light_gray>▓</color><color_yellow>█▓█▓░</color><color_light_gray>╘</color><color_yellow>░▒█</color><color_light_gray>┌</color><color_yellow>█▓</color><color_light_gray>┌</color><color_yellow>█</color><color_magenta>▀</color><color_yellow>████</color><color_brown>▓▓░</color> ",
+      "  <color_yellow>██▄▄▓█▒▓</color><color_light_gray>╘</color><color_yellow>██░▒█</color><color_dark_gray>█</color><color_yellow>██</color><color_magenta>▀</color><color_yellow>▓██░▒▒██▓▓▓▓█</color><color_light_gray>╘</color><color_yellow>█</color><color_brown>░░▒</color>   ",
+      "<color_yellow>░█</color><color_magenta>┘</color><color_yellow>█▄▓</color><color_magenta>╘</color><color_yellow>▓█</color><color_magenta>▀</color><color_yellow>██░</color><color_light_gray>┌</color><color_yellow>░▒███▄█</color><color_dark_gray>┌</color><color_yellow>▒▓</color><color_light_gray>╘╘</color><color_yellow>█▄█</color><color_dark_gray>█</color><color_yellow>███</color><color_brown>░▓░</color>     ",
+      "<color_brown>▓▒</color><color_yellow>█</color><color_magenta>┘</color><color_yellow>█▓</color><color_dark_gray>█</color><color_magenta>╘</color><color_yellow>█▄█</color><color_dark_gray>┌</color><color_yellow>█░▒██░</color><color_light_gray>┌</color><color_yellow>█</color><color_dark_gray>█</color><color_yellow>██▄</color><color_magenta>▀</color><color_yellow>▓</color><color_magenta>▓</color><color_yellow>█▓██</color><color_brown>▓░▓░</color>      ",
+      " <color_brown>░▒▓▒</color><color_yellow>▓█▓█▄▄▒█</color><color_magenta>▀</color><color_yellow>▄█░█░▒▒▒█</color><color_dark_gray>▀▀</color><color_yellow>████</color><color_brown>░░▓░</color>        ",
+      "  <color_brown>░░▒░</color><color_yellow>▓▓▄█</color><color_magenta>╘</color><color_yellow>▒</color><color_dark_gray>▀</color><color_yellow>█▄</color><color_dark_gray>█</color><color_yellow>▓░█</color><color_magenta>┌</color><color_yellow>▓</color><color_light_gray>┌┌</color><color_yellow>███▓</color><color_magenta>┘</color><color_brown>▓▓</color>           ",
+      "    <color_brown>░▒░▒</color><color_yellow>█░████</color><color_magenta>▓</color><color_yellow>▓█</color><color_light_gray>┌</color><color_yellow>▒█▓▄██</color><color_magenta>▀</color><color_brown>░░░</color>             ",
+      "      <color_brown>░▓▒▓</color><color_yellow>░█</color><color_light_gray>┌</color><color_yellow>█▒</color><color_light_gray>┌</color><color_yellow>▓</color><color_light_gray>┌</color><color_dark_gray>█</color><color_yellow>█▓</color><color_magenta>┌</color><color_yellow>█</color><color_magenta>┘</color><color_brown>░▓░</color>              ",
+      "        <color_brown>▒░▒</color><color_yellow>░░░░███▄█░</color><color_brown>░▓░░</color>                ",
+      "          <color_brown>▓▒</color><color_yellow>▓░█░█</color><color_light_gray>┌</color><color_yellow>░█</color><color_brown>░▓▓</color>                  ",
+      "            <color_brown>░▓▓░</color><color_yellow>░░</color><color_brown>▓░▓</color>                    ",
+      "              <color_brown>▒░▒░░▓</color>                     ",
+      "                <color_brown>▒▓</color>                       "
+    ]
   }
 ]

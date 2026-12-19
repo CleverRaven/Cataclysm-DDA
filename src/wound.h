@@ -170,6 +170,9 @@ class wound_type
         bool can_be_applied( const Character *who, const bp_wounds &pt_wd,
                              const bodypart_id &bp, const dealt_damage_instance &d ) const;
 
+        const wound_type_progress_timer *find_progress_timer(
+            const wound_type_progress_timer_id &timer_id ) const;
+
         // what damage types can apply this wound
         std::vector<damage_type_id> damage_types;
         // how much damage an attack should deal to apply this wound, lower and upper bound
@@ -243,7 +246,6 @@ struct wound_progress_timer {
     // progress in seconds, same as time_duration, but made float to work with fractional amounts
     float progress = 0.f;
 
-    wound_type_progress_timer get_type() const;
     void serialize( JsonOut &jsout ) const;
     void deserialize( const JsonObject &jsin );
 };

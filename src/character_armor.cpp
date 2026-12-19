@@ -42,7 +42,6 @@ static const damage_type_id damage_stab( "stab" );
 
 static const json_character_flag json_flag_BIONIC_ARMOR_INTERFACE( "BIONIC_ARMOR_INTERFACE" );
 static const json_character_flag json_flag_INTANGIBLE_ARMOR( "INTANGIBLE_ARMOR" );
-static const json_character_flag json_flag_SEESLEEP( "SEESLEEP" );
 
 bool Character::can_interface_armor() const
 {
@@ -103,7 +102,7 @@ std::map<bodypart_id, int> Character::get_all_armor_type( const damage_type_id &
 
 int Character::get_env_resist( bodypart_id bp ) const
 {
-    float ret = worn.get_env_resist( bp );
+    float ret = worn.get_env_resist( *this, bp );
 
     for( const bionic_id &bid : get_bionics() ) {
         const auto EP = bid->env_protec.find( bp.id() );
@@ -112,9 +111,6 @@ int Character::get_env_resist( bodypart_id bp ) const
         }
     }
 
-    if( bp == body_part_eyes && has_flag( json_flag_SEESLEEP ) ) {
-        ret += 8;
-    }
     return ret;
 }
 
@@ -152,6 +148,7 @@ const weakpoint *Character::absorb_hit( const weakpoint_attack &, const bodypart
         damage_mitigated = true;
     }
 
+    float extra_bash = 0.0f;
     for( damage_unit &elem : dam.damage_units ) {
         if( damage_mitigated ) {
             elem.amount = 0;
@@ -190,12 +187,21 @@ const weakpoint *Character::absorb_hit( const weakpoint_attack &, const bodypart
 
         adjust_taken_damage_by_enchantments( elem );
 
-        worn.absorb_damage( *this, elem, bp, worn_remains, armor_destroyed );
+        worn.absorb_damage( *this, elem, bp, worn_remains, armor_destroyed, extra_bash );
 
         passive_absorb_hit( bp, elem );
 
         adjust_taken_damage_by_enchantments_post_absorbed( elem );
         elem.amount = std::max( elem.amount, 0.0f );
+    }
+    if( extra_bash > 0.0f ) {
+        damage_unit bash( damage_bash, extra_bash );
+        passive_absorb_hit( bp, bash );
+        adjust_taken_damage_by_enchantments_post_absorbed( bash );
+        const int actual_bash_dealt = static_cast<int>( bash.amount );
+        if( bash.amount > 0.0f ) {
+            dam.add_damage( damage_bash, actual_bash_dealt );
+        }
     }
     map &here = get_map();
     for( item &remain : worn_remains ) {

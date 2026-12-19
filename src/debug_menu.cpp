@@ -3750,7 +3750,7 @@ static void import_folower()
         overmap_buffer.insert_npc( temp );
         g->load_npcs();
     } catch( const std::exception &err ) {
-        debugmsg( _( "Failed to read NPC: %s" ), err.what() );
+        debugmsg( "Failed to read NPC: %s", err.what() );
     }
 }
 
@@ -4033,7 +4033,7 @@ static void vehicle_export()
             popup( _( "Written: %s .\n Please format the exported file for readability." ),
                    veh_path.get_unrelative_path().string() );
         } catch( const std::exception &err ) {
-            debugmsg( _( "Failed to export vehicle: %s" ), err.what() );
+            debugmsg( "Failed to export vehicle: %s", err.what() );
         }
         return;
     }

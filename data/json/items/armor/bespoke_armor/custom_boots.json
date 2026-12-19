@@ -89,7 +89,7 @@
     "warmth": 30,
     "material_thickness": 3,
     "environmental_protection": 12,
-    "flags": [ "VARSIZE", "WATERPROOF", "STURDY", "OVERSIZE", "MUTATED_ANATOMY_ONLY" ],
+    "flags": [ "VARSIZE", "WATERPROOF", "STURDY", "OVERSIZE", "MUTATED_ANATOMY_ONLY", "ALLOWS_NATURAL_ATTACKS" ],
     "armor": [
       {
         "covers": [ "hoof_l", "hoof_r" ],

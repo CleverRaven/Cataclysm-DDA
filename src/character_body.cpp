@@ -614,7 +614,7 @@ void Character::update_bodytemp()
 
         mod_part_temp_conv( bp, sunlight_warmth );
         // DISEASES
-        if( bp == body_part_head && has_effect( effect_flu ) ) {
+        if( bp->has_type( bp_type::head ) && has_effect( effect_flu ) ) {
             mod_part_temp_conv( bp, 3_C_delta );
         }
         if( has_common_cold ) {
@@ -842,8 +842,8 @@ void Character::update_frostbite( const bodypart_id &bp, const int FBwindPower,
     const float player_local_temp = units::to_fahrenheit( get_weather().get_temperature( pos_bub() ) );
     const units::temperature temp_after = get_part_temp_cur( bp );
 
-    if( bp == body_part_mouth || bp == body_part_foot_r ||
-        bp == body_part_foot_l || bp == body_part_hand_r || bp == body_part_hand_l ) {
+    if( bp->has_type( bp_type::mouth ) || bp ->has_type( bp_type::foot ) ||
+        bp ->has_type( bp_type::hand ) ) {
         // Handle the frostbite timer
         // Need temps in F, windPower already in mph
         int wetness_percentage = 100 * get_part_wetness_percentage( bp ); // 0 - 100

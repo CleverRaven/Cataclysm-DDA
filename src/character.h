@@ -2305,11 +2305,14 @@ class Character : public Creature, public visitable
         hint_rating rate_action_unload( const item &it ) const;
         hint_rating rate_action_insert( const item_location &loc ) const;
         /**
-          * So far only called by unload() from game.cpp
-          * @avoid - do not put @it into @avoid
-         * @original_inventory_item set if the item was already in the characters inventory (wielded, worn, in different pocket) and is being moved.
-          */
+         * add a *new* item to the inventory, drop if can't carry
+         * @param avoid - do not put @it into @avoid
+         * @param original_inventory_item - set if the item was already in the characters inventory (wielded, * worn, in different pocket) and is being moved.
+         */
         bool add_or_drop_with_msg( item &it, bool unloading = false, const item *avoid = nullptr,
+                                   const item *original_inventory_item = nullptr );
+        // for an *existing* item
+        bool add_or_drop_with_msg( item_location &it, bool unloading = false, const item *avoid = nullptr,
                                    const item *original_inventory_item = nullptr );
         /**
          * Unload item.
@@ -2426,6 +2429,8 @@ class Character : public Creature, public visitable
                                      bool ignore_pkt_settings = true, bool ignore_non_container_pocket = false ) const;
         bool can_pickWeight( const item &it, bool safe = true ) const;
         bool can_pickWeight_partial( const item &it, bool safe = true ) const;
+        // can and *need* to wear tourniquet
+        bool can_wear_tourniquet( const bodypart_id &bp ) const;
 
         /**
           * What is the best pocket to put @it into?
@@ -3626,8 +3631,17 @@ class Character : public Creature, public visitable
         /** Returns true if the worn item is visible (based on layering and coverage) */
         bool is_worn_item_visible( std::list<item>::const_iterator ) const;
 
+        // return true if tourniquet is applied either on this bodypart
+        // or at this bodypart parent
+        bool has_tourniquet_applied( const bodypart_str_id &bp ) const;
+
+        // return true if tourniquet is applied on this bodypart
+        bool has_tourniquet_worn( const bodypart_str_id &bp ) const;
+
         /** Returns all worn items visible to an outside observer */
         std::list<item_location> get_visible_worn_items() const;
+
+        item_location get_tourniquet_at_bp( const bodypart_str_id &bp ) const;
 
         /** Swap side on which item is worn; returns false on fail. If interactive is false, don't alert player or drain moves */
         bool change_side( item &it, bool interactive = true );

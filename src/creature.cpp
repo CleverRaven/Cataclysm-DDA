@@ -30,6 +30,7 @@
 #include "damage.h"
 #include "debug.h"
 #include "effect.h"
+#include "enum_conversions.h"
 #include "enum_traits.h"
 #include "enums.h"
 #include "event.h"
@@ -1472,7 +1473,7 @@ projectile_attack_results Creature::select_body_part_projectile_attack(
         ret.bp_hit = get_anatomy()->select_body_part_projectile_attack( -0.5, 1.5, hit_value );
         crit_mod = get_crit_factor( ret.bp_hit );
         fatal_hit = ret.max_damage * crit_multiplier > get_hp_max( ret.bp_hit );
-        ret.is_headshot = ret.bp_hit.id() == body_part_head;
+        ret.is_headshot = ret.bp_hit.id()->has_type( bp_type::head );
     }
 
     if( magic ) {
@@ -3238,6 +3239,18 @@ std::vector<bodypart_id> Creature::get_all_body_parts_of_type(
     }
 
     return bodyparts;
+}
+
+bodypart_id Creature::get_only_body_part_of_type( bp_type part_type ) const
+{
+    std::vector<bodypart_id> all_parts = get_all_body_parts_of_type( part_type );
+
+    if( all_parts.size() != 1 ) {
+        debugmsg( "get_only_body_part_of_type( %s ) was called, but '%s' has %d bodyparts of this type",
+                  io::enum_to_string( part_type ), get_name(), all_parts.size() );
+    }
+
+    return get_all_body_parts_of_type( part_type ).front();
 }
 
 bodypart_id Creature::get_random_body_part_of_type( bp_type part_type ) const

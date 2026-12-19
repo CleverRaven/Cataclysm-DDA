@@ -60,6 +60,7 @@ Once a consequence is selected, it has a chance to actually be applied. There is
 | [Incorporeality](#incorporeality) | 4 |
 | [Teleport Lock](#teleport-lock) | 5 |
 | [Metabolic Inversion](#metabolic-inversion) | 5 |
+| [Accelerated Rot](#accelerated-rot) | 5 |
 | [Power Drain](#power-drain) | 5 |
 | [Pyrokinetic Fever](#pyrokinetic-fever) | 7 |
 | [Weakness](#weakness) | 5 |
@@ -69,6 +70,7 @@ Once a consequence is selected, it has a chance to actually be applied. There is
 | [Attenuation](#attenuation)+ | 8 |
 | [Short of Breath](#short-of-breath) | 5 |
 | [Force Wave](#force-wave) | 5 |
+| [EMP Wave](#emp-wave) | 4 |
 | [Teleport Misjump](#teleport-misjump) | 4 |
 | [EMP Blast](#emp-blast) | 3 |
 | [Lightning Blast](#lightning-blast)+ | 3 |
@@ -190,6 +192,13 @@ Chance: 1% to 29%
 Description: The effects of the Efficient System trait and Metabolic Hyperefficiency power are inverted for a random length of time based on your attunement vitamin  
 <sub>[Back to List](#attunement-consequences)</sub>
 
+### Accelerated Rot
+Minimum Attunement: 4  
+Required School/Power: Vitakinesis
+Chance: 2% to 31%  
+Description: All food you are carrying, and in one square on the map around you, has its rot timers greatly (10x) increased.
+<sub>[Back to List](#attunement-consequences)</sub>
+
 ### Power Drain
 Minimum Attunement: 4  
 Required School/Power: Electrokinesis
@@ -245,6 +254,13 @@ Description: You have trouble breathing, lowering your breathing and lifting sco
 Minimum Attunement: 6  
 Chance: 3% to 30%  
 Description: When using a telekinetic power, a wave of force knocks you and everything around you down  
+<sub>[Back to List](#attunement-consequences)</sub>
+
+### EMP Wave
+Minimum Attunement: 6  
+Required School/Power: Electrokinesis
+Chance: 3% to 30%  
+Description: When using an electrokinetic power, electronic device short out and cyborgs take damage (damage based on attunement vitamin)  
 <sub>[Back to List](#attunement-consequences)</sub>
 
 ### Teleport Misjump
