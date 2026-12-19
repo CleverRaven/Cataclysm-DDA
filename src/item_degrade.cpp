@@ -1284,8 +1284,17 @@ bool item::will_explode_in_fire() const
 
 bool item::has_rotten_away() const
 {
-    if( is_corpse() && !can_revive() ) {
-        return get_rot() > 10_days;
+    if( is_corpse() && goes_bad() ) {
+        // 10 day minimum age for corpses to rot away, in case max_reanimation_hours is very low
+        if( get_rot() < 10_days ) {
+            return false;
+        }
+
+        // 5x maximium_reanimation_hours because corpse damage can make a corpse take up to 4x longer to reanimate
+        //  this gives a buffer for the corpse to always revive if possible first
+        //  Default 48h max revive timer means corpses will reanimate at 8 days max and rot away at 10 days
+        return get_rot() > time_duration::from_hours( 5 * get_var( "maximium_reanimation_hours",
+                get_option<int>( "MAXIMUM_CORPSE_REANIMATION_HOURS" ) ) ) ;
     } else {
         return get_relative_rot() > 2.0;
     }

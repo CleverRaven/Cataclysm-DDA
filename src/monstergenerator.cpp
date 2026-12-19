@@ -1209,6 +1209,24 @@ void mtype::load( const JsonObject &jo, const std::string_view src )
         optional( jop, was_loaded, "avoid_sharp", path_settings.avoid_sharp, false );
         optional( jop, was_loaded, "avoid_dangerous_fields", path_settings.avoid_dangerous_fields, false );
     }
+
+    // 7 and 48 are based on the previously hardcoded values.
+    // Due to int casting, there was an off by one bug in the old code so the default minimum is 7, not 6
+    optional( jo, was_loaded, "minimum_reanimation_hours", minimum_reanimation_hours,
+              get_option<int>( "MINIMUM_CORPSE_REANIMATION_HOURS" ) );
+    optional( jo, was_loaded, "maximium_reanimation_hours", maximium_reanimation_hours,
+              get_option<int>( "MAXIMUM_CORPSE_REANIMATION_HOURS" ) );
+    if( minimum_reanimation_hours < 0 ) {
+        debugmsg( "Reanimation minimum time for %s is less than 0 (%d), set to 0.", id.str(),
+                  minimum_reanimation_hours );
+        minimum_reanimation_hours = 0;
+    }
+    if( maximium_reanimation_hours < minimum_reanimation_hours ) {
+        debugmsg( "Reanimation maximum time for %s is less than minimum time, set to minimum time: %d.",
+                  id.str(),
+                  minimum_reanimation_hours );
+        maximium_reanimation_hours = minimum_reanimation_hours;
+    }
 }
 
 void MonsterGenerator::load_species( const JsonObject &jo, const std::string &src )
