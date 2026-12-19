@@ -17,23 +17,143 @@
     "id": "light_healing",
     "type": "SPELL",
     "name": "Knit the Rent Flesh",
-    "description": "Cause the target's wounds to writhe, the flesh to crawl back together, and their injuries to heal.  Disturbing, and painful, but effective.",
+    "description": "Cause the target's wounds to writhe, the flesh to crawl back together, and their injuries to heal.  Disturbing, and painful, but effective.\n\nCurrent spell level: <u_spell_level:light_healing>.\nHealing per body part with no wounds remaining (spell level: range; negative values mean healing):\n0: -1--4   1: -1--5   2: -2--6   3: -2--7\n4: -3--8   5: -3--9   6: -4--10   7: -4--11\n8: -5--12   9: -5--13   10: -6--15   11: -6--16\n12: -7--17   13: -7--18   14: -8--19   15: -8--20",
     "valid_targets": [ "self", "ally" ],
-    "min_damage": { "math": [ "(u_spell_level('light_healing') * -0.5) - 1" ] },
-    "max_damage": { "math": [ "(u_spell_level('light_healing') * -1.1) - 4" ] },
     "max_level": 15,
     "min_range": 0,
     "max_range": 4,
     "range_increment": 0.75,
-    "effect": "attack",
+    "effect": "effect_on_condition",
+    "effect_str": "EOC_MAGICLYSM_KNIT_THE_RENT_FLESH",
     "shape": "blast",
     "base_casting_time": 300,
     "base_energy_cost": 800,
     "extra_effects": [ { "id": "eoc_restoration_setup", "hit_self": true }, { "id": "biomantic_pain_caused_light", "hit_self": true } ],
-    "flags": [ "RESTORATION_SPELL", "RANDOM_DAMAGE", "SOMATIC", "VERBAL", "NO_PROJECTILE" ],
+    "flags": [ "RESTORATION_SPELL", "SOMATIC", "VERBAL", "NO_PROJECTILE" ],
     "spell_class": "BIOMANCER",
     "difficulty": 2,
     "magic_type": "magiclysm_restoration_magic"
+  },
+  {
+    "id": "EOC_MAGICLYSM_KNIT_THE_RENT_FLESH",
+    "type": "effect_on_condition",
+    "condition": {
+      "and": [ { "or": [ "u_is_avatar", "u_is_npc", "u_is_monster" ] }, { "not": { "u_has_flag": "BLOCK_SUPERNATURAL_HEALING" } } ]
+    },
+    "effect": [
+      { "math": [ "_hp_before_knitting = u_hp('ALL')" ] },
+      { "math": [ "_knit_wound_groups = 0" ] },
+      { "math": [ "_minimum_healing_pool = floor(max(0, n_spell_level('light_healing')) * 0.5 + 1)" ] },
+      { "math": [ "_maximum_healing_pool = floor(max(0, n_spell_level('light_healing')) * 11 / 10) + 4" ] },
+      {
+        "if": "u_is_monster",
+        "then": { "math": [ "u_hp('ALL') = min(u_hp_max('ALL'), u_hp('ALL') + rng(_minimum_healing_pool, _maximum_healing_pool))" ] },
+        "else": {
+          "foreach": "ids",
+          "target": "bodypart",
+          "var": { "context_val": "bodypart" },
+          "effect": [
+            {
+              "if": { "u_has_body_part": { "context_val": "bodypart" } },
+              "then": [
+                { "math": [ "_knit_closed_on_part = 0" ] },
+                {
+                  "//": "Close the first supported wound type on each body part, prioritizing bleeding.",
+                  "foreach": "array",
+                  "target": [
+                    "bleeding_stab_terrible",
+                    "bleeding_cut_terrible",
+                    "bleeding_cut_bad",
+                    "bleeding_stab_bad",
+                    "bleeding_laceration_bad",
+                    "bleeding_scratch_bad",
+                    "bleeding_cut_medium",
+                    "bleeding_stab_medium",
+                    "bleeding_laceration_medium",
+                    "bleeding_stab_small",
+                    "stab_terrible",
+                    "cut_terrible",
+                    "bruise_terrible",
+                    "cut_bad",
+                    "stab_bad",
+                    "laceration_bad",
+                    "bruise_bad",
+                    "scratch_bad",
+                    "cut_medium",
+                    "scratch_medium",
+                    "stab_medium",
+                    "laceration_medium",
+                    "bruise_medium",
+                    "scratch_small",
+                    "bruise_small",
+                    "stab_small",
+                    "clean_cut_terrible",
+                    "bandaged_cut_terrible",
+                    "clean_cut_bad",
+                    "bandaged_cut_bad",
+                    "clean_stab_bad",
+                    "bandaged_stab_bad",
+                    "clean_laceration_bad",
+                    "bandaged_laceration_bad",
+                    "clean_scratch_bad",
+                    "bandaged_scratch_bad",
+                    "clean_cut_medium",
+                    "bandaged_cut_medium",
+                    "clean_scratch_medium",
+                    "bandaged_scratch_medium",
+                    "clean_stab_medium",
+                    "bandaged_stab_medium",
+                    "clean_laceration_medium",
+                    "bandaged_laceration_medium",
+                    "clean_scratch_small",
+                    "bandaged_scratch_small",
+                    "clean_stab_small",
+                    "bandaged_stab_small"
+                  ],
+                  "var": { "context_val": "knit_wound" },
+                  "effect": {
+                    "if": {
+                      "and": [
+                        { "math": [ "_knit_closed_on_part == 0" ] },
+                        {
+                          "u_has_any_wound": [ { "context_val": "knit_wound" } ],
+                          "bodypart": { "context_val": "bodypart" }
+                        }
+                      ]
+                    },
+                    "then": [
+                      { "u_remove_wound": { "context_val": "bodypart" }, "wound_id": [ { "context_val": "knit_wound" } ] },
+                      { "math": [ "_knit_closed_on_part = 1" ] },
+                      { "math": [ "_knit_wound_groups += 1" ] }
+                    ]
+                  }
+                },
+                {
+                  "//": "Remaining wounds can reserve HP, so only apply direct healing once the body part is clear.",
+                  "if": {
+                    "and": [
+                      { "not": { "u_bodypart_is_wounded": { "context_val": "bodypart" }, "check_sublimbs": true } },
+                      { "math": [ "u_hp(_bodypart) > 0" ] }
+                    ]
+                  },
+                  "then": {
+                    "math": [ "u_hp(_bodypart) = min(u_hp_max(_bodypart), u_hp(_bodypart) + rng(_minimum_healing_pool, _maximum_healing_pool))" ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      { "math": [ "_knit_hp_restored = u_hp('ALL') - _hp_before_knitting" ] },
+      {
+        "if": { "or": [ "u_is_avatar", "npc_is_avatar" ] },
+        "then": {
+          "type": "info",
+          "message": "Knit the Rent Flesh treated wounds on <context_val:knit_wound_groups> body parts and restored <context_val:knit_hp_restored> HP."
+        }
+      }
+    ]
   },
   {
     "id": "pain_split",
