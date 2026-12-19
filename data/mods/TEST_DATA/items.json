@@ -5736,6 +5736,28 @@
     "charged_qualities": [ { "id": "CUT", "level": 2, "speed": 0.3 } ]
   },
   {
+    "type": "ITEM",
+    "subtypes": [ "COMESTIBLE" ],
+    "id": "test_garlic",
+    "name": { "str": "garlic bulb" },
+    "weight": "18 g",
+    "color": "white",
+    "spoils_in": "360 days",
+    "comestible_type": "FOOD",
+    "symbol": "%",
+    "quench": -18,
+    "calories": 24,
+    "description": "A pungent garlic bulb.  Popular as a seasoning for its strong flavor.  Can be disassembled into cloves.",
+    "price": "12 cent",
+    "price_postapoc": "48 cent",
+    "material": [ "garlic" ],
+    "volume": "45 ml",
+    "fun": -18,
+    "flags": [ "RAW", "PLANTABLE_SEED" ],
+    "vitamins": [ [ "vitC", "5400 μg" ], [ "iron", "600 μg" ], [ "calcium", "32400 μg" ], [ "veggy_allergen", 1 ] ],
+    "//": "Who in their right mind would eat an entire garlic bulb raw?"
+  },
+  {
     "id": "test_multimag_gun",
     "type": "ITEM",
     "subtypes": [ "GUN" ],
