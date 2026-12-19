@@ -269,6 +269,7 @@ void overmapbuffer::clear()
 void overmap_global_state::clear()
 {
     placed_unique_specials.clear();
+    placed_unique_extras.clear();
     unique_special_count.clear();
     unique_special_decks.clear();
     highway_intersections.clear();
@@ -1233,6 +1234,16 @@ void overmapbuffer::add_unique_special( const overmap_special_id &id )
         debugmsg( "Globally unique overmap special placed more than once: %s", id.str() );
     }
     global_state.placed_unique_specials.emplace( id );
+}
+
+bool overmapbuffer::contains_unique_extra( const map_extra_id &id ) const
+{
+    return global_state.placed_unique_extras.count( id ) > 0;
+}
+
+void overmapbuffer::add_unique_extra( const map_extra_id &id )
+{
+    global_state.placed_unique_extras.emplace( id );
 }
 
 void overmapbuffer::log_unique_special( const overmap_special_id &id )

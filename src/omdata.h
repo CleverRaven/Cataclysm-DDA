@@ -39,6 +39,7 @@
 #include "point.h"
 #include "translation.h"
 #include "type_id.h"
+#include "weighted_list.h"
 
 class mapgendata;
 class overmap_land_use_code;
@@ -765,6 +766,16 @@ struct enum_traits<overmap_special_subtype> {
 struct overmap_special_data;
 struct special_placement_result;
 
+struct overmap_special_unique_extra {
+    weighted_int_list<map_extra_id> extras;
+    std::vector<map_extra_id> extra_ids;
+    int radius_min = 0;
+    int radius_max = 0;
+    int chance = 0; // percent per special placed
+
+    void deserialize( const JsonObject &jo );
+};
+
 class overmap_special
 {
     public:
@@ -814,6 +825,10 @@ class overmap_special
             return monster_spawns_;
         }
 
+        const std::vector<overmap_special_unique_extra> &get_unique_extras() const {
+            return unique_extras_;
+        }
+
         void force_one_occurrence();
 
         const mapgen_parameters &get_params() const {
@@ -842,6 +857,7 @@ class overmap_special
         bool has_eoc_ = false;
         bool rotatable_ = true;
         overmap_special_spawns monster_spawns_;
+        std::vector<overmap_special_unique_extra> unique_extras_;
         cata::flat_set<std::string> flags_;
         int priority_ = 0;
 

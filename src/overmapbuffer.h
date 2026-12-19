@@ -181,6 +181,8 @@ struct overmap_global_state {
     std::unordered_map<overmap_special_id, int> unique_special_count;
     // Deck states for unique special spawn frequency control.
     // Keyed by special ID. Lazily initialized on first access.
+    std::unordered_set<map_extra_id> placed_unique_extras;
+    
     std::unordered_map<overmap_special_id, unique_special_deck_state> unique_special_decks;
     // Global count of number of overmaps generated for this world.
     int overmap_count = 0;
@@ -716,6 +718,14 @@ class overmapbuffer
          * Adds the given globally unique overmap special to the list of placed specials.
          */
         void add_unique_special( const overmap_special_id &id );
+        /**
+         * Returns true if special contains an unique map extra.
+         */
+        bool contains_unique_extra( const map_extra_id &id ) const;
+        /**
+         * Adds the given globally unique map extra to the list of placed unique extras.
+         */
+        void add_unique_extra( const map_extra_id &id );
         /**
          * Logs the placement of the given unique overmap special
          */
