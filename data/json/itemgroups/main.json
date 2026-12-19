@@ -20,7 +20,7 @@
       { "item": "optical_cloak", "prob": 10 },
       { "item": "holo_cloak", "prob": 10 },
       { "item": "portal", "prob": 10 },
-      { "item": "rm13_armor", "prob": 10 },
+      { "item": "rm13_combat_armor", "prob": 10 },
       { "item": "high_density_capacitor", "prob": 10 },
       { "item": "beam_scatterer", "prob": 10 },
       { "item": "rm11b_sniper_rifle", "prob": 10 },
