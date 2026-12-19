@@ -709,11 +709,9 @@ Monsters no longer discount terrain movement penalties when stumbling
 Don't say terrain can be deconstructed when it can't
 Can't install two seats in the same vehicle tile
 Removes the false effect for fungus lessen eoc.
-Can't install two seats in the same vehicle tile
 Maps that include roads should also include highways
 Fix Gozu Hell outcropping palette
 Smokes offers a reward for delivering FEMA data again
-[Xedra Evolved] Prevent changeling advancement counter from falling below 0
 [Xedra Evolved] Prevent changeling advancement counter from falling below 0
 Fix incorrect deconstruction flags
 Update baking soda and washing soda to match borax behavior
