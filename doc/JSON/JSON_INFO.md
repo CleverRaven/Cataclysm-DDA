@@ -491,7 +491,7 @@ Here's a quick summary of what each of the JSON files contain, broken down by fo
 |---                            |---
 | `achievements.json`           | achievements
 | `anatomy.json`                | a listing of player body parts - do not edit
-| `ascii_arts.json`             | ascii arts for item descriptions
+| `ascii_arts.json`             | ascii arts for item descriptions and dialogue protraits
 | `bionics.json`                | bionics, does NOT include bionic effects
 | `body_parts.json`             | an expansion of anatomy.json - do not edit
 | `clothing_mods.json`          | definition of clothing mods
@@ -648,7 +648,7 @@ This section describes each json file and their contents. Each json has their ow
 | Identifier | Description
 |---         |---
 | `id`       | Unique ID. Must be one continuous word, use underscores if necessary.
-| `picture`  | Array of string, each entry is a line of an ascii picture and must be at most 41 columns long. \ have to be replaced by \\\ in order to be visible.
+| `picture`  | Array of string, each entry is a line of an ascii picture and must be at most 41 columns long. For ascii art used as dialogue portraits, only 28 columns can be displayed. \ have to be replaced by \\\ in order to be visible.
 
 ```jsonc
   {
@@ -1074,6 +1074,7 @@ reference at least one body part or sub body part.
 | `ugliness_mandatory`   | (_optional_) Inherent ugliness that can't be covered up by armor.
 | `bionic_slots`         | (_optional_) How many bionic slots does this part have.
 | `is_limb`              | (_optional_) Is this bodypart a limb and capable of breaking. (default: `false`)
+| `multiples_of`         | (_optional_) If this bodypart is secretly multiple bodyparts handled as one? (see: eyes). Default is 1.
 | `smash_message`        | (_optional_) The message displayed when using that part to smash something.
 | `smash_efficiency`     | (_optional_) Modifier applied to your smashing strength when using this part to smash terrain or furniture unarmed. (default: `0.5`)
 | `flags`                | (_optional_) List of bodypart flags.  These are considered character flags, similar to bionic/trait/effect flags.
@@ -1110,7 +1111,6 @@ reference at least one body part or sub body part.
   "limb_scores": [ [ "manip", 0.1, 0.2 ], [ "lift", 0.5 ], [ "block", 1.0 ], [ "swim", 0.1 ] ],
   "armor": { "electric": 2, "stab": 1 },
   "side": "left",
-  "legacy_id": "ARM_L",
   "hot_morale_mod": 0.5,
   "cold_morale_mod": 0.5,
   "fire_warmth_bonus": 600,
@@ -4434,8 +4434,6 @@ Fields can exist on top of terrain/furniture, and support different intensity le
     "type": "field_type", // this is a field type
     "id": "fd_gum_web", // id of the field
     "immune_mtypes": [ "mon_spider_gum" ], // list of monster immune to this field
-    "legacy_enum_id": -1, // Not used anymore, default -1
-    "legacy_make_rubble": true, // Transform terrain into rubble, was used when rubble was a field, not used now
     "priority": 4, // Fields with higher priority are drawn above another - smoke is drawn above the acid pool, not vice versa
     "intensity_levels":  // The below fields are all tied to the specific intensity unless they got defined in the lower-level one
     [

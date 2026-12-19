@@ -92,7 +92,7 @@
     "components": [ [ [ "medical_gauze", 1 ] ], [ [ "duct_tape", 8 ], [ "medical_tape", 10 ] ] ]
   },
   {
-    "result": "tourniquet_upper",
+    "result": "tourniquet",
     "type": "recipe",
     "activity_level": "LIGHT_EXERCISE",
     "category": "CC_*",

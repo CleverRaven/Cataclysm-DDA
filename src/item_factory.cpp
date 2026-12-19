@@ -62,7 +62,6 @@
 #include "subbodypart.h"
 #include "text_snippets.h"
 #include "translation.h"
-#include "translations.h"
 #include "units.h"
 #include "value_ptr.h"
 #include "veh_type.h"
@@ -2077,6 +2076,7 @@ void Item_factory::init()
     add_iuse( "EHANDCUFFS_TICK", &iuse::ehandcuffs_tick );
     add_iuse( "EBOOKSAVE", &iuse::ebooksave );
     add_iuse( "EMF_PASSIVE_ON", &iuse::emf_passive_on );
+    add_iuse( "EXISTING_DIMENSION_TRAVEL", &iuse::existing_dimension_travel );
     add_iuse( "EXTINGUISHER", &iuse::extinguisher );
     add_iuse( "EYEDROPS", &iuse::eyedrops );
     add_iuse( "FILL_PIT", &iuse::fill_pit );
@@ -4124,7 +4124,7 @@ void Item_factory::check_and_create_magazine_pockets( itype &def )
         }
     }
     def.pockets.push_back( mag_data );
-    debugmsg( _( "%s needs pocket definitions" ), def.get_id().str() );
+    debugmsg( "%s needs pocket definitions" ), def.get_id().str();
 }
 
 void Item_factory::add_special_pockets( itype &def )

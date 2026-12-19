@@ -1923,6 +1923,7 @@
     "activity_level": "NO_EXERCISE",
     "verb": "slumbering",
     "based_on": "time",
+    "render_blocked": true,
     "can_resume": false,
     "interruptable": false,
     "interruptable_with_kb": false,

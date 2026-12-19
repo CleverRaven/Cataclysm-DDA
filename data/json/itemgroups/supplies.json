@@ -1202,8 +1202,8 @@
       { "group": "chem_ferric_chloride_bag_plastic_small_1_inf", "prob": 15 },
       { "group": "chem_nickel_powder_bag_plastic_small_1_inf", "prob": 5 },
       { "group": "chem_slaked_lime_bag_plastic_1_inf", "prob": 5 },
-      { "group": "chem_baking_soda_box_small_1_inf", "prob": 10 },
-      { "group": "chem_washing_soda_box_small_1_inf", "prob": 10 },
+      { "group": "baking_soda_box_part", "prob": 10 },
+      { "group": "washing_soda_box_part", "prob": 10 },
       { "group": "chem_calcium_chloride_bag_plastic_small_1_inf", "prob": 5 },
       { "item": "chem_nitric_acid", "prob": 10, "charges": [ 1, -1 ] },
       { "item": "chem_sulphuric_acid", "prob": 10, "charges": [ 1, -1 ] },
@@ -1734,17 +1734,29 @@
   },
   {
     "type": "item_group",
-    "id": "chem_baking_soda_box_small_1_inf",
-    "subtype": "collection",
+    "id": "baking_soda_box",
     "container-item": "box_small",
-    "entries": [ { "item": "chem_baking_soda", "container-item": "null", "count": [ 1, 250 ] } ]
+    "//": "2 lbs",
+    "items": [ { "item": "chem_baking_soda", "count": 206 } ]
   },
   {
     "type": "item_group",
-    "id": "chem_washing_soda_box_small_1_inf",
-    "subtype": "collection",
+    "id": "baking_soda_box_part",
     "container-item": "box_small",
-    "entries": [ { "item": "chem_washing_soda", "container-item": "null", "count": [ 1, 250 ] } ]
+    "items": [ { "item": "chem_baking_soda", "count": [ 45, 206 ] } ]
+  },
+  {
+    "id": "washing_soda_box",
+    "type": "item_group",
+    "container-item": "box_small",
+    "//": "55 oz",
+    "items": [ { "item": "chem_washing_soda", "count": 533 } ]
+  },
+  {
+    "id": "washing_soda_box_part",
+    "type": "item_group",
+    "container-item": "box_small",
+    "items": [ { "item": "chem_washing_soda", "count": [ 100, 533 ] } ]
   },
   {
     "type": "item_group",

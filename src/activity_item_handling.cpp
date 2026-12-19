@@ -147,6 +147,7 @@ static const ter_str_id ter_t_trunk( "t_trunk" );
 
 static const trait_id trait_SAPROPHAGE( "SAPROPHAGE" );
 static const trait_id trait_SAPROVORE( "SAPROVORE" );
+static const trait_id trait_THRESH_MYCUS( "THRESH_MYCUS" );
 
 static const trap_str_id tr_firewood_source( "tr_firewood_source" );
 
@@ -293,7 +294,8 @@ static bool same_type( const std::list<item> &items )
 static bool handle_spillable_contents( Character &c, item &it, map &m )
 {
     if( it.is_bucket_nonempty() ) {
-        it.spill_open_pockets( c, /*avoid=*/&it );
+        item_location legacy_loc = item_location::form_loc( &c, &m, c.pos_bub(), it );
+        it.spill_open_pockets( c, legacy_loc );
 
         // If bucket is still not empty then player opted not to handle the
         // rest of the contents
@@ -3684,7 +3686,7 @@ static bool mine_activity( Character &you, const tripoint_bub_ms &src_loc )
     bool powered = false;
     // is it a pickaxe or jackhammer?
     for( item_location elem : mining_inv ) {
-        if( chosen_item.valid() ) {
+        if( !chosen_item.valid() ) {
             chosen_item = elem;
             if( elem->type->can_use( "JACKHAMMER" ) ) {
                 powered = true;
@@ -3699,7 +3701,7 @@ static bool mine_activity( Character &you, const tripoint_bub_ms &src_loc )
             }
         }
     }
-    if( chosen_item.valid() ) {
+    if( !chosen_item.valid() ) {
         return false;
     }
     std::optional<int> did_we_mine = std::nullopt;
@@ -4722,6 +4724,10 @@ int get_auto_consume_moves( Character &you, const bool food )
             }
             if( it->get_comestible()->addictions.count( addiction_alcohol ) &&
                 !you.has_addiction( addiction_alcohol ) ) {
+                return VisitResponse::NEXT;
+            }
+            if( it->has_flag( flag_MYCUS_OK ) && !you.has_trait( trait_THRESH_MYCUS ) ) {
+                // prefer to not autoeat mycus stuff if not mycus yet
                 return VisitResponse::NEXT;
             }
 

@@ -97,8 +97,6 @@
 enum class cube_direction : int;
 class JsonObject;
 
-static const activity_id ACT_TRAVELLING( "ACT_TRAVELLING" );
-
 static const flag_id json_flag_LEVITATION( "LEVITATION" );
 
 static const mongroup_id GROUP_FOREST( "GROUP_FOREST" );
@@ -2059,7 +2057,7 @@ static bool try_travel_to_destination( avatar &player_character, const tripoint_
             player_character.assign_activity( autodrive_activity_actor() );
         } else {
             player_character.reset_move_mode();
-            player_character.assign_activity( ACT_TRAVELLING );
+            player_character.assign_activity( autotravel_activity_actor() );
         }
         return true;
     }

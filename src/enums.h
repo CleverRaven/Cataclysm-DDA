@@ -183,6 +183,7 @@ enum accessor_flags_ {
     Access_Map_Current_Z              = 1 << 2,      // Everything on the current z-level (ignores reachability)
     Access_Map_All                    = 1 << 3,      // Everything on the map, all z-levels (ignores reachability)
     Access_Vehicle                    = 1 << 4,      // Everything on vehicles in the bubble *owned by that guy's faction* (ignores reachability)
+    Access_Vehicle_Around             = 1 << 5,      // Cargo from vehicles *owned by that guy's faction* (only reachable)
     Access_EVERYTHING                 = Access_Inventory | Access_Map_All | Access_Vehicle      // All of the above
 };
 
@@ -301,19 +302,21 @@ enum class object_type : int {
 };
 
 enum class liquid_source_type : int {
+    NULL_SOURCE = 0,
     INFINITE_MAP = 1,
     MAP_ITEM = 2,
     VEHICLE = 3,
-    MONSTER = 4
+    MONSTER = 4,
+    NEW_ITEM = 5
 };
-
+/*
 enum class liquid_target_type : int {
     CONTAINER = 1,
     VEHICLE = 2,
     MAP = 3,
     MONSTER = 4
 };
-
+*/
 /**
  *  Possible layers that a piece of clothing/armor can occupy
  *

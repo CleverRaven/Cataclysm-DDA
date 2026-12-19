@@ -637,5 +637,208 @@
     ],
     "items": [  ],
     "zones": [  ]
+  },
+  {
+    "id": "wreck1",
+    "type": "vehicle",
+    "name": "wreck",
+    "blueprint": [
+      "  ─┐",
+      "  \"│",
+      "+┃┃┃",
+      "│┃┃│",
+      "││││",
+      "└──┘"
+    ],
+    "parts": [
+      { "x": -3, "y": -1, "parts": [ "frame#sw" ] },
+      { "x": -3, "y": 0, "parts": [ "frame#horizontal_rear" ] },
+      { "x": -3, "y": 1, "parts": [ "frame#horizontal_rear" ] },
+      { "x": -3, "y": 2, "parts": [ "frame#se" ] },
+      { "x": -2, "y": -1, "parts": [ "frame#vertical_left" ] },
+      { "x": -2, "y": 0, "parts": [ "frame#vertical" ] },
+      { "x": -2, "y": 1, "parts": [ "frame#vertical" ] },
+      { "x": -2, "y": 2, "parts": [ "frame#vertical_right", "wheel_mount_medium" ] },
+      { "x": -1, "y": -1, "parts": [ "frame#vertical_left" ] },
+      { "x": -1, "y": 0, "parts": [ "frame#vertical_2" ] },
+      { "x": -1, "y": 1, "parts": [ "frame#vertical_2" ] },
+      { "x": -1, "y": 2, "parts": [ "frame#vertical_right" ] },
+      { "x": 0, "y": -1, "parts": [ "frame#vertical_2_left", "door#vertical_left" ] },
+      { "x": 0, "y": 0, "parts": [ "frame#vertical_2" ] },
+      { "x": 0, "y": 1, "parts": [ "frame#vertical_2" ] },
+      { "x": 0, "y": 2, "parts": [ "frame#vertical_2_right" ] },
+      { "x": 1, "y": 1, "parts": [ "frame", "windshield" ] },
+      { "x": 1, "y": 2, "parts": [ "frame#vertical_T_right" ] },
+      { "x": 2, "y": 1, "parts": [ "frame#horizontal_front" ] },
+      { "x": 2, "y": 2, "parts": [ "frame#ne" ] }
+    ]
+  },
+  {
+    "id": "wreck2",
+    "type": "vehicle",
+    "name": "wreck",
+    "blueprint": [
+      "┌── ",
+      "┌─━ ",
+      "'┼┼│",
+      "└─┼│",
+      "│==│",
+      "│HH│",
+      "└──┘"
+    ],
+    "parts": [
+      { "x": -4, "y": -1, "parts": [ "frame#sw", "halfboard#sw" ] },
+      { "x": -4, "y": 0, "parts": [ "frame#horizontal_rear" ] },
+      { "x": -4, "y": 1, "parts": [ "frame#horizontal_rear" ] },
+      { "x": -4, "y": 2, "parts": [ "frame#se", "halfboard#se" ] },
+      { "x": -3, "y": -1, "parts": [ "frame#vertical_left", "halfboard#wheel_left", "wheel_mount_medium" ] },
+      { "x": -3, "y": 0, "parts": [ "frame#cross", "trunk" ] },
+      { "x": -3, "y": 1, "parts": [ "frame#cross", "trunk" ] },
+      { "x": -3, "y": 2, "parts": [ "frame#vertical_right", "halfboard#wheel_right", "wheel_mount_medium" ] },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [ "frame#vertical_left", "halfboard#vertical_left", { "part": "tank", "fuel": "gasoline" } ]
+      },
+      { "x": -2, "y": 0, "parts": [ "frame#cross", "cargo_space", "muffler" ] },
+      { "x": -2, "y": 1, "parts": [ "frame#cross", "cargo_space" ] },
+      { "x": -2, "y": 2, "parts": [ "frame#vertical_right", "halfboard#vertical_right" ] },
+      { "x": -1, "y": -1, "parts": [ "frame#vertical_left", "windshield#sw" ] },
+      { "x": -1, "y": 0, "parts": [ "frame#cross", "windshield#horizontal_rear", "roof" ] },
+      { "x": -1, "y": 1, "parts": [ "frame#cross", "roof" ] },
+      { "x": -1, "y": 2, "parts": [ "frame#vertical_right" ] },
+      { "x": 0, "y": -1, "parts": [ "frame#vertical_left", "door#nw" ] },
+      { "x": 0, "y": 0, "parts": [ "frame#cross", "roof" ] },
+      { "x": 0, "y": 1, "parts": [ "frame#cross", "roof" ] },
+      { "x": 0, "y": 2, "parts": [ "frame#vertical_right" ] },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [ "frame#vertical_T_left", "windshield#wheel_left", "wheel_mount_medium_steerable", "wheel" ]
+      },
+      { "x": 1, "y": 0, "parts": [ "frame#horizontal_2", "windshield#cover_left" ] },
+      { "x": 1, "y": 1, "parts": [ "frame#horizontal_2" ] },
+      { "x": 2, "y": -1, "parts": [ "frame#nw", "halfboard#nw", "headlight" ] },
+      { "x": 2, "y": 0, "parts": [ "frame#horizontal_front" ] },
+      { "x": 2, "y": 1, "parts": [ "frame#horizontal_front" ] }
+    ],
+    "items": [ { "x": -2, "y": 1, "chance": 5, "items": [ "sm_extinguisher", "afs_material_1", "wheel", "jack", "lug_wrench" ] } ]
+  },
+  {
+    "id": "wreck3",
+    "type": "vehicle",
+    "name": "wreck",
+    "blueprint": [
+      "┌──┐",
+      "│━\"│",
+      "'┼┼│",
+      "│──│",
+      "│^^│",
+      "└──┘"
+    ],
+    "parts": [
+      { "x": -3, "y": -1, "parts": [ "frame#sw", "halfboard#sw" ] },
+      { "x": -3, "y": 0, "parts": [ "hdframe#horizontal_rear", "plating_steel" ] },
+      { "x": -3, "y": 1, "parts": [ "hdframe#horizontal_rear", "halfboard", "plating_steel" ] },
+      { "x": -3, "y": 2, "parts": [ "frame#se", "halfboard#se", "wheel_mount_medium" ] },
+      { "x": -2, "y": -1, "parts": [ "frame#vertical_left", "halfboard#vertical_left" ] },
+      { "x": -2, "y": 0, "parts": [ "hdframe#cross", "halfboard#cover", "plating_steel" ] },
+      { "x": -2, "y": 1, "parts": [ "hdframe#cross", "plating_steel", "halfboard#cover" ] },
+      { "x": -2, "y": 2, "parts": [ "frame#vertical_right", "halfboard#vertical_right" ] },
+      { "x": -1, "y": -1, "parts": [ "frame#vertical_left", "halfboard#vertical_left" ] },
+      { "x": -1, "y": 0, "parts": [ "frame#cross", "windshield#horizontal_rear", "roof" ] },
+      { "x": -1, "y": 1, "parts": [ "frame#cross", "windshield#horizontal_rear", "roof" ] },
+      { "x": -1, "y": 2, "parts": [ "frame#vertical_right", "halfboard#vertical_right" ] },
+      { "x": 0, "y": -1, "parts": [ "frame#vertical_left", "door#sw" ] },
+      { "x": 0, "y": 0, "parts": [ "frame#cross", "roof" ] },
+      { "x": 0, "y": 1, "parts": [ "frame#cross", "roof" ] },
+      { "x": 0, "y": 2, "parts": [ "frame#vertical_right" ] },
+      { "x": 1, "y": -1, "parts": [ "frame#vertical_T_left" ] },
+      { "x": 1, "y": 0, "parts": [ "frame#horizontal_2" ] },
+      { "x": 1, "y": 1, "parts": [ "frame#horizontal_2", "windshield" ] },
+      { "x": 1, "y": 2, "parts": [ "frame#vertical_T_right" ] },
+      { "x": 2, "y": -1, "parts": [ "frame#nw", "halfboard#nw", "wheel_mount_medium_steerable" ] },
+      { "x": 2, "y": 0, "parts": [ "frame#horizontal_front", "halfboard#horizontal_front" ] },
+      { "x": 2, "y": 1, "parts": [ "frame#horizontal_front", "halfboard#horizontal_front" ] },
+      { "x": 2, "y": 2, "parts": [ "frame#ne", "halfboard#ne", "wheel_mount_medium_steerable" ] }
+    ]
+  },
+  {
+    "id": "wreck4",
+    "type": "vehicle",
+    "name": "wreck",
+    "blueprint": [
+      "┌──┐",
+      "┌──┐",
+      "'┃┃+",
+      "│H││",
+      "││  ",
+      "└   "
+    ],
+    "parts": [
+      { "x": -3, "y": -1, "parts": [ "frame#horizontal_rear", "halfboard#sw" ] },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [ "frame#vertical_left", "halfboard#wheel_left", "wheel_mount_medium", "wheel_wide_or" ]
+      },
+      { "x": -2, "y": 0, "parts": [ "frame#vertical", "roof" ] },
+      { "x": -1, "y": -1, "parts": [ "frame#vertical_left", "halfboard#vertical_left" ] },
+      { "x": -1, "y": 0, "parts": [ "frame#vertical", "trunk", "roof" ] },
+      { "x": -1, "y": 1, "parts": [ "frame#vertical", "roof" ] },
+      { "x": -1, "y": 2, "parts": [ "frame#vertical_right", "halfboard#vertical_right" ] },
+      { "x": 0, "y": -1, "parts": [ "frame#vertical_left", "door#nw" ] },
+      { "x": 0, "y": 0, "parts": [ "frame#vertical_2", "roof", "horn_car" ] },
+      { "x": 0, "y": 1, "parts": [ "frame#vertical_2_right", "roof" ] },
+      { "x": 0, "y": 2, "parts": [ "frame#vertical_right", "door#ne" ] },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [ "frame#vertical_T_left", "windshield#wheel_left", "wheel_mount_medium_steerable" ]
+      },
+      { "x": 1, "y": 0, "parts": [ "frame" ] },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [ "frame#vertical_T_right", "windshield#wheel_right", "wheel_mount_medium_steerable" ]
+      },
+      { "x": 2, "y": -1, "parts": [ "frame#nw", "halfboard#nw" ] },
+      { "x": 2, "y": 0, "parts": [ "frame" ] },
+      { "x": 2, "y": 1, "parts": [ "frame", "halfboard#cover_right" ] },
+      { "x": 2, "y": 2, "parts": [ "frame#ne", "halfboard#ne" ] }
+    ],
+    "items": [ { "x": -1, "y": 0, "chance": 10, "items": [ "jack", "lug_wrench" ] } ]
+  },
+  {
+    "id": "wreck5",
+    "type": "vehicle",
+    "name": "wreck",
+    "blueprint": [
+      "┌──┐",
+      "┌━━│",
+      "+┼┼│",
+      "└''┘"
+    ],
+    "parts": [
+      { "x": -1, "y": -1, "parts": [ "frame#sw", "wheel_mount_medium" ] },
+      { "x": -1, "y": 0, "parts": [ "frame#horizontal_rear", "hatch", "muffler" ] },
+      { "x": -1, "y": 1, "parts": [ "frame#horizontal_rear", "hatch" ] },
+      { "x": 0, "y": -1, "parts": [ "frame#vertical_left", "door#nw" ] },
+      { "x": 0, "y": 0, "parts": [ "frame#cross", "dashboard", "roof" ] },
+      { "x": 0, "y": 1, "parts": [ "frame#cross", "roof" ] },
+      { "x": 0, "y": 2, "parts": [ "frame#vertical_right" ] },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [ "frame#vertical_T_left", "windshield#wheel_left", "wheel_mount_medium_steerable" ]
+      },
+      { "x": 1, "y": 0, "parts": [ "frame#horizontal_2" ] },
+      { "x": 1, "y": 1, "parts": [ "frame#horizontal_2" ] },
+      { "x": 1, "y": 2, "parts": [ "frame#vertical_T_right", "wheel_mount_medium_steerable" ] },
+      { "x": 2, "y": -1, "parts": [ "frame#nw", "headlight" ] },
+      { "x": 2, "y": 0, "parts": [ "frame#horizontal_front", "halfboard#cover_left" ] },
+      { "x": 2, "y": 1, "parts": [ "frame#horizontal_front", "halfboard#cover_right" ] },
+      { "x": 2, "y": 2, "parts": [ "frame#ne", "halfboard#ne" ] }
+    ]
   }
 ]

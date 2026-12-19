@@ -6,6 +6,7 @@
 #include <optional>
 #include <set>
 #include <string>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -211,17 +212,22 @@ void medical_ui::print_debug_wound_info( const Character &you, const bodypart_id
                                           wd.get_pain_raw() ) );
             ImGui::TableNextColumn();
             // damage
-            cataimgui::draw_colored_text( string_format( "%d (raw %d)", wd.get_hp_damage(), wd.hp_damage ) );
+            cataimgui::draw_colored_text( string_format( "%.1f (raw %.1f)", wd.get_hp_damage(),
+                                          wd.hp_damage ) );
             ImGui::TableNextColumn();
             // mics
             cataimgui::draw_colored_text( "[hover]" );
             if( ImGui::IsItemHovered( ImGuiHoveredFlags_AllowWhenDisabled ) ) {
                 std::string tooltip;
 
-                if( wd.wound_progress_timer.has_value() ) {
-                    tooltip += string_format( "progresses into: %s, in %s\n", wd.wound_progress_timer->first.str(),
-                                              to_string( wd.wound_progress_timer->second -
-                                                         time_duration::from_seconds( wd.get_healing_progress() ), true ) );
+                if( !wd.progress_timer.empty() ) {
+                    tooltip += "progresses:\n";
+                    for( const wound_progress_timer &wpt : wd.progress_timer ) {
+                        tooltip += string_format( "%s: %s/%s (%.2f%%)\n", wpt.id,
+                                                  to_string( time_duration::from_seconds( wpt.progress ), true ),
+                                                  to_string( wpt.duration, true ),
+                                                  wpt.progress / to_seconds<float>( wpt.duration ) );
+                    }
                     tooltip += "-----\n";
                 }
 
@@ -249,6 +255,13 @@ void medical_ui::print_debug_wound_info( const Character &you, const bodypart_id
                     tooltip += "-----\n";
                 }
 
+                if( !wd.type->armor_penalty.empty() ) {
+                    tooltip += "armor penalty applied:\n";
+                    for( const std::pair<const damage_type_id, float> &res : wd.type->armor_penalty ) {
+                        tooltip += string_format( "%s: %.0f\n", res.first.str(), wd.get_armor_penalty( res.first ) );
+                    }
+                    tooltip += "-----\n";
+                }
 
                 ImGui::SetTooltip( "%s", tooltip.c_str() );
             }
@@ -381,6 +394,7 @@ std::string medical_ui::get_modified_limb_name( const Character &you,
     const bool bitten = you.has_effect( effect_bite, part.id() );
     const bool infected = you.has_effect( effect_infected, part.id() );
     const bool wounded = you.has_wounds( part.id() );
+    const bool has_tourniquet = you.has_tourniquet_applied( part.id() );
     const bool no_feeling = you.has_flag( json_flag_PAIN_IMMUNE );
     const int maximal_hp = you.get_part_hp_max( part );
     const int current_hp = you.get_part_hp_cur( part );
@@ -414,30 +428,27 @@ std::string medical_ui::get_modified_limb_name( const Character &you,
                         display::limb_color( you,
                                 part, true, true, true ) ) + " " + hp_str;
 
-    // BLEEDING block
     if( bleeding ) {
         const nc_color bleeding_color = colorize_bleeding_intensity( bleed_intensity );
         detail += string_format( _( "[ %s ]" ), colorize( _( "BLEEDING" ), bleeding_color ) );
-    }
-
-    // BITTEN block
-    if( bitten ) {
-        detail += string_format( _( "[ %s ]" ), colorize( _( "BITTEN" ), c_yellow ) );
-    }
-
-    // INFECTED block
-    if( infected ) {
-        detail += string_format( _( "[ %s ]" ), colorize( _( "SEPTIC" ), c_pink ) );
-    }
-
-    if( wounded ) {
+    } else if( bleeding_wound ) {
+        detail += string_format( _( "[ %s ]" ), colorize( _( "BLEEDING" ),
+                                 colorize_bleeding_wound( you.get_bleeding_wound_severity( part.id() ).value() ) ) );
+    } else if( wounded ) {
         detail += string_format( _( "[ %s ]" ), colorize( _( "WOUNDED" ),
                                  you.has_fixable_wounds( part.id() ) ? c_light_blue : c_cyan ) );
     }
 
-    if( bleeding_wound ) {
-        detail += string_format( _( "[ %s ]" ), colorize( _( "BLEEDING" ),
-                                 colorize_bleeding_wound( you.get_bleeding_wound_severity( part.id() ).value() ) ) );
+    if( bitten ) {
+        detail += string_format( _( "[ %s ]" ), colorize( _( "BITTEN" ), c_yellow ) );
+    }
+
+    if( infected ) {
+        detail += string_format( _( "[ %s ]" ), colorize( _( "SEPTIC" ), c_pink ) );
+    }
+
+    if( has_tourniquet ) {
+        detail += string_format( _( "[ %s ]" ), colorize( _( "TOURNIQUET" ), c_yellow ) );
     }
 
     return string_format( "%s %s", header, detail );

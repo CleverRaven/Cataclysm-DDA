@@ -113,6 +113,7 @@
 #include "viewer.h"
 #include "vitamin.h"
 #include "vpart_position.h"
+#include "water_splash.h"
 #include "weather.h"
 
 static const activity_id ACT_AUTODRIVE( "ACT_AUTODRIVE" );
@@ -1704,41 +1705,7 @@ void Character::forced_dismount()
         }
         const int dodge = get_dodge();
         const int damage = std::max( 0, rng( 1, 20 ) - rng( dodge, dodge * 2 ) );
-        bodypart_id hit = bodypart_str_id::NULL_ID();
-        switch( rng( 1, 10 ) ) {
-            case  1:
-                if( one_in( 2 ) ) {
-                    hit = body_part_foot_l;
-                } else {
-                    hit = body_part_foot_r;
-                }
-                break;
-            case  2:
-            case  3:
-            case  4:
-                if( one_in( 2 ) ) {
-                    hit = body_part_leg_l;
-                } else {
-                    hit = body_part_leg_r;
-                }
-                break;
-            case  5:
-            case  6:
-            case  7:
-                if( one_in( 2 ) ) {
-                    hit = body_part_arm_l;
-                } else {
-                    hit = body_part_arm_r;
-                }
-                break;
-            case  8:
-            case  9:
-                hit = body_part_torso;
-                break;
-            case 10:
-                hit = body_part_head;
-                break;
-        }
+        const bodypart_id hit = get_random_body_part();
         if( damage > 0 ) {
             add_msg_if_player( m_bad, _( "You hurt yourself!" ) );
             // FIXME: Hardcoded damage type
@@ -2117,6 +2084,9 @@ int Character::footstep_sound() const
                 volume /= 2;
             }
         } else {
+            if( ( is_walking() || is_running() ) && is_wading( *this ) ) {
+                volume *= 1.5;
+            }
             volume = calculate_by_enchantment( volume, enchant_vals::mod::FOOTSTEP_NOISE );
         }
     }
@@ -2143,8 +2113,8 @@ void Character::make_footstep_noise() const
                        mounted_creature.get()->type->get_footsteps(),
                        false, "none", "none" );
     } else {
-        sounds::sound( pos_bub(), volume, sounds::sound_t::movement, _( "footsteps" ), true,
-                       "none", "none" );    // Sound of footsteps may awaken nearby monsters
+        sounds::sound( pos_bub(), volume, sounds::sound_t::movement,
+                       is_wading( *this ) ? _( "splash!" ) : _( "footsteps" ), true, "none", "none" );
     }
     sfx::do_footstep( *this );
 }
@@ -3229,11 +3199,14 @@ void Character::mut_cbm_encumb( std::map<bodypart_id, encumbrance_data> &vals ) 
         }
     }
 
+    // todo: replace with json if/when bionic `encumbrance` can select body part types instead of specific body parts
     if( has_active_bionic( bio_shock_absorber ) ) {
         for( std::pair<const bodypart_id, encumbrance_data> &val : vals ) {
-            val.second.encumbrance += 3; // Slight encumbrance to all parts except eyes
+            // Slight encumbrance to all parts except eyes
+            if( !val.first->has_type( bp_type::sensor ) ) {
+                val.second.encumbrance += 3;
+            }
         }
-        vals[body_part_eyes].encumbrance -= 3;
     }
 
     apply_mut_encumbrance( vals );
@@ -5123,7 +5096,7 @@ void Character::passive_absorb_hit( const bodypart_id &bp, damage_unit &du ) con
     // Thin skin check goes before subdermal armor plates because SUBdermal
     if( du.amount > 0.0f ) {
         du.amount -= mutation_armor( bp, du );
-        du.amount -= bp->damage_resistance( du );
+        du.amount -= get_part( bp )->get_damage_resistance( du );
     }
     du.amount -= bionic_armor_bonus( bp, du.type ); //Check for passive armor bionics
     du.amount -= mabuff_armor_bonus( du.type );
@@ -5549,15 +5522,15 @@ std::map<bodypart_id, int> Character::bonus_item_warmth() const
     for( const bodypart_id &bp : get_all_body_parts() ) {
         ret.emplace( bp, 0 );
 
-        if( ( bp == body_part_hand_l || bp == body_part_hand_r ) && can_use_pockets() ) {
+        if( bp ->has_type( bp_type::hand ) && can_use_pockets() ) {
             ret[bp] += pocket_warmth;
         }
 
-        if( bp == body_part_head && can_use_hood() ) {
+        if( bp->has_type( bp_type::head ) && can_use_hood() ) {
             ret[bp] += hood_warmth;
         }
 
-        if( bp == body_part_mouth && can_use_collar() ) {
+        if( bp->has_type( bp_type::mouth ) && can_use_collar() ) {
             ret[bp] += collar_warmth;
         }
     }
@@ -5820,7 +5793,7 @@ std::list<item> Character::use_charges( const itype_id &what, int qty, const int
 
     } else if( what == itype_UPS ) {
         // Fairly sure that nothing comes here. But handle it anyways.
-        debugmsg( _( "This UPS use needs updating.  Create issue on github." ) );
+        debugmsg( "This UPS use needs updating.  Create issue on github." );
         consume_ups( units::from_kilojoule( static_cast<std::int64_t>( qty ) ), radius );
         return res;
     }
@@ -8531,4 +8504,97 @@ bool character_martial_arts::pick_style( const Character &you ) // Style selecti
     }
 
     return true;
+}
+
+namespace
+{
+struct wound_target {
+    bodypart *part = nullptr;
+    size_t index = 0;
+    bool bleeding = false;
+    wound_severity severity = wound_severity::MINOR;
+    float hp_damage = 0.f;
+};
+
+bool compare_wound_priority( const wound_target &a, const wound_target &b )
+{
+    if( a.bleeding != b.bleeding ) {
+        return a.bleeding;
+    }
+    if( a.severity != b.severity ) {
+        return a.severity > b.severity;
+    }
+    return a.hp_damage > b.hp_damage;
+}
+
+bool compare_wound_index_desc( const wound_target &a, const wound_target &b )
+{
+    return a.index > b.index;
+}
+} // namespace
+
+float Character::mod_wounds( const float dt_seconds, const wound_timer_filter &filter,
+                             const int max_targets, const std::optional<std::vector<bodypart_id>> &bp )
+{
+    if( dt_seconds == 0.f || ( bp.has_value() && bp->empty() ) ) {
+        return 0.f;
+    }
+    auto matches_bp = [&]( const bodypart_id & part_id ) {
+        if( bp.has_value() &&
+            std::find( bp->begin(), bp->end(), part_id ) == bp->end() ) {
+            return false;
+        }
+        return filter.matches_bodypart( part_id );
+    };
+
+    if( max_targets <= 0 ) {
+        float total_used = 0.f;
+        for( const bodypart_id &part_id : get_all_body_parts() ) {
+            if( !matches_bp( part_id ) ) {
+                continue;
+            }
+            total_used += get_part( part_id )->advance_wounds( *this, dt_seconds, filter );
+        }
+        return total_used;
+    }
+
+    std::vector<wound_target> candidates;
+    for( const bodypart_id &part_id : get_all_body_parts() ) {
+        if( !matches_bp( part_id ) ) {
+            continue;
+        }
+        bodypart *part = get_part( part_id );
+        const std::vector<wound> &wounds = part->get_wounds();
+        for( size_t i = 0; i < wounds.size(); ++i ) {
+            if( wounds[i].matches_filter( filter ) ) {
+                candidates.push_back( {
+                    part,
+                    i,
+                    wounds[i].type->is_bleeding_wound(),
+                    wounds[i].type->severity,
+                    wounds[i].get_hp_damage()
+                } );
+            }
+        }
+    }
+
+    if( candidates.empty() ) {
+        return 0.f;
+    }
+
+    const size_t target_count = std::min( static_cast<size_t>( max_targets ), candidates.size() );
+    if( target_count < candidates.size() ) {
+        std::partial_sort( candidates.begin(), candidates.begin() + target_count,
+                           candidates.end(), compare_wound_priority );
+        candidates.resize( target_count );
+    }
+
+    // higher indices first so erasing a finished wound never shifts lower indices on the same limb
+    std::sort( candidates.begin(), candidates.end(), compare_wound_index_desc );
+
+    float total_used = 0.f;
+    for( const wound_target &target : candidates ) {
+        total_used += target.part->advance_wounds( *this, dt_seconds, filter, target.index );
+    }
+    return total_used;
 }

@@ -3001,9 +3001,9 @@ healing_options npc::patient_assessment( const Character &c )
         }
 
         int part_threshold = 75;
-        if( part_id.id() == body_part_head ) {
+        if( part_id.id()->has_type( bp_type::head ) ) {
             part_threshold += 20;
-        } else if( part_id.id() == body_part_torso ) {
+        } else if( part_id.id()->has_type( bp_type::torso ) ) {
             part_threshold += 10;
         }
         part_threshold = std::min( 80, part_threshold );
@@ -3881,9 +3881,9 @@ void npc::move_to( const tripoint_bub_ms &pt, bool no_bashing, std::set<tripoint
     }
 
     if( moved ) {
-        make_footstep_noise();
         const tripoint_bub_ms old_pos = pos;
         setpos( here, p );
+        make_footstep_noise();
         if( old_pos.x() - p.x() < 0 ) {
             facing = FacingDirection::RIGHT;
         } else {

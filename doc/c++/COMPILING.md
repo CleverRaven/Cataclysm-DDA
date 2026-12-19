@@ -418,7 +418,7 @@ The Gradle project lives under `android/`. Build it from the command line or ope
 
 Install build dependencies. For a desktop Ubuntu installation:
 
-    sudo apt-get install openjdk-17-jdk-headless gettext ccache
+    sudo apt-get install openjdk-17-jdk-headless gettext ccache python3 glslang-tools
 
 Install the Android SDK and NDK via `sdkmanager`:
 
@@ -435,6 +435,8 @@ export PATH=$PATH:$ANDROID_HOME/platform-tools
 ```
 
 `ccache` is wired through `-DCMAKE_CXX_COMPILER_LAUNCHER=ccache` in `android/app/build.gradle`. Install it and the build picks it up automatically.
+
+The `compileShaders` Gradle task compiles `data/shaders` to SPIR-V so the SDL_GPU renderer and smooth lighting work on device; it needs `python3` and `glslangValidator` on `PATH`. Shaders shipped prebuilt (as the release workflow does) are skipped and need neither.
 
 ### Android device setup
 
@@ -472,7 +474,15 @@ Sign-off with `bundletool build-apks --bundle .../app.aab --output app.apks --co
 
 ### Additional notes
 
-The app stores data files on the device in `/sdcard/Android/data/com.cleverraven.cataclysmdda/files`. Saves are backwards compatible with the desktop version.
+The app stores data files in `/sdcard/Android/data/com.cleverraven.cataclysmdda/files`.
+User files (saves, configuration, mods and custom tilesets) are stored in `/sdcard/Android/media/com.cleverraven.cataclysmdda/files`.
+List of directories, considered as user files: `config`, `save`, `mods`, `sound`, `font`, `templates`, `memorial`, `achievements`, `graveyard`, `gfx`.
+
+Existing installations, which have user files in `/sdcard/Android/data`, are migrated automatically on the first launch after updating.
+
+On Android 9 and older, both data files and user files remain in the app specific storage directory.
+
+All data is backwards compatible with the desktop version.
 
 To override Gradle defaults locally without editing `gradle.properties`, drop a `local.properties` file in `android/`:
 

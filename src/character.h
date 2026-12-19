@@ -987,7 +987,7 @@ class Character : public Creature, public visitable
         void update_cached_mutations();
         /** Adds this specific wound to bodypart. 'force' bypasses all conditional checks and applies the wound directly */
         void apply_wound( bodypart_id bp, wound_type_id wd, dealt_damage_instance &ddi );
-        void apply_wound( bodypart_id bp, wound wd, dealt_damage_instance &ddi );
+        void apply_wound( bodypart_id bp, const wound &wd, dealt_damage_instance &ddi );
         /** Updates the status of wounds character has, and applies variety of effects they cause*/
         void update_wounds( time_duration time_passed );
         void remove_all_wounds();
@@ -1289,7 +1289,9 @@ class Character : public Creature, public visitable
         void calc_all_parts_hp( float hp_mod = 0.0, float hp_adjust = 0.0, int str_max = 0,
                                 int dex_max = 0, int per_max = 0, int int_max = 0, int healthy_mod = 0,
                                 int fat_to_max_hp = 0 );
-
+        float mod_wounds( float dt_seconds, const wound_timer_filter &filter,
+                          int max_targets = 0,
+                          const std::optional<std::vector<bodypart_id>> &bp = std::nullopt );
         /** Returns true if the player has stealthy movement */
         bool is_stealthy() const;
         /** Returns true if the current martial art works with the player's current weapon */
@@ -2300,11 +2302,14 @@ class Character : public Creature, public visitable
         hint_rating rate_action_unload( const item &it ) const;
         hint_rating rate_action_insert( const item_location &loc ) const;
         /**
-          * So far only called by unload() from game.cpp
-          * @avoid - do not put @it into @avoid
-         * @original_inventory_item set if the item was already in the characters inventory (wielded, worn, in different pocket) and is being moved.
-          */
+         * add a *new* item to the inventory, drop if can't carry
+         * @param avoid - do not put @it into @avoid
+         * @param original_inventory_item - set if the item was already in the characters inventory (wielded, * worn, in different pocket) and is being moved.
+         */
         bool add_or_drop_with_msg( item &it, bool unloading = false, const item *avoid = nullptr,
+                                   const item *original_inventory_item = nullptr );
+        // for an *existing* item
+        bool add_or_drop_with_msg( item_location &it, bool unloading = false, const item *avoid = nullptr,
                                    const item *original_inventory_item = nullptr );
         /**
          * Unload item.
@@ -2421,6 +2426,8 @@ class Character : public Creature, public visitable
                                      bool ignore_pkt_settings = true, bool ignore_non_container_pocket = false ) const;
         bool can_pickWeight( const item &it, bool safe = true ) const;
         bool can_pickWeight_partial( const item &it, bool safe = true ) const;
+        // can and *need* to wear tourniquet
+        bool can_wear_tourniquet( const bodypart_id &bp ) const;
 
         /**
           * What is the best pocket to put @it into?
@@ -3621,8 +3628,17 @@ class Character : public Creature, public visitable
         /** Returns true if the worn item is visible (based on layering and coverage) */
         bool is_worn_item_visible( std::list<item>::const_iterator ) const;
 
+        // return true if tourniquet is applied either on this bodypart
+        // or at this bodypart parent
+        bool has_tourniquet_applied( const bodypart_str_id &bp ) const;
+
+        // return true if tourniquet is applied on this bodypart
+        bool has_tourniquet_worn( const bodypart_str_id &bp ) const;
+
         /** Returns all worn items visible to an outside observer */
         std::list<item_location> get_visible_worn_items() const;
+
+        item_location get_tourniquet_at_bp( const bodypart_str_id &bp ) const;
 
         /** Swap side on which item is worn; returns false on fail. If interactive is false, don't alert player or drain moves */
         bool change_side( item &it, bool interactive = true );

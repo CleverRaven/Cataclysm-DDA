@@ -201,6 +201,11 @@
     "//": "Is applied on projectiles made out of items with HURT_WHEN_WIELDED flag. Hardcoded"
   },
   {
+    "id": "TANGLE",
+    "type": "ammo_effect",
+    "//": "Projectile will embed into the attacked creature and applies tied effect. Hardcoded"
+  },
+  {
     "id": "FLAME",
     "type": "ammo_effect",
     "//": "Very small explosion that lights fires",

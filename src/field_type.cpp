@@ -206,7 +206,6 @@ void field_effect::deserialize( const JsonObject &jo )
 
 void field_type::load( const JsonObject &jo, std::string_view )
 {
-    optional( jo, was_loaded, "legacy_enum_id", legacy_enum_id, -1 );
     for( const JsonObject jao : jo.get_array( "intensity_levels" ) ) {
         field_intensity_level intensity_level;
         field_intensity_level fallback_intensity_level = !intensity_levels.empty() ? intensity_levels.back()
@@ -324,7 +323,6 @@ void field_type::load( const JsonObject &jo, std::string_view )
     optional( jo, was_loaded, "accelerated_decay", accelerated_decay, false );
     optional( jo, was_loaded, "display_items", display_items, true );
     optional( jo, was_loaded, "display_field", display_field, false );
-    optional( jo, was_loaded, "legacy_make_rubble", legacy_make_rubble, false );
     optional( jo, was_loaded, "wandering_field", wandering_field, field_type_str_id::NULL_ID() );
 
     optional( jo, was_loaded, "mopsafe", mopsafe, false );
@@ -438,15 +436,4 @@ void field_types::load_immunity( const JsonObject &jid, field_immunity_data &fd 
 const std::vector<field_type> &field_types::get_all()
 {
     return get_all_field_types().get_all();
-}
-
-field_type field_types::get_field_type_by_legacy_enum( int legacy_enum_id )
-{
-    for( const field_type &ft : get_all_field_types().get_all() ) {
-        if( legacy_enum_id == ft.legacy_enum_id ) {
-            return ft;
-        }
-    }
-    debugmsg( "Cannot find field_type for legacy enum: %d.", legacy_enum_id );
-    return field_type();
 }

@@ -144,6 +144,12 @@
         },
         {
           "and": [
+            { "math": [ "u_spell_level('arvore_restore_rot_fruits_spell') >= 0 " ] },
+            { "math": [ "u_spell_level('arvore_restore_rot_fruits_spell') < 15" ] }
+          ]
+        },
+        {
+          "and": [
             { "math": [ "u_spell_level('arvore_summon_preservation_container') >= 0 " ] },
             { "math": [ "u_spell_level('arvore_summon_preservation_container') < 15" ] }
           ]
@@ -261,6 +267,7 @@
         [ "EOC_LEVELER_ARVORE_SUMMON_BRIARS", 6 ],
         [ "EOC_LEVELER_ARVORE_FOREST_TELEPORT", 7 ],
         [ "EOC_LEVELER_ARVORE_CAUSE_DECAY", 2 ],
+        [ "EOC_LEVELER_ARVORE_RESTORE_ROT_FRUITS", 6 ],
         [ "EOC_LEVELER_ARVORE_SUMMON_PRESERVATION_CONTAINER", 7 ],
         [ "EOC_LEVELER_ARVORE_SUMMON_FLORAL_BOAT", 4 ],
         [ "EOC_LEVELER_ARVORE_SUMMON_WOOD_SPIRIT", 8 ],
@@ -395,6 +402,23 @@
     "effect": [
       { "run_eocs": "EOC_ARVORE_SUCCESSFUL_LEVELER_MESSAGE" },
       { "math": [ "u_spell_exp('arvore_cause_decay') += paraclesian_gramarye_passive_spell_exp(_xp_multipler)" ] }
+    ],
+    "false_effect": [ { "run_eocs": "EOC_ARVORE_SPELL_EXPERIENCE_INCREASER_SELECTOR" } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_LEVELER_ARVORE_RESTORE_ROT_FRUITS",
+    "condition": {
+      "and": [
+        { "math": [ "u_spell_level('arvore_restore_rot_fruits_spell') >= 0" ] },
+        { "math": [ "u_spell_level('arvore_restore_rot_fruits_spell') < 15" ] }
+      ]
+    },
+    "effect": [
+      { "run_eocs": "EOC_ARVORE_SUCCESSFUL_LEVELER_MESSAGE" },
+      {
+        "math": [ "u_spell_exp('arvore_restore_rot_fruits_spell') += paraclesian_gramarye_passive_spell_exp(_xp_multipler)" ]
+      }
     ],
     "false_effect": [ { "run_eocs": "EOC_ARVORE_SPELL_EXPERIENCE_INCREASER_SELECTOR" } ]
   },

@@ -214,6 +214,7 @@
     "subtypes": [ "TOOL" ],
     "name": { "str": "sponge" },
     "description": "A cleaning aid made of soft, porous material.  Typically used for cleaning hard objects.",
+    "ascii_picture": "sponge",
     "weight": "17 g",
     "volume": "156 ml",
     "price": "66 cent",

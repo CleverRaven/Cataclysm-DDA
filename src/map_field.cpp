@@ -937,14 +937,6 @@ void field_processor_fd_incendiary( const tripoint_bub_ms &p, field_entry &cur,
     pd.here.create_hot_air( p, cur.get_field_intensity() );
 }
 
-static void field_processor_make_rubble( const tripoint_bub_ms &p, field_entry &,
-        field_proc_data &pd )
-{
-    // if( cur_fd_type.legacy_make_rubble )
-    // Legacy Stuff
-    pd.here.make_rubble( p );
-}
-
 static void field_processor_fd_fungicidal_gas( const tripoint_bub_ms &p, field_entry &cur,
         field_proc_data &pd )
 {
@@ -2286,10 +2278,6 @@ std::vector<FieldProcessorPtr> map_field_processing::processors_for_type( const 
     }
     if( has_monster_spawn_chance ) {
         processors.push_back( &field_processor_monster_spawn );
-    }
-    // legacy
-    if( ft.legacy_make_rubble ) {
-        processors.push_back( &field_processor_make_rubble );
     }
 
     // Per-type processors:

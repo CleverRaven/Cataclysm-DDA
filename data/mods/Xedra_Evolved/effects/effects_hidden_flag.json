@@ -120,5 +120,12 @@
       "night_ops_serum_main",
       "night_ops_serum_crash"
     ]
+  },
+  {
+    "type": "effect_type",
+    "id": "effect_lilin_drained_wariness",
+    "//": "Hidden effect, used for gradually becoming aware of lilit draining you",
+    "name": [ "" ],
+    "desc": [ "" ]
   }
 ]
