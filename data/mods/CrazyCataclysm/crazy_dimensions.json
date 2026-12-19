@@ -1,0 +1,25 @@
+[
+  {
+    "type": "dimension",
+    "id": "crazy_cow_level",
+    "region_layout": "crazy_cow_level"
+  },
+  {
+    "type": "dimension_region_layout",
+    "id": "crazy_cow_level",
+    "generation_mode": "UNIFORM",
+    "uniform_region": "crazy_cow_level"
+  },
+  {
+    "type": "region_settings",
+    "id": "crazy_cow_level",
+    "copy-from": "default",
+    "cities": "no_cities",
+    "highways": null,
+    "place_roads": false,
+    "feature_flag_settings": {
+      "blacklist": [ "LAB", "MAN_MADE", "MILITARY", "URBAN", "FARM", "EXODII" ],
+      "whitelist": [ "EXTRADIMENSIONAL", "CRAZY_COW" ]
+    }
+  }
+]
