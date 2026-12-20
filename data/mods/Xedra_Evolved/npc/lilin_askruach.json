@@ -15,7 +15,7 @@
             { "not": { "u_has_trait": "TURN_INTO_OWL_TRAITS" } },
             { "not": { "u_has_trait": "LILIN_WAR_OWL_FORM_TRAITS" } },
             { "not": { "compare_string": [ "yes", { "npc_val": "xe_lilin_no_second_chances" } ] } },
-            { "not": { "compare_string": [ "yes", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] } }
+            { "not": { "math": [ "has_var(n_xe_lilin_told_follower_about_lilin_nature)" ] } }
           ]
         }
       }
@@ -36,15 +36,13 @@
             { "u_has_trait": "LILIN_TRAITS" },
             { "not": { "npc_has_trait": "LILIN_TRAITS" } },
             { "not": { "u_has_trait": "TURN_INTO_OWL_TRAITS" } },
-            { "not": { "u_has_trait": "LILIN_WAR_OWL_FORM_TRAITS" } },
-            { "not": { "compare_string": [ "yes", { "npc_val": "xe_lilin_no_second_chances" } ] } },
-            { "not": { "compare_string": [ "yes", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] } }
+            { "not": { "u_has_trait": "LILIN_WAR_OWL_FORM_TRAITS" } }
           ]
         }
       },
       {
         "text": "There's something I have to tell you… [reveal only the broad strokes]",
-        "trial": { "type": "LIE", "difficulty": 70, "mod": [ [ "value", 2 ], [ "trust", 2 ], [ "fear", -4 ] ] },
+        "trial": { "type": "LIE", "difficulty": 70, "mod": [ [ "value", 2 ], [ "trust", 2 ], [ "fear", -5 ] ] },
         "success": { "topic": "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE_PARTIALLY_SUCCESS" },
         "failure": { "topic": "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE_PARTIALLY_FAILURE" },
         "condition": {
@@ -52,13 +50,65 @@
             { "u_has_trait": "LILIN_TRAITS" },
             { "not": { "npc_has_trait": "LILIN_TRAITS" } },
             { "not": { "u_has_trait": "TURN_INTO_OWL_TRAITS" } },
-            { "not": { "u_has_trait": "LILIN_WAR_OWL_FORM_TRAITS" } },
-            { "not": { "compare_string": [ "yes", { "npc_val": "xe_lilin_no_second_chances" } ] } },
-            { "not": { "compare_string": [ "yes", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] } }
+            { "not": { "u_has_trait": "LILIN_WAR_OWL_FORM_TRAITS" } }
           ]
         }
       },
       { "text": "You know…actually, nevermind.  Maybe another time.", "topic": "TALK_FRIEND" }
+    ]
+  },
+  {
+    "id": [ "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE_FULLY_FAILURE" ],
+    "type": "talk_topic",
+    "dynamic_line": {
+      "test_eoc": "EOC_XE_CONDITION_NPC_IS_COWARD",
+      "yes": [ "You're *what?*  Oh my God.  Oh my God.", "*starts hyperventilating." ],
+      "no": {
+        "npc_has_trait": "personality_neg_altruist",
+        "yes": [ "You need to take my fucking energy?  No.  No fucking way.", "What the hell?  You want to take my 'energy'?" ],
+        "no": ""
+      }
+    }
+  },
+  {
+    "id": [ "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE_PARTIALLY_SUCCESS" ],
+    "type": "talk_topic",
+    "dynamic_line": {
+      "test_eoc": "EOC_XE_CONDITION_NPC_IS_COWARD",
+      "yes": [ "You're *what?*  Oh my God.  Oh my God.", "*starts hyperventilating." ],
+      "no": {
+        "npc_has_trait": "personality_neg_altruist",
+        "yes": [ "You're saying you need *my* energy to live?", "What the hell?  You want to take my 'energy'?" ],
+        "no": {
+          "npc_has_trait": "personality_altruist",
+          "yes": [
+            "Oh, you poor thing.  You've had to live like this all your life.  Of course I'll help",
+            "Oh, I understand.  I'll help you."
+          ],
+          "no": ""
+        }
+      }
+    },
+    "responses": [
+      {
+        "text": "It will be okay!  I'm still the person you know.",
+        "topic": "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE_PARTIAL_SUCCESS_COWARD",
+        "effect": [
+          { "npc_add_var": "xe_lilin_no_second_chances", "value": "yes" },
+          { "npc_add_var": "xe_lilin_told_follower_about_lilin_nature", "value": "partial" },
+          { "npc_add_effect": "" }
+        ],
+        "condition": { "test_eoc": "EOC_XE_CONDITION_NPC_IS_COWARD" }
+      },
+      {
+        "text": "Just a little.  It won't hurt you.",
+        "topic": "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE_PARTIAL_SUCCESS_SELFISH",
+        "effect": [
+          { "npc_add_var": "xe_lilin_no_second_chances", "value": "yes" },
+          { "npc_add_var": "xe_lilin_told_follower_about_lilin_nature", "value": "partial" }
+        ],
+        "condition": { "npc_has_trait": "personality_neg_altruist" }
+      }
     ]
   },
   {
@@ -80,7 +130,12 @@
             { "math": [ "n_npc_trust()", ">=", "10" ] },
             { "math": [ "n_npc_value()", ">=", "10" ] },
             { "not": { "compare_string": [ "yes", { "npc_val": "xe_lilin_no_second_chances" } ] } },
-            { "compare_string": [ "yes", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] }
+            {
+              "or": [
+                { "compare_string": [ "partial", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] },
+                { "compare_string": [ "full", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] }
+              ]
+            }
           ]
         }
       }
@@ -107,7 +162,12 @@
             { "math": [ "n_npc_trust()", ">", "0" ] },
             { "math": [ "n_npc_value()", ">", "0" ] },
             { "not": { "compare_string": [ "yes", { "npc_val": "xe_lilin_no_second_chances" } ] } },
-            { "compare_string": [ "yes", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] }
+            {
+              "or": [
+                { "compare_string": [ "partial", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] },
+                { "compare_string": [ "full", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] }
+              ]
+            }
           ]
         }
       }
@@ -127,7 +187,12 @@
             { "or": [ { "npc_has_trait": "LILIN_TRAITS" }, { "npc_has_trait": "BLOOD_OF_SAINTS" } ] },
             { "not": { "u_has_trait": "TURN_INTO_OWL_TRAITS" } },
             { "not": { "u_has_trait": "LILIN_WAR_OWL_FORM_TRAITS" } },
-            { "compare_string": [ "yes", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] }
+            {
+              "or": [
+                { "compare_string": [ "partial", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] },
+                { "compare_string": [ "full", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] }
+              ]
+            }
           ]
         }
       }
@@ -149,7 +214,12 @@
             { "not": { "npc_has_trait": "BLOOD_OF_SAINTS" } },
             { "not": { "u_has_trait": "TURN_INTO_OWL_TRAITS" } },
             { "not": { "u_has_trait": "LILIN_WAR_OWL_FORM_TRAITS" } },
-            { "compare_string": [ "yes", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] }
+            {
+              "or": [
+                { "compare_string": [ "partial", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] },
+                { "compare_string": [ "full", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] }
+              ]
+            }
           ]
         }
       }
