@@ -1,0 +1,75 @@
+[
+  {
+    "id": "xe_shapeshifting_hostility_trigger",
+    "type": "SPELL",
+    "name": { "str": "Shapeshifting Hostility Trigger", "//~": "NO_I18N" },
+    "description": { "str": "This just exists to trigger NPC hostility", "//~": "NO_I18N" },
+    "message": "",
+    "teachable": false,
+    "valid_targets": [ "hostile", "ally" ],
+    "target_condition": { "npc_has_effect": "effect_xe_shapeshifting_npc_anger" },
+    "flags": [ "SILENT", "NO_FAIL", "ANGERS_THE_TARGET", "NO_EXPLOSION_SFX" ],
+    "magic_type": "xedra_magic_generic",
+    "max_level": 1,
+    "skill": "deduction",
+    "effect": "effect_on_condition",
+    "effect_str": "EOC_NONE",
+    "shape": "blast",
+    "min_aoe": 45,
+    "max_aoe": 45
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_XE_NPC_GO_HOSTILE_VIEWING_SHAPESHIFTING",
+    "condition": { "and": [ { "not": "u_following" }, "u_can_see" ] },
+    "effect": [
+      { "u_add_effect": "effect_xe_shapeshifting_npc_anger", "duration": 1 },
+      { "message": "<u_name> is being checked for shapeshifting hostility", "type": "debug" },
+      {
+        "if": {
+          "u_has_any_trait": [ "personality_neg_bravery_plus", "personality_neg_bravery", "personality_neg_altruist", "personality_ultra_selfish" ]
+        },
+        "then": [ { "math": [ "u_npc_fear() += 20" ] } ],
+        "else": {
+          "if": { "u_has_any_trait": [ "personality_brave_plus", "personality_brave" ] },
+          "then": [ { "math": [ "u_npc_anger() += 5 + (u_has_trait('personality_brave_plus') * 10)" ] } ],
+          "else": {
+            "if": { "u_has_any_trait": [ "personality_neg_aggressive" ] },
+            "then": [ { "math": [ "u_npc_fear() += 15" ] } ],
+            "else": {
+              "if": { "u_has_any_trait": [ "personality_aggressive_mixed" ] },
+              "then": [ { "math": [ "u_npc_anger() += 10" ] } ],
+              "else": { "math": [ "u_npc_fear() += 10" ] }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_XE_NPC_FEEL_UNEASY_VIEWING_SHAPESHIFTING",
+    "condition": { "not": "u_following" },
+    "effect": [
+      {
+        "if": {
+          "u_has_any_trait": [ "personality_neg_bravery_plus", "personality_neg_bravery", "personality_neg_altruist", "personality_ultra_selfish" ]
+        },
+        "then": [ { "math": [ "u_npc_fear() += 4" ] } ],
+        "else": {
+          "if": { "u_has_any_trait": [ "personality_brave_plus", "personality_brave" ] },
+          "then": [ { "math": [ "u_npc_trust() -= 1" ] }, { "math": [ "u_npc_value() -= 1" ] } ],
+          "else": {
+            "if": { "u_has_any_trait": [ "personality_neg_aggressive" ] },
+            "then": [ { "math": [ "u_npc_value() -= 1" ] }, { "math": [ "u_npc_value() -= 1" ] } ],
+            "else": {
+              "if": { "u_has_any_trait": [ "personality_aggressive_mixed" ] },
+              "then": [ { "math": [ "u_npc_anger() += 1" ] }, { "math": [ "u_npc_value() -= 1" ] } ],
+              "else": [ { "math": [ "u_npc_fear() += 1" ] }, { "math": [ "u_npc_trust() -= 1" ] }, { "math": [ "u_npc_value() -= 1" ] } ]
+            }
+          }
+        }
+      }
+    ]
+  }
+]

@@ -101,6 +101,13 @@
   },
   {
     "type": "effect_type",
+    "id": "effect_xe_shapeshifting_npc_anger",
+    "//": "Hidden effect, used to make sure only the appropriate NPCs go hostile",
+    "name": [ "" ],
+    "desc": [ "" ]
+  },
+  {
+    "type": "effect_type",
     "id": "effect_xe_nonhuman_super_soldier_serum_immune",
     "//": "Hidden effect, makes full vampires and shapeshifters unable to use serums",
     "name": [ "" ],
