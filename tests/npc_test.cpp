@@ -706,7 +706,7 @@ TEST_CASE( "npc-movement" )
                 guy->normalize();
                 guy->randomize();
                 guy->remove_worn_items_with( [&]( const item & armor ) {
-                    return armor.covers( bodypart_id( "foot_r" ) ) || armor.covers( bodypart_id( "foot_l" ) );
+                    return armor.covers( body_part_foot_r ) || armor.covers( body_part_foot_l );
                 } );
                 REQUIRE( !guy->is_immune_field( fd_acid ) );
                 guy->spawn_at_precise( get_map().get_abs( p ) );

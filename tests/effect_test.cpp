@@ -303,7 +303,7 @@ TEST_CASE( "effect_decay", "[effect][decay]" )
         CHECK( rem_bps.size() == 1 );
         // Effect ID and body part are pushed to the arrays
         CHECK( rem_ids.front() == eff_debugged.get_id() );
-        CHECK( rem_bps.front() == bodypart_id( "bp_null" ) );
+        CHECK( rem_bps.front() == bodypart_id::NULL_ID() );
     }
 
     SECTION( "decay does not reduce paused/permanent effect duration" ) {
@@ -381,7 +381,7 @@ TEST_CASE( "effect_decay", "[effect][decay]" )
         REQUIRE( !rem_ids.empty() );
         CHECK( rem_ids.front() == eff_debugged.get_id() );
         REQUIRE( !rem_ids.empty() );
-        CHECK( rem_bps.front() == bodypart_id( "bp_null" ) );
+        CHECK( rem_bps.front() == bodypart_id::NULL_ID() );
 
     }
 
@@ -435,7 +435,7 @@ TEST_CASE( "effect_decay", "[effect][decay]" )
         REQUIRE( !rem_ids.empty() );
         CHECK( rem_ids.front() == eff_test_int_remove.get_id() );
         REQUIRE( !rem_ids.empty() );
-        CHECK( rem_bps.front() == bodypart_id( "bp_null" ) );
+        CHECK( rem_bps.front() == bodypart_id::NULL_ID() );
 
     }
 }

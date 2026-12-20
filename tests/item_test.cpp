@@ -1146,8 +1146,8 @@ TEST_CASE( "one_per_layer_sided_armor_compliance", "[item][armor]" )
     item first_ring( itype_test_one_per_layer_ring_a );
     REQUIRE( guy.wield( first_ring ) );
     REQUIRE( guy.wear( guy.used_weapon(), false ) );
-    CHECK( guy.worn.is_wearing_on_bp( first_ring.typeId(), bodypart_id( "hand_l" ) ) );
-    CHECK_FALSE( guy.worn.is_wearing_on_bp( first_ring.typeId(), bodypart_id( "hand_r" ) ) );
+    CHECK( guy.worn.is_wearing_on_bp( first_ring.typeId(), body_part_hand_l ) );
+    CHECK_FALSE( guy.worn.is_wearing_on_bp( first_ring.typeId(), body_part_hand_r ) );
 
     item &worn_first_ring = *guy.worn.top_items_loc( guy ).front();
     REQUIRE( guy.change_side( worn_first_ring, false ) );
@@ -1158,8 +1158,8 @@ TEST_CASE( "one_per_layer_sided_armor_compliance", "[item][armor]" )
     item second_ring( itype_test_one_per_layer_ring_b );
     REQUIRE( guy.wield( second_ring ) );
     REQUIRE( guy.wear( guy.used_weapon(), false ) );
-    CHECK( guy.worn.is_wearing_on_bp( second_ring.typeId(), bodypart_id( "hand_r" ) ) );
-    CHECK_FALSE( guy.worn.is_wearing_on_bp( second_ring.typeId(), bodypart_id( "hand_l" ) ) );
+    CHECK( guy.worn.is_wearing_on_bp( second_ring.typeId(), body_part_hand_r ) );
+    CHECK_FALSE( guy.worn.is_wearing_on_bp( second_ring.typeId(), body_part_hand_l ) );
 
     item third_ring( itype_test_one_per_layer_ring_c );
     REQUIRE( guy.wield( third_ring ) );
@@ -1180,7 +1180,7 @@ TEST_CASE( "rigid_splint_compliance", "[item][armor]" )
     // check if you can wear a splint
     clear_avatar();
 
-    guy.set_part_hp_cur( bodypart_id( "arm_r" ), 0 );
+    guy.set_part_hp_cur( body_part_arm_r, 0 );
     REQUIRE( guy.wield( splint ) );
     REQUIRE( guy.wear( guy.used_weapon(), false ) );
 
@@ -1188,7 +1188,7 @@ TEST_CASE( "rigid_splint_compliance", "[item][armor]" )
     clear_avatar();
 
     REQUIRE( guy.wield( test_armguard ) );
-    guy.set_part_hp_cur( bodypart_id( "arm_r" ), 0 );
+    guy.set_part_hp_cur( body_part_arm_r, 0 );
     REQUIRE( guy.wear( guy.used_weapon(), false ) );
 
     CHECK( guy.worn.top_items_loc( guy ).front().get_item()->get_side() == side::LEFT );
@@ -1202,7 +1202,7 @@ TEST_CASE( "rigid_splint_compliance", "[item][armor]" )
     clear_avatar();
 
     REQUIRE( guy.wield( second_test_armguard ) );
-    guy.set_part_hp_cur( bodypart_id( "arm_r" ), 0 );
+    guy.set_part_hp_cur( body_part_arm_r, 0 );
     REQUIRE( guy.wear( guy.used_weapon(), false ) );
 
     CHECK( guy.worn.top_items_loc( guy ).front().get_item()->get_side() == side::LEFT );

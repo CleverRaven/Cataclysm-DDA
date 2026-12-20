@@ -293,11 +293,11 @@ TEST_CASE( "suffering_from_sunburn", "[char][suffer][sunburn]" )
                 bp_hp_lost = test_suffer_bodypart_hp_lost( dummy, 1_hours );
                 for( const bodypart_id &bp : body_parts_with_hp ) {
                     CAPTURE( bp.str() );
-                    // if( bp == bodypart_id( "head" ) ) {
+                    // if( bp == body_part_head ) {
                     // 60 * 0.1
                     // CHECK( bp_hp_lost[bp] == Approx( 6 ).margin( 4 ) );
                     // } else
-                    if( bp != bodypart_id( "head" ) ) {
+                    if( bp != body_part_head ) {
                         CHECK( bp_hp_lost[bp] == 0 );
                     }
                 }

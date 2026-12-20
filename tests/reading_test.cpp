@@ -225,7 +225,7 @@ TEST_CASE( "estimated_reading_time_for_a_book", "[reading][book][time]" )
     avatar dummy;
     //Give eyes to our dummy
     dummy.set_body();
-    REQUIRE( dummy.has_part( bodypart_id( "eyes" ) ) );
+    REQUIRE( dummy.has_part( body_part_eyes ) );
     REQUIRE( dummy.get_limb_score( limb_score_vision ) != 0 );
 
     dummy.worn.wear_item( dummy, item( itype_backpack ), false, false );
@@ -338,7 +338,7 @@ TEST_CASE( "reasons_for_not_being_able_to_read", "[reading][reasons]" )
 
     SECTION( "you cannot read in darkness" ) {
         if( GENERATE( true, false ) ) {
-            dummy.add_env_effect( effect_darkness, bodypart_id( "eyes" ), 3, 1_hours );
+            dummy.add_env_effect( effect_darkness, body_part_eyes, 3, 1_hours );
             CAPTURE( "darkness effect" );
         } else {
             set_time( calendar::turn - time_past_midnight( calendar::turn ) );
