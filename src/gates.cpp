@@ -349,7 +349,7 @@ bool doors::forced_door_closing( const tripoint_bub_ms &p,
         if( critter.get_size() <= creature_size::small ) {
             critter.die_in_explosion( nullptr );
         } else {
-            critter.apply_damage( nullptr, bodypart_id( "torso" ), bash_dmg );
+            critter.apply_damage( nullptr, body_part_torso, bash_dmg );
             critter.check_dead_state( &m );
         }
         if( !critter.is_dead() && critter.get_size() >= creature_size::huge ) {

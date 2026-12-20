@@ -2611,7 +2611,7 @@ void item::armor_fit_info( std::vector<iteminfo> &info, const iteminfo_query *pa
         info.emplace_back( "DESCRIPTION",
                            _( "* This gear is a part of power armor." ) );
         if( parts->test( iteminfo_parts::DESCRIPTION_FLAGS_POWERARMOR_RADIATIONHINT ) ) {
-            if( covers( bodypart_id( "head" ) ) ) {
+            if( covers( body_part_head ) ) {
                 info.emplace_back( "DESCRIPTION",
                                    _( "* When worn with a power armor suit, it will "
                                       "<good>fully protect</good> you from "
@@ -3759,7 +3759,7 @@ void item::melee_combat_info( std::vector<iteminfo> &info, const iteminfo_query 
     ///\EFFECT_MELEE >2 allows seeing melee damage stats on weapons
     if( ( player_character.get_skill_level( skill_melee ) >= 3 &&
           ( !dmg_types.empty() || get_to_hit() > 0 ) ) || debug_mode ) {
-        bodypart_id bp = bodypart_id( "torso" );
+        bodypart_id bp = body_part_torso;
         damage_instance non_crit;
         player_character.roll_all_damage( false, non_crit, true, *this, attack_vector_id::NULL_ID(),
                                           sub_bodypart_str_id::NULL_ID(), nullptr, bp );

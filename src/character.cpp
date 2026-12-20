@@ -8061,17 +8061,17 @@ void Character::knock_back_to( const tripoint_bub_ms &to )
     creature_tracker &creatures = get_creature_tracker();
     // First, see if we hit a monster
     if( monster *const critter = creatures.creature_at<monster>( to ) ) {
-        deal_damage( critter, bodypart_id( "torso" ), damage_instance( damage_bash,
+        deal_damage( critter, body_part_torso, damage_instance( damage_bash,
                      static_cast<float>( critter->type->size ) ) );
         add_effect( effect_stunned, 1_turns );
         /** @EFFECT_STR_MAX allows knocked back player to knock back, damage, stun some monsters */
         int strength_base = get_str_base();
         if( ( strength_base - 6 ) / 4 > critter->type->size ) {
             critter->knock_back_from( pos_bub() ); // Chain reaction!
-            critter->apply_damage( this, bodypart_id( "torso" ), ( strength_base - 6 ) / 4 );
+            critter->apply_damage( this, body_part_torso, ( strength_base - 6 ) / 4 );
             critter->add_effect( effect_stunned, 1_turns );
         } else if( ( strength_base - 6 ) / 4 == critter->type->size ) {
-            critter->apply_damage( this, bodypart_id( "torso" ), ( strength_base - 6 ) / 4 );
+            critter->apply_damage( this, body_part_torso, ( strength_base - 6 ) / 4 );
             critter->add_effect( effect_stunned, 1_turns );
         }
         critter->check_dead_state( &here );
@@ -8082,10 +8082,10 @@ void Character::knock_back_to( const tripoint_bub_ms &to )
     }
 
     if( npc *const np = creatures.creature_at<npc>( to ) ) {
-        deal_damage( np, bodypart_id( "torso" ),
+        deal_damage( np, body_part_torso,
                      damage_instance( damage_bash, static_cast<float>( np->get_size() ) ) );
         add_effect( effect_stunned, 1_turns );
-        np->deal_damage( this, bodypart_id( "torso" ), damage_instance( damage_bash, 3 ) );
+        np->deal_damage( this, body_part_torso, damage_instance( damage_bash, 3 ) );
         add_msg_player_or_npc( _( "You bounce off %s!" ), _( "<npcname> bounces off %s!" ),
                                np->get_name() );
         np->check_dead_state( &here );
@@ -8103,7 +8103,7 @@ void Character::knock_back_to( const tripoint_bub_ms &to )
 
         // It's some kind of wall.
         // TODO: who knocked us back? Maybe that creature should be the source of the damage?
-        apply_damage( nullptr, bodypart_id( "torso" ), 3 );
+        apply_damage( nullptr, body_part_torso, 3 );
         add_effect( effect_stunned, 2_turns );
         add_msg_player_or_npc( _( "You bounce off a %s!" ), _( "<npcname> bounces off a %s!" ),
                                here.obstacle_name( to ) );
