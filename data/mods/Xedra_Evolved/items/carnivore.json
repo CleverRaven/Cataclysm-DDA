@@ -221,5 +221,31 @@
     "description": "Blood extracted from a vampire.  It's heavier than human blood.  Drinking it feels like a bad idea but there might be other ways to use it.",
     "material": [ "vampire_blood" ],
     "proportional": { "weight": 1.1 }
+  },
+  {
+    "id": "jerky",
+    "copy-from": "jerky",
+    "type": "ITEM",
+    "subtypes": [ "COMESTIBLE" ],
+    "name": { "str_sp": "meat jerky" },
+    "conditional_names": [
+      { "type": "VITAMIN", "condition": "human_flesh_vitamin", "name": { "str_sp": "jerk jerky" } },
+      { "type": "FLAG", "condition": "STRICT_HUMANITARIANISM", "name": { "str_sp": "talking animal jerky" } },
+      { "type": "COMPONENT_ID_SUBSTRING", "condition": "mutant", "name": { "str_sp": "monster jerky" } },
+      { "type": "COMPONENT_ID_SUBSTRING", "condition": "fae", "name": { "str_sp": "fae jerky" } }
+    ]
+  },
+  {
+    "id": "meat_fried",
+    "copy-from": "meat_fried",
+    "type": "ITEM",
+    "subtypes": [ "COMESTIBLE" ],
+    "name": { "str_sp": "fried meat" },
+    "conditional_names": [
+      { "type": "VITAMIN", "condition": "human_flesh_vitamin", "name": { "str_sp": "fried fool" } },
+      { "type": "FLAG", "condition": "STRICT_HUMANITARIANISM", "name": { "str_sp": "fried familiar" } },
+      { "type": "COMPONENT_ID_SUBSTRING", "condition": "mutant", "name": { "str_sp": "%s, mutant" } },
+      { "type": "COMPONENT_ID_SUBSTRING", "condition": "fae", "name": { "str_sp": "fried fae" } }
+    ]
   }
 ]
