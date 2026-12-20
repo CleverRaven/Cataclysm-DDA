@@ -15,7 +15,6 @@
 #include <vector>
 
 #include "body_part_set.h"
-#include "bodypart.h"
 #include "color.h"
 #include "item.h"
 #include "item_location.h"
@@ -37,6 +36,7 @@ class npc;
 class player_morale;
 struct bodygraph_info;
 struct damage_unit;
+struct encumbrance_data;
 
 struct item_penalties {
     std::vector<bodypart_id> body_parts_with_stacking_penalty;

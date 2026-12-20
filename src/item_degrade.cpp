@@ -22,7 +22,6 @@
 #include <vector>
 
 #include "body_part_set.h"
-#include "bodypart.h"
 #include "cached_options.h"
 #include "calendar.h"
 #include "character.h"

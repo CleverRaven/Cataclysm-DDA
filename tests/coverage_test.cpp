@@ -27,7 +27,6 @@
 #include "projectile.h"
 #include "ret_val.h"
 #include "string_formatter.h"
-#include "subbodypart.h"
 #include "type_id.h"
 #include "weakpoint.h"
 

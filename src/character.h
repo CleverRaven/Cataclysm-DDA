@@ -22,7 +22,6 @@
 
 #include "activity_tracker.h"
 #include "body_part_set.h"
-#include "bodypart.h"
 #include "calendar.h"
 #include "cata_utility.h"
 #include "character_attire.h"
@@ -69,6 +68,7 @@ class activity_actor;
 class addiction;
 class basecamp;
 class bionic_collection;
+class bodypart;
 class character_martial_arts;
 class dispersion_sources;
 class effect;
@@ -107,6 +107,7 @@ struct bionic;
 struct construction;
 struct crafting_cost_context;
 struct dealt_projectile_attack;
+struct encumbrance_data;
 /// @brief Item slot used to apply modifications from food and meds
 struct islot_comestible;
 struct item_comp;

@@ -6,6 +6,7 @@
 #include <utility>
 
 #include "ammo.h"
+#include "bodypart.h"
 #include "cata_utility.h"
 #include "character.h"
 #include "debug.h"

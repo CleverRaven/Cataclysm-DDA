@@ -7,7 +7,6 @@
 #include <vector>
 
 #include "bodygraph.h"
-#include "bodypart.h"
 #include "cata_imgui.h"
 #include "display.h"
 #include "flat_set.h"

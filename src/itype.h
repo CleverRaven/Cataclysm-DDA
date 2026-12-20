@@ -18,7 +18,6 @@
 #include <vector>
 
 #include "body_part_set.h"
-#include "bodypart.h"
 #include "calendar.h"
 #include "color.h" // nc_color
 #include "coords_fwd.h"

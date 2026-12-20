@@ -12,7 +12,6 @@
 #include <type_traits>
 #include <vector>
 
-#include "bodypart.h"
 #include "calendar.h"
 #include "cata_variant.h"
 #include "cata_compiler_support.h"

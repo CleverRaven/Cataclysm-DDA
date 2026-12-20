@@ -11,7 +11,6 @@
 #include <utility>
 #include <vector>
 
-#include "bodypart.h"
 #include "calendar.h"
 #include "damage.h"
 #include "enums.h"

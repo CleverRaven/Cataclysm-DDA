@@ -9,7 +9,6 @@
 #include <utility>
 #include <vector>
 
-#include "bodypart.h"
 #include "cata_imgui.h"
 #include "coordinates.h"
 #include "input_context.h"

@@ -7,7 +7,6 @@
 #include "activity_handlers.h"
 #include "activity_type.h"
 #include "avatar.h"
-#include "bodypart.h"
 #include "calendar.h"
 #include "character.h"
 #include "creature.h"

@@ -9,7 +9,6 @@
 #include <string_view>
 #include <utility>
 
-#include "bodypart.h"
 #include "color.h"
 #include "coordinates.h"
 #include "point.h"

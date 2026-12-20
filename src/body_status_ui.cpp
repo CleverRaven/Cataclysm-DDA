@@ -5,6 +5,7 @@
 
 #include "avatar_action.h"
 #include "bodygraph.h"
+#include "bodypart.h"
 #include "character.h"
 #include "character_attire.h"
 #include "color.h"

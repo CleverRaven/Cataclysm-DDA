@@ -7,7 +7,6 @@
 #include <utility>
 #include <vector>
 
-#include "bodypart.h"
 #include "type_id.h"
 
 class Creature;

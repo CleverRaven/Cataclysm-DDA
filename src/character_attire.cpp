@@ -11,6 +11,7 @@
 #include "avatar.h"
 #include "avatar_action.h"
 #include "bodygraph.h"
+#include "bodypart.h"
 #include "calendar.h"
 #include "cata_utility.h"
 #include "character.h"

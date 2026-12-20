@@ -30,7 +30,6 @@ class Creature;
 class JsonObject;
 class JsonOut;
 class time_duration;
-struct body_part_type;
 struct localized_comparator;
 template <typename E> struct enum_traits;
 template <typename T> class generic_factory;

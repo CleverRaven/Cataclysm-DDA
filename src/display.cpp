@@ -13,6 +13,7 @@
 #include "avatar.h"
 #include "basecamp.h"
 #include "bodygraph.h"
+#include "bodypart.h"
 #include "calendar.h"
 #include "cata_utility.h"
 #include "character.h"

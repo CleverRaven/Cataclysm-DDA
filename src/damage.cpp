@@ -19,7 +19,6 @@
 #include "json.h"
 #include "monster.h"
 #include "mtype.h"
-#include "subbodypart.h"
 #include "talker.h"
 #include "units.h"
 

@@ -5,7 +5,6 @@
 #include <string>
 #include <vector>
 
-#include "bodypart.h"
 #include "character.h"
 #include "coords_fwd.h"
 #include "enums.h"

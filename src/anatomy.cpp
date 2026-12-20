@@ -6,6 +6,7 @@
 #include <unordered_set>
 
 #include "ballistics.h"
+#include "bodypart.h"
 #include "character.h"
 #include "creature.h"
 #include "debug.h"

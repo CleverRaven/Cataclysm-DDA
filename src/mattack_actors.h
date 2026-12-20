@@ -8,7 +8,6 @@
 #include <utility>
 #include <vector>
 
-#include "bodypart.h"
 #include "coords_fwd.h"
 #include "damage.h"
 #include "magic.h"

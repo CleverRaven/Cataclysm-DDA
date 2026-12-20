@@ -10,7 +10,6 @@
 #include <utility>
 #include <vector>
 
-#include "bodypart.h"
 #include "color.h"
 #include "dialogue_helpers.h"
 #include "output.h"

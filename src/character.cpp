@@ -22,6 +22,7 @@
 #include "avatar.h"
 #include "avatar_action.h"
 #include "bionics.h"
+#include "bodypart.h"
 #include "bonuses.h"
 #include "cached_options.h"
 #include "calendar.h"

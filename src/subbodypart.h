@@ -14,7 +14,6 @@
 
 class JsonObject;
 struct body_part_type;
-struct sub_body_part_type;
 template <typename T> struct enum_traits;
 
 enum class side : int {
