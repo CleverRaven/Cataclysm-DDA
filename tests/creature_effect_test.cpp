@@ -68,8 +68,6 @@ TEST_CASE( "character_add_effect", "[creature][character][effect][add]" )
 {
     avatar dummy;
     dummy.set_body();
-    const bodypart_id left_arm( "arm_l" );
-    const bodypart_id right_arm( "arm_r" );
 
     GIVEN( "character is susceptible to effect" ) {
         REQUIRE_FALSE( dummy.is_immune_effect( effect_bleed ) );
@@ -87,19 +85,19 @@ TEST_CASE( "character_add_effect", "[creature][character][effect][add]" )
 
         // Make left arm bleed, and grab right arm
         WHEN( "character add_effect is called with a body part" ) {
-            dummy.add_effect( effect_bleed, 1_minutes, left_arm );
-            dummy.add_effect( effect_grabbed, 1_minutes, right_arm );
+            dummy.add_effect( effect_bleed, 1_minutes, body_part_arm_l );
+            dummy.add_effect( effect_grabbed, 1_minutes, body_part_arm_r );
 
             // Left arm bleeding, right arm grabbed
             THEN( "they have the effect on that body part" ) {
-                CHECK( dummy.has_effect( effect_bleed, left_arm ) );
-                CHECK( dummy.has_effect( effect_grabbed, right_arm ) );
+                CHECK( dummy.has_effect( effect_bleed, body_part_arm_l ) );
+                CHECK( dummy.has_effect( effect_grabbed, body_part_arm_r ) );
             }
 
             // Left arm not grabbed, right arm not bleeding
             THEN( "they do not have the effect on another body part" ) {
-                CHECK_FALSE( dummy.has_effect( effect_grabbed, left_arm ) );
-                CHECK_FALSE( dummy.has_effect( effect_bleed, right_arm ) );
+                CHECK_FALSE( dummy.has_effect( effect_grabbed, body_part_arm_l ) );
+                CHECK_FALSE( dummy.has_effect( effect_bleed, body_part_arm_r ) );
             }
         }
     }
@@ -147,10 +145,6 @@ TEST_CASE( "monster_add_effect", "[creature][monster][effect][add]" )
 TEST_CASE( "remove_effect", "[creature][effect][remove]" )
 {
     avatar dummy;
-    const bodypart_id left_arm( "arm_l" );
-    const bodypart_id right_arm( "arm_r" );
-    const bodypart_id left_leg( "leg_l" );
-    const bodypart_id right_leg( "leg_r" );
 
     dummy.clear_effects();
 
@@ -163,8 +157,8 @@ TEST_CASE( "remove_effect", "[creature][effect][remove]" )
 
     // Left arm grabbed
     WHEN( "character has effect on one body part" ) {
-        dummy.add_effect( effect_grabbed, 1_minutes, left_arm );
-        REQUIRE( dummy.has_effect( effect_grabbed, left_arm ) );
+        dummy.add_effect( effect_grabbed, 1_minutes, body_part_arm_l );
+        REQUIRE( dummy.has_effect( effect_grabbed, body_part_arm_l ) );
 
         THEN( "remove_effect with no body part returns true" ) {
             // Release all grabs
@@ -177,61 +171,61 @@ TEST_CASE( "remove_effect", "[creature][effect][remove]" )
 
         THEN( "remove_effect with affected body part returns true" ) {
             // Release grab on left arm
-            CHECK( dummy.remove_effect( effect_grabbed, left_arm ) );
+            CHECK( dummy.remove_effect( effect_grabbed, body_part_arm_l ) );
             // Left arm is released
             AND_THEN( "effect is removed from that body part" ) {
-                CHECK_FALSE( dummy.has_effect( effect_grabbed, left_arm ) );
+                CHECK_FALSE( dummy.has_effect( effect_grabbed, body_part_arm_l ) );
             }
         }
 
         THEN( "remove_effect with an unaffected body part returns false" ) {
             // Release (nonexistent) grab on right arm
-            CHECK_FALSE( dummy.remove_effect( effect_grabbed, right_arm ) );
+            CHECK_FALSE( dummy.remove_effect( effect_grabbed, body_part_arm_r ) );
             // Left arm is still grabbed
             AND_THEN( "effect still applies to original body part" ) {
-                CHECK( dummy.has_effect( effect_grabbed, left_arm ) );
+                CHECK( dummy.has_effect( effect_grabbed, body_part_arm_l ) );
             }
         }
     }
 
     // Both arms grabbed
     WHEN( "character has effect on two body parts" ) {
-        dummy.add_effect( effect_grabbed, 1_minutes, left_arm );
-        dummy.add_effect( effect_grabbed, 1_minutes, right_arm );
-        REQUIRE( dummy.has_effect( effect_grabbed, left_arm ) );
-        REQUIRE( dummy.has_effect( effect_grabbed, right_arm ) );
+        dummy.add_effect( effect_grabbed, 1_minutes, body_part_arm_l );
+        dummy.add_effect( effect_grabbed, 1_minutes, body_part_arm_r );
+        REQUIRE( dummy.has_effect( effect_grabbed, body_part_arm_l ) );
+        REQUIRE( dummy.has_effect( effect_grabbed, body_part_arm_r ) );
 
         // Release all grabs
         THEN( "remove_effect with no body part returns true" ) {
             CHECK( dummy.remove_effect( effect_grabbed ) );
             // Both arms are released
             AND_THEN( "effect is removed from all body parts" ) {
-                CHECK_FALSE( dummy.has_effect( effect_grabbed, left_arm ) );
-                CHECK_FALSE( dummy.has_effect( effect_grabbed, right_arm ) );
+                CHECK_FALSE( dummy.has_effect( effect_grabbed, body_part_arm_l ) );
+                CHECK_FALSE( dummy.has_effect( effect_grabbed, body_part_arm_r ) );
             }
         }
 
         // Only release left arm
         THEN( "remove_effect with an affected body part returns true" ) {
-            CHECK( dummy.remove_effect( effect_grabbed, left_arm ) );
+            CHECK( dummy.remove_effect( effect_grabbed, body_part_arm_l ) );
             // Left arm is released
             AND_THEN( "effect is removed from that body part" ) {
-                CHECK_FALSE( dummy.has_effect( effect_grabbed, left_arm ) );
+                CHECK_FALSE( dummy.has_effect( effect_grabbed, body_part_arm_l ) );
             }
             // Right arm still grabbed
             AND_THEN( "effect still applies to other body part" ) {
-                CHECK( dummy.has_effect( effect_grabbed, right_arm ) );
+                CHECK( dummy.has_effect( effect_grabbed, body_part_arm_r ) );
             }
         }
 
         // Release (nonexistent) grabs on legs
         THEN( "remove_effect with an unaffected body part returns false" ) {
-            CHECK_FALSE( dummy.remove_effect( effect_grabbed, left_leg ) );
-            CHECK_FALSE( dummy.remove_effect( effect_grabbed, right_leg ) );
+            CHECK_FALSE( dummy.remove_effect( effect_grabbed, body_part_leg_l ) );
+            CHECK_FALSE( dummy.remove_effect( effect_grabbed, body_part_leg_r ) );
             // Both arms still grabbed
             AND_THEN( "effect still applies to original body parts" ) {
-                CHECK( dummy.has_effect( effect_grabbed, left_arm ) );
-                CHECK( dummy.has_effect( effect_grabbed, right_arm ) );
+                CHECK( dummy.has_effect( effect_grabbed, body_part_arm_l ) );
+                CHECK( dummy.has_effect( effect_grabbed, body_part_arm_r ) );
             }
         }
     }
@@ -284,9 +278,6 @@ TEST_CASE( "has_effect", "[creature][effect][has]" )
     // For character, has_effect may apply to individual body parts
     SECTION( "character has_effect" ) {
         avatar dummy;
-        const bodypart_id left_arm( "arm_l" );
-        const bodypart_id right_arm( "arm_r" );
-
         dummy.clear_effects();
 
         // Not downed or grabbed
@@ -299,13 +290,13 @@ TEST_CASE( "has_effect", "[creature][effect][has]" )
 
         // Left arm grabbed
         WHEN( "character has effect on one body part" ) {
-            dummy.add_effect( effect_grabbed, 1_minutes, left_arm );
+            dummy.add_effect( effect_grabbed, 1_minutes, body_part_arm_l );
 
             THEN( "has_effect is true for affected body part" ) {
-                CHECK( dummy.has_effect( effect_grabbed, left_arm ) );
+                CHECK( dummy.has_effect( effect_grabbed, body_part_arm_l ) );
             }
             THEN( "has_effect is false for an unaffected body part" ) {
-                CHECK_FALSE( dummy.has_effect( effect_grabbed, right_arm ) );
+                CHECK_FALSE( dummy.has_effect( effect_grabbed, body_part_arm_r ) );
             }
             THEN( "has_effect is true when body part is not specified" ) {
                 CHECK( dummy.has_effect( effect_grabbed ) );
@@ -319,8 +310,8 @@ TEST_CASE( "has_effect", "[creature][effect][has]" )
             dummy.add_effect( effect_downed, 1_minutes );
 
             THEN( "has_effect is false for any body part" ) {
-                CHECK_FALSE( dummy.has_effect( effect_downed, left_arm ) );
-                CHECK_FALSE( dummy.has_effect( effect_downed, right_arm ) );
+                CHECK_FALSE( dummy.has_effect( effect_downed, body_part_arm_l ) );
+                CHECK_FALSE( dummy.has_effect( effect_downed, body_part_arm_r ) );
             }
             THEN( "has_effect is true when body part is not specified" ) {
                 CHECK( dummy.has_effect( effect_downed ) );
