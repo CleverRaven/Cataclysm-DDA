@@ -615,7 +615,7 @@ static bool liquid_destination_full( const liquid_wrapper &source,
 {
     auto is_full = [&source]( const item & it ) {
         return it.get_remaining_capacity_for_liquid(
-                   *source.get_item(), false ) == 0;
+                   *source.get_item(), true ) == 0;
     };
     switch( destination.dest_opt ) {
         case LD_ITEM: {
