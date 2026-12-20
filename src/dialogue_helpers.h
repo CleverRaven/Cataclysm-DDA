@@ -39,7 +39,7 @@ enum class var_type : int {
 };
 
 #pragma GCC diagnostic push
-#ifndef __clang__
+#if defined(__GNUC__) && !defined(__clang__) && __GNUC__ < 15
 # pragma GCC diagnostic ignored "-Wmaybe-uninitialized"
 #endif
 struct var_info {
