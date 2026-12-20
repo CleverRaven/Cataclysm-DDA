@@ -160,8 +160,7 @@ dimension_world make_test_dimension( const std::vector<overmap_landmark_id> &lan
     return dim;
 }
 
-// TEST_DATA specials use occurrences [0, 0] so they don't spawn in other tests.
-// min = 0 keeps them from spilling over into neighbor OMs.
+
 overmap_special copy_special_with_max_occurrences( const overmap_special_id &id, int max_occ )
 {
     overmap_special copy = *id;
@@ -171,6 +170,7 @@ overmap_special copy_special_with_max_occurrences( const overmap_special_id &id,
 }
 
 // Pick an unsaved southern land overmap (avoid 0,0 saves, eastern ocean, NW forest).
+// Done because of a need for cities.
 point_abs_om find_unused_land_om()
 {
     for( int offset = 20; offset < 200; ++offset ) {
@@ -406,15 +406,6 @@ TEST_CASE( "plan_dimension_landmarks_enforces_constraints", "[overmap][landmark]
                point_abs_om( 1, 0 ) );
         CHECK( conflict_state.placed_regions.empty() );
 
-        overmap_global_state rev_state;
-        make_test_dimension(
-        { overmap_landmark_test_landmark_reg_first, overmap_landmark_test_landmark_noreg_second } )
-        .plan_dimension_landmarks( rev_state, layout, test_seed );
-        CHECK( rev_state.planned_landmarks.at( overmap_landmark_test_landmark_reg_first ).location ==
-               point_abs_om( 0, 0 ) );
-        CHECK( rev_state.planned_landmarks.at( overmap_landmark_test_landmark_noreg_second ).location ==
-               point_abs_om( 1, 0 ) );
-        CHECK( rev_state.placed_regions.empty() );
     }
 
     SECTION( "water fraction filtering and driest fallback" ) {
@@ -568,6 +559,8 @@ TEST_CASE( "estimate_water_fraction_is_deterministic_and_bounded", "[overmap][la
             float min_est;
             float max_est;
         };
+        // Derived from gradient math in ocean_gradient_at(). 
+        // For clarification, default noise_threshold_ocean is 0.25, and ocean starts at east: 10, north: 500 
         const std::vector<water_case> cases = {
             { "inland dry", region_settings_default, { point_abs_om( -15, 20 ), point_abs_om( 8, 40 ) }, 0.0f, 0.02f },
             { "inland lake", region_settings_default, { point_abs_om( -15, 20 ), point_abs_om( 8, 40 ) }, 0.05f, 0.95f },

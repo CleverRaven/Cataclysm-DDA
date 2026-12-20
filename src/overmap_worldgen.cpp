@@ -625,9 +625,6 @@ void overmap_landmark::check() const
                 }
             }
         }
-        if( has_valid_point ) {
-            break;
-        }
     }
 
     if( !has_valid_point ) {
