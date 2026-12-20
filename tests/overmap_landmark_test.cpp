@@ -1101,7 +1101,7 @@ TEST_CASE( "large_planned_landmarks_place_reliably", "[overmap][landmark]" )
 
         for( const overmap_special_id &sp_id : std::vector<overmap_special_id> {
         overmap_special_evac_center, overmap_special_hub_01, overmap_special_exodii_base
-        } ) {
+    } ) {
             CAPTURE( sp_id );
             const point_abs_om target_om = pick_dense_om();
             const overmap &om = generate_custom_om_with_landmark(
