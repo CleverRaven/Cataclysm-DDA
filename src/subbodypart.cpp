@@ -13,7 +13,7 @@ namespace
 generic_factory<sub_body_part_type> sub_body_part_factory( "sub body part" );
 
 // groups all the bodypart into a shared bucket
-std::unordered_map<sub_bodypart_str_id, std::vector<sub_bodypart_str_id>>
+std::unordered_map<sub_bodypart_id, std::vector<sub_bodypart_id>>
         combined_similar_sub_bodyparts;
 
 } // namespace
@@ -25,44 +25,12 @@ bool string_id<sub_body_part_type>::is_valid() const
     return sub_body_part_factory.is_valid( *this );
 }
 
-/** @relates int_id */
-template<>
-bool int_id<sub_body_part_type>::is_valid() const
-{
-    return sub_body_part_factory.is_valid( *this );
-}
-
 /**@relates string_id*/
 template<>
 const sub_body_part_type &string_id<sub_body_part_type>::obj() const
 {
     return sub_body_part_factory.obj( *this );
 }
-
-/** @relates int_id */
-template<>
-const sub_body_part_type &int_id<sub_body_part_type>::obj() const
-{
-    return sub_body_part_factory.obj( *this );
-}
-
-/** @relates int_id */
-template<>
-const sub_bodypart_str_id &int_id<sub_body_part_type>::id() const
-{
-    return sub_body_part_factory.convert( *this );
-}
-
-/**@relates string_id*/
-template<>
-sub_bodypart_id string_id<sub_body_part_type>::id() const
-{
-    return sub_body_part_factory.convert( *this, sub_bodypart_id( 0 ) );
-}
-
-/** @relates int_id */
-template<>
-int_id<sub_body_part_type>::int_id( const string_id<sub_body_part_type> &id ) : _id( id.id() ) {}
 
 void sub_body_part_type::load_bp( const JsonObject &jo, const std::string &src )
 {
@@ -113,7 +81,7 @@ void sub_body_part_type::finalize()
     }
 }
 
-std::vector<sub_bodypart_str_id> sub_body_part_type::get_all_combined_similar_sub_bodyparts() const
+std::vector<sub_bodypart_id> sub_body_part_type::get_all_combined_similar_sub_bodyparts() const
 {
     const auto found = combined_similar_sub_bodyparts.find( id );
 
@@ -121,5 +89,5 @@ std::vector<sub_bodypart_str_id> sub_body_part_type::get_all_combined_similar_su
         return found->second;
     }
 
-    return std::vector<sub_bodypart_str_id>();
+    return std::vector<sub_bodypart_id>();
 }

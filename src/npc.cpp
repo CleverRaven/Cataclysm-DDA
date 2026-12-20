@@ -1557,7 +1557,7 @@ bool npc::wear_if_wanted( const item &it, std::string &reason )
     // TODO: Drop splints when healed
     if( it.has_flag( flag_SPLINT ) ) {
         for( const bodypart_id &bp : get_all_body_parts( get_body_part_flags::only_main ) ) {
-            if( is_limb_broken( bp ) && !has_effect( effect_mending, bp.id() ) &&
+            if( is_limb_broken( bp ) && !has_effect( effect_mending, bp ) &&
                 it.covers( bp ) ) {
                 reason = chat_snippets().snip_wear.translated();
                 return !!wear_item( it, false );
@@ -1824,7 +1824,7 @@ npc_opinion npc::get_opinion_values( const Character &you ) const
     npc_values.fear += ( you.get_str_base() / 4 ) - 2;
 
     // is your health low
-    for( const std::pair<const bodypart_str_id, bodypart> &elem : get_player_character().get_body() ) {
+    for( const std::pair<const bodypart_id, bodypart> &elem : get_player_character().get_body() ) {
         const int hp_max = elem.second.get_hp_max();
         const int hp_cur = elem.second.get_hp_cur();
         if( hp_cur <= hp_max / 2 ) {
@@ -1833,7 +1833,7 @@ npc_opinion npc::get_opinion_values( const Character &you ) const
     }
 
     // is my health low
-    for( const std::pair<const bodypart_str_id, bodypart> &elem : get_body() ) {
+    for( const std::pair<const bodypart_id, bodypart> &elem : get_body() ) {
         const int hp_max = elem.second.get_hp_max();
         const int hp_cur = elem.second.get_hp_cur();
         if( hp_cur <= hp_max / 2 ) {
@@ -1895,7 +1895,7 @@ npc_opinion npc::get_opinion_values( const Character &you ) const
 
     // VALUE
     npc_values.value = 0;
-    for( const std::pair<const bodypart_str_id, bodypart> &elem : get_body() ) {
+    for( const std::pair<const bodypart_id, bodypart> &elem : get_body() ) {
         if( elem.second.get_hp_cur() < elem.second.get_hp_max() * 0.8f ) {
             npc_values.value++;
         }

@@ -257,7 +257,7 @@ static void eff_fun_bleed( Character &u, effect &it )
             // piece together the final displayed message here instead of inline, for readability's sake
             // format the chosen string with the relevant variables to make it human-readable, then translate everything we have so far
             // we maintain a generic part-less fallback just in case the effect is added without a target body part, in order to avoid crashes
-            const std::string final_message = bp != bodypart_str_id::NULL_ID() ? string_format(
+            const std::string final_message = bp != bodypart_id::NULL_ID() ? string_format(
                                                   suffer_string.translated(),
                                                   blood_str, body_part_name( bp ) ) : _( "You lose some blood." );
             // display the final message
@@ -1336,7 +1336,7 @@ void Character::hardcoded_effects( effect &it )
             // PAUSE_BODYPART_INFECTION is the same but only if it's on the same bodypart as the infection
             bool paused_infections = has_flag( json_flag_PAUSE_INFECTIONS );
             if( !paused_infections ) {
-                if( bp != bodypart_str_id::NULL_ID() ) {
+                if( bp != bodypart_id::NULL_ID() ) {
                     for( const effect &eff : get_effects_from_bp( bp ) ) {
                         if( eff.has_flag( json_flag_PAUSE_BODYPART_INFECTION ) ) {
                             paused_infections = true;

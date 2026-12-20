@@ -526,7 +526,7 @@ std::string vars( item const &it, unsigned int /* quantity */,
 
     if( it.has_flag( flag_TOURNIQUET ) ) {
 
-        const std::optional<bodypart_str_id> pseudo_cover = it.get_pseudo_cover_location();
+        const std::optional<bodypart_id> pseudo_cover = it.get_pseudo_cover_location();
 
         if( pseudo_cover.has_value() ) {
             ret += string_format( " (%s)", body_part_name( *pseudo_cover ) );

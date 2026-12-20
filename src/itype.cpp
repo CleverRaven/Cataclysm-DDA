@@ -396,7 +396,7 @@ float islot_armor::avg_thickness() const
     return acc / data.size();
 }
 
-int armor_portion_data::max_coverage( bodypart_str_id bp ) const
+int armor_portion_data::max_coverage( bodypart_id bp ) const
 {
     if( bp->sub_parts.empty() ) {
         // if the location doesn't have subparts then its always 100 coverage
@@ -405,13 +405,13 @@ int armor_portion_data::max_coverage( bodypart_str_id bp ) const
 
     int primary_max_coverage = 0;
     int secondary_max_coverage = 0;
-    for( const sub_bodypart_str_id &sbp : sub_coverage ) {
-        if( bp.id() == sbp->parent.id() && !sbp->secondary ) {
+    for( const sub_bodypart_id &sbp : sub_coverage ) {
+        if( bp == sbp->parent && !sbp->secondary ) {
             // add all sublocations that share the same parent limb
             primary_max_coverage += sbp->max_coverage;
         }
 
-        if( bp.id() == sbp->parent.id() && sbp->secondary ) {
+        if( bp == sbp->parent && sbp->secondary ) {
             // add all sublocations that share the same parent limb
             secondary_max_coverage += sbp->max_coverage;
         }

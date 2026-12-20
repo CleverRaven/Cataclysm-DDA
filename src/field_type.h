@@ -70,7 +70,7 @@ struct field_effect {
     time_duration min_duration = 0_seconds;
     time_duration max_duration = 0_seconds;
     int intensity = 0;
-    bodypart_str_id bp;
+    bodypart_id bp;
     field_immunity_data immunity_data;
     bool is_environmental = true;
     bool immune_inside  = false;

@@ -35,7 +35,7 @@
 #include "units.h"
 #include "value_ptr.h"
 
-static const bodypart_str_id body_part_test_alt_arm_l( "test_alt_arm_l" );
+static const bodypart_id body_part_test_alt_arm_l( "test_alt_arm_l" );
 
 static const damage_type_id damage_acid( "acid" );
 static const damage_type_id damage_bash( "bash" );
@@ -141,7 +141,7 @@ static const recipe_id recipe_test_nutrient_info_item( "test_nutrient_info_item"
 
 static const skill_id skill_survival( "survival" );
 
-static const sub_bodypart_str_id sub_body_part_eyes_right( "eyes_right" );
+static const sub_bodypart_id sub_body_part_eyes_right( "eyes_right" );
 
 static const trait_id trait_ANTIFRUIT( "ANTIFRUIT" );
 static const trait_id trait_CANNIBAL( "CANNIBAL" );
@@ -806,7 +806,7 @@ static void verify_item_coverage( const item &i, const std::map<bodypart_id, int
     CAPTURE( i.typeId() );
     REQUIRE( i.get_covered_body_parts().any() );
     for( const bodypart_id &bp : bodyparts_to_check() ) {
-        CAPTURE( bp.id() );
+        CAPTURE( bp );
         REQUIRE( i.get_coverage( bp ) == expected.at( bp ) );
     }
 }
@@ -817,7 +817,7 @@ static void verify_item_warmth_by_bodypart( const item &i )
     std::vector<std::pair<bodypart_id, int>> warmth_by_bodypart;
     i.get_warmth_by_bodypart( warmth_by_bodypart );
     for( const bodypart_id &bp : bodyparts_to_check() ) {
-        CAPTURE( bp.id() );
+        CAPTURE( bp );
         const auto found = std::find_if( warmth_by_bodypart.begin(), warmth_by_bodypart.end(),
         [&]( const auto & entry ) {
             return entry.first == bp;
@@ -833,7 +833,7 @@ static void verify_item_encumbrance( const item &i, item::encumber_flags flags, 
     CAPTURE( i.typeId() );
     REQUIRE( i.get_avg_encumber( get_player_character(), flags ) == average );
     for( const bodypart_id &bp : bodyparts_to_check() ) {
-        CAPTURE( bp.id() );
+        CAPTURE( bp );
         REQUIRE( i.get_encumber( get_player_character(), bp, flags ) == expected.at( bp ) );
     }
 }
@@ -1339,9 +1339,9 @@ TEST_CASE( "armor_stats", "[armor][protection]" )
 
 TEST_CASE( "helmet_with_pockets_stats", "[iteminfo][armor][protection]" )
 {
-    bodypart_id bp_head = body_part_head.id();
-    bodypart_id bp_eyes = body_part_eyes.id();
-    sub_bodypart_id eye_r = sub_body_part_eyes_right.id();
+    bodypart_id bp_head = body_part_head;
+    bodypart_id bp_eyes = body_part_eyes;
+    sub_bodypart_id eye_r = sub_body_part_eyes_right;
 
     item hh( itype_hat_hard );
     THEN( "base stats" ) {
@@ -1398,7 +1398,7 @@ TEST_CASE( "helmet_with_pockets_stats", "[iteminfo][armor][protection]" )
 
 TEST_CASE( "vest_with_plate_stats", "[iteminfo][armor][protection]" )
 {
-    bodypart_id bp_torso = body_part_torso.id();
+    bodypart_id bp_torso = body_part_torso;
 
     item vest = item( itype_ballistic_vest_esapi );
     //nylon: 1 (mat resist) * 1 (thickness)

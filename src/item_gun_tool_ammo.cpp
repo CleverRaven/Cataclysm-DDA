@@ -509,7 +509,7 @@ double item::effective_dps( const Character &guy, Creature &mon ) const
         bodypart_id bp = body_part_torso;
         damage_instance base_damage;
         guy.roll_all_damage( crit, base_damage, true, *this, attack_vector_id::NULL_ID(),
-                             sub_bodypart_str_id::NULL_ID(), &mon, bp );
+                             sub_bodypart_id::NULL_ID(), &mon, bp );
         damage_instance dealt_damage = base_damage;
         dealt_damage = guy.modify_damage_dealt_with_enchantments( dealt_damage );
         const double damage_per_hit = mean_hit_damage( dealt_damage, mon, bp );
@@ -518,7 +518,7 @@ double item::effective_dps( const Character &guy, Creature &mon ) const
         if( has_technique( RAPID ) ) {
             damage_instance rs_base_damage;
             guy.roll_all_damage( crit, rs_base_damage, true, *this, attack_vector_id::NULL_ID(),
-                                 sub_bodypart_str_id::NULL_ID(), &mon, bp );
+                                 sub_bodypart_id::NULL_ID(), &mon, bp );
             for( damage_unit &dmg_unit : rs_base_damage.damage_units ) {
                 dmg_unit.damage_multiplier *= 0.66;
             }

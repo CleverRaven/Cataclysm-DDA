@@ -1338,7 +1338,7 @@ int Character::fire_gun( map &here, const tripoint_bub_ms &target, int shots, it
         firing = gun.type->gun.get();
     }
     if( firing != nullptr ) {
-        for( const std::pair<const bodypart_str_id, int> &hurt_part : firing->hurt_part_when_fired ) {
+        for( const std::pair<const bodypart_id, int> &hurt_part : firing->hurt_part_when_fired ) {
             apply_damage( nullptr, bodypart_id( hurt_part.first ), hurt_part.second );
             add_msg_player_or_npc( _( "Your %s is hurt by the recoil!" ),
                                    _( "<npcname>'s %s is hurt by the recoil!" ),

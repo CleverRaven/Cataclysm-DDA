@@ -676,18 +676,18 @@ void finalize_martial_arts()
         }
         // Add similar parts
         // The vector needs both a limb and a contact area, so we can substitute safely
-        std::vector<bodypart_str_id> similar_bp;
-        for( const bodypart_str_id &bp : vector.limbs ) {
-            for( const bodypart_str_id &similar : bp->get_all_combined_similar_bodyparts() ) {
+        std::vector<bodypart_id> similar_bp;
+        for( const bodypart_id &bp : vector.limbs ) {
+            for( const bodypart_id &similar : bp->get_all_combined_similar_bodyparts() ) {
                 similar_bp.emplace_back( similar );
             }
         }
         const_cast<attack_vector &>( vector ).limbs.insert( vector.limbs.end(), similar_bp.begin(),
                 similar_bp.end() );
 
-        std::vector<sub_bodypart_str_id> similar_sbp;
-        for( const sub_bodypart_str_id &sbp : vector.contact_area ) {
-            for( const sub_bodypart_str_id &similar : sbp->get_all_combined_similar_sub_bodyparts() ) {
+        std::vector<sub_bodypart_id> similar_sbp;
+        for( const sub_bodypart_id &sbp : vector.contact_area ) {
+            for( const sub_bodypart_id &similar : sbp->get_all_combined_similar_sub_bodyparts() ) {
                 similar_sbp.emplace_back( similar );
             }
         }
@@ -1504,15 +1504,15 @@ ma_technique character_martial_arts::get_miss_recovery( const Character &owner )
     return get_valid_technique( owner, &ma_technique::miss_recovery );
 }
 
-std::optional<std::pair<attack_vector_id, sub_bodypart_str_id>>
+std::optional<std::pair<attack_vector_id, sub_bodypart_id>>
         character_martial_arts::choose_attack_vector( const Character &user,
                 const matec_id &tech ) const
 {
     // Use the simple weighted list to handle picking semi-randomly
     attack_vector_id ret;
     weighted_float_list<attack_vector_id> list;
-    std::pair<attack_vector_id, sub_bodypart_str_id> return_set;
-    std::vector<std::pair<attack_vector_id, sub_bodypart_str_id>> storage;
+    std::pair<attack_vector_id, sub_bodypart_id> return_set;
+    std::vector<std::pair<attack_vector_id, sub_bodypart_id>> storage;
     const std::vector<bodypart_id> anat = user.get_all_body_parts();
     const bool armed = user.is_armed();
     martialart ma = style_selected.obj();
@@ -1527,7 +1527,7 @@ std::optional<std::pair<attack_vector_id, sub_bodypart_str_id>>
             // Store a dummy sublimb to show we're attacking with a weapon
             weight = weapon->base_damage_melee().total_damage();
             list.add_or_replace( vec, weight );
-            storage.emplace_back( vec, sub_bodypart_str_id::NULL_ID() );
+            storage.emplace_back( vec, sub_bodypart_id::NULL_ID() );
             add_msg_debug( debugmode::DF_MELEE, "Weapon %s eligable for attack vector %s with weight %.1f",
                            weapon->display_name(),
                            vec.c_str(), weight );
@@ -1556,10 +1556,10 @@ std::optional<std::pair<attack_vector_id, sub_bodypart_str_id>>
 
         // Smilar bodyparts get appended to the vector limb list in the finalization step
         // So we just need to check if we have a limb, a contact area sublimb and tally up the damages
-        std::vector<std::pair<sub_bodypart_str_id, float>> calc_vector;
-        for( const bodypart_str_id &bp : vec->limbs ) {
-            //const bodypart_str_id &bp = bp_id.id();
-            if( std::find( anat.begin(), anat.end(), bp.id() ) != anat.end() ) {
+        std::vector<std::pair<sub_bodypart_id, float>> calc_vector;
+        for( const bodypart_id &bp : vec->limbs ) {
+            //const bodypart_id &bp = bp_id.id();
+            if( std::find( anat.begin(), anat.end(), bp ) != anat.end() ) {
                 add_msg_debug( debugmode::DF_MELEE, "Evaluating limb %s for vector %s", bp->name, vec.c_str() );
                 // Filter on limb flags early
                 bool allowed = true;
@@ -1592,8 +1592,8 @@ std::optional<std::pair<attack_vector_id, sub_bodypart_str_id>>
                                     bp->main_part );
                 if( ( 100 * bp_hp_cur / bp_hp_max ) > vec->bp_hp_limit &&
                     user.get_part_encumbrance( bp ) < vec->encumbrance_limit ) {
-                    sub_bodypart_str_id current_contact;
-                    for( const sub_bodypart_str_id &sbp : bp->sub_parts ) {
+                    sub_bodypart_id current_contact;
+                    for( const sub_bodypart_id &sbp : bp->sub_parts ) {
                         if( std::find( vec->contact_area.begin(), vec->contact_area.end(),
                                        sbp ) != vec->contact_area.end() ) {
                             current_contact = sbp;
@@ -1621,8 +1621,8 @@ std::optional<std::pair<attack_vector_id, sub_bodypart_str_id>>
         }
         // Sort our calc_vector of sublimb/damage pairs
         std::sort( calc_vector.begin(),
-                   calc_vector.end(), []( const std::pair<sub_bodypart_str_id, float> &a,
-        const std::pair<sub_bodypart_str_id, float> &b ) {
+                   calc_vector.end(), []( const std::pair<sub_bodypart_id, float> &a,
+        const std::pair<sub_bodypart_id, float> &b ) {
             return a.second < b.second;
         } );
         list.add( vec, calc_vector.rbegin()->second );
@@ -1648,7 +1648,7 @@ std::optional<std::pair<attack_vector_id, sub_bodypart_str_id>>
 }
 
 damage_instance character_martial_arts::calculate_vector_damage( const Character &user,
-        const attack_vector_id &vec, const sub_bodypart_str_id &contact_area ) const
+        const attack_vector_id &vec, const sub_bodypart_id &contact_area ) const
 {
     // Calculate unarmed damage for the given sublimb(s)
     damage_instance ret;

@@ -472,7 +472,7 @@ std::string Character::get_miss_reason()
 }
 
 void Character::roll_all_damage( bool crit, damage_instance &di, bool average,
-                                 const item &weap, const attack_vector_id &attack_vector, const sub_bodypart_str_id &contact,
+                                 const item &weap, const attack_vector_id &attack_vector, const sub_bodypart_id &contact,
                                  const Creature *target,
                                  const bodypart_id &bp ) const
 {
@@ -777,28 +777,28 @@ bool Character::melee_attack_abstract( Creature &t, bool allow_special,
         const bool has_force_technique = !force_technique.str().empty();
 
         // Pick an attack + vector + contact area set
-        // tuple matec_id, attack_vector, std::vector<sub_bodypart_str_id> ?
+        // tuple matec_id, attack_vector, std::vector<sub_bodypart_id> ?
         // We need the tech for tech data, chosen vector to decide on the weapon <-> just use sbp_dummy for weapon techs?
-        std::tuple<matec_id, attack_vector_id, sub_bodypart_str_id> attack;
+        std::tuple<matec_id, attack_vector_id, sub_bodypart_id> attack;
 
         // Pick our attack
         // Unarmed needs a defined technique
         if( has_force_technique ) {
             attack = std::make_tuple( force_technique, attack_vector_id::NULL_ID(),
-                                      sub_bodypart_str_id::NULL_ID() );
+                                      sub_bodypart_id::NULL_ID() );
         } else if( allow_special ) {
             attack = pick_technique( t, cur_weapon, critical_hit, false, false );
         } else {
-            attack = std::make_tuple( tec_none, attack_vector_id::NULL_ID(), sub_bodypart_str_id::NULL_ID() );
+            attack = std::make_tuple( tec_none, attack_vector_id::NULL_ID(), sub_bodypart_id::NULL_ID() );
         }
         // Unpack our data
         matec_id attack_id;
         attack_vector_id vector_id;
-        sub_bodypart_str_id contact_area;
+        sub_bodypart_id contact_area;
         std::tie( attack_id, vector_id, contact_area ) = attack;
 
         // If no weapon is selected, use highest layer of clothing for attack vector instead.
-        if( contact_area != sub_bodypart_str_id::NULL_ID() ) {
+        if( contact_area != sub_bodypart_id::NULL_ID() ) {
             // todo: simplify this by using item_location everywhere
             // so only cur_weapon = worn.current_unarmed_weapon remains
             // Check if our vector allows armor-derived damage
@@ -950,7 +950,7 @@ bool Character::melee_attack_abstract( Creature &t, bool allow_special,
     did_hit( t );
     if( t.as_character() ) {
         dealt_projectile_attack dp = dealt_projectile_attack();
-        t.as_character()->on_hit( &here, this, bodypart_str_id::NULL_ID().id(), 0.0f, &dp );
+        t.as_character()->on_hit( &here, this, bodypart_id::NULL_ID(), 0.0f, &dp );
     }
     return true;
 }
@@ -1286,7 +1286,7 @@ float Character::bonus_damage( bool random ) const
 
 static void roll_melee_damage_internal( const Character &u, const damage_type_id &dt, bool crit,
                                         damage_instance &di, bool average, const item &weap,
-                                        const attack_vector_id &attack_vector, const sub_bodypart_str_id &contact, float crit_mod )
+                                        const attack_vector_id &attack_vector, const sub_bodypart_id &contact, float crit_mod )
 {
     float dmg = u.mabuff_damage_bonus( dt ) + weap.damage_melee( dt );
     float dmg_mul = 1.0f;
@@ -1383,7 +1383,7 @@ static void roll_melee_damage_internal( const Character &u, const damage_type_id
 }
 
 void Character::roll_damage( const damage_type_id &dt, bool crit, damage_instance &di, bool average,
-                             const item &weap, const attack_vector_id &attack_vector, const sub_bodypart_str_id &contact,
+                             const item &weap, const attack_vector_id &attack_vector, const sub_bodypart_id &contact,
                              float crit_mod ) const
 {
     // For handling typical melee damage types (bash, cut, stab)
@@ -1413,13 +1413,13 @@ void Character::roll_damage( const damage_type_id &dt, bool crit, damage_instanc
         di.add_damage( dt, other_dam, arpen, armor_mult, other_mul );
     }
 }
-std::tuple<matec_id, attack_vector_id, sub_bodypart_str_id> Character::pick_technique(
+std::tuple<matec_id, attack_vector_id, sub_bodypart_id> Character::pick_technique(
     Creature const &t, const item_location &weap, bool crit,
     bool dodge_counter, bool block_counter, const std::vector<matec_id> &blacklist ) const
 {
     const std::vector<matec_id> all = martial_arts_data->get_all_techniques( weap, *this );
 
-    std::vector<std::tuple<matec_id, attack_vector_id, sub_bodypart_str_id>> possible;
+    std::vector<std::tuple<matec_id, attack_vector_id, sub_bodypart_id>> possible;
 
     for( const matec_id &tec_id : all ) {
         add_msg_debug( debugmode::DF_MELEE, "Evaluating technique %s", tec_id->name );
@@ -1443,9 +1443,9 @@ std::tuple<matec_id, attack_vector_id, sub_bodypart_str_id> Character::pick_tech
     }
 
     return random_entry( possible, std::make_tuple( tec_none, attack_vector_id::NULL_ID(),
-                         sub_bodypart_str_id::NULL_ID() ) );
+                         sub_bodypart_id::NULL_ID() ) );
 }
-std::optional<std::tuple<matec_id, attack_vector_id, sub_bodypart_str_id>>
+std::optional<std::tuple<matec_id, attack_vector_id, sub_bodypart_id>>
         Character::evaluate_technique( const matec_id &tec_id, Creature const &t, const item_location &weap,
                                        bool crit, bool dodge_counter, bool block_counter ) const
 {
@@ -1562,7 +1562,7 @@ std::optional<std::tuple<matec_id, attack_vector_id, sub_bodypart_str_id>>
         return std::nullopt;
     }
 
-    std::optional<std::pair<attack_vector_id, sub_bodypart_str_id>> vector;
+    std::optional<std::pair<attack_vector_id, sub_bodypart_id>> vector;
 
     if( tec_id->is_valid_character( *this ) ) {
         // We made it this far, choose an actual vector if possible
@@ -1884,8 +1884,8 @@ void Character::perform_technique( const ma_technique &technique, Creature &t,
             for( const effect &eff : get_effects_with_flag( json_flag_GRAB ) ) {
                 if( t.is_monster() ) {
                     monster *m = t.as_monster();
-                    if( m->is_grabbing( eff.get_bp().id() ) ) {
-                        m->remove_grab( eff.get_bp().id() );
+                    if( m->is_grabbing( eff.get_bp() ) ) {
+                        m->remove_grab( eff.get_bp() );
                         const std::string released_body_part_name = eff.get_bp()->name.translated();
                         remove_effect( eff.get_id(), eff.get_bp() );
                         add_msg_debug( debugmode::DF_MELEE, "Grabber %s knocked back, grab on %s removed", t.get_name(),
@@ -1988,7 +1988,7 @@ item_location Character::best_shield()
 float Character::block_roll( const Creature *source )
 {
 
-    block_bp = bodypart_str_id::NULL_ID().id();
+    block_bp = bodypart_id::NULL_ID();
     thing_blocked_with.clear();
     block_item = false;
 
@@ -2233,7 +2233,7 @@ bool Character::block_hit( Creature *source, bodypart_id &bp_hit, damage_instanc
     dam = blocked_dam;
 
     // If landing on limb, handle that
-    if( blocked && block_bp != bodypart_str_id::NULL_ID() ) {
+    if( blocked && block_bp != bodypart_id::NULL_ID() ) {
         bp_hit = block_bp;
     }
 

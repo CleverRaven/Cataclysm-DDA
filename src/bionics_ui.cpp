@@ -439,7 +439,7 @@ static void draw_description( const catacurses::window &win, const bionic &bio,
 }
 
 static void draw_connectors( const catacurses::window &win, const point &start,
-                             int last_x, const bionic_id &bio_id, const std::map<bodypart_str_id, size_t> &bp_to_pos )
+                             int last_x, const bionic_id &bio_id, const std::map<bodypart_id, size_t> &bp_to_pos )
 {
     const int LIST_START_Y = 7;
     // first: pos_y, second: occupied slots
@@ -695,20 +695,20 @@ void avatar::power_bionics()
 
         int max_width = 0;
         std::vector<std::string> bps;
-        std::map<bodypart_str_id, size_t> bp_to_pos;
+        std::map<bodypart_id, size_t> bp_to_pos;
         for( const bodypart_id &bp : get_all_body_parts() ) {
             const int total = get_total_bionics_slots( bp );
             const std::string s = string_format( "%s: %d/%d",
                                                  body_part_name_as_heading( bp, 1 ),
                                                  total - get_free_bionics_slots( bp ), total );
             bps.push_back( s );
-            bp_to_pos.emplace( bp.id(), bps.size() - 1 );
+            bp_to_pos.emplace( bp, bps.size() - 1 );
             max_width = std::max( max_width, utf8_width( s ) );
         }
 
         for( const bodypart_id &bp : get_all_body_parts() ) {
             if( bp->similar_bodypart.has_value() ) {
-                bp_to_pos.emplace( bp->similar_bodypart.value(), bp_to_pos.at( bp.id() ) );
+                bp_to_pos.emplace( bp->similar_bodypart.value(), bp_to_pos.at( bp ) );
             }
         }
         const int pos_x = WIDTH - 2 - max_width;

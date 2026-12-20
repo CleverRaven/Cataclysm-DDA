@@ -705,14 +705,14 @@ int melee_actor::do_grab( monster &z, Creature *target, bodypart_id bp_id ) cons
 
     if( grab_data.grab_effect != effect_null ) {
         if( foe ) {
-            z.add_grab( bp_id.id() );
+            z.add_grab( bp_id );
             add_msg_debug( debugmode::DF_MATTACK, "Added grabbing on %s",
                            bp_id->name );
             // Add grabbed - permanent, removal handled in try_remove_grab on move/wait
             target->add_effect( grab_data.grab_effect, 1_days, bp_id, true, eff_grab_strength );
         } else {
             // Monsters don't have limb scores, no need to target limbs
-            target->add_effect( grab_data.grab_effect, 1_days, bodypart_str_id::NULL_ID().id(), true,
+            target->add_effect( grab_data.grab_effect, 1_days, bodypart_id::NULL_ID(), true,
                                 eff_grab_strength );
             z.add_effect( effect_grabbing, 1_days, true, 1 );
         }
@@ -956,7 +956,7 @@ bool melee_actor::call( monster &z ) const
                     monster *mon = creatures.creature_at<monster>( loc );
                     if( mon && mon->has_effect_with_flag( json_flag_GRAB_FILTER ) && mon->attack_target() == target ) {
                         if( target->is_monster() || ( !target->is_monster() &&
-                                                      mon->is_grabbing( eff.get_bp().id() ) ) ) {
+                                                      mon->is_grabbing( eff.get_bp() ) ) ) {
                             grabber = mon;
                             break;
                         }
@@ -1085,7 +1085,7 @@ bool melee_actor::call( monster &z ) const
             for( const mon_effect_data &eff : effects ) {
                 if( x_in_y( eff.chance, 100 ) ) {
                     for( bodypart_id &bp_id : bodyparts_hit ) {
-                        const bodypart_id affected_bp = eff.affect_hit_bp ? bp_id : eff.bp.id();
+                        const bodypart_id affected_bp = eff.affect_hit_bp ? bp_id : eff.bp;
                         if( !( effects_require_organic && affected_bp->has_flag( json_flag_BIONIC_LIMB ) ) ) {
                             target->add_effect( eff.id, time_duration::from_turns( rng( eff.duration.first,
                                                 eff.duration.second ) ), affected_bp, eff.permanent, rng( eff.intensity.first,
@@ -1171,7 +1171,7 @@ void melee_actor::on_damage( monster &z, Creature &target, dealt_damage_instance
 
     for( const mon_effect_data &eff : effects ) {
         if( x_in_y( eff.chance, 100 ) ) {
-            const bodypart_id affected_bp = eff.affect_hit_bp ? bp : eff.bp.id();
+            const bodypart_id affected_bp = eff.affect_hit_bp ? bp : eff.bp;
             if( !( effects_require_organic && affected_bp->has_flag( json_flag_BIONIC_LIMB ) ) ) {
                 target.add_effect( eff.id, time_duration::from_turns( rng( eff.duration.first,
                                    eff.duration.second ) ), affected_bp, eff.permanent, rng( eff.intensity.first,
@@ -1220,10 +1220,10 @@ void bite_actor::on_damage( monster &z, Creature &target, dealt_damage_instance 
     if( !hit->has_flag( json_flag_BIONIC_LIMB ) ) {
         // first, do regular zombie infections
         if( x_in_y( infection_chance, 100 ) ) {
-            if( target.has_effect( effect_bite, hit.id() ) ) {
+            if( target.has_effect( effect_bite, hit ) ) {
                 add_msg_debug( debugmode::DF_MATTACK, "Incrementing bitten effect on %s", hit->name );
                 target.add_effect( effect_bite, 40_minutes, hit, true );
-            } else if( target.has_effect( effect_infected, hit.id() ) ) {
+            } else if( target.has_effect( effect_infected, hit ) ) {
                 add_msg_debug( debugmode::DF_MATTACK, "Incrementing infected effect on %s", hit->name );
                 target.add_effect( effect_infected, 25_minutes, hit, true );
             } else {
@@ -1234,9 +1234,9 @@ void bite_actor::on_damage( monster &z, Creature &target, dealt_damage_instance 
         // Flag only set for zombies in the deadly_bites mod
         if( x_in_y( infection_chance, 20 ) ) {
             if( z.has_flag( mon_flag_DEADLY_VIRUS ) && !target.has_effect( effect_zombie_virus ) ) {
-                target.add_effect( effect_zombie_virus, 1_turns, bodypart_str_id::NULL_ID(), true );
+                target.add_effect( effect_zombie_virus, 1_turns, bodypart_id::NULL_ID(), true );
             } else if( z.has_flag( mon_flag_VAMP_VIRUS ) && !target.has_trait( trait_VAMPIRE ) ) {
-                target.add_effect( effect_vampire_virus, 1_turns, bodypart_str_id::NULL_ID(), true );
+                target.add_effect( effect_vampire_virus, 1_turns, bodypart_id::NULL_ID(), true );
             }
         }
         // lastly, poison it if we're yucky

@@ -27,7 +27,7 @@
 #include "units.h"
 #include "vehicle.h"
 
-static const bodypart_str_id body_part_all( "all" );
+static const bodypart_id body_part_all( "all" );
 
 namespace io
 {
@@ -589,7 +589,7 @@ void enchantment::load( const JsonObject &jo, std::string_view,
     load_add_and_multiply_dbl_or_var<skill_id>( jo, "skills", "value", skill_values_add,
             skill_values_multiply );
 
-    load_add_and_multiply_dbl_or_var<bodypart_str_id>( jo, "encumbrance_modifier", "part",
+    load_add_and_multiply_dbl_or_var<bodypart_id>( jo, "encumbrance_modifier", "part",
             encumbrance_values_add, encumbrance_values_multiply );
 
     load_add_and_multiply_dbl_or_var<damage_type_id>( jo, "melee_damage_bonus", "type",
@@ -661,8 +661,8 @@ void enchant_cache::load( const JsonObject &jo, std::string_view,
     load_add_and_multiply<skill_id>( jo, "skills", "value",
                                      skill_values_add, skill_values_multiply );
 
-    load_add_and_multiply<bodypart_str_id>( jo, "encumbrance_modifier", "part",
-                                            encumbrance_values_add, encumbrance_values_multiply );
+    load_add_and_multiply<bodypart_id>( jo, "encumbrance_modifier", "part",
+                                        encumbrance_values_add, encumbrance_values_multiply );
 
     load_add_and_multiply<damage_type_id>( jo, "melee_damage_bonus", "type",
                                            damage_values_add, damage_values_multiply );
@@ -782,8 +782,8 @@ void enchant_cache::serialize( JsonOut &jsout ) const
     save_add_and_multiply<skill_id>( jsout, "skills", "value", skill_values_add,
                                      skill_values_multiply );
 
-    save_add_and_multiply<bodypart_str_id>( jsout, "encumbrance_modifier", "part",
-                                            encumbrance_values_add, encumbrance_values_multiply );
+    save_add_and_multiply<bodypart_id>( jsout, "encumbrance_modifier", "part",
+                                        encumbrance_values_add, encumbrance_values_multiply );
 
     save_add_and_multiply<damage_type_id>( jsout, "melee_damage_bonus", "type", damage_values_add,
                                            damage_values_multiply );
@@ -878,10 +878,10 @@ void enchant_cache::force_add( const enchant_cache &rhs )
         damage_values_multiply[pair_values.first] += pair_values.second;
     }
 
-    for( const std::pair<const bodypart_str_id, double> &pair_values : rhs.encumbrance_values_add ) {
+    for( const std::pair<const bodypart_id, double> &pair_values : rhs.encumbrance_values_add ) {
         encumbrance_values_add[pair_values.first] += pair_values.second;
     }
-    for( const std::pair<const bodypart_str_id, double> &pair_values :
+    for( const std::pair<const bodypart_id, double> &pair_values :
          rhs.encumbrance_values_multiply ) {
         // values do not multiply against each other, they add.
         // so +10% and -10% will add to 0%
@@ -988,11 +988,11 @@ void enchant_cache::force_add_with_dialogue( const enchantment &rhs, const const
         skill_values_multiply[pair_values.first] += pair_values.second.evaluate( d );
     }
 
-    for( const std::pair<const bodypart_str_id, dbl_or_var> &pair_values :
+    for( const std::pair<const bodypart_id, dbl_or_var> &pair_values :
          rhs.encumbrance_values_add ) {
         encumbrance_values_add[pair_values.first] += pair_values.second.evaluate( d );
     }
-    for( const std::pair<const bodypart_str_id, dbl_or_var> &pair_values :
+    for( const std::pair<const bodypart_id, dbl_or_var> &pair_values :
          rhs.encumbrance_values_multiply ) {
         encumbrance_values_multiply[pair_values.first] += pair_values.second.evaluate( d );
     }
@@ -1166,10 +1166,10 @@ double enchant_cache::get_skill_value_add( const skill_id &value ) const
     return get_value<skill_id>( value, skill_values_add );
 }
 
-int enchant_cache::get_encumbrance_add( const bodypart_str_id &value ) const
+int enchant_cache::get_encumbrance_add( const bodypart_id &value ) const
 {
-    return get_value<bodypart_str_id>( value,
-                                       encumbrance_values_add ) + get_value<bodypart_str_id>( body_part_all, encumbrance_values_add );
+    return get_value<bodypart_id>( value,
+                                   encumbrance_values_add ) + get_value<bodypart_id>( body_part_all, encumbrance_values_add );
 }
 
 int enchant_cache::get_damage_add( const damage_type_id &value ) const
@@ -1197,11 +1197,11 @@ double enchant_cache::get_skill_value_multiply( const skill_id &value ) const
     return get_value<skill_id>( value, skill_values_multiply );
 }
 
-double enchant_cache::get_encumbrance_multiply( const bodypart_str_id &value ) const
+double enchant_cache::get_encumbrance_multiply( const bodypart_id &value ) const
 {
-    return get_value<bodypart_str_id>( value,
-                                       encumbrance_values_multiply ) + get_value<bodypart_str_id>( body_part_all,
-                                               encumbrance_values_multiply );
+    return get_value<bodypart_id>( value,
+                                   encumbrance_values_multiply ) + get_value<bodypart_id>( body_part_all,
+                                           encumbrance_values_multiply );
 }
 
 double enchant_cache::get_damage_multiply( const damage_type_id &value ) const
@@ -1333,7 +1333,7 @@ double enchant_cache::modify_melee_damage( const damage_type_id &mod_val, double
     return value;
 }
 
-double enchant_cache::modify_encumbrance( const bodypart_str_id &mod_val, double value ) const
+double enchant_cache::modify_encumbrance( const bodypart_id &mod_val, double value ) const
 {
     value += get_encumbrance_add( mod_val );
     value *= 1.0 + get_encumbrance_multiply( mod_val );

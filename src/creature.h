@@ -714,14 +714,14 @@ class Creature : public viewer
 
         /** Return the effect that matches the given arguments exactly. */
         const effect &get_effect( const efftype_id &eff_id,
-                                  const bodypart_id &bp = bodypart_str_id::NULL_ID() ) const;
-        effect &get_effect( const efftype_id &eff_id, const bodypart_id &bp = bodypart_str_id::NULL_ID() );
+                                  const bodypart_id &bp = bodypart_id::NULL_ID() ) const;
+        effect &get_effect( const efftype_id &eff_id, const bodypart_id &bp = bodypart_id::NULL_ID() );
         /** Returns the duration of the matching effect. Returns 0 if effect doesn't exist. */
         time_duration get_effect_dur( const efftype_id &eff_id,
-                                      const bodypart_id &bp = bodypart_str_id::NULL_ID() ) const;
+                                      const bodypart_id &bp = bodypart_id::NULL_ID() ) const;
         /** Returns the intensity of the matching effect. Returns 0 if effect doesn't exist. */
         int get_effect_int( const efftype_id &eff_id,
-                            const bodypart_id &bp = bodypart_str_id::NULL_ID() ) const;
+                            const bodypart_id &bp = bodypart_id::NULL_ID() ) const;
         /** Returns true if the creature resists an effect */
         bool resists_effect( const effect &e ) const;
 
@@ -849,7 +849,7 @@ class Creature : public viewer
         /**anatomy is the plan of the creature's body*/
         anatomy_id creature_anatomy = anatomy_id( "default_anatomy" );
         /**this is the actual body of the creature*/
-        std::map<bodypart_str_id, bodypart> body;
+        std::map<bodypart_id, bodypart> body;
     public:
         anatomy_id get_anatomy() const;
         void set_anatomy( const anatomy_id &anat );
@@ -886,7 +886,7 @@ class Creature : public viewer
         /* Returns the number of broken bodyparts of a given type */
         int get_num_broken_body_parts_of_type( bp_type part_type ) const;
 
-        const std::map<bodypart_str_id, bodypart> &get_body() const;
+        const std::map<bodypart_id, bodypart> &get_body() const;
         void set_body();
         // Does not fire debug message if part does not exist
         bool has_part( const bodypart_id &id, body_part_filter filter = body_part_filter::strict ) const;

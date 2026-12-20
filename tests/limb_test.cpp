@@ -28,14 +28,14 @@
 #include "weather_gen.h"
 #include "weather_type.h"
 
-static const bodypart_str_id body_part_test_alt_arm_l( "test_alt_arm_l" );
-static const bodypart_str_id body_part_test_bird_foot_l( "test_bird_foot_l" );
-static const bodypart_str_id body_part_test_bird_foot_r( "test_bird_foot_r" );
-static const bodypart_str_id body_part_test_bird_wing_l( "test_bird_wing_l" );
-static const bodypart_str_id body_part_test_bird_wing_r( "test_bird_wing_r" );
-static const bodypart_str_id body_part_test_corvid_beak( "test_corvid_beak" );
-static const bodypart_str_id body_part_test_lizard_tail( "test_lizard_tail" );
-static const bodypart_str_id body_part_test_partial_wing_l( "test_partial_wing_l" );
+static const bodypart_id body_part_test_alt_arm_l( "test_alt_arm_l" );
+static const bodypart_id body_part_test_bird_foot_l( "test_bird_foot_l" );
+static const bodypart_id body_part_test_bird_foot_r( "test_bird_foot_r" );
+static const bodypart_id body_part_test_bird_wing_l( "test_bird_wing_l" );
+static const bodypart_id body_part_test_bird_wing_r( "test_bird_wing_r" );
+static const bodypart_id body_part_test_corvid_beak( "test_corvid_beak" );
+static const bodypart_id body_part_test_lizard_tail( "test_lizard_tail" );
+static const bodypart_id body_part_test_partial_wing_l( "test_partial_wing_l" );
 
 static const character_modifier_id character_modifier_liquid_consume_mod( "liquid_consume_mod" );
 static const character_modifier_id character_modifier_solid_consume_mod( "solid_consume_mod" );
@@ -58,9 +58,9 @@ static const itype_id itype_test_winglets_left( "test_winglets_left" );
 
 static const json_character_flag json_flag_WALL_CLING( "WALL_CLING" );
 
-static const sub_bodypart_str_id
+static const sub_bodypart_id
 sub_body_part_sub_limb_test_bird_foot_l( "sub_limb_test_bird_foot_l" );
-static const sub_bodypart_str_id
+static const sub_bodypart_id
 sub_body_part_sub_limb_test_bird_foot_r( "sub_limb_test_bird_foot_r" );
 
 static const ter_str_id ter_t_grass( "t_grass" );

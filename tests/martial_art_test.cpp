@@ -26,7 +26,7 @@
 #include "point.h"
 #include "type_id.h"
 
-static const bodypart_str_id body_part_debug_tail( "debug_tail" );
+static const bodypart_id body_part_debug_tail( "debug_tail" );
 static const efftype_id effect_downed( "downed" );
 static const efftype_id effect_grabbed( "grabbed" );
 static const efftype_id effect_grabbing( "grabbing" );

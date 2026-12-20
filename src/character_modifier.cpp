@@ -165,14 +165,14 @@ void character_modifier::load( const JsonObject &jo, std::string_view )
 // Scores
 
 // the total of the manipulator score in the best limb group
-float Character::manipulator_score( const std::map<bodypart_str_id, bodypart> &body,
+float Character::manipulator_score( const std::map<bodypart_id, bodypart> &body,
                                     bp_type type, int override_encumb, int override_wounds ) const
 {
     std::map<bp_type, std::vector<std::pair<bodypart, float>>> bodypart_groups;
     std::vector<float> score_groups;
     const bool required_type = type != bp_type::num_types;
     const bool local_effect = has_flag( flag_EFFECT_LIMB_SCORE_MOD_LOCAL );
-    for( const std::pair<const bodypart_str_id, bodypart> &id : body ) {
+    for( const std::pair<const bodypart_id, bodypart> &id : body ) {
         if( required_type ) {
             for( const auto &bp_type : id.first->limbtypes ) {
                 if( bp_type.first == type ) {
@@ -246,7 +246,7 @@ float Character::get_limb_score( const limb_score_id &score, const bp_type &bp,
     float total = 0.0f;
     // Avoid call has_flag() in a loop to improve performance
     bool cache_flag_EFFECT_LIMB_SCORE_MOD_LOCAL = has_flag( flag_EFFECT_LIMB_SCORE_MOD_LOCAL );
-    for( const std::pair<const bodypart_str_id, bodypart> &id : body ) {
+    for( const std::pair<const bodypart_id, bodypart> &id : body ) {
         float mod = 0.0f;
         if( bp == bp_type::num_types ) {
             mod = id.second.get_limb_score( *this, score, skill, override_encumb, override_wounds );

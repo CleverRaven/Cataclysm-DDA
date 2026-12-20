@@ -588,7 +588,7 @@ bool trapfunc::crossbow( const tripoint_bub_ms &p, Creature *c, item * )
         if( you != nullptr ) {
             ///\EFFECT_DODGE reduces chance of being hit by crossbow trap
             if( !one_in( 4 ) && rng( 8, 20 ) > you->get_dodge() ) {
-                bodypart_id hit = bodypart_str_id::NULL_ID();
+                bodypart_id hit = bodypart_id::NULL_ID();
                 switch( rng( 1, 10 ) ) {
                     case  1:
                         if( one_in( 2 ) ) {
@@ -693,7 +693,7 @@ bool trapfunc::shotgun( const tripoint_bub_ms &p, Creature *c, item * )
             }
             ///\EFFECT_DODGE reduces chance of being hit by shotgun trap
             if( rng( 5, 50 ) > you->get_dodge() ) {
-                bodypart_id hit = bodypart_str_id::NULL_ID();
+                bodypart_id hit = bodypart_id::NULL_ID();
                 switch( rng( 1, 10 ) ) {
                     case  1:
                         if( one_in( 2 ) ) {

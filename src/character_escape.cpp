@@ -242,7 +242,7 @@ bool Character::try_remove_grab( bool attacking )
             monster *grabber = nullptr;
             for( const tripoint_bub_ms loc : surrounding ) {
                 monster *mon = creatures.creature_at<monster>( loc );
-                if( mon && mon->is_grabbing( eff.get_bp().id() ) ) {
+                if( mon && mon->is_grabbing( eff.get_bp() ) ) {
                     add_msg_debug( debugmode::DF_MATTACK, "Grabber %s found", mon->name() );
                     grabber = mon;
                     break;
@@ -317,7 +317,7 @@ bool Character::try_remove_grab( bool attacking )
             // Every attempt burns some stamina - maybe some moves?
             burn_energy_arms( -5 * eff.get_intensity() );
             if( x_in_y( escape_chance, grabber_roll ) ) {
-                grabber->remove_grab( eff.get_bp().id() );
+                grabber->remove_grab( eff.get_bp() );
                 add_msg_debug( debugmode::DF_MATTACK, "Removed grab effect %s from monster %s",
                                eff.get_bp()->name, grabber->name() );
 
