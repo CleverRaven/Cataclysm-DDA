@@ -1187,14 +1187,6 @@
     "player_display": true,
     "starting_trait": true,
     "purifiable": false,
-    "variants": [
-      {
-        "id": "OVERCONFIDENT_NO_CBM",
-        "name": { "str": "Perfect" },
-        "description": "You're more perfect than god, you could never taint your precious temple with machinery made by mere mortals.",
-        "weight": 1
-      }
-    ],
     "flags": [ "NO_CBM_INSTALLATION" ]
   },
   {
@@ -7643,5 +7635,21 @@
     "starting_trait": false,
     "player_display": false,
     "flags": [ "HEATSINK", "ACID_IMMUNE", "IRRITANT_IMMUNE" ]
+  },
+  {
+    "type": "mutation",
+    "id": "NO_CBM_ALPHA",
+    "name": { "str": "Perfect" },
+    "description": "You're more perfect than god, you could never taint your precious temple with machinery made by mere mortals.",
+    "category": [ "ALPHA" ],
+    "prereqs": [ "ALPHA_COMPLEX" ],
+    "threshreq": [ "THRESH_ALPHA" ],
+    "cancels": [ "CBM_Interface", "Hub01_CBM_Interface", "NL_CBM_Interface" ],
+    "points": -8,
+    "player_display": true,
+    "starting_trait": false,
+    "purifiable": false,
+    "vitamin_cost": 180,
+    "flags": [ "NO_CBM_INSTALLATION" ]
   }
 ]
