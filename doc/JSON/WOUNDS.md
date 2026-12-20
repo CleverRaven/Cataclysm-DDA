@@ -41,30 +41,7 @@ Align bleed values to the ones in body_parts.json unless being instructed otherw
         "mod": 0.15  // for `mod`, the game will first sums all the `mod` of the same score, and then multiplies the final value by [ 1 - total ]
       },           // so single wound with mod 0.15 corresponds to 15% reduction of grip. so if limb score is 0.5, it will be decreased to 0.425
     ],           // flat reduction is applied first, mod is applied later
-    "progress_timer": {   
-      "id": "scratch_medium",
-      "time": [ "2 minutes", "4 minutes" ],
-      "message": "Suddenly the scratch on your %s got wider!" 
-    },
-    "progress_timer": [ // this wound may heal, or transform into another wound, over time
-      {
-        "id": "wound_progress_id",  // optional. if omitted, an ID is automatically generated as `<wound_id>_to_<to_wound>_<index>` (or `to_none` if `to_wound` is unset). 
-                                    // Specify manually only if you want a custom ID or one that stays stable if timers are reordered
-
-        "time": "180 hours",
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" , "NO_PASSIVE_PROGRESS" ], // explanation of what every possible flag does is below
-      },
-      {
-        "time": [ "48 hours", "84 hours" ], // when the effect of this timer will be applied; actual time will be rolled between these two durations
-        "to_wound": "bruise_small", // when timer will finish, this wound will be applied, and original wound will be deleted. Lack of to_wound would simply delete the wound after expiring
-        "message": "The bruising on your %s is faint now, and will soon disappear." // argument %s is body part name
-      },
-      {
-        "to_wound": "bruise_small_infected",
-        "time": [ "1 hours", "2 hours" ],
-        "chance": 20 // 0% to 100% chance to apply this specific would; if failed, the duration will be rerolled, and wound will tick once again
-      }
-    ],
+    "progress_timer": [ { } ], // see wound_timer 
     "mod_values": [ // defines variety of effect that happen over time while wound is presented
       {
         "type": "PAIN", // type of said effect. Currently supported are PAIN (increases the pain value of wound until treated), BLEED (drips some blood on the ground) and VITAMIN (decreases specific vitamin in character body)
@@ -80,7 +57,7 @@ Align bleed values to the ones in body_parts.json unless being instructed otherw
       "message": "OH NO YOUR WOUND ON YOUR %s IS BLEEDING CLOSE IT CLOSE IT CLOSE IT!", // argument %s is body part name
       "rate": "2 seconds"
     },
-    "flags": [ "FLAG_A", "FLAG_B" ] // optional array of flag IDs attached to this wound type to be used as filter by u_mod_wounds / npc_mod_wounds
+    "flags": [ "FLAG_A", "FLAG_B" ], // optional array of flag IDs attached to this wound type to be used as filter by u_mod_wounds / npc_mod_wounds
     "whitelist_flags": [ "FLAG_A", "FLAG_B" ], // only character that has any of these flags can receive this wound
     "blacklist_flag": [ "FLAG_C", "FLAG_D" ], // if chartacter has any of these flags, they cannot receive this wound
     "whitelist_body_part_types": [ "leg", "arm" ], // if used, this wound can be applied only at bodyparts of this type. Possible values are: head, torso, sensor, mouth, arm, hand, leg, foot, wing, tail, other
@@ -90,21 +67,12 @@ Align bleed values to the ones in body_parts.json unless being instructed otherw
   }
 ```
 
-#### progress_timer flags
-progress_timer uses next flags:
-
-| flag| description |
-|---|---|
-| MAIN_TIMER | Used by the game to declare this specific timer as a main one, so the game knows how to scale the pain and HP penalty as healing goes. If a wound has only one `progress_timer` and it has `NATURAL_HEALING`, it will get `MAIN_TIMER` autoassigned |
-| NATURAL_HEALING | This wound is organic, and its healing, if present, is affected by character lifestyle and REGEN_WOUND enchantment |
-| NO_PASSIVE_PROGRESS | Prevents the timer from advancing during passive time progression, while allowing it to be explicitly advanced or rewound via `u_mod_wounds` / `npc_mod_wounds`. *Bionics should have this* unless subject to `NATURAL_HEALING`. |
-
 #### wound flags
 wounds use following flags:
 
 | flag| description |
 |---|---|
-| BONE_WOUND | Used to denote bone-related wounds |
+| `BONE_WOUND` | Used to denote bone-related wounds |
 
 ### wound_fix
 
@@ -127,8 +95,11 @@ Wound fixes support everything recipes support.
         "is_mandatory": true // if true, lacking this prof would prevent you from using this wound fix. Default true
        }
     ],
-    "wounds_removed": [ "scratch" ], // wounds removed when this fix is applied
+    "wounds_removed": [ "scratch" ], // wounds removed when this fix is applied.
     "wounds_added": [ "scratch" ], // wounds added when fix is applied
+    "wounds_applicable" : [ "scratch" ],  // for cases when wound fix do not remove the wound, but applies temporary timer on it, 
+                                          // this can be used to define which wounds should be affected by it
+    "timers_added": [ { } ], // see wound_timer 
     "success_msg": "Tada.",
     "mod_hp": 10, // if used, the HP of bodypart will be healed by this amount when wound fix is used; negative number will damage the limb instead 
     "requirements": [ [ "gun_cleaning", 1 ] ], // requirements that dictate tools and materials needed to apply this fix
@@ -141,3 +112,67 @@ Wound fixes support everything recipes support.
     ]
   }
 ```
+
+### wound_timer
+While not inherently its own type, wound timers are used in multiple areas and so share the syntax. As of now, wounds can define their own timers, and more timers can be added via wound_fix (and, in the future, via eoc)
+
+```jsonc
+  {
+    "id": "wound_progress_id",  // optional. if omitted, an ID is automatically generated as `<wound_id>_to_<to_wound>_<index>` (or `to_none` if `to_wound` is unset). 
+                                // Specify manually only if you want a custom ID or one that stays stable if timers are reordered
+    "time": [ "48 hours", "84 hours" ],  // when the effect of this timer will be applied; actual time will be rolled between these two durations
+    "to_wound": "bruise_small", // when timer will finish, this wound will be applied, and original wound will be deleted. 
+                                // Lack of to_wound would simply delete the wound after expiring.
+    "flags": [ 
+      "MAIN_TIMER",     // flags that are property of this timer.
+      "NATURAL_HEALING" // explanation of what every possible flag does is below
+    ],
+    "provides_flags": [ 
+      "CLEANED",     // flags that will be applied to a whole wound if this timer is ticking.
+      "BANDAGED"     // similarly, details are below
+    ],
+    "grace_period": "12 hours", // if timer was provided by wound fix, and this wound fix provides specific flag, character would have this much time to reapply the fix without losing it's effects
+    "message": "The bruising on your %s is faint now, and will soon disappear.", // message that will be printed when this timer expires; argument %s is body part name.
+    "chance": 20 // 0% to 100% chance to apply this specific would; if failed, the duration will be rerolled, and wound will tick once again
+  }
+```
+
+Possible use cases:
+```jsonc
+  {
+    "//": "wound heals and naturally disappears in 24-36 hours. Better be used in wound definition",
+    "time": [ "1 days", "1 days 12 hours" ],
+    "flags": [ "NATURAL_HEALING" ]
+  },
+  {
+    "//": "roll infection every 1-2 hours with 20% chance (5% if cleaned)",
+    "time": [ "1 hours", "2 hours" ],
+    "provides_flags": [ "IDK_INFECTIONS_ARE_NOT_HERE_YET_BUT_I_GUESS_IT_WOUND_BE_HANDLED_BY_FLAG" ],
+    "chance": 20
+  },
+  {
+    "//": "bandage the wound, expires in 1.5 days",
+    "time": [ "1 days", "1 days 12 hours" ],
+    "provides_flags": [ "BANDAGED" ],
+    "grace_period": "12 hours",
+    "message": "The bandages on your %s are getting oozy.  You might want to change them."
+  } 
+```
+
+#### progress_timer flags
+progress_timer uses next flags:
+
+| flag| description |
+|---|---|
+| `INFECTIOUS` | This wound can potentially get worse and get infected |
+| `MAIN_TIMER` | Used by the game to declare this specific timer as a main one, so the game knows how to scale the pain and HP penalty as healing goes. If a wound has only one `progress_timer` and it has `NATURAL_HEALING`, it will get `MAIN_TIMER` autoassigned |
+| `NATURAL_HEALING` | This wound is organic, and its healing, if present, is affected by character lifestyle and REGEN_WOUND enchantment |
+| `NO_PASSIVE_PROGRESS` | Prevents the timer from advancing during passive time progression, while allowing it to be explicitly advanced or rewound via `u_mod_wounds` / `npc_mod_wounds`. *Bionics should have this* unless subject to `NATURAL_HEALING`. |
+
+#### progress_timer provides_flags
+progress_timer allows to provide next flags to wound:
+
+| flag| description |
+|---|---|
+| `CLEANED` | This wound was washed, and if it had INFECTIOUS flag, the chance of it triggering is reduced by 75% |
+| `BANDAGED` | This wound was bandaged, and heals twice as fast |

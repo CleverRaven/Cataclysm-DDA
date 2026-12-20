@@ -180,6 +180,79 @@
     ]
   },
   {
+    "type": "talk_topic",
+    "id": "XE_LILIN_DRAIN_NPC_CONFRONT",
+    "dynamic_line": [ "What the hell was that??", "What are you doing to me?", "Was that you?  What the hell!" ],
+    "responses": [
+      {
+        "text": "There's something I have to tell you… [explain your true nature]",
+        "trial": { "type": "PERSUADE", "difficulty": 10, "mod": [ [ "value", 2 ], [ "trust", 3 ], [ "fear", 1 ] ] },
+        "success": { "topic": "XE_LILIN_DRAIN_NPC_CONFRONT_PERSUADE_SUCCESS" },
+        "failure": { "topic": "XE_LILIN_DRAIN_NPC_CONFRONT_PERSUADE_FAILURE" }
+      },
+      {
+        "text": "[Senseless and Without Knowledge] *mesmerize them*",
+        "topic": "XE_LILIN_DRAIN_NPC_CONFRONT_MESMERIZED",
+        "effect": [
+          {
+            "math": [
+              "npc_lilin_mesmerize_duration",
+              "=",
+              "rng( ( 48 + (u_vitamin('lilin_ruach_vitamin') / 13 ) + (u_has_trait('BEAUTIFUL3') * rng(60,180) ) ),( 96 + (u_vitamin('lilin_ruach_vitamin') / 27 ) + (u_has_trait('BEAUTIFUL3') * rng(120,360) ) ) )"
+            ]
+          },
+          { "npc_add_effect": "stunned", "duration": { "math": [ "npc_lilin_mesmerize_duration" ] } },
+          {
+            "npc_add_effect": "effect_lilin_mesmerize_tracker",
+            "duration": { "math": [ "npc_lilin_mesmerize_duration" ] }
+          },
+          { "math": [ "u_vitamin('lilin_ruach_vitamin') -= (320 * lilin_has_ruach_efficiency() )" ] }
+        ],
+        "condition": {
+          "and": [
+            { "math": [ "u_spell_level('lilin_mesmerize_target_spell') > -1" ] },
+            { "math": [ "u_vitamin('lilin_ruach_vitamin') > 320 * lilin_has_ruach_efficiency()" ] },
+            { "not": { "npc_has_worn_with_flag": "WARDING_SYMBOL" } }
+          ]
+        }
+      },
+      { "text": "I don't have time for this.  You are nothing.", "effect": "hostile", "topic": "TALK_DONE" }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "XE_LILIN_DRAIN_NPC_CONFRONT_PERSUADE_SUCCESS",
+    "dynamic_line": [
+      "*pauses for a moment.  \"That sounds ridiculous…but the dead are walking.  Still, don't do it again.  I'm not your snack, understand?",
+      "You're what??  Okay, okay…but never again, you get it?  Never.",
+      "Fine, whatever, but this does not happen again."
+    ],
+    "speaker_effect": { "effect": { "npc_add_var": "xe_lilin_no_second_chances", "value": "yes" } },
+    "responses": [ { "text": "I understand.", "topic": "TALK_DONE" } ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "XE_LILIN_DRAIN_NPC_CONFRONT_PERSUADE_FAILURE",
+    "dynamic_line": [ "Holy shit!  A monster!", "You're doing what??  You're worse than the zombies!" ],
+    "responses": [
+      { "text": "So be it.", "effect": "hostile", "topic": "TALK_DONE" },
+      { "text": "No, wait!", "effect": "hostile", "topic": "TALK_DONE" }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "XE_LILIN_DRAIN_NPC_CONFRONT_MESMERIZED",
+    "dynamic_line": "&You mesmerize <npc_name> and they stand in a stupor.",
+    "responses": [
+      {
+        "text": "Heh.",
+        "effect": { "npc_add_effect": "effect_lilin_drained_wariness", "duration": "365 days" },
+        "opinion": { "trust": -2, "value": -1 },
+        "topic": "TALK_DONE"
+      }
+    ]
+  },
+  {
     "type": "effect_on_condition",
     "id": "EOC_LILIN_RUACH_DRAIN_DIALOGUE",
     "//": "Another EOC is required so the game can check if the follower allowed without making all NPCs okay with being drained once every three days.",
@@ -234,34 +307,21 @@
         "then": { "math": [ "u_npc_value() -= 1 + (u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 2)" ] }
       },
       {
-        "u_deal_damage": "biological",
-        "amount": { "math": [ "max(((u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 2)- 3), 0 )" ] },
-        "bodypart": "head"
-      },
-      {
-        "u_deal_damage": "biological",
-        "amount": { "math": [ "max(((u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 2)- 3), 0 )" ] },
-        "bodypart": "arm_l"
-      },
-      {
-        "u_deal_damage": "biological",
-        "amount": { "math": [ "max(((u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 2)- 3), 0 )" ] },
-        "bodypart": "arm_r"
-      },
-      {
-        "u_deal_damage": "biological",
-        "amount": { "math": [ "max(((u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 2)- 3), 0 )" ] },
-        "bodypart": "torso"
-      },
-      {
-        "u_deal_damage": "biological",
-        "amount": { "math": [ "max(((u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 2)- 3), 0 )" ] },
-        "bodypart": "leg_r"
-      },
-      {
-        "u_deal_damage": "biological",
-        "amount": { "math": [ "max(((u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 2)- 3), 0 )" ] },
-        "bodypart": "leg_l"
+        "foreach": "ids",
+        "target": "bodypart",
+        "var": { "context_val": "bodypart" },
+        "effect": [
+          {
+            "if": { "u_has_body_part": { "context_val": "bodypart" } },
+            "then": [
+              {
+                "u_deal_damage": "biological",
+                "amount": { "math": [ "max( ( (u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 4) + (rand(4) - 2) ), 0 )" ] },
+                "bodypart": { "context_val": "bodypart" }
+              }
+            ]
+          }
+        ]
       },
       {
         "if": {

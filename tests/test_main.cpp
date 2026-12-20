@@ -145,9 +145,6 @@ static void init_global_game_state( const std::vector<mod_id> &mods,
 #else
     const std::string test_world_name = "Test World 测试世界";
 #endif
-    if( world_generator->has_world( test_world_name ) ) {
-        world_generator->delete_world( test_world_name, true );
-    }
     WORLD *test_world = world_generator->make_new_world( test_world_name, mods );
     cata_assert( test_world != nullptr );
     world_generator->set_active_world( test_world );

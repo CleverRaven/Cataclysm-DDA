@@ -209,6 +209,10 @@
               {
                 "u_message": "Your eyes grow wide as feathers sprout from your arms and you take to the air on silent wings.",
                 "type": "good"
+              },
+              {
+                "if": { "math": [ "u_characters_nearby('radius': 45, 'attitude': 'any') >= 1" ] },
+                "then": [ { "u_run_npc_eocs": [ "EOC_XE_NPC_FEEL_UNEASY_VIEWING_SHAPESHIFTING" ], "local": true, "npc_must_see": true } ]
               }
             ],
             "false_effect": [
@@ -422,6 +426,13 @@
               {
                 "u_message": "Wings erupt from your shoulders and talons grow from your fingers as you assume the strix form.",
                 "type": "good"
+              },
+              {
+                "if": { "math": [ "u_characters_nearby('radius': 45, 'attitude': 'any') >= 1" ] },
+                "then": [
+                  { "u_run_npc_eocs": [ "EOC_XE_NPC_GO_HOSTILE_VIEWING_SHAPESHIFTING" ], "npc_range": 45, "npc_must_see": true },
+                  { "u_cast_spell": { "id": "xe_shapeshifting_hostility_trigger" } }
+                ]
               }
             ],
             "false_effect": [

@@ -1324,11 +1324,12 @@ float bodypart::advance_wounds( const Character &who, const float dt_seconds,
 
     for( size_t i = last; i > first; ) {
         --i;
-        const wound_advance_result res = wounds[i].advance_timers( &who, dt_seconds, filter, is_passive );
+        wound &current_wd = wounds[i];
+        const wound_advance_result res = current_wd.advance_timers( &who, dt_seconds, filter, is_passive );
         total_used += res.seconds_used;
 
         if( res.update.progress_to_wound.has_value() ) {
-            to_add.emplace_back( *res.update.progress_to_wound, &who, id, wounds[i].get_hp_damage() );
+            to_add.emplace_back( current_wd.handle_wound_transform( *res.update.progress_to_wound, who, id ) );
         }
         if( !res.update.message.empty() ) {
             who.add_msg_if_player( string_format( res.update.message, body_part_name( id ) ) );

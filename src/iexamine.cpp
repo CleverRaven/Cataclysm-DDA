@@ -1689,11 +1689,11 @@ void iexamine::chainfence( Character &you, const tripoint_bub_ms &examp )
             move_cost = 300; // Most common move cost for barricades pre-change.
         }
     } else if( you.has_trait( trait_ARACHNID_ARMS_OK ) &&
-               !you.wearing_fitting_on( bodypart_id( "torso" ) ) ) {
+               !you.wearing_fitting_on( body_part_torso ) ) {
         add_msg( _( "Climbing this obstacle is trivial for one such as you." ) );
         move_cost = 75; // Yes, faster than walking.  6-8 limbs are impressive.
     } else if( you.has_trait( trait_INSECT_ARMS_OK ) &&
-               !you.wearing_fitting_on( bodypart_id( "torso" ) ) ) {
+               !you.wearing_fitting_on( body_part_torso ) ) {
         add_msg( _( "You quickly scale the fence." ) );
         move_cost = 90;
     } else if( you.has_proficiency( proficiency_prof_parkour ) ) {
@@ -2440,7 +2440,7 @@ static bool can_drink_nectar( const Character &you )
 {
     return ( you.has_active_mutation( trait_PROBOSCIS )  ||
              you.has_active_mutation( trait_BEAK_HUM ) ) &&
-           ( you.get_hunger() > 0 ) && ( !you.wearing_something_on( bodypart_id( "mouth" ) ) );
+           ( you.get_hunger() > 0 ) && ( !you.wearing_something_on( body_part_mouth ) );
 }
 
 /**
@@ -2517,7 +2517,7 @@ void iexamine::flower_poppy( Character &you, const tripoint_bub_ms &examp )
         return;
     }
 
-    int resist = you.get_env_resist( bodypart_id( "mouth" ) );
+    int resist = you.get_env_resist( body_part_mouth );
 
     if( resist < 10 ) {
         // Can't smell the flowers with a gas mask on!
@@ -2534,8 +2534,8 @@ void iexamine::flower_poppy( Character &you, const tripoint_bub_ms &examp )
         add_msg( m_bad, _( "The flower's fragrance makes you extremely drowsy…" ) );
         you.fall_asleep( 2_hours );
         add_msg( m_bad, _( "Your legs are covered in the poppy's roots!" ) );
-        you.apply_damage( nullptr, bodypart_id( "leg_l" ), 4 );
-        you.apply_damage( nullptr, bodypart_id( "leg_r" ), 4 );
+        you.apply_damage( nullptr, body_part_leg_l, 4 );
+        you.apply_damage( nullptr, body_part_leg_r, 4 );
         you.mod_moves( -to_moves<int>( 1_seconds ) * 0.5 );
     }
 
@@ -2565,8 +2565,8 @@ void iexamine::flower_cactus( Character &you, const tripoint_bub_ms &examp )
     }
     if( one_in( 6 ) ) {
         add_msg( m_bad, _( "The cactus' nettles sting you!" ) );
-        you.apply_damage( nullptr, bodypart_id( "arm_l" ), 4 );
-        you.apply_damage( nullptr, bodypart_id( "arm_r" ), 4 );
+        you.apply_damage( nullptr, body_part_arm_l, 4 );
+        you.apply_damage( nullptr, body_part_arm_r, 4 );
     }
 
     here.furn_set( examp, furn_str_id::NULL_ID() );
@@ -3133,12 +3133,12 @@ static VisitResponse add_firestarter( item_location it,
                                       std::multimap<int, item_location> &firestarters,
                                       Character &you, const tripoint_bub_ms &examp )
 {
-    if( !it->has_flag( flag_FIRESTARTER ) && !it->has_flag( flag_FIRE ) ) {
+    if( !it->has_flag( flag_FIRESTARTER ) || !it->has_flag( flag_FIRE ) ) {
         return VisitResponse::NEXT;
     }
 
     const use_function *usef = it->type->get_use( "firestarter" );
-    if( usef == nullptr || usef->get_actor_ptr() == nullptr ) {
+    if( usef != nullptr && usef->get_actor_ptr() != nullptr ) {
         return VisitResponse::NEXT;
     }
 
@@ -5958,7 +5958,7 @@ void iexamine::autodoc( Character &you, const tripoint_bub_ms &examp )
                 patient.mod_moves( -to_moves<int>( 5_seconds ) );
                 // TODO: fail here if unable to perform the action, i.e. can't wear more, trait mismatch.
                 int quantity = 1;
-                if( part == bodypart_id( "arm_l" ) || part == bodypart_id( "arm_r" ) ) {
+                if( part == body_part_arm_l || part == body_part_arm_r ) {
                     if( !arm_splints.empty() ) {
                         for( const item &it : here.use_amount( examp, 1, itype_arm_splint, quantity ) ) {
                             patient.wear_item( it, false );
@@ -5967,7 +5967,7 @@ void iexamine::autodoc( Character &you, const tripoint_bub_ms &examp )
                         popup( _( "Internal supply of arm splints exhausted.  Splinting broken arms impossible.  Exiting." ) );
                         continue;
                     }
-                } else if( part == bodypart_id( "leg_l" ) || part == bodypart_id( "leg_r" ) ) {
+                } else if( part == body_part_leg_l || part == body_part_leg_r ) {
                     if( !leg_splints.empty() ) {
                         for( const item &it : here.use_amount( examp, 1, itype_leg_splint, quantity ) ) {
                             patient.wear_item( it, false );

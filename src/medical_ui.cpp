@@ -715,10 +715,36 @@ static bool optional_debug_modify_wounds( const Character &you, bodypart &bp )
     return true;
 }
 
-std::pair<bool, float> wound_fix::doable_by( const Character &c ) const
+std::pair<bool, float> wound_fix::doable_by( const Character &c, const wound &wd ) const
 {
 
     float time_save = 1.0f;
+
+    bool only_duplicates = false;
+    bool grace_period = false;
+    // if our wound has a timer..
+    for( const wound_progress_timer &wpt : wd.progress_timer ) {
+        // that provides flag..
+        for( const flag_id &f : wpt.get()->flags ) {
+            // and our fix has timer..
+            for( const wound_type_progress_timer_id &wtpt_id_fix : timers_added ) {
+                // that provides the same flag
+                const wound_type_progress_timer wtpt_fix = *get_progress_timer( wtpt_id_fix );
+                if( wtpt_fix.provides_flag( f ) ) {
+                    // we probably do not want it
+                    only_duplicates = only_duplicates || true;
+                };
+                // unless it is within grace period, then we can allow it
+                if( wpt.duration - time_duration::from_seconds( wpt.progress ) <= wtpt_fix.grace_period ) {
+                    grace_period = true;
+                }
+            }
+        }
+    }
+    if( only_duplicates && !grace_period ) {
+        return {false, 1.0f};
+    }
+
     for( const wound_skill &sk : skills ) {
         const int current_skill = static_cast<int>( c.get_greater_skill_or_knowledge_level( sk.skill ) );
         const bool skill_is_sufficient = current_skill >= sk.level;
@@ -764,7 +790,7 @@ bool Character::pick_wound_fix( const bodypart_id &bp_id )
     for( const wound &wd : bp->get_wounds() ) {
         for( const wound_fix_id &fix_id : wd.type->fixes ) {
             healing_option opt{wd.type, fix_id, true, fix_id->time};
-            std::pair<bool, float> doable = fix_id->doable_by( *this );
+            std::pair<bool, float> doable = fix_id->doable_by( *this, wd );
             opt.doable = doable.first;
             opt.time_to_apply *= doable.second;
 

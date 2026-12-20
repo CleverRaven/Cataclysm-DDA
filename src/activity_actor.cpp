@@ -258,6 +258,7 @@ static const activity_id ACT_TENT_DECONSTRUCT( "ACT_TENT_DECONSTRUCT" );
 static const activity_id ACT_TENT_PLACE( "ACT_TENT_PLACE" );
 static const activity_id ACT_TOOLMOD_ADD( "ACT_TOOLMOD_ADD" );
 static const activity_id ACT_TRAIN( "ACT_TRAIN" );
+static const activity_id ACT_TRAVELLING( "ACT_TRAVELLING" );
 static const activity_id ACT_TREE_COMMUNION( "ACT_TREE_COMMUNION" );
 static const activity_id ACT_TRY_SLEEP( "ACT_TRY_SLEEP" );
 static const activity_id ACT_UNLOAD( "ACT_UNLOAD" );
@@ -857,6 +858,17 @@ void autodrive_activity_actor::serialize( JsonOut &jsout ) const
 std::unique_ptr<activity_actor> autodrive_activity_actor::deserialize( JsonValue & )
 {
     return autodrive_activity_actor().clone();
+}
+
+void autotravel_activity_actor::serialize( JsonOut &jsout ) const
+{
+    // Activity is not being saved but still provide some valid json if called.
+    jsout.write_null();
+}
+
+std::unique_ptr<activity_actor> autotravel_activity_actor::deserialize( JsonValue & )
+{
+    return autotravel_activity_actor().clone();
 }
 
 void bash_activity_actor::do_turn( player_activity &, Character &who )
@@ -1657,13 +1669,13 @@ void bionic_operation_activity_actor::do_turn( player_activity &act, Character &
                                                    _( "<npcname>'s %s is ripped open." ), body_part_name_accusative( bp ) );
                     }
 
-                    if( bp == bodypart_id( "eyes" ) ) {
+                    if( bp == body_part_eyes ) {
                         who.add_effect( effect_blind, 1_hours );
                     }
                 }
             } else {
                 who.add_effect( effect_bleed, 1_minutes * difficulty, bodypart_str_id::NULL_ID(), true, 1 );
-                who.apply_damage( nullptr, bodypart_id( "torso" ), 20 * difficulty );
+                who.apply_damage( nullptr, body_part_torso, 20 * difficulty );
             }
         }
     }
@@ -8289,7 +8301,7 @@ void robot_control_activity_actor::finish( player_activity &act, Character &who 
         //A near success
         who.add_msg_if_player( _( "The %s short circuits as you attempt to reprogram it!" ), z->name() );
         //damage it a little
-        z->apply_damage( &who, bodypart_id( "torso" ), rng( 1, 10 ) );
+        z->apply_damage( &who, body_part_torso, rng( 1, 10 ) );
         if( z->is_dead() ) {
             who.practice( skill_computer, 10 );
             // Do not do the other effects if the robot died
@@ -11634,6 +11646,15 @@ void fix_wound_activity_actor::finish( player_activity &act, Character &who )
         who.practice_proficiency( wound_prof.prof, fix.time );
     }
 
+    for( const wound_type_progress_timer_id &t : fix.timers_added ) {
+        wound *wd_instance = bp->get_wound( mended_wound );
+        if( wd_instance == nullptr ) {
+            continue;
+        }
+
+        wd_instance->add_progress_timer( t );
+    }
+
     for( int i = 0; i < amount; i++ ) {
         for( const wound_type_id &id : fix.wounds_removed ) {
             bp->remove_wound( id );
@@ -11658,7 +11679,7 @@ void fix_wound_activity_actor::finish( player_activity &act, Character &who )
         who.takeoff( t_loc );
     }
 
-    if( who.has_wounds( healed_bp.id() ) ) {
+    if( who.has_fixable_wounds( healed_bp.id() ) ) {
         who.pick_wound_fix( healed_bp );
     }
 }
@@ -13668,7 +13689,7 @@ void vibe_activity_actor::do_turn( player_activity &act, Character &who )
     item &vibrator_item = *vibe_item;
     Character *who_ptr = &who;
 
-    if( who.encumb( bodypart_id( "mouth" ) ) >= 30 ) {
+    if( who.encumb( body_part_mouth ) >= 30 ) {
         act.moves_left = 0;
         add_msg( m_bad, _( "You have trouble breathing, and stop." ) );
     }
@@ -16010,6 +16031,7 @@ deserialize_functions = {
     { ACT_TENT_PLACE, &tent_placement_activity_actor::deserialize },
     { ACT_TOOLMOD_ADD, &toolmod_add_activity_actor::deserialize },
     { ACT_TRAIN, &training_activity_actor::deserialize },
+    { ACT_TRAVELLING, &autotravel_activity_actor::deserialize },
     { ACT_TREE_COMMUNION, &tree_communion_activity_actor::deserialize },
     { ACT_TRY_SLEEP, &try_sleep_activity_actor::deserialize },
     { ACT_UNLOAD, &unload_activity_actor::deserialize },

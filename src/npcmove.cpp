@@ -853,7 +853,7 @@ float npc::estimate_armour( const Character &candidate ) const
         add_msg_debug( debugmode::DF_NPC_ITEMAI,
                        "<color_light_gray>%s: %s's armour value for %s rated as %i.</color>", name,
                        candidate.disp_name(), body_part_name( part_id ), armour_step );
-        if( part_id == bodypart_id( "head" ) || part_id == bodypart_id( "torso" ) ) {
+        if( part_id == body_part_head || part_id == body_part_torso ) {
             armour_step *= 4;
             number_of_parts += 3;
         }
@@ -3881,9 +3881,9 @@ void npc::move_to( const tripoint_bub_ms &pt, bool no_bashing, std::set<tripoint
     }
 
     if( moved ) {
-        make_footstep_noise();
         const tripoint_bub_ms old_pos = pos;
         setpos( here, p );
+        make_footstep_noise();
         if( old_pos.x() - p.x() < 0 ) {
             facing = FacingDirection::RIGHT;
         } else {

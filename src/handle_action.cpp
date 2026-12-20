@@ -1059,12 +1059,12 @@ avatar::smash_result avatar::smash( tripoint_bub_ms &smashp )
                     weapon->spill_contents( pos_bub() );
                     sounds::sound( pos_bub(), 24, sounds::sound_t::combat, "CRACK!", true, "smash",
                                    "glass" );
-                    deal_damage( nullptr, bodypart_id( "hand_r" ), damage_instance( damage_cut,
+                    deal_damage( nullptr, body_part_hand_r, damage_instance( damage_cut,
                                  rng( 0,
                                       vol ) ) );
                     if( vol > 20 ) {
                         // Hurt left arm too, if it was big
-                        deal_damage( nullptr, bodypart_id( "hand_l" ), damage_instance( damage_cut,
+                        deal_damage( nullptr, body_part_hand_l, damage_instance( damage_cut,
                                      rng( 0, static_cast<int>( vol * .5 ) ) ) );
                     }
                     remove_weapon();

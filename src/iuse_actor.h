@@ -231,7 +231,7 @@ namespace iuse
 struct effect_data {
     efftype_id id;
     time_duration duration = 0_seconds;
-    bodypart_id bp = bodypart_id( "bp_null" );
+    bodypart_id bp = bodypart_str_id::NULL_ID();
     int intensity;
     bool permanent = false;
 
