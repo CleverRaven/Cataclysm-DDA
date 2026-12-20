@@ -7638,17 +7638,14 @@
   {
     "type": "mutation",
     "id": "NO_CBM_ALPHA",
+    "copy-from": "NO_CBM_INSTALLATION",
     "name": { "str": "Perfect" },
     "description": "You're more perfect than god, you could never taint your precious temple with machinery made by mere mortals.",
     "category": [ "ALPHA" ],
     "prereqs": [ "ALPHA_COMPLEX" ],
     "threshreq": [ "THRESH_ALPHA" ],
-    "cancels": [ "CBM_Interface", "Hub01_CBM_Interface", "NL_CBM_Interface" ],
-    "points": -8,
-    "player_display": true,
     "starting_trait": false,
     "purifiable": false,
-    "vitamin_cost": 180,
-    "flags": [ "NO_CBM_INSTALLATION" ]
+    "vitamin_cost": 180
   }
 ]
