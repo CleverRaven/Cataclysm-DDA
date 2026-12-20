@@ -4149,7 +4149,7 @@ void game::knockback( std::vector<tripoint_bub_ms> &traj, int stun, int dam_mult
                     targ->add_effect( effect_stunned, 1_turns * force_remaining );
                     add_msg( _( "%s was stunned!" ), targ->name() );
                     add_msg( _( "%s slammed into an obstacle!" ), targ->name() );
-                    targ->apply_damage( nullptr, bodypart_id( "torso" ), dam_mult * force_remaining );
+                    targ->apply_damage( nullptr, body_part_torso, dam_mult * force_remaining );
                     targ->check_dead_state( &here );
                 }
                 here.bash( traj[i], 2 * dam_mult * force_remaining );
@@ -4212,11 +4212,11 @@ void game::knockback( std::vector<tripoint_bub_ms> &traj, int stun, int dam_mult
                     }
 
                     std::array<bodypart_id, 8> bps = {{
-                            bodypart_id( "head" ),
-                            bodypart_id( "arm_l" ), bodypart_id( "arm_r" ),
-                            bodypart_id( "hand_l" ), bodypart_id( "hand_r" ),
-                            bodypart_id( "torso" ),
-                            bodypart_id( "leg_l" ), bodypart_id( "leg_r" )
+                            body_part_head,
+                            body_part_arm_l, body_part_arm_r,
+                            body_part_hand_l, body_part_hand_r,
+                            body_part_torso,
+                            body_part_leg_l, body_part_leg_r
                         }
                     };
                     for( const bodypart_id &bp : bps ) {
@@ -4285,11 +4285,11 @@ void game::knockback( std::vector<tripoint_bub_ms> &traj, int stun, int dam_mult
                     }
                     u.add_effect( effect_stunned, 1_turns * force_remaining );
                     std::array<bodypart_id, 8> bps = {{
-                            bodypart_id( "head" ),
-                            bodypart_id( "arm_l" ), bodypart_id( "arm_r" ),
-                            bodypart_id( "hand_l" ), bodypart_id( "hand_r" ),
-                            bodypart_id( "torso" ),
-                            bodypart_id( "leg_l" ), bodypart_id( "leg_r" )
+                            body_part_head,
+                            body_part_arm_l, body_part_arm_r,
+                            body_part_hand_l, body_part_hand_r,
+                            body_part_torso,
+                            body_part_leg_l, body_part_leg_r
                         }
                     };
                     for( const bodypart_id &bp : bps ) {
@@ -7615,7 +7615,7 @@ std::vector<std::string> game::get_dangerous_tile( const tripoint_bub_ms &dest_l
     const bool u_dex_is_78 = u.get_dex() >= magic_number_78;
     // none is a dummy part here, since only monsters can be mounted, and monsters do not have bp
     const bool mount_protects_u = u.is_mounted() &&
-                                  u.mounted_creature->get_armor_type( damage_cut, bodypart_id( "none" ) ) >= 10;
+                                  u.mounted_creature->get_armor_type( damage_cut, bodypart_str_id::NULL_ID() ) >= 10;
     const bool u_are_immune_to_damage = std::all_of(
                                             u_all_bps.begin(), u_all_bps.end(), sharp_bp_check );
 
@@ -8204,19 +8204,19 @@ point_rel_sm game::place_player( const tripoint_bub_ms &dest_loc, bool quick )
     // TODO: Move the stuff below to a Character method so that NPCs can reuse it
     if( here.has_flag( ter_furn_flag::TFLAG_ROUGH, dest_loc ) && ( !u.in_vehicle ) &&
         ( !u.is_mounted() ) && !u.has_flag( json_flag_ALL_TERRAIN_NAVIGATION ) ) {
-        if( one_in( 5 ) && u.get_armor_type( damage_bash, bodypart_id( "foot_l" ) ) < rng( 2, 5 ) ) {
+        if( one_in( 5 ) && u.get_armor_type( damage_bash, body_part_foot_l ) < rng( 2, 5 ) ) {
             add_msg( m_bad, _( "You hurt your left foot on the %s!" ),
                      here.has_flag_ter( ter_furn_flag::TFLAG_ROUGH,
                                         dest_loc ) ? here.tername( dest_loc ) : here.furnname(
                          dest_loc ) );
-            u.deal_damage( nullptr, bodypart_id( "foot_l" ), damage_instance( damage_cut, 1 ) );
+            u.deal_damage( nullptr, body_part_foot_l, damage_instance( damage_cut, 1 ) );
         }
-        if( one_in( 5 ) && u.get_armor_type( damage_bash, bodypart_id( "foot_r" ) ) < rng( 2, 5 ) ) {
+        if( one_in( 5 ) && u.get_armor_type( damage_bash, body_part_foot_r ) < rng( 2, 5 ) ) {
             add_msg( m_bad, _( "You hurt your right foot on the %s!" ),
                      here.has_flag_ter( ter_furn_flag::TFLAG_ROUGH,
                                         dest_loc ) ? here.tername( dest_loc ) : here.furnname(
                          dest_loc ) );
-            u.deal_damage( nullptr, bodypart_id( "foot_l" ), damage_instance( damage_cut, 1 ) );
+            u.deal_damage( nullptr, body_part_foot_l, damage_instance( damage_cut, 1 ) );
         }
     }
     ///\EFFECT_DEX increases chance of avoiding cuts on sharp terrain
@@ -8227,10 +8227,10 @@ point_rel_sm game::place_player( const tripoint_bub_ms &dest_loc, bool quick )
                 one_in( 4 ) ) && ( u.has_trait( trait_THICKSKIN ) ? !one_in( 8 ) : true ) ) {
         const int sharp_damage = rng( 1, 10 );
         if( u.is_mounted() ) {
-            if( u.mounted_creature->get_armor_type( damage_cut, bodypart_id( "torso" ) ) < sharp_damage &&
+            if( u.mounted_creature->get_armor_type( damage_cut, body_part_torso ) < sharp_damage &&
                 u.mounted_creature->get_hp() > sharp_damage ) {
                 add_msg( _( "Your %s gets cut!" ), u.mounted_creature->get_name() );
-                u.mounted_creature->apply_damage( nullptr, bodypart_id( "torso" ), sharp_damage );
+                u.mounted_creature->apply_damage( nullptr, body_part_torso, sharp_damage );
             }
         } else {
             if( u.get_hp() > sharp_damage ) {
@@ -9246,9 +9246,9 @@ bool game::fling_creature( Creature *c, const units::angle &dir, float flvel, bo
             c->impact( damage, pt );
             // Multiply zed damage by 6 because no body parts
             const int zed_damage = std::max( 0,
-                                             ( damage - critter.get_armor_type( damage_bash, bodypart_id( "torso" ) ) ) * 6 );
+                                             ( damage - critter.get_armor_type( damage_bash, body_part_torso ) ) * 6 );
             // TODO: Pass the "flinger" here - it's not the flung critter that deals damage
-            critter.apply_damage( c, bodypart_id( "torso" ), zed_damage );
+            critter.apply_damage( c, body_part_torso, zed_damage );
             critter.check_dead_state( &here );
             if( !critter.is_dead() ) {
                 thru = false;
@@ -10190,7 +10190,7 @@ std::optional<tripoint_bub_ms> game::find_or_make_stairs( map &mp, const int z_a
                     rope_ladder = true;
                     add_msg( m_bad, _( "You descend on your vines, though leaving a part of you behind stings." ) );
                     u.mod_pain( 5 );
-                    u.apply_damage( nullptr, bodypart_id( "torso" ), 5 );
+                    u.apply_damage( nullptr, body_part_torso, 5 );
                     u.mod_stored_kcal( -87 );
                     u.mod_thirst( 10 );
                 } else {
@@ -11362,7 +11362,7 @@ void game::climb_down_using( const tripoint_bub_ms &examp, climbing_aid_id aid_i
 
     // You ride the ride, you pay the tithe.
     if( aid.down.cost.damage > 0 ) {
-        you.apply_damage( nullptr, bodypart_id( "torso" ), aid.down.cost.damage );
+        you.apply_damage( nullptr, body_part_torso, aid.down.cost.damage );
     }
     if( aid.down.cost.pain > 0 ) {
         you.mod_pain( aid.down.cost.pain );

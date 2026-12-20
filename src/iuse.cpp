@@ -643,8 +643,8 @@ std::optional<int> iuse::eyedrops( Character *p, item_location &it, const tripoi
         p->remove_effect( effect_boomered );
         p->add_msg_if_player( m_good, _( "You wash the slime from your eyes." ) );
     }
-    if( p->has_effect( effect_conjunctivitis, bodypart_id( "eyes" ) ) ) {
-        effect &eff = p->get_effect( effect_conjunctivitis, bodypart_id( "eyes" ) );
+    if( p->has_effect( effect_conjunctivitis, body_part_eyes ) ) {
+        effect &eff = p->get_effect( effect_conjunctivitis, body_part_eyes );
         if( eff.get_duration() > 1_days ) {
             p->add_msg_if_player( m_good, _( "You wash some of the chemical irritant from your eyes." ) );
             eff.set_duration( 1_days );
@@ -1090,7 +1090,7 @@ std::optional<int> iuse::blech( Character *p, item_location &it, const tripoint_
         p->add_msg_if_player( m_bad, _( "Blech, that burns your throat!" ) );
         p->mod_pain( rng( 32, 64 ) );
         p->add_effect( effect_poison, 1_hours );
-        p->apply_damage( nullptr, bodypart_id( "torso" ), rng( 4, 12 ) );
+        p->apply_damage( nullptr, body_part_torso, rng( 4, 12 ) );
         p->vomit();
     } else {
         p->add_msg_if_player( m_bad, _( "Blech, you don't feel you can stomach much of that." ) );
@@ -1267,7 +1267,7 @@ std::optional<int> iuse::petfood( Character *p, item_location &it, const tripoin
 
         if( mon->type->id == mon_dog_thing ) {
             if( !halluc ) {
-                p->deal_damage( mon, bodypart_id( "hand_r" ), damage_instance( damage_cut, rng( 1, 10 ) ) );
+                p->deal_damage( mon, body_part_hand_r, damage_instance( damage_cut, rng( 1, 10 ) ) );
             }
             p->add_msg_if_player( m_bad, _( "You want to feed it the dog food, but it bites your fingers!" ) );
             if( one_in( 5 ) ) {
@@ -1656,7 +1656,7 @@ std::optional<int> iuse::extinguisher( Character *p, item_location &it, const tr
             if( player_view.sees( here, critter ) ) {
                 p->add_msg_if_player( _( "The %s is frozen!" ), critter.name() );
             }
-            critter.apply_damage( p, bodypart_id( "torso" ), rng( 20, 60 ) );
+            critter.apply_damage( p, body_part_torso, rng( 20, 60 ) );
             critter.set_speed_base( critter.get_speed_base() / 2 );
         }
     }
@@ -3319,7 +3319,7 @@ std::optional<int> iuse::tazer( Character *p, item_location &it, const tripoint_
 
     const bool tazer_was_dodged = target->dodge_check( p->hit_roll() );
     const bool tazer_was_armored = hit_roll < target->get_armor_type( damage_bash,
-                                   bodypart_id( "torso" ) );
+                                   body_part_torso );
     if( tazer_was_dodged ) {
         p->add_msg_player_or_npc( _( "You attempt to shock %s, but miss." ),
                                   _( "<npcname> attempts to shock %s, but misses." ),
@@ -6653,8 +6653,8 @@ std::optional<int> iuse::ehandcuffs_tick( Character *p, item_location &it,
         } else {
             add_msg( m_bad, _( "Ouch, the cuffs shock you!" ) );
 
-            p->apply_damage( nullptr, bodypart_id( "arm_l" ), rng( 0, 2 ) );
-            p->apply_damage( nullptr, bodypart_id( "arm_r" ), rng( 0, 2 ) );
+            p->apply_damage( nullptr, body_part_arm_l, rng( 0, 2 ) );
+            p->apply_damage( nullptr, body_part_arm_r, rng( 0, 2 ) );
             p->mod_pain( rng( 2, 5 ) );
 
         }

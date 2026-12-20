@@ -10,5 +10,41 @@
     "type": "requirement",
     "//": "anything you would consider a leafy green vegetable",
     "extend": { "components": [ [ [ "hawthorn_petals", 1 ] ] ] }
+  },
+  {
+    "id": "meat_red_raw_steak",
+    "type": "requirement",
+    "extend": { "components": [ [ [ "fae_meat", 1 ] ] ] }
+  },
+  {
+    "id": "meat_red_raw",
+    "type": "requirement",
+    "extend": { "components": [ [ [ "fae_meat", 1 ], [ "fae_meat_scrap", 10 ] ] ] }
+  },
+  {
+    "id": "meat_offal",
+    "type": "requirement",
+    "extend": { "components": [ [ [ "fae_organs", 1 ] ] ] }
+  },
+  {
+    "id": "meat_stomach_small",
+    "type": "requirement",
+    "extend": {
+      "components": [
+        [
+          [ "omnivore_stomach", 1 ],
+          [ "herbivore_stomach", 1 ],
+          [ "carnivore_stomach", 1 ],
+          [ "small_carnivore_stomach", 2 ],
+          [ "small_omnivore_stomach", 2 ],
+          [ "small_herbivore_stomach", 2 ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "meat_stomach_large",
+    "type": "requirement",
+    "extend": { "components": [ [ [ "ruminant_stomach", 1 ], [ "ant_stomach", 1 ] ] ] }
   }
 ]

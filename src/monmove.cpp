@@ -293,7 +293,7 @@ bool monster::know_danger_at( map *here, const tripoint_bub_ms &p ) const
                 // Sharp terrain is ignored while attacking
                 if( avoid_sharp && here->has_flag( ter_furn_flag::TFLAG_SHARP, p ) &&
                     !( type->size == creature_size::tiny || flies() ||
-                       get_armor_type( damage_cut, bodypart_id( "torso" ) ) >= 10 ) ) {
+                       get_armor_type( damage_cut, body_part_torso ) >= 10 ) ) {
                     return false;
                 }
             }
@@ -2373,16 +2373,16 @@ bool monster::move_to( const tripoint_bub_ms &p, bool force,
             const int sharp_damage = rng( 1, 10 );
             const int rough_damage = rng( 1, 2 );
             if( here.has_flag( ter_furn_flag::TFLAG_SHARP, pos ) && !one_in( 4 ) &&
-                get_armor_type( damage_cut, bodypart_id( "torso" ) ) < sharp_damage &&
+                get_armor_type( damage_cut, body_part_torso ) < sharp_damage &&
                 get_hp() > sharp_damage ) {
                 here.bash( pos, sharp_damage ); // Moving through a sharp terrain also
                 // smashes the terrain, weakly.
-                apply_damage( nullptr, bodypart_id( "torso" ), sharp_damage );
+                apply_damage( nullptr, body_part_torso, sharp_damage );
             }
             if( here.has_flag( ter_furn_flag::TFLAG_ROUGH, pos ) && one_in( 6 ) &&
-                get_armor_type( damage_cut, bodypart_id( "torso" ) ) < rough_damage &&
+                get_armor_type( damage_cut, body_part_torso ) < rough_damage &&
                 get_hp() > rough_damage ) {
-                apply_damage( nullptr, bodypart_id( "torso" ), rough_damage );
+                apply_damage( nullptr, body_part_torso, rough_damage );
             }
         }
         here.creature_on_trap( *this );
@@ -2744,15 +2744,15 @@ void monster::knock_back_to( const tripoint_bub_ms &to )
     creature_tracker &creatures = get_creature_tracker();
     // First, see if we hit another monster
     if( monster *const z = creatures.creature_at<monster>( to ) ) {
-        apply_damage( z, bodypart_id( "torso" ), static_cast<float>( z->type->size ) );
+        apply_damage( z, body_part_torso, static_cast<float>( z->type->size ) );
         add_effect( effect_stunned, 1_turns );
         if( type->size > 1 + z->type->size ) {
             z->knock_back_from( pos_bub() ); // Chain reaction!
-            z->apply_damage( this, bodypart_id( "torso" ),
+            z->apply_damage( this, body_part_torso,
                              static_cast<float>( type->size ) );
             z->add_effect( effect_stunned, 1_turns );
         } else if( type->size > z->type->size ) {
-            z->apply_damage( this, bodypart_id( "torso" ),
+            z->apply_damage( this, body_part_torso,
                              static_cast<float>( type->size ) );
             z->add_effect( effect_stunned, 1_turns );
         }
@@ -2766,10 +2766,10 @@ void monster::knock_back_to( const tripoint_bub_ms &to )
     }
 
     if( npc *const p = creatures.creature_at<npc>( to ) ) {
-        apply_damage( p, bodypart_id( "torso" ), 3 );
+        apply_damage( p, body_part_torso, 3 );
         add_effect( effect_stunned, 1_turns );
         p->deal_damage(
-            this, bodypart_id( "torso" ),
+            this, body_part_torso,
             damage_instance( damage_bash, static_cast<float>( type->size ) ) );
         if( u_see ) {
             add_msg( _( "The %1$s bounces off %2$s!" ), name(), p->get_name() );
@@ -2792,7 +2792,7 @@ void monster::knock_back_to( const tripoint_bub_ms &to )
     // It's some kind of wall.
     if( here.impassable( to ) ) {
         const int dam = static_cast<int>( type->size );
-        apply_damage( nullptr, bodypart_id( "torso" ), dam );
+        apply_damage( nullptr, body_part_torso, dam );
         add_effect( effect_stunned, 2_turns );
         if( u_see ) {
             add_msg( _( "The %1$s bounces off a %2$s and takes %3$d damage." ), name(),

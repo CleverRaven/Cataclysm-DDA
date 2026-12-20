@@ -3579,22 +3579,22 @@ static void bleed_self()
     int intensity = 0;
     switch( smenu.ret ) {
         case 0:
-            part = bodypart_id( "torso" );
+            part = body_part_torso;
             break;
         case 1:
-            part = bodypart_id( "head" );
+            part = body_part_head;
             break;
         case 2:
-            part = bodypart_id( "arm_l" );
+            part = body_part_arm_l;
             break;
         case 3:
-            part = bodypart_id( "arm_r" );
+            part = body_part_arm_r;
             break;
         case 4:
-            part = bodypart_id( "leg_l" );
+            part = body_part_leg_l;
             break;
         case 5:
-            part = bodypart_id( "leg_r" );
+            part = body_part_leg_r;
             break;
         default:
             break;
@@ -4585,7 +4585,7 @@ const std::vector<debug_action_entry> &all_actions()
             {
                 for( npc &guy : g->all_npcs() ) {
                     add_msg( _( "%s's head implodes!" ), guy.get_name() );
-                    guy.set_part_hp_cur( bodypart_id( "head" ), 0 );
+                    guy.set_part_hp_cur( body_part_head, 0 );
                 }
             }
         },
