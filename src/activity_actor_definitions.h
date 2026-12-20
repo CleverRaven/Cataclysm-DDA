@@ -4105,6 +4105,7 @@ class fix_wound_activity_actor : public activity_actor
         fix_wound_activity_actor() = default;
         time_duration initial_moves; // NOLINT(cata-serialize)
         bodypart_id healed_bp;
+        // todo: pass std::<vector> instead of a single id
         wound_type_id mended_wound;
         wound_fix_id mending_method;
         int amount;
