@@ -361,7 +361,7 @@ bool item::has_noisy_pockets() const
 
 bool item::is_worn_only_with( const item &it ) const
 {
-    return is_power_armor() && it.is_power_armor() && it.covers( bodypart_id( "torso" ) );
+    return is_power_armor() && it.is_power_armor() && it.covers( body_part_torso );
 }
 bool item::is_worn_by_player() const
 {
@@ -447,10 +447,10 @@ void item::on_wear( Character &p )
     if( is_sided() && get_side() == side::BOTH ) {
         if( has_flag( flag_SPLINT ) ) {
             set_side( side::LEFT );
-            if( ( covers( bodypart_id( "leg_l" ) ) && p.is_limb_broken( bodypart_id( "leg_r" ) ) &&
-                  !p.worn_with_flag( flag_SPLINT, bodypart_id( "leg_r" ) ) ) ||
-                ( covers( bodypart_id( "arm_l" ) ) && p.is_limb_broken( bodypart_id( "arm_r" ) ) &&
-                  !p.worn_with_flag( flag_SPLINT, bodypart_id( "arm_r" ) ) ) ) {
+            if( ( covers( body_part_leg_l ) && p.is_limb_broken( body_part_leg_r ) &&
+                  !p.worn_with_flag( flag_SPLINT, body_part_leg_r ) ) ||
+                ( covers( body_part_arm_l ) && p.is_limb_broken( body_part_arm_r ) &&
+                  !p.worn_with_flag( flag_SPLINT, body_part_arm_r ) ) ) {
                 set_side( side::RIGHT );
             }
         } else {

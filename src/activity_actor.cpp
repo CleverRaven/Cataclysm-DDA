@@ -1669,13 +1669,13 @@ void bionic_operation_activity_actor::do_turn( player_activity &act, Character &
                                                    _( "<npcname>'s %s is ripped open." ), body_part_name_accusative( bp ) );
                     }
 
-                    if( bp == bodypart_id( "eyes" ) ) {
+                    if( bp == body_part_eyes ) {
                         who.add_effect( effect_blind, 1_hours );
                     }
                 }
             } else {
                 who.add_effect( effect_bleed, 1_minutes * difficulty, bodypart_str_id::NULL_ID(), true, 1 );
-                who.apply_damage( nullptr, bodypart_id( "torso" ), 20 * difficulty );
+                who.apply_damage( nullptr, body_part_torso, 20 * difficulty );
             }
         }
     }
@@ -8301,7 +8301,7 @@ void robot_control_activity_actor::finish( player_activity &act, Character &who 
         //A near success
         who.add_msg_if_player( _( "The %s short circuits as you attempt to reprogram it!" ), z->name() );
         //damage it a little
-        z->apply_damage( &who, bodypart_id( "torso" ), rng( 1, 10 ) );
+        z->apply_damage( &who, body_part_torso, rng( 1, 10 ) );
         if( z->is_dead() ) {
             who.practice( skill_computer, 10 );
             // Do not do the other effects if the robot died
@@ -13689,7 +13689,7 @@ void vibe_activity_actor::do_turn( player_activity &act, Character &who )
     item &vibrator_item = *vibe_item;
     Character *who_ptr = &who;
 
-    if( who.encumb( bodypart_id( "mouth" ) ) >= 30 ) {
+    if( who.encumb( body_part_mouth ) >= 30 ) {
         act.moves_left = 0;
         add_msg( m_bad, _( "You have trouble breathing, and stop." ) );
     }

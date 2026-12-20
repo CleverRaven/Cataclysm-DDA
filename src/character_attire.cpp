@@ -2677,8 +2677,8 @@ bool outfit::hands_conductive() const
 {
     for( const item &i : worn ) {
         if( !i.conductive()
-            && ( ( i.get_coverage( bodypart_id( "hand_l" ) ) >= 95 ) ||
-                 i.get_coverage( bodypart_id( "hand_r" ) ) >= 95 ) ) {
+            && ( ( i.get_coverage( body_part_hand_l ) >= 95 ) ||
+                 i.get_coverage( body_part_hand_r ) >= 95 ) ) {
             return false;
         }
     }

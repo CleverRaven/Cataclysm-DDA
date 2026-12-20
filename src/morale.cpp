@@ -1141,20 +1141,20 @@ void player_morale::update_constrained_penalty()
     int pen = 0;
 
     if( has_mutation( trait_VANITY ) ) {
-        pen += bp_pen( bodypart_id( "mouth" ), 5 );
-        pen += bp_pen( bodypart_id( "eyes" ), 5 );
+        pen += bp_pen( body_part_mouth, 5 );
+        pen += bp_pen( body_part_eyes, 5 );
     }
     if( has_mutation( trait_FLOWERS ) ) {
-        pen += bp_pen( bodypart_id( "head" ), 10 );
+        pen += bp_pen( body_part_head, 10 );
     }
     if( has_mutation( trait_ROOTS1 ) || has_mutation( trait_ROOTS2 ) ||
         has_mutation( trait_ROOTS3 ) || has_mutation( trait_CHLOROMORPH ) ) {
-        pen += bp_pen( bodypart_id( "foot_l" ), 5 );
-        pen += bp_pen( bodypart_id( "foot_r" ), 5 );
+        pen += bp_pen( body_part_foot_l, 5 );
+        pen += bp_pen( body_part_foot_r, 5 );
     }
     if( has_mutation( trait_LEAVES2 ) || has_mutation( trait_LEAVES3 ) ) {
-        pen += bp_pen( bodypart_id( "arm_l" ), 5 );
-        pen += bp_pen( bodypart_id( "arm_r" ), 5 );
+        pen += bp_pen( body_part_arm_l, 5 );
+        pen += bp_pen( body_part_arm_r, 5 );
     }
     set_permanent( morale_perm_constrained, -std::min( pen, 10 ) );
 }
