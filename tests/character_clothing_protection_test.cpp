@@ -22,11 +22,12 @@
 #include "weather.h"
 #include "weather_type.h"
 
+static const bodypart_id body_part_tail_long( "tail_long" );
+
 static const damage_type_id damage_heat( "heat" );
+
 static const itype_id itype_test_extra_bodypart_clothing( "test_extra_bodypart_clothing" );
 static const itype_id itype_test_protective_clothing( "test_protective_clothing" );
-
-static const bodypart_id body_part_tail_long( "tail_long" );
 
 TEST_CASE( "clothing_warmth_ignores_absent_body_parts", "[character][clothing][warmth]" )
 {

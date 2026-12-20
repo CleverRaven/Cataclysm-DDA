@@ -8,6 +8,7 @@
 
 #include "achievement.h"
 #include "avatar.h"
+#include "bodypart.h"
 #include "cata_catch.h"
 #include "cata_utility.h"
 #include "character.h"

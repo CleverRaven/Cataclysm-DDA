@@ -57,8 +57,8 @@ static const itype_id itype_test_zentai_nomelee( "test_zentai_nomelee" );
 
 static const mtype_id mon_manhack( "mon_manhack" );
 
-static const sub_bodypart_id sub_body_part_torso_upper( "torso_upper" );
 static const sub_bodypart_id sub_body_part_eyes_right( "eyes_right" );
+static const sub_bodypart_id sub_body_part_torso_upper( "torso_upper" );
 
 static const int num_iters = 10000;
 static constexpr tripoint_bub_ms dude_pos( HALF_MAPSIZE_X + 4, HALF_MAPSIZE_Y, 0 );
