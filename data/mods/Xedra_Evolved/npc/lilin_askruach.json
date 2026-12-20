@@ -3,11 +3,11 @@
     "id": [ "TALK_FRIEND" ],
     "type": "talk_topic",
     "insert_before_standard_exits": true,
-    "//": "I'm writting \"energy\" instead of \"life energy\" or \"life force\"  because it sounds way more bening, which helps when trying to convince others to give some to you.  It also explains why you don't have to explain to them what ruach is.",
+    "//": "I'm writing \"energy\" instead of \"life energy\" or \"life force\"  because it sounds way more bening, which helps when trying to convince others to give some to you.  It also explains why you don't have to explain to them what ruach is.",
     "responses": [
       {
         "text": "Can I take a little bit of your energy?  I really need some of it.",
-        "topic": "TTALK_FRIEND_FOLLOWER_RUACH_DRAIN_YES",
+        "topic": "TALK_FRIEND_FOLLOWER_RUACH_DRAIN_YES",
         "condition": {
           "and": [
             { "u_has_trait": "LILIN_TRAITS" },
@@ -16,7 +16,34 @@
             { "not": { "u_has_trait": "TURN_INTO_OWL_TRAITS" } },
             { "not": { "u_has_trait": "LILIN_WAR_OWL_FORM_TRAITS" } },
             { "math": [ "n_npc_trust()", ">=", "10" ] },
-            { "math": [ "n_npc_value()", ">=", "10" ] }
+            { "math": [ "n_npc_value()", ">=", "10" ] },
+            { "not": { "compare_string": [ "yes", { "npc_val": "xe_lilin_no_second_chances" } ] } },
+            { "compare_string": [ "yes", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": [ "TALK_FRIEND" ],
+    "type": "talk_topic",
+    "insert_before_standard_exits": true,
+    "//": "I'm writing \"energy\" instead of \"life energy\" or \"life force\"  because it sounds way more bening, which helps when trying to convince others to give some to you.  It also explains why you don't have to explain to them what ruach is.",
+    "responses": [
+      {
+        "text": "Can I take a little bit of your energy?  I really need some of it.",
+        "topic": "TALK_FRIEND_FOLLOWER_RUACH_DRAIN_YES",
+        "condition": {
+          "and": [
+            { "u_has_trait": "LILIN_TRAITS" },
+            { "not": { "npc_has_trait": "LILIN_TRAITS" } },
+            { "not": { "npc_has_trait": "BLOOD_OF_SAINTS" } },
+            { "not": { "u_has_trait": "TURN_INTO_OWL_TRAITS" } },
+            { "not": { "u_has_trait": "LILIN_WAR_OWL_FORM_TRAITS" } },
+            { "math": [ "n_npc_trust()", ">=", "10" ] },
+            { "math": [ "n_npc_value()", ">=", "10" ] },
+            { "not": { "compare_string": [ "yes", { "npc_val": "xe_lilin_no_second_chances" } ] } },
+            { "compare_string": [ "yes", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] }
           ]
         }
       }
@@ -41,7 +68,9 @@
               "not": { "and": [ { "math": [ "n_npc_trust()", ">=", "10" ] }, { "math": [ "n_npc_value()", ">=", "10" ] } ] }
             },
             { "math": [ "n_npc_trust()", ">", "0" ] },
-            { "math": [ "n_npc_value()", ">", "0" ] }
+            { "math": [ "n_npc_value()", ">", "0" ] },
+            { "not": { "compare_string": [ "yes", { "npc_val": "xe_lilin_no_second_chances" } ] } },
+            { "compare_string": [ "yes", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] }
           ]
         }
       }
@@ -60,7 +89,8 @@
             { "u_has_trait": "LILIN_TRAITS" },
             { "or": [ { "npc_has_trait": "LILIN_TRAITS" }, { "npc_has_trait": "BLOOD_OF_SAINTS" } ] },
             { "not": { "u_has_trait": "TURN_INTO_OWL_TRAITS" } },
-            { "not": { "u_has_trait": "LILIN_WAR_OWL_FORM_TRAITS" } }
+            { "not": { "u_has_trait": "LILIN_WAR_OWL_FORM_TRAITS" } },
+            { "compare_string": [ "yes", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] }
           ]
         }
       }
@@ -81,7 +111,8 @@
             { "not": { "npc_has_trait": "LILIN_TRAITS" } },
             { "not": { "npc_has_trait": "BLOOD_OF_SAINTS" } },
             { "not": { "u_has_trait": "TURN_INTO_OWL_TRAITS" } },
-            { "not": { "u_has_trait": "LILIN_WAR_OWL_FORM_TRAITS" } }
+            { "not": { "u_has_trait": "LILIN_WAR_OWL_FORM_TRAITS" } },
+            { "compare_string": [ "yes", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] }
           ]
         }
       }
@@ -106,7 +137,7 @@
   },
   {
     "type": "talk_topic",
-    "id": "TTALK_FRIEND_FOLLOWER_RUACH_DRAIN_YES",
+    "id": "TALK_FRIEND_FOLLOWER_RUACH_DRAIN_YES",
     "//": "As long as you don't drain more than once every three days, NPCs tolerate it better than vampire bites.",
     "//2": "All opinion loss is handled by the EOC.",
     "//3": "Unlike vampires, lilin can drain as much as they want.  This is counterbalanced by the EOC reducing the NPC's opinion the more they do it in a short timespan, until the NPC refuses to let them drain more.",
