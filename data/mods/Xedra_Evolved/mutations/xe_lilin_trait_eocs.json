@@ -209,6 +209,10 @@
               {
                 "u_message": "Your eyes grow wide as feathers sprout from your arms and you take to the air on silent wings.",
                 "type": "good"
+              },
+              {
+                "if": { "math": [ "(u_characters_nearby('radius': 45, 'attitude': 'any') >= 1" ] },
+                "then": [ { "u_run_npc_eocs": [ "EOC_XE_NPC_FEEL_UNEASY_VIEWING_SHAPESHIFTING" ], "npc_range": 45, "npc_must_see": true } ]
               }
             ],
             "false_effect": [
