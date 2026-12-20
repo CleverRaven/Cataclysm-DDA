@@ -135,7 +135,7 @@
                       },
                       {
                         "if": { "math": [ "u_characters_nearby('radius': 45, 'attitude': 'any') >= 1" ] },
-                        "then": [ { "u_run_npc_eocs": [ "EOC_XE_NPC_FEEL_UNEASY_VIEWING_SHAPESHIFTING" ], "npc_range": 45, "npc_must_see": true } ]
+                        "then": [ { "u_run_npc_eocs": [ "EOC_XE_NPC_FEEL_UNEASY_VIEWING_SHAPESHIFTING" ], "local": true, "npc_must_see": true } ]
                       }
                     ],
                     "false_effect": [
@@ -216,7 +216,7 @@
                       {
                         "if": { "math": [ "u_characters_nearby('radius': 45, 'attitude': 'any') >= 1" ] },
                         "then": [
-                          { "u_run_npc_eocs": [ "EOC_XE_NPC_GO_HOSTILE_VIEWING_SHAPESHIFTING" ], "npc_range": 45, "npc_must_see": true },
+                          { "u_run_npc_eocs": [ "EOC_XE_NPC_GO_HOSTILE_VIEWING_SHAPESHIFTING" ], "local": true, "npc_must_see": true },
                           { "u_cast_spell": { "id": "xe_shapeshifting_hostility_trigger" } }
                         ]
                       }
