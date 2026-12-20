@@ -19,7 +19,7 @@
   {
     "id": "meat_red_raw",
     "type": "requirement",
-    "extend": { "components": [ [ [ "fae_meat", 1 ], ["fae_meat_scrap", 10] ] ] }
+    "extend": { "components": [ [ [ "fae_meat", 1 ], [ "fae_meat_scrap", 10] ] ] }
   },
   {
     "id": "meat_offal",
@@ -29,7 +29,18 @@
   {
     "id": "meat_stomach_small",
     "type": "requirement",
-    "extend": { "components": [ [ [ "omnivore_stomach", 1 ], [ "herbivore_stomach", 1 ], [ "carnivore_stomach", 1 ], [ "small_carnivore_stomach", 2 ], [ "small_omnivore_stomach", 2 ], [ "small_herbivore_stomach", 2 ] ] ] }
+    "extend": { 
+      "components": [ 
+        [ 
+          [ "omnivore_stomach", 1 ],
+          [ "herbivore_stomach", 1 ],
+          [ "carnivore_stomach", 1 ],
+          [ "small_carnivore_stomach", 2 ],
+          [ "small_omnivore_stomach", 2 ],
+          [ "small_herbivore_stomach", 2 ] 
+        ] 
+      ] 
+    }
   },
   {
     "id": "meat_stomach_large",
