@@ -16,6 +16,7 @@
 #include "mapgen_functions.h"
 #include "overmap.h"
 #include "overmap_connection.h"
+#include "overmapbuffer.h"
 #include "rng.h"
 
 void fixed_overmap_special_data::finalize(
