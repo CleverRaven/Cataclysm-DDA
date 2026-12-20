@@ -94,6 +94,9 @@ using dimension_id = string_id<dimension_world>;
 class dimension_region_layout;
 using dimension_region_layout_id = string_id<dimension_region_layout>;
 
+struct overmap_landmark;
+using overmap_landmark_id = string_id<overmap_landmark>;
+
 class disease_type;
 using diseasetype_id = string_id<disease_type>;
 

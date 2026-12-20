@@ -58,9 +58,12 @@ class monster;
 class npc;
 class overmap_connection;
 struct horde_entity;
+struct planned_landmark;
 struct pp_resolved_generator;
 struct map_data_summary;
 struct region_settings;
+struct landmark_exclusion_zone;
+
 template <typename T> struct enum_traits;
 
 struct om_note {
@@ -468,6 +471,14 @@ class overmap
         //TODO: extend pre-determined lake generation so we know instead of guess
         static bool guess_has_lake( const point_abs_om &p, double noise_threshold, int tile_count );
 
+        std::vector<std::pair<const planned_landmark *, point_om_omt>> place_planned_landmarks(
+                    const std::vector<const planned_landmark *> &pending_landmarks,
+                    om_special_sectors &sectors );
+
+        static float estimate_water_fraction( const point_abs_om &om_pos,
+                                              const region_settings &settings,
+                                              unsigned int world_seed );
+
         void save() const;
 
         /**
@@ -570,14 +581,14 @@ class overmap
          * @returns A vector of note coordinates (absolute overmap terrain
          * coordinates), or empty vector if no matching notes are found.
          */
-        std::vector<point_abs_omt> find_notes( int z, const std::string &text );
+        std::vector<point_abs_omt> find_notes( int z, std::string_view text );
         /**
          * Return a vector containing the absolute coordinates of
          * every matching map extra on the current z level of the current overmap.
          * @returns A vector of map extra coordinates (absolute overmap terrain
          * coordinates), or empty vector if no matching map extras are found.
          */
-        std::vector<point_abs_omt> find_extras( int z, const std::string &text );
+        std::vector<point_abs_omt> find_extras( int z, std::string_view text );
 
         /**
          * Returns whether or not the location has been generated (e.g. mapgen has run).
@@ -975,8 +986,13 @@ class overmap
          * @param sectors sectors in which to attempt placement.
          * @param place_optional restricts attempting to place specials that have met their minimum count in the first pass.
          */
-        void place_specials_pass( overmap_special_batch &enabled_specials,
-                                  om_special_sectors &sectors, bool place_optional, bool must_be_unexplored );
+        void place_specials_pass(
+            overmap_special_batch &enabled_specials, om_special_sectors &sectors,
+            bool place_optional, bool must_be_unexplored,
+            const std::vector<std::pair<point_om_omt, const landmark_exclusion_zone *>> &exclusion_zones = {} );
+
+        std::optional<point_om_omt> place_single_special(
+            const overmap_special &special, om_special_sectors &sectors );
 
         /**
          * Attempts to place specials within a sector.
@@ -986,7 +1002,8 @@ class overmap
          */
         bool place_special_attempt(
             overmap_special_batch &enabled_specials, const point_om_omt &sector, int sector_width,
-            bool place_optional, bool must_be_unexplored );
+            bool place_optional, bool must_be_unexplored,
+            const std::vector<std::pair<point_om_omt, const landmark_exclusion_zone *>> &exclusion_zones = {} );
 
         void place_mongroups();
         void place_radios();

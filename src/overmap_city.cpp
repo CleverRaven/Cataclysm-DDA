@@ -7,6 +7,7 @@
 #include <optional>
 #include <string>
 #include <unordered_set>
+#include <utility>
 #include <vector>
 
 #include "city.h"
@@ -20,6 +21,7 @@
 #include "omdata.h"
 #include "overmap.h"
 #include "overmap_connection.h"
+#include "overmap_worldgen.h"
 #include "overmapbuffer.h"
 #include "point.h"
 #include "regional_settings.h"
@@ -71,6 +73,25 @@ void overmap::place_cities()
     if( op_city_size <= 0 ) {
         return;
     }
+
+    std::optional<std::pair<int, int>> city_size_range;
+    std::optional<int> city_spacing_override;
+    for( const planned_landmark *planned : overmap_buffer.get_planned_landmarks_at( pos() ) ) {
+        if( planned->status != planned_landmark_status::PLANNED || !planned->id.is_valid() ) {
+            continue;
+        }
+        if( !city_size_range && planned->id->city_size_range ) {
+            city_size_range = planned->id->city_size_range;
+        }
+        if( planned->id->city_spacing ) {
+            city_spacing_override = city_spacing_override
+                                    ? std::max( *city_spacing_override, *planned->id->city_spacing )
+                                    : *planned->id->city_spacing;
+        }
+    }
+    if( city_size_range && city_size_range->second == 0 ) {
+        return;
+    }
     // make sure city size adjust is never high enough to drop op_city_size below 2
     int city_size_adjust = std::min( urbanity - static_cast<int>( forestosity / 2.0f ),
                                      -1 * op_city_size + 2 );
@@ -86,6 +107,9 @@ void overmap::place_cities()
     }
     // make sure not to get too extreme on the spacing if you go way far.
     op_city_spacing = std::min( op_city_spacing, 10 );
+    if( city_spacing_override ) {
+        op_city_spacing = *city_spacing_override;
+    }
 
     // spacing dictates how much of the map is covered in cities
     //   city  |  cities  |   size N cities per overmap
@@ -124,9 +148,12 @@ void overmap::place_cities()
                                      omts_per_city );
     }
 
+    const int candidate_margin = city_size_range
+                                 ? city_size_range->second
+                                 : max_city_size;
     tripoint_range city_candidates_range = points_in_radius_where(
             tripoint_om_omt( OMAPX / 2, OMAPY / 2, 0 ),
-    OMAPX / 2 - max_city_size, [&]( const tripoint_om_omt & p ) {
+    OMAPX / 2 - candidate_margin, [&]( const tripoint_om_omt & p ) {
         return ter( p ) == settings->default_oter[OVERMAP_DEPTH];
     } );
     std::vector<tripoint_om_omt> city_candidates( city_candidates_range.begin(),
@@ -134,7 +161,7 @@ void overmap::place_cities()
 
     const size_t num_cities_on_this_overmap_count = num_cities_on_this_overmap;
 
-    if( city_settings.is_megacity ) {
+    if( city_settings.is_megacity && !city_size_range && !city_spacing_override ) {
         // Clang pls. These are separate variables for legibility.
         // NOLINTNEXTLINE(cata-combine-locals-into-point)
         const int quarter_OMAPX = OMAPX / 4;
@@ -169,16 +196,21 @@ void overmap::place_cities()
         city tmp( SNIPPET.expand( city_settings.name_snippet ) );
         tmp.pos_om = pos();
         if( use_random_cities ) {
-            // randomly make some cities smaller or larger
-            int size = rng( op_city_size - 1, max_city_size );
-            if( one_in( 3 ) ) { // 33% tiny
-                size = size * 1 / 3;
-            } else if( one_in( 2 ) ) { // 33% small
-                size = size * 2 / 3;
-            } else if( one_in( 2 ) ) { // 17% large
-                size = size * 3 / 2;
-            } else {           // 17% huge
-                size = size * 2;
+            int size;
+            if( city_size_range ) {
+                size = rng( city_size_range->first, city_size_range->second );
+            } else {
+                // randomly make some cities smaller or larger
+                size = rng( op_city_size - 1, max_city_size );
+                if( one_in( 3 ) ) { // 33% tiny
+                    size = size * 1 / 3;
+                } else if( one_in( 2 ) ) { // 33% small
+                    size = size * 2 / 3;
+                } else if( one_in( 2 ) ) { // 17% large
+                    size = size * 3 / 2;
+                } else {           // 17% huge
+                    size = size * 2;
+                }
             }
             // Ensure that cities are at least size 2, as city of size 1 is just a crossroad with no buildings at all
             size = std::max( size, 2 );
