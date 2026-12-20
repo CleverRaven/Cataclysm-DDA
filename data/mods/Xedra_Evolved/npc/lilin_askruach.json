@@ -1,27 +1,64 @@
 [
   {
-    "id": [ "TALK_FRIEND" ],
+    "id": [ "TALK_ALLY_SOCIAL" ],
     "type": "talk_topic",
     "insert_before_standard_exits": true,
     "//": "I'm writing \"energy\" instead of \"life energy\" or \"life force\"  because it sounds way more bening, which helps when trying to convince others to give some to you.  It also explains why you don't have to explain to them what ruach is.",
     "responses": [
       {
-        "text": "Can I take a little bit of your energy?  I really need some of it.",
-        "topic": "TALK_FRIEND_FOLLOWER_RUACH_DRAIN_YES",
+        "text": "Can I talk to you for a moment?  There's something I need to tell you about myself.",
+        "topic": "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE",
         "condition": {
           "and": [
             { "u_has_trait": "LILIN_TRAITS" },
             { "not": { "npc_has_trait": "LILIN_TRAITS" } },
-            { "not": { "npc_has_trait": "BLOOD_OF_SAINTS" } },
             { "not": { "u_has_trait": "TURN_INTO_OWL_TRAITS" } },
             { "not": { "u_has_trait": "LILIN_WAR_OWL_FORM_TRAITS" } },
-            { "math": [ "n_npc_trust()", ">=", "10" ] },
-            { "math": [ "n_npc_value()", ">=", "10" ] },
             { "not": { "compare_string": [ "yes", { "npc_val": "xe_lilin_no_second_chances" } ] } },
-            { "compare_string": [ "yes", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] }
+            { "not": { "compare_string": [ "yes", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] } }
           ]
         }
       }
+    ]
+  },
+  {
+    "id": [ "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE" ],
+    "type": "talk_topic",
+    "dynamic_line": "About yourself?  What do you mean?",
+    "responses": [
+      {
+        "text": "There's something I have to tell you… [explain your true nature]",
+        "trial": { "type": "PERSUADE", "difficulty": 40, "mod": [ [ "value", 4 ], [ "trust", 2 ], [ "fear", -10 ] ] },
+        "success": { "topic": "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE_FULLY_SUCCESS" },
+        "failure": { "topic": "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE_FULLY_FAILURE" },
+        "condition": {
+          "and": [
+            { "u_has_trait": "LILIN_TRAITS" },
+            { "not": { "npc_has_trait": "LILIN_TRAITS" } },
+            { "not": { "u_has_trait": "TURN_INTO_OWL_TRAITS" } },
+            { "not": { "u_has_trait": "LILIN_WAR_OWL_FORM_TRAITS" } },
+            { "not": { "compare_string": [ "yes", { "npc_val": "xe_lilin_no_second_chances" } ] } },
+            { "not": { "compare_string": [ "yes", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] } }
+          ]
+        }
+      },
+      {
+        "text": "There's something I have to tell you… [reveal only the broad strokes]",
+        "trial": { "type": "LIE", "difficulty": 70, "mod": [ [ "value", 2 ], [ "trust", 2 ], [ "fear", -4 ] ] },
+        "success": { "topic": "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE_PARTIALLY_SUCCESS" },
+        "failure": { "topic": "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE_PARTIALLY_FAILURE" },
+        "condition": {
+          "and": [
+            { "u_has_trait": "LILIN_TRAITS" },
+            { "not": { "npc_has_trait": "LILIN_TRAITS" } },
+            { "not": { "u_has_trait": "TURN_INTO_OWL_TRAITS" } },
+            { "not": { "u_has_trait": "LILIN_WAR_OWL_FORM_TRAITS" } },
+            { "not": { "compare_string": [ "yes", { "npc_val": "xe_lilin_no_second_chances" } ] } },
+            { "not": { "compare_string": [ "yes", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] } }
+          ]
+        }
+      },
+      { "text": "You know…actually, nevermind.  Maybe another time.", "topic": "TALK_FRIEND" }
     ]
   },
   {
@@ -217,7 +254,7 @@
     "responses": [
       {
         "text": "There's something I have to tell you… [explain your true nature]",
-        "trial": { "type": "PERSUADE", "difficulty": 10, "mod": [ [ "value", 2 ], [ "trust", 3 ], [ "fear", 1 ] ] },
+        "trial": { "type": "PERSUADE", "difficulty": 33, "mod": [ [ "value", 2 ], [ "trust", 3 ], [ "fear", 1 ] ] },
         "success": { "topic": "XE_LILIN_DRAIN_NPC_CONFRONT_PERSUADE_SUCCESS" },
         "failure": { "topic": "XE_LILIN_DRAIN_NPC_CONFRONT_PERSUADE_FAILURE" }
       },
