@@ -7644,6 +7644,7 @@
     "category": [ "ALPHA" ],
     "prereqs": [ "ALPHA_COMPLEX" ],
     "threshreq": [ "THRESH_ALPHA" ],
+    "cancels": [  ],
     "starting_trait": false,
     "purifiable": false,
     "vitamin_cost": 180
