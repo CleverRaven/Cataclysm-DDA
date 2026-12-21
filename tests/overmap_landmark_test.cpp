@@ -57,10 +57,6 @@ static const overmap_landmark_id overmap_landmark_test_landmark_huge_rescue(
 static const overmap_landmark_id overmap_landmark_test_landmark_no_cities(
     "test_landmark_no_cities" );
 static const overmap_landmark_id overmap_landmark_test_landmark_noreg( "test_landmark_noreg" );
-static const overmap_landmark_id overmap_landmark_test_landmark_noreg_second(
-    "test_landmark_noreg_second" );
-static const overmap_landmark_id overmap_landmark_test_landmark_reg_first(
-    "test_landmark_reg_first" );
 static const overmap_landmark_id overmap_landmark_test_landmark_region_filter(
     "test_landmark_region_filter" );
 static const overmap_landmark_id overmap_landmark_test_landmark_share_a( "test_landmark_share_a" );
@@ -559,8 +555,8 @@ TEST_CASE( "estimate_water_fraction_is_deterministic_and_bounded", "[overmap][la
             float min_est;
             float max_est;
         };
-        // Derived from gradient math in ocean_gradient_at(). 
-        // For clarification, default noise_threshold_ocean is 0.25, and ocean starts at east: 10, north: 500 
+        // Derived from gradient math in ocean_gradient_at().
+        // For clarification, default noise_threshold_ocean is 0.25, and ocean starts at east: 10, north: 500
         const std::vector<water_case> cases = {
             { "inland dry", region_settings_default, { point_abs_om( -15, 20 ), point_abs_om( 8, 40 ) }, 0.0f, 0.02f },
             { "inland lake", region_settings_default, { point_abs_om( -15, 20 ), point_abs_om( 8, 40 ) }, 0.05f, 0.95f },
