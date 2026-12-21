@@ -209,7 +209,6 @@
     "timers_added": [
       {
         "time": [ "11 hours", "13 hours" ],
-        "flags": [ "CLEANED" ],
         "provides_flags": [ "CLEANED" ],
         "message": "The puncture on your %s needs cleaning."
       }
@@ -226,7 +225,6 @@
     "timers_added": [
       {
         "time": [ "11 hours", "13 hours" ],
-        "flags": [ "CLEANED" ],
         "provides_flags": [ "CLEANED" ],
         "message": "The deep puncture on your %s needs cleaning."
       }
@@ -243,7 +241,6 @@
     "timers_added": [
       {
         "time": [ "11 hours", "13 hours" ],
-        "flags": [ "CLEANED" ],
         "provides_flags": [ "CLEANED" ],
         "message": "The stab wound on your %s needs cleaning."
       }
@@ -258,12 +255,7 @@
     "description": "Flush the wound on your impaled limb.  You should also bandage it to promote healing and stave off infection.",
     "wounds_applicable": [ "stab_terrible" ],
     "timers_added": [
-      {
-        "time": [ "11 hours", "13 hours" ],
-        "flags": [ "CLEANED" ],
-        "provides_flags": [ "CLEANED" ],
-        "message": "Your impaled %s needs cleaning."
-      }
+      { "time": [ "11 hours", "13 hours" ], "provides_flags": [ "CLEANED" ], "message": "Your impaled %s needs cleaning." }
     ],
     "success_msg": "You spend quite a while flushing water through the hole in your limb, knowing that anything less than full flush of all contaminants will kill you from sepsis from a puncture this severe."
   },
@@ -277,8 +269,7 @@
     "timers_added": [
       {
         "time": [ "1 days", "2 days" ],
-        "grace_period": "2 days",
-        "flags": [ "CLEANED", "BANDAGED" ],
+        "grace_period": "6 hours",
         "provides_flags": [ "CLEANED", "BANDAGED" ],
         "message": "The puncture on your %s needs a new bandage."
       }
@@ -295,8 +286,7 @@
     "timers_added": [
       {
         "time": [ "1 days", "2 days" ],
-        "grace_period": "2 days",
-        "flags": [ "CLEANED", "BANDAGED" ],
+        "grace_period": "6 hours",
         "provides_flags": [ "CLEANED", "BANDAGED" ],
         "message": "The deep puncture on your %s needs a new bandage."
       }
@@ -313,8 +303,7 @@
     "timers_added": [
       {
         "time": [ "1 days", "2 days" ],
-        "grace_period": "2 days",
-        "flags": [ "CLEANED", "BANDAGED" ],
+        "grace_period": "6 hours",
         "provides_flags": [ "CLEANED", "BANDAGED" ],
         "message": "The stab wound on your %s needs a new bandage."
       }
@@ -331,8 +320,7 @@
     "timers_added": [
       {
         "time": [ "1 days", "2 days" ],
-        "grace_period": "2 days",
-        "flags": [ "CLEANED", "BANDAGED" ],
+        "grace_period": "6 hours",
         "provides_flags": [ "CLEANED", "BANDAGED" ],
         "message": "Your impaled %s needs a new bandage."
       }

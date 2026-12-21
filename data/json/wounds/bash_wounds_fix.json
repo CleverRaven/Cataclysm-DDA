@@ -29,7 +29,6 @@
     "timers_added": [
       {
         "time": [ "11 hours", "13 hours" ],
-        "flags": [ "CLEANED" ],
         "provides_flags": [ "CLEANED" ],
         "message": "The torn skin on your %s needs cleaning."
       }
@@ -46,7 +45,6 @@
     "timers_added": [
       {
         "time": [ "11 hours", "13 hours" ],
-        "flags": [ "CLEANED" ],
         "provides_flags": [ "CLEANED" ],
         "message": "The badly torn skin on your %s needs cleaning."
       }
@@ -63,8 +61,7 @@
     "timers_added": [
       {
         "time": [ "1 days", "2 days" ],
-        "grace_period": "2 days",
-        "flags": [ "CLEANED", "BANDAGED" ],
+        "grace_period": "6 hours",
         "provides_flags": [ "CLEANED", "BANDAGED" ],
         "message": "The torn skin on your %s needs a new bandage."
       }
@@ -81,8 +78,7 @@
     "timers_added": [
       {
         "time": [ "1 days", "2 days" ],
-        "grace_period": "2 days",
-        "flags": [ "CLEANED", "BANDAGED" ],
+        "grace_period": "6 hours",
         "provides_flags": [ "CLEANED", "BANDAGED" ],
         "message": "The badly torn skin on your %s needs a new bandage."
       }

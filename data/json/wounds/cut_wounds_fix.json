@@ -209,7 +209,6 @@
     "timers_added": [
       {
         "time": [ "11 hours", "13 hours" ],
-        "flags": [ "CLEANED" ],
         "provides_flags": [ "CLEANED" ],
         "message": "The scratch on your %s needs cleaning."
       }
@@ -226,7 +225,6 @@
     "timers_added": [
       {
         "time": [ "11 hours", "13 hours" ],
-        "flags": [ "CLEANED" ],
         "provides_flags": [ "CLEANED" ],
         "message": "The large scratch on your %s needs cleaning."
       }
@@ -243,7 +241,6 @@
     "timers_added": [
       {
         "time": [ "11 hours", "13 hours" ],
-        "flags": [ "CLEANED" ],
         "provides_flags": [ "CLEANED" ],
         "message": "The gouge on your %s needs cleaning."
       }
@@ -258,12 +255,7 @@
     "description": "Use water to wash the cut of dirt, debris, and bacteria.  You should also bandage it to promote healing and stave off infection.",
     "wounds_applicable": [ "cut_medium" ],
     "timers_added": [
-      {
-        "time": [ "11 hours", "13 hours" ],
-        "flags": [ "CLEANED" ],
-        "provides_flags": [ "CLEANED" ],
-        "message": "The cut on your %s needs cleaning."
-      }
+      { "time": [ "11 hours", "13 hours" ], "provides_flags": [ "CLEANED" ], "message": "The cut on your %s needs cleaning." }
     ],
     "success_msg": "You wipe down the area around the cut and take extra care to make sure the inside of it is clean."
   },
@@ -309,8 +301,7 @@
     "timers_added": [
       {
         "time": [ "1 days", "2 days" ],
-        "grace_period": "2 days",
-        "flags": [ "CLEANED", "BANDAGED" ],
+        "grace_period": "6 hours",
         "provides_flags": [ "CLEANED", "BANDAGED" ],
         "message": "The scratch on your %s needs a new bandage."
       }
@@ -327,8 +318,7 @@
     "timers_added": [
       {
         "time": [ "1 days", "2 days" ],
-        "grace_period": "2 days",
-        "flags": [ "CLEANED", "BANDAGED" ],
+        "grace_period": "6 hours",
         "provides_flags": [ "CLEANED", "BANDAGED" ],
         "message": "The large scratch on your %s needs a new bandage."
       }
@@ -345,8 +335,7 @@
     "timers_added": [
       {
         "time": [ "1 days", "2 days" ],
-        "grace_period": "2 days",
-        "flags": [ "CLEANED", "BANDAGED" ],
+        "grace_period": "6 hours",
         "provides_flags": [ "CLEANED", "BANDAGED" ],
         "message": "The gouge on your %s needs a new bandage."
       }
@@ -363,8 +352,7 @@
     "timers_added": [
       {
         "time": [ "1 days", "2 days" ],
-        "grace_period": "2 days",
-        "flags": [ "CLEANED", "BANDAGED" ],
+        "grace_period": "6 hours",
         "provides_flags": [ "CLEANED", "BANDAGED" ],
         "message": "The cut on your %s needs a new bandage."
       }
@@ -381,8 +369,7 @@
     "timers_added": [
       {
         "time": [ "1 days", "2 days" ],
-        "grace_period": "2 days",
-        "flags": [ "CLEANED", "BANDAGED" ],
+        "grace_period": "6 hours",
         "provides_flags": [ "CLEANED", "BANDAGED" ],
         "message": "The gash on your %s needs a new bandage."
       }
@@ -399,8 +386,7 @@
     "timers_added": [
       {
         "time": [ "1 days", "2 days" ],
-        "grace_period": "2 days",
-        "flags": [ "CLEANED", "BANDAGED" ],
+        "grace_period": "6 hours",
         "provides_flags": [ "CLEANED", "BANDAGED" ],
         "message": "The life-threatening gash on your %s needs a new bandage."
       }
