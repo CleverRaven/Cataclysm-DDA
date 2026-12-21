@@ -723,34 +723,36 @@ static bool optional_debug_modify_wounds( const Character &you, bodypart &bp )
     return true;
 }
 
-std::pair<bool, float> wound_fix::doable_by( const Character &c, const wound &wd ) const
+static bool timer_allows_the_fix( const wound_fix &wd_fix, const wound &wd )
 {
-
-    float time_save = 1.0f;
-
-    bool only_duplicates = false;
-    bool grace_period = false;
-    // if our wound has a timer..
     for( const wound_progress_timer &wpt : wd.progress_timer ) {
         // that provides flag..
         for( const flag_id &f : wpt.get()->flags ) {
             // and our fix has timer..
-            for( const wound_type_progress_timer_id &wtpt_id_fix : timers_added ) {
+            for( const wound_type_progress_timer_id &wtpt_id_fix : wd_fix.timers_added ) {
                 // that provides the same flag
                 const wound_type_progress_timer wtpt_fix = *get_progress_timer( wtpt_id_fix );
-                if( wtpt_fix.provides_flag( f ) ) {
+
+                if( !wtpt_fix.provides_flag( f ) ) {
                     // we probably do not want it
-                    only_duplicates = only_duplicates || true;
+                    return true;
                 };
                 // unless it is within grace period, then we can allow it
                 if( wtpt_fix.grace_period != 0_seconds &&
                     wpt.duration - time_duration::from_seconds( wpt.progress ) <= wtpt_fix.grace_period ) {
-                    grace_period = true;
+                    return true;
                 }
             }
         }
     }
-    if( only_duplicates && !grace_period ) {
+    return false;
+}
+
+std::pair<bool, float> wound_fix::doable_by( const Character &c, const wound &wd ) const
+{
+    float time_save = 1.0f;
+
+    if( !timer_allows_the_fix( *this, wd ) ) {
         return {false, 1.0f};
     }
 
