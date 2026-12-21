@@ -162,7 +162,15 @@ std::string medical_ui::get_limb_wounds( const Character &you, const bodypart_id
                 string_format( "%s - %s\n", colorize( wd.type->get_name(), severity_color ),
                                wd.type->get_description() );
 
-            // todo: add how painful the wound is
+            for( const wound_progress_timer &t : wd.progress_timer ) {
+                for( const wound_timer_flag_id &fl : t.get()->provides_flags ) {
+                    // guard against flags that are not defined in json
+                    // and, therefore, do not have info
+                    if( fl.is_valid() && !fl->info().empty() ) {
+                        detail_str += string_format( " - %s\n", fl->info() );
+                    }
+                }
+            }
         }
     }
 
@@ -226,7 +234,7 @@ void medical_ui::print_debug_wound_info( const Character &you, const bodypart_id
                         tooltip += string_format( "%s: %s/%s (%.2f%%)\n", wpt.id,
                                                   to_string( time_duration::from_seconds( wpt.progress ), true ),
                                                   to_string( wpt.duration, true ),
-                                                  wpt.progress / to_seconds<float>( wpt.duration ) );
+                                                  wpt.progress / to_seconds<float>( wpt.duration ) * 100.f );
                     }
                     tooltip += "-----\n";
                 }
@@ -735,7 +743,8 @@ std::pair<bool, float> wound_fix::doable_by( const Character &c, const wound &wd
                     only_duplicates = only_duplicates || true;
                 };
                 // unless it is within grace period, then we can allow it
-                if( wpt.duration - time_duration::from_seconds( wpt.progress ) <= wtpt_fix.grace_period ) {
+                if( wtpt_fix.grace_period != 0_seconds &&
+                    wpt.duration - time_duration::from_seconds( wpt.progress ) <= wtpt_fix.grace_period ) {
                     grace_period = true;
                 }
             }
