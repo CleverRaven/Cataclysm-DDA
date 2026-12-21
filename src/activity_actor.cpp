@@ -6901,7 +6901,6 @@ void fill_liquid_activity_actor::handle_liquid( Character &who )
             case liquid_source_type::MAP_ITEM: {
                 liquid.charges -= removed_charges;
                 if( liquid.charges <= 0 ) {
-                    source.standard_item.remove_item();
                     if( here.ter( source_pos )->has_examine( iexamine::gaspump ) ) {
                         add_msg( _( "With a clang and a shudder, the %s pump goes silent." ),
                                  liquid.type_name( 1 ) );
@@ -6927,6 +6926,7 @@ void fill_liquid_activity_actor::handle_liquid( Character &who )
                         }
                     }
                     //act.set_to_null();
+                    source.standard_item.remove_item();
                 }
                 break;
             }

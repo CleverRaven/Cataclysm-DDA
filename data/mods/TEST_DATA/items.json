@@ -3691,6 +3691,24 @@
     ]
   },
   {
+    "id": "test_watertight_open_container_10L",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "copy-from": "test_watertight_open_sealed_container_1L",
+    "volume": "10120 ml",
+    "pocket_data": [
+      {
+        "pocket_type": "CONTAINER",
+        "rigid": true,
+        "watertight": true,
+        "open_container": true,
+        "max_contains_volume": "10 L",
+        "max_item_volume": "10 L",
+        "max_contains_weight": "40 kg"
+      }
+    ]
+  },
+  {
     "id": "test_watertight_open_sealed_multipocket_container_2x1L",
     "type": "ITEM",
     "subtypes": [ "ARMOR" ],
