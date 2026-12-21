@@ -33,7 +33,7 @@
       [
         {
           "name": "0_to_6",
-          "chunk": [ { "overmap": "air_core_+1", "pos": [ 0, 0, 0 ] }, { "overmap": "forest_core", "pos": [ 0, 0, 4 ] } ],
+          "chunk": [ { "overmap": "air_core_+1", "pos": [ 0, 0, 0 ] }, { "overmap": "forest_core", "pos": [ 0, 0, 5 ] } ],
           "max": 1
         }
       ],
@@ -99,8 +99,8 @@
             [ "radio_tower_flailer", 15 ],
             [ "mx_radiosphere_radio_tower", 5 ]
           ],
-          "x": 9,
-          "y": 2
+          "x": 2,
+          "y": 7
         }
       ]
     }
