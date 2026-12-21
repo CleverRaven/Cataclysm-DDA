@@ -47,7 +47,7 @@
     "weight": 0,
     "mod_values": [  ],
     "periodic_message": {  },
-    "progress_timer": [ { "//": "removes wound", "time": [ "2 days", "4 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ]
+    "progress_timer": [ { "time": [ "2 days", "4 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ] } ]
   },
   {
     "id": "emergency_gunshot_glancing",
@@ -272,8 +272,7 @@
     "weight": 0,
     "progress_timer": [
       {
-        "//": "removes wound",
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ],
         "time": [ "14 days", "21 days" ],
         "message": "The large gunshot wound on your %s has completely healed."
       }
@@ -650,8 +649,7 @@
     "weight": 0,
     "progress_timer": [
       {
-        "//": "removes wound",
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ],
         "time": [ "7 days", "14 days" ],
         "message": "The gunshot wound on your %s has completely healed."
       }
