@@ -142,9 +142,8 @@
     "mod_values": [  ],
     "progress_timer": [
       {
-        "//": "removes wound",
         "time": [ "2 days", "4 days" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ],
         "message": "The puncture on your %s has healed."
       }
     ],

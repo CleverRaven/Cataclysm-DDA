@@ -9,7 +9,7 @@
     "damage_types": [ "cut" ],
     "damage_required": [ 1, 9 ],
     "pain": [ 1, 2 ],
-    "progress_timer": [ { "//": "removes wound", "time": [ "2 days", "4 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
+    "progress_timer": [ { "time": [ "2 days", "4 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ] } ],
     "wound_progression": [ { "id": "scratch_medium", "chance": 50 } ],
     "limb_scores": [
       { "score": "manip", "mod": 0.05 },
@@ -206,7 +206,7 @@
     "weight": 0,
     "mod_values": [  ],
     "periodic_message": {  },
-    "progress_timer": [ { "//": "removes wound", "time": [ "4 days", "8 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
+    "progress_timer": [ { "time": [ "4 days", "8 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ] } ],
     "wound_progression": [ { "id": "bleeding_cut_medium", "chance": 100 } ]
   },
   {
