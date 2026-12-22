@@ -789,7 +789,7 @@
     "environmental_protection": 5,
     "warmth": 15,
     "flags": [ "ABLATIVE_HELMET", "CANT_WEAR", "OUTER" ],
-    "armor": [ { "coverage": 85, "cover_vitals": 95, "covers": [ "head" ] } ]
+    "armor": [ { "encumbrance": 17, "coverage": 85, "cover_vitals": 95, "covers": [ "head" ] } ]
   },
   {
     "//": "Tier 1 mantle",
