@@ -129,6 +129,10 @@ New wound system, cut, bash, and stab wounds
 Add zone 'Work: Dissect Corpses'
 Implement partial dodge, make it possible to shield vital bodyparts, and make those bodyparts more fragile
 Some vanilla monsters can block
+Add `rot_timer()` math effect
+Added EOC to selectively advance or rewind wound timers so bionics and active treatments interact with wounds
+ASCII dialogue portraits
+Android: store saves and mods in Android/media
 
 
 ## Content:
@@ -235,7 +239,10 @@ Sci-fi horrors from imagined wars.
 Add Marloss evangelists.
 Marloss Evangelists
 Labyrinth monsters: Fleshborg edition
-
+The lost level is its own dimension
+New nether monster, the Crowned Ones.
+Critical bionic wounds
+Physical & environmental bionic wounds
 
 ## Interface:
 Always show clean water on top of consume menu
@@ -481,6 +488,7 @@ Wounds stage down when healing
 Bruises stage down when healing
 Add actual weariness to life-or-death combat
 Bypassing faction security is shoot on sight
+Rather than all dying, some ferals become cunning
 
 ## Bugfixes:
 Fix forced traits being applied to NPCs
@@ -697,6 +705,10 @@ Wounds with only progress timer doesn't get updated
 Allow mutations to destroy all conflicting bionics
 Stop non mycus from auto eating mycus comestibles
 Monsters no longer discount terrain movement penalties when stumbling
+Don't say terrain can be deconstructed when it can't
+Can't install two seats in the same vehicle tile
+Maps that include roads should also include highways
+[Xedra Evolved] Prevent changeling advancement counter from falling below 0
 
 ## Performance:
 can_contain: calculate pocket volume once (huge speed up in special cases)
@@ -725,7 +737,8 @@ Slightly reduce RAM usage of item class
 Lightweight game metrics report.
 Faster sleep by not drawing frames during sleep
 Fix the mess causing most of the lag in the crafting menu
-
+Make two activities that blind the player block rendering.
+Improve performance for some vehicle related functions
 
 ## Infrastructure:
 Use optional/mandatory for mutation, material, mission def, move mode

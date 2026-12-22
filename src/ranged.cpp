@@ -1525,7 +1525,7 @@ int Character::throwing_dispersion( const item &to_throw, Creature *critter,
     }
     // 1 perception per 1 eye encumbrance
     ///\EFFECT_PER decreases throwing accuracy penalty from eye encumbrance
-    dispersion += std::max( 0, ( encumb( bodypart_id( "eyes" ) ) - get_per() ) * 10 );
+    dispersion += std::max( 0, ( encumb( body_part_eyes ) - get_per() ) * 10 );
 
     // If throwing blind, we're assuming they mechanically can't achieve the
     // accuracy of a normal throw.
@@ -2769,8 +2769,8 @@ double Character::gun_value( const item &weap, int ammo ) const
     int move_cost = time_to_attack( *this, *weap.type );
     if( gun.clip != 0 && gun.clip < 10 ) {
         // TODO: RELOAD_ONE should get a penalty here
-        int reload_cost = gun.reload_time + encumb( bodypart_id( "hand_l" ) ) + encumb(
-                              bodypart_id( "hand_r" ) );
+        int reload_cost = gun.reload_time + encumb( body_part_hand_l ) + encumb(
+                              body_part_hand_r );
         reload_cost /= gun.clip;
         move_cost += reload_cost;
     }

@@ -788,7 +788,7 @@ bool vehicle::collision( map &here, std::vector<veh_collision> &colls,
     part_project_points( dp );
     for( int p = 0; p < part_count(); p++ ) {
         const vehicle_part &vp = parts.at( p );
-        if( vp.removed || !vp.is_real_or_active_fake() ) {
+        if( vp.removed || !vp.is_real_or_projected_active_fake() ) {
             continue;
         }
 
@@ -1158,10 +1158,10 @@ veh_collision vehicle::part_collision( map &here, int part, const tripoint_abs_m
                 ph->hitall( dam, 40, driver );
             } else {
                 const int armor = vpi.has_flag( "SHARP" ) ?
-                                  critter->get_armor_type( damage_cut, bodypart_id( "torso" ) ) :
-                                  critter->get_armor_type( damage_bash, bodypart_id( "torso" ) );
+                                  critter->get_armor_type( damage_cut, body_part_torso ) :
+                                  critter->get_armor_type( damage_bash, body_part_torso );
                 dam = std::max( 0, dam - armor );
-                critter->apply_damage( driver, bodypart_id( "torso" ), dam );
+                critter->apply_damage( driver, body_part_torso, dam );
                 if( !critter->has_flag( json_flag_CANNOT_TAKE_DAMAGE ) ) {
                     if( vpi.has_flag( "SHARP" ) ) {
                         critter->add_effect( effect_source( driver ), effect_bleed, 1_minutes * rng( 1, dam ),
@@ -2501,13 +2501,13 @@ units::angle map::shake_vehicle( vehicle &veh, const int velocity_before,
         // Damage passengers if d_vel is too high
         if( !throw_from_seat && ( 10 * d_vel ) > 6 * rng( 25, 50 ) ) {
             if( psg ) {
-                psg->deal_damage( nullptr, bodypart_id( "torso" ), damage_instance( damage_bash, dmg ) );
+                psg->deal_damage( nullptr, body_part_torso, damage_instance( damage_bash, dmg ) );
                 psg->add_msg_player_or_npc( m_bad,
                                             _( "You take %d damage by the power of the impact!" ),
                                             _( "<npcname> takes %d damage by the power of the "
                                                "impact!" ), dmg );
             } else {
-                pet->apply_damage( nullptr, bodypart_id( "torso" ), dmg );
+                pet->apply_damage( nullptr, body_part_torso, dmg );
             }
         }
 
@@ -2586,6 +2586,37 @@ void vehicle::update_active_fakes()
         }
         if( is_protrusion && part_fake.fake_protrusion_on >= 0 ) {
             part_fake.is_active_fake = parts.at( part_fake.fake_protrusion_on ).is_active_fake;
+        }
+    }
+}
+
+void vehicle::update_projected_active_fakes()
+{
+    for( const int fake_index : fake_parts ) {
+        vehicle_part &part_fake = parts.at( fake_index );
+        part_fake.is_active_fake_next = false;
+        if( part_fake.removed ) {
+            continue;
+        }
+        const vehicle_part &part_real = parts.at( part_fake.fake_part_to );
+        if( part_real.removed ) {
+            continue;
+        }
+        const tripoint_rel_ms &fake_precalc = part_fake.precalc[1];
+        const tripoint_rel_ms &real_precalc = part_real.precalc[1];
+        const vpart_edge_info &real_edge = edges[part_real.mount];
+        const bool is_protrusion = part_real.info().has_flag( "PROTRUSION" );
+
+        if( real_edge.forward != -1 ) {
+            const tripoint_rel_ms &forward = parts.at( real_edge.forward ).precalc[1];
+            part_fake.is_active_fake_next = should_enable_fake( fake_precalc, real_precalc, forward );
+        }
+        if( real_edge.back != -1 && ( !part_fake.is_active_fake_next || real_edge.forward == -1 ) ) {
+            const tripoint_rel_ms &back = parts.at( real_edge.back ).precalc[1];
+            part_fake.is_active_fake_next = should_enable_fake( fake_precalc, real_precalc, back );
+        }
+        if( is_protrusion && part_fake.fake_protrusion_on >= 0 ) {
+            part_fake.is_active_fake_next = parts.at( part_fake.fake_protrusion_on ).is_active_fake_next;
         }
     }
 }

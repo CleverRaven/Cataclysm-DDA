@@ -90,8 +90,8 @@ void mdefense::zapback( monster &m, Creature *const source,
     const damage_instance shock {
         damage_electric, static_cast<float>( rng( 1, 5 ) )
     };
-    source->deal_damage( &m, bodypart_id( "arm_l" ), shock );
-    source->deal_damage( &m, bodypart_id( "arm_r" ), shock );
+    source->deal_damage( &m, body_part_arm_l, shock );
+    source->deal_damage( &m, body_part_arm_r, shock );
 
     source->check_dead_state( &here );
 }
@@ -125,7 +125,7 @@ void mdefense::acidsplash( monster &m, Creature *const source,
                 const damage_instance acid_burn{
                     damage_acid, static_cast<float>( rng( 1, 5 ) )
                 };
-                source->deal_damage( &m, one_in( 2 ) ? bodypart_id( "hand_l" ) : bodypart_id( "hand_r" ),
+                source->deal_damage( &m, one_in( 2 ) ? body_part_hand_l : body_part_hand_r,
                                      acid_burn );
                 source->add_msg_if_player( m_bad, _( "Acid covering %s burns your hand!" ), m.disp_name() );
             }

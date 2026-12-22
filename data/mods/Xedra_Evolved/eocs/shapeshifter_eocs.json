@@ -132,6 +132,10 @@
                       {
                         "u_message": "Your body shifts and you fall on all fours as fur sprouts from your skin and your mouth and teeth lengthen.",
                         "type": "good"
+                      },
+                      {
+                        "if": { "math": [ "u_characters_nearby('radius': 45, 'attitude': 'any') >= 1" ] },
+                        "then": [ { "u_run_npc_eocs": [ "EOC_XE_NPC_FEEL_UNEASY_VIEWING_SHAPESHIFTING" ], "local": true, "npc_must_see": true } ]
                       }
                     ],
                     "false_effect": [
@@ -208,6 +212,13 @@
                       {
                         "u_message": "Your body shifts and grows as enormous fangs and claws erupt from your skin and your mouth lengthens into a muzzle.",
                         "type": "good"
+                      },
+                      {
+                        "if": { "math": [ "u_characters_nearby('radius': 45, 'attitude': 'any') >= 1" ] },
+                        "then": [
+                          { "u_run_npc_eocs": [ "EOC_XE_NPC_GO_HOSTILE_VIEWING_SHAPESHIFTING" ], "local": true, "npc_must_see": true },
+                          { "u_cast_spell": { "id": "xe_shapeshifting_hostility_trigger" } }
+                        ]
                       }
                     ],
                     "false_effect": [

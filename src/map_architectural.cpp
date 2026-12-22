@@ -313,21 +313,21 @@ void map::drop_furniture( const tripoint_bub_ms &p )
         monster *mon = critter->as_monster();
         if( pl != nullptr ) {
             // FIXME: Hardcoded damage types
-            pl->deal_damage( nullptr, bodypart_id( "torso" ), damage_instance( damage_bash, rng( dmg / 3, dmg ),
+            pl->deal_damage( nullptr, body_part_torso, damage_instance( damage_bash, rng( dmg / 3, dmg ),
                              0, 0.5f ) );
-            pl->deal_damage( nullptr, bodypart_id( "head" ),  damage_instance( damage_bash, rng( dmg / 3, dmg ),
+            pl->deal_damage( nullptr, body_part_head,  damage_instance( damage_bash, rng( dmg / 3, dmg ),
                              0, 0.5f ) );
-            pl->deal_damage( nullptr, bodypart_id( "leg_l" ), damage_instance( damage_bash, rng( dmg / 2, dmg ),
+            pl->deal_damage( nullptr, body_part_leg_l, damage_instance( damage_bash, rng( dmg / 2, dmg ),
                              0, 0.4f ) );
-            pl->deal_damage( nullptr, bodypart_id( "leg_r" ), damage_instance( damage_bash, rng( dmg / 2, dmg ),
+            pl->deal_damage( nullptr, body_part_leg_r, damage_instance( damage_bash, rng( dmg / 2, dmg ),
                              0, 0.4f ) );
-            pl->deal_damage( nullptr, bodypart_id( "arm_l" ), damage_instance( damage_bash, rng( dmg / 2, dmg ),
+            pl->deal_damage( nullptr, body_part_arm_l, damage_instance( damage_bash, rng( dmg / 2, dmg ),
                              0, 0.4f ) );
-            pl->deal_damage( nullptr, bodypart_id( "arm_r" ), damage_instance( damage_bash, rng( dmg / 2, dmg ),
+            pl->deal_damage( nullptr, body_part_arm_r, damage_instance( damage_bash, rng( dmg / 2, dmg ),
                              0, 0.4f ) );
         } else if( mon != nullptr ) {
             // TODO: Monster's armor and size - don't crush hulks with chairs
-            mon->apply_damage( nullptr, bodypart_id( "torso" ), rng( dmg, dmg * 2 ) );
+            mon->apply_damage( nullptr, body_part_torso, rng( dmg, dmg * 2 ) );
         }
     }
 

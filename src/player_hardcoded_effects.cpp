@@ -1,4 +1,3 @@
-#include <algorithm>
 #include <array>
 #include <cstdlib>
 #include <functional>
@@ -75,7 +74,6 @@ static const efftype_id effect_blind( "blind" );
 static const efftype_id effect_bloodworms( "bloodworms" );
 static const efftype_id effect_boomered( "boomered" );
 static const efftype_id effect_brainworms( "brainworms" );
-static const efftype_id effect_cold( "cold" );
 static const efftype_id effect_datura( "datura" );
 static const efftype_id effect_disabled( "disabled" );
 static const efftype_id effect_downed( "downed" );
@@ -83,10 +81,8 @@ static const efftype_id effect_evil( "evil" );
 static const efftype_id effect_fake_common_cold( "fake_common_cold" );
 static const efftype_id effect_fake_flu( "fake_flu" );
 static const efftype_id effect_formication( "formication" );
-static const efftype_id effect_frostbite( "frostbite" );
 static const efftype_id effect_fungus( "fungus" );
 static const efftype_id effect_hallu( "hallu" );
-static const efftype_id effect_hot( "hot" );
 static const efftype_id effect_hypovolemia( "hypovolemia" );
 static const efftype_id effect_infected( "infected" );
 static const efftype_id effect_lying_down( "lying_down" );
@@ -396,102 +392,6 @@ struct temperature_effect {
 };
 } // namespace
 
-static void eff_fun_cold( Character &u, effect &it )
-{
-    // { body_part, intensity }, { str_pen, dex_pen, int_pen, per_pen, msg, msg_chance, miss_msg }
-    static const std::map<std::pair<bodypart_str_id, int>, temperature_effect> effs = {{
-            { { body_part_head, 3 }, { 0, 0, 3, 0, to_translation( "Your thoughts are unclear." ), 2400, translation() } },
-            { { body_part_head, 2 }, { 0, 0, 1, 0, translation(), 0, translation() } },
-            { { body_part_mouth, 3 }, { 0, 0, 0, 3, to_translation( "Your face is stiff from the cold." ), 2400, translation() } },
-            { { body_part_mouth, 2 }, { 0, 0, 0, 1, translation(), 0, translation() } },
-            { { body_part_torso, 3 }, { 0, 4, 0, 0, to_translation( "Your torso is freezing cold.  You should put on a few more layers." ), 400, to_translation( "You quiver from the cold." ) } },
-            { { body_part_torso, 2 }, { 0, 2, 0, 0, translation(), 0, to_translation( "Your shivering makes you unsteady." ) } },
-            { { body_part_arm_l, 3 }, { 0, 2, 0, 0, to_translation( "Your left arm is shivering." ), 4800, to_translation( "Your left arm trembles from the cold." ) } },
-            { { body_part_arm_l, 2 }, { 0, 1, 0, 0, to_translation( "Your left arm is shivering." ), 4800, to_translation( "Your left arm trembles from the cold." ) } },
-            { { body_part_arm_r, 3 }, { 0, 2, 0, 0, to_translation( "Your right arm is shivering." ), 4800, to_translation( "Your right arm trembles from the cold." ) } },
-            { { body_part_arm_r, 2 }, { 0, 1, 0, 0, to_translation( "Your right arm is shivering." ), 4800, to_translation( "Your right arm trembles from the cold." ) } },
-            { { body_part_hand_l, 3 }, { 0, 2, 0, 0, to_translation( "Your left hand feels like ice." ), 4800, to_translation( "Your left hand quivers in the cold." ) } },
-            { { body_part_hand_l, 2 }, { 0, 1, 0, 0, to_translation( "Your left hand feels like ice." ), 4800, to_translation( "Your left hand quivers in the cold." ) } },
-            { { body_part_hand_r, 3 }, { 0, 2, 0, 0, to_translation( "Your right hand feels like ice." ), 4800, to_translation( "Your right hand quivers in the cold." ) } },
-            { { body_part_hand_r, 2 }, { 0, 1, 0, 0, to_translation( "Your right hand feels like ice." ), 4800, to_translation( "Your right hand quivers in the cold." ) } },
-            { { body_part_leg_l, 3 }, { 2, 2, 0, 0, to_translation( "Your left leg trembles against the relentless cold." ), 4800, to_translation( "Your legs uncontrollably shake from the cold." ) } },
-            { { body_part_leg_l, 2 }, { 1, 1, 0, 0, to_translation( "Your left leg trembles against the relentless cold." ), 4800, to_translation( "Your legs uncontrollably shake from the cold." ) } },
-            { { body_part_leg_r, 3 }, { 2, 2, 0, 0, to_translation( "Your right leg trembles against the relentless cold." ), 4800, to_translation( "Your legs uncontrollably shake from the cold." ) } },
-            { { body_part_leg_r, 2 }, { 1, 1, 0, 0, to_translation( "Your right leg trembles against the relentless cold." ), 4800, to_translation( "Your legs uncontrollably shake from the cold." ) } },
-            { { body_part_foot_l, 3 }, { 2, 2, 0, 0, to_translation( "Your left foot feels frigid." ), 4800, to_translation( "Your left foot is as nimble as a block of ice." ) } },
-            { { body_part_foot_l, 2 }, { 1, 1, 0, 0, to_translation( "Your left foot feels frigid." ), 4800, to_translation( "Your freezing left foot messes up your balance." ) } },
-            { { body_part_foot_r, 3 }, { 2, 2, 0, 0, to_translation( "Your right foot feels frigid." ), 4800, to_translation( "Your right foot is as nimble as a block of ice." ) } },
-            { { body_part_foot_r, 2 }, { 1, 1, 0, 0, to_translation( "Your right foot feels frigid." ), 4800, to_translation( "Your freezing right foot messes up your balance." ) } },
-        }
-    };
-    const auto iter = effs.find( { it.get_bp().id(), it.get_intensity() } );
-    if( iter != effs.end() ) {
-        iter->second.apply( u );
-    }
-}
-
-static void eff_fun_hot( Character &u, effect &it )
-{
-    // { body_part, intensity }, { str_pen, dex_pen, int_pen, per_pen, msg, msg_chance, miss_msg }
-    static const std::map<std::pair<bodypart_str_id, int>, temperature_effect> effs = {{
-            { { body_part_head, 3 }, { 0, 0, 0, 0, to_translation( "Your head is pounding from the heat." ), 2400, translation() } },
-            { { body_part_head, 2 }, { 0, 0, 0, 0, translation(), 0, translation() } },
-            { { body_part_torso, 3 }, { 2, 0, 0, 0, to_translation( "You are sweating profusely." ), 2400, translation() } },
-            { { body_part_torso, 2 }, { 1, 0, 0, 0, translation(), 0, translation() } },
-            { { body_part_hand_l, 3 }, { 0, 2, 0, 0, translation(), 0, to_translation( "Your left hand's too sweaty to grip well." ) } },
-            { { body_part_hand_l, 2 }, { 0, 1, 0, 0, translation(), 0, to_translation( "Your left hand's too sweaty to grip well." ) } },
-            { { body_part_hand_r, 3 }, { 0, 2, 0, 0, translation(), 0, to_translation( "Your right hand's too sweaty to grip well." ) } },
-            { { body_part_hand_r, 2 }, { 0, 1, 0, 0, translation(), 0, to_translation( "Your right hand's too sweaty to grip well." ) } },
-            { { body_part_leg_l, 3 }, { 0, 0, 0, 0, to_translation( "Your left leg is cramping up." ), 4800, translation() } },
-            { { body_part_leg_l, 2 }, { 0, 0, 0, 0, translation(), 0, translation() } },
-            { { body_part_leg_r, 3 }, { 0, 0, 0, 0, to_translation( "Your right leg is cramping up." ), 4800, translation() } },
-            { { body_part_leg_r, 2 }, { 0, 0, 0, 0, translation(), 0, translation() } },
-            { { body_part_foot_l, 3 }, { 0, 0, 0, 0, to_translation( "Your left foot is swelling in the heat." ), 4800, translation() } },
-            { { body_part_foot_l, 2 }, { 0, 0, 0, 0, translation(), 0, translation() } },
-            { { body_part_foot_r, 3 }, { 0, 0, 0, 0, to_translation( "Your right foot is swelling in the heat." ), 4800, translation() } },
-            { { body_part_foot_r, 2 }, { 0, 0, 0, 0, translation(), 0, translation() } },
-        }
-    };
-
-    const bodypart_id bp = it.get_bp();
-    const int intense = it.get_intensity();
-    const auto iter = effs.find( { it.get_bp().id(), it.get_intensity() } );
-    if( iter != effs.end() ) {
-        iter->second.apply( u );
-    }
-    // Hothead effects are a special snowflake
-
-    if( bp == bodypart_id( "head" ) && intense >= 2 ) {
-        if( one_in( std::max( 25, std::min( 89500,
-                                            90000 - units::to_legacy_bodypart_temp( u.get_part_temp_cur( bodypart_id( "head" ) ) ) ) ) ) ) {
-            u.vomit();
-        }
-        if( !u.has_effect( effect_sleep ) && one_in( 2400 ) ) {
-            u.add_msg_if_player( m_bad, _( "The heat is making you see things." ) );
-        }
-    }
-}
-
-static void eff_fun_frostbite( Character &u, effect &it )
-{
-    // { body_part, intensity }, { str_pen, dex_pen, int_pen, per_pen, msg, msg_chance, miss_msg }
-    static const std::map<std::pair<bodypart_str_id, int>, temperature_effect> effs = {{
-            { { body_part_hand_l, 2 }, { 0, 2, 0, 0, translation(), 0, to_translation( "You have trouble grasping with your numb fingers." ) } },
-            { { body_part_hand_r, 2 }, { 0, 2, 0, 0, translation(), 0, to_translation( "You have trouble grasping with your numb fingers." ) } },
-            { { body_part_foot_l, 2 }, { 0, 0, 0, 0, to_translation( "Your foot has gone numb." ), 4800, translation() } },
-            { { body_part_foot_l, 1 }, { 0, 0, 0, 0, to_translation( "Your foot has gone numb." ), 4800, translation() } },
-            { { body_part_foot_r, 2 }, { 0, 0, 0, 0, to_translation( "Your foot has gone numb." ), 4800, translation() } },
-            { { body_part_foot_r, 1 }, { 0, 0, 0, 0, to_translation( "Your foot has gone numb." ), 4800, translation() } },
-            { { body_part_mouth, 2 }, { 0, 0, 0, 3, to_translation( "Your face feels numb." ), 4800, translation() } },
-            { { body_part_mouth, 1 }, { 0, 0, 0, 1, to_translation( "Your face feels numb." ), 4800, translation() } },
-        }
-    };
-    const auto iter = effs.find( { it.get_bp().id(), it.get_intensity() } );
-    if( iter != effs.end() ) {
-        iter->second.apply( u );
-    }
-}
-
 static void eff_fun_teleglow( Character &u, effect &it )
 {
     map &here = get_map();
@@ -693,7 +593,7 @@ static void eff_fun_datura( Character &u, effect &it )
                 _( "You dissolve into beautiful paroxysms of energy.  Life fades from your nebulae and you are no more." ) );
         }
         get_event_bus().send<event_type::dies_from_drug_overdose>( u.getID(), it.get_id() );
-        u.set_part_hp_cur( bodypart_id( "torso" ), 0 );
+        u.set_part_hp_cur( body_part_torso, 0 );
     }
 }
 
@@ -722,7 +622,7 @@ static void eff_fun_hypovolemia( Character &u, effect &it )
                                      _( "<npcname> has a sudden heart attack!" ) );
             get_event_bus().send<event_type::dies_from_hypovolemia>( u.getID() );
         }
-        u.set_part_hp_cur( bodypart_id( "torso" ), 0 );
+        u.set_part_hp_cur( body_part_torso, 0 );
     };
     // this goes first because beyond minimum threshold you just die without delay,
     // while stage 4 is on a timer check with an rng grace period
@@ -773,10 +673,10 @@ static void eff_fun_hypovolemia( Character &u, effect &it )
                 case 4: {
                     warning = _( "You are sweating profusely, but you feel cold." );
                     const units::temperature_delta delta = -2_C_delta * intense;
-                    u.mod_part_temp_conv( bodypart_id( "hand_l" ), delta );
-                    u.mod_part_temp_conv( bodypart_id( "hand_r" ), delta );
-                    u.mod_part_temp_conv( bodypart_id( "foot_l" ), delta );
-                    u.mod_part_temp_conv( bodypart_id( "foot_r" ), delta );
+                    u.mod_part_temp_conv( body_part_hand_l, delta );
+                    u.mod_part_temp_conv( body_part_hand_r, delta );
+                    u.mod_part_temp_conv( body_part_foot_l, delta );
+                    u.mod_part_temp_conv( body_part_foot_r, delta );
                     break;
                 }
                 case 5:
@@ -823,20 +723,20 @@ static void eff_fun_redcells_anemia( Character &u, effect &it )
                                  _( "You cannot breathe and your body gives out!" ),
                                  _( "<npcname> gasps for air and dies!" ) );
         get_event_bus().send<event_type::dies_from_redcells_loss>( u.getID() );
-        u.set_part_hp_cur( bodypart_id( "torso" ), 0 );
+        u.set_part_hp_cur( body_part_torso, 0 );
     }
     if( one_in( 900 / intense ) && !u.in_sleep_state() ) {
         // level 1 symptoms are cold limbs, pale skin, and weakness
         switch( dice( 1, 9 ) ) {
             case 1:
                 u.add_msg_if_player( m_bad, _( "Your hands feel unusually cold." ) );
-                u.mod_part_temp_conv( bodypart_id( "hand_l" ), -4_C_delta );
-                u.mod_part_temp_conv( bodypart_id( "hand_r" ), -4_C_delta );
+                u.mod_part_temp_conv( body_part_hand_l, -4_C_delta );
+                u.mod_part_temp_conv( body_part_hand_r, -4_C_delta );
                 break;
             case 2:
                 u.add_msg_if_player( m_bad, _( "Your feet feel unusually cold." ) );
-                u.mod_part_temp_conv( bodypart_id( "foot_l" ), -4_C_delta );
-                u.mod_part_temp_conv( bodypart_id( "foot_r" ), -4_C_delta );
+                u.mod_part_temp_conv( body_part_foot_l, -4_C_delta );
+                u.mod_part_temp_conv( body_part_foot_r, -4_C_delta );
                 break;
             case 3:
                 u.add_msg_if_player( m_bad, _( "Your skin looks very pale." ) );
@@ -1148,9 +1048,6 @@ void Character::hardcoded_effects( effect &it )
             { effect_rat, eff_fun_rat },
             { effect_bleed, eff_fun_bleed },
             { effect_hallu, eff_fun_hallu },
-            { effect_cold, eff_fun_cold },
-            { effect_hot, eff_fun_hot },
-            { effect_frostbite, eff_fun_frostbite },
             { effect_teleglow, eff_fun_teleglow },
             { effect_datura, eff_fun_datura },
             { effect_hypovolemia, eff_fun_hypovolemia },
@@ -1276,7 +1173,7 @@ void Character::hardcoded_effects( effect &it )
         }
         if( one_in( 6144 ) ) {
             mod_daily_health( -10, -100 );
-            apply_damage( nullptr, bodypart_id( "head" ), rng( 0, 1 ) );
+            apply_damage( nullptr, body_part_head, rng( 0, 1 ) );
             if( !has_effect( effect_visuals ) ) {
                 add_msg_if_player( m_bad, _( "Your vision is getting fuzzy." ) );
                 schedule_effect( effect_visuals, rng( 1_minutes, 60_minutes ) );
@@ -1284,7 +1181,7 @@ void Character::hardcoded_effects( effect &it )
         }
         if( one_in( 24576 ) ) {
             mod_daily_health( -10, -100 );
-            apply_damage( nullptr, bodypart_id( "head" ), rng( 1, 2 ) );
+            apply_damage( nullptr, body_part_head, rng( 1, 2 ) );
             if( !is_blind() && !sleeping ) {
                 add_msg_if_player( m_bad, _( "Your vision goes black!" ) );
                 schedule_effect( effect_blind, rng( 5_turns, 20_turns ) );

@@ -2010,6 +2010,10 @@
               { "u_add_trait": "ECHOLOCATION" },
               { "math": [ "u_calories('dont_affect_weariness': true) /= 4" ] },
               {
+                "if": { "math": [ "u_characters_nearby('radius': 45, 'attitude': 'any') >= 1" ] },
+                "then": [ { "u_run_npc_eocs": [ "EOC_XE_NPC_FEEL_UNEASY_VIEWING_SHAPESHIFTING" ], "local": true, "npc_must_see": true } ]
+              },
+              {
                 "if": { "u_has_trait": "VAMPIRE_BAT_FORM_REFINEMENT_SWARM" },
                 "then": {
                   "u_message": "Your body splits into a multitude of bats and as your transformation completes, you take to the air on many wings.",
@@ -2081,6 +2085,10 @@
               {
                 "u_message": "Your nose pushes out into a muzzle as you fall forward on all fours and let out a snarl.",
                 "type": "good"
+              },
+              {
+                "if": { "math": [ "u_characters_nearby('radius': 45, 'attitude': 'any') >= 1" ] },
+                "then": [ { "u_run_npc_eocs": [ "EOC_XE_NPC_FEEL_UNEASY_VIEWING_SHAPESHIFTING" ], "local": true, "npc_must_see": true } ]
               }
             ],
             "false_effect": [
@@ -2151,7 +2159,14 @@
               { "u_add_effect": "effect_vampire_mist_form", "duration": "PERMANENT" },
               { "u_add_effect": "incorporeal", "duration": "PERMANENT" },
               { "math": [ "u_spell_level('vampire_mist_form_pass_through_doors_and_windows') = 0" ] },
-              { "u_message": "Your body falls apart into billowing mist.", "type": "good" }
+              { "u_message": "Your body falls apart into billowing mist.", "type": "good" },
+              {
+                "if": { "math": [ "u_characters_nearby('radius': 45, 'attitude': 'any') >= 1" ] },
+                "then": [
+                  { "u_run_npc_eocs": [ "EOC_XE_NPC_GO_HOSTILE_VIEWING_SHAPESHIFTING" ], "local": true, "npc_must_see": true },
+                  { "u_cast_spell": { "id": "xe_shapeshifting_hostility_trigger" } }
+                ]
+              }
             ],
             "false_effect": [
               {

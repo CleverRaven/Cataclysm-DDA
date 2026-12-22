@@ -102,6 +102,22 @@ bool item::covers( const bodypart_id &bp, bool check_ablative_armor ) const
     return does_cover || subpart_cover;
 }
 
+bool item::covers( const Character &p, const bp_type &bp_type, bool check_ablative_armor ) const
+{
+    bool does_cover = false;
+    bool subpart_cover = false;
+    for( const bodypart_id &bp : p.get_all_body_parts_of_type( bp_type ) ) {
+        iterate_covered_body_parts_internal( get_side(), [&]( const bodypart_str_id & covered ) {
+            does_cover = does_cover || bp == covered;
+        }, check_ablative_armor );
+        if( !( does_cover || subpart_cover ) ) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
 std::optional<side> item::covers_overlaps( const item &rhs ) const
 {
     if( get_layer() != rhs.get_layer() ) {
@@ -345,7 +361,7 @@ bool item::has_noisy_pockets() const
 
 bool item::is_worn_only_with( const item &it ) const
 {
-    return is_power_armor() && it.is_power_armor() && it.covers( bodypart_id( "torso" ) );
+    return is_power_armor() && it.is_power_armor() && it.covers( body_part_torso );
 }
 bool item::is_worn_by_player() const
 {
@@ -431,10 +447,10 @@ void item::on_wear( Character &p )
     if( is_sided() && get_side() == side::BOTH ) {
         if( has_flag( flag_SPLINT ) ) {
             set_side( side::LEFT );
-            if( ( covers( bodypart_id( "leg_l" ) ) && p.is_limb_broken( bodypart_id( "leg_r" ) ) &&
-                  !p.worn_with_flag( flag_SPLINT, bodypart_id( "leg_r" ) ) ) ||
-                ( covers( bodypart_id( "arm_l" ) ) && p.is_limb_broken( bodypart_id( "arm_r" ) ) &&
-                  !p.worn_with_flag( flag_SPLINT, bodypart_id( "arm_r" ) ) ) ) {
+            if( ( covers( body_part_leg_l ) && p.is_limb_broken( body_part_leg_r ) &&
+                  !p.worn_with_flag( flag_SPLINT, body_part_leg_r ) ) ||
+                ( covers( body_part_arm_l ) && p.is_limb_broken( body_part_arm_r ) &&
+                  !p.worn_with_flag( flag_SPLINT, body_part_arm_r ) ) ) {
                 set_side( side::RIGHT );
             }
         } else {

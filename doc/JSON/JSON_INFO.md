@@ -491,7 +491,7 @@ Here's a quick summary of what each of the JSON files contain, broken down by fo
 |---                            |---
 | `achievements.json`           | achievements
 | `anatomy.json`                | a listing of player body parts - do not edit
-| `ascii_arts.json`             | ascii arts for item descriptions
+| `ascii_arts.json`             | ascii arts for item descriptions and dialogue protraits
 | `bionics.json`                | bionics, does NOT include bionic effects
 | `body_parts.json`             | an expansion of anatomy.json - do not edit
 | `clothing_mods.json`          | definition of clothing mods
@@ -648,7 +648,7 @@ This section describes each json file and their contents. Each json has their ow
 | Identifier | Description
 |---         |---
 | `id`       | Unique ID. Must be one continuous word, use underscores if necessary.
-| `picture`  | Array of string, each entry is a line of an ascii picture and must be at most 41 columns long. \ have to be replaced by \\\ in order to be visible.
+| `picture`  | Array of string, each entry is a line of an ascii picture and must be at most 41 columns long. For ascii art used as dialogue portraits, only 28 columns can be displayed. \ have to be replaced by \\\ in order to be visible.
 
 ```jsonc
   {
@@ -1074,6 +1074,7 @@ reference at least one body part or sub body part.
 | `ugliness_mandatory`   | (_optional_) Inherent ugliness that can't be covered up by armor.
 | `bionic_slots`         | (_optional_) How many bionic slots does this part have.
 | `is_limb`              | (_optional_) Is this bodypart a limb and capable of breaking. (default: `false`)
+| `multiples_of`         | (_optional_) If this bodypart is secretly multiple bodyparts handled as one? (see: eyes). Default is 1.
 | `smash_message`        | (_optional_) The message displayed when using that part to smash something.
 | `smash_efficiency`     | (_optional_) Modifier applied to your smashing strength when using this part to smash terrain or furniture unarmed. (default: `0.5`)
 | `flags`                | (_optional_) List of bodypart flags.  These are considered character flags, similar to bionic/trait/effect flags.

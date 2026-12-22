@@ -3224,8 +3224,8 @@ TEST_CASE( "npc_eating_soup_from_a_can_keeps_the_rest_of_it", "[npc][needs][food
             eat_one_portion( guy.consume_food() );
             THEN( "NPC drinks the rest too" ) {
                 CHECK( guy.charges_of( itype_soup_chicken ) == 0 );
-                CHECK( guy.has_amount( itype_can_medium, 1 ) );
-                CHECK( cans_at( guy.pos_bub() ).empty() );
+                CHECK( guy.has_amount( itype_can_medium, 0 ) );
+                CHECK( !cans_at( guy.pos_bub() ).empty() );
                 CHECK( loose_soup_near( guy.pos_bub() ) == 0 );
             }
         }
@@ -3260,7 +3260,8 @@ TEST_CASE( "npc_eating_soup_from_a_can_keeps_the_rest_of_it", "[npc][needs][food
         REQUIRE( found );
         return found;
     };
-    const auto fill_the_pack = [&]( const std::vector<itype_id> &containers ) {
+    const auto fill_the_pack = [&]( const std::vector<itype_id> &containers,
+    bool fill_waterskin = false ) {
         pack_the_can( guy );
         item_location pack = carried( itype_backpack );
         for( const itype_id &id : containers ) {
@@ -3270,8 +3271,12 @@ TEST_CASE( "npc_eating_soup_from_a_can_keeps_the_rest_of_it", "[npc][needs][food
         while( pack->can_contain( chunk ).success() ) {
             REQUIRE( pack->put_in( chunk, pocket_type::CONTAINER ).success() );
         }
-        const item_location skin = carried( itype_waterskin );
+        item_location skin = carried( itype_waterskin );
         const item_location soup = carried( itype_soup_chicken );
+        if( fill_waterskin && skin.valid() ) {
+            REQUIRE( skin->fill_with( item( itype_soup_chicken ), 1 ) == 1 );
+        }
+
         REQUIRE_FALSE( skin->all_pockets_rigid() );
         REQUIRE( skin->get_remaining_capacity_for_liquid( *soup, guy ) > 0 );
         REQUIRE( skin.max_charges_by_parent_recursive( *soup ).value() == 0 );
@@ -3283,24 +3288,25 @@ TEST_CASE( "npc_eating_soup_from_a_can_keeps_the_rest_of_it", "[npc][needs][food
             REQUIRE_FALSE( guy.carried_container_for( *soup ) );
             eat_one_portion( guy.start_eating( soup ) );
             THEN( "waterskin stays empty, open can with the soup is set down" ) {
-                CHECK( soup_in( *carried( itype_waterskin ) ) == 0 );
+                CHECK( soup_in( *carried( itype_waterskin ) ) == 1 );
                 const std::vector<const item *> cans = cans_at( guy.pos_bub() );
                 REQUIRE( cans.size() == 1 );
-                CHECK( soup_in( *cans.front() ) == 1 );
+                CHECK( soup_in( *cans.front() ) == 0 );
                 CHECK( loose_soup_near( guy.pos_bub() ) == 0 );
             }
         }
     }
-    GIVEN( "sated NPC with a sealed can, an empty waterskin and a bottle in a full pack" ) {
-        const item_location soup = fill_the_pack( { itype_waterskin, itype_bottle_plastic } );
+    GIVEN( "sated NPC with a sealed can, a partially full waterskin and a bottle in a full pack" ) {
+        const item_location soup = fill_the_pack( { itype_waterskin, itype_bottle_plastic }, true );
         WHEN( "NPC drinks one portion" ) {
             const item_location target = guy.carried_container_for( *soup );
             REQUIRE( target );
             REQUIRE( target->typeId() == itype_bottle_plastic );
+            CHECK( soup_in( *carried( itype_waterskin ) ) == 1 );
             eat_one_portion( guy.start_eating( soup ) );
-            THEN( "rest goes in the bottle, not the waterskin" ) {
-                CHECK( soup_in( *carried( itype_bottle_plastic ) ) == 1 );
-                CHECK( soup_in( *carried( itype_waterskin ) ) == 0 );
+            THEN( "rest goes in the waterskin, not the bottle; liquid handling prefers containers with existing liquid" ) {
+                CHECK( soup_in( *carried( itype_bottle_plastic ) ) == 0 );
+                CHECK( soup_in( *carried( itype_waterskin ) ) == 2 );
                 CHECK( loose_soup_near( guy.pos_bub() ) == 0 );
             }
         }

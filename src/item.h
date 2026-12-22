@@ -1988,7 +1988,7 @@ class item
          *          If c is the player, liquids will be handled, otherwise they will be spilled.
          * @return If the item is now empty.
          */
-        bool spill_contents( Character &c );
+        bool spill_contents( Character &c, const item_location &parent_container = item_location::nowhere );
         /**
          * Unloads the item's contents.
          * @param pos Position to dump the contents on.
@@ -1996,7 +1996,8 @@ class item
          */
         bool spill_contents( const tripoint_bub_ms &pos );
         bool spill_contents( map *here, const tripoint_bub_ms &pos );
-        bool spill_open_pockets( Character &guy, const item *avoid = nullptr );
+        bool spill_open_pockets( Character &guy,
+                                 const item_location &parent_container = item_location::nowhere );
         /** Spill items that don't fit in the container. */
         void overflow( map &here, const tripoint_bub_ms &pos,
                        const item_location &loc = item_location::nowhere );
@@ -2275,6 +2276,10 @@ class item
          * Whether this item (when worn) covers the given body part.
          */
         bool covers( const bodypart_id &bp, bool check_ablative_armor = true ) const;
+        /**
+         * Returns true if all bodyparts of this type are covered
+         */
+        bool covers( const Character &p, const bp_type &bp_type, bool check_ablative_armor = true ) const;
         /**
          * Whether this item (when worn) covers the given sub body part.
          */
@@ -2715,7 +2720,8 @@ class item
          * in the container if the player cancels spilling. Removing liquid from
          * a magazine requires unload logic.
          */
-        void handle_liquid_or_spill( Character &guy, const item *avoid = nullptr );
+        void handle_liquid_or_spill( Character &guy,
+                                     const item_location &parent_container = item_location::nowhere );
 
         /**
          * Check if sufficient ammo is loaded for given number of uses

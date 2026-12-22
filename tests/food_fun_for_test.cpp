@@ -24,11 +24,11 @@ static const itype_id itype_catfood( "catfood" );
 static const itype_id itype_coffee( "coffee" );
 static const itype_id itype_cola( "cola" );
 static const itype_id itype_dogfood( "dogfood" );
-static const itype_id itype_garlic( "garlic" );
 static const itype_id itype_icecream( "icecream" );
 static const itype_id itype_pine_nuts( "pine_nuts" );
 static const itype_id itype_rehydration_drink( "rehydration_drink" );
 static const itype_id itype_sheet_cotton( "sheet_cotton" );
+static const itype_id itype_test_garlic( "test_garlic" );
 static const itype_id itype_toastem( "toastem" );
 static const itype_id itype_toastem_test( "toastem_test" );
 
@@ -347,7 +347,7 @@ TEST_CASE( "fun_for_gourmand", "[fun_for][food][gourmand]" )
     }
 
     GIVEN( "food that tastes bad" ) {
-        item garlic( itype_garlic );
+        item garlic( itype_test_garlic );
         REQUIRE( garlic.is_comestible() );
         int garlic_fun = garlic.get_comestible_fun();
         // At fun == -1, Gourmand trait has no effect
@@ -429,7 +429,7 @@ TEST_CASE( "fun_for_bionic_bio_taste_blocker", "[fun_for][food][bionic]" )
     std::pair<int, int> actual_fun;
 
     GIVEN( "food that tastes bad" ) {
-        item garlic( itype_garlic );
+        item garlic( itype_test_garlic );
         REQUIRE( garlic.is_comestible() );
         int garlic_fun = garlic.get_comestible_fun();
         REQUIRE( garlic_fun < 0 );
