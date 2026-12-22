@@ -3,14 +3,14 @@
     "type": "overmap_special",
     "id": "electric_forest_mutable",
     "subtype": "mutable",
-    "locations": [ "radiosphere_towers", "open_air" ],
+    "locations": [ "open_air" ],
     "city_distance": [ 0, -1 ],
     "city_sizes": [ 0, -1 ],
-    "occurrences": [ 10, 20 ],
+    "occurrences": [ 0, 20 ],
     "flags": [ "RADIOSPHERE", "EXTRADIMENSIONAL" ],
     "joins": [ "air_to_base", "forest_to_forest" ],
     "overmaps": {
-      "air_core": { "overmap": "open_air", "above": "air_to_base", "locations": [ "open_air" ] },
+      "air_core": { "overmap": "open_air", "above": "air_to_base" },
       "air_core_+1": { "overmap": "open_air", "below": "air_to_base" },
       "forest_core": {
         "overmap": "radiosphere_radio_tower_forest",
