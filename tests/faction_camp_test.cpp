@@ -72,6 +72,7 @@ static const faction_id faction_your_followers( "your_followers" );
 static const furn_str_id furn_f_workbench( "f_workbench" );
 
 static const itype_id itype_2x4( "2x4" );
+static const itype_id itype_debug_backpack( "debug_backpack" );
 static const itype_id itype_hacksaw( "hacksaw" );
 static const itype_id itype_metal_tank( "metal_tank" );
 static const itype_id itype_pipe( "pipe" );
@@ -513,6 +514,7 @@ TEST_CASE( "camp_mission_puts_the_workers_craft_aside", "[camp][npc]" )
     set_time( calendar::turn_zero + 12_hours );
     npc &guy = spawn_npc( get_avatar().pos_bub().xy() + point::east, "test_talker" );
     clear_character( guy, true );
+    guy.wear_item( item( itype_debug_backpack ), false, false );
     // a failed roll destroys the plank the task needs
     guy.set_mutation( trait_DEBUG_CNF );
     talk_function::follow( guy );

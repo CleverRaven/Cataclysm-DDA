@@ -186,7 +186,7 @@ void practice_survival_while_foraging( Character &who );
 
 namespace iexamine_helper
 {
-bool drink_nectar( Character &you );
+bool drink_nectar( Character &you, const tripoint_bub_ms &examp );
 void handle_harvest( Character &you, const itype_id &itemid, bool force_drop );
 } // namespace iexamine_helper
 
