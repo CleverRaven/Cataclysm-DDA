@@ -274,7 +274,8 @@ TEST_CASE( "timed_transform_spills_oversize_result_out_of_parent_pocket",
         WHEN( "the countdown fires and the inventory is reconciled" ) {
             stashed_baton.active = true;
             stashed_baton.countdown_point = calendar::turn - 1_seconds;
-            stashed_baton.process( get_map(), &dummy, dummy.pos_bub() );
+            stashed_baton.process( get_map(), &dummy, dummy.pos_bub(),
+                                   item_location( item_location( dummy, &worn_vest ), &stashed_baton ) );
             dummy.drop_invalid_inventory();
             THEN( "the extended baton has spilled out onto the ground" ) {
                 CHECK( worn_vest.empty_container() );
@@ -303,7 +304,8 @@ TEST_CASE( "timed_transform_spills_oversize_result_out_of_parent_pocket",
         WHEN( "the countdown fires and the inventory is reconciled" ) {
             stashed_baton.active = true;
             stashed_baton.countdown_point = calendar::turn - 1_seconds;
-            stashed_baton.process( get_map(), &dummy, dummy.pos_bub() );
+            stashed_baton.process( get_map(), &dummy, dummy.pos_bub(),
+                                   item_location( item_location( dummy, &worn_bag ), &stashed_baton ) );
             dummy.drop_invalid_inventory();
             THEN( "the extended baton stays in the pocket" ) {
                 REQUIRE_FALSE( worn_bag.empty_container() );

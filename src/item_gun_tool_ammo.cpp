@@ -4339,10 +4339,9 @@ units::energy item::energy_per_second() const
     return energy_to_burn;
 }
 
-bool item::process_tool( Character *carrier, const tripoint_bub_ms &pos )
+bool item::process_tool( map &here, Character *carrier, const tripoint_bub_ms &pos,
+                         const item_location &loc )
 {
-    map &here = get_map();
-
     // FIXME: remove this once power armors don't need to be TOOL_ARMOR anymore
     if( is_power_armor() && carrier && carrier->can_interface_armor() && carrier->has_power() ) {
         return false;
@@ -4364,60 +4363,57 @@ bool item::process_tool( Character *carrier, const tripoint_bub_ms &pos )
         if( to_turn<int>( calendar::turn ) % interval == 0 ) {
             consume_tool_uses( 1, here, pos, carrier );
         }
-        //more guardrails in case form_loc shits itself from a nullptr. This should've never ran unconditionally!!
-        if( type->tick_action.empty() ) {
-            return false;
-        }
-        item_location loc = item_location::form_loc( carrier, &here, pos, *this );
-        if( !loc ) {
-            return false;
-        }
-        const int charges_used = type->tick( carrier, loc, pos );
-        const bool destroy = has_flag( flag_DESTROY_ON_CHARGE_USE );
-        if( !destroy && charges_used > 0 ) {
-            debugmsg( "Item %s consumes charges via tick_action, but should not", tname() );
-        }
-        return destroy && charges_used > 0;
-    }
-
-    // if insufficient available charges shutdown the tool
-    if( ( type->tool->power_draw > 0_W || type->tool->turns_per_charge > 0 ) &&
-        ( ( uses_energy() && energy_remaining( carrier ) < energy_per_second() ) ||
-          ( !uses_energy() && ammo_remaining_linked( here, carrier ) == 0 ) ) ) {
-        if( carrier && has_flag( flag_USE_UPS ) ) {
-            carrier->add_msg_if_player( m_info, _( "You need an UPS to run the %s!" ), tname() );
-        }
-        if( carrier ) {
-            carrier->add_msg_if_player( m_info, _( "The %s ran out of energy!" ), tname() );
-        }
-        if( type->transform_into.has_value() ) {
-            deactivate( carrier );
-            return false;
-        } else {
-            return true;
-        }
-    }
-
-    if( energy_remaining( carrier ) > 0_J ) {
-        energy_consume( energy_per_second(), pos, carrier );
     } else {
-        // Non-electrical charge consumption.
-        int charges_to_use = 0;
-        if( type->tool->turns_per_charge > 0 &&
-            to_turn<int>( calendar::turn ) % type->tool->turns_per_charge == 0 ) {
-            charges_to_use = std::max( ammo_required(), 1 );
+        // if insufficient available charges shutdown the tool
+        if( ( type->tool->power_draw > 0_W || type->tool->turns_per_charge > 0 ) &&
+            ( ( uses_energy() && energy_remaining( carrier ) < energy_per_second() ) ||
+              ( !uses_energy() && ammo_remaining_linked( here, carrier ) == 0 ) ) ) {
+            if( carrier && has_flag( flag_USE_UPS ) ) {
+                carrier->add_msg_if_player( m_info, _( "You need an UPS to run the %s!" ), tname() );
+            }
+            if( carrier ) {
+                carrier->add_msg_if_player( m_info, _( "The %s ran out of energy!" ), tname() );
+            }
+            if( type->transform_into.has_value() ) {
+                deactivate( carrier );
+                return false;
+            } else {
+                return true;
+            }
         }
 
-        if( charges_to_use > 0 ) {
-            ammo_consume( charges_to_use, pos, carrier );
+        if( energy_remaining( carrier ) > 0_J ) {
+            energy_consume( energy_per_second(), &here, pos, carrier );
+        } else {
+            // Non-electrical charge consumption.
+            int charges_to_use = 0;
+            if( type->tool->turns_per_charge > 0 &&
+                to_turn<int>( calendar::turn ) % type->tool->turns_per_charge == 0 ) {
+                charges_to_use = std::max( ammo_required(), 1 );
+            }
+
+            if( charges_to_use > 0 ) {
+                ammo_consume( charges_to_use, here, pos, carrier );
+            }
         }
     }
+
+    if( type->tick_action.empty() || !loc ) {
+        return false;
+    }
+
+    map &m = get_map();
+    if( carrier == nullptr && !m.inbounds( here.get_abs( pos ) ) ) {
+        return false;
+    }
+    const tripoint_bub_ms tick_pos =
+        &here == &m ? pos : m.get_bub( here.get_abs( pos ) );
 
     // FIXME: some iuse functions return 1+ expecting to be destroyed (molotovs), others
     // to use charges, and others just because?
     // allow some items to opt into requesting destruction
-    item_location loc = item_location::form_loc( carrier, &here, pos, *this );
-    const int charges_used = type->tick( carrier, loc, pos );
+    item_location tick_loc = loc;
+    const int charges_used = type->tick( carrier, tick_loc, tick_pos );
     const bool destroy = has_flag( flag_DESTROY_ON_CHARGE_USE );
     if( !destroy && charges_used > 0 ) {
         debugmsg( "Item %s consumes charges via tick_action, but should not", tname() );

@@ -86,7 +86,8 @@ TEST_CASE( "non_energy_tool_power_consumption_rate", "[active_item]" )
     Character *who = &dummy;
 
     // Gasoline lantern without a battery, using gasoline instead
-    item &test_lantern = *who->i_add( item( itype_gasoline_lantern_on ) );
+    item_location test_lantern_loc = who->i_add( item( itype_gasoline_lantern_on ) );
+    item &test_lantern = *test_lantern_loc;
     const itype_id &default_ammo = test_lantern.ammo_default();
     const int ammo_capacity = test_lantern.ammo_capacity( default_ammo->ammo->type );
     test_lantern.ammo_set( default_ammo, ammo_capacity );
@@ -102,7 +103,7 @@ TEST_CASE( "non_energy_tool_power_consumption_rate", "[active_item]" )
     REQUIRE( test_lantern.ammo_remaining( ) == ammo_capacity );
     do {
         calendar::turn += 1_seconds;
-        test_lantern.process( here, who, tripoint_bub_ms::zero );
+        test_lantern.process( here, who, tripoint_bub_ms::zero, test_lantern_loc );
         seconds_active++;
     } while( test_lantern.active );
     REQUIRE( test_lantern.ammo_remaining( ) == 0 );
@@ -121,7 +122,8 @@ TEST_CASE( "tool_power_consumption_rate", "[active_item]" )
     test_battery.ammo_set( test_battery.ammo_default(), 56 );
     REQUIRE( test_battery.energy_remaining() == 56_kJ );
 
-    item &tool = *who->i_add( item( itype_flashlight_on ) );
+    item_location tool_loc = who->i_add( item( itype_flashlight_on ) );
+    item &tool = *tool_loc;
     tool.put_in( test_battery, pocket_type::MAGAZINE_WELL );
     REQUIRE( tool.energy_remaining() == 56_kJ );
     tool.active = true;
@@ -132,7 +134,7 @@ TEST_CASE( "tool_power_consumption_rate", "[active_item]" )
     // Capture now because after the loop the tool will be an inactive tool with no power draw.
     units::energy minimum_energy = tool.type->tool->power_draw * 1_seconds;
     do {
-        tool.process( here, who, tripoint_bub_ms::zero );
+        tool.process( here, who, tripoint_bub_ms::zero, tool_loc );
         seconds_of_discharge++;
     } while( tool.active );
     REQUIRE( tool.energy_remaining() < minimum_energy );

@@ -4934,7 +4934,7 @@ void link_up_actor::info( const item &it, std::vector<iteminfo> &dump ) const
 
 
 std::optional<int> link_up_actor::use( Character *p, item_location &it, map *here,
-                                       const tripoint_bub_ms &pos ) const
+                                       const tripoint_bub_ms & ) const
 {
     if( !p ) {
         debugmsg( "%s called action link_up that requires character but no character is present",
@@ -5138,15 +5138,15 @@ std::optional<int> link_up_actor::use( Character *p, item_location &it, map *her
 
     if( choice == 0 || choice == 1 ) {
         // Selection: Attach electrical cable to vehicle ports / appliances, OR vehicle batteries.
-        return link_to_veh_app( p, *it, choice == 0 );
+        return link_to_veh_app( p, it, choice == 0 );
 
     } else if( choice == 10 || choice == 11 ) {
         // Selection: Attach tow cable to towing/towed vehicle.
-        return link_tow_cable( p, *it, choice == 10 );
+        return link_tow_cable( p, it, choice == 10 );
 
     } else if( choice == 30 ) {
         // Selection: Attach to another cable, resulting in a longer one.
-        return link_extend_cable( p, *it, here, pos );
+        return link_extend_cable( p, it, here );
 
     } else if( choice == 31 ) {
         // Selection: Remove all cable extensions and give the individual cables to the player.
@@ -5171,7 +5171,7 @@ std::optional<int> link_up_actor::use( Character *p, item_location &it, map *her
         }
 
         it->update_link_traits();
-        it->process( *here, p, p->pos_bub( *here ) );
+        it->process( *here, p, p->pos_bub( *here ), it );
         p->mod_moves( -move_cost );
         return 0;
 
@@ -5207,7 +5207,7 @@ std::optional<int> link_up_actor::use( Character *p, item_location &it, map *her
         it->link().source = link_state::ups;
         loc->set_var( "cable", "plugged_in" );
         it->update_link_traits();
-        it->process( *here, p, p->pos_bub( *here ) );
+        it->process( *here, p, p->pos_bub( *here ), it );
         p->mod_moves( -move_cost );
         return 0;
 
@@ -5243,14 +5243,14 @@ std::optional<int> link_up_actor::use( Character *p, item_location &it, map *her
         it->link().source = link_state::solarpack;
         loc->set_var( "cable", "plugged_in" );
         it->update_link_traits();
-        it->process( *here, p, p->pos_bub( *here ) );
+        it->process( *here, p, p->pos_bub( *here ), it );
         p->mod_moves( -move_cost );
         return 0;
     }
     return std::nullopt;
 }
 
-std::optional<int> link_up_actor::link_to_veh_app( Character *p, item &it,
+std::optional<int> link_up_actor::link_to_veh_app( Character *p, item_location &it,
         const bool to_ports ) const
 {
     map &here = get_map();
@@ -5289,13 +5289,13 @@ std::optional<int> link_up_actor::link_to_veh_app( Character *p, item &it,
         return std::nullopt;
     }
 
-    if( !it.link_has_state( link_state::vehicle_port ) &&
-        !it.link_has_state( link_state::vehicle_battery ) ) {
+    if( !it->link_has_state( link_state::vehicle_port ) &&
+        !it->link_has_state( link_state::vehicle_battery ) ) {
 
         // Starting a new connection to a vehicle or connecting a cable CBM to a vehicle.
-        bool had_bio_link = it.link_has_state( link_state::bio_cable );
-        ret_val<void> result = it.link_to( sel_vp, to_ports ? link_state::vehicle_port :
-                                           link_state::vehicle_battery );
+        bool had_bio_link = it->link_has_state( link_state::bio_cable );
+        ret_val<void> result = it->link_to( sel_vp, to_ports ? link_state::vehicle_port :
+                                            link_state::vehicle_battery );
         if( !result.success() ) {
             p->add_msg_if_player( m_bad, result.str() );
             return 0;
@@ -5308,52 +5308,52 @@ std::optional<int> link_up_actor::link_to_veh_app( Character *p, item &it,
 
         if( had_bio_link ) {
             p->add_msg_if_player( m_good, _( "You are now plugged into the %s." ), sel_vp_name );
-            it.link().source = link_state::bio_cable;
+            it->link().source = link_state::bio_cable;
         } else {
-            p->add_msg_if_player( _( "You connect the %1$s to the %2$s." ), it.type_name(), sel_vp_name );
+            p->add_msg_if_player( _( "You connect the %1$s to the %2$s." ), it->type_name(), sel_vp_name );
         }
 
-        it.process( here, p, p->pos_bub() );
+        it->process( here, p, p->pos_bub(), it );
         p->mod_moves( -move_cost );
         return 0;
 
     } else {
 
         // Connecting two vehicles together.
-        const bool using_power_cord = it.typeId() == itype_power_cord;
-        if( using_power_cord && it.link().t_veh->is_powergrid() && sel_vp->vehicle().is_powergrid() ) {
+        const bool using_power_cord = it->typeId() == itype_power_cord;
+        if( using_power_cord && it->link().t_veh->is_powergrid() && sel_vp->vehicle().is_powergrid() ) {
             // If both vehicles are adjacent power grids, try to merge them together first.
-            const point_bub_ms prev_pos = here.get_bub( it.link().t_veh->coord_translate(
-                                              it.link().t_mount ) +
-                                          it.link().t_abs_pos ).xy();
+            const point_bub_ms prev_pos = here.get_bub( it->link().t_veh->coord_translate(
+                                              it->link().t_mount ) +
+                                          it->link().t_abs_pos ).xy();
             if( selection.xy().raw().distance( prev_pos.raw() ) <= 1.5f &&
-                it.link().t_veh->merge_appliance_into_grid( &here,  sel_vp->vehicle() ) ) {
-                it.link().t_veh->part_removal_cleanup( here );
+                it->link().t_veh->merge_appliance_into_grid( &here,  sel_vp->vehicle() ) ) {
+                it->link().t_veh->part_removal_cleanup( here );
                 p->add_msg_if_player( _( "You merge the two power grids." ) );
                 return 1;
             }
             // Unable to merge, so connect them with a power cord instead.
         }
-        ret_val<void> result = it.link_to( sel_vp, to_ports ? link_state::vehicle_port :
-                                           link_state::vehicle_battery );
+        ret_val<void> result = it->link_to( sel_vp, to_ports ? link_state::vehicle_port :
+                                            link_state::vehicle_battery );
         if( !result.success() ) {
             p->add_msg_if_player( m_bad, result.str() );
             return 0;
         }
-        if( using_power_cord || p->has_item( it ) ) {
+        if( using_power_cord || p->has_item( *it ) ) {
             p->add_msg_if_player( m_good, result.str() );
         }
 
         if( using_power_cord ) {
             // Remove linked_flag from attached parts - the just-added cable vehicle parts do the same thing.
-            it.reset_link( true, p );
+            it->reset_link( true, p );
         }
         p->mod_moves( -move_cost );
         return 1; // Let the cable be destroyed.
     }
 }
 
-std::optional<int> link_up_actor::link_tow_cable( Character *p, item &it,
+std::optional<int> link_up_actor::link_tow_cable( Character *p, item_location &it,
         const bool to_towing ) const
 {
     map &here = get_map();
@@ -5377,38 +5377,38 @@ std::optional<int> link_up_actor::link_tow_cable( Character *p, item &it,
         return std::nullopt;
     }
 
-    if( it.has_no_links() ) {
+    if( it->has_no_links() ) {
 
         // Starting a new tow cable connection.
-        ret_val<void> result = it.link_to( sel_vp, link_state::vehicle_tow );
+        ret_val<void> result = it->link_to( sel_vp, link_state::vehicle_tow );
         if( !result.success() ) {
             p->add_msg_if_player( m_bad, result.str() );
             return 0;
         }
         if( to_towing ) {
-            it.link().source = link_state::vehicle_tow;
-            it.link().target = link_state::no_link;
+            it->link().source = link_state::vehicle_tow;
+            it->link().target = link_state::no_link;
         } else {
-            it.link().source = link_state::no_link;
-            it.link().target = link_state::vehicle_tow;
+            it->link().source = link_state::no_link;
+            it->link().target = link_state::vehicle_tow;
         }
 
-        p->add_msg_if_player( _( "You connect the %1$s to the %2$s." ), it.type_name(),
+        p->add_msg_if_player( _( "You connect the %1$s to the %2$s." ), it->type_name(),
                               sel_vp->vehicle().name );
 
-        it.process( here, p, p->pos_bub() );
+        it->process( here, p, p->pos_bub(), it );
         p->mod_moves( -move_cost );
         return 0;
 
     } else {
 
         // Connecting two vehicles with tow cable.
-        ret_val<void> result = it.link_to( sel_vp, link_state::vehicle_tow );
+        ret_val<void> result = it->link_to( sel_vp, link_state::vehicle_tow );
         if( !result.success() ) {
             p->add_msg_if_player( m_bad, result.str() );
             return 0;
         }
-        if( p->has_item( it ) ) {
+        if( p->has_item( *it ) ) {
             p->add_msg_if_player( m_good, result.str() );
         }
 
@@ -5417,8 +5417,8 @@ std::optional<int> link_up_actor::link_tow_cable( Character *p, item &it,
     }
 }
 
-std::optional<int> link_up_actor::link_extend_cable( Character *p, item &it,
-        map *here, const tripoint_bub_ms &pnt ) const
+std::optional<int> link_up_actor::link_extend_cable( Character *p, item_location &it,
+        map *here ) const
 {
     avatar *you = p->as_avatar();
     if( !you ) {
@@ -5426,7 +5426,7 @@ std::optional<int> link_up_actor::link_extend_cable( Character *p, item &it,
         return std::nullopt;
     }
 
-    const bool is_cable_item = it.has_flag( flag_CABLE_SPOOL );
+    const bool is_cable_item = it->has_flag( flag_CABLE_SPOOL );
     item_location selected;
     if( is_cable_item ) {
         const bool can_extend_devices = can_extend.find( "ELECTRICAL_DEVICES" ) != can_extend.end();
@@ -5435,7 +5435,7 @@ std::optional<int> link_up_actor::link_extend_cable( Character *p, item &it,
                 ( !inv.has_flag( flag_CABLE_SPOOL ) && !can_extend_devices ) ) {
                 return false;
             }
-            return can_extend.find( inv.typeId().c_str() ) != can_extend.end() && &inv != &it;
+            return can_extend.find( inv.typeId().c_str() ) != can_extend.end() && &inv != it.get_item();
         };
         selected = game_menus::inv::titled_filter_menu( filter, *you, _( "Extend which cable?" ), -1,
                    _( "You don't have a compatible cable." ) );
@@ -5457,8 +5457,8 @@ std::optional<int> link_up_actor::link_extend_cable( Character *p, item &it,
         return std::nullopt;
     }
 
-    item_location extension = is_cable_item ? item_location::form_loc( p, here, pnt, it ) : selected;
-    item_location extended = is_cable_item ? selected : item_location::form_loc( p, here, pnt, it );
+    item_location extension = is_cable_item ? it : selected;
+    item_location extended = is_cable_item ? selected : it;
     std::optional<item> extended_copy;
 
     // We'll make a copy of the extended item and check pocket weight/volume capacity if:
@@ -5490,7 +5490,8 @@ std::optional<int> link_up_actor::link_extend_cable( Character *p, item &it,
         extended_ptr->link() = extension->link();
     }
     extended_ptr->update_link_traits();
-    extended_ptr->process( *here, p, p->pos_bub( *here ) );
+    extended_ptr->process( *here, p, p->pos_bub( *here ),
+                           extended_copy ? item_location::nowhere : extended );
 
     if( extended_copy ) {
         // Check if there's another pocket on the same container that can hold the extended item, respecting pocket settings.
@@ -5561,7 +5562,7 @@ std::optional<int> link_up_actor::remove_extensions( Character *p, item &it ) co
         // If the item was linked, keep the extension cables linked.
         cable_main_copy.link() = it.link();
         cable_main_copy.update_link_traits();
-        cable_main_copy.process( get_map(), p, p->pos_bub() );
+        cable_main_copy.process( get_map(), p, p->pos_bub(), item_location::nowhere );
         it.reset_link( true, p );
     }
 
