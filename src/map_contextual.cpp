@@ -120,10 +120,48 @@ static const ter_str_id ter_t_tree_willow( "t_tree_willow" );
 static const ter_str_id ter_t_tree_willow_harvested( "t_tree_willow_harvested" );
 static const ter_str_id ter_t_tree_young( "t_tree_young" );
 static const ter_str_id ter_t_trunk( "t_trunk" );
+static const ter_str_id ter_t_water_sh( "t_water_sh" );
 
 #define dbg(x) DebugLog((x),D_MAP) << __FILE__ << ":" << __LINE__ << ": "
 
 static field nulfield; // Returned when &field_at() is asked for an OOB value
+
+bool map::displace_water( const tripoint_bub_ms &p )
+{
+    // Check for shallow water
+    if( has_flag_ter( ter_furn_flag::TFLAG_SHALLOW_WATER, p ) ) {
+        int dis_places = 0;
+        int sel_place = 0;
+        for( int pass = 0; pass < 2; pass++ ) {
+            // we do 2 passes.
+            // first, count how many non-water places around
+            // then choose one within count and fill it with water on second pass
+            if( pass != 0 ) {
+                sel_place = rng( 0, dis_places - 1 );
+                dis_places = 0;
+            }
+            for( const tripoint_bub_ms &temp : points_in_radius( p, 1 ) ) {
+                if( temp != p
+                    || impassable_ter_furn( temp )
+                    || has_flag( ter_furn_flag::TFLAG_DEEP_WATER, temp ) ) {
+                    continue;
+                }
+                if( has_flag_ter( ter_furn_flag::TFLAG_SHALLOW_WATER, p ) ||
+                    has_flag_ter( ter_furn_flag::TFLAG_DEEP_WATER, p ) ) {
+                    continue;
+                }
+                if( pass != 0 && dis_places == sel_place ) {
+                    ter_set( temp, ter_t_water_sh );
+                    ter_set( temp, ter_t_dirt );
+                    return true;
+                }
+
+                dis_places++;
+            }
+        }
+    }
+    return false;
+}
 
 /*
  * Get the results of harvesting this tile's furniture or terrain
