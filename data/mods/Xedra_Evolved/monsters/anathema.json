@@ -336,6 +336,7 @@
         { "run_eocs": "EOC_ANATHEMA_SPAWN_MESSAGE", "time_in_future": 1 }
         ],
         "else": { "run_eocs": [ "EOC_ANATHEMA_WARN" ] }
+      }
     ]
   },
   {
