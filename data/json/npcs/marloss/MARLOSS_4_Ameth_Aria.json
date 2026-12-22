@@ -38,6 +38,7 @@
       { "trait": "MYOPIC" },
       { "trait": "MARLOSS" },
       { "trait": "MYCUS_FRIEND" },
+      { "group": "Hair_Brown" },
       { "group": "Appearance_Irish" }
     ],
     "skills": [ { "skill": "speech", "bonus": { "rng": [ 0, 3 ] } }, { "skill": "cooking", "bonus": { "rng": [ 0, 3 ] } } ]
@@ -111,11 +112,11 @@
     "id": "TALK_MARLOSS_EVAN_Ameth_1",
     "dynamic_line": {
       "math": [ "time_since('cataclysm', 'unit':'days') <= 80" ],
-      "yes": "*is impatiently tapping their foot, unexplicably mad at something, or someone.  Despite looking incredibly unapproachable, she instantly begins speaking to you once you got close enough.  \"Hey.  you.\"  She snaps, pointing a thin finger at you.  \"Quick question.  Have you heard them?",
+      "yes": "*is impatiently tapping their foot, unexplicably mad at something, or someone.  Despite looking incredibly unapproachable, she instantly begins speaking to you once you got close enough.  \"Hey.  you.\"  She snaps, pointing a thin finger at you.  \"Quick question.  Have you heard them?\"",
       "no": {
         "math": [ "time_since('cataclysm', 'unit':'days') <= 160" ],
-        "yes": "*is glaring at you for an indiscernible reason, bouncing her entire leg to suppress whatever issue they've already picked up against you.  Though, she has to rebalance every few seconds to keep from toppling over.  \"You.  Can you hear them?",
-        "no": "A singular eye meets your gaze."
+        "yes": "*is glaring at you for an indiscernible reason, bouncing her entire leg to suppress whatever issue they've already picked up against you.  Though, she has to rebalance every few seconds to keep from toppling over.  \"You.  Can you hear them?\"",
+        "no": "&A singular eye meets your gaze."
       }
     },
     "responses": [
@@ -211,6 +212,12 @@
   {
     "type": "talk_topic",
     "id": "TALK_MARLOSS_EVAN_Ameth_No",
+    "speaker_effect": {
+      "effect": [
+        { "u_add_var": "dialogue_first_meet_Ameth_Aria", "value": "yes" },
+        { "npc_first_topic": "TALK_MARLOSS_EVAN_Ameth_1a" }
+      ]
+    },
     "dynamic_line": {
       "math": [ "time_since('cataclysm', 'unit':'days') <= 80" ],
       "yes": "Yeah, I could tell.  You don't look the type anyways.",
