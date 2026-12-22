@@ -134,9 +134,6 @@ Added EOC to selectively advance or rewind wound timers so bionics and active tr
 ASCII dialogue portraits
 Android: store saves and mods in Android/media
 Behind Armor Blunt Trauma for characters
-Vehicle wheels splash in shallow water and make more noise at higher speeds
-Add splashes and louder footsteps when walking or running through shallow water
-Add fae meat and stuff to the cooking requirements used for meat
 
 
 ## Content:
@@ -421,13 +418,7 @@ New Crafting System for Isolation Protocol
 Aftershock: Give UICA a military Aerodyne (potentially very stealable?)
 Aftershock: Pirate faction & Integrate them with  Smuggler scenario
 [Xedra Evolved] Rework elemental fae passive spell XP gain
-Aftershock: Remove rough from common floors.
-Aftershock: Rework ear traits for the mod
-[MoM] Add more Nether Attunement backlash effects
-[Xedra Evolved] De-EoCify lilin disease powers
-[MoM] Telepathic Shield makes you immune to Crowned Ones' telepathy
-[Xedra Evolved] NPCs can detect you draining ruach from them and get angry
-[Xedra Evolved] NPCs don't like shapeshifting
+[Xedra Evolved] NPCs react to shapeshifting and draining ruach
 
 ## Balance:
 Fitness bands and smart watches are more common, while pocket watches and game watches are rarer.
@@ -501,8 +492,6 @@ Bruises stage down when healing
 Add actual weariness to life-or-death combat
 Bypassing faction security is shoot on sight
 Rather than all dying, some ferals become cunning
-Give shoggoths a grab and an acidic engulf attack
-Add mutation to the alpha and yuggoth category that prohibits cbm instalation
 
 ## Bugfixes:
 Fix forced traits being applied to NPCs
@@ -723,20 +712,7 @@ Don't say terrain can be deconstructed when it can't
 Can't install two seats in the same vehicle tile
 Maps that include roads should also include highways
 [Xedra Evolved] Prevent changeling advancement counter from falling below 0
-[MoM] Allow knacks to suffer path-specific backlashes
-[MoM] Allow knacks to suffer path-specific backlashes
-Batch time factor was leading blanched acorns to taking too long to craft
-[Xedra Evolved] Fix letting lilin be nyctophobic
-[Xedra Evolved] Fix letting lilin be nyctophobic
-Fix lockpick iexamine
-Fix neighboring faction camps being renamed during overmap generation
-Fix carried firestarters like a lighter not being recognized when lighting a wood stove
-[DDotD] Remove fungus
 More guns spawn with appropriate 10 round magazines
-[DDotD] RV overrides
-Allow autodrive to drive over spilled liquids
-[DDotD] RV overrides
-Fix fireplace iexamine
 
 ## Performance:
 can_contain: calculate pocket volume once (huge speed up in special cases)
@@ -890,8 +866,6 @@ Moved the dead marloss code to eoc
 move open/close action to activity_actor
 change visitable to use item_location
 Move fungal infection code from C++ to JSON via EOC
-liquid handling cleanup
-Fix order-dependent test failures and files left behind by tests
 
 
 ## Build:
@@ -918,8 +892,6 @@ Fix `Parameter format not correct - -Command` error
 More support for C++20
 Fixed a macro collision on CMake Windows builds
 Compile data/shaders during the Android Gradle build
-Address maybe-uninitialized in vpar_position
-Add missing GLS tools to devcontainer
 
 
 ## I18N and A11Y:
