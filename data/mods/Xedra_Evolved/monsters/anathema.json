@@ -240,7 +240,7 @@
     "run_for_npcs": false,
     "condition": { "and": [ { "u_has_trait": "BLOOD_DRINKER" }, { "math": [ "Anathema_Activated < 1" ] } ] },
     "effect": [ { "math": [ "Anathema_Ready = 1" ] }, { "math": [ "Anathema_Activated = 1" ] } ],
-    "deactivate_condition": { "math": [ "Anathema_Activated == 1" ] }
+    "deactivate_condition": { "or": [ { "not": { "u_has_trait": "BLOOD_DRINKER" } }, { "math": [ "Anathema_Activated == 1" ] } ] }
   },
   {
     "type": "effect_on_condition",
@@ -258,7 +258,6 @@
         { "not": { "u_has_effect": "sleep" } },
         { "not": { "u_has_effect": "effect_vampire_torpor" } },
         { "math": [ "Anathema_Ready > 0" ] },
-        { "math": [ "Anathema_Warnings >= 1" ] },
         "u_is_outside",
         {
           "not": {
@@ -328,12 +327,18 @@
         }
       ]
     },
+    "deactivate_condition": { "not": { "u_has_trait": "BLOOD_DRINKER" } },
     "effect": [
-      { "math": [ "Anathema_Ready", "=", "0" ] },
-      { "u_spawn_monster": "mon_vampire_anathema", "real_count": 1, "min_radius": 30, "max_radius": 40 },
-      { "run_eocs": "EOC_ANATHEMA_SPAWN_MESSAGE", "time_in_future": 1 }
-    ],
-    "false_effect": [ { "run_eocs": [ "EOC_ANATHEMA_WARN" ] } ]
+      {
+        "if": { "math": [ "Anathema_Warnings >= 1" ] },
+        "then": [
+          { "math": [ "Anathema_Ready", "=", "0" ] },
+          { "u_spawn_monster": "mon_vampire_anathema", "real_count": 1, "min_radius": 30, "max_radius": 40 },
+          { "run_eocs": "EOC_ANATHEMA_SPAWN_MESSAGE", "time_in_future": 1 }
+        ],
+        "else": { "run_eocs": [ "EOC_ANATHEMA_WARN" ] }
+      }
+    ]
   },
   {
     "type": "effect_on_condition",
