@@ -1,0 +1,12 @@
+[
+  {
+    "id": "BANDAGED",
+    "type": "json_flag",
+    "info": "This wound has been <good>bandaged</good>."
+  },
+  {
+    "id": "CLEANED",
+    "type": "json_flag",
+    "info": "This wound has been <good>washed</good>."
+  }
+]

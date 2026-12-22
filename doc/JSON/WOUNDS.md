@@ -164,6 +164,7 @@ progress_timer uses next flags:
 
 | flag| description |
 |---|---|
+| `DELETE_WOUND` | Used if timer, after it's expiration, should remove the wound (like when healing). Same as `MAIN_TIMER`, if a wound has only one `progress_timer` and it has `NATURAL_HEALING`, it will get `DELETE_WOUND` autoassigned |
 | `INFECTIOUS` | This wound can potentially get worse and get infected |
 | `MAIN_TIMER` | Used by the game to declare this specific timer as a main one, so the game knows how to scale the pain and HP penalty as healing goes. If a wound has only one `progress_timer` and it has `NATURAL_HEALING`, it will get `MAIN_TIMER` autoassigned |
 | `NATURAL_HEALING` | This wound is organic, and its healing, if present, is affected by character lifestyle and REGEN_WOUND enchantment |
