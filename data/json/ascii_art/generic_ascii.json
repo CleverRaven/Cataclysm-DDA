@@ -2169,6 +2169,37 @@
   },
   {
     "type": "ascii_art",
+    "id": "adhesive_bandages",
+    "picture": [
+      "                                         ",
+      "    <color_brown>■■■■■■■</color>                              ",
+      "  <color_brown>■▀</color>       <color_brown>▀■</color>                            ",
+      " <color_brown>█</color>     <color_white>▀</color>     <color_brown>█</color>                           ",
+      "<color_brown>█</color>   <color_white>▀</color>     <color_white>▀</color>   <color_brown>█</color>                          ",
+      "<color_brown>█</color> <color_white>▄</color>    <color_white>■</color>    <color_white>▄</color> <color_brown>█</color>                          ",
+      "<color_brown>█</color>    <color_white>■</color>   <color_white>■</color>    <color_brown>█</color>                          ",
+      "<color_brown>█</color> <color_white>▄</color>    <color_white>▄</color>    <color_white>▄</color> <color_brown>█</color>                          ",
+      "<color_brown>█</color>             <color_brown>█</color>                          ",
+      "<color_brown>█</color> <color_brown>█▀▀▀▀▀▀▀▀▀█</color> <color_brown>█</color>                          ",
+      "<color_brown>█</color> <color_brown>█■</color><color_light_gray>░</color> <color_brown>■</color><color_light_gray>░</color> <color_brown>■</color><color_light_gray>░</color> <color_brown>█</color> <color_brown>█</color>                          ",
+      "<color_brown>█</color> <color_brown>█</color>         <color_brown>█</color> <color_brown>█</color>                          ",
+      "<color_brown>█</color> <color_brown>█■</color><color_light_gray>░</color> <color_brown>■</color><color_light_gray>░</color> <color_brown>■</color><color_light_gray>░</color> <color_brown>█</color> <color_brown>█</color>                          ",
+      "<color_brown>█</color> <color_brown>█</color>         <color_brown>█</color> <color_brown>█</color>                          ",
+      "<color_brown>█</color> <color_brown>█■</color><color_light_gray>░</color> <color_brown>■</color><color_light_gray>░</color> <color_brown>■</color><color_light_gray>░</color> <color_brown>█</color> <color_brown>█</color>                          ",
+      "<color_brown>█</color> <color_brown>█</color>         <color_brown>█</color> <color_brown>█</color>                          ",
+      "<color_brown>█</color> <color_brown>█■</color><color_light_gray>░</color> <color_brown>■</color><color_light_gray>░</color> <color_brown>■</color><color_light_gray>░</color> <color_brown>█</color> <color_brown>█</color>                          ",
+      "<color_brown>█</color> <color_brown>▀▀▀▀▀▀▀▀▀▀▀</color> <color_brown>█</color>                          ",
+      "<color_brown>█</color> <color_white>■</color>    <color_white>■</color>    <color_white>■</color> <color_brown>█</color>                          ",
+      "<color_brown>█</color>             <color_brown>█</color>                          ",
+      "<color_brown>█</color> <color_white>■</color>  <color_white>■</color>   <color_white>■</color>    <color_brown>█</color>                          ",
+      "<color_brown>█</color>      <color_white>■</color>    <color_white>▀</color> <color_brown>█</color>                          ",
+      " <color_brown>█</color>  <color_white>■</color>     <color_white>■</color>  <color_brown>█</color>                           ",
+      "  <color_brown>▀■</color>   <color_white>■</color>   <color_brown>■▀</color>                            ",
+      "    <color_brown>▀▀▀▀▀▀▀</color>                              "
+    ]
+  },
+  {
+    "type": "ascii_art",
     "id": "sponge",
     "picture": [
       "                    <color_yellow>█</color><color_magenta>┌</color>                   ",
