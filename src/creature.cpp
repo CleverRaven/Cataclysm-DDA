@@ -1428,7 +1428,7 @@ struct projectile_attack_results {
     std::string message;
     game_message_type gmtSCTcolor = m_neutral;
     double damage_mult = 1.0;
-    bodypart_id bp_hit;
+    bodypart_id bp_hit = bodypart_id::NULL_ID();
     std::string wp_hit;
     bool is_crit = false;
     bool is_headshot = false;

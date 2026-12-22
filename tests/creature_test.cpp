@@ -43,9 +43,19 @@ static void calculate_bodypart_distribution( const bool can_attack_high,
         const int hit_roll, const std::array<float, 12> &expected )
 {
     INFO( "hit roll = " << hit_roll );
-    std::map<bodypart_id, int> selected_part_histogram = {
-        { body_part_torso, 0 }, { body_part_head, 0 }, { body_part_eyes, 0 }, { body_part_mouth, 0 }, { body_part_arm_l, 0 }, { body_part_arm_r, 0 },
-        { body_part_hand_l, 0 }, { body_part_hand_r, 0 }, { body_part_leg_l, 0 }, { body_part_leg_r, 0 }, { body_part_foot_l, 0 }, { body_part_foot_r, 0 }
+    std::unordered_map<bodypart_id, int> selected_part_histogram = {
+        { body_part_torso, 0 },
+        { body_part_head, 0 },
+        { body_part_eyes, 0 },
+        { body_part_mouth, 0 },
+        { body_part_arm_l, 0 },
+        { body_part_arm_r, 0 },
+        { body_part_hand_l, 0 },
+        { body_part_hand_r, 0 },
+        { body_part_leg_l, 0 },
+        { body_part_leg_r, 0 },
+        { body_part_foot_l, 0 },
+        { body_part_foot_r, 0 }
     };
 
     npc &defender = spawn_npc( point_bub_ms::zero, "thug" );
@@ -66,7 +76,7 @@ static void calculate_bodypart_distribution( const bool can_attack_high,
     }
 
     int j = 0;
-    for( std::pair<const bodypart_id, int> weight : selected_part_histogram ) {
+    for( const std::pair<const bodypart_id, int> &weight : selected_part_histogram ) {
         INFO( body_part_name( weight.first ) );
         const double expected_proportion = expected[j] / total_weight;
         CHECK_THAT( weight.second, IsBinomialObservation( num_tests, expected_proportion ) );
