@@ -17,7 +17,6 @@
 #include "cata_scope_helpers.h"
 #include "character.h"
 #include "city.h"
-#include "common_types.h"
 #include "coordinates.h"
 #include "cuboid_rectangle.h"
 #include "debug.h"
@@ -160,8 +159,10 @@ dimension_world make_test_dimension( const std::vector<overmap_landmark_id> &lan
 overmap_special copy_special_with_max_occurrences( const overmap_special_id &id, int max_occ )
 {
     overmap_special copy = *id;
-    const_cast<int &>( copy.get_constraints().occurrences.min ) = 0;
-    const_cast<int &>( copy.get_constraints().occurrences.max ) = max_occ;
+    const JsonValue jv = json_loader::from_string(
+                             R"({ "type": "overmap_special", "occurrences": [ 0, )" +
+                             std::to_string( max_occ ) + " ] }" );
+    copy.load( jv.get_object(), "overmap_landmark_test" );
     return copy;
 }
 
