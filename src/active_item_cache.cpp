@@ -36,27 +36,40 @@ float item_reference::insulation() const
     } );
 }
 
-bool active_item_cache::add( item &it, point_sm_ms location,
-                             std::vector<item *> const &parent_chain,
-                             std::vector<item_pocket const *> const &pocket_chain )
+bool active_item_cache::add( item &it, point_sm_ms location )
 {
-    return active_item_cache::add( it, rebase_rel( location ), parent_chain, pocket_chain );
+    return add( it, rebase_rel( location ) );
 }
 
-bool active_item_cache::add( item &it, point_rel_ms location,
-                             std::vector<item *> const &parent_chain,
-                             std::vector<item_pocket const *> const &pocket_chain )
+bool active_item_cache::add( item &it, point_rel_ms location )
 {
-    std::vector<item *> parents = parent_chain;
-    parents.emplace_back( &it );
-    std::vector<item_pocket const *> pockets = pocket_chain;
+    std::vector<item *> parent_chain;
+    std::vector<item_pocket const *> pocket_chain;
+    return add_recursive( it, location, parent_chain, pocket_chain );
+}
+
+bool active_item_cache::add_recursive( item &it, point_rel_ms location,
+                                       std::vector<item *> &parent_chain,
+                                       std::vector<item_pocket const *> &pocket_chain )
+{
     bool ret = false;
+    bool pushed_parent = false;
     for( item_pocket *pk : it.get_standard_pockets() ) {
-        pockets.emplace_back( pk );
-        for( item *pkit : pk->all_items_top() ) {
-            ret |= add( *pkit, location, parents, pockets );
+        if( pk->empty() ) {
+            continue;
         }
-        pockets.pop_back();
+        if( !pushed_parent ) {
+            parent_chain.emplace_back( &it );
+            pushed_parent = true;
+        }
+        pocket_chain.emplace_back( pk );
+        for( item *pkit : pk->all_items_top() ) {
+            ret |= add_recursive( *pkit, location, parent_chain, pocket_chain );
+        }
+        pocket_chain.pop_back();
+    }
+    if( pushed_parent ) {
+        parent_chain.pop_back();
     }
     int speed = it.processing_speed();
     if( speed == item::NO_PROCESSING ) {
