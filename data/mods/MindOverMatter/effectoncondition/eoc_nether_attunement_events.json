@@ -396,6 +396,7 @@
         [ "EOC_NETHER_EFFECT_CHECK_TELEPORTATION_INCORPOREALITY", 4 ],
         [ "EOC_DRAIN_EFFECT_CHECK_TELEPORT_LOCK", 5 ],
         [ "EOC_NETHER_EFFECT_CHECK_BIOKIN_METABOLIC_INVERSION", 5 ],
+        [ "EOC_NETHER_EFFECT_CHECK_VITAKIN_ACCELERATED_ROT", 5 ],
         [ "EOC_NETHER_EFFECT_CHECK_ELECTROKINETIC_POWER_DRAIN", 5 ],
         [ "EOC_DRAIN_EFFECT_CHECK_WEAKNESS", 5 ],
         [ "EOC_NETHER_EFFECT_CHECK_PYROKINETIC_FOG", 4 ],
@@ -404,6 +405,7 @@
         [ "EOC_NETHER_EFFECT_CHECK_ATTENUATION", 8 ],
         [ "EOC_NETHER_EFFECT_CHECK_BREATHING", 5 ],
         [ "EOC_NETHER_EFFECT_CHECK_FORCE_WAVE", 5 ],
+        [ "EOC_NETHER_EFFECT_CHECK_ELECTROKINETIC_EMP_WAVE", 4 ],
         [ "EOC_NETHER_EFFECT_CHECK_TELEPORT_MISJUMP", 4 ],
         [ "EOC_NETHER_EFFECT_CHECK_TELEPORT_ABYSS", 3 ],
         [ "EOC_NETHER_EFFECT_CHECK_PHOTOKIN_EMP", 3 ],
@@ -639,7 +641,7 @@
     "//": "Base is 3% chance from 55 attunement to 95 attunement, then scaling up 0.15% per attunement up to 12% chance at 155 attunement, then scaling up 0.25% chance per attunement up to 35.75% chance at max, plus 1/10th the Difficulty squared.",
     "condition": {
       "and": [
-        { "compare_string": [ "CLAIRSENTIENT", { "context_val": "school" } ] },
+        { "test_eoc": "EOC_CONDITION_CLAIRSENTIENT_NETHER_ATTUNEMENT_BACKLASH" },
         { "math": [ "u_vitamin('vitamin_psionic_drain') >= 55" ] }
       ]
     },
@@ -856,7 +858,7 @@
     "//": "Base is 2.5% chance from 75 attunement to 120 attunement, then scaling up 0.15% per attunement up to 11.5% chance at 180 attunement, then scaling up 0.3% chance per attunement up to 32.5% chance at max, plus 1/10th the Difficulty squared.",
     "condition": {
       "and": [
-        { "compare_string": [ "PYROKINETIC", { "context_val": "school" } ] },
+        { "test_eoc": "EOC_CONDITION_PYROKINETIC_NETHER_ATTUNEMENT_BACKLASH" },
         { "math": [ "u_vitamin('vitamin_psionic_drain') >= 75" ] }
       ]
     },
@@ -961,7 +963,7 @@
     "//": "Base is 1% chance from 85 attunement to 120 attunement, then scaling up 0.1% per attunement up to 8% chance at 190 attunement, then scaling up 0.35% chance per attunement up to 29% chance at max, plus 1/10th the Difficulty squared.",
     "condition": {
       "and": [
-        { "compare_string": [ "BIOKINETIC", { "context_val": "school" } ] },
+        { "test_eoc": "EOC_CONDITION_BIOKINETIC_NETHER_ATTUNEMENT_BACKLASH" },
         { "math": [ "u_vitamin('vitamin_psionic_drain') >= 85" ] }
       ]
     },
@@ -992,11 +994,62 @@
   },
   {
     "type": "effect_on_condition",
+    "id": "EOC_NETHER_EFFECT_CHECK_VITAKIN_ACCELERATED_ROT",
+    "//": "Base is 2% chance from 85 attunement to 150 attunement, then scaling up 0.2% per attunement up to 16% chance at 220 attunement, then scaling up 0.5% chance per attunement up to 31% chance at max, plus 1/10th the Difficulty squared.",
+    "condition": {
+      "and": [
+        { "test_eoc": "EOC_CONDITION_VITAKINETIC_NETHER_ATTUNEMENT_BACKLASH" },
+        { "math": [ "u_vitamin('vitamin_psionic_drain') >= 85" ] }
+      ]
+    },
+    "effect": [
+      {
+        "if": {
+          "x_in_y_chance": {
+            "x": {
+              "math": [
+                "( clamp( ( ( u_vitamin('vitamin_psionic_drain') - 150) * 2), 0, 140) + clamp( ( (u_vitamin('vitamin_psionic_drain') - 220) * 5 ), 0, 300) + (nether_attune_difficulty_scaler(u_latest_channeled_power_difficulty)) + 20) + nether_attune_torrential_channeling_influence()"
+              ]
+            },
+            "y": 1000
+          }
+        },
+        "then": [
+          { "u_message": "A foul smell briefly fills the air.", "type": "bad" },
+          {
+            "u_run_inv_eocs": "all",
+            "search_data": [ { "category": "food" } ],
+            "true_eocs": [
+              {
+                "id": "EOC_NETHER_EFFECT_VITAKIN_ACCELERATED_ROT_FOOD_INV",
+                "effect": [ { "math": [ "n_rot_timer() += 1000" ] }, { "math": [ "n_rot_timer() *= 10" ] } ]
+              }
+            ]
+          },
+          {
+            "u_map_run_item_eocs": "all",
+            "min_radius": 1,
+            "max_radius": { "math": [ "u_vitamin('vitamin_psionic_drain') / 85" ] },
+            "search_data": [ { "category": "food" } ],
+            "true_eocs": [
+              {
+                "id": "EOC_NETHER_EFFECT_VITAKIN_ACCELERATED_ROT_FOOD_MAP",
+                "effect": [ { "math": [ "n_rot_timer() += 1000" ] }, { "math": [ "n_rot_timer() *= 10" ] } ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "false_effect": [ { "run_eocs": "EOC_PSIONICS_NETHER_ATTUNEMENT_CONSEQUENCES" } ]
+  },
+  {
+    "type": "effect_on_condition",
     "id": "EOC_NETHER_EFFECT_CHECK_ELECTROKINETIC_POWER_DRAIN",
     "//": "Base is 1% chance from 85 attunement to 120 attunement, then scaling up 0.1% per attunement up to 8% chance at 190 attunement, then scaling up 0.35% chance per attunement up to 29% chance at max, plus 1/10th the Difficulty squared.",
     "condition": {
       "and": [
-        { "compare_string": [ "ELECTROKINETIC", { "context_val": "school" } ] },
+        { "test_eoc": "EOC_CONDITION_ELECTROKINETIC_NETHER_ATTUNEMENT_BACKLASH" },
         { "math": [ "u_vitamin('vitamin_psionic_drain') >= 85" ] }
       ]
     },
@@ -1062,7 +1115,7 @@
     "//": "Base is 1% chance from 85 attunement to 120 attunement, then scaling up 0.1% per attunement up to 8% chance at 190 attunement, then scaling up 0.35% chance per attunement up to 29% chance at max, plus 1/10th the Difficulty squared.",
     "condition": {
       "and": [
-        { "compare_string": [ "PYROKINETIC", { "context_val": "school" } ] },
+        { "test_eoc": "EOC_CONDITION_PYROKINETIC_NETHER_ATTUNEMENT_BACKLASH" },
         { "math": [ "u_vitamin('vitamin_psionic_drain') >= 85" ] }
       ]
     },
@@ -1251,7 +1304,7 @@
     "//": "Base is 3% chance from 125 attunement to 160 attunement, then scaling up 0.15% per attunement up to 9.75% chance at 205 attunement, then scaling up 0.45% chance per attunement up to 30% chance at max, plus 1/10th the Difficulty squared.",
     "condition": {
       "and": [
-        { "compare_string": [ "TELEKINETIC", { "context_val": "school" } ] },
+        { "test_eoc": "EOC_CONDITION_TELEKINETIC_NETHER_ATTUNEMENT_BACKLASH" },
         { "math": [ "u_vitamin('vitamin_psionic_drain') >= 125" ] }
       ]
     },
@@ -1270,6 +1323,36 @@
         "then": [
           { "u_message": "A soundless explosion hurls you off your feet.", "type": "bad" },
           { "u_cast_spell": { "id": "nether_attunement_everyone_downed", "hit_self": true } }
+        ]
+      }
+    ],
+    "false_effect": [ { "run_eocs": "EOC_PSIONICS_NETHER_ATTUNEMENT_CONSEQUENCES" } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NETHER_EFFECT_CHECK_ELECTROKINETIC_EMP_WAVE",
+    "//": "Base is 3% chance from 125 attunement to 160 attunement, then scaling up 0.15% per attunement up to 9.75% chance at 205 attunement, then scaling up 0.45% chance per attunement up to 30% chance at max, plus 1/10th the Difficulty squared.",
+    "condition": {
+      "and": [
+        { "test_eoc": "EOC_CONDITION_ELECTROKINETIC_NETHER_ATTUNEMENT_BACKLASH" },
+        { "math": [ "u_vitamin('vitamin_psionic_drain') >= 125" ] }
+      ]
+    },
+    "effect": [
+      {
+        "if": {
+          "x_in_y_chance": {
+            "x": {
+              "math": [
+                "( clamp( ( (u_vitamin('vitamin_psionic_drain') * 1.5) - 160), 0, 67.5) + clamp( ( (u_vitamin('vitamin_psionic_drain') - 205) * 4.5 ), 0, 300) + (nether_attune_difficulty_scaler(u_latest_channeled_power_difficulty)) + 30) + nether_attune_torrential_channeling_influence()"
+              ]
+            },
+            "y": 1000
+          }
+        },
+        "then": [
+          { "u_message": "Lightning briefly crackles on the ground around you!", "type": "bad" },
+          { "u_cast_spell": { "id": "nether_attunement_electrokinetic_faults_and_cyborgs", "hit_self": true } }
         ]
       }
     ],
@@ -1454,7 +1537,7 @@
     "//": "Base is 2% chance from 160 attunement to 195 attunement, then scaling up 0.25% per attunement up to 10.75% chance at 230 attunement, then scaling up 0.4% chance per attunement up to 18.75% chance at max, plus 1/10th the Difficulty squared.",
     "condition": {
       "and": [
-        { "compare_string": [ "PHOTOKINETIC", { "context_val": "school" } ] },
+        { "test_eoc": "EOC_CONDITION_PHOTOKINETIC_NETHER_ATTUNEMENT_BACKLASH" },
         { "math": [ "u_vitamin('vitamin_psionic_drain') >= 160" ] }
       ]
     },

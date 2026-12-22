@@ -506,7 +506,7 @@ double item::effective_dps( const Character &guy, Creature &mon ) const
     // that damage
     const auto calc_effective_damage = [ &, moves_per_attack ]( const double num_strikes,
     const bool crit, const Character & guy, Creature & mon ) {
-        bodypart_id bp = bodypart_id( "torso" );
+        bodypart_id bp = body_part_torso;
         damage_instance base_damage;
         guy.roll_all_damage( crit, base_damage, true, *this, attack_vector_id::NULL_ID(),
                              sub_bodypart_str_id::NULL_ID(), &mon, bp );

@@ -2732,7 +2732,7 @@
       "items": {
         "R": [
           { "item": "SUS_domestic_bookshelf", "chance": 100, "repeat": [ 1, 2 ] },
-          { "item": "doctors_books", "chance": 80, "repeat": [ 2, 6 ] }
+          { "item": "health_books", "chance": 80, "repeat": [ 2, 6 ] }
         ]
       },
       "flags": [ "ALLOW_TERRAIN_UNDER_OTHER_DATA" ]

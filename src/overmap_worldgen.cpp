@@ -37,8 +37,8 @@ void overmapbuffer::init_region_layout()
     std::shared_ptr<dimension_region_layout_generator> layout_generator =
         region_layout->get_generator();
     if( !layout_generator ) {
-        debugmsg( string_format( "no region layout generator defined/loaded for dimension %s",
-                                 current_dimension.str() ) );
+        debugmsg( "no region layout generator defined/loaded for dimension %s",
+                  current_dimension.str() );
     } else {
         region_layout->get_generator()->init();
     }
@@ -248,8 +248,8 @@ const std::vector<dimension_world> &dimension_world::get_all()
 void dimension_world::finalize()
 {
     if( !region_layout.is_valid() ) {
-        debugmsg( string_format( "invalid region layout %s loaded for dimension %s; switching to default",
-                                 region_layout.str(), id.str() ) );
+        debugmsg( "invalid region layout %s loaded for dimension %s; switching to default",
+                  region_layout.str(), id.str() );
         region_layout = dimension_region_layout_default;
     }
 }

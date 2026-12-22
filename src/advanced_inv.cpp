@@ -1496,7 +1496,7 @@ void advanced_inventory::start_activity(
                 // Copy the pointers so they won't break if the list gets reordered as buckets are partly emptied.
                 std::vector<item_location> target_buckets = sitem->items;
                 if( target_buckets.front()->contains_no_solids() ) {
-                    target_buckets.front()->handle_liquid_or_spill( player_character, &*target_buckets.front() );
+                    target_buckets.front()->handle_liquid_or_spill( player_character, target_buckets.front() );
                     if( !target_buckets.front()->empty_container() ) {
                         return;
                     }
@@ -1565,7 +1565,7 @@ void advanced_inventory::start_activity(
                 // Copy the pointers so they won't break if the list gets reordered as buckets are partly emptied.
                 std::vector<item_location> target_buckets = sitem->items;
                 if( target_buckets.front()->contains_no_solids() ) {
-                    target_buckets.front()->handle_liquid_or_spill( player_character, &*target_buckets.front() );
+                    target_buckets.front()->handle_liquid_or_spill( player_character, target_buckets.front() );
                     if( !target_buckets.front()->empty_container() ) {
                         return;
                     }

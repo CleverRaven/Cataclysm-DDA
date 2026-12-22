@@ -1,6 +1,7 @@
 #include "bodypart.h"
 
 #include <algorithm>
+#include <cmath>
 #include <memory>
 #include <set>
 #include <unordered_map>
@@ -24,6 +25,7 @@
 #include "rng.h"
 #include "string_formatter.h"
 #include "subbodypart.h"
+#include "translations.h"
 #include "type_id.h"
 #include "wound.h"
 
@@ -323,7 +325,7 @@ void body_part_type::load( const JsonObject &jo, std::string_view )
 {
     mandatory( jo, was_loaded, "id", id );
 
-    mandatory( jo, was_loaded, "name", name );
+    optional( jo, was_loaded, "name", name );
     // This is NOT the plural of `name`; it's a name referring to the pair of
     // bodyparts which this bodypart belongs to, and thus should not be implemented
     // using "n_gettext" or "translation::make_plural". Otherwise, in languages
@@ -359,6 +361,7 @@ void body_part_type::load( const JsonObject &jo, std::string_view )
 
     optional( jo, was_loaded, "is_limb", is_limb, false );
     optional( jo, was_loaded, "is_vital", is_vital, false );
+    optional( jo, was_loaded, "multiples_of", multiples_of, 1 );
 
     mandatory( jo, was_loaded, "limb_types", limbtypes, limb_type_reader{ _primary_limb_type, 1.0f } );
 
@@ -549,6 +552,14 @@ void body_part_type::check_consistency()
 
 void body_part_type::check() const
 {
+    if( multiples_of > 1 && name_multiple.empty() ) {
+        debugmsg( "Body part %s misses mandatory field 'name_multiple'", id.c_str() );
+    }
+
+    if( multiples_of == 1 && name.empty() ) {
+        debugmsg( "Body part %s misses mandatory field 'name'", id.c_str() );
+    }
+
     const body_part_type &under_token = convert_bp( token ).obj();
     if( this != &under_token && token != body_part::num_bp ) {
         debugmsg( "Body part %s has duplicate token %d, mapped to %s", id.c_str(), token,
@@ -873,23 +884,38 @@ bool encumbrance_data::add_sub_location(
 
 std::string body_part_name( const bodypart_id &bp, int number )
 {
+    const int final_amount = bp->multiples_of * number;
+
     // See comments in `body_part_type::load` about why these two strings are
     // not a single translation object with plural enabled.
-    return number > 1 ? bp->name_multiple.translated() : bp->name.translated();
+    return final_amount > 1 ? bp->name_multiple.translated() : bp->name.translated();
 }
 
 std::string body_part_name_accusative( const bodypart_id &bp, int number )
 {
+    const int final_amount = bp->multiples_of * number;
+
     // See comments in `body_part_type::load` about why these two strings are
     // not a single translation object with plural enabled.
-    return number > 1 ? bp->accusative_multiple.translated() : bp->accusative.translated();
+    return final_amount > 1 ? bp->accusative_multiple.translated() : bp->accusative.translated();
 }
 
 std::string body_part_name_as_heading( const bodypart_id &bp, int number )
 {
+    const int final_amount = bp->multiples_of * number;
+
     // See comments in `body_part_type::load` about why these two strings are
     // not a single translation object with plural enabled.
-    return number > 1 ? bp->name_as_heading_multiple.translated() : bp->name_as_heading.translated();
+    return final_amount > 1 ? bp->name_as_heading_multiple.translated() :
+           bp->name_as_heading.translated();
+}
+
+std::string n_gettext_bp( const bodypart_id &bp, const char *msg, const char *msg_plural,
+                          std::size_t amt )
+{
+    const int final_amount = bp->multiples_of * amt;
+
+    return n_gettext( msg, msg_plural, final_amount );
 }
 
 std::string body_part_hp_bar_ui_text( const bodypart_id &bp )
@@ -1128,6 +1154,14 @@ void bodypart::add_or_worsen_wound( const wound_type_id wd, const Character *who
     wound wo = wound( wd, who, id, ddi );
     add_or_worsen_wound( wo, who, ddi );
 }
+int bodypart::get_wound_hp_damage() const
+{
+    float total = 0.f;
+    for( const wound &wd : wounds ) {
+        total += wd.get_hp_damage();
+    }
+    return static_cast<int>( std::lround( total ) );
+}
 
 void bodypart::add_or_worsen_wound( const wound &wd, const Character *who,
                                     dealt_damage_instance &ddi )
@@ -1279,6 +1313,9 @@ float bodypart::advance_wounds( const Character &who, const float dt_seconds,
         return 0.f;
     }
 
+    const bool restore_hp = !is_passive && dt_seconds > 0.f;
+    const int dmg_before = restore_hp ? get_wound_hp_damage() : 0;
+
     const size_t first = wound_idx.value_or( 0 );
     const size_t last = wound_idx.has_value() ? *wound_idx + 1 : wounds.size();
 
@@ -1287,11 +1324,12 @@ float bodypart::advance_wounds( const Character &who, const float dt_seconds,
 
     for( size_t i = last; i > first; ) {
         --i;
-        const wound_advance_result res = wounds[i].advance_timers( &who, dt_seconds, filter, is_passive );
+        wound &current_wd = wounds[i];
+        const wound_advance_result res = current_wd.advance_timers( &who, dt_seconds, filter, is_passive );
         total_used += res.seconds_used;
 
         if( res.update.progress_to_wound.has_value() ) {
-            to_add.emplace_back( *res.update.progress_to_wound, &who, id, wounds[i].get_hp_damage() );
+            to_add.emplace_back( current_wd.handle_wound_transform( *res.update.progress_to_wound, who, id ) );
         }
         if( !res.update.message.empty() ) {
             who.add_msg_if_player( string_format( res.update.message, body_part_name( id ) ) );
@@ -1303,6 +1341,15 @@ float bodypart::advance_wounds( const Character &who, const float dt_seconds,
 
     for( const wound &new_wound : to_add ) {
         add_wound( new_wound );
+    }
+
+    if( restore_hp && total_used > 0.f && get_hp_cur() > 0 ) {
+        const int dmg_after = get_wound_hp_damage();
+        const int unlocked = dmg_before - dmg_after;
+        const int cap = get_hp_max() - dmg_after;
+        if( unlocked > 0 && get_hp_cur() < cap ) {
+            set_hp_cur( std::min( cap, get_hp_cur() + unlocked ) );
+        }
     }
     return total_used;
 }

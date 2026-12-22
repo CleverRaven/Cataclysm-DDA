@@ -465,7 +465,7 @@ void Character::queue_effect( const std::string &name, const time_duration &dela
                               const time_duration &effect_duration )
 {
 #pragma GCC diagnostic push
-#ifndef __clang__
+#if defined(__GNUC__) && !defined(__clang__) && __GNUC__ < 15
 # pragma GCC diagnostic ignored "-Wmaybe-uninitialized"
 #endif
     global_variables::impl_t ctx = {
@@ -1704,41 +1704,7 @@ void Character::forced_dismount()
         }
         const int dodge = get_dodge();
         const int damage = std::max( 0, rng( 1, 20 ) - rng( dodge, dodge * 2 ) );
-        bodypart_id hit = bodypart_str_id::NULL_ID();
-        switch( rng( 1, 10 ) ) {
-            case  1:
-                if( one_in( 2 ) ) {
-                    hit = body_part_foot_l;
-                } else {
-                    hit = body_part_foot_r;
-                }
-                break;
-            case  2:
-            case  3:
-            case  4:
-                if( one_in( 2 ) ) {
-                    hit = body_part_leg_l;
-                } else {
-                    hit = body_part_leg_r;
-                }
-                break;
-            case  5:
-            case  6:
-            case  7:
-                if( one_in( 2 ) ) {
-                    hit = body_part_arm_l;
-                } else {
-                    hit = body_part_arm_r;
-                }
-                break;
-            case  8:
-            case  9:
-                hit = body_part_torso;
-                break;
-            case 10:
-                hit = body_part_head;
-                break;
-        }
+        const bodypart_id hit = get_random_body_part();
         if( damage > 0 ) {
             add_msg_if_player( m_bad, _( "You hurt yourself!" ) );
             // FIXME: Hardcoded damage type
@@ -3229,11 +3195,14 @@ void Character::mut_cbm_encumb( std::map<bodypart_id, encumbrance_data> &vals ) 
         }
     }
 
+    // todo: replace with json if/when bionic `encumbrance` can select body part types instead of specific body parts
     if( has_active_bionic( bio_shock_absorber ) ) {
         for( std::pair<const bodypart_id, encumbrance_data> &val : vals ) {
-            val.second.encumbrance += 3; // Slight encumbrance to all parts except eyes
+            // Slight encumbrance to all parts except eyes
+            if( !val.first->has_type( bp_type::sensor ) ) {
+                val.second.encumbrance += 3;
+            }
         }
-        vals[body_part_eyes].encumbrance -= 3;
     }
 
     apply_mut_encumbrance( vals );
@@ -5549,15 +5518,15 @@ std::map<bodypart_id, int> Character::bonus_item_warmth() const
     for( const bodypart_id &bp : get_all_body_parts() ) {
         ret.emplace( bp, 0 );
 
-        if( ( bp == body_part_hand_l || bp == body_part_hand_r ) && can_use_pockets() ) {
+        if( bp ->has_type( bp_type::hand ) && can_use_pockets() ) {
             ret[bp] += pocket_warmth;
         }
 
-        if( bp == body_part_head && can_use_hood() ) {
+        if( bp->has_type( bp_type::head ) && can_use_hood() ) {
             ret[bp] += hood_warmth;
         }
 
-        if( bp == body_part_mouth && can_use_collar() ) {
+        if( bp->has_type( bp_type::mouth ) && can_use_collar() ) {
             ret[bp] += collar_warmth;
         }
     }
@@ -5820,7 +5789,7 @@ std::list<item> Character::use_charges( const itype_id &what, int qty, const int
 
     } else if( what == itype_UPS ) {
         // Fairly sure that nothing comes here. But handle it anyways.
-        debugmsg( _( "This UPS use needs updating.  Create issue on github." ) );
+        debugmsg( "This UPS use needs updating.  Create issue on github." );
         consume_ups( units::from_kilojoule( static_cast<std::int64_t>( qty ) ), radius );
         return res;
     }
@@ -8088,17 +8057,17 @@ void Character::knock_back_to( const tripoint_bub_ms &to )
     creature_tracker &creatures = get_creature_tracker();
     // First, see if we hit a monster
     if( monster *const critter = creatures.creature_at<monster>( to ) ) {
-        deal_damage( critter, bodypart_id( "torso" ), damage_instance( damage_bash,
+        deal_damage( critter, body_part_torso, damage_instance( damage_bash,
                      static_cast<float>( critter->type->size ) ) );
         add_effect( effect_stunned, 1_turns );
         /** @EFFECT_STR_MAX allows knocked back player to knock back, damage, stun some monsters */
         int strength_base = get_str_base();
         if( ( strength_base - 6 ) / 4 > critter->type->size ) {
             critter->knock_back_from( pos_bub() ); // Chain reaction!
-            critter->apply_damage( this, bodypart_id( "torso" ), ( strength_base - 6 ) / 4 );
+            critter->apply_damage( this, body_part_torso, ( strength_base - 6 ) / 4 );
             critter->add_effect( effect_stunned, 1_turns );
         } else if( ( strength_base - 6 ) / 4 == critter->type->size ) {
-            critter->apply_damage( this, bodypart_id( "torso" ), ( strength_base - 6 ) / 4 );
+            critter->apply_damage( this, body_part_torso, ( strength_base - 6 ) / 4 );
             critter->add_effect( effect_stunned, 1_turns );
         }
         critter->check_dead_state( &here );
@@ -8109,10 +8078,10 @@ void Character::knock_back_to( const tripoint_bub_ms &to )
     }
 
     if( npc *const np = creatures.creature_at<npc>( to ) ) {
-        deal_damage( np, bodypart_id( "torso" ),
+        deal_damage( np, body_part_torso,
                      damage_instance( damage_bash, static_cast<float>( np->get_size() ) ) );
         add_effect( effect_stunned, 1_turns );
-        np->deal_damage( this, bodypart_id( "torso" ), damage_instance( damage_bash, 3 ) );
+        np->deal_damage( this, body_part_torso, damage_instance( damage_bash, 3 ) );
         add_msg_player_or_npc( _( "You bounce off %s!" ), _( "<npcname> bounces off %s!" ),
                                np->get_name() );
         np->check_dead_state( &here );
@@ -8130,7 +8099,7 @@ void Character::knock_back_to( const tripoint_bub_ms &to )
 
         // It's some kind of wall.
         // TODO: who knocked us back? Maybe that creature should be the source of the damage?
-        apply_damage( nullptr, bodypart_id( "torso" ), 3 );
+        apply_damage( nullptr, body_part_torso, 3 );
         add_effect( effect_stunned, 2_turns );
         add_msg_player_or_npc( _( "You bounce off a %s!" ), _( "<npcname> bounces off a %s!" ),
                                here.obstacle_name( to ) );

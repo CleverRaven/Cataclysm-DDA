@@ -62,6 +62,16 @@ This is natural painkiller and so has natural effects (reduces speed slightly)<b
 *Prerequisites*: Physical Enhancement 9 *or* Enhance Mobility 5.<br />
 </details>
 <details>
+<summary><h3>Catapult Strike</h3></summary>
+
+*Difficulty*: 3<br />
+*Duration*: Instant<br />
+*Stamina Cost*: 2500, minus 135 per level to a minimum of 750<br />
+*Channeling Time*: Player speed times 0.75<br />
+*Effects*: Send a single target flying with a powerful blow. The base distance is 1 plus (Catapult Strike level -1, divied by 4) multiplied by the psions's Strength divided by 8, multiplied by the target's weight in kg divided by 81.5 kg (standard weight of a basic zombie).  You must make a normal melee hit roll to hit successfully.<br />
+*Prerequisites*: Physical Enhancement 10 *or* Hammerhand 5<br />
+</details>
+<details>
 <summary><h3>Flexibility</h3></summary>
 
 *Difficulty*: 3<br />

@@ -1233,7 +1233,7 @@ void draw_stat_details( avatar &u )
             u.recalc_hp();
             u.set_stored_kcal( u.get_healthy_kcal() );
             description_str =
-                string_format( _( "Base HP: %d" ), u.get_part_hp_max( bodypart_id( "head" ) ) )
+                string_format( _( "Base HP: %d" ), u.get_part_hp_max( body_part_head ) )
                 + string_format( _( "\nCarry weight: %.1f %s" ), convert_weight( u.weight_capacity() ),
                                  weight_units() )
                 + string_format( _( "\nResistance to knock down effect when hit: %.1f" ), u.stability_roll() )

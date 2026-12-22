@@ -975,7 +975,7 @@ void avatar::vomit()
 
 bool avatar::try_break_relax_gas( const std::string &msg_success, const std::string &msg_failure )
 {
-    const effect &pacify = get_effect( effect_relax_gas, body_part_mouth );
+    const effect &pacify = get_effect( effect_relax_gas, get_only_body_part_of_type( bp_type::mouth ) );
     if( pacify.is_null() ) {
         return true;
     } else if( one_in( pacify.get_intensity() ) ) {
@@ -1049,7 +1049,7 @@ void avatar::reset_stats()
         add_miss_reason( _( "Your insect limbs get in the way." ), 2 );
     }
     if( has_trait( trait_INSECT_ARMS_OK ) ) {
-        if( !wearing_fitting_on( bodypart_id( "torso" ) ) ) {
+        if( !wearing_fitting_on( body_part_torso ) ) {
             mod_dex_bonus( 1 );
         } else {
             add_miss_reason( _( "Your clothing restricts your insect arms." ), 1 );
@@ -1062,7 +1062,7 @@ void avatar::reset_stats()
         add_miss_reason( _( "Your arachnid limbs get in the way." ), 4 );
     }
     if( has_trait( trait_ARACHNID_ARMS_OK ) ) {
-        if( !wearing_fitting_on( bodypart_id( "torso" ) ) ) {
+        if( !wearing_fitting_on( body_part_torso ) ) {
             mod_dex_bonus( 2 );
         } else {
             add_miss_reason( _( "Your clothing constricts your arachnid limbs." ), 2 );
@@ -1146,10 +1146,10 @@ void avatar::reset_stats()
     // Dodge-related effects
     mod_dodge_bonus( mabuff_dodge_bonus() );
     // Whiskers don't work so well if they're covered
-    if( has_trait( trait_WHISKERS ) && !natural_attack_restricted_on( bodypart_id( "mouth" ) ) ) {
+    if( has_trait( trait_WHISKERS ) && !natural_attack_restricted_on( body_part_mouth ) ) {
         mod_dodge_bonus( 1 );
     }
-    if( has_trait( trait_WHISKERS_RAT ) && !natural_attack_restricted_on( bodypart_id( "mouth" ) ) ) {
+    if( has_trait( trait_WHISKERS_RAT ) && !natural_attack_restricted_on( body_part_mouth ) ) {
         mod_dodge_bonus( 2 );
     }
     // depending on mounts size, attacks will hit the mount and use their dodge rating.
@@ -1159,18 +1159,18 @@ void avatar::reset_stats()
     }
     // Spider hair is basically a full-body set of whiskers, once you get the brain for it
     if( has_trait( trait_CHITIN_FUR3 ) ) {
-        static const std::array<bodypart_str_id, 5> parts {
-            body_part_head, body_part_arm_r, body_part_arm_l,
-            body_part_leg_r, body_part_leg_l
-        };
-        for( const bodypart_str_id &bp : parts ) {
-            if( !wearing_something_on( bp ) ) {
-                mod_dodge_bonus( +1 );
+        // todo: figure how it can be moved to enchantment
+        // probably with some eoc math, if wearing_something_on() will be exposed
+        for( const bodypart_id &bp : get_all_body_parts() ) {
+            const bool arm_leg_or_head = bp->has_type( bp_type::arm ) ||
+                                         bp->has_type( bp_type::leg ) ||
+                                         bp->has_type( bp_type::head );
+            if( arm_leg_or_head && !wearing_something_on( bp ) ) {
+                mod_dodge_bonus( 1 );
+            } else if( bp->has_type( bp_type::torso ) &&
+                       !wearing_something_on( bp ) ) {
+                mod_dodge_bonus( 4 );
             }
-        }
-        // Torso handled separately, bigger bonus
-        if( !wearing_something_on( bodypart_id( "torso" ) ) ) {
-            mod_dodge_bonus( 4 );
         }
     }
 

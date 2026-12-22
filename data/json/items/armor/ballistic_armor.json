@@ -1541,6 +1541,16 @@
         "covers": [ "head" ],
         "specifically_covers": [ "head_throat", "head_nape" ],
         "volume_encumber_modifier": 0
+      },
+      {
+        "material": [
+          { "type": "nylon", "covered_by_mat": 100, "thickness": 0 },
+          { "type": "kevlar_layered", "covered_by_mat": 100, "thickness": 0 }
+        ],
+        "encumbrance": 3,
+        "coverage": 0,
+        "covers": [ "torso" ],
+        "volume_encumber_modifier": 0
       }
     ]
   },
