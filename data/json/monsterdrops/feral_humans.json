@@ -881,7 +881,7 @@
     "subtype": "collection",
     "id": "feral_slinger_death_drops",
     "entries": [
-      { "item": "slingbag", "prob": 100, "damage": [ 0, 2 ] },
+      { "item": "slingpack", "prob": 100, "damage": [ 0, 2 ] },
       { "group": "default_zombie_death_drops", "prob": 100, "damage": [ 1, 3 ] }
     ]
   }
