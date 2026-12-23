@@ -581,14 +581,14 @@ class overmap
          * @returns A vector of note coordinates (absolute overmap terrain
          * coordinates), or empty vector if no matching notes are found.
          */
-        std::vector<point_abs_omt> find_notes( int z, std::string_view text );
+        std::vector<point_abs_omt> find_notes( int z, const std::string &text );
         /**
          * Return a vector containing the absolute coordinates of
          * every matching map extra on the current z level of the current overmap.
          * @returns A vector of map extra coordinates (absolute overmap terrain
          * coordinates), or empty vector if no matching map extras are found.
          */
-        std::vector<point_abs_omt> find_extras( int z, std::string_view text );
+        std::vector<point_abs_omt> find_extras( int z, const std::string &text );
 
         /**
          * Returns whether or not the location has been generated (e.g. mapgen has run).

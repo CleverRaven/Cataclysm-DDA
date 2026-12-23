@@ -640,7 +640,7 @@ void overmap::delete_note( const tripoint_om_omt &p )
     add_note( p, std::string{} );
 }
 
-std::vector<point_abs_omt> overmap::find_notes( const int z, const std::string_view text )
+std::vector<point_abs_omt> overmap::find_notes( const int z, const std::string &text )
 {
     std::vector<point_abs_omt> note_locations;
     map_layer &this_layer = layer[z + OVERMAP_DEPTH];
@@ -763,7 +763,7 @@ void overmap::delete_extra( const tripoint_om_omt &p )
     add_extra( p, map_extra_id::NULL_ID() );
 }
 
-std::vector<point_abs_omt> overmap::find_extras( const int z, const std::string_view text )
+std::vector<point_abs_omt> overmap::find_extras( const int z, const std::string &text )
 {
     std::vector<point_abs_omt> extra_locations;
     map_layer &this_layer = layer[z + OVERMAP_DEPTH];
