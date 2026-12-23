@@ -344,7 +344,7 @@
   },
   {
     "id": "bandage_cut_1_fix",
-    "copy-from": "bandage_wound_medium",
+    "copy-from": "bandage_wound_2",
     "type": "wound_fix",
     "name": "Bandage the cut",
     "description": "Clean and bandage your cut.  The bandage will need to be changed in a day or two.",
