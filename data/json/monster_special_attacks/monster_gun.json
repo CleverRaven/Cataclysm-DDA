@@ -188,7 +188,7 @@
     "symbol": "#",
     "color": "red",
     "name": { "str": "chucked rock", "//~": "NO_I18N" },
-    "description": { "str": "A rock tossed by the powerful arm of a feral slinger.", "//~": "NO_I18N" },
+    "description": { "str": "A rock tossed by the powerful and accurate arm of a feral slinger.", "//~": "NO_I18N" },
     "material": [ "stone" ],
     "flags": [
       "PRIMITIVE_RANGED_WEAPON",
@@ -204,7 +204,7 @@
     "skill": "throw",
     "ammo": [ "rock" ],
     "ammo_effects": [ "NO_PENETRATE_OBSTACLES" ],
-    "ranged_damage": { "damage_type": "bash", "amount": 40 },
+    "ranged_damage": { "damage_type": "bash", "amount": 20 },
     "clip_size": 1,
     "weight": "540 g",
     "volume": "210 ml",
@@ -212,7 +212,7 @@
     "to_hit": { "grip": "solid", "length": "hand", "surface": "any", "balance": "neutral" },
     "loudness": 2,
     "range": 10,
-    "dispersion": 0,
+    "dispersion": 50,
     "durability": 8,
     "pocket_data": [
       {
