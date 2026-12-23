@@ -248,8 +248,7 @@
   ],
   "melee_damage": {
     "bash": 2
-  }
-},
+  },
   {
     "id": "bone_dart_launcher",
     "type": "ITEM",
