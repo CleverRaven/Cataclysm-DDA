@@ -693,6 +693,12 @@
   {
     "type": "item_group",
     "subtype": "collection",
+    "id": "feral_slinger_death_drops",
+    "entries": [ { "item": "slingpack", "prob": 100, "damage": [ 2, 4 ] }, { "group": "default_zombie_death_drops" } ]
+  },
+  {
+    "type": "item_group",
+    "subtype": "collection",
     "id": "feral_swimmer_death_drops_kickboard",
     "entries": [ { "item": "stick", "prob": 100, "damage": [ 2, 4 ] }, { "group": "mon_zombie_swimmer_death_drops", "prob": 100 } ]
   },
