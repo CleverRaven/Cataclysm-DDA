@@ -214,12 +214,22 @@ std::string tool_comp::to_string( const int batch, const int ) const
 {
     if( by_charges() ) {
         int charge_total = count * batch;
-        //~ %1$s: tool name, %2$d: charge requirement
-        return string_format( npgettext( "requirement", "%1$s (%2$d charge)", "%1$s (%2$d charges)",
-                                         charge_total ),
-                              item::tname( type, 1, tname::base_item_name ), charge_total );
+        if( type->tool ) {
+            //~ %1$s: tool name, %2$d: charge requirement
+            return string_format( npgettext( "requirement", "%1$s (%2$d charge)", "%1$s (%2$d charges)",
+                                             charge_total ),
+                                  item::tname( type, 1, tname::base_item_name ), charge_total );
+        } else {
+            const int amt = std::abs( count );
+            return string_format( npgettext( "requirement", "%2$s %1$s", "%2$s %1$s", amt ),
+                                  item::tname( type, amt, tname::base_item_name ),
+                                  type->item_measure_prefix( amt ) );
+        }
     } else {
-        return item::tname( type, std::abs( count ), tname::base_item_name );
+        const int amt = std::abs( count );
+        return string_format( npgettext( "requirement", "%2$s %1$s", "%2$s %1$s", amt ),
+                              item::tname( type, amt, tname::base_item_name ),
+                              type->item_measure_prefix( amt ) );
     }
 }
 
