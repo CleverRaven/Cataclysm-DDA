@@ -11,7 +11,7 @@
       {
         "//": "for EoC wound removal",
         "time": [ "2 hours", "4 hours" ],
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "message": "Some worn plating has been completely repaired!"
       }
     ],
@@ -83,7 +83,7 @@
       {
         "//": "for EoC wound removal",
         "time": [ "2 hours", "4 hours" ],
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "message": "Some worn plating has been completely repaired!"
       }
     ],
@@ -152,7 +152,7 @@
       {
         "//": "removes wound",
         "time": [ "50 seconds", "100 seconds" ],
-        "flags": [ "MAIN_TIMER" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "Some zapped wires are now functioning properly."
       }
     ],
@@ -172,7 +172,7 @@
       {
         "//": "removes wound",
         "time": [ "50 seconds", "100 seconds" ],
-        "flags": [ "MAIN_TIMER" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "A zapped circuit has returned to normal function."
       }
     ],
@@ -192,7 +192,7 @@
       {
         "//": "removes wound",
         "time": [ "50 seconds", "100 seconds" ],
-        "flags": [ "MAIN_TIMER" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "A zapped actuator has returned to normal function."
       }
     ],
@@ -212,7 +212,7 @@
       {
         "//": "removes wound",
         "time": [ "50 seconds", "100 seconds" ],
-        "flags": [ "MAIN_TIMER" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "A zapped sensor has returned to normal function."
       }
     ],
@@ -232,7 +232,7 @@
       {
         "//": "removes wound",
         "time": [ "50 seconds", "100 seconds" ],
-        "flags": [ "MAIN_TIMER" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "A zapped hydraulics system has returned to normal function."
       }
     ],
@@ -253,7 +253,7 @@
       {
         "//": "removes wound",
         "time": [ "190 seconds", "470 seconds" ],
-        "flags": [ "MAIN_TIMER" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "Some of your wires are no longer overheating."
       }
     ],
@@ -273,7 +273,7 @@
       {
         "//": "removes wound",
         "time": [ "190 seconds", "470 seconds" ],
-        "flags": [ "MAIN_TIMER" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "One of your circuits is no longer overheating."
       }
     ],
@@ -293,7 +293,7 @@
       {
         "//": "removes wound",
         "time": [ "190 seconds", "470 seconds" ],
-        "flags": [ "MAIN_TIMER" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "One of your actuators is no longer overheating."
       }
     ],
@@ -313,7 +313,7 @@
       {
         "//": "removes wound",
         "time": [ "190 seconds", "470 seconds" ],
-        "flags": [ "MAIN_TIMER" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "One of your sensors is no longer overheating."
       }
     ],
@@ -333,7 +333,7 @@
       {
         "//": "removes wound",
         "time": [ "190 seconds", "470 seconds" ],
-        "flags": [ "MAIN_TIMER" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "One of your hydraulic systems is no longer overheating."
       }
     ],
@@ -354,7 +354,7 @@
       {
         "//": "removes wound",
         "time": [ "190 seconds", "470 seconds" ],
-        "flags": [ "MAIN_TIMER" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "One of your hydraulic systems is no longer frozen up."
       }
     ],
@@ -375,7 +375,7 @@
       {
         "//": "removes wound",
         "time": [ "190 seconds", "470 seconds" ],
-        "flags": [ "MAIN_TIMER" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "One of your actuators is no longer frozen up."
       }
     ],
@@ -395,7 +395,7 @@
       {
         "//": "for EoC wound removal",
         "time": [ "1 hours", "3 hours" ],
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "message": "A damaged circuit has been completely repaired!"
       }
     ],
@@ -414,7 +414,7 @@
       {
         "//": "for EoC wound removal",
         "time": [ "1 hours", "3 hours" ],
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "message": "A damaged circuit has been completely repaired!"
       }
     ],
@@ -433,7 +433,7 @@
       {
         "//": "for EoC wound removal",
         "time": [ "1 hours", "3 hours" ],
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "message": "A damaged actuator has been completely repaired!"
       }
     ],
@@ -461,7 +461,7 @@
       {
         "//": "for EoC wound removal",
         "time": [ "1 hours", "3 hours" ],
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "message": "A damaged actuator has been completely repaired!"
       }
     ],
@@ -489,7 +489,7 @@
       {
         "//": "for EoC wound removal",
         "time": [ "1 hours", "3 hours" ],
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "message": "A damaged sensor has been completely repaired!"
       }
     ],
@@ -508,7 +508,7 @@
       {
         "//": "for EoC wound removal",
         "time": [ "1 hours", "3 hours" ],
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "message": "A damaged sensor has been completely repaired!"
       }
     ],
@@ -527,7 +527,7 @@
       {
         "//": "for EoC wound removal",
         "time": [ "1 hours", "3 hours" ],
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "message": "Some damaged wires have been completely repaired!"
       }
     ],
@@ -559,7 +559,7 @@
       {
         "//": "for EoC wound removal",
         "time": [ "1 hours", "3 hours" ],
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "message": "Some destroyed wires have been completely repaired!"
       }
     ],
@@ -590,7 +590,7 @@
       {
         "//": "for EoC wound removal",
         "time": [ "1 hours", "3 hours" ],
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "message": "A damaged hydraulic system has been completely repaired!"
       }
     ],
@@ -622,7 +622,7 @@
       {
         "//": "for EoC wound removal",
         "time": [ "1 hours", "3 hours" ],
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "message": "A damaged hydraulic system has been completely repaired!"
       }
     ],
