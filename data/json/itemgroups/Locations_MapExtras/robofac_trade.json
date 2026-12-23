@@ -198,5 +198,18 @@
     "container-item": "box_small_wood",
     "subtype": "collection",
     "entries": [ { "item": "template_armor" }, { "item": "template_photonics" } ]
+  },
+  {
+    "type": "item_group",
+    "subtype": "collection",
+    "id": "robofac_useless_to_survivors",
+    "entries": [
+      { "item": "robofac_head_rig_ar" },
+      { "item": "robofac_lens_mask_bal" },
+      { "item": "robofac_lens_mask_filter" },
+      { "item": "robofac_lens_mask_gas" },
+      { "item": "robofac_lens_mask_papr" },
+      { "item": "robofac_lens_helmet" }
+    ]
   }
 ]
