@@ -781,7 +781,7 @@
     "special_attacks": [
       {
         "type": "gun",
-        "cooldown": 10,
+        "cooldown": 30,
         "move_cost": 200,
         "gun_type": "feral_slinger_rock_chucked",
         "ammo_type": "rock",
