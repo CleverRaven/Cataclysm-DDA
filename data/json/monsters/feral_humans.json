@@ -814,5 +814,7 @@
       "DROPS_AMMO",
       "EATS",
       "KEEP_DISTANCE"
+     ]
     }
+  }
 ]
