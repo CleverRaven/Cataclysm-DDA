@@ -794,7 +794,7 @@
         "description": "The feral slinger hurls a rock!"
       },
       [ "BROWSE", 100 ],
-      [ "EAT_FOOD", 100 ],
+      [ "EAT_FOOD", 100 ]
     ],
     "death_drops": "feral_slinger_death_drops",
     "upgrades": { false },
