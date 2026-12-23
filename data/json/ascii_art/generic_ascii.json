@@ -566,6 +566,28 @@
   },
   {
     "type": "ascii_art",
+    "id": "murky_water",
+    "picture": [
+      "                                         ",
+      "           <color_light_gray>.-----------------.</color>           ",
+      "          <color_light_gray>(</color>                   <color_light_gray>)</color>          ",
+      "          <color_light_gray>|'-._____________.-'|</color>          ",
+      "          <color_light_gray>|</color>                   <color_light_gray>|</color>          ",
+      "          <color_light_gray>|</color><color_brown>~-~~</color><color_green>%</color><color_brown>~-~~~~-~</color><color_green>%</color><color_brown>~-~~~</color><color_light_gray>|</color>          ",
+      "          <color_light_gray>|</color>  <color_brown>.</color>     <color_green>%</color>      <color_brown>.</color>   <color_light_gray>|</color>          ",
+      "          <color_light_gray>|</color>     <color_green>~</color><color_yellow><:></color>     <color_brown>.</color>    <color_light_gray>|</color>          ",
+      "          <color_light_gray>|</color> <color_brown>.</color>        <color_brown>.</color>    <color_green>%</color>   <color_light_gray>|</color>          ",
+      "          <color_light_gray>|</color>   <color_green>%</color>   <color_brown>.</color>     <color_green>S</color>     <color_light_gray>|</color>          ",
+      "          <color_light_gray>|</color>     <color_brown>.</color>     <color_brown>.</color>   <color_brown>.</color>   <color_light_gray>|</color>          ",
+      "          <color_light_gray>|</color>  <color_green>S</color>     <color_yellow><:></color><color_green>~</color>     <color_brown>.</color> <color_light_gray>|</color>          ",
+      "          <color_light_gray>|</color><color_brown>.</color>  <color_brown>.</color> <color_green>%</color>  <color_white>.</color>  <color_brown>.</color> <color_green>%</color> <color_brown>.</color>  <color_brown>.</color><color_light_gray>|</color>          ",
+      "          <color_light_gray>|</color><color_green>%</color><color_brown>.:.</color><color_green>%</color><color_brown>:..</color><color_green>%</color><color_brown>.:</color><color_green>%</color><color_brown>..:.</color><color_green>%</color><color_brown>:.</color><color_light_gray>|</color>          ",
+      "          <color_light_gray>|___________________|</color>          ",
+      "          <color_light_gray>'._________________.'</color>          "
+    ]
+  },
+  {
+    "type": "ascii_art",
     "id": "hammer",
     "picture": [
       "                                         ",
