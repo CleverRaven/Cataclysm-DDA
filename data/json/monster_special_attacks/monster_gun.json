@@ -224,7 +224,7 @@
         "ammo_restriction": { "rock": 40 }
       }
     ],
-    "melee_damage": { "bash": 10 }
+    "melee_damage": { "bash": 20 }
   },
   {
     "id": "bone_dart_launcher",
