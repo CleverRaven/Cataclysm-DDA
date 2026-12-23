@@ -2067,12 +2067,12 @@ void outfit::fire_options( Character &guy, std::vector<std::string> &options,
                                               guns.front()->ammo_remaining( ) ) );
 
             // bool indicates whether item is a holster
-            actions.emplace_back( std::make_pair( clothing, true ) );
+            actions.emplace_back( clothing, true );
 
         } else if( clothing->is_gun() && clothing->gunmod_find_by_flag( flag_BELTED ) ) {
             // wield item currently worn using shoulder strap
             options.push_back( clothing->display_name() );
-            actions.emplace_back( std::make_pair( clothing, false ) );
+            actions.emplace_back( clothing, false );
         }
     }
 }
