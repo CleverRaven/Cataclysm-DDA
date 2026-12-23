@@ -1,0 +1,271 @@
+[
+  {
+    "id": "bleed_gunshot_glancing_fix",
+    "copy-from": "bleed_wound_medium",
+    "type": "wound_fix",
+    "name": "Staunch the bleeding with bandages",
+    "description": "Use an absorbent material and pressure to stop the bleeding.",
+    "wounds_removed": [ "bleeding_gunshot_glancing" ],
+    "wounds_added": [ "gunshot_glancing" ],
+    "success_msg": "You apply pressure and stop the bleeding."
+  },
+  {
+    "id": "bleed_gunshot_glancing_fix_bandages",
+    "copy-from": "bleed_wound_medium_bandages",
+    "type": "wound_fix",
+    "name": "Staunch the bleeding with bandages",
+    "description": "Use an absorbent material and pressure to stop the bleeding.",
+    "wounds_removed": [ "bleeding_gunshot_glancing" ],
+    "wounds_added": [ "gunshot_glancing" ],
+    "success_msg": "You apply pressure and stop the bleeding."
+  },
+  {
+    "id": "bleed_gunshot_glancing_fix_alternate",
+    "copy-from": "bleed_wound_medium_alternate",
+    "type": "wound_fix",
+    "name": "Staunch the bleeding with bandages",
+    "description": "Use an absorbent material and pressure to stop the bleeding.",
+    "wounds_removed": [ "bleeding_gunshot_glancing" ],
+    "wounds_added": [ "gunshot_glancing" ],
+    "success_msg": "You apply pressure and stop the bleeding."
+  },
+  {
+    "id": "bleed_gunshot_glancing_fix_pressure",
+    "copy-from": "bleed_wound_medium_pressure",
+    "type": "wound_fix",
+    "name": "Apply pressure with your hands",
+    "description": "Use your hands to apply pressure to the glancing gunshot wound and stop the bleeding.",
+    "wounds_removed": [ "bleeding_gunshot_glancing" ],
+    "wounds_added": [ "gunshot_glancing" ],
+    "success_msg": "You apply pressure and stop the bleeding."
+  },
+  {
+    "id": "bleed_gunshot_glancing_fix_emergency",
+    "copy-from": "bleed_wound_emergency",
+    "type": "wound_fix",
+    "name": "Apply an emergency bandage",
+    "description": "Use an emergency bandage to apply pressure to the glancing gunshot wound and stop the bleeding.",
+    "wounds_removed": [ "bleeding_gunshot_glancing" ],
+    "wounds_added": [ "emergency_gunshot_glancing" ],
+    "success_msg": "You apply the emergency bandage.  The bleeding should stop soon."
+  },
+  {
+    "id": "bleed_gunshot_soft_tissue_fix",
+    "copy-from": "bleed_wound_difficult_medium",
+    "type": "wound_fix",
+    "name": "Staunch the bleeding with bandages",
+    "description": "Use an absorbent packing material and pressure to stop the bleeding.",
+    "wounds_removed": [ "bleeding_gunshot_soft_tissue" ],
+    "wounds_added": [ "gunshot_generic" ],
+    "success_msg": "You apply pressure and stop the bleeding."
+  },
+  {
+    "id": "bleed_gunshot_soft_tissue_fix_emergency",
+    "copy-from": "bleed_wound_emergency",
+    "type": "wound_fix",
+    "name": "Apply an emergency bandage",
+    "description": "Use an emergency bandage to apply pressure to the gunshot wound and stop the bleeding.",
+    "wounds_removed": [ "bleeding_gunshot_soft_tissue" ],
+    "wounds_added": [ "emergency_gunshot_soft_tissue" ],
+    "success_msg": "You apply the emergency bandage.  The bleeding slows."
+  },
+  {
+    "id": "bleed_gunshot_soft_tissue_torso_fix",
+    "copy-from": "bleed_wound_difficult_medium",
+    "type": "wound_fix",
+    "name": "Staunch the bleeding with bandages",
+    "description": "Use an absorbent packing material and pressure to stop the bleeding.",
+    "wounds_removed": [ "bleeding_gunshot_soft_tissue_torso" ],
+    "wounds_added": [ "gunshot_generic" ],
+    "success_msg": "You apply pressure and stop the bleeding."
+  },
+  {
+    "id": "bleed_gunshot_soft_tissue_torso_fix_emergency",
+    "copy-from": "bleed_wound_emergency",
+    "type": "wound_fix",
+    "name": "Apply an emergency bandage",
+    "description": "Use an emergency bandage to apply pressure to the gunshot wound and stop the bleeding.",
+    "wounds_removed": [ "bleeding_gunshot_soft_tissue_torso" ],
+    "wounds_added": [ "emergency_gunshot_soft_tissue_torso" ],
+    "success_msg": "You apply the emergency bandage.  The bleeding slows."
+  },
+  {
+    "id": "bleed_gunshot_arteriovenous_fix",
+    "copy-from": "bleed_wound_difficult_bad",
+    "type": "wound_fix",
+    "name": "Staunch the bleeding with bandages",
+    "description": "Use an absorbent packing material and pressure to stop the bleeding.",
+    "wounds_removed": [ "bleeding_gunshot_arteriovenous" ],
+    "wounds_added": [ "gunshot_generic" ],
+    "success_msg": "You apply pressure and stop the bleeding."
+  },
+  {
+    "id": "bleed_gunshot_arteriovenous_fix_emergency",
+    "copy-from": "bleed_wound_emergency",
+    "type": "wound_fix",
+    "name": "Apply an emergency bandage",
+    "description": "Use an emergency bandage to apply pressure to the gunshot wound and stop the bleeding.",
+    "wounds_removed": [ "bleeding_gunshot_arteriovenous" ],
+    "wounds_added": [ "emergency_gunshot_arteriovenous" ],
+    "success_msg": "You apply the emergency bandage.  The bleeding slows and may stop soon."
+  },
+  {
+    "id": "bleed_gunshot_soft_tissue_head_fix",
+    "copy-from": "bleed_wound_difficult_bad",
+    "type": "wound_fix",
+    "name": "Staunch the bleeding with bandages",
+    "description": "Use an absorbent packing material and pressure to stop the bleeding.",
+    "wounds_removed": [ "bleeding_gunshot_soft_tissue_head" ],
+    "wounds_added": [ "gunshot_generic" ],
+    "success_msg": "You apply pressure and stop the bleeding."
+  },
+  {
+    "id": "bleed_gunshot_large_fix",
+    "copy-from": "bleed_wound_difficult_terrible",
+    "type": "wound_fix",
+    "name": "Staunch the bleeding with bandages",
+    "description": "Use an absorbent packing material and pressure to stop the bleeding.",
+    "wounds_removed": [ "bleeding_gunshot_large" ],
+    "wounds_added": [ "gunshot_large" ],
+    "success_msg": "You apply pressure and stop the bleeding."
+  },
+  {
+    "id": "bleed_gunshot_large_fix_emergency",
+    "copy-from": "bleed_wound_emergency",
+    "type": "wound_fix",
+    "name": "Apply an emergency bandage",
+    "description": "Use an emergency bandage to apply pressure to the gunshot wound and stop the bleeding.",
+    "wounds_removed": [ "bleeding_gunshot_large" ],
+    "wounds_added": [ "emergency_gunshot_large" ],
+    "success_msg": "You apply the emergency bandage.  The bleeding slows and might stop soon."
+  },
+  {
+    "id": "bleed_gunshot_arteriovenous_head_fix",
+    "copy-from": "bleed_wound_difficult_terrible",
+    "type": "wound_fix",
+    "name": "Staunch the bleeding with bandages",
+    "description": "Use an absorbent packing material and pressure to stop the bleeding.",
+    "wounds_removed": [ "bleeding_gunshot_arteriovenous_head" ],
+    "wounds_added": [ "gunshot_generic" ],
+    "success_msg": "You apply pressure and stop the bleeding."
+  },
+  {
+    "id": "bleed_gunshot_arteriovenous_torso_fix",
+    "copy-from": "bleed_wound_difficult_terrible",
+    "type": "wound_fix",
+    "name": "Staunch the bleeding with bandages",
+    "description": "Use an absorbent packing material and pressure to stop the bleeding.",
+    "wounds_removed": [ "bleeding_gunshot_arteriovenous_torso" ],
+    "wounds_added": [ "gunshot_generic" ],
+    "success_msg": "You apply pressure and stop the bleeding."
+  },
+  {
+    "id": "bleed_gunshot_arteriovenous_torso_fix_emergency",
+    "copy-from": "bleed_wound_emergency",
+    "type": "wound_fix",
+    "name": "Apply an emergency bandage",
+    "description": "Use an emergency bandage to apply pressure to the gunshot wound and stop the bleeding.",
+    "wounds_removed": [ "bleeding_gunshot_arteriovenous_torso" ],
+    "wounds_added": [ "emergency_gunshot_arteriovenous_torso" ],
+    "success_msg": "You apply the emergency bandage.  The bleeding slows and might stop soon."
+  },
+  {
+    "id": "clean_gunshot_glancing_fix",
+    "copy-from": "clean_wound_small",
+    "type": "wound_fix",
+    "name": "Clean the glancing gunshot wound",
+    "description": "Clean the area around the glancing gunshot wound - and the wound itself, if needed.  You should also bandage it to promote healing and stave off infection.",
+    "wounds_applicable": [ "gunshot_glancing" ],
+    "timers_added": [
+      {
+        "time": [ "11 hours", "13 hours" ],
+        "provides_flags": [ "CLEANED" ],
+        "message": "The glancing gunshot wound on your %s needs cleaning."
+      }
+    ],
+    "success_msg": "You clean the glancing gunshot wound."
+  },
+  {
+    "id": "clean_gunshot_generic_fix",
+    "copy-from": "clean_wound_medium",
+    "type": "wound_fix",
+    "name": "Clean the gunshot wound",
+    "description": "Clean the area around the gunshot wound - and the wound itself, if needed.  You should also bandage it to promote healing and stave off infection.",
+    "wounds_applicable": [ "gunshot_generic", "gunshot_generic_healing" ],
+    "timers_added": [
+      {
+        "time": [ "11 hours", "13 hours" ],
+        "provides_flags": [ "CLEANED" ],
+        "message": "The gunshot wound on your %s needs cleaning."
+      }
+    ],
+    "success_msg": "You clean the gunshot wound."
+  },
+  {
+    "id": "clean_gunshot_large_fix",
+    "copy-from": "clean_wound_bad",
+    "type": "wound_fix",
+    "name": "Clean the large gunshot wound.",
+    "description": "Clean the area around the large gunshot wound - and the wound itself, if needed.  You should also bandage it to promote healing and stave off infection.",
+    "wounds_applicable": [ "gunshot_large", "gunshot_large_healing" ],
+    "timers_added": [
+      {
+        "time": [ "11 hours", "13 hours" ],
+        "provides_flags": [ "CLEANED" ],
+        "message": "The gunshot wound on your %s needs cleaning."
+      }
+    ],
+    "success_msg": "You clean the gunshot wound."
+  },
+  {
+    "id": "bandage_gunshot_glancing_fix",
+    "copy-from": "bandage_wound_small",
+    "type": "wound_fix",
+    "name": "Bandage the glancing gunshot wound",
+    "description": "Clean and bandage the glancing gunshot wound.",
+    "wounds_applicable": [ "gunshot_glancing" ],
+    "timers_added": [
+      {
+        "time": [ "1 days", "2 days" ],
+        "grace_period": "6 hours",
+        "provides_flags": [ "CLEANED", "BANDAGED" ],
+        "message": "The glancing gunshot wound on your %s needs a new bandage."
+      }
+    ],
+    "success_msg": "You clean and bandage the gunshot wound."
+  },
+  {
+    "id": "bandage_gunshot_generic_fix",
+    "copy-from": "bandage_wound_medium",
+    "type": "wound_fix",
+    "name": "Bandage the gunshot wound",
+    "description": "Clean and bandage the gunshot wound.",
+    "wounds_applicable": [ "gunshot_generic", "gunshot_generic_healing" ],
+    "timers_added": [
+      {
+        "time": [ "1 days", "2 days" ],
+        "grace_period": "6 hours",
+        "provides_flags": [ "CLEANED", "BANDAGED" ],
+        "message": "The gunshot wound on your %s needs a new bandage."
+      }
+    ],
+    "success_msg": "You clean and bandage the gunshot wound."
+  },
+  {
+    "id": "bandage_gunshot_large_fix",
+    "copy-from": "bandage_wound_bad",
+    "type": "wound_fix",
+    "name": "Bandage the large gunshot wound",
+    "description": "Clean and bandage the large gunshot wound.",
+    "wounds_applicable": [ "gunshot_large", "gunshot_large_healing" ],
+    "timers_added": [
+      {
+        "time": [ "1 days", "2 days" ],
+        "grace_period": "6 hours",
+        "provides_flags": [ "CLEANED", "BANDAGED" ],
+        "message": "The large gunshot wound on your %s needs a new bandage."
+      }
+    ],
+    "success_msg": "You clean and bandage the large gunshot wound."
+  }
+]
