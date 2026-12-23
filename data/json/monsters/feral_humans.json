@@ -786,7 +786,7 @@
         "gun_type": "feral_slinger_rock_chucked",
         "ammo_type": "rock",
         "no_ammo_sound": "",
-        "fake_skills": [ [ "throw", 5 ] ],
+        "fake_skills": [ [ "throw", 6 ] ],
         "fake_str": 8,
         "condition": { "not": { "u_has_effect": "maimed_arm" } },
         "require_targeting_player": false,
