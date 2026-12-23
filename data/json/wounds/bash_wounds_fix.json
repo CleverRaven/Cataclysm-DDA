@@ -24,9 +24,15 @@
     "copy-from": "clean_wound_medium",
     "type": "wound_fix",
     "name": "Clean your torn skin",
-    "description": "Use water to wash the torn skin of dirt, debris, and bacteria.",
-    "wounds_removed": [ "laceration_medium" ],
-    "wounds_added": [ "clean_laceration_medium" ],
+    "description": "Use water to wash the torn skin of dirt, debris, and bacteria.  You should also bandage it to promote healing and stave off infection.",
+    "wounds_applicable": [ "laceration_medium" ],
+    "timers_added": [
+      {
+        "time": [ "11 hours", "13 hours" ],
+        "provides_flags": [ "CLEANED" ],
+        "message": "The torn skin on your %s needs cleaning."
+      }
+    ],
     "success_msg": "You wipe down the area, paying extra attention to where the skin has broken."
   },
   {
@@ -34,9 +40,15 @@
     "copy-from": "clean_wound_bad",
     "type": "wound_fix",
     "name": "Flush your badly torn skin",
-    "description": "Use water to flush foreign contaminants out of where the skin has ripped apart.",
-    "wounds_removed": [ "laceration_bad" ],
-    "wounds_added": [ "clean_laceration_bad" ],
+    "description": "Use water to flush foreign contaminants out of where the skin has ripped apart.  You should also bandage it to promote healing and stave off infection.",
+    "wounds_applicable": [ "laceration_bad" ],
+    "timers_added": [
+      {
+        "time": [ "11 hours", "13 hours" ],
+        "provides_flags": [ "CLEANED" ],
+        "message": "The badly torn skin on your %s needs cleaning."
+      }
+    ],
     "success_msg": "You wipe down the area and thoroughly flush the ripped open skin with water."
   },
   {
@@ -44,30 +56,34 @@
     "copy-from": "bandage_wound_medium",
     "type": "wound_fix",
     "name": "Bandage your torn skin",
-    "description": "Apply a bandage to cover your torn skin from contamination.",
-    "wounds_removed": [ "clean_laceration_medium" ],
-    "wounds_added": [ "bandaged_laceration_medium" ],
-    "success_msg": "You apply a bandage to your torn skin."
+    "description": "Clean and apply a bandage to cover your torn skin from contamination.",
+    "wounds_applicable": [ "laceration_medium" ],
+    "timers_added": [
+      {
+        "time": [ "1 days", "2 days" ],
+        "grace_period": "6 hours",
+        "provides_flags": [ "CLEANED", "BANDAGED" ],
+        "message": "The torn skin on your %s needs a new bandage."
+      }
+    ],
+    "success_msg": "You clean and apply a bandage to your torn skin."
   },
   {
     "id": "bandage_laceration_bad_fix",
     "copy-from": "bandage_wound_bad",
     "type": "wound_fix",
     "name": "Bandage your badly torn skin",
-    "description": "Apply a bandage to cover your badly torn skin from contamination.",
-    "wounds_removed": [ "clean_laceration_bad" ],
-    "wounds_added": [ "bandaged_laceration_bad" ],
-    "success_msg": "You wrap a bandage around your ripped open skin."
-  },
-  {
-    "id": "bandaged_laceration_old_medium_fix",
-    "type": "wound_fix",
-    "copy-from": "bandage_laceration_medium_fix",
-    "name": "Change aging dressing",
-    "description": "Swap out the dressing on your torn skin.",
-    "wounds_removed": [ "bandaged_laceration_old_medium" ],
-    "wounds_added": [ "bandaged_laceration_medium" ],
-    "success_msg": "You remove the blood-stained bandage and apply a fresh one to the torn skin."
+    "description": "Clean and apply a bandage to cover your badly torn skin from contamination.",
+    "wounds_applicable": [ "laceration_bad" ],
+    "timers_added": [
+      {
+        "time": [ "1 days", "2 days" ],
+        "grace_period": "6 hours",
+        "provides_flags": [ "CLEANED", "BANDAGED" ],
+        "message": "The badly torn skin on your %s needs a new bandage."
+      }
+    ],
+    "success_msg": "You clean and wrap a bandage around your badly torn skin."
   },
   {
     "id": "set_bone_good_fix",

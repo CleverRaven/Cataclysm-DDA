@@ -137,9 +137,16 @@
     "copy-from": "bleeding_stab_small",
     "type": "wound",
     "name": { "str": "puncture" },
-    "description": "You have been punctured, and it's left a hole in your skin.  While you've managed to stop the bleeding, the site is still dirty and an infection risk.",
+    "description": "You have been punctured, and it's left a hole in your skin.  You've managed to stop the bleeding.  You should keep it clean and bandaged.",
     "weight": 0,
     "mod_values": [  ],
+    "progress_timer": [
+      {
+        "time": [ "2 days", "4 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ],
+        "message": "The puncture on your %s has healed."
+      }
+    ],
     "periodic_message": {  },
     "wound_progression": [ { "id": "bleeding_stab_medium", "chance": 100 } ]
   },
@@ -148,9 +155,17 @@
     "copy-from": "bleeding_stab_medium",
     "type": "wound",
     "name": { "str": "deep puncture" },
-    "description": "You have been punctured, and it's pierced down to the muscle.  While you've managed to stop the bleeding, the site is still dirty and an infection risk.",
+    "description": "You have been punctured, and it's pierced down to the muscle.  You've managed to stop the bleeding.  You should keep it clean and bandaged.",
     "weight": 0,
     "mod_values": [  ],
+    "progress_timer": [
+      {
+        "to_wound": "stab_medium",
+        "time": [ "2 days", "4 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The deep puncture on your %s looks less serious."
+      }
+    ],
     "periodic_message": {  },
     "wound_progression": [ { "id": "bleeding_stab_medium", "chance": 100 } ]
   },
@@ -159,9 +174,17 @@
     "copy-from": "bleeding_stab_bad",
     "type": "wound",
     "name": { "str": "stab" },
-    "description": "You have been stabbed by a significantly sized sharp object, but it's no longer bleeding.  The site is still dirty and at risk of developing sepsis.",
+    "description": "You have been stabbed by a significantly sized sharp object, but it's no longer bleeding.  You should keep it clean and bandaged.",
     "weight": 0,
     "mod_values": [  ],
+    "progress_timer": [
+      {
+        "to_wound": "stab_medium",
+        "time": [ "4 days", "6 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The stab on your %s looks less serious."
+      }
+    ],
     "periodic_message": {  },
     "wound_progression": [ { "id": "bleeding_stab_bad", "chance": 100 } ]
   },
@@ -170,9 +193,17 @@
     "copy-from": "bleeding_stab_terrible",
     "type": "wound",
     "name": { "str": "horrible stab" },
-    "description": "You have been impaled by a large object.  While you're no longer losing blood, sepsis will kill you instead if it's not cleaned.",
+    "description": "You have been impaled by a large object.  While you're no longer losing blood, sepsis will kill you if it's not kept clean and bandaged.",
     "weight": 0,
     "mod_values": [  ],
+    "progress_timer": [
+      {
+        "to_wound": "stab_bad",
+        "time": [ "6 days", "8 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "Your impaled %s has begun to close."
+      }
+    ],
     "periodic_message": {  },
     "wound_progression": [ { "id": "bleeding_stab_terrible", "chance": 100 } ]
   },
@@ -181,7 +212,7 @@
     "copy-from": "bleeding_stab_small",
     "type": "wound",
     "name": { "str": "puncture" },
-    "description": "The emergency bandage is applying pressure, the bleeding should stop soon.  The site of the injury is still dirty.",
+    "description": "The emergency bandage is applying pressure, the bleeding should stop soon.",
     "weight": 0,
     "mod_values": [
       { "type": "BLEED", "rate": "7 seconds" },
@@ -203,7 +234,7 @@
     "copy-from": "bleeding_stab_medium",
     "type": "wound",
     "name": { "str": "deep puncture" },
-    "description": "The emergency bandage is applying pressure, it should stop bleeding before it becomes too much of a problem.  The site of the injury is still dirty.",
+    "description": "The emergency bandage is applying pressure, it should stop bleeding before it becomes too much of a problem.",
     "weight": 0,
     "mod_values": [
       { "type": "BLEED", "rate": "6 seconds" },
@@ -225,7 +256,7 @@
     "copy-from": "bleeding_stab_bad",
     "type": "wound",
     "name": { "str": "stab" },
-    "description": "The emergency bandage is applying pressure, you'll still lose a significant amount of blood.  If it isn't properly cleaned out after it stops bleeding, sepsis is likely to kill you instead.",
+    "description": "The emergency bandage is applying pressure, you'll still lose a significant amount of blood.",
     "weight": 0,
     "mod_values": [
       { "type": "BLEED", "rate": "2 seconds" },
@@ -241,7 +272,7 @@
     "copy-from": "bleeding_stab_terrible",
     "type": "wound",
     "name": { "str": "impalement" },
-    "description": "The emergency bandage is applying pressure, you're in fatal danger of bleeding out without a saline infusion.  You'll need to thoroughly clean it after it stops bleeding.",
+    "description": "The emergency bandage is applying pressure, you're in fatal danger of bleeding out without a saline infusion.",
     "weight": 0,
     "mod_values": [
       { "type": "BLEED", "rate": "1 seconds" },
@@ -251,110 +282,5 @@
     "periodic_message": { "message": "Blood flows like a river from your impaled limb even under the emergency bandage", "rate": "30 seconds" },
     "progress_timer": [ { "to_wound": "stab_terrible", "time": [ "9 minutes", "9 minutes" ], "message": "Your impaled %s stops bleeding." } ],
     "wound_progression": [ { "id": "bleeding_stab_terrible", "chance": 100 } ]
-  },
-  {
-    "id": "clean_stab_small",
-    "copy-from": "stab_small",
-    "type": "wound",
-    "name": { "str": "clean puncture" },
-    "description": "You have been punctured, and it's left a hole in your skin.  The wound is clean and bleeding has stopped, and all that's left is to bandage it and wait for it to heal.",
-    "progress_timer": [ { "//": "removes wound", "time": [ "3 days", "5 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ]
-  },
-  {
-    "id": "clean_stab_medium",
-    "copy-from": "stab_medium",
-    "type": "wound",
-    "name": { "str": "clean deep puncture" },
-    "description": "You have been punctured, and it's pierced down to the muscle.  The wound is clean and bleeding has stopped, and all that's left is to bandage it and wait for it to heal.",
-    "progress_timer": [ { "//": "removes wound", "time": [ "3 days", "5 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ]
-  },
-  {
-    "id": "clean_stab_bad",
-    "copy-from": "stab_bad",
-    "type": "wound",
-    "name": { "str": "clean stab" },
-    "description": "You have been stabbed by a significantly sized sharp object.  The wound is clean and bleeding has stopped, and all that's left is to bandage it and wait for it to heal.",
-    "progress_timer": [ { "//": "removes wound", "time": [ "5 days", "9 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ]
-  },
-  {
-    "id": "clean_stab_terrible",
-    "copy-from": "stab_terrible",
-    "type": "wound",
-    "name": { "str": "clean impalement" },
-    "description": "You have been impaled by a large object.  Despite the hole in your body, the bleeding is under control and you've cleaned out the site.  All that remains is to bandage it and begin the long road to recovery."
-  },
-  {
-    "id": "bandaged_stab_small",
-    "copy-from": "stab_small",
-    "type": "wound",
-    "name": { "str": "bandaged puncture" },
-    "description": "You've done all you can for the puncture, and can only wait for it to heal.",
-    "progress_timer": [ { "//": "removes wound", "time": [ "1 days", "2 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ]
-  },
-  {
-    "id": "bandaged_stab_medium",
-    "copy-from": "stab_medium",
-    "type": "wound",
-    "name": { "str": "bandaged deep puncture" },
-    "description": "You've done all you can for the deep puncture, and can only wait for it to heal.",
-    "progress_timer": [
-      {
-        "to_wound": "bandaged_stab_old_small",
-        "time": [ "1 days", "2 days" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
-        "message": "The deep puncture on your %s looks less serious, but the dressing is old and in need of changing."
-      }
-    ]
-  },
-  {
-    "id": "bandaged_stab_bad",
-    "copy-from": "stab_bad",
-    "type": "wound",
-    "name": { "str": "bandaged stab" },
-    "description": "You've done all you can for the stab, and can only wait for it to heal.",
-    "progress_timer": [
-      {
-        "to_wound": "bandaged_stab_old_medium",
-        "time": [ "2 days", "3 days" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
-        "message": "The stab on your %s looks less serious, but the dressing is old and in need of changing."
-      }
-    ]
-  },
-  {
-    "id": "bandaged_stab_terrible",
-    "copy-from": "stab_terrible",
-    "type": "wound",
-    "name": { "str": "bandaged impalement" },
-    "description": "Through what can only be described as a medical miracle, you have survived having one of your limbs impaled through.  All that remains is to walk the long road to recovery.",
-    "progress_timer": [
-      {
-        "to_wound": "bandaged_stab_old_bad",
-        "time": [ "3 days", "4 days" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
-        "message": "Your impaled %s has begun to close, but the dressing is old and in need of changing."
-      }
-    ]
-  },
-  {
-    "id": "bandaged_stab_old_small",
-    "copy-from": "clean_stab_small",
-    "type": "wound",
-    "name": { "str": "bandaged puncture (old dressing)", "str_pl": "bandaged punctures (old dressing)" },
-    "description": "The puncture on your limb is no longer as deep, but the dressing has grown old and is in need of replacing."
-  },
-  {
-    "id": "bandaged_stab_old_medium",
-    "copy-from": "clean_stab_medium",
-    "type": "wound",
-    "name": { "str": "bandaged deep puncture (old dressing)", "str_pl": "bandaged deep punctures (old dressing)" },
-    "description": "What was once a stab wound is now more adequately describe as a rather deep puncture as it heals, but the dressing has grown old and is in need of replacing."
-  },
-  {
-    "id": "bandaged_stab_old_bad",
-    "copy-from": "clean_stab_bad",
-    "type": "wound",
-    "name": { "str": "bandaged stab (old dressing)", "str_pl": "bandaged stabs (old dressing)" },
-    "description": "While the hole in your limb has closed, the road to recovery is still ongoing.  The dressing has grown old and is in need of replacing."
   }
 ]
