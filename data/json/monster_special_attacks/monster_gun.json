@@ -181,51 +181,75 @@
     ],
     "melee_damage": { "bash": 2 }
   },
-  {
-    "id": "feral_slinger_rock_chucked",
-    "type": "ITEM",
-    "subtypes": [ "GUN" ],
-    "symbol": "#",
-    "color": "red",
-    "name": { "str": "chucked rock", "//~": "NO_I18N" },
-    "description": { "str": "A rock tossed by the powerful and accurate arm of a feral slinger.", "//~": "NO_I18N" },
-    "material": [ "stone" ],
-    "flags": [
-      "PRIMITIVE_RANGED_WEAPON",
-      "PSEUDO",
-      "NEVER_JAMS",
-      "NONCONDUCTIVE",
-      "NO_REPAIR",
-      "WATERPROOF_GUN",
-      "NO_SALVAGE",
-      "NO_UNLOAD",
-      "NO_TURRET"
-    ],
-    "skill": "throw",
-    "ammo": [ "rock" ],
-    "ammo_effects": [ "NO_PENETRATE_OBSTACLES" ],
-    "ranged_damage": { "damage_type": "bash", "amount": 20 },
-    "clip_size": 1,
-    "weight": "540 g",
-    "volume": "210 ml",
-    "longest_side": "75 mm",
-    "to_hit": { "grip": "solid", "length": "hand", "surface": "any", "balance": "neutral" },
-    "loudness": 2,
-    "range": 10,
-    "dispersion": 50,
-    "durability": 8,
-    "pocket_data": [
-      {
-        "pocket_type": "MAGAZINE",
-        "rigid": true,
-        "max_contains_volume": "200 L",
-        "max_contains_weight": "400 kg",
-        "max_item_length": "2000 m",
-        "ammo_restriction": { "rock": 1000 }
-      }
-    ],
-    "melee_damage": { "bash": 2 }
+{
+  "id": "feral_slinger_rock_chucked",
+  "type": "ITEM",
+  "subtypes": [
+    "GUN"
+  ],
+  "symbol": "#",
+  "color": "red",
+  "name": {
+    "str": "chucked rock",
+    "//~": "NO_I18N"
   },
+  "description": {
+    "str": "A rock tossed by the powerful and accurate arm of a feral slinger.",
+    "//~": "NO_I18N"
+  },
+  "material": [
+    "stone"
+  ],
+  "flags": [
+    "PRIMITIVE_RANGED_WEAPON",
+    "PSEUDO",
+    "NEVER_JAMS",
+    "NONCONDUCTIVE",
+    "NO_REPAIR",
+    "WATERPROOF_GUN",
+    "NO_SALVAGE",
+    "NO_UNLOAD",
+    "NO_TURRET"
+  ],
+  "skill": "throw",
+  "ammo": [
+    "rock"
+  ],
+  "ammo_effects": [
+    "NO_PENETRATE_OBSTACLES"
+  ],
+  "ranged_damage": {
+    "damage_type": "bash",
+    "amount": 20
+  },
+  "clip_size": 1,
+  "weight": "540 g",
+  "volume": "210 ml",
+  "longest_side": "75 mm",
+  "to_hit": {
+    "grip": "solid",
+    "length": "hand",
+    "surface": "any",
+    "balance": "neutral"
+  },
+  "loudness": 2,
+  "range": 10,
+  "dispersion": 50,
+  "durability": 8,
+  "pocket_data": [
+    {
+      "pocket_type": "MAGAZINE",
+      "rigid": true,
+      "max_contains_volume": "200 L",
+      "max_contains_weight": "400 kg",
+      "max_item_length": "2000 m",
+      "ammo_restriction": { "rock": 1000 }
+    }
+  ],
+  "melee_damage": {
+    "bash": 2
+  }
+},
   {
     "id": "bone_dart_launcher",
     "type": "ITEM",
