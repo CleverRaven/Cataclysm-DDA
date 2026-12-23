@@ -458,7 +458,7 @@
         ],
         "covers": [ "head" ],
         "coverage": 95,
-        "encumbrance_modifiers": [ "NONE" ],
+        "encumbrance_modifiers": [ "IMBALANCED" ],
         "volume_encumber_modifier": 0
       }
     ],
