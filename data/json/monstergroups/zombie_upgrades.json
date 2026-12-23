@@ -256,7 +256,7 @@
     "monsters": [
       { "group": "GROUP_ZOMBIE_UPGRADE", "weight": 95 },
       { "monster": "mon_feral_sapien_spear", "weight": 5 },
-      { "monster": "mon_feral_sapien_spear", "weight": 5 }
+      { "monster": "mon_feral_human_slinger", "weight": 5 }
     ]
   }
 ]
