@@ -306,6 +306,14 @@
     "death_drops": "feral_maids_death_drops_knife"
   },
   {
+    "id": "mon_feral_knife",
+    "type": "MONSTER",
+    "copy-from": "mon_feral_maid_knife",
+    "name": { "str": "knife weilding maniac" },
+    "description": "The figure could almost be mistaken for a normal person, if not for the shirt caked in dried blood, their beet red, wide eyes, and the large bloody kitchen knife they're weilding.",
+    "death_drops": "feral_humans_death_drops_knife"
+  },
+  {
     "id": "mon_feral_fancy_rapier",
     "type": "MONSTER",
     "copy-from": "mon_feral_maid_broom",
