@@ -777,7 +777,7 @@
     "vision_day": 45,
     "vision_night": 3,
     "path_settings": { "max_dist": 45, "allow_open_doors": true, "avoid_traps": true, "avoid_sharp": true },
-    "starting_ammo": { "rock": 40 },
+    "starting_ammo": { "rock": 1000 },
     "special_attacks": [
       {
         "type": "gun",
@@ -811,7 +811,6 @@
       "HUMAN",
       "CAN_OPEN_DOORS",
       "PATH_AVOID_DANGER",
-      "DROPS_AMMO",
       "EATS",
       "KEEP_DISTANCE"
       ]
