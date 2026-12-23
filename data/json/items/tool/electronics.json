@@ -646,6 +646,7 @@
     "category": "tools",
     "name": { "str": "laptop computer" },
     "description": "A portable computer, a ubiquitous tool both before and after the cataclysm.  While you no longer have internet access, you still can load it with books and other useful software.",
+    "ascii_picture": "laptop",
     "//": "https://www.amazon.com/dp/B0D6Z664QC, battery is FRANGWAT01",
     "symbol": ",",
     "color": "dark_gray",

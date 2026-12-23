@@ -832,6 +832,31 @@
   },
   {
     "type": "ascii_art",
+    "id": "laptop",
+    "picture": [
+      "                                         ",
+      "       <color_light_gray>.-------------------------.</color>       ",
+      "       <color_light_gray>|</color>            <color_dark_gray>o</color><color_blue>°</color>           <color_light_gray>|</color>       ",
+      "       <color_light_gray>|</color> <color_dark_gray>.---------------------.</color> <color_light_gray>|</color>       ",
+      "       <color_light_gray>|</color> <color_dark_gray>|</color> <color_light_green>1</color> <color_light_green>Store</color> <color_light_green>Books</color>       <color_dark_gray>|</color> <color_light_gray>|</color>       ",
+      " <color_light_gray> </color>     <color_light_gray>|</color> <color_dark_gray>|</color> <color_light_green>3</color> <color_light_green>Manage</color><color_light_gray> </color><color_light_green>Files</color>      <color_dark_gray>|</color> <color_light_gray>|</color>       ",
+      "       <color_light_gray>|</color> <color_dark_gray>|</color> <color_light_green>4</color><color_light_gray> </color><color_light_green>Play</color> <color_light_green>a</color> <color_light_green>game</color>       <color_dark_gray>|</color> <color_light_gray>|</color>       ",
+      "       <color_light_gray>|</color> <color_dark_gray>|</color> <color_light_green>5</color><color_light_gray> </color><color_light_green>Plug</color> <color_light_green>in/Cable</color> <color_light_green>Mgr</color> <color_dark_gray>|</color> <color_light_gray>|</color>       ",
+      "       <color_light_gray>|</color> <color_dark_gray>|</color> <color_light_green>6</color> <color_light_green>Light</color> <color_light_green>up</color> <color_light_green>screen</color>   <color_dark_gray>|</color> <color_light_gray>|</color>       ",
+      "       <color_light_gray>|</color> <color_dark_gray>|</color>                     <color_dark_gray>|</color> <color_light_gray>|</color>       ",
+      "       <color_light_gray>|</color> <color_dark_gray>'--------</color><color_light_gray>-</color><color_dark_gray>------------'</color> <color_light_gray>|</color>       ",
+      "       <color_light_gray>'-------------------------'</color>       ",
+      "       <color_dark_gray>[=]=====================[=]</color>       ",
+      "      <color_light_gray>/</color> <color_white>[_][_][_][_][_][_][_][__]</color> <color_light_gray>\\</color>      ",
+      "     <color_light_gray>/</color>  <color_white>[__][_][_][_][_][_][_][_]</color>  <color_light_gray>\\</color>     ",
+      "    <color_light_gray>/</color>  <color_white>[_][_][_____________][_][_]</color>  <color_light_gray>\\</color>    ",
+      "   <color_light_gray>/</color>  <color_cyan>╔╗</color>       <color_dark_gray>.---------.</color>           <color_light_gray>\\</color>   ",
+      "  <color_light_gray>/</color>   <color_cyan>╚╝</color>       <color_dark_gray>|____│____|</color>         <color_light_green>*</color>  <color_light_gray>\\</color>  ",
+      "  <color_light_gray>'-----------------------------------'</color>  "
+    ]
+  },
+  {
+    "type": "ascii_art",
     "id": "pliers",
     "picture": [
       "                                         ",
