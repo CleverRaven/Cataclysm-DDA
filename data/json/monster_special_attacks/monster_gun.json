@@ -204,7 +204,7 @@
     "skill": "throw",
     "ammo": [ "rock" ],
     "ammo_effects": [ "NO_PENETRATE_OBSTACLES" ],
-    "ranged_damage": { "damage_type": "bash", "amount": 20 },
+    "ranged_damage": { "damage_type": "bash", "amount": 40 },
     "clip_size": 1,
     "weight": "540 g",
     "volume": "210 ml",
@@ -212,7 +212,7 @@
     "to_hit": { "grip": "solid", "length": "hand", "surface": "any", "balance": "neutral" },
     "loudness": 2,
     "range": 10,
-    "dispersion": 10,
+    "dispersion": 0,
     "durability": 8,
     "pocket_data": [
       {
