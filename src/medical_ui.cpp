@@ -725,27 +725,25 @@ static bool optional_debug_modify_wounds( const Character &you, bodypart &bp )
 
 static bool timer_allows_the_fix( const wound_fix &wd_fix, const wound &wd )
 {
-    for( const wound_progress_timer &wpt : wd.progress_timer ) {
-        // that provides flag..
-        for( const flag_id &f : wpt.get()->flags ) {
-            // and our fix has timer..
-            for( const wound_type_progress_timer_id &wtpt_id_fix : wd_fix.timers_added ) {
-                // that provides the same flag
-                const wound_type_progress_timer wtpt_fix = *get_progress_timer( wtpt_id_fix );
-
-                if( !wtpt_fix.provides_flag( f ) ) {
-                    // we probably do not want it
-                    return true;
-                };
-                // unless it is within grace period, then we can allow it
-                if( wtpt_fix.grace_period != 0_seconds &&
-                    wpt.duration - time_duration::from_seconds( wpt.progress ) <= wtpt_fix.grace_period ) {
-                    return true;
-                }
+    for( const wound_type_progress_timer_id &wtpt_id_fix : wd_fix.timers_added ) {
+        const wound_type_progress_timer wtpt_fix = *get_progress_timer( wtpt_id_fix );
+        // timers without provides_flags have no conflicts, so go ahead
+        if( wtpt_fix.provides_flags.empty() ) {
+            continue;
+        }
+        // block if an existing timer already provides all provides_flags the fix in question would provide
+        // e.g. CLEANED blocks CLEANED, and CLEANED+BANDAGED blocks CLEANED, but CLEANED does not block CLEANED+BANDAGED
+        // also allow during grace period
+        for( const wound_progress_timer &wpt : wd.progress_timer ) {
+            const std::set<flag_id> &current = wpt.get()->provides_flags;
+            if( std::includes( current.begin(), current.end(), wtpt_fix.provides_flags.begin(),
+                               wtpt_fix.provides_flags.end() ) && ( wtpt_fix.grace_period == 0_seconds ||
+                                       wpt.duration - time_duration::from_seconds( wpt.progress ) > wtpt_fix.grace_period ) ) {
+                return false;
             }
         }
     }
-    return false;
+    return true;
 }
 
 std::pair<bool, float> wound_fix::doable_by( const Character &c, const wound &wd ) const
