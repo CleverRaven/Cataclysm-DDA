@@ -85,7 +85,7 @@
     "longest_side": "150 cm",
     "price_postapoc": "2 USD 50 cent",
     "to_hit": { "grip": "solid", "length": "long", "surface": "any", "balance": "uneven" },
-    "ranged_damage": { "damage_type": "bullet", "amount": 10 },
+    "ranged_damage": { "damage_type": "bash", "amount": 10 },
     "range": 10,
     "dispersion": 200,
     "durability": 8,
