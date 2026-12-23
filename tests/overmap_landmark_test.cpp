@@ -159,6 +159,7 @@ dimension_world make_test_dimension( const std::vector<overmap_landmark_id> &lan
 overmap_special copy_special_with_max_occurrences( const overmap_special_id &id, int max_occ )
 {
     overmap_special copy = *id;
+    copy.was_loaded = true;
     const JsonValue jv = json_loader::from_string(
                              R"({ "type": "overmap_special", "occurrences": [ 0, )" +
                              std::to_string( max_occ ) + " ] }" );
