@@ -797,7 +797,7 @@
       [ "EAT_FOOD", 100 ]
     ],
     "death_drops": "feral_slinger_death_drops",
-    "upgrades": { false },
+    "upgrades": false,
     "zombify_into": "mon_zombie",
     "fungalize_into": "mon_feral_human_pipe_fungal_infected",
     "anger_triggers": [ "FRIEND_DIED", "FRIEND_ATTACKED", "HURT", "PLAYER_CLOSE", "PLAYER_WEAK" ],
