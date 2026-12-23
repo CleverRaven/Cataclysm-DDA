@@ -597,10 +597,6 @@
     "//": "This group does not spawn anywhere, it exists only to set Exodii merchant prices",
     "subtype": "distribution",
     "entries": [
-      { "item": "50ss", "prob": 1 },
-      { "item": "50match", "prob": 1 },
-      { "item": "50bmg", "prob": 1 },
-      { "item": "50_incendiary", "prob": 1 },
       { "item": "9mm", "prob": 1 },
       { "item": "9mmP", "prob": 1 },
       { "item": "9mmP2", "prob": 1 },
@@ -610,7 +606,24 @@
       { "item": "556_mk262", "prob": 1 },
       { "item": "556_mk318", "prob": 1 },
       { "item": "556_m855a1", "prob": 1 },
-      { "item": "556_incendiary", "prob": 1 }
+      { "item": "556_incendiary", "prob": 1 },
+      { "item": "308", "prob": 1 },
+      { "item": "762_51", "prob": 1 },
+      { "item": "762_51_m993", "prob": 1 },
+      { "item": "762_51_incendiary", "prob": 1 }
+    ]
+  },
+  {
+    "id": "exodii_pay_extra_for_fittycal",
+    "type": "item_group",
+    "//": "This group does not spawn anywhere, it exists only to set Exodii merchant prices",
+    "subtype": "distribution",
+    "entries": [
+      { "item": "50ss", "prob": 1 },
+      { "item": "50match", "prob": 1 },
+      { "item": "50bmg", "prob": 1 },
+      { "item": "50_incendiary", "prob": 1 },
+      { "item": "m2browning", "prob": 1 }
     ]
   },
   {
