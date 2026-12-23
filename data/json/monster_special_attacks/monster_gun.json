@@ -204,7 +204,7 @@
     "skill": "throw",
     "ammo": [ "rock" ],
     "ammo_effects": [ "NO_PENETRATE_OBSTACLES" ],
-    "ranged_damage": { "damage_type": "bash", "amount": 0 },
+    "ranged_damage": { "damage_type": "bash", "amount": 20 },
     "clip_size": 1,
     "weight": "540 g",
     "volume": "210 ml",
@@ -224,7 +224,7 @@
         "ammo_restriction": { "rock": 1000 }
       }
     ],
-    "melee_damage": { "bash": 100 }
+    "melee_damage": { "bash": 2 }
   },
   {
     "id": "bone_dart_launcher",
