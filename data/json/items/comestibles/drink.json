@@ -1678,6 +1678,7 @@
     "flags": [ "EATEN_COLD", "NUTRIENT_OVERRIDE", "DECAYS_IN_AIR" ],
     "name": { "str_sp": "clean water" },
     "description": "Fresh, clean water.  The best thing to quench your thirst and clean your wounds.",
+    "ascii_picture": "clean_water",
     "display_type": "BY_VOLUME",
     "container": "bottle_plastic",
     "sealed": true,
