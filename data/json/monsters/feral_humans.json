@@ -787,7 +787,7 @@
         "ammo_type": "rock",
         "no_ammo_sound": "",
         "fake_skills": [ [ "throw", 6 ] ],
-        "fake_str": 8,
+        "fake_str": 16,
         "condition": { "not": { "u_has_effect": "maimed_arm" } },
         "require_targeting_player": false,
         "ranges": [ [ 4, 10, "DEFAULT" ] ],
