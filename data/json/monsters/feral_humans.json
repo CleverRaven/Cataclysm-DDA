@@ -795,7 +795,6 @@
       },
       [ "BROWSE", 100 ],
       [ "EAT_FOOD", 100 ],
-      },
     "death_drops": "feral_slinger_death_drops",
     "upgrades": { false },
     "zombify_into": "mon_zombie",
