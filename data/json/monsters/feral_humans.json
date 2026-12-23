@@ -589,7 +589,7 @@
     "id": "mon_feral_human_slinger",
     "type": "MONSTER",
     "name": { "str": "feral slinger" },
-    "description": "A humanoid creature that barely resembles what it once was. Still living, this stretched and gaunt visage pats idly at a satchelbag swung across its back, occasionally drawing out a stone.", 
+    "description": "A human who has clearly lost their wits, but not their intelligence. With a wide smile strapped across their face, this madman cackles as they string a rock into a home-made sling staff.", 
     "default_faction": "zombie",
     "looks_like": "chud",
     "bodytype": "human",
@@ -615,7 +615,7 @@
     "vision_day": 45,
     "vision_night": 10,
     "path_settings": { "max_dist": 45, "allow_open_doors": true, "avoid_traps": true, "avoid_sharp": true },
-    "starting_ammo": { "rock": 1000 },
+    "starting_ammo": { "rock": 30 },
     "special_attacks": [
       {
         "type": "gun",
@@ -625,11 +625,11 @@
         "ammo_type": "rock",
         "no_ammo_sound": "",
         "fake_skills": [ [ "throw", 6 ] ],
-        "fake_str": 8,
+        "fake_str": 10,
         "condition": { "not": { "u_has_effect": "maimed_arm" } },
         "require_targeting_player": false,
-        "ranges": [ [ 4, 10, "DEFAULT" ] ],
-        "description": "The slinger hurls a stone!"
+        "ranges": [ [ 4, 12, "DEFAULT" ] ],
+        "description": "The slinger flings a stone!"
       },
       [ "BROWSE", 100 ],
       [ "EAT_FOOD", 100 ],
@@ -653,6 +653,7 @@
       "DROPS_AMMO",
       "WIELDED_WEAPON",
       "EATS",
+      "DROPS_AMMO",
       "KEEP_DISTANCE"
     ]
   },
