@@ -212,7 +212,7 @@
     "to_hit": { "grip": "solid", "length": "hand", "surface": "any", "balance": "neutral" },
     "loudness": 2,
     "range": 10,
-    "dispersion": 150,
+    "dispersion": 300,
     "durability": 8,
     "pocket_data": [
       {
