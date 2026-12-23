@@ -341,8 +341,13 @@ class item_pocket
             capacity_mult = m;
         }
 
-        // tries to put an item in the pocket. returns false if failure
+        // tries to insert a copy of the item into the pocket
+        // @return the copied item if successful
         ret_val<item *> insert_item( const item &it, bool into_bottom = false,
+                                     bool restack_charges = true, bool ignore_contents = false );
+        // for std::move(); NOT for existing items; ONLY for temporary item copies or new item spawns
+        // @return the moved item if successful
+        ret_val<item *> insert_item( item &it, bool into_bottom = false,
                                      bool restack_charges = true, bool ignore_contents = false );
         /**
           * adds an item to the pocket with no checks

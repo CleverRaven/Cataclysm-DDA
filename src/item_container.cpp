@@ -840,7 +840,10 @@ int item::fill_with( const item &contained, const int amount,
             }
         }
 
-        ret_val<item *> result = pocket->insert_item( contained_item, into_bottom );
+        // `contained_item` is copied from the function parameter as a hack for charges;
+        // this const copy is required so as to not move the temporary `contained_item` with insert_item()
+        const item contained_item_copy = contained_item;
+        ret_val<item *> result = pocket->insert_item( contained_item_copy, into_bottom );
         if( !result.success() ) {
             if( count_by_charges ) {
                 debugmsg( "charges per remaining pocket volume does not fit in that very volume: %s",
@@ -1190,7 +1193,7 @@ void item::favorite_settings_menu( item_location il )
     contents.favorite_settings_menu( std::move( il ) );
 }
 
-void item::combine( const item_contents &read_input, bool convert )
+void item::combine( item_contents &read_input, bool convert )
 {
     contents.combine( read_input, convert );
 }

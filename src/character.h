@@ -1922,7 +1922,8 @@ class Character : public Creature, public visitable
          * Stores an item inside another consuming moves proportional to weapon skill and volume.
          * Note: This method bypasses pocket settings.
          * @param container Container in which to store the item
-         * @param put Item to add to the container
+         * @param pocket check inside to find better pockets for item, fallback to this pocket otherwise
+         * @param put Item located on Character; removed from source then added to destination pocket/container
          * @param penalties Whether item volume and temporary effects (e.g. GRABBED, DOWNED) should be considered.
          * @param base_cost Cost due to storage type.
          */

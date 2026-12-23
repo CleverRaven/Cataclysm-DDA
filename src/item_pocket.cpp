@@ -1782,7 +1782,7 @@ static void move_to_parent_pocket_recursive( map &here, const tripoint_bub_ms &p
                 carrier->add_msg_if_player( m_bad, _( "Your %1$s falls into your %2$s." ),
                                             it.display_name(), loc.parent_item()->label( 1 ) );
             }
-            parent_pocket->insert_item( it );
+            parent_pocket->insert_item( item( it ) );
             return;
         }
         if( loc.where() == item_location::type::container ) {
@@ -2220,12 +2220,13 @@ int item_pocket::fill_with( const item &contained, Character &guy, int amount,
     }
 
     contained_item.handle_pickup_ownership( guy );
-    ret_val<item *> result = insert_item( contained_item );
+    ret_val<item *> result = insert_item( item( contained_item ) );
     if( !result.success() ) {
         debugmsg( "charges per remaining pocket volume does not fit in that very volume" );
         return 0;
     }
 
+    // using charges from `contained_item`, NOT `result`!
     num_contained += contained_item.charges;
     if( allow_unseal ) {
         unseal();
@@ -2239,7 +2240,7 @@ std::list<item> &item_pocket::edit_contents()
     return contents;
 }
 
-ret_val<item *> item_pocket::insert_item( const item &it,
+ret_val<item *> item_pocket::insert_item( item &it,
         const bool into_bottom, bool restack_charges, bool ignore_contents )
 {
     ret_val<item_pocket::contain_code> containable = can_contain( it, ignore_contents );
@@ -2248,24 +2249,34 @@ ret_val<item *> item_pocket::insert_item( const item &it,
         return ret_val<item *>::make_failure( nullptr, containable.str() );
     }
 
+    const bool item_count_by_charges = it.count_by_charges();
+    const units::volume item_volume = it.volume();
+    const units::mass item_weight = it.weight();
     item *inserted = nullptr;
     if( !into_bottom ) {
-        contents.push_front( it );
+        contents.push_front( std::move( it ) );
         inserted = &contents.front();
     } else {
-        contents.push_back( it );
+        contents.push_back( std::move( it ) );
         inserted = &contents.back();
     }
-    if( restack_charges && it.count_by_charges() ) {
+    if( restack_charges && item_count_by_charges ) {
         inserted = restack( inserted );
     }
     if( bulk_fill_volume ) {
         // restack conserves total volume/weight, so the inserted item's own
         // contribution is the delta regardless of any merge.
-        *bulk_fill_volume += it.volume();
-        *bulk_fill_weight += it.weight();
+        *bulk_fill_volume += item_volume;
+        *bulk_fill_weight += item_weight;
     }
     return ret_val<item *>::make_success( inserted );
+}
+
+ret_val<item *> item_pocket::insert_item( const item &it,
+        const bool into_bottom, bool restack_charges, bool ignore_contents )
+{
+    item item_copy = it;
+    return insert_item( item_copy, into_bottom, restack_charges, ignore_contents );
 }
 
 std::pair<item_location, item_pocket *> item_pocket::best_pocket_in_contents(

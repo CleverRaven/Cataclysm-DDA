@@ -3488,7 +3488,8 @@ bool item::reload( Character &u, item_location ammo, int qty, int pocket_index )
             }
         }
 
-        ret_val<item *> ins = target_pocket->insert_item( *ammo );
+        // put a copy of `ammo` inside the pocket, then remove the item_location
+        ret_val<item *> ins = target_pocket->insert_item( item( *ammo ) );
         if( !ins.success() ) {
             // Restore the ejected magazine on failure.
             if( !magazine_removed.is_null() ) {

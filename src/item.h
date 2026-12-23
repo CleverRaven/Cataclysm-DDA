@@ -3475,7 +3475,7 @@ class item
          */
         void favorite_settings_menu( item_location il );
 
-        void combine( const item_contents &read_input, bool convert = false );
+        void combine( item_contents &read_input, bool convert = false );
 
         bool is_collapsed() const;
 

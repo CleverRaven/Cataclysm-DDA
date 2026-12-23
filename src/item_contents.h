@@ -338,7 +338,9 @@ class item_contents
          * pocket, items will be successfully inserted without regard to volume, length, or any
          * other restrictions, since these pockets are not considered to be normal "containers".
          */
-        ret_val<item *> insert_item( const item &it, pocket_type pk_type,
+        ret_val<item *> insert_item( const item &it_copy, pocket_type pk_type,
+                                     bool ignore_contents = false, bool unseal_pockets = false );
+        ret_val<item *> insert_item( item &it, pocket_type pk_type,
                                      bool ignore_contents = false, bool unseal_pockets = false );
         void force_insert_item( const item &it, pocket_type pk_type );
         bool can_unload_liquid() const;
@@ -455,8 +457,8 @@ class item_contents
         void info( std::vector<iteminfo> &info, const iteminfo_query *parts ) const;
 
         /** Read the items in the MOD pocket only. */
-        void read_mods( const item_contents &read_input );
-        void combine( const item_contents &read_input, bool convert = false, bool into_bottom = false,
+        void read_mods( item_contents &read_input );
+        void combine( item_contents &read_input, bool convert = false, bool into_bottom = false,
                       bool restack_charges = true, bool ignore_contents = false );
 
         void serialize( JsonOut &json ) const;
