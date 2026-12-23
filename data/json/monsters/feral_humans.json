@@ -589,7 +589,7 @@
     "id": "mon_feral_human_slinger",
     "type": "MONSTER",
     "name": { "str": "feral slinger" },
-    "description": "A humanoid creature that barely resembles what it once was. Still living, this stretched and gaunt visage pats idly at a satchelbag swung across its back, occasionally drawing out a stone.",
+    "description": "A humanoid creature that barely resembles what it once was. Still living, this stretched and gaunt visage pats idly at a satchelbag swung across its back, occasionally drawing out a stone.", 
     "default_faction": "zombie",
     "looks_like": "chud",
     "bodytype": "human",
