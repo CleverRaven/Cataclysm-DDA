@@ -144,19 +144,19 @@
   {
     "type": "monster_attack",
     "attack_type": "melee",
-    "id": "feral_weapon_knife_chef",
+    "id": "feral_weapon_slasher_knife",
     "cooldown": 1,
     "move_cost": 72,
-    "accuracy": 2,
+    "accuracy": 3,
     "//": "Feral melee skill + weapon's to hit, so 3-1=2",
-    "damage_max_instance": [ { "damage_type": "bash", "amount": 2 }, { "damage_type": "stab", "amount": 14 } ],
+    "damage_max_instance": [ { "damage_type": "bash", "amount": 2 }, { "damage_type": "stab", "amount": 18 } ],
     "condition": { "test_eoc": "is_disarmed" },
-    "hit_dmg_u": "%1$s hits your %2$s with a knife!",
-    "hit_dmg_npc": "%1$s hits <npcname>'s %2$s with a knife!",
-    "miss_msg_u": "%1$s tries to hit you, but you dodge!",
-    "miss_msg_npc": "%1$s tries to hit <npcname>, but they dodge!",
-    "no_dmg_msg_u": "%1$s hits your %2$s without penetrating your armor.",
-    "no_dmg_msg_npc": "%1$s hits <npcname>'s %2$s without penetrating their armor."
+    "hit_dmg_u": "%1$s stabs your %2$s with a knife!",
+    "hit_dmg_npc": "%1$s stabs <npcname>'s %2$s with a knife!",
+    "miss_msg_u": "%1$s tries to stab you, but you dodge!",
+    "miss_msg_npc": "%1$s tries to stab <npcname>, but they dodge!",
+    "no_dmg_msg_u": "%1$s stabs your %2$s without penetrating your armor.",
+    "no_dmg_msg_npc": "%1$s stabs <npcname>'s %2$s without penetrating their armor."
   },
   {
     "type": "monster_attack",
