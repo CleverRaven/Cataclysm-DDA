@@ -1641,6 +1641,7 @@
     "copy-from": "water_clean",
     "name": { "str_sp": "water" },
     "description": "Water, the stuff of life, necessary for all kinds of crafting, cleaning, and avoiding an agonizing death by dehydration.  You should boil or purify it before using it as drinking water.",
+    "ascii_picture": "water",
     "display_type": "BY_VOLUME",
     "color": "light_blue",
     "container": "bottle_plastic",
