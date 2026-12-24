@@ -92,12 +92,12 @@
     "category": "other",
     "id": "apple_gold",
     "name": { "str": "golden apple" },
-    "description": "An apple made of solid gold.  It is, of course, inedible.",
+    "description": "An apple made of solid gold.  It is entirely inedible.",
     "variants": [
       {
         "id": "golden_apple_bit",
         "name": { "str": "golden apple" },
-        "description": "An apple made of solid gold.  It is, of course, inedible - though, this one has indents in its surface, resembling human teeth.",
+        "description": "An apple made of solid gold.  It is, entirely inedible - though, this one has indents in its surface, resembling human teeth.",
         "weight": 0,
         "append": false
       }
