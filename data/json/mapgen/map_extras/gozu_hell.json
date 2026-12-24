@@ -135,9 +135,6 @@
     }
   },
   {
-    
-  },
-  {
     "type": "mapgen",
     "update_mapgen_id": "mx_gozu_hell_floating_sand",
     "object": {
