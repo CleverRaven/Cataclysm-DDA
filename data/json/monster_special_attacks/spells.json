@@ -1547,10 +1547,10 @@
         "then": [
           { "u_add_effect": "blind", "duration": 0 },
           { "u_add_effect": "effect_temporary_levitation", "duration": 0 },
-          { 
+          {
             "if": { "current_dimension": "portal_storm_dungeon_dimension" },
             "then": { "alter_timed_events": "portal_dungeon" }
-          },  
+          },
           {
             "u_travel_to_dimension": "gozu_hell",
             "npc_travel_radius": 0,
