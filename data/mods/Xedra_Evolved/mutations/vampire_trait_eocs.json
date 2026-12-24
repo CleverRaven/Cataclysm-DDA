@@ -1246,7 +1246,6 @@
           }
         ]
       },
-  
       {
         "foreach": "ids",
         "target": "bodypart",
