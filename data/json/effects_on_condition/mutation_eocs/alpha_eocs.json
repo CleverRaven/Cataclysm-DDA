@@ -12,10 +12,31 @@
       },
       {
         "u_add_morale": "morale_alpha_perfect_cbm_contamination",
-        "bonus": -25,
-        "max_bonus": -25,
+        "bonus": -15,
+        "max_bonus": -15,
         "duration": "30 hours",
         "decay_start": "30 hours"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_ALPHA_PERFECT_MUTATION_CBM_CHECKS",
+    "eoc_type": "EVENT",
+    "required_event": "removes_cbm",
+    "condition": { "u_has_trait": "NO_CBM_ALPHA" },
+    "//": "Total morale bonus is +45 unless it's the last CBM you remove",
+    "effect": [
+      {
+        "u_message": "As you wake up, your skin crawls.  This filthy metal in your flesh--you have to get it out",
+        "type": "bad"
+      },
+      {
+        "u_add_morale": "morale_alpha_perfect_cbm_removal",
+        "bonus": 60,
+        "max_bonus": 60,
+        "duration": "72 hours",
+        "decay_start": "36 hours"
       }
     ]
   }
