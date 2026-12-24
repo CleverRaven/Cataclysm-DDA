@@ -182,7 +182,7 @@ Scratches should bleed less than cuts, lacerations caused by bash damage should 
 
 Bruises should hinder you less than other types of wounds.
 
-Align bleed values to the ones in body_parts.json (/data/mods/aftershock_exoplanet/body_parts.json or /data/mods/Isolation-Protocol/body_parts.json) unless being instructed otherwise by a dev with medical experience or working on atipical anatomy.
+Align bleed values to the ones in body_parts.json (/data/mods/aftershock_exoplanet/body_parts.json or /data/mods/Isolation-Protocol/body_parts.json) unless being instructed otherwise by a dev with medical experience or working on atipical anatomy by looking at the specific bodypart you're making the wound for (if adding wound for all bodyparts, use any, but specify which you used), and dividing the average of the damage range the wound has (1-10 for example having an average of 5) by the dmg_scale_incriment for the specific damage type.
 Ideally, there should be no wounds that bleed 1 (redcell and blood vitamin per second). Wounds should only bleed if the bleeding is significant enough that it has to be adressed seperately.
 
 If a wound bleeds significantly (this applies to every wound that bleeds), it would heavily benefit from stitches. If a wound would benefit from stitches, healing without them will halve the speed and make the wound scar. A very bad wound should scar even with stiches, but the scar shouldn't be as bad.

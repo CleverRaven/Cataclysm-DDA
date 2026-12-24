@@ -2,6 +2,8 @@
 
 Wound is a type, that affects specific bodyparts. It's similar in this to effects, but it can be applied only on specific bodyparts, and their ability to be aided/repaired using wound_fix.
 
+Please also see [Wounds](/doc/design-balance.md#wound-design) for balancing wounds.
+
 ### wound
 
 ```jsonc
