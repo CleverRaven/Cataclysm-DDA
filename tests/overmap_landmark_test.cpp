@@ -1,5 +1,3 @@
-#include "cata_catch.h"
-
 #include <cmath>
 #include <functional>
 #include <memory>
@@ -14,6 +12,7 @@
 #include <vector>
 
 #include "avatar.h"
+#include "cata_catch.h"
 #include "cata_scope_helpers.h"
 #include "character.h"
 #include "city.h"
@@ -25,7 +24,6 @@
 #include "flexbuffer_json.h"
 #include "game.h"
 #include "json.h"
-#include "json_error.h"
 #include "json_loader.h"
 #include "line.h"
 #include "map_scale_constants.h"
