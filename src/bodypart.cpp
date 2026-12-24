@@ -1250,7 +1250,7 @@ std::optional<wound_severity> bodypart::get_bleeding_wound_severity() const
 bool bodypart::has_fixable_wound() const
 {
     return std::any_of( wounds.begin(), wounds.end(), []( const wound & wd ) {
-        return !wd.type->fixes.empty();
+        return wd.is_fixable();
     } );
 }
 
