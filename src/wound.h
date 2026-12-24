@@ -29,6 +29,9 @@ struct wound_progress_timer;
 
 using wound_type_progress_timer_id = std::string;
 
+using prog_timer_list = std::map<wound_type_progress_timer_id, wound_progress_timer>;
+using prog_timer_instance = prog_timer_list::value_type;
+
 // todo cleanup and switch flag_ids with wound_flag_id and wound_timer_flag_id, for better clarity
 using wound_flag_id = flag_id;
 using wound_timer_flag_id = flag_id;
@@ -77,6 +80,7 @@ struct wound_type_progress_timer {
     // timer is dynamic if it is inserted into wound rather than being part of wound initially
     // maybe make it flag instead of bool?
     bool dynamic = false;
+    std::vector<effect_on_condition_id> eocs;
 
     time_duration evaluate_time() const;
     std::string get_message() const;
@@ -166,6 +170,7 @@ class wound_type
         void deserialize( const JsonObject &jo );
         static void finalize_all();
         void finalize_hp_retention();
+        //
         float get_hp_retention() const {
             return hp_retention;
         }
@@ -182,7 +187,7 @@ class wound_type
         // assigns the pain to the wound. Is modified by effects that work at wound application
         int evaluate_pain( const Character *who, bodypart_str_id bp ) const;
 
-        std::vector<wound_progress_timer> assign_progress_timers() const;
+        prog_timer_list assign_progress_timers() const;
 
         int get_limit() const;
 
@@ -257,10 +262,7 @@ class wound_type
 };
 
 struct wound_update_return {
-    std::optional<wound_type_id> progress_to_wound;
-    std::string message;
-    bool delete_wound = false;
-    // todo: add eoc
+    std::optional<wound_type_progress_timer_id> selected_progress;
 };
 
 struct wound_progress_timer {
@@ -298,7 +300,7 @@ class wound
         void deserialize( const JsonObject &jsin );
         float healing_percentage() const;
         void mod_pain( int mod );
-        // return how much pain this specific wound gives you, reduced depending on how long the wound presented and character effects.
+        // return how much pain this specific wound gives you
         // not affected by limb pain_mod since this one was applied at evaluation
         // painkillers are not applied as well, they are applied at character as a whole
         int get_pain( const Character *who ) const;
@@ -328,7 +330,7 @@ class wound
 
         // creates a new wound, inheriting whichever properties new wound has to have to be a proper continuation of passed wound
         // effectively a glorified constructor
-        wound handle_wound_transform( wound_type_id new_wd_id, const Character &who,
+        wound handle_wound_transform( const wound_type_progress_timer &timer, const Character &who,
                                       bodypart_str_id bp ) const;
 
         wound &operator+=( const wound &wd ) {
@@ -346,7 +348,7 @@ class wound
             return type->has_flag( fl );
         }
 
-        bool has_timer_flag( const flag_id &fl ) const;
+        bool has_timer_flag( const wound_timer_flag_id &fl ) const;
 
     private:
         // how much pain this specific wound provide.
@@ -357,8 +359,9 @@ class wound
 
     public:
 
-        // our wound will transform into this one, in time
-        std::vector<wound_progress_timer> progress_timer;
+        // handles some additional flags applied to wound while timer present,
+        // or transforms it into another type
+        prog_timer_list progress_timer;
 
         friend class medical_ui;
 };
