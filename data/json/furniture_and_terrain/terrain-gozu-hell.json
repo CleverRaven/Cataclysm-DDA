@@ -102,7 +102,7 @@
   },
   {
     "type": "terrain",
-    "id": "t_gozu_hell_gold_tree",
+    "id": "t_gozu_hell_gold_tree_harvested",
     "name": "golden apple tree",
     "description": "This tree looks strangely picturesque, despite the environment around it.  It doesn't match any tree on earth, but it has features of both the yew and palm families, and carries shiny, golden fruits on its branches.  The leaves are completely still, and the tree itself casts no shade.",
     "copy-from": "t_gozu_hell_gold_tree",
