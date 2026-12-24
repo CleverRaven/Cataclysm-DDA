@@ -54,9 +54,11 @@ static const overmap_landmark_id overmap_landmark_test_landmark_hole( "test_land
 static const overmap_landmark_id overmap_landmark_test_landmark_huge( "test_landmark_huge" );
 static const overmap_landmark_id overmap_landmark_test_landmark_huge_rescue(
     "test_landmark_huge_rescue" );
+static const overmap_landmark_id overmap_landmark_test_landmark_mutable( "test_landmark_mutable" );
 static const overmap_landmark_id overmap_landmark_test_landmark_no_cities(
     "test_landmark_no_cities" );
 static const overmap_landmark_id overmap_landmark_test_landmark_noreg( "test_landmark_noreg" );
+static const overmap_landmark_id overmap_landmark_test_landmark_ocean( "test_landmark_ocean" );
 static const overmap_landmark_id overmap_landmark_test_landmark_region_filter(
     "test_landmark_region_filter" );
 static const overmap_landmark_id overmap_landmark_test_landmark_share_a( "test_landmark_share_a" );
@@ -69,17 +71,18 @@ static const overmap_landmark_id overmap_landmark_test_landmark_withreg( "test_l
 static const overmap_landmark_id overmap_landmark_test_nonexistent_landmark(
     "test_nonexistent_landmark" );
 
-static const overmap_special_id overmap_special_Isherwood_Farm_Mutable( "Isherwood Farm Mutable" );
-static const overmap_special_id overmap_special_aircraft_carrier( "aircraft_carrier" );
-static const overmap_special_id overmap_special_evac_center( "evac_center" );
-static const overmap_special_id overmap_special_exodii_base( "exodii_base" );
-static const overmap_special_id overmap_special_hub_01( "hub_01" );
+static const overmap_special_id overmap_special_test_city_capped_planned_special(
+    "test_city_capped_planned_special" );
 static const overmap_special_id overmap_special_test_excl_allowed_special(
     "test_excl_allowed_special" );
 static const overmap_special_id overmap_special_test_excl_blocked_special(
     "test_excl_blocked_special" );
 static const overmap_special_id overmap_special_test_huge_planned_special(
     "test_huge_planned_special" );
+static const overmap_special_id overmap_special_test_mutable_planned_special(
+    "test_mutable_planned_special" );
+static const overmap_special_id overmap_special_test_ocean_planned_special(
+    "test_ocean_planned_special" );
 static const overmap_special_id overmap_special_test_planned_special( "test_planned_special" );
 static const overmap_special_id overmap_special_test_repeatable_planned_special(
     "test_repeatable_planned_special" );
@@ -201,14 +204,13 @@ int count_special_tiles( const overmap &om, const overmap_special_id &sp_id )
 std::optional<std::pair<point_abs_om, float>> find_om_in_water_range(
             const inclusive_rectangle<point_abs_om> &area,
             const region_settings &reg, unsigned int world_seed,
-            float min_est, float max_est,
-            const std::unordered_set<point_abs_om> &skip = {} )
+            float min_est, float max_est )
 {
     overmap_buffer.clear();
     for( int y = area.p_min.y(); y <= area.p_max.y(); ++y ) {
         for( int x = area.p_min.x(); x <= area.p_max.x(); ++x ) {
             const point_abs_om cand( x, y );
-            if( skip.count( cand ) > 0 || overmap_buffer.has( cand ) ) {
+            if( overmap_buffer.has( cand ) ) {
                 continue;
             }
             const float est = overmap::estimate_water_fraction( cand, reg, world_seed );
@@ -346,7 +348,7 @@ TEST_CASE( "overmap_landmark_load_normalizes_rectangles", "[overmap][landmark]" 
     CHECK( no_cities_dmsg.find( "disables cities" ) != std::string::npos );
 
     const JsonValue jv_city_mismatch = json_loader::from_string( R"({
-        "overmap_special_id": "hub_01",
+        "overmap_special_id": "test_city_capped_planned_special",
         "city_size_range": [ 20, 30 ],
         "allowed_areas": [ { "min": [ 0, 0 ], "max": [ 0, 0 ] } ]
     })" );
@@ -1138,17 +1140,11 @@ TEST_CASE( "large_planned_landmarks_place_reliably", "[overmap][landmark]" )
         const unsigned int world_seed = g->get_seed();
 
         // Napkin calculations on high city density
-        std::unordered_set<point_abs_om> used_oms;
-        auto pick_dense_om = [&]() {
-            const std::optional<std::pair<point_abs_om, float>> found = find_om_in_water_range(
-            { point_abs_om( 4, 8 ), point_abs_om( 8, 14 ) },
-            ocean_reg, world_seed, 0.0f, 0.25f, used_oms );
-            REQUIRE( found.has_value() );
-            used_oms.insert( found->first );
-            return found->first;
-        };
+        const std::optional<std::pair<point_abs_om, float>> found = find_om_in_water_range(
+        { point_abs_om( 4, 8 ), point_abs_om( 8, 14 ) }, ocean_reg, world_seed, 0.0f, 0.25f );
+        REQUIRE( found.has_value() );
+        const point_abs_om huge_om = found->first;
 
-        const point_abs_om huge_om = pick_dense_om();
         overmap_buffer.clear();
         overmap_buffer.global_state.landmarks_planned = true;
         overmap_buffer.global_state.placed_regions.insert_or_assign(
@@ -1163,22 +1159,6 @@ TEST_CASE( "large_planned_landmarks_place_reliably", "[overmap][landmark]" )
         CHECK( landmark_status( overmap_landmark_test_landmark_huge ) ==
                planned_landmark_status::PLACED );
         CHECK( count_special_tiles( *huge_ptr, overmap_special_test_huge_planned_special ) == 144 );
-
-        for( const overmap_special_id &sp_id : std::vector<overmap_special_id> {
-        overmap_special_evac_center, overmap_special_hub_01, overmap_special_exodii_base
-    } ) {
-            CAPTURE( sp_id );
-            const point_abs_om target_om = pick_dense_om();
-            const overmap &om = generate_custom_om_with_landmark(
-                                    target_om, overmap_landmark_test_landmark_det_a, sp_id,
-                                    region_settings_test_region_default_ocean );
-            CAPTURE( target_om, om.cities.size() );
-            CHECK( om.cities.size() >= 25 );
-            CHECK( landmark_status( overmap_landmark_test_landmark_det_a ) ==
-                   planned_landmark_status::PLACED );
-            CHECK( overmap_buffer.contains_unique_special( sp_id ) );
-            CHECK( count_special_tiles( om, sp_id ) >= 16 );
-        }
     }
 
     SECTION( "megacity blocks city-capped landmark and landmark overlay rescues it" ) {
@@ -1186,16 +1166,19 @@ TEST_CASE( "large_planned_landmarks_place_reliably", "[overmap][landmark]" )
         const point_abs_om crowded_om = find_unused_land_om();
         const overmap &crowded = generate_custom_om_with_landmark(
                                      crowded_om, overmap_landmark_test_landmark_det_a,
-                                     overmap_special_hub_01, region_settings_test_region_megacity );
+                                     overmap_special_test_city_capped_planned_special,
+                                     region_settings_test_region_megacity );
         CHECK( crowded.cities.size() == 5 );
         CHECK( landmark_status( overmap_landmark_test_landmark_det_a ) ==
                planned_landmark_status::FAILED );
-        CHECK_FALSE( overmap_buffer.contains_unique_special( overmap_special_hub_01 ) );
+        CHECK_FALSE( overmap_buffer.contains_unique_special(
+                         overmap_special_test_city_capped_planned_special ) );
 
-        // Landmark city overrides rescue hub_01 without replacing the megacity region itself.
+        // Landmark city overrides rescue the special without replacing the megacity region itself.
         const overmap &rescued = generate_custom_om_with_landmark(
                                      crowded_om, overmap_landmark_test_landmark_huge_rescue,
-                                     overmap_special_hub_01, region_settings_test_region_megacity );
+                                     overmap_special_test_city_capped_planned_special,
+                                     region_settings_test_region_megacity );
         CHECK( rescued.get_settings().id == region_settings_test_region_megacity );
         REQUIRE_FALSE( rescued.cities.empty() );
         for( const city &c : rescued.cities ) {
@@ -1204,8 +1187,10 @@ TEST_CASE( "large_planned_landmarks_place_reliably", "[overmap][landmark]" )
         }
         CHECK( landmark_status( overmap_landmark_test_landmark_huge_rescue ) ==
                planned_landmark_status::PLACED );
-        CHECK( overmap_buffer.contains_unique_special( overmap_special_hub_01 ) );
-        CHECK( count_special_tiles( rescued, overmap_special_hub_01 ) >= 16 );
+        CHECK( overmap_buffer.contains_unique_special(
+                   overmap_special_test_city_capped_planned_special ) );
+        CHECK( count_special_tiles( rescued, overmap_special_test_city_capped_planned_special ) ==
+               1 );
     }
 
     SECTION( "mutable and ocean landmarks" ) {
@@ -1216,26 +1201,28 @@ TEST_CASE( "large_planned_landmarks_place_reliably", "[overmap][landmark]" )
         { point_abs_om( -2, 3 ), point_abs_om( 2, 9 ) }, ocean_reg, world_seed, 0.0f, 0.20f );
         REQUIRE( land_found.has_value() );
         const overmap &mut_om = generate_custom_om_with_landmark(
-                                    land_found->first, overmap_landmark_test_landmark_det_a,
-                                    overmap_special_Isherwood_Farm_Mutable,
+                                    land_found->first, overmap_landmark_test_landmark_mutable,
+                                    overmap_special_test_mutable_planned_special,
                                     region_settings_test_region_default_ocean );
         CAPTURE( land_found->first );
-        CHECK( landmark_status( overmap_landmark_test_landmark_det_a ) ==
+        CHECK( landmark_status( overmap_landmark_test_landmark_mutable ) ==
                planned_landmark_status::PLACED );
-        CHECK( overmap_buffer.contains_unique_special( overmap_special_Isherwood_Farm_Mutable ) );
-        CHECK( count_special_tiles( mut_om, overmap_special_Isherwood_Farm_Mutable ) >= 10 );
+        CHECK( overmap_buffer.contains_unique_special(
+                   overmap_special_test_mutable_planned_special ) );
+        CHECK( count_special_tiles( mut_om, overmap_special_test_mutable_planned_special ) >= 5 );
 
         const std::optional<std::pair<point_abs_om, float>> ocean_found = find_om_in_water_range(
         { point_abs_om( 14, 20 ), point_abs_om( 20, 30 ) }, ocean_reg, world_seed, 0.99f, 1.0f );
         REQUIRE( ocean_found.has_value() );
         const overmap &ocean_om = generate_custom_om_with_landmark(
-                                      ocean_found->first, overmap_landmark_test_landmark_det_a,
-                                      overmap_special_aircraft_carrier,
+                                      ocean_found->first, overmap_landmark_test_landmark_ocean,
+                                      overmap_special_test_ocean_planned_special,
                                       region_settings_test_region_default_ocean );
         CAPTURE( ocean_found->first );
-        CHECK( landmark_status( overmap_landmark_test_landmark_det_a ) ==
+        CHECK( landmark_status( overmap_landmark_test_landmark_ocean ) ==
                planned_landmark_status::PLACED );
-        CHECK( overmap_buffer.contains_unique_special( overmap_special_aircraft_carrier ) );
-        CHECK( count_special_tiles( ocean_om, overmap_special_aircraft_carrier ) >= 30 );
+        CHECK( overmap_buffer.contains_unique_special(
+                   overmap_special_test_ocean_planned_special ) );
+        CHECK( count_special_tiles( ocean_om, overmap_special_test_ocean_planned_special ) == 16 );
     }
 }

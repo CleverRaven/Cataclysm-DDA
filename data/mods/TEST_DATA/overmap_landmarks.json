@@ -19,6 +19,16 @@
   },
   {
     "type": "overmap_special",
+    "id": "test_city_capped_planned_special",
+    "overmaps": [ { "point": [ 0, 0, 0 ], "overmap": "test_planned_landmark_oter" } ],
+    "locations": [ "wilderness" ],
+    "city_distance": [ 3, -1 ],
+    "city_sizes": [ 1, 16 ],
+    "occurrences": [ 0, 0 ],
+    "flags": [ "PLANNED_PLACEMENT", "GLOBALLY_UNIQUE" ]
+  },
+  {
+    "type": "overmap_special",
     "id": "test_repeatable_planned_special",
     "overmaps": [ { "point": [ 0, 0, 0 ], "overmap": "test_planned_landmark_oter" } ],
     "locations": [ "wilderness" ],
@@ -463,10 +473,85 @@
   {
     "type": "overmap_landmark",
     "id": "test_landmark_huge_rescue",
-    "overmap_special_id": "test_huge_planned_special",
+    "overmap_special_id": "test_city_capped_planned_special",
     "city_size_range": [ 4, 8 ],
     "city_spacing": 4,
     "allowed_areas": [ { "min": [ 0, 26 ], "max": [ 0, 26 ] } ],
+    "max_water_fraction": 1.0
+  },
+  {
+    "type": "overmap_special",
+    "id": "test_mutable_planned_special",
+    "subtype": "mutable",
+    "locations": [ "land" ],
+    "city_distance": [ 0, -1 ],
+    "occurrences": [ 0, 0 ],
+    "flags": [ "PLANNED_PLACEMENT", "GLOBALLY_UNIQUE" ],
+    "check_for_locations": [
+      [ [ 0, 0, 0 ], [ "land" ] ],
+      [ [ 1, 0, 0 ], [ "land" ] ],
+      [ [ 0, 1, 0 ], [ "land" ] ],
+      [ [ -1, 0, 0 ], [ "land" ] ],
+      [ [ 0, -1, 0 ], [ "land" ] ]
+    ],
+    "joins": [ "test_mut_join" ],
+    "overmaps": {
+      "center": {
+        "overmap": "test_planned_landmark_oter",
+        "north": "test_mut_join",
+        "east": "test_mut_join",
+        "south": "test_mut_join",
+        "west": "test_mut_join"
+      },
+      "edge": {
+        "overmap": "test_planned_landmark_oter",
+        "north": "test_mut_join",
+        "east": { "id": "test_mut_join", "type": "available" },
+        "south": { "id": "test_mut_join", "type": "available" },
+        "west": { "id": "test_mut_join", "type": "available" }
+      }
+    },
+    "root": "center",
+    "phases": [ [ { "overmap": "center", "max": { "poisson": 4 } } ], [ { "overmap": "edge", "weight": 1 } ] ]
+  },
+  {
+    "type": "overmap_landmark",
+    "id": "test_landmark_mutable",
+    "overmap_special_id": "test_mutable_planned_special",
+    "allowed_areas": [ { "min": [ -2, 3 ], "max": [ 2, 9 ] } ],
+    "max_water_fraction": 0.2
+  },
+  {
+    "type": "overmap_special",
+    "id": "test_ocean_planned_special",
+    "overmaps": [
+      { "point": [ 0, 0, 0 ], "overmap": "test_planned_landmark_oter" },
+      { "point": [ 1, 0, 0 ], "overmap": "test_planned_landmark_oter" },
+      { "point": [ 2, 0, 0 ], "overmap": "test_planned_landmark_oter" },
+      { "point": [ 3, 0, 0 ], "overmap": "test_planned_landmark_oter" },
+      { "point": [ 0, 1, 0 ], "overmap": "test_planned_landmark_oter" },
+      { "point": [ 1, 1, 0 ], "overmap": "test_planned_landmark_oter" },
+      { "point": [ 2, 1, 0 ], "overmap": "test_planned_landmark_oter" },
+      { "point": [ 3, 1, 0 ], "overmap": "test_planned_landmark_oter" },
+      { "point": [ 0, 2, 0 ], "overmap": "test_planned_landmark_oter" },
+      { "point": [ 1, 2, 0 ], "overmap": "test_planned_landmark_oter" },
+      { "point": [ 2, 2, 0 ], "overmap": "test_planned_landmark_oter" },
+      { "point": [ 3, 2, 0 ], "overmap": "test_planned_landmark_oter" },
+      { "point": [ 0, 3, 0 ], "overmap": "test_planned_landmark_oter" },
+      { "point": [ 1, 3, 0 ], "overmap": "test_planned_landmark_oter" },
+      { "point": [ 2, 3, 0 ], "overmap": "test_planned_landmark_oter" },
+      { "point": [ 3, 3, 0 ], "overmap": "test_planned_landmark_oter" }
+    ],
+    "locations": [ "ocean_surface" ],
+    "occurrences": [ 0, 0 ],
+    "rotate": false,
+    "flags": [ "OCEAN", "PLANNED_PLACEMENT", "GLOBALLY_UNIQUE" ]
+  },
+  {
+    "type": "overmap_landmark",
+    "id": "test_landmark_ocean",
+    "overmap_special_id": "test_ocean_planned_special",
+    "allowed_areas": [ { "min": [ 14, 20 ], "max": [ 20, 30 ] } ],
     "max_water_fraction": 1.0
   }
 ]
