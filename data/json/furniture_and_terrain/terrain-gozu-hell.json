@@ -102,7 +102,7 @@
     "type": "terrain",
     "id": "t_gozu_hell_grass",
     "name": "false grass",
-    "description": "Apon closer look at this perfectly cut grass, it is revealed to not be grass at all.  Almost like the fake grass of a minigolf course, although it isn't made of plastic.",
+    "description": "Upon closer look at this perfectly cut grass, it is revealed to not be grass at all.  Almost like the fake grass of a minigolf course, although it isn't made of plastic.",
     "looks_like": "t_grass",
     "symbol": ".",
     "color": "light_green",
