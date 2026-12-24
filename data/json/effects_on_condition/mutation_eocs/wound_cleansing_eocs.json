@@ -35,28 +35,6 @@
   },
   {
     "type": "effect_on_condition",
-    "id": "EOC_MEDICAL_MUTATIONS_CLEANING_WOUNDS",
-    "condition": { "u_has_trait": "INFIMMUNE" },
-    "deactivate_condition": { "not": { "u_has_trait": "INFIMMUNE" } },
-    "recurrence": [ "30 seconds", "3 minutes" ],
-    "effect": [
-      {
-        "if": {
-          "and": [
-            { "x_in_y_chance": { "x": 2, "y": 3 } },
-            { "and": [ { "u_has_trait": "INFIMMUNE" }, { "u_has_trait": "DISRESISTANT" } ] }
-          ]
-        },
-        "then": { "run_eocs": "EOC_INVOKE_CLEANING_WOUNDS" }
-      },
-      {
-        "if": { "and": [ { "u_has_trait": "INFIMMUNE" }, { "u_has_trait": "DISIMMUNE" } ] },
-        "then": { "run_eocs": "EOC_INVOKE_CLEANING_WOUNDS" }
-      }
-    ]
-  },
-  {
-    "type": "effect_on_condition",
     "id": "EOC_REGEN_MUTATIONS_STOP_BLEEDING",
     "condition": { "u_has_any_trait": [ "REGEN_LIZ", "REGEN" ] },
     "deactivate_condition": { "not": { "u_has_any_trait": [ "REGEN_LIZ", "REGEN" ] } },
