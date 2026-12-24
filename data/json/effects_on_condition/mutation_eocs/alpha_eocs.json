@@ -7,7 +7,7 @@
     "condition": { "and": [ { "u_has_bionics": "ANY" }, { "u_has_trait": "NO_CBM_ALPHA" } ] },
     "effect": [
       {
-        "u_message": "As you wake up, your skin crawls.  This filthy metal in your flesh--you have to get it out",
+        "u_message": "As you wake up, your skin crawls.  This filthy metal in your flesh--you have to get it out.",
         "type": "bad"
       },
       {
@@ -27,10 +27,7 @@
     "condition": { "u_has_trait": "NO_CBM_ALPHA" },
     "//": "Total morale bonus is +45 unless it's the last CBM you remove",
     "effect": [
-      {
-        "u_message": "As you wake up, your skin crawls.  This filthy metal in your flesh--you have to get it out",
-        "type": "bad"
-      },
+      { "u_message": "You are free of the metal tainting your flesh.", "type": "good" },
       {
         "u_add_morale": "morale_alpha_perfect_cbm_removal",
         "bonus": 60,
