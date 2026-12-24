@@ -97,14 +97,7 @@
       "hit_field": [ "fd_dust", 2 ],
       "destroyed_field": [ "fd_splinters", 1 ]
     }
-  },
-  {
-    "type": "terrain",
-    "id": "t_gozu_hell_gold_tree_harvested",
-    "description": "This tree looks strangely picturesque, despite the environment around it.  It doesn't match any tree on earth, but it has features of both the yew and palm families, and carries shiny, golden fruits on its branches.  The leaves are completely still.  The fruits are fake.",
-    "copy-from": "t_tree_dead",
-    "transforms_into": "t_tree_pecan_harvested"
-  },
+  }
   {
     "type": "terrain",
     "id": "t_gozu_hell_grass",
