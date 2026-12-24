@@ -97,7 +97,7 @@
       "hit_field": [ "fd_dust", 2 ],
       "destroyed_field": [ "fd_splinters", 1 ]
     }
-  }
+  },
   {
     "type": "terrain",
     "id": "t_gozu_hell_grass",

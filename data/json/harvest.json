@@ -343,7 +343,7 @@
   {
     "id": "gold_harv",
     "type": "harvest",
-    "entries": [ { "drop": "apple_gold", "base_num": [ 2, 5 ], "scale_num": [ 0, 0.5 ] } ]
+    "entries": [ { "drop": "apple_gold", "base_num": [ 1, 1 ], "scale_num": [ 0, 0.5 ] } ]
   },
   {
     "id": "crabapple_harv",
