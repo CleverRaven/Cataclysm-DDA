@@ -346,6 +346,20 @@
   },
   {
     "type": "MIGRATION",
+    "id": "rm13_armor",
+    "replace": "rm13_combat_armor",
+    "contents": [ { "id": "rm13_battery", "count": 1 } ],
+    "reset_item_vars": true
+  },
+  {
+    "type": "MIGRATION",
+    "id": "rm13_armor_on",
+    "replace": "rm13_combat_armor_on",
+    "contents": [ { "id": "rm13_battery", "count": 1 } ],
+    "reset_item_vars": true
+  },
+  {
+    "type": "MIGRATION",
     "id": "weather_reader",
     "replace": "geiger_off"
   },
