@@ -203,7 +203,7 @@
       },
       {
         "name": "Allow sugar crystals to form",
-        "time": "6 d 22 h 15 m",
+        "time": "2 w",
         "activity_level": "NO_EXERCISE",
         "batch_time_factors": [ 100, 1 ],
         "attention": "unattended",
@@ -322,7 +322,7 @@
       },
       {
         "name": "Allow sugar crystals to form",
-        "time": "6 d 22 h 15 m",
+        "time": "2 w",
         "activity_level": "NO_EXERCISE",
         "batch_time_factors": [ 100, 1 ],
         "attention": "unattended",
