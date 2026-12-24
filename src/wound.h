@@ -264,6 +264,7 @@ struct wound_update_return {
 };
 
 struct wound_progress_timer {
+    wound_progress_timer() = default;
     explicit wound_progress_timer( wound_type_progress_timer_id t_id );
 
     wound_type_progress_timer_id id;

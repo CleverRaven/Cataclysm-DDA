@@ -798,6 +798,7 @@ void wound::deserialize( const JsonObject &jsin )
 
     // migration, remove these two lines in 0.L
     const bool had_legacy_timers = jsin.has_array( "wound_progress_timer" );
+    jsin.read( "progress_timer", progress_timer );
     jsin.read( "hp_damage", hp_damage );
     jsin.read( "pain", pain );
 
