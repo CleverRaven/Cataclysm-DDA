@@ -109,8 +109,8 @@ jobs:
           GH_REPO: ${{ github.repository }}
           NEEDS_RELEASE_OUTPUTS_TIMESTAMP: ${{ needs.release.outputs.timestamp }}
         run: |
-          archive="cdda-tilesets-${NEEDS_RELEASE_OUTPUTS_TIMESTAMP}.tar.gz"
-          (cd gfx && tar --sort=name --owner=0 --group=0 --numeric-owner -czf "../${archive}" -- *)
+          archive="cdda-tilesets-${NEEDS_RELEASE_OUTPUTS_TIMESTAMP}.zip"
+          (cd gfx && zip -Xr "../${archive}" . )
           gh release upload "cdda-experimental-${NEEDS_RELEASE_OUTPUTS_TIMESTAMP}" "${archive}"
 
 
