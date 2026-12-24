@@ -254,9 +254,9 @@
     "id": "GROUP_FERAL_HUMAN_UPGRADE",
     "type": "monstergroup",
     "monsters": [
-      { "group": "GROUP_ZOMBIE_UPGRADE", "weight": 90 },
-      { "monster": "mon_feral_sapien_spear", "weight": 5 },
-      { "monster": "mon_feral_human_slasher", "weight": 5 }
+      { "group": "GROUP_ZOMBIE_UPGRADE", "weight": 95 },
+      { "monster": "mon_feral_sapien_spear", "weight": 2.5 },
+      { "monster": "mon_feral_human_slasher", "weight": 2.5 }
     ]
   }
 ]
