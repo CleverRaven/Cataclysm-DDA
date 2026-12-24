@@ -1893,6 +1893,20 @@
     ]
   },
   {
+    "id": "zombie_panopticon_warden",
+    "//": "very big zombie without much of a skeleton",
+    "type": "harvest",
+    "message": "<zombie_panopticon_warden_harvest>",
+    "entries": [
+      { "drop": "meat_tainted_human", "type": "flesh", "mass_ratio": 0.18 },
+      { "drop": "blood_tainted_human", "type": "blood", "mass_ratio": 0.8 },
+      { "drop": "fat_tainted_human", "type": "flesh", "mass_ratio": 0.06 },
+      { "drop": "tainted_innards_human", "type": "offal", "mass_ratio": 0.08 },
+      { "drop": "tainted_marrow_human", "type": "bone", "mass_ratio": 0.003 },
+      { "drop": "bone_tainted", "type": "bone", "mass_ratio": 0.1 }
+    ]
+  },
+  {
     "id": "zombie_thorny",
     "//": "mix of animal and plant",
     "type": "harvest",
