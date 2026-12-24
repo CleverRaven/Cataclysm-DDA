@@ -1000,6 +1000,50 @@ bool wound::treatable_by( const Character &c ) const
     } );
 }
 
+bool wound::is_fixable() const
+{
+    if( type->fixes.empty() ) {
+        return false;
+    }
+
+    for( const wound_fix_id &wfid : type->fixes ) {
+        if( wfid->timers_added.empty() ) {
+            // has wound fixes, not using timers but instead morph the wound to another, possible fix found
+            return true;
+        }
+
+        // get each applicable wound fix progress timer and check if its flags are present on the wound
+        for( const wound_type_progress_timer_id &wtptid : wfid->timers_added ) {
+            const wound_type_progress_timer *wtpt = get_progress_timer( wtptid );
+            if( wtpt == nullptr || wtpt->provides_flags.empty() ) {
+                continue;
+            }
+
+            for( const flag_id &fid : wtpt->provides_flags ) {
+                if( !has_timer_flag( fid ) ) {
+                    // wound_fix that has a timer that applies flags and they're not present, possible fix found
+                    return true;
+                }
+            }
+
+        }
+    }
+
+    // check running timers for any in the grace period
+    if( !progress_timer.empty() ) {
+        for( const wound_progress_timer &wpt : progress_timer ) {
+            const wound_type_progress_timer *wtpt = get_progress_timer( wpt.id );
+
+            if( wtpt->grace_period != 0_seconds &&
+                wpt.duration - time_duration::from_seconds( wpt.progress ) <= wtpt->grace_period ) {
+                return true;
+            }
+        }
+    }
+
+    return false;
+}
+
 float wound::get_wound_healing_modifier( const Character *who ) const
 {
     float mod = 1.f;
