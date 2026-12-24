@@ -2836,5 +2836,58 @@
     "death_function": { "corpse_type": "NO_CORPSE", "message": "The %s melts away." },
     "flags": [ "HEARS", "WARM", "HAS_MIND", "PLASTIC", "NO_BREATHE" ],
     "armor": { "bash": 3, "electric": 3 }
+  },
+  {
+    "id": "mon_ebon_shrike",
+    "type": "MONSTER",
+    "name": { "str": "ebon shrike" },
+    "description": "A wavering patch of animate darkness.  Each spindly tendril exuded from the central mass seems to split at the end into a myriad of wavering fronds, and those fronds then also split, and so on down to the limit of your sight.  The overall shape constantly seems to be growing but the space it takes up never changes.",
+    "default_faction": "nether",
+    "species": [ "NETHER" ],
+    "diff": 2,
+    "volume": "60 L",
+    "weight": "80 kg",
+    "hp": 160,
+    "speed": 95,
+    "symbol": "A",
+    "color": "dark_gray",
+    "aggression": 100,
+    "morale": 100,
+    "melee_skill": 6,
+    "melee_dice": 2,
+    "melee_dice_sides": 6,
+    "melee_damage": [ { "damage_type": "cut", "amount": 4 } ],
+    "dodge": 4,
+    "vision_day": 35,
+    "vision_night": 15,
+    "families": [ "prof_wp_netherium_abomination" ],
+    "weakpoint_sets": [ "wps_netherium_abomination" ],
+    "harvest": "exempt",
+    "anger_triggers": [ "HURT" ],
+    "special_attacks": [
+      {
+        "id": "ebon_shrike_damage_resistance",
+        "type": "spell",
+        "spell_data": { "id": "ebon_shrike_damage_resistance_spell" },
+        "cooldown": 1,
+        "allow_no_target": true,
+        "condition": { "not": { "u_has_effect": "effect_ebon_shrike_damage_resistance" } },
+        "monster_message": ""
+      }
+    ],
+    "death_function": { "corpse_type": "NO_CORPSE", "message": "The %s melts away." },
+    "flags": [
+      "SEES",
+      "HEARS",
+      "GOODHEARING",
+      "SMELLS",
+      "NOHEAD",
+      "WEBWALK",
+      "COLDPROOF",
+      "ACIDPROOF",
+      "PATH_AVOID_FIRE",
+      "NO_BREATHE",
+      "NOGIB"
+    ]
   }
 ]

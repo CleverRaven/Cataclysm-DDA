@@ -1438,6 +1438,20 @@
   },
   {
     "type": "SPELL",
+    "id": "ebon_shrike_damage_resistance_spell",
+    "name": { "str": "Ebon Shrike Damage Resistance", "//~": "NO_I18N" },
+    "description": { "str": "Ebon Shrikes cast this on spawn.", "//~": "NO_I18N" },
+    "flags": [ "NO_PROJECTILE", "SILENT", "NO_EXPLOSION_SFX" ],
+    "effect": "attack",
+    "effect_str": "effect_ebon_shrike_damage_resistance",
+    "valid_targets": [ "self" ],
+    "base_casting_time": 200,
+    "min_duration": 84600,
+    "max_duration": 84600,
+    "shape": "blast"
+  },
+  {
+    "type": "SPELL",
     "id": "pallid_horror_spawn",
     "name": { "str": "Summon Pallid Horror", "//~": "NO_I18N" },
     "description": { "str": "Summons a pallid horror.", "//~": "NO_I18N" },
