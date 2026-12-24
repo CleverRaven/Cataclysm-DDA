@@ -160,27 +160,16 @@
   },
   {
     "type": "recipe",
-    "activity_level": "LIGHT_EXERCISE",
     "byproducts": [ [ "juice_pulp", 3 ] ],
-    "result": "crystallizing_sugar_active",
-    "id_suffix": "from_sweets",
+    "result": "sugar",
+    "id_suffix": "from_fruits_and_starchy_vegetables",
     "category": "CC_FOOD",
     "subcategory": "CSC_FOOD_OTHER",
     "skill_used": "cooking",
     "difficulty": 5,
-    "time": "1 h 45 m",
     "charges": 10,
     "//": [ "The recipe is using cooking skill and no more chemistry here!" ],
-    "proficiencies": [ { "proficiency": "prof_knife_skills" } ],
-    "batch_time_factors": [ 20, 1 ],
     "book_learn": { "cookbook_foodfashions": { "skill_level": 5, "recipe_name": "Improvised Fruit Sugar" } },
-    "qualities": [
-      { "id": "CONTAIN", "level": 1 },
-      { "id": "CUT", "level": 2 },
-      { "id": "BOIL", "level": 2 },
-      { "id": "STRAIN", "level": 2 }
-    ],
-    "tools": [ [ [ "water_boiling_heat", 8, "LIST" ] ], [ [ "screw_press", -1 ] ] ],
     "components": [
       [
         [ "sweet_fruit_like_no_pulp", 2, "LIST" ],
@@ -193,42 +182,33 @@
         [ "juice", 3 ]
       ],
       [ [ "water_clean", 2 ], [ "water", 2 ] ]
-    ]
-  },
-  {
-    "type": "recipe",
-    "activity_level": "LIGHT_EXERCISE",
-    "result": "crystallizing_sugar_active",
-    "id_suffix": "from_sweets_no_pulp",
-    "category": "CC_FOOD",
-    "subcategory": "CSC_FOOD_OTHER",
-    "skill_used": "cooking",
-    "difficulty": 5,
-    "time": "1 h 45 m",
-    "charges": 10,
-    "//": [ "Full processing variant without pulp byproduct to avoid recycling loops." ],
-    "proficiencies": [ { "proficiency": "prof_knife_skills" } ],
-    "batch_time_factors": [ 20, 1 ],
-    "book_learn": { "cookbook_foodfashions": { "skill_level": 5, "recipe_name": "Improvised Fruit Sugar" } },
-    "qualities": [
-      { "id": "CONTAIN", "level": 1 },
-      { "id": "CUT", "level": 2 },
-      { "id": "BOIL", "level": 2 },
-      { "id": "STRAIN", "level": 2 }
     ],
-    "tools": [ [ [ "water_boiling_heat", 8, "LIST" ] ], [ [ "screw_press", -1 ] ] ],
-    "components": [
-      [
-        [ "sweet_fruit_like_no_pulp", 2, "LIST" ],
-        [ "coconut_flesh", 2 ],
-        [ "corn_kernels", 3 ],
-        [ "rehydrated_corn_kernels", 3 ],
-        [ "honeydew", 3 ],
-        [ "honeycomb", 1 ],
-        [ "can_corn", 3 ],
-        [ "juice", 3 ]
-      ],
-      [ [ "water_clean", 2 ], [ "water", 2 ] ]
+    "steps": [
+      {
+        "name": "Use press to force ingredients through a filter, leaving behind syrup",
+        "time": "30 m",
+        "activity_level": "ACTIVE_EXERCISE",
+        "batch_time_factors": [ 66, 1 ],
+        "tools": [ [ [ "screw_press", -1 ] ] ],
+        "qualities": [ { "id": "CONTAIN", "level": 1 }, { "id": "CUT", "level": 2 }, { "id": "STRAIN", "level": 2 } ],
+        "proficiencies": [ { "proficiency": "prof_knife_skills" } ]
+      },
+      {
+        "name": "Boil syrup down, stirring to prevent burning",
+        "time": "1 h 15 m",
+        "activity_level": "LIGHT_EXERCISE",
+        "batch_time_factors": [ 25, 1 ],
+        "qualities": [ { "id": "BOIL", "level": 2 } ],
+        "tools": [ [ [ "water_boiling_heat", 8, "LIST" ] ] ]
+      },
+      {
+        "name": "Allow sugar crystals to form",
+        "time": "6 d 22 h 15 m",
+        "activity_level": "NO_EXERCISE",
+        "batch_time_factors": [ 100, 1 ],
+        "attention": "unattended",
+        "qualities": [ { "id": "CONTAIN", "level": 1 } ]
+      }
     ]
   },
   {
@@ -311,29 +291,44 @@
   },
   {
     "type": "recipe",
-    "activity_level": "LIGHT_EXERCISE",
-    "result": "crystallizing_sugar_active",
-    "id_suffix": "from_beets",
-    "charges": 30,
     "byproducts": [ [ "molasses", 1 ] ],
+    "result": "sugar",
+    "id_suffix": "from_beets",
     "category": "CC_FOOD",
     "subcategory": "CSC_FOOD_OTHER",
-    "//": "process sugar beets into sugar",
     "skill_used": "cooking",
     "difficulty": 5,
-    "time": "1 h 30 m",
-    "batch_time_factors": [ 20, 1 ],
-    "book_learn": { "cookbook_foodfashions": { "skill_level": 5, "recipe_name": "Natural Beet Sugar" } },
-    "proficiencies": [ { "proficiency": "prof_knife_skills" } ],
-    "qualities": [
-      { "id": "CONTAIN", "level": 1 },
-      { "id": "CUT", "level": 2 },
-      { "id": "BOIL", "level": 2 },
-      { "id": "STRAIN", "level": 2 }
-    ],
-    "tools": [ [ [ "water_boiling_heat", 8, "LIST" ] ], [ [ "screw_press", -1 ] ] ],
-    "//1": "1u base + 1u ingredient + 6u evaporation",
-    "components": [ [ [ "sugar_beet", 1 ] ], [ [ "water_clean", 4 ], [ "water", 4 ] ] ]
+    "charges": 30,
+    "//": [ "The recipe is using cooking skill and no more chemistry here!" ],
+    "book_learn": { "cookbook_foodfashions": { "skill_level": 5, "recipe_name": "Beet Sugar" } },
+    "components": [ [ [ "sugar_beet", 1 ] ], [ [ "water_clean", 4 ], [ "water", 4 ] ] ],
+    "steps": [
+      {
+        "name": "Use press to force beets through a filter, leaving behind molasses",
+        "time": "30 m",
+        "activity_level": "ACTIVE_EXERCISE",
+        "batch_time_factors": [ 66, 1 ],
+        "tools": [ [ [ "screw_press", -1 ] ] ],
+        "qualities": [ { "id": "CONTAIN", "level": 1 }, { "id": "CUT", "level": 2 }, { "id": "STRAIN", "level": 2 } ],
+        "proficiencies": [ { "proficiency": "prof_knife_skills" } ]
+      },
+      {
+        "name": "Boil molasses down, stirring to prevent burning",
+        "time": "1 h 15 m",
+        "activity_level": "LIGHT_EXERCISE",
+        "batch_time_factors": [ 25, 1 ],
+        "qualities": [ { "id": "BOIL", "level": 2 } ],
+        "tools": [ [ [ "water_boiling_heat", 8, "LIST" ] ] ]
+      },
+      {
+        "name": "Allow sugar crystals to form",
+        "time": "6 d 22 h 15 m",
+        "activity_level": "NO_EXERCISE",
+        "batch_time_factors": [ 100, 1 ],
+        "attention": "unattended",
+        "qualities": [ { "id": "CONTAIN", "level": 1 } ]
+      }
+    ]
   },
   {
     "type": "recipe",
