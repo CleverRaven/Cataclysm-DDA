@@ -1,4 +1,5 @@
 #include "cata_utility.h"
+#include "common_types.h"
 #include "coordinates.h"
 #include "debug.h"
 #include "enum_conversions.h"
@@ -20,6 +21,7 @@
 #include "overmap.h"
 #include "overmap_worldgen.h"
 #include "overmapbuffer.h"
+#include "regional_settings.h"
 #include "rng.h"
 #include "string_formatter.h"
 #include "translations.h"
@@ -32,8 +34,6 @@
 #include <unordered_set>
 #include <utility>
 #include <vector>
-
-struct region_settings;
 
 static const dimension_region_layout_id dimension_region_layout_default( "default" );
 
@@ -560,6 +560,29 @@ const std::vector<overmap_landmark> &overmap_landmark::get_all()
 }
 
 
+static std::vector<point_abs_om> collect_candidate_overmaps( const overmap_landmark &lm )
+{
+    std::vector<point_abs_om> pts;
+    for( const inclusive_rectangle<point_abs_om> &rect : lm.allowed_areas ) {
+        for( int y = rect.p_min.y(); y <= rect.p_max.y(); ++y ) {
+            for( int x = rect.p_min.x(); x <= rect.p_max.x(); ++x ) {
+                const point_abs_om pt( x, y );
+                const bool excluded = std::any_of( lm.excluded_areas.begin(),
+                                                   lm.excluded_areas.end(),
+                [&pt]( const inclusive_rectangle<point_abs_om> &ex ) {
+                    return ex.contains( pt );
+                } );
+                if( !excluded ) {
+                    pts.push_back( pt );
+                }
+            }
+        }
+    }
+    std::sort( pts.begin(), pts.end() );
+    pts.erase( std::unique( pts.begin(), pts.end() ), pts.end() );
+    return pts;
+}
+
 void overmap_landmark::check() const
 {
     if( !special_id.is_valid() ) {
@@ -570,10 +593,28 @@ void overmap_landmark::check() const
                   id.str(), special_id.str() );
     }
 
-    for( const region_settings_id &reg_id : allowed_regions ) {
-        if( !reg_id.is_valid() ) {
-            debugmsg( "overmap_landmark %s references invalid region_settings %s in allowed_regions",
-                      id.str(), reg_id.str() );
+    const bool special_requires_city = special_id.is_valid() && special_id->requires_city();
+
+    if( !allowed_regions.empty() ) {
+        bool any_valid_region = false;
+        bool any_region_has_cities = false;
+        for( const region_settings_id &reg_id : allowed_regions ) {
+            if( !reg_id.is_valid() ) {
+                debugmsg( "overmap_landmark %s references invalid region_settings %s "
+                          "in allowed_regions",
+                          id.str(), reg_id.str() );
+            } else {
+                any_valid_region = true;
+                if( reg_id->city_spec.has_value() && reg_id->city_spec->is_valid() &&
+                    reg_id->get_settings_city().city_size > 0 ) {
+                    any_region_has_cities = true;
+                }
+            }
+        }
+        if( special_requires_city && any_valid_region && !any_region_has_cities ) {
+            debugmsg( "overmap_landmark %s requires a city for overmap_special %s, "
+                      "but none of its allowed_regions spawn cities",
+                      id.str(), special_id.str() );
         }
     }
 
@@ -584,6 +625,20 @@ void overmap_landmark::check() const
         if( !disables_cities && !valid_range ) {
             debugmsg( "overmap_landmark %s city_size_range [%d, %d] must be [0, 0] or 2 <= min <= max <= 55",
                       id.str(), min_size, max_size );
+        } else if( special_requires_city ) {
+            if( disables_cities ) {
+                debugmsg( "overmap_landmark %s disables cities with city_size_range [0, 0], "
+                          "but overmap_special %s requires a city",
+                          id.str(), special_id.str() );
+            } else {
+                const numeric_interval<int> &sp_city = special_id->get_constraints().city_size;
+                if( max_size < sp_city.min || min_size > sp_city.max ) {
+                    debugmsg( "overmap_landmark %s city_size_range [%d, %d] does not overlap "
+                              "overmap_special %s city_sizes [%d, %d]",
+                              id.str(), min_size, max_size, special_id.str(),
+                              sp_city.min, sp_city.max );
+                }
+            }
         }
     }
 
@@ -609,25 +664,19 @@ void overmap_landmark::check() const
                   id.str(), max_placement_attempts );
     }
 
-    bool has_valid_point = false;
-    for( const inclusive_rectangle<point_abs_om> &rect : allowed_areas ) {
-        for( int y = rect.p_min.y(); y <= rect.p_max.y() && !has_valid_point; ++y ) {
-            for( int x = rect.p_min.x(); x <= rect.p_max.x(); ++x ) {
-                const point_abs_om pt( x, y );
-                const bool excluded = std::any_of(
-                                          excluded_areas.begin(), excluded_areas.end(),
-                [&pt]( const inclusive_rectangle<point_abs_om> &ex ) {
-                    return ex.contains( pt );
-                } );
-                if( !excluded ) {
-                    has_valid_point = true;
-                    break;
-                }
-            }
+    for( const inclusive_rectangle<point_abs_om> &ex : excluded_areas ) {
+        const bool overlaps_allowed = std::any_of( allowed_areas.begin(), allowed_areas.end(),
+        [&ex]( const inclusive_rectangle<point_abs_om> &rect ) {
+            return ex.overlaps( rect );
+        } );
+        if( !overlaps_allowed ) {
+            debugmsg( "overmap_landmark %s has excluded_areas entry [%s, %s] "
+                      "that does not overlap any allowed_areas",
+                      id.str(), ex.p_min.to_string_writable(), ex.p_max.to_string_writable() );
         }
     }
 
-    if( !has_valid_point ) {
+    if( collect_candidate_overmaps( *this ).empty() ) {
         debugmsg( "overmap_landmark %s has no valid overmap coordinates after applying excluded_areas",
                   id.str() );
     }
@@ -711,25 +760,7 @@ void dimension_world::plan_dimension_landmarks( overmap_global_state &state,
         }
         const overmap_landmark &lm = *lm_id;
 
-        std::vector<point_abs_om> pts;
-        for( const inclusive_rectangle<point_abs_om> &rect : lm.allowed_areas ) {
-            for( int y = rect.p_min.y(); y <= rect.p_max.y(); ++y ) {
-                for( int x = rect.p_min.x(); x <= rect.p_max.x(); ++x ) {
-                    const point_abs_om pt( x, y );
-                    const bool excluded = std::any_of( lm.excluded_areas.begin(),
-                                                       lm.excluded_areas.end(),
-                    [&]( const inclusive_rectangle<point_abs_om> &ex ) {
-                        return ex.contains( pt );
-                    } );
-                    if( !excluded ) {
-                        pts.push_back( pt );
-                    }
-                }
-            }
-        }
-
-        std::sort( pts.begin(), pts.end() );
-        pts.erase( std::unique( pts.begin(), pts.end() ), pts.end() );
+        std::vector<point_abs_om> pts = collect_candidate_overmaps( lm );
 
         if( !lm.allowed_regions.empty() ) {
             std::vector<point_abs_om> matching;

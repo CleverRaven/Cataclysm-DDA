@@ -118,8 +118,8 @@
       { "point": [ -2, 2, 2 ], "overmap": "exo_base_safehouse_stone_2_north" }
     ],
     "locations": [ "land", "swamp", "forest" ],
-    "city_distance": [ 2, 120 ],
-    "city_sizes": [ 1, 12 ],
+    "city_distance": [ 2, -1 ],
+    "city_sizes": [ 0, -1 ],
     "occurrences": [ 1, 12 ],
     "priority": 1,
     "flags": [ "GLOBALLY_UNIQUE", "EXODII", "SAFE_AT_WORLDGEN" ]

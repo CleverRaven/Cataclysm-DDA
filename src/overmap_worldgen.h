@@ -34,10 +34,10 @@ enum class regions_generation_mode : int {
 };
 
 enum class planned_landmark_status : int {
-    PLANNED = 0,
-    PLACED = 1,
-    FAILED = 2,
-    SKIPPED = 3,
+    PLANNED = 0, // Initial state after planning, before the target overmap has been generated.
+    PLACED = 1, // The landmark's special was placed on its target overmap.
+    FAILED = 2, // Placement on the target overmap failed (no valid site or invalid special).
+    SKIPPED = 3, // Not placed because this landmark's GLOBALLY_UNIQUE special was already placed elsewhere.
     LAST = 4
 };
 
@@ -97,6 +97,11 @@ class dimension_world
         const std::vector<overmap_landmark_id> &get_landmarks() const {
             return landmarks;
         }
+        /**
+         * Deterministically assigns each landmark in this dimension to a candidate overmap
+         * based on allowed/excluded areas, region filters, exclusivity, override compatibility,
+         * and estimated water fraction, storing the planned entries in @p state.
+         */
         void plan_dimension_landmarks( overmap_global_state &state,
                                        dimension_region_layout_generator &layout_generator,
                                        unsigned int world_seed ) const;

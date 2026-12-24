@@ -471,10 +471,20 @@ class overmap
         //TODO: extend pre-determined lake generation so we know instead of guess
         static bool guess_has_lake( const point_abs_om &p, double noise_threshold, int tile_count );
 
+        /**
+         * Attempts to place each pending planned landmark assigned to this overmap,
+         * updating each landmark's status in overmap_buffer to PLACED, SKIPPED
+         * (already-placed GLOBALLY_UNIQUE), or FAILED.
+         * @return Pair of successfully placed landmarks and their local OMT origin.
+         */
         std::vector<std::pair<const planned_landmark *, point_om_omt>> place_planned_landmarks(
                     const std::vector<const planned_landmark *> &pending_landmarks,
                     om_special_sectors &sectors );
 
+        /**
+         * Estimates the fraction [0.0, 1.0] of an ungenerated overmap covered by lakes
+         * or ocean by subsampling lake and ocean noise layers (excludes rivers).
+         */
         static float estimate_water_fraction( const point_abs_om &om_pos,
                                               const region_settings &settings,
                                               unsigned int world_seed );
@@ -991,6 +1001,10 @@ class overmap
             bool place_optional, bool must_be_unexplored,
             const std::vector<std::pair<point_om_omt, const landmark_exclusion_zone *>> &exclusion_zones = {} );
 
+        /**
+         * Attempts to place a single special in a random sector on this overmap.
+         * @return Local OMT origin on success, or std::nullopt if no valid site was found.
+         */
         std::optional<point_om_omt> place_single_special(
             const overmap_special &special, om_special_sectors &sectors );
 

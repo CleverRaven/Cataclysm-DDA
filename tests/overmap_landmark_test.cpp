@@ -25,6 +25,7 @@
 #include "flexbuffer_json.h"
 #include "game.h"
 #include "json.h"
+#include "json_error.h"
 #include "json_loader.h"
 #include "line.h"
 #include "map_scale_constants.h"
@@ -84,6 +85,8 @@ static const overmap_special_id overmap_special_test_repeatable_planned_special(
     "test_repeatable_planned_special" );
 
 static const region_settings_id region_settings_default( "default" );
+static const region_settings_id region_settings_test_region_default_ocean(
+    "test_region_default_ocean" );
 static const region_settings_id region_settings_test_region_lakes_inverted(
     "test_region_lakes_inverted" );
 static const region_settings_id region_settings_test_region_lakes_only(
@@ -317,6 +320,42 @@ TEST_CASE( "overmap_landmark_load_normalizes_rectangles", "[overmap][landmark]" 
     CHECK( lm.exclusion_zone->radius == 20 );
     CHECK( lm.exclusion_zone->flags.count( "TEST_EXCL_RADIUS_FLAG" ) == 1 );
     CHECK( lm.exclusion_zone->specials.count( overmap_special_test_excl_blocked_special ) == 1 );
+
+    const JsonValue jv_disjoint = json_loader::from_string( R"({
+        "overmap_special_id": "test_planned_special",
+        "allowed_areas": [ { "min": [ 0, 0 ], "max": [ 1, 1 ] } ],
+        "excluded_areas": [ { "min": [ 5, 5 ], "max": [ 6, 6 ] } ]
+    })" );
+    overmap_landmark lm_disjoint;
+    lm_disjoint.load( jv_disjoint.get_object(), "overmap_landmark_test" );
+    const std::string disjoint_dmsg = capture_debugmsg_during( [&]() {
+        lm_disjoint.check();
+    } );
+    CHECK( disjoint_dmsg.find( "does not overlap any allowed_areas" ) != std::string::npos );
+
+    const JsonValue jv_no_cities_req = json_loader::from_string( R"({
+        "overmap_special_id": "test_huge_planned_special",
+        "city_size_range": [ 0, 0 ],
+        "allowed_areas": [ { "min": [ 0, 0 ], "max": [ 0, 0 ] } ]
+    })" );
+    overmap_landmark lm_no_cities_req;
+    lm_no_cities_req.load( jv_no_cities_req.get_object(), "overmap_landmark_test" );
+    const std::string no_cities_dmsg = capture_debugmsg_during( [&]() {
+        lm_no_cities_req.check();
+    } );
+    CHECK( no_cities_dmsg.find( "disables cities" ) != std::string::npos );
+
+    const JsonValue jv_city_mismatch = json_loader::from_string( R"({
+        "overmap_special_id": "hub_01",
+        "city_size_range": [ 20, 30 ],
+        "allowed_areas": [ { "min": [ 0, 0 ], "max": [ 0, 0 ] } ]
+    })" );
+    overmap_landmark lm_city_mismatch;
+    lm_city_mismatch.load( jv_city_mismatch.get_object(), "overmap_landmark_test" );
+    const std::string city_mismatch_dmsg = capture_debugmsg_during( [&]() {
+        lm_city_mismatch.check();
+    } );
+    CHECK( city_mismatch_dmsg.find( "does not overlap" ) != std::string::npos );
 }
 
 TEST_CASE( "plan_dimension_landmarks_is_deterministic", "[overmap][landmark]" )
@@ -383,7 +422,8 @@ TEST_CASE( "plan_dimension_landmarks_enforces_constraints", "[overmap][landmark]
                point_abs_om( 1, 0 ) );
     }
 
-    SECTION( "overmap override sharing" ) {
+    SECTION( "city override sharing and conflict avoidance" ) {
+        // share_a and share_b share city_size_range [2, 2] (differing city_spacing is allowed).
         overmap_global_state share_state;
         make_test_dimension(
         { overmap_landmark_test_landmark_share_a, overmap_landmark_test_landmark_share_b } )
@@ -394,6 +434,7 @@ TEST_CASE( "plan_dimension_landmarks_enforces_constraints", "[overmap][landmark]
                point_abs_om( 2, 2 ) );
         CHECK( share_state.placed_regions.empty() );
 
+        // noreg (no city_size_range) conflicts with withreg (city_size_range [2, 2]).
         overmap_global_state conflict_state;
         make_test_dimension(
         { overmap_landmark_test_landmark_noreg, overmap_landmark_test_landmark_withreg } )
@@ -407,7 +448,8 @@ TEST_CASE( "plan_dimension_landmarks_enforces_constraints", "[overmap][landmark]
     }
 
     SECTION( "water fraction filtering and driest fallback" ) {
-        const region_settings &default_reg = region_settings_default.obj();
+        const region_settings &ocean_reg = region_settings_test_region_default_ocean.obj();
+        stub_region_layout_generator ocean_layout( region_settings_test_region_default_ocean );
         const dimension_world partial_dim =
             make_test_dimension( { overmap_landmark_test_landmark_water_partial } );
         bool saw_nonzero_accepted = false;
@@ -417,7 +459,7 @@ TEST_CASE( "plan_dimension_landmarks_enforces_constraints", "[overmap][landmark]
             for( int y = 0; y <= 9 && !saw_partial_rejected; ++y ) {
                 for( int x = 10; x <= 12; ++x ) {
                     const float est =
-                        overmap::estimate_water_fraction( point_abs_om( x, y ), default_reg, seed );
+                        overmap::estimate_water_fraction( point_abs_om( x, y ), ocean_reg, seed );
                     if( est > 0.2f && est < 0.95f ) {
                         saw_partial_rejected = true;
                         break;
@@ -425,10 +467,10 @@ TEST_CASE( "plan_dimension_landmarks_enforces_constraints", "[overmap][landmark]
                 }
             }
             overmap_global_state state;
-            partial_dim.plan_dimension_landmarks( state, layout, seed );
+            partial_dim.plan_dimension_landmarks( state, ocean_layout, seed );
             const point_abs_om chosen =
                 state.planned_landmarks.at( overmap_landmark_test_landmark_water_partial ).location;
-            const float chosen_water = overmap::estimate_water_fraction( chosen, default_reg, seed );
+            const float chosen_water = overmap::estimate_water_fraction( chosen, ocean_reg, seed );
             CAPTURE( chosen, chosen_water );
             CHECK( chosen_water <= 0.2f );
             if( chosen_water > 0.0f ) {
@@ -438,6 +480,7 @@ TEST_CASE( "plan_dimension_landmarks_enforces_constraints", "[overmap][landmark]
         CHECK( saw_nonzero_accepted );
         CHECK( saw_partial_rejected );
 
+        // When all candidates exceed max_water_fraction, planning falls back to the driest one.
         const dimension_world fallback_dim =
             make_test_dimension( { overmap_landmark_test_landmark_water_fallback } );
         const std::vector<point_abs_om> candidates = {
@@ -446,17 +489,33 @@ TEST_CASE( "plan_dimension_landmarks_enforces_constraints", "[overmap][landmark]
         for( unsigned int seed = 1u; seed <= 8u; ++seed ) {
             CAPTURE( seed );
             overmap_global_state state;
-            fallback_dim.plan_dimension_landmarks( state, layout, seed );
+            fallback_dim.plan_dimension_landmarks( state, ocean_layout, seed );
             const point_abs_om chosen =
                 state.planned_landmarks.at( overmap_landmark_test_landmark_water_fallback ).location;
-            const float chosen_water = overmap::estimate_water_fraction( chosen, default_reg, seed );
+            const float chosen_water = overmap::estimate_water_fraction( chosen, ocean_reg, seed );
             CAPTURE( chosen, chosen_water );
             CHECK( chosen_water > 0.15f );
             CHECK( chosen_water < 1.0f );
             for( const point_abs_om &cand : candidates ) {
-                CHECK( chosen_water <= overmap::estimate_water_fraction( cand, default_reg, seed ) );
+                CHECK( chosen_water <= overmap::estimate_water_fraction( cand, ocean_reg, seed ) );
             }
         }
+
+        // If a wilderness landmark falls back onto a 100% ocean overmap, placement fails cleanly.
+        on_out_of_scope cleanup( []() {
+            overmap_buffer.clear();
+        } );
+        const std::optional<std::pair<point_abs_om, float>> deep_ocean = find_om_in_water_range(
+        { point_abs_om( 16, 20 ), point_abs_om( 20, 30 ) }, ocean_reg, g->get_seed(), 1.0f, 1.0f );
+        REQUIRE( deep_ocean.has_value() );
+        generate_custom_om_with_landmark( deep_ocean->first,
+                                          overmap_landmark_test_landmark_water_fallback,
+                                          overmap_special_test_planned_special,
+                                          region_settings_test_region_default_ocean );
+        CHECK( landmark_status( overmap_landmark_test_landmark_water_fallback ) ==
+               planned_landmark_status::FAILED );
+        CHECK_FALSE( overmap_buffer.contains_unique_special(
+                         overmap_special_test_planned_special ) );
     }
 
     SECTION( "allowed_regions filters candidates by layout region" ) {
@@ -483,7 +542,7 @@ TEST_CASE( "plan_dimension_landmarks_enforces_constraints", "[overmap][landmark]
 
 TEST_CASE( "estimate_water_fraction_is_deterministic_and_bounded", "[overmap][landmark]" )
 {
-    const region_settings &default_reg = region_settings_default.obj();
+    const region_settings &ocean_reg = region_settings_test_region_default_ocean.obj();
 
     SECTION( "determinism and region toggles" ) {
         constexpr unsigned int seed = 98765u;
@@ -496,19 +555,20 @@ TEST_CASE( "estimate_water_fraction_is_deterministic_and_bounded", "[overmap][la
         // NOLINTNEXTLINE(cata-determinism)
         const cata_default_random_engine rng_before = rng_get_engine();
         const float w_origin =
-            overmap::estimate_water_fraction( point_abs_om( 0, 0 ), default_reg, seed );
+            overmap::estimate_water_fraction( point_abs_om( 0, 0 ), ocean_reg, seed );
         const bool rng_unchanged = rng_get_engine() == rng_before;
         CHECK( rng_unchanged );
         CHECK( w_origin >= 0.0f );
         CHECK( w_origin <= 1.0f );
-        CHECK( overmap::estimate_water_fraction( point_abs_om( 0, 0 ), default_reg, seed ) ==
+        CHECK( overmap::estimate_water_fraction( point_abs_om( 0, 0 ), ocean_reg, seed ) ==
                w_origin );
 
         const point_abs_om coast_probe( 11, 20 );
-        const float coast_base = overmap::estimate_water_fraction( coast_probe, default_reg, seed );
+        const float coast_base = overmap::estimate_water_fraction( coast_probe, ocean_reg, seed );
         bool saw_seed_change = false;
         for( unsigned int alt_seed = seed + 1; alt_seed <= seed + 16; ++alt_seed ) {
-            if( overmap::estimate_water_fraction( coast_probe, default_reg, alt_seed ) != coast_base ) {
+            if( overmap::estimate_water_fraction( coast_probe, ocean_reg, alt_seed ) !=
+                coast_base ) {
                 saw_seed_change = true;
                 break;
             }
@@ -558,18 +618,19 @@ TEST_CASE( "estimate_water_fraction_is_deterministic_and_bounded", "[overmap][la
             float max_est;
         };
         // Derived from gradient math in ocean_gradient_at().
-        // For clarification, default noise_threshold_ocean is 0.25, and ocean starts at east: 10, north: 500
+        // test_ocean_default pins noise_threshold_ocean: 0.25 and ocean starts
+        // at east: 10, north: 500, west: 1000.
         const std::vector<water_case> cases = {
-            { "inland dry", region_settings_default, { point_abs_om( -15, 20 ), point_abs_om( 8, 40 ) }, 0.0f, 0.02f },
-            { "inland lake", region_settings_default, { point_abs_om( -15, 20 ), point_abs_om( 8, 40 ) }, 0.05f, 0.95f },
-            { "coastal ~20%", region_settings_default, { point_abs_om( 10, 20 ), point_abs_om( 13, 80 ) }, 0.15f, 0.25f },
-            { "coastal ~50%", region_settings_default, { point_abs_om( 10, 20 ), point_abs_om( 13, 80 ) }, 0.45f, 0.55f },
-            { "coastal ~80%", region_settings_default, { point_abs_om( 10, 20 ), point_abs_om( 13, 80 ) }, 0.75f, 0.85f },
-            { "deep ocean", region_settings_default, { point_abs_om( 14, 20 ), point_abs_om( 20, 30 ) }, 0.98f, 1.0f },
-            { "north coast", region_settings_default, { point_abs_om( -20, -503 ), point_abs_om( 40, -500 ) }, 0.20f, 0.80f },
-            { "west coast", region_settings_default, { point_abs_om( -1003, -20 ), point_abs_om( -1000, 40 ) }, 0.20f, 0.80f },
+            { "inland dry", region_settings_test_region_default_ocean, { point_abs_om( -15, 20 ), point_abs_om( 8, 40 ) }, 0.0f, 0.02f },
+            { "inland lake", region_settings_test_region_default_ocean, { point_abs_om( -15, 20 ), point_abs_om( 8, 40 ) }, 0.05f, 0.95f },
+            { "coastal ~20%", region_settings_test_region_default_ocean, { point_abs_om( 10, 20 ), point_abs_om( 13, 80 ) }, 0.15f, 0.25f },
+            { "coastal ~50%", region_settings_test_region_default_ocean, { point_abs_om( 10, 20 ), point_abs_om( 13, 80 ) }, 0.45f, 0.55f },
+            { "coastal ~80%", region_settings_test_region_default_ocean, { point_abs_om( 10, 20 ), point_abs_om( 13, 80 ) }, 0.75f, 0.85f },
+            { "deep ocean", region_settings_test_region_default_ocean, { point_abs_om( 14, 20 ), point_abs_om( 20, 30 ) }, 0.98f, 1.0f },
+            { "north coast", region_settings_test_region_default_ocean, { point_abs_om( -20, -503 ), point_abs_om( 40, -500 ) }, 0.20f, 0.80f },
+            { "west coast", region_settings_test_region_default_ocean, { point_abs_om( -1003, -20 ), point_abs_om( -1000, 40 ) }, 0.20f, 0.80f },
             { "south coast", region_settings_test_region_ocean_south, { point_abs_om( -20, 5 ), point_abs_om( 40, 8 ) }, 0.20f, 0.80f },
-            { "NE ocean corner", region_settings_default, { point_abs_om( 10, -502 ), point_abs_om( 12, -500 ) }, 0.10f, 0.95f },
+            { "NE ocean corner", region_settings_test_region_default_ocean, { point_abs_om( 10, -502 ), point_abs_om( 12, -500 ) }, 0.10f, 0.95f },
             { "inverted lakes", region_settings_test_region_lakes_inverted, { point_abs_om( -15, 20 ), point_abs_om( 8, 40 ) }, 0.05f, 0.95f }
         };
 
@@ -582,10 +643,8 @@ TEST_CASE( "estimate_water_fraction_is_deterministic_and_bounded", "[overmap][la
 
             overmap_buffer.clear();
             overmap_buffer.global_state.landmarks_planned = true;
-            if( c.reg_id != region_settings_default ) {
-                overmap_buffer.global_state.placed_regions.insert_or_assign(
-                    tripoint_abs_om( found->first, 0 ), c.reg_id );
-            }
+            overmap_buffer.global_state.placed_regions.insert_or_assign(
+                tripoint_abs_om( found->first, 0 ), c.reg_id );
             overmap_special_batch empty_batch( found->first );
             overmap_buffer.create_custom_overmap( found->first, empty_batch );
             const overmap *om = overmap_buffer.get_existing( found->first );
@@ -818,12 +877,25 @@ TEST_CASE( "mission_util_om_landmark_lookup", "[overmap][landmark]" )
     dialogue d( get_talker_for( get_avatar() ), std::make_unique<talker>() );
     const point_abs_om player_om =
         project_to<coords::om>( get_player_character().pos_abs_omt().xy() );
-    // Far NW (away from eastern ocean) with mid_om between player and target.
+    // Pin target_om to a waterless region so placement does not depend on default ocean bounds.
     const point_abs_om target_om = player_om + point_rel_om( -9, -9 );
     const point_abs_om mid_om = player_om + point_rel_om( -4, -4 );
+    overmap_buffer.global_state.placed_regions.insert_or_assign(
+        tripoint_abs_om( target_om, 0 ), region_settings_test_region_waterless );
 
     add_planned_landmark( overmap_landmark_test_landmark_det_a,
                           overmap_special_test_planned_special, target_om );
+
+    SECTION( "invalid target combinations are rejected during parsing" ) {
+        CHECK_THROWS_AS( parse_mission_target( R"({
+            "om_landmark": "test_landmark_det_a",
+            "om_special": "test_planned_special",
+            "om_terrain": "test_planned_landmark_oter"
+        })" ), JsonError );
+        CHECK_THROWS_AS( parse_mission_target( R"({
+            "om_special": "test_planned_special"
+        })" ), JsonError );
+    }
 
     SECTION( "empty om_terrain returns planned OM center without generating OM" ) {
         const mission_target_params params = parse_mission_target( R"({
@@ -1062,7 +1134,7 @@ TEST_CASE( "large_planned_landmarks_place_reliably", "[overmap][landmark]" )
     }
 
     SECTION( "max vanilla urban density" ) {
-        const region_settings &default_reg = region_settings_default.obj();
+        const region_settings &ocean_reg = region_settings_test_region_default_ocean.obj();
         const unsigned int world_seed = g->get_seed();
 
         // Napkin calculations on high city density
@@ -1070,7 +1142,7 @@ TEST_CASE( "large_planned_landmarks_place_reliably", "[overmap][landmark]" )
         auto pick_dense_om = [&]() {
             const std::optional<std::pair<point_abs_om, float>> found = find_om_in_water_range(
             { point_abs_om( 4, 8 ), point_abs_om( 8, 14 ) },
-            default_reg, world_seed, 0.0f, 0.25f, used_oms );
+            ocean_reg, world_seed, 0.0f, 0.25f, used_oms );
             REQUIRE( found.has_value() );
             used_oms.insert( found->first );
             return found->first;
@@ -1079,6 +1151,8 @@ TEST_CASE( "large_planned_landmarks_place_reliably", "[overmap][landmark]" )
         const point_abs_om huge_om = pick_dense_om();
         overmap_buffer.clear();
         overmap_buffer.global_state.landmarks_planned = true;
+        overmap_buffer.global_state.placed_regions.insert_or_assign(
+            tripoint_abs_om( huge_om, 0 ), region_settings_test_region_default_ocean );
         add_planned_landmark( overmap_landmark_test_landmark_huge,
                               overmap_special_test_huge_planned_special, huge_om );
         overmap_buffer.get( huge_om );
@@ -1096,7 +1170,8 @@ TEST_CASE( "large_planned_landmarks_place_reliably", "[overmap][landmark]" )
             CAPTURE( sp_id );
             const point_abs_om target_om = pick_dense_om();
             const overmap &om = generate_custom_om_with_landmark(
-                                    target_om, overmap_landmark_test_landmark_det_a, sp_id );
+                                    target_om, overmap_landmark_test_landmark_det_a, sp_id,
+                                    region_settings_test_region_default_ocean );
             CAPTURE( target_om, om.cities.size() );
             CHECK( om.cities.size() >= 25 );
             CHECK( landmark_status( overmap_landmark_test_landmark_det_a ) ==
@@ -1134,15 +1209,16 @@ TEST_CASE( "large_planned_landmarks_place_reliably", "[overmap][landmark]" )
     }
 
     SECTION( "mutable and ocean landmarks" ) {
-        const region_settings &default_reg = region_settings_default.obj();
+        const region_settings &ocean_reg = region_settings_test_region_default_ocean.obj();
         const unsigned int world_seed = g->get_seed();
 
         const std::optional<std::pair<point_abs_om, float>> land_found = find_om_in_water_range(
-        { point_abs_om( -2, 3 ), point_abs_om( 2, 9 ) }, default_reg, world_seed, 0.0f, 0.20f );
+        { point_abs_om( -2, 3 ), point_abs_om( 2, 9 ) }, ocean_reg, world_seed, 0.0f, 0.20f );
         REQUIRE( land_found.has_value() );
         const overmap &mut_om = generate_custom_om_with_landmark(
                                     land_found->first, overmap_landmark_test_landmark_det_a,
-                                    overmap_special_Isherwood_Farm_Mutable );
+                                    overmap_special_Isherwood_Farm_Mutable,
+                                    region_settings_test_region_default_ocean );
         CAPTURE( land_found->first );
         CHECK( landmark_status( overmap_landmark_test_landmark_det_a ) ==
                planned_landmark_status::PLACED );
@@ -1150,11 +1226,12 @@ TEST_CASE( "large_planned_landmarks_place_reliably", "[overmap][landmark]" )
         CHECK( count_special_tiles( mut_om, overmap_special_Isherwood_Farm_Mutable ) >= 10 );
 
         const std::optional<std::pair<point_abs_om, float>> ocean_found = find_om_in_water_range(
-        { point_abs_om( 14, 20 ), point_abs_om( 20, 30 ) }, default_reg, world_seed, 0.99f, 1.0f );
+        { point_abs_om( 14, 20 ), point_abs_om( 20, 30 ) }, ocean_reg, world_seed, 0.99f, 1.0f );
         REQUIRE( ocean_found.has_value() );
         const overmap &ocean_om = generate_custom_om_with_landmark(
                                       ocean_found->first, overmap_landmark_test_landmark_det_a,
-                                      overmap_special_aircraft_carrier );
+                                      overmap_special_aircraft_carrier,
+                                      region_settings_test_region_default_ocean );
         CAPTURE( ocean_found->first );
         CHECK( landmark_status( overmap_landmark_test_landmark_det_a ) ==
                planned_landmark_status::PLACED );

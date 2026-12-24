@@ -20,6 +20,7 @@
 #include "cata_path.h"
 #include "cata_utility.h"
 #include "character_id.h"
+#include "common_types.h"
 #include "coordinates.h"
 #include "cuboid_rectangle.h"
 #include "debug.h"
@@ -3339,10 +3340,24 @@ std::vector<std::pair<const planned_landmark *, point_om_omt>>
         if( placed ) {
             placed_landmarks.emplace_back( planned, *placed_pos );
         } else {
+            std::string reason;
+            if( special.requires_city() ) {
+                const numeric_interval<int> &sp_city = special.get_constraints().city_size;
+                if( cities.empty() ) {
+                    reason = " (special requires a city, but overmap has no cities)";
+                } else if( std::none_of( cities.begin(), cities.end(),
+                [&sp_city]( const city & c ) {
+                return sp_city.contains( c.size );
+                } ) ) {
+                    reason = string_format(
+                                 " (no city on overmap matches special city_sizes [%d, %d])",
+                                 sp_city.min, sp_city.max );
+                }
+            }
             add_msg_debug( debugmode::DF_OVERMAP,
-                           "Failed to place planned landmark %s \"special\" %s on overmap %s",
+                           "Failed to place planned landmark %s \"special\" %s on overmap %s%s",
                            planned->id.str(), planned->special.str(),
-                           pos().to_string_writable() );
+                           pos().to_string_writable(), reason );
         }
     }
     return placed_landmarks;

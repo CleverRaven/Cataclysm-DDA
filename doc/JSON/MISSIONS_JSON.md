@@ -204,14 +204,14 @@ be revealed.
 The `assign_mission_target` object specifies the criteria for finding (or creating if
 necessary) a particular overmap terrain and designating it as the mission target. Its parameters
 allow control over how it is picked and how some effects (such as revealing the surrounding area)
-are applied afterwards. `om_terrain` is required unless `om_landmark` is specified.
+are applied afterwards. At least one of `om_terrain`, `om_landmark`, or `var` must be specified.
 
 Identifier             | Description
 ---                    | ---
-`om_terrain`           | ID of overmap terrain which will be selected as the target. Mandatory unless `om_landmark` is set.  String or [variable object](#variable-object)
+`om_terrain`           | ID of overmap terrain which will be selected as the target. Mandatory unless `om_landmark` or `var` is set.  String or [variable object](#variable-object)
 `om_terrain_match_type`| Matching rule to use with `om_terrain`. Defaults to TYPE. Details below.
-`om_special`           | ID of overmap special containing the overmap terrain.  String or [variable object](#variable-object)
-`om_landmark`          | ID of an `overmap_landmark` (see [OVERMAP.md](OVERMAP.md#overmap-landmark)).  String or [variable object](#variable-object)
+`om_special`           | ID of overmap special containing the overmap terrain. Requires `om_terrain` and cannot be combined with `om_landmark`.  String or [variable object](#variable-object)
+`om_landmark`          | ID of an `overmap_landmark` (see [OVERMAP.md](OVERMAP.md#overmap-landmark)). Cannot be combined with `om_special`; the landmark's own `overmap_special_id` is used automatically.  String or [variable object](#variable-object)
 `om_terrain_replace`   | ID of overmap terrain to be found and replaced if `om_terrain` cannot be found. String or or [variable object](#variable-object)
 `reveal_radius`        | Radius in overmap terrain coordinates to reveal.  Int or or [variable object](#variable-object)
 `must_see`             | If true, the `om_terrain` must have been seen already.

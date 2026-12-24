@@ -44,6 +44,7 @@
     "type": "region_settings",
     "id": "test_region_waterless",
     "copy-from": "default",
+    "rivers": null,
     "lakes": null,
     "ocean": null
   },
@@ -55,8 +56,19 @@
   },
   {
     "type": "region_settings_ocean",
+    "id": "test_ocean_default",
+    "copy-from": "default",
+    "noise_threshold_ocean": 0.25,
+    "ocean_start_north": 500,
+    "ocean_start_east": 10,
+    "ocean_start_west": 1000,
+    "ocean_start_south": null
+  },
+  {
+    "type": "region_settings_ocean",
     "id": "test_ocean_south",
     "copy-from": "default",
+    "noise_threshold_ocean": 0.25,
     "ocean_start_north": null,
     "ocean_start_east": null,
     "ocean_start_west": null,
@@ -73,6 +85,12 @@
   },
   {
     "type": "region_settings",
+    "id": "test_region_default_ocean",
+    "copy-from": "default",
+    "ocean": "test_ocean_default"
+  },
+  {
+    "type": "region_settings",
     "id": "test_region_lakes_only",
     "copy-from": "default",
     "ocean": null
@@ -81,7 +99,8 @@
     "type": "region_settings",
     "id": "test_region_ocean_only",
     "copy-from": "default",
-    "lakes": null
+    "lakes": null,
+    "ocean": "test_ocean_default"
   },
   {
     "type": "region_settings",
@@ -128,6 +147,7 @@
     "type": "region_settings",
     "id": "test_region_ravines",
     "copy-from": "default",
+    "ocean": "test_ocean_default",
     "ravines": "highland_ravines"
   },
   {
