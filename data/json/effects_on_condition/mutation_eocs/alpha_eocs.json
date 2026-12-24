@@ -21,7 +21,7 @@
   },
   {
     "type": "effect_on_condition",
-    "id": "EOC_ALPHA_PERFECT_MUTATION_CBM_CHECKS",
+    "id": "EOC_ALPHA_PERFECT_MUTATION_CBM_REMOVAL_MORALE_BOOST",
     "eoc_type": "EVENT",
     "required_event": "removes_cbm",
     "condition": { "u_has_trait": "NO_CBM_ALPHA" },
