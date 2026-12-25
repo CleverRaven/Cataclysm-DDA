@@ -3039,7 +3039,7 @@ std::vector<std::string> optional_vpart_position::extended_description() const
         return ret;
     }
 
-    vehicle &v = value().vehicle();
+    ::vehicle &v = value().vehicle();
     if( debug_mode ) {
         ret.emplace_back( get_origin( v.type->src ) );
         ret.emplace_back( "--" );
