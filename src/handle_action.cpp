@@ -1003,7 +1003,7 @@ avatar::smash_result avatar::smash( tripoint_bub_ms &smashp )
         return ret; // don't smash terrain if we've smashed a corpse
     }
 
-    vehicle *veh = veh_pointer_or_null( here.veh_at( smashp ) );
+    vehicle *veh = here.veh_at( smashp ).vehicle().get_ptr();
     if( veh != nullptr ) {
         if( !veh->handle_potential_theft( *this ) ) {
             return ret;

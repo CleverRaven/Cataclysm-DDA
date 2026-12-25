@@ -460,18 +460,18 @@ bool avatar_action::move( avatar &you, map &m, const tripoint_rel_ms &d )
     // GRAB: pre-action checking.
     int dpart = -1;
     const optional_vpart_position vp0 = m.veh_at( you.pos_bub() );
-    vehicle *const veh0 = veh_pointer_or_null( vp0 );
+    optional_vehicle const veh0 = vp0.vehicle();
     const optional_vpart_position vp1 = m.veh_at( dest_loc );
-    vehicle *const veh1 = veh_pointer_or_null( vp1 );
+    optional_vehicle const veh1 = vp1.vehicle();
 
     bool veh_closed_door = false;
     bool outside_vehicle = veh0 == nullptr || veh0 != veh1;
-    if( veh1 != nullptr ) {
+    if( veh1 ) {
         dpart = veh1->next_part_to_open( vp1->part_index(), outside_vehicle );
         veh_closed_door = dpart >= 0 && !veh1->part( dpart ).open;
     }
 
-    if( veh0 != nullptr && std::abs( veh0->velocity ) > 100 ) {
+    if( veh0 && std::abs( veh0->velocity ) > 100 ) {
         if( veh1 == nullptr ) {
             if( query_yn( _( "Dive from moving vehicle?" ) ) ) {
                 g->moving_vehicle_dismount( dest_loc );
@@ -492,8 +492,8 @@ bool avatar_action::move( avatar &you, map &m, const tripoint_rel_ms &d )
     bool fromSwimmable = m.has_flag( ter_furn_flag::TFLAG_SWIMMABLE, you.pos_bub() );
     bool fromDeepWater = m.has_flag( ter_furn_flag::TFLAG_DEEP_WATER, you.pos_bub() );
     bool waterWalking = you.has_flag( json_flag_WATERWALKING );
-    bool fromBoat = veh0 != nullptr;
-    bool toBoat = veh1 != nullptr;
+    bool fromBoat = veh0.has_value();
+    bool toBoat = veh1.has_value();
     if( is_riding ) {
         if( !you.check_mount_will_move( dest_loc ) ) {
             if( you.is_auto_moving() ) {
@@ -616,7 +616,7 @@ bool avatar_action::move( avatar &you, map &m, const tripoint_rel_ms &d )
     if( m.furn( dest_loc ) != furn_f_safe_c &&
         m.open_door( you, dest_loc, !m.is_outside( you.pos_bub() ) ) ) {
         you.mod_moves( -you.get_speed() );
-        if( veh1 != nullptr ) {
+        if( veh1 ) {
             //~ %1$s - vehicle name, %2$s - part name
             you.add_msg_if_player( _( "You open the %1$s's %2$s." ), veh1->name, door_name );
         } else {

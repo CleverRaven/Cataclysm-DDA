@@ -172,8 +172,8 @@ void DefaultRemovePartHandler::removed( map *here, vehicle &veh, const int part 
     // If the player is currently working on the removed part, stop them as it's futile now.
     const player_activity &act = player_character.activity;
     if( act.id() == ACT_VEHICLE && act.moves_left > 0 && act.values.size() > 6 ) {
-        if( veh_pointer_or_null( here->veh_at( tripoint_bub_ms( act.values[0], act.values[1],
-                                               player_character.posz() ) ) ) == &veh ) {
+        if( here->veh_at( tripoint_bub_ms( act.values[0], act.values[1],
+                                           player_character.posz() ) ).vehicle().get_ptr() == &veh ) {
             if( act.values[6] >= part ) {
                 player_character.cancel_activity();
                 add_msg( m_info, _( "The vehicle part you were working on has gone!" ) );
@@ -3039,7 +3039,7 @@ std::vector<std::string> optional_vpart_position::extended_description() const
         return ret;
     }
 
-    vehicle &v = value().vehicle();
+    ::vehicle &v = value().vehicle();
     if( debug_mode ) {
         ret.emplace_back( get_origin( v.type->src ) );
         ret.emplace_back( "--" );

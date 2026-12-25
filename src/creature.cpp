@@ -857,13 +857,13 @@ Creature *Creature::auto_find_hostile_target( int range, int &boo_hoo, int area 
     bool area_iff = false;      // Need to check distance from target to player
     bool angle_iff = sees( here, player_character ); // Need to check if player is in cone to target
     int pldist = rl_dist( pos_bub( here ), player_pos );
-    vehicle *in_veh = is_fake() ? veh_pointer_or_null( here.veh_at( pos_bub( here ) ) ) : nullptr;
+    vehicle *in_veh = is_fake() ? here.veh_at( pos_bub( here ) ).vehicle().get_ptr() : nullptr;
     if( pldist < iff_dist && angle_iff ) {
         area_iff = area > 0;
         // Player inside vehicle won't be hit by shots from the roof,
         // so we can fire "through" them just fine.
         const optional_vpart_position vp = here.veh_at( player_pos );
-        if( in_veh && veh_pointer_or_null( vp ) == in_veh && vp->is_inside() ) {
+        if( in_veh && vp.vehicle().get_ptr() == in_veh && vp->is_inside() ) {
             angle_iff = false; // No angle IFF, but possibly area IFF
         } else if( pldist < 3 ) {
             // granularity increases with proximity
@@ -935,8 +935,9 @@ Creature *Creature::auto_find_hostile_target( int range, int &boo_hoo, int area 
             continue;
         }
 
-        if( in_veh != nullptr && veh_pointer_or_null( here.veh_at( m->pos_bub( here ) ) ) == in_veh ) {
-            // No shooting stuff on vehicle we're a part of
+        if( in_veh != nullptr &&
+            here.veh_at( m->pos_bub( here ) ).vehicle().get_ptr() ==
+            in_veh ) { // No shooting stuff on vehicle we're a part of
             continue;
         }
         if( area_iff && rl_dist( player_pos, m->pos_bub( here ) ) <= area ) {

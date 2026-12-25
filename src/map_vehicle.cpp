@@ -731,7 +731,7 @@ vehicle *map::move_vehicle( vehicle &veh, const tripoint_rel_ms &dp, const tiler
     // If the PC is in the currently moved vehicle, adjust the
     //  view offset.
     if( player_character.controlling_vehicle &&
-        veh_pointer_or_null( veh_at( player_character.pos_bub() ) ) == &veh ) {
+        veh_at( player_character.pos_bub() ).vehicle() == &veh ) {
         g->calc_driving_offset( &veh );
         if( veh.skidding && can_move ) {
             // TODO: Make skid recovery in air hard
@@ -1139,13 +1139,13 @@ optional_vpart_position map::veh_at( const tripoint_abs_ms &p ) const
 optional_vpart_position map::veh_at( const tripoint_bub_ms &p ) const
 {
     if( !inbounds( p ) || !const_cast<map *>( this )->get_cache( p.z() ).get_veh_in_active_range() ) {
-        return optional_vpart_position( std::nullopt );
+        return std::nullopt;
     }
 
     int part_num = 1;
     vehicle *const veh = const_cast<map *>( this )->veh_at_internal( p, part_num );
     if( !veh ) {
-        return optional_vpart_position( std::nullopt );
+        return std::nullopt;
     }
     return optional_vpart_position( vpart_position( *veh, part_num ) );
 }

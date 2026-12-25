@@ -577,7 +577,7 @@ bool game::do_turn()
     map &m = get_map();
     // If controlling a vehicle that is owned by someone else
     if( u.in_vehicle && u.controlling_vehicle ) {
-        vehicle *veh = veh_pointer_or_null( m.veh_at( u.pos_bub() ) );
+        optional_vehicle veh = m.veh_at( u.pos_bub() ).vehicle() ;
         if( veh && !veh->handle_potential_theft( u, true ) ) {
             veh->handle_potential_theft( u, false, false );
         }
@@ -738,7 +738,7 @@ bool game::do_turn()
         // or the option has been deactivated,
         // might also happen when someone dives from a moving car.
         // or when using the handbrake.
-        vehicle *veh = veh_pointer_or_null( m.veh_at( u.pos_bub() ) );
+        vehicle *veh = m.veh_at( u.pos_bub() ).vehicle().get_ptr();
         calc_driving_offset( veh );
     }
 

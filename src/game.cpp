@@ -1787,7 +1787,7 @@ void game::validate_linked_vehicles()
     for( wrapped_vehicle &veh : here.get_vehicles() ) {
         vehicle *v = veh.v;
         if( v->tow_data.other_towing_point != tripoint_bub_ms::zero ) {
-            vehicle *other_v = veh_pointer_or_null( here.veh_at( v->tow_data.other_towing_point ) );
+            vehicle *other_v = here.veh_at( v->tow_data.other_towing_point ).vehicle().get_ptr();
             if( other_v ) {
                 // the other vehicle is towing us.
                 v->tow_data.set_towing( other_v, v );
@@ -2745,7 +2745,7 @@ vehicle *game::remoteveh()
     } else {
         // FIXME: migrate to abs
         tripoint_bub_ms vp( remote_controlling_vehicle->tripoint().raw() );
-        vehicle *veh = veh_pointer_or_null( here.veh_at( vp ) );
+        vehicle *veh = here.veh_at( vp ).vehicle().get_ptr();
         if( veh && veh->fuel_left( here, itype_battery ) > 0 ) {
             remoteveh_cache = veh;
         } else {
@@ -7694,7 +7694,7 @@ bool game::walk_move( const tripoint_bub_ms &dest_loc, const bool via_ramp,
     const optional_vpart_position &vp_here = here.veh_at( pos );
     const optional_vpart_position &vp_there = here.veh_at( dest_loc );
     const optional_vpart_position &vp_grab = here.veh_at( pos + u.grab_point );
-    const vehicle *grabbed_vehicle = veh_pointer_or_null( vp_grab );
+    const optional_vehicle grabbed_vehicle = vp_grab.vehicle();
 
     bool pushing = false; // moving -into- grabbed tile; skip check for move_cost > 0
     bool pulling = false; // moving -away- from grabbed tile; check for move_cost > 0
@@ -7727,7 +7727,7 @@ bool game::walk_move( const tripoint_bub_ms &dest_loc, const bool via_ramp,
         //can't board vehicle with solid parts while grabbing it
         else if( vp_there && !pushing && !here.impassable( dest_loc ) &&
                  !empty( grabbed_vehicle->get_avail_parts( VPFLAG_OBSTACLE ) ) &&
-                 &vp_there->vehicle() == grabbed_vehicle ) {
+                 grabbed_vehicle == vp_there->vehicle() ) {
             add_msg( m_warning, _( "You move into the %s, releasing it." ), grabbed_vehicle->name );
             u.grab( object_type::NONE );
         }
@@ -7816,7 +7816,8 @@ bool game::walk_move( const tripoint_bub_ms &dest_loc, const bool via_ramp,
         modifier = -here.furn( dest_loc ).obj().movecost;
     }
 
-    const int mcost = here.combined_movecost( pos, dest_loc, grabbed ? grabbed_vehicle : nullptr,
+    const int mcost = here.combined_movecost( pos, dest_loc,
+                      grabbed ? grabbed_vehicle.get_ptr() : nullptr,
                       modifier,
                       via_ramp, false, !impassable_field_ids.empty() && u.is_immune_fields( impassable_field_ids ) );
 

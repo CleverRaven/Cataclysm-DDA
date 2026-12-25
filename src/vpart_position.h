@@ -55,7 +55,7 @@ class vpart_position
 
     public:
 #pragma GCC diagnostic push
-#if defined(__GNUC__) && !defined(__clang__) && __GNUC__ < 15
+#if defined(__GNUC__) && !defined(__clang__) && __GNUC__ < 16
 # pragma GCC diagnostic ignored "-Wmaybe-uninitialized"
 #endif
         vpart_position( ::vehicle &v, const size_t part ) : vehicle_( &v ), part_index_( part ) { }
@@ -136,6 +136,53 @@ class vpart_position
 };
 
 /**
+ * An std::optional-like interface for a vehicle from optional_vpart_position
+ * It can compare with a vehicle
+ */
+class optional_vehicle
+{
+        vehicle *vehicle_ = nullptr;
+    public:
+        optional_vehicle( std::nullopt_t ) noexcept {}
+        optional_vehicle( vehicle &v ) noexcept : vehicle_( &v ) {}
+        bool has_value() const noexcept {
+            return vehicle_ != nullptr;
+        }
+        explicit operator bool() const noexcept {
+            return has_value();
+        }
+        vehicle &value() const {
+            if( !vehicle_ )
+                throw std::bad_optional_access{};
+            return *vehicle_;
+        }
+        vehicle *get_ptr() const noexcept {
+            return vehicle_;
+        }
+        vehicle *operator->() const noexcept {
+            return get_ptr();
+        }
+        vehicle &operator*() const noexcept {
+            return *get_ptr();
+        }
+        bool operator!=( const optional_vehicle &rhs ) const noexcept {
+            return vehicle_ != rhs.vehicle_;
+        }
+        bool operator==( const vehicle &rhs ) const noexcept {
+            return vehicle_ == &rhs;
+        }
+        bool operator==( const vehicle *rhs ) const noexcept {
+            return vehicle_ ==  rhs;
+        }
+        bool operator!=( const vehicle &rhs ) const noexcept {
+            return vehicle_ != &rhs;
+        }
+        bool operator!=( const vehicle *rhs ) const noexcept {
+            return vehicle_ !=  rhs;
+        }
+};
+
+/**
  * Simple wrapper to forward functions that may return a @ref std::optional
  * to @ref vpart_position. They generally return an empty `optional`, or
  * forward to the same function in `vpart_position`.
@@ -143,8 +190,17 @@ class vpart_position
 class optional_vpart_position : public std::optional<vpart_position>
 {
     public:
+        optional_vpart_position( std::nullopt_t ) :
+            std::optional<vpart_position>() { }
         explicit optional_vpart_position( std::optional<vpart_position> p ) :
             std::optional<vpart_position>( p ) { }
+
+        optional_vehicle vehicle() const {
+            if( !has_value() ) {
+                return std::nullopt;
+            }
+            return value().vehicle();
+        }
 
         std::optional<std::string> get_label() const {
             return has_value() ? value().get_label() : std::nullopt;
@@ -200,12 +256,5 @@ class vpart_reference : public vpart_position
         /// Returns the passenger in this part, or nullptr if no passenger.
         Character *get_passenger() const;
 };
-
-// For legacy code, phase out, don't use in new code.
-// TODO: remove this
-inline vehicle *veh_pointer_or_null( const optional_vpart_position &p )
-{
-    return p ? &p->vehicle() : nullptr;
-}
 
 #endif // CATA_SRC_VPART_POSITION_H
