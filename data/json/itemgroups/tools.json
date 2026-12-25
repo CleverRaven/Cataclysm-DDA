@@ -385,11 +385,7 @@
     "type": "item_group",
     "subtype": "distribution",
     "//": "Two handed axes used for various things.",
-    "entries": [
-      { "item": "ax", "prob": 80 },
-      { "item": "ax_split", "prob": 80 },
-      { "item": "ax_maul", "prob": 50 }
-    ]
+    "entries": [ { "item": "ax", "prob": 80 }, { "item": "ax_split", "prob": 80 }, { "item": "ax_maul", "prob": 50 } ]
   },
   {
     "id": "tools_plumbing",
