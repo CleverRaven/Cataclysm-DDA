@@ -359,7 +359,7 @@
       [ "hammer_sledge_short", 2 ],
       [ "hammer_sledge_engineer", 1 ],
       [ "hammer_sledge_heavy", 1 ],
-      [ "ax", 8 ],
+      { "group": "axes", "prob": 8 },
       { "item": "knife_huge", "variant": "knife_butcher", "prob": 10 },
       [ "knife_KABAR", 14 ],
       { "group": "infantry_knives", "prob": 1 },

@@ -2560,7 +2560,7 @@
       [ "2lcanteen", 10 ],
       [ "camelbak", 5 ],
       [ "spray_can", 50 ],
-      [ "ax", 8 ],
+      { "group": "axes", "prob": 8 },
       [ "heatpack", 60 ],
       [ "blanket", 20 ],
       [ "down_blanket", 10 ],
