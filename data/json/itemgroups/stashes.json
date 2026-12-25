@@ -25,9 +25,7 @@
     "id": "stash_wood",
     "items": [
       [ "stick", 95 ],
-      [ "ax", 8 ],
-      [ "ax_split", 8 ],
-      [ "ax_maul", 8 ],
+      { "group": "axes", "prob": 8 },
       [ "saw", 15 ],
       [ "2x4", 60 ],
       [ "plank_short", 40 ],
