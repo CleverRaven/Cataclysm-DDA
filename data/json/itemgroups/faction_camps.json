@@ -89,6 +89,8 @@
     "items": [
       { "item": "shovel", "prob": 80 },
       { "item": "ax", "prob": 80 },
+      { "item": "ax_split", "prob": 80 },
+      { "item": "ax_maul", "prob": 80 },
       { "item": "saw", "prob": 80 },
       { "item": "bow_saw", "prob": 80 },
       { "item": "hammer", "prob": 80 },

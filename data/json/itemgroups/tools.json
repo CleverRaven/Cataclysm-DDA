@@ -345,6 +345,8 @@
     "//": "Portable tools for earthworking or farming",
     "entries": [
       { "item": "ax", "prob": 80 },
+      { "item": "ax_split", "prob": 80 },
+      { "item": "ax_maul", "prob": 80 },
       { "item": "hatchet", "prob": 120 },
       { "item": "bucket_5gal", "prob": 40 },
       { "item": "long_handle", "prob": 60, "count": [ 1, 3 ] },
@@ -1071,6 +1073,8 @@
       { "item": "saw", "prob": 50 },
       { "item": "bow_saw", "prob": 40 },
       { "item": "ax", "prob": 20 },
+      { "item": "ax_split", "prob": 20 },
+      { "item": "ax_maul", "prob": 20 },
       { "item": "machete", "prob": 15 },
       { "item": "brush_handaxe", "prob": 5 },
       { "item": "hacksaw", "prob": 50 },

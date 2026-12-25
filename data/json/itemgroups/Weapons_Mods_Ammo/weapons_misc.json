@@ -11,6 +11,8 @@
       [ "hammer_sledge_short", 2 ],
       [ "hatchet", 10 ],
       [ "ax", 8 ],
+      [ "ax_split", 8 ],
+      [ "ax_maul", 8 ],
       [ "knife_combat", 14 ],
       [ "kukri", 2 ],
       [ "knife_hunting", 4 ],

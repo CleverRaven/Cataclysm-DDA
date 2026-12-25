@@ -335,6 +335,7 @@
           { "item": "machete", "prob": 5 },
           { "item": "machete_gimmick", "prob": 5 },
           { "item": "ax", "prob": 5 },
+          { "item": "ax_split", "prob": 5 },
           { "item": "utility_knife_folding", "prob": 20 },
           { "item": "camping_multitool", "prob": 20 },
           { "item": "knife_trench", "prob": 7 }

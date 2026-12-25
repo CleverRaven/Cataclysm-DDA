@@ -3,7 +3,7 @@
     "id": "ax",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": { "str": "wood axe" },
+    "name": { "str": "felling axe" },
     "description": "A large, two-handed wood axe.  It makes a good melee weapon, but is a bit slow to recover between swings.",
     "weight": "2227 g",
     "volume": "2000 ml",
@@ -21,6 +21,34 @@
     "//": "Wood axes also lack the ability to hook appropriately in combat, for the same reason they work well against trees.  Straight axe head instead of curved.",
     "weapon_category": [ "GREAT_AXES" ],
     "melee_damage": { "bash": 14, "cut": 28 }
+  },
+  {
+    "id": "ax_maul",
+    "copy-from": "ax",
+    "type": "ITEM",
+    "name": { "str": "splitting maul" },
+    "description": "A very large, heavy splitting maul.  It's extremely heavy for an axe, with one blunt axe head for splitting particurarly large logs, and one sledge hammer head.  It may be seviceable as a melee weapon, but will exhaust you quickly.",
+    "weight": "3855 g",
+    "volume": "3500 ml",
+    "longest_side": "91 cm",
+    "qualities": [ [ "AXE", 1 ] ],
+    "faults": [ { "fault_group": "handle_long", "weight_mult": 7 }, { "fault_group": "blade_general_no_tip" } ],
+    "melee_damage": { "bash": 45, "cut": 30 },
+    "//0": "https://www.amazon.com/dp/B01FWLYAHK source for weight, lenght.",
+    "//1": "cut damage because you would be using the axe end when trying to kill things with it, and all the force would be put into a line, essentially cutting without being sharp as far as flesh and bone is concerned"
+  },
+  {
+    "id": "ax_split",
+    "copy-from": "ax",
+    "type": "ITEM",
+    "name": { "str": "splitting axe" },
+    "description": "A heavy splitting axe.  Significantly heavier than a felling axe, with one sharp axe head to split logs and cut them into smaller pieces for firewood.  A welcome candidate to cut down zombies in your circumstances.",
+    "weight": "3265 g",
+    "volume": "3000 ml",
+    "qualities": [ [ "CUT", 1 ], [ "AXE", 2 ] ],
+    "faults": [ { "fault_group": "handle_long" }, { "fault_group": "blade_general_no_tip" } ],
+    "melee_damage": { "bash": 16, "cut": 34 },
+    "//0": "https://www.amazon.com/dp/B00ZAINC2A/?th=1 source for weight, lenght."
   },
   {
     "id": "bow_saw",

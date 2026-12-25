@@ -2561,6 +2561,8 @@
       [ "camelbak", 5 ],
       [ "spray_can", 50 ],
       [ "ax", 8 ],
+      [ "ax_split", 8 ],
+      [ "ax_maul", 8 ],
       [ "heatpack", 60 ],
       [ "blanket", 20 ],
       [ "down_blanket", 10 ],
