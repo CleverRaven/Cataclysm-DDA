@@ -6108,5 +6108,16 @@
       },
       { "condition": "ALWAYS", "values": [ { "value": "RANGE_DODGE", "add": 0.96 } ] }
     ]
+  },
+  {
+    "type": "effect_type",
+    "id": "effect_ebon_shrike_shadow_spine_immobilize",
+    "name": [ "Shadow Spines" ],
+    "desc": [ "You entangled in spines of shadow." ],
+    "remove_message": "You free yourself from the spines",
+    "rating": "bad",
+    "max_intensity": 100,
+    "show_in_info": true,
+    "flags": [ "EFFECT_IMPEDING" ]
   }
 ]
