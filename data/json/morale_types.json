@@ -468,5 +468,15 @@
     "id": "morale_applied_makeup",
     "type": "morale_type",
     "text": "Applied makeup"
+  },
+  {
+    "id": "morale_alpha_perfect_cbm_contamination",
+    "type": "morale_type",
+    "text": "Contaminated by metal and plastic"
+  },
+  {
+    "id": "morale_alpha_perfect_cbm_removal",
+    "type": "morale_type",
+    "text": "Removed CBM contamination"
   }
 ]
