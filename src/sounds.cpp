@@ -638,7 +638,7 @@ void sounds::process_sound_markers( Character *you )
 
         // Noises from vehicle player is in.
         if( you->controlling_vehicle ) {
-            vehicle *veh = veh_pointer_or_null( here.veh_at( you->pos_abs() ) );
+            optional_vehicle veh = here.veh_at( you->pos_abs() ).vehicle();
             const int noise = veh ? static_cast<int>( veh->vehicle_noise ) : 0;
 
             you->volume = std::max( you->volume, noise );

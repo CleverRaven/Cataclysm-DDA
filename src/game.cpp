@@ -1788,7 +1788,7 @@ void game::validate_linked_vehicles()
     for( wrapped_vehicle &veh : here.get_vehicles() ) {
         vehicle *v = veh.v;
         if( v->tow_data.other_towing_point != tripoint_bub_ms::zero ) {
-            vehicle *other_v = veh_pointer_or_null( here.veh_at( v->tow_data.other_towing_point ) );
+            vehicle *other_v = here.veh_at( v->tow_data.other_towing_point ).vehicle().get_ptr();
             if( other_v ) {
                 // the other vehicle is towing us.
                 v->tow_data.set_towing( other_v, v );
@@ -2746,7 +2746,7 @@ vehicle *game::remoteveh()
     } else {
         // FIXME: migrate to abs
         tripoint_bub_ms vp( remote_controlling_vehicle->tripoint().raw() );
-        vehicle *veh = veh_pointer_or_null( here.veh_at( vp ) );
+        vehicle *veh = here.veh_at( vp ).vehicle().get_ptr();
         if( veh && veh->fuel_left( here, itype_battery ) > 0 ) {
             remoteveh_cache = veh;
         } else {

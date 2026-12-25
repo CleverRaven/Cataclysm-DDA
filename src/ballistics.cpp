@@ -500,7 +500,7 @@ void projectile_attack( dealt_projectile_attack &attack, const projectile &proj_
 
             if( in_veh != nullptr ) {
                 const optional_vpart_position other = here->veh_at( tp );
-                if( in_veh == veh_pointer_or_null( other ) && other->is_inside() ) {
+                if( in_veh == other.vehicle().get_ptr() && other->is_inside() ) {
                     // Turret is on the roof and can't hit anything inside
                     continue;
                 }
@@ -567,7 +567,7 @@ void projectile_attack( dealt_projectile_attack &attack, const projectile &proj_
                     }
                     continue;
                 }
-                if( in_veh != nullptr && veh_pointer_or_null( here->veh_at( tp ) ) == in_veh &&
+                if( in_veh != nullptr && here->veh_at( tp ).vehicle().get_ptr() == in_veh &&
                     critter->is_avatar() ) {
                     // Turret either was aimed by the player (who is now ducking) and shoots from above
                     // Or was just IFFing, giving lots of warnings and time to get out of the line of fire
@@ -619,7 +619,7 @@ void projectile_attack( dealt_projectile_attack &attack, const projectile &proj_
                         dt.first->onhit_effects( origin, attack.last_hit_critter );
                     }
                 }
-            } else if( in_veh != nullptr && veh_pointer_or_null( here->veh_at( tp ) ) == in_veh ) {
+            } else if( in_veh != nullptr && here->veh_at( tp ).vehicle().get_ptr() == in_veh ) {
                 // Don't do anything, especially don't call map::shoot as this would damage the vehicle
             } else {
                 double it = here->shoot( tp, proj, !no_item_damage && tp == target_c );

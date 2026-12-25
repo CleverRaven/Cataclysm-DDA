@@ -257,11 +257,4 @@ class vpart_reference : public vpart_position
         Character *get_passenger() const;
 };
 
-// For legacy code, phase out, don't use in new code.
-// TODO: remove this
-inline vehicle *veh_pointer_or_null( const optional_vpart_position &p )
-{
-    return p ? &p->vehicle() : nullptr;
-}
-
 #endif // CATA_SRC_VPART_POSITION_H

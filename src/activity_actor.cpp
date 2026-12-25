@@ -5981,7 +5981,7 @@ void open_tile_activity_actor::start( player_activity &act, Character &who )
         opened_vehicle_part = veh->next_part_to_open( vp->part_index() );
         if( opened_vehicle_part >= 0 ) {
             // If player is inside vehicle, open the door/window/curtain
-            const vehicle *player_veh = veh_pointer_or_null( here.veh_at( who.pos_bub() ) );
+            optional_vehicle player_veh = here.veh_at( who.pos_bub() ).vehicle() ;
             const std::string part_name = veh->part( opened_vehicle_part ).name();
             bool outside = !player_veh || player_veh != veh;
             if( !outside ) {
@@ -6206,7 +6206,7 @@ void close_tile_activity_actor::finish( player_activity &act, Character &who )
         }
         vehicle *const veh = &vp->vehicle();
         closed_vehicle_part = veh->next_part_to_close( vp->part_index(),
-                              veh_pointer_or_null( here.veh_at( who.pos_bub() ) ) != veh );
+                              here.veh_at( who.pos_bub() ).vehicle().get_ptr() != veh );
         if( closed_vehicle_part < 0 ) {
             act.set_to_null();
             return;
@@ -12953,7 +12953,7 @@ void start_engines_activity_actor::finish( player_activity &act, Character &who 
     map &here = get_map();
     if( !veh ) {
         const tripoint_bub_ms pos = get_player_character().pos_bub() + engine_position;
-        veh = veh_pointer_or_null( here.veh_at( pos ) );
+        veh = here.veh_at( pos ).vehicle().get_ptr();
         if( !veh ) {
             return;
         }

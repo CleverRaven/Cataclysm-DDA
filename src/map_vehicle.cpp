@@ -730,7 +730,7 @@ vehicle *map::move_vehicle( vehicle &veh, const tripoint_rel_ms &dp, const tiler
     // If the PC is in the currently moved vehicle, adjust the
     //  view offset.
     if( player_character.controlling_vehicle &&
-        veh_pointer_or_null( veh_at( player_character.pos_bub() ) ) == &veh ) {
+        veh_at( player_character.pos_bub() ).vehicle() == &veh ) {
         g->calc_driving_offset( &veh );
         if( veh.skidding && can_move ) {
             // TODO: Make skid recovery in air hard
