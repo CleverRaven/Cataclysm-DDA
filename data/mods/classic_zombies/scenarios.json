@@ -20,5 +20,11 @@
     "id": "a_moonlit_night_start",
     "copy-from": "a_moonlit_night_start",
     "description": "You've been holed up in your basement ever since the power and water went out a little over a week ago, but now you've run out of food and have been forced to go on a supply run on this fateful moonlit night.  You see zombies all around you, but thankfully, most of them can't seem to see as well in moonlight as you do."
+  },
+  {
+    "type": "scenario",
+    "id": "prisonbreak",
+    "copy-from": "prisonbreak",
+    "description": "When the outbreak happened, you were convicted or working in a prison.  Now the inmates and guards alike have turned into ravenous flesheaters and joined forces… you might need to expedite your escape plans."
   }
 ]
