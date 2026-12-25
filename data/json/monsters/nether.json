@@ -1586,7 +1586,19 @@
     "split_move_cost": 180,
     "absorb_move_cost_max": 300,
     "absorb_move_cost_per_ml": 0.025,
-    "flags": [ "SEES", "SMELLS", "HAS_MIND", "PLASTIC", "SLUDGEPROOF", "ACID_BLOOD", "ACIDPROOF", "NOHEAD", "NOGIB" ],
+    "flags": [
+      "SEES",
+      "SMELLS",
+      "HAS_MIND",
+      "GRABS",
+      "FLASHBANGPROOF",
+      "PLASTIC",
+      "SLUDGEPROOF",
+      "ACID_BLOOD",
+      "ACIDPROOF",
+      "NOHEAD",
+      "NOGIB"
+    ],
     "armor": { "bash": 10, "cut": 30, "bullet": 24, "electric": 4 },
     "no_absorb_material": [ "anomaly", "monolith", "monolith_heavy" ]
   },
