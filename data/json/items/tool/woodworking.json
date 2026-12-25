@@ -346,7 +346,7 @@
     "material": [ "steel", "wood" ],
     "techniques": [ "WBLOCK_1" ],
     "weight": "907 g",
-    "volume": "450 L",
+    "volume": "475 L",
     "longest_side": "38 cm",
     "to_hit": { "grip": "weapon", "length": "short", "surface": "line", "balance": "neutral" },
     "flags": [ "DURABLE_MELEE", "BELT_CLIP", "NONCONDUCTIVE", "SHEATH_AXE" ],
