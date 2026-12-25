@@ -1631,6 +1631,8 @@
     "min_range": 5,
     "max_range": 5,
     "multiple_projectiles": 3,
+    "min_pierce": 3,
+    "max_pierce": 3,
     "base_casting_time": 50
   },
   {
