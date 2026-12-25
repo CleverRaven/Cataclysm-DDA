@@ -136,6 +136,53 @@ class vpart_position
 };
 
 /**
+ * An std::optional-like interface for a vehicle from optional_vpart_position
+ * It can compare with a vehicle
+ */
+class optional_vehicle
+{
+        vehicle *vehicle_ = nullptr;
+    public:
+        optional_vehicle( std::nullopt_t ) noexcept {}
+        optional_vehicle( vehicle &v ) noexcept : vehicle_( &v ) {}
+        bool has_value() const noexcept {
+            return vehicle_ != nullptr;
+        }
+        explicit operator bool() const noexcept {
+            return has_value();
+        }
+        vehicle &value() const {
+            if( !vehicle_ )
+                throw std::bad_optional_access{};
+            return *vehicle_;
+        }
+        vehicle *get_ptr() const noexcept {
+            return vehicle_;
+        }
+        vehicle *operator->() const noexcept {
+            return get_ptr();
+        }
+        vehicle &operator*() const noexcept {
+            return *get_ptr();
+        }
+        bool operator!=( const optional_vehicle &rhs ) const noexcept {
+            return vehicle_ != rhs.vehicle_;
+        }
+        bool operator==( const vehicle &rhs ) const noexcept {
+            return vehicle_ == &rhs;
+        }
+        bool operator==( const vehicle *rhs ) const noexcept {
+            return vehicle_ ==  rhs;
+        }
+        bool operator!=( const vehicle &rhs ) const noexcept {
+            return vehicle_ != &rhs;
+        }
+        bool operator!=( const vehicle *rhs ) const noexcept {
+            return vehicle_ !=  rhs;
+        }
+};
+
+/**
  * Simple wrapper to forward functions that may return a @ref std::optional
  * to @ref vpart_position. They generally return an empty `optional`, or
  * forward to the same function in `vpart_position`.
@@ -147,6 +194,13 @@ class optional_vpart_position : public std::optional<vpart_position>
             std::optional<vpart_position>() { }
         explicit optional_vpart_position( std::optional<vpart_position> p ) :
             std::optional<vpart_position>( p ) { }
+
+        optional_vehicle vehicle() const {
+            if( !has_value() ) {
+                return std::nullopt;
+            }
+            return value().vehicle();
+        }
 
         std::optional<std::string> get_label() const {
             return has_value() ? value().get_label() : std::nullopt;
