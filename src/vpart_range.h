@@ -43,13 +43,12 @@ class vehicle_part_iterator
         }
 
     public:
-        vehicle_part_iterator( const range_type &r, size_t i ) : range_( r ), vp_( std::nullopt ) {
+        vehicle_part_iterator( const range_type &r, size_t i ) : range_( r ) {
             cata_assert( i <= range().part_count() );
             skip_to_next_valid( i );
         }
 
-        vehicle_part_iterator( const vehicle_part_iterator &rhs ) : range_( rhs.range_ ),
-            vp_( std::nullopt ) {
+        vehicle_part_iterator( const vehicle_part_iterator &rhs ) : range_( rhs.range_ ) {
             if( rhs.vp_ ) {
                 vp_.emplace( rhs.vp_->vehicle(), rhs.vp_->part_index() );
             }
