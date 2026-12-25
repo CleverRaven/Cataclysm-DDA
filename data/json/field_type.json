@@ -2800,6 +2800,7 @@
     "half_life": "30 turns",
     "phase": "solid",
     "display_items": true,
-    "display_field": true
+    "display_field": true,
+    "immunity_data": { "flags": [ "WEBWALK" ] }
   }
 ]
