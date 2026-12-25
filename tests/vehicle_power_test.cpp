@@ -1243,8 +1243,8 @@ TEST_CASE( "off_map_solar_charges_remote_battery_through_cable", "[vehicle][powe
     place_appliance( here, solar_pos, vpart_ap_ground_solar_panel, player_character,
                      solar_item );
 
-    vehicle *solar_veh = veh_pointer_or_null( here.veh_at( solar_pos ) );
-    REQUIRE( solar_veh != nullptr );
+    optional_vehicle solar_veh = here.veh_at( solar_pos ).vehicle();
+    REQUIRE( solar_veh );
     REQUIRE_FALSE( solar_veh->solar_panels.empty() );
 
     // Connect: battery <-> lamp, battery <-> solar
@@ -1276,7 +1276,7 @@ TEST_CASE( "off_map_solar_charges_remote_battery_through_cable", "[vehicle][powe
 
     // Fake the solar vehicle as off-map by removing it from level_cache
     level_cache &cache = here.access_cache( 0 );
-    cache.vehicle_list.erase( solar_veh );
+    cache.vehicle_list.erase( solar_veh.get_ptr() );
 
     SECTION( "off-map solar charges grid battery" ) {
         here.vehmove();

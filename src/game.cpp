@@ -7695,7 +7695,7 @@ bool game::walk_move( const tripoint_bub_ms &dest_loc, const bool via_ramp,
     const optional_vpart_position &vp_here = here.veh_at( pos );
     const optional_vpart_position &vp_there = here.veh_at( dest_loc );
     const optional_vpart_position &vp_grab = here.veh_at( pos + u.grab_point );
-    const vehicle *grabbed_vehicle = veh_pointer_or_null( vp_grab );
+    const optional_vehicle grabbed_vehicle = vp_grab.vehicle();
 
     bool pushing = false; // moving -into- grabbed tile; skip check for move_cost > 0
     bool pulling = false; // moving -away- from grabbed tile; check for move_cost > 0
@@ -7817,7 +7817,8 @@ bool game::walk_move( const tripoint_bub_ms &dest_loc, const bool via_ramp,
         modifier = -here.furn( dest_loc ).obj().movecost;
     }
 
-    const int mcost = here.combined_movecost( pos, dest_loc, grabbed ? grabbed_vehicle : nullptr,
+    const int mcost = here.combined_movecost( pos, dest_loc,
+                      grabbed ? grabbed_vehicle.get_ptr() : nullptr,
                       modifier,
                       via_ramp, false, !impassable_field_ids.empty() && u.is_immune_fields( impassable_field_ids ) );
 

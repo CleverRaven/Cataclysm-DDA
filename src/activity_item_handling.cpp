@@ -789,7 +789,8 @@ static bool vehicle_activity( Character &you, const tripoint_bub_ms &src_loc, in
     } else if( type == VEHICLE_REMOVE ) {
         time_to_take = vpi.removal_time( you );
     }
-    you.assign_activity( vehicle_activity_actor( type, time_to_take, veh, here.get_abs( src_loc ),
+    you.assign_activity( vehicle_activity_actor( type, time_to_take, veh.get_ptr(),
+                         here.get_abs( src_loc ),
                          tripoint_rel_ms::zero, veh->index_of_part( &vp ), vpi.id ) );
     // so , NPCs can remove the last part on a position, then there is no vehicle there anymore,
     // for someone else who stored that position at the start of their activity.
