@@ -13,13 +13,25 @@
   {
     "type": "fault_group",
     "id": "handle_long",
-    "//": "Mechanical damage of a long shaft (60+ cm)",
+    "//": "Mechanical damage of a long shaft (60-90 cm)",
     "group": [
       { "fault": "fault_handle_long_chipping", "weight": 100 },
       { "fault": "fault_handle_long_cracked", "weight": 50 },
       { "fault": "fault_handle_long_broken_half", "weight": 25 },
       { "fault": "fault_handle_long_broken", "weight": 5 },
       { "fault": "fault_handle_long_off", "weight": 5 }
+    ]
+  },
+  {
+    "type": "fault_group",
+    "id": "handle_spear",
+    "//": "Mechanical damage of a very long shaft (91+ cm)",
+    "group": [
+      { "fault": "fault_handle_spear_chipping", "weight": 100 },
+      { "fault": "fault_handle_spear_cracked", "weight": 50 },
+      { "fault": "fault_handle_spear_broken_half", "weight": 25 },
+      { "fault": "fault_handle_spear_broken", "weight": 5 },
+      { "fault": "fault_handle_spear_off", "weight": 5 }
     ]
   },
   {
@@ -57,8 +69,8 @@
     "//": "Mechanical damage of any blade, from a sword to a knife",
     "group": [
       { "fault": "fault_blade_rolled_edge", "weight": 100 },
-      { "fault": "fault_blade_chipped", "weight": 100 },
-      { "fault": "fault_blade_cracked", "weight": 50 },
+      { "fault": "fault_blade_chipped", "weight": 50 },
+      { "fault": "fault_blade_cracked", "weight": 10 },
       { "fault": "fault_blade_broken", "weight": 3 },
       { "fault": "fault_blade_broken_half", "weight": 8 },
       { "fault": "fault_blade_broken_tip", "weight": 50 },
@@ -71,8 +83,19 @@
     "//": "Mechanical damage of a blade that do not have a tip, like cleaver",
     "group": [
       { "fault": "fault_blade_rolled_edge", "weight": 100 },
+      { "fault": "fault_blade_chipped", "weight": 50 },
+      { "fault": "fault_blade_cracked", "weight": 10 },
+      { "fault": "fault_blade_broken", "weight": 3 },
+      { "fault": "fault_blade_broken_half", "weight": 8 }
+    ]
+  },
+  {
+    "type": "fault_group",
+    "id": "blade_axe_no_sharp",
+    "//": "Mechanical damage of a blade that does not need to be sharp (some axe blades).",
+    "group": [
       { "fault": "fault_blade_chipped", "weight": 100 },
-      { "fault": "fault_blade_cracked", "weight": 50 },
+      { "fault": "fault_blade_cracked", "weight": 10 },
       { "fault": "fault_blade_broken", "weight": 3 },
       { "fault": "fault_blade_broken_half", "weight": 8 }
     ]
