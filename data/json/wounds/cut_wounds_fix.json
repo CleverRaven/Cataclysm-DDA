@@ -1,0 +1,396 @@
+[
+  {
+    "id": "bleed_scratch_bad_fix",
+    "copy-from": "bleed_wound_medium",
+    "type": "wound_fix",
+    "name": "Staunch the bleeding",
+    "description": "Use an absorbent material to apply pressure to the gouge and stop the bleeding.",
+    "wounds_removed": [ "bleeding_scratch_bad" ],
+    "wounds_added": [ "scratch_bad" ],
+    "success_msg": "You apply pressure, and the flow of blood from the gouge stops."
+  },
+  {
+    "id": "bleed_cut_medium_fix",
+    "copy-from": "bleed_wound_medium",
+    "type": "wound_fix",
+    "name": "Staunch the bleeding",
+    "description": "Use an absorbent material to apply pressure to the cut and stop the bleeding.",
+    "wounds_removed": [ "bleeding_cut_medium" ],
+    "wounds_added": [ "cut_medium" ],
+    "success_msg": "You apply pressure, and the flow of blood from the cut stops."
+  },
+  {
+    "id": "bleed_cut_bad_fix",
+    "copy-from": "bleed_wound_bad",
+    "type": "wound_fix",
+    "name": "Staunch the bleeding",
+    "description": "Use an absorbent material to apply pressure to the gash and stop the bleeding.",
+    "wounds_removed": [ "bleeding_cut_bad" ],
+    "wounds_added": [ "cut_bad" ],
+    "success_msg": "You apply pressure, and the flow of blood from the gash stops."
+  },
+  {
+    "id": "bleed_cut_terrible_fix",
+    "copy-from": "bleed_wound_terrible",
+    "type": "wound_fix",
+    "name": "Staunch the bleeding",
+    "description": "Use an absorbent material to apply pressure to the life-threatening gash and stop the bleeding.",
+    "wounds_removed": [ "bleeding_cut_terrible" ],
+    "wounds_added": [ "cut_terrible" ],
+    "success_msg": "It's not easy and it takes some time, but with enough pressure the flow of blood from the life-threatening gash stops."
+  },
+  {
+    "id": "bleed_scratch_bad_alternate_fix",
+    "copy-from": "bleed_wound_medium_alternate",
+    "type": "wound_fix",
+    "name": "Staunch the bleeding",
+    "description": "Use an absorbent material to apply pressure to the gouge and stop the bleeding.",
+    "wounds_removed": [ "bleeding_scratch_bad" ],
+    "wounds_added": [ "scratch_bad" ],
+    "success_msg": "You apply pressure, and the flow of blood from the gouge stops."
+  },
+  {
+    "id": "bleed_cut_medium_alternate_fix",
+    "copy-from": "bleed_wound_medium_alternate",
+    "type": "wound_fix",
+    "name": "Staunch the bleeding",
+    "description": "Use an absorbent material to apply pressure to the cut and stop the bleeding.",
+    "wounds_removed": [ "bleeding_cut_medium" ],
+    "wounds_added": [ "cut_medium" ],
+    "success_msg": "You apply pressure, and the flow of blood from the cut stops."
+  },
+  {
+    "id": "bleed_cut_bad_alternate_fix",
+    "copy-from": "bleed_wound_bad_alternate",
+    "type": "wound_fix",
+    "name": "Staunch the bleeding",
+    "description": "Use an absorbent material to apply pressure to the gash and stop the bleeding.",
+    "wounds_removed": [ "bleeding_cut_bad" ],
+    "wounds_added": [ "cut_bad" ],
+    "success_msg": "You apply pressure, and the flow of blood from the gash stops."
+  },
+  {
+    "id": "bleed_cut_terrible_alternate_fix",
+    "copy-from": "bleed_wound_terrible_alternate",
+    "type": "wound_fix",
+    "name": "Staunch the bleeding",
+    "description": "Use an absorbent material to apply pressure to the life-threatening gash and stop the bleeding.",
+    "wounds_removed": [ "bleeding_cut_terrible" ],
+    "wounds_added": [ "cut_terrible" ],
+    "success_msg": "It's not easy and it takes some time, but with enough pressure the flow of blood from the life-threatening gash stops."
+  },
+  {
+    "id": "bleed_scratch_bad_bandages_fix",
+    "copy-from": "bleed_wound_medium_bandages",
+    "type": "wound_fix",
+    "name": "Staunch the bleeding with bandages",
+    "description": "Use bandages to apply pressure to the gouge and stop the bleeding.",
+    "wounds_removed": [ "bleeding_scratch_bad" ],
+    "wounds_added": [ "scratch_bad" ],
+    "success_msg": "You apply pressure, and the flow of blood from the gouge stops."
+  },
+  {
+    "id": "bleed_cut_medium_bandages_fix",
+    "copy-from": "bleed_wound_medium_bandages",
+    "type": "wound_fix",
+    "name": "Staunch the bleeding with bandages",
+    "description": "Use bandages to apply pressure to the cut and stop the bleeding.",
+    "wounds_removed": [ "bleeding_cut_medium" ],
+    "wounds_added": [ "cut_medium" ],
+    "success_msg": "You apply pressure, and the flow of blood from the cut stops."
+  },
+  {
+    "id": "bleed_cut_bad_bandages_fix",
+    "copy-from": "bleed_wound_bad_bandages",
+    "type": "wound_fix",
+    "name": "Staunch the bleeding with bandages",
+    "description": "Use bandages to apply pressure to the gash and stop the bleeding.",
+    "wounds_removed": [ "bleeding_cut_bad" ],
+    "wounds_added": [ "cut_bad" ],
+    "success_msg": "You apply pressure, and the flow of blood from the gash stops."
+  },
+  {
+    "id": "bleed_cut_terrible_bandages_fix",
+    "copy-from": "bleed_wound_terrible_bandages",
+    "type": "wound_fix",
+    "name": "Staunch the bleeding with bandages",
+    "description": "Use bandages to apply pressure to the life-threatening gash and stop the bleeding.",
+    "wounds_removed": [ "bleeding_cut_terrible" ],
+    "wounds_added": [ "cut_terrible" ],
+    "success_msg": "It's not easy and it takes some time, but with enough pressure the flow of blood from the life-threatening gash stops."
+  },
+  {
+    "id": "bleed_scratch_bad_pressure_fix",
+    "copy-from": "bleed_wound_medium_pressure",
+    "type": "wound_fix",
+    "name": "Apply pressure with your hands",
+    "description": "Apply pressure to the gouge and stop the bleeding.",
+    "wounds_removed": [ "bleeding_scratch_bad" ],
+    "wounds_added": [ "scratch_bad" ],
+    "success_msg": "You apply pressure, and the flow of blood from the gouge stops."
+  },
+  {
+    "id": "bleed_cut_medium_pressure_fix",
+    "copy-from": "bleed_wound_medium_pressure",
+    "type": "wound_fix",
+    "name": "Apply pressure with your hands",
+    "description": "Apply pressure to the cut and stop the bleeding.",
+    "wounds_removed": [ "bleeding_cut_medium" ],
+    "wounds_added": [ "cut_medium" ],
+    "success_msg": "You apply pressure and the flow of blood from the cut stops.  You should really be doing this with a bandage."
+  },
+  {
+    "id": "bleed_cut_bad_pressure_fix",
+    "copy-from": "bleed_wound_bad_pressure",
+    "type": "wound_fix",
+    "name": "Apply pressure with your hands",
+    "description": "Apply pressure to the gash and stop the bleeding.",
+    "wounds_removed": [ "bleeding_cut_bad" ],
+    "wounds_added": [ "cut_bad" ],
+    "success_msg": "You apply pressure and the flow of blood from the cut stops.  You should really be doing this with a bandage."
+  },
+  {
+    "id": "bleed_cut_terrible_pressure_fix",
+    "copy-from": "bleed_wound_terrible_pressure",
+    "type": "wound_fix",
+    "name": "Apply pressure with your hands",
+    "description": "Apply pressure to the life-threatening gash and stop the bleeding, you should really be doing this with a bandage.",
+    "wounds_removed": [ "bleeding_cut_terrible" ],
+    "wounds_added": [ "cut_terrible" ],
+    "success_msg": "It's not easy and it takes some time, but with enough pressure the flow of blood from the life-threatening gash stops.  You should really be doing this with a bandage."
+  },
+  {
+    "id": "bleed_scratch_bad_emergency_fix",
+    "copy-from": "bleed_wound_emergency",
+    "type": "wound_fix",
+    "name": "Apply emergency bandage",
+    "description": "Apply an emergency bandage to the gouge to stop the bleeding, useful if you have multiple severe wounds, but this won't stop the bleeding immediately.",
+    "wounds_removed": [ "bleeding_scratch_bad" ],
+    "wounds_added": [ "emergency_scratch_bad" ],
+    "success_msg": "You apply the emergency bandage.  The gouge should stop bleeding soon."
+  },
+  {
+    "id": "bleed_cut_medium_emergency_fix",
+    "copy-from": "bleed_wound_emergency",
+    "type": "wound_fix",
+    "name": "Apply emergency bandage",
+    "description": "Apply an emergency bandage to the cut to stop the bleeding, useful if you have multiple severe wounds, but this won't stop the bleeding immediately.",
+    "wounds_removed": [ "bleeding_cut_medium" ],
+    "wounds_added": [ "emergency_cut_medium" ],
+    "success_msg": "You apply the emergency bandage to your cut.  It should stop the bleeding before long."
+  },
+  {
+    "id": "bleed_cut_bad_emergency_fix",
+    "copy-from": "bleed_wound_emergency",
+    "type": "wound_fix",
+    "name": "Apply emergency bandage",
+    "description": "Apply an emergency bandage to the gash to stop the bleeding, useful if you have multiple severe wounds, but this won't stop the bleeding immediately.",
+    "wounds_removed": [ "bleeding_cut_bad" ],
+    "wounds_added": [ "emergency_cut_bad" ],
+    "success_msg": "You apply the emergency bandage to your gash.  It might stop the bleeding before you bleed out."
+  },
+  {
+    "id": "bleed_cut_terrible_emergency_fix",
+    "copy-from": "bleed_wound_emergency",
+    "type": "wound_fix",
+    "name": "Apply emergency bandage",
+    "description": "Apply an emergency bandage to the life-threatening gash to stop the bleeding, useful if you have multiple severe wounds, but this won't stop the bleeding immediately.",
+    "wounds_removed": [ "bleeding_cut_terrible" ],
+    "wounds_added": [ "emergency_cut_terrible" ],
+    "success_msg": "You apply the emergency bandage to your life threatening gash and hope it'll be enough."
+  },
+  {
+    "id": "clean_scratch_small_fix",
+    "copy-from": "clean_wound_small",
+    "type": "wound_fix",
+    "name": "Clean the scratch",
+    "description": "Use water to wash the scratch of dirt, debris, and bacteria.  You should also bandage it to promote healing and stave off infection.",
+    "wounds_applicable": [ "scratch_small" ],
+    "timers_added": [
+      {
+        "time": [ "11 hours", "13 hours" ],
+        "provides_flags": [ "CLEANED" ],
+        "message": "The scratch on your %s needs cleaning."
+      }
+    ],
+    "success_msg": "You clean the area where your scratch is."
+  },
+  {
+    "id": "clean_scratch_medium_fix",
+    "copy-from": "clean_wound_medium",
+    "type": "wound_fix",
+    "name": "Clean the large scratch",
+    "description": "Use water to wash the large scratch of dirt, debris, and bacteria.  You should also bandage it to promote healing and stave off infection.",
+    "wounds_applicable": [ "scratch_medium" ],
+    "timers_added": [
+      {
+        "time": [ "11 hours", "13 hours" ],
+        "provides_flags": [ "CLEANED" ],
+        "message": "The large scratch on your %s needs cleaning."
+      }
+    ],
+    "success_msg": "You spend some time wiping the area down, making sure to pay attention to places where the skin broke."
+  },
+  {
+    "id": "clean_scratch_bad_fix",
+    "copy-from": "clean_wound_bad",
+    "type": "wound_fix",
+    "name": "Flush the gouge",
+    "description": "Use water to flush out your gouged skin.  You should also bandage it to promote healing and stave off infection.",
+    "wounds_applicable": [ "scratch_bad" ],
+    "timers_added": [
+      {
+        "time": [ "11 hours", "13 hours" ],
+        "provides_flags": [ "CLEANED" ],
+        "message": "The gouge on your %s needs cleaning."
+      }
+    ],
+    "success_msg": "You thoroughly flush the gouge with water to remove any foreign contaminants."
+  },
+  {
+    "id": "clean_cut_medium_fix",
+    "copy-from": "clean_wound_medium",
+    "type": "wound_fix",
+    "name": "Wash the cut",
+    "description": "Use water to wash the cut of dirt, debris, and bacteria.  You should also bandage it to promote healing and stave off infection.",
+    "wounds_applicable": [ "cut_medium" ],
+    "timers_added": [
+      { "time": [ "11 hours", "13 hours" ], "provides_flags": [ "CLEANED" ], "message": "The cut on your %s needs cleaning." }
+    ],
+    "success_msg": "You wipe down the area around the cut and take extra care to make sure the inside of it is clean."
+  },
+  {
+    "id": "clean_cut_bad_fix",
+    "copy-from": "clean_wound_bad",
+    "type": "wound_fix",
+    "name": "Flush the gash",
+    "description": "Use water to flush out the open gash in your skin.  You should also bandage it to promote healing and stave off infection.",
+    "wounds_applicable": [ "cut_bad" ],
+    "timers_added": [
+      {
+        "time": [ "11 hours", "13 hours" ],
+        "provides_flags": [ "CLEANED" ],
+        "message": "The gash on your %s needs cleaning."
+      }
+    ],
+    "success_msg": "You thoroughly flush the gash with water to remove any foreign contaminants."
+  },
+  {
+    "id": "clean_cut_terrible_fix",
+    "copy-from": "clean_wound_terrible",
+    "type": "wound_fix",
+    "name": "Flush the life-threatening gash",
+    "description": "Use water to thoroughly flush out your sliced open limb.  You should also bandage it to promote healing and stave off infection.",
+    "wounds_applicable": [ "cut_terrible" ],
+    "timers_added": [
+      {
+        "time": [ "11 hours", "13 hours" ],
+        "provides_flags": [ "CLEANED" ],
+        "message": "The life-threatening gash on your %s needs cleaning."
+      }
+    ],
+    "success_msg": "You spend quite a while flushing water through your sliced open skin, knowing that anything less than full flush of all contaminants will kill you from sepsis with a cut this major."
+  },
+  {
+    "id": "bandage_scratch_small_fix",
+    "copy-from": "bandage_wound_small",
+    "type": "wound_fix",
+    "name": "Bandage the scratch",
+    "description": "Clean and bandage your superficial scratch.  The bandage will need to be changed in a day or two.",
+    "wounds_applicable": [ "scratch_small" ],
+    "timers_added": [
+      {
+        "time": [ "1 days", "2 days" ],
+        "grace_period": "6 hours",
+        "provides_flags": [ "CLEANED", "BANDAGED" ],
+        "message": "The scratch on your %s needs a new bandage."
+      }
+    ],
+    "success_msg": "You apply a bandage to your scratched skin."
+  },
+  {
+    "id": "bandage_scratch_medium_fix",
+    "copy-from": "bandage_wound_medium",
+    "type": "wound_fix",
+    "name": "Bandage the large scratch",
+    "description": "Clean and bandage your large scratch.  The bandage will need to be changed in a day or two.",
+    "wounds_applicable": [ "scratch_medium" ],
+    "timers_added": [
+      {
+        "time": [ "1 days", "2 days" ],
+        "grace_period": "6 hours",
+        "provides_flags": [ "CLEANED", "BANDAGED" ],
+        "message": "The large scratch on your %s needs a new bandage."
+      }
+    ],
+    "success_msg": "You wrap a bandage around your large scratch."
+  },
+  {
+    "id": "bandage_scratch_bad_fix",
+    "copy-from": "bandage_wound_bad",
+    "type": "wound_fix",
+    "name": "Bandage the gouge",
+    "description": "Clean and bandage your gouge.  The bandage will need to be changed in a day or two.",
+    "wounds_applicable": [ "scratch_bad" ],
+    "timers_added": [
+      {
+        "time": [ "1 days", "2 days" ],
+        "grace_period": "6 hours",
+        "provides_flags": [ "CLEANED", "BANDAGED" ],
+        "message": "The gouge on your %s needs a new bandage."
+      }
+    ],
+    "success_msg": "You wrap a bandage around your gouged skin."
+  },
+  {
+    "id": "bandage_cut_medium_fix",
+    "copy-from": "bandage_wound_medium",
+    "type": "wound_fix",
+    "name": "Bandage the cut",
+    "description": "Clean and bandage your cut.  The bandage will need to be changed in a day or two.",
+    "wounds_applicable": [ "cut_medium" ],
+    "timers_added": [
+      {
+        "time": [ "1 days", "2 days" ],
+        "grace_period": "6 hours",
+        "provides_flags": [ "CLEANED", "BANDAGED" ],
+        "message": "The cut on your %s needs a new bandage."
+      }
+    ],
+    "success_msg": "You wrap a bandage around your cut."
+  },
+  {
+    "id": "bandage_cut_bad_fix",
+    "copy-from": "bandage_wound_bad",
+    "type": "wound_fix",
+    "name": "Bandage the gash",
+    "description": "Clean and bandage your gash.  The bandage will need to be changed in a day or two.",
+    "wounds_applicable": [ "cut_bad" ],
+    "timers_added": [
+      {
+        "time": [ "1 days", "2 days" ],
+        "grace_period": "6 hours",
+        "provides_flags": [ "CLEANED", "BANDAGED" ],
+        "message": "The gash on your %s needs a new bandage."
+      }
+    ],
+    "success_msg": "You make sure the bandage is securely wrapped and that each part of the gash is covered."
+  },
+  {
+    "id": "bandage_cut_terrible_fix",
+    "copy-from": "bandage_wound_terrible",
+    "type": "wound_fix",
+    "name": "Bandage the life-threatening gash",
+    "description": "Clean and bandage your sliced-open limb.  The bandage will need to be changed in a day or two.",
+    "wounds_applicable": [ "cut_terrible" ],
+    "timers_added": [
+      {
+        "time": [ "1 days", "2 days" ],
+        "grace_period": "6 hours",
+        "provides_flags": [ "CLEANED", "BANDAGED" ],
+        "message": "The life-threatening gash on your %s needs a new bandage."
+      }
+    ],
+    "success_msg": "You spend some time making sure the entire gash is covered and protected from contamination."
+  }
+]

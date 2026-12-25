@@ -13,6 +13,7 @@
 #include <vector>
 
 #include "avatar.h"
+#include "bodypart.h"
 #include "calendar.h"
 #include "cata_utility.h"
 #include "city.h"
@@ -227,36 +228,7 @@ std::string craft( item const &it, unsigned int /* quantity */,
         if( it.charges > 1 ) {
             maintext += string_format( " (%d)", it.charges );
         }
-        int effective_counter = it.item_counter;
-        const time_point pstart = it.get_passive_started_at();
-        const time_point saved_ready = it.get_saved_ready_at();
-        const time_point ready = saved_ready != calendar::before_time_starts
-                                 ? saved_ready : it.get_ready_at();
-        const int start_counter = it.get_passive_start_counter();
-        const int end_counter = it.get_passive_end_counter();
-        if( pstart != calendar::before_time_starts && ready > pstart && end_counter > start_counter ) {
-            // Freeze projection at pause time so a stalled craft does not
-            // keep ticking up.
-            const time_point pause_start = it.get_pause_started_at();
-            const time_point eff_now = pause_start != calendar::before_time_starts
-                                       ? pause_start : calendar::turn;
-            const time_duration step_dur = ready - pstart;
-            time_duration elapsed = eff_now - pstart;
-            if( elapsed < 0_seconds ) {
-                elapsed = 0_seconds;
-            }
-            if( elapsed > step_dur ) {
-                elapsed = step_dur;
-            }
-            const int64_t step_dur_moves = std::max( static_cast<int64_t>( 1 ),
-                                           to_moves<int64_t>( step_dur ) );
-            const double fraction = static_cast<double>( to_moves<int64_t>( elapsed ) ) / step_dur_moves;
-            const int projected = static_cast<int>( std::round( start_counter +
-                                                    fraction * ( end_counter - start_counter ) ) );
-            effective_counter = std::max( effective_counter, projected );
-        }
-        const int percent_progress = effective_counter / 100000;
-        return string_format( "%s (%d%%)", maintext, percent_progress );
+        return string_format( "%s (%d%%)", maintext, it.get_display_progress_percent() );
     }
     return {};
 }
@@ -551,6 +523,16 @@ std::string vars( item const &it, unsigned int /* quantity */,
     if( it.has_flag( flag_IS_UPS ) && it.get_var( "cable" ) == "plugged_in" ) {
         ret += _( " (plugged in)" );
     }
+
+    if( it.has_flag( flag_TOURNIQUET ) ) {
+
+        const std::optional<bodypart_str_id> pseudo_cover = it.get_pseudo_cover_location();
+
+        if( pseudo_cover.has_value() ) {
+            ret += string_format( " (%s)", body_part_name( *pseudo_cover ) );
+        }
+    }
+
     return ret;
 }
 

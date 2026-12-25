@@ -18,7 +18,6 @@
     "hit_size": 36,
     "hit_difficulty": 1,
     "side": "both",
-    "legacy_id": "TORSO",
     "hot_morale_mod": 2,
     "cold_morale_mod": 2,
     "fire_warmth_bonus": 150,
@@ -31,31 +30,6 @@
     "bmi_encumbrance_scalar": 0.8,
     "windage_effect": "winded",
     "effects_on_hit": [
-      {
-        "id": "bleed",
-        "dmg_type": "cut",
-        "dmg_threshold": 3,
-        "dmg_scale_increment": 2,
-        "duration": 60,
-        "duration_dmg_scaling": 45,
-        "max_duration": 1800
-      },
-      {
-        "id": "bleed",
-        "dmg_type": "stab",
-        "dmg_threshold": 1,
-        "dmg_scale_increment": 1.5,
-        "duration": 60,
-        "duration_dmg_scaling": 60
-      },
-      {
-        "id": "bleed",
-        "dmg_type": "bullet",
-        "dmg_threshold": 1,
-        "dmg_scale_increment": 1,
-        "duration": 60,
-        "duration_dmg_scaling": 60
-      },
       {
         "id": "winded",
         "dmg_type": "bash",
@@ -150,32 +124,6 @@
     ],
     "effects_on_hit": [
       {
-        "id": "bleed",
-        "dmg_type": "cut",
-        "dmg_threshold": 5,
-        "dmg_scale_increment": 2,
-        "duration": 60,
-        "duration_dmg_scaling": 30,
-        "max_duration": 960
-      },
-      {
-        "id": "bleed",
-        "dmg_type": "stab",
-        "dmg_threshold": 1,
-        "dmg_scale_increment": 1.5,
-        "duration": 60,
-        "duration_dmg_scaling": 60,
-        "max_duration": 1200
-      },
-      {
-        "id": "bleed",
-        "dmg_type": "bullet",
-        "dmg_threshold": 1,
-        "dmg_scale_increment": 1,
-        "duration": 60,
-        "duration_dmg_scaling": 60
-      },
-      {
         "id": "stunned",
         "dmg_type": "bash",
         "dmg_threshold": 10,
@@ -217,12 +165,11 @@
     "hit_size": 4,
     "hit_difficulty": 1.2,
     "side": "both",
-    "legacy_id": "HEAD",
     "hot_morale_mod": 2,
     "cold_morale_mod": 2,
     "fire_warmth_bonus": 150,
     "squeamish_penalty": 7,
-    "base_hp": 60,
+    "base_hp": 30,
     "drench_capacity": 700,
     "smash_message": "You smash the %s with a firm headbutt.",
     "techniques": [ "tech_base_headbutt" ],
@@ -241,32 +188,6 @@
       { "weight": "10000 g", "encumbrance": 160 }
     ],
     "effects_on_hit": [
-      {
-        "id": "bleed",
-        "dmg_type": "cut",
-        "dmg_threshold": 5,
-        "dmg_scale_increment": 2,
-        "duration": 60,
-        "duration_dmg_scaling": 30,
-        "max_duration": 960
-      },
-      {
-        "id": "bleed",
-        "dmg_type": "stab",
-        "dmg_threshold": 1,
-        "dmg_scale_increment": 1.5,
-        "duration": 60,
-        "duration_dmg_scaling": 60,
-        "max_duration": 1200
-      },
-      {
-        "id": "bleed",
-        "dmg_type": "bullet",
-        "dmg_threshold": 1,
-        "dmg_scale_increment": 1,
-        "duration": 60,
-        "duration_dmg_scaling": 60
-      },
       {
         "id": "stunned",
         "dmg_type": "bash",
@@ -293,7 +214,7 @@
   {
     "id": "eyes",
     "type": "body_part",
-    "name": "eyes",
+    "name_multiple": "eyes",
     "accusative": { "ctxt": "bodypart_accusative", "str": "eyes" },
     "heading": "eyes",
     "heading_multiple": "eyes",
@@ -301,15 +222,15 @@
     "encumbrance_limit": 60,
     "main_part": "head",
     "opposite_part": "eyes",
+    "multiples_of": 2,
     "hit_size": 0.5,
     "hit_difficulty": 1.15,
     "limb_types": "sensor",
     "limb_scores": [ [ "vision", 1.0 ], [ "night_vis", 1.0 ], [ "reaction", 0.7 ] ],
     "side": "both",
-    "legacy_id": "EYES",
     "//": "Shouldn't happen, but consistency is nice",
     "squeamish_penalty": 8,
-    "base_hp": 60,
+    "base_hp": 30,
     "drench_capacity": 100,
     "flags": [ "IGNORE_TEMP", "LIMB_UPPER" ],
     "smash_message": "You use your flippin' face to smash the %s.  EXTREME.",
@@ -343,11 +264,10 @@
     "limb_types": "mouth",
     "limb_scores": [ [ "breathing", 1.0 ], [ "manip", 0.05, 0.2 ], [ "consume_liquid", 1.0 ], [ "consume_solid", 1.0 ] ],
     "side": "both",
-    "legacy_id": "MOUTH",
     "hot_morale_mod": 2,
     "cold_morale_mod": 2,
     "squeamish_penalty": 9,
-    "base_hp": 60,
+    "base_hp": 30,
     "drench_capacity": 100,
     "smash_message": "You use your flippin' face to smash the %s.  EXTREME.",
     "smash_efficiency": 0.25,
@@ -378,7 +298,6 @@
     "limb_types": "arm",
     "limb_scores": [ [ "manip", 0.1, 0.2 ], [ "lift", 0.5 ], [ "balance", 0.15 ], [ "block", 1.0 ], [ "swim", 0.1 ], [ "crawl", 0.3 ] ],
     "side": "left",
-    "legacy_id": "ARM_L",
     "hot_morale_mod": 0.5,
     "cold_morale_mod": 0.5,
     "fire_warmth_bonus": 600,
@@ -392,33 +311,6 @@
     "bmi_encumbrance_threshold": 9,
     "bmi_encumbrance_scalar": 0.6,
     "effects_on_hit": [
-      {
-        "id": "bleed",
-        "dmg_type": "cut",
-        "dmg_threshold": 5,
-        "dmg_scale_increment": 2,
-        "duration": 60,
-        "duration_dmg_scaling": 30,
-        "max_duration": 1500
-      },
-      {
-        "id": "bleed",
-        "dmg_type": "stab",
-        "dmg_threshold": 3,
-        "dmg_scale_increment": 2,
-        "duration": 60,
-        "duration_dmg_scaling": 60,
-        "max_duration": 1800
-      },
-      {
-        "id": "bleed",
-        "dmg_type": "bullet",
-        "dmg_threshold": 3,
-        "dmg_scale_increment": 1,
-        "duration": 60,
-        "duration_dmg_scaling": 60,
-        "max_duration": 1800
-      },
       {
         "id": "staggered_character",
         "dmg_type": "bash",
@@ -463,7 +355,6 @@
     "limb_types": "arm",
     "limb_scores": [ [ "manip", 0.1, 0.2 ], [ "lift", 0.5 ], [ "balance", 0.15 ], [ "block", 1.0 ], [ "swim", 0.1 ], [ "crawl", 0.3 ] ],
     "side": "right",
-    "legacy_id": "ARM_R",
     "hot_morale_mod": 0.5,
     "cold_morale_mod": 0.5,
     "fire_warmth_bonus": 600,
@@ -477,33 +368,6 @@
     "bmi_encumbrance_threshold": 9,
     "bmi_encumbrance_scalar": 0.6,
     "effects_on_hit": [
-      {
-        "id": "bleed",
-        "dmg_type": "cut",
-        "dmg_threshold": 5,
-        "dmg_scale_increment": 2,
-        "duration": 60,
-        "duration_dmg_scaling": 30,
-        "max_duration": 1500
-      },
-      {
-        "id": "bleed",
-        "dmg_type": "stab",
-        "dmg_threshold": 3,
-        "dmg_scale_increment": 2,
-        "duration": 60,
-        "duration_dmg_scaling": 60,
-        "max_duration": 1800
-      },
-      {
-        "id": "bleed",
-        "dmg_type": "bullet",
-        "dmg_threshold": 3,
-        "dmg_scale_increment": 1,
-        "duration": 60,
-        "duration_dmg_scaling": 60,
-        "max_duration": 1800
-      },
       {
         "id": "staggered_character",
         "dmg_type": "bash",
@@ -545,7 +409,6 @@
     "limb_types": "hand",
     "limb_scores": [ [ "grip", 0.5 ], [ "manip", 0.5, 1.0 ], [ "swim", 0.15 ] ],
     "side": "left",
-    "legacy_id": "HAND_L",
     "techniques": [ "tech_base_punch" ],
     "hot_morale_mod": 0.5,
     "cold_morale_mod": 0.5,
@@ -576,7 +439,6 @@
     "limb_types": "hand",
     "limb_scores": [ [ "grip", 0.5 ], [ "manip", 0.5, 1.0 ], [ "swim", 0.15 ] ],
     "side": "right",
-    "legacy_id": "HAND_R",
     "techniques": [ "tech_base_punch" ],
     "hot_morale_mod": 0.5,
     "cold_morale_mod": 0.5,
@@ -610,7 +472,6 @@
     "limb_types": "leg",
     "limb_scores": [ [ "manip", 0.1, 0.2 ], [ "move_speed", 0.5 ], [ "swim", 0.15 ], [ "block", 1 ], [ "crawl", 0.2 ] ],
     "side": "left",
-    "legacy_id": "LEG_L",
     "hot_morale_mod": 0.5,
     "cold_morale_mod": 0.5,
     "fire_warmth_bonus": 150,
@@ -621,33 +482,6 @@
     "smash_message": "You bring your knee down on the %s, smashing it.",
     "bionic_slots": 30,
     "effects_on_hit": [
-      {
-        "id": "bleed",
-        "dmg_type": "cut",
-        "dmg_threshold": 5,
-        "dmg_scale_increment": 2.5,
-        "duration": 60,
-        "duration_dmg_scaling": 45,
-        "max_duration": 1800
-      },
-      {
-        "id": "bleed",
-        "dmg_type": "stab",
-        "dmg_threshold": 3,
-        "dmg_scale_increment": 2,
-        "duration": 60,
-        "duration_dmg_scaling": 60,
-        "max_duration": 1800
-      },
-      {
-        "id": "bleed",
-        "dmg_type": "bullet",
-        "dmg_threshold": 3,
-        "dmg_scale_increment": 2,
-        "duration": 60,
-        "duration_dmg_scaling": 60,
-        "max_duration": 1800
-      },
       {
         "id": "bouldering",
         "dmg_threshold": 5,
@@ -703,7 +537,6 @@
     "limb_types": "leg",
     "limb_scores": [ [ "manip", 0.1, 0.2 ], [ "move_speed", 0.5 ], [ "swim", 0.15 ], [ "block", 1 ], [ "crawl", 0.2 ] ],
     "side": "right",
-    "legacy_id": "LEG_R",
     "hot_morale_mod": 0.5,
     "cold_morale_mod": 0.5,
     "fire_warmth_bonus": 150,
@@ -718,33 +551,6 @@
     "bmi_encumbrance_threshold": 9,
     "bmi_encumbrance_scalar": 0.7,
     "effects_on_hit": [
-      {
-        "id": "bleed",
-        "dmg_type": "cut",
-        "dmg_threshold": 5,
-        "dmg_scale_increment": 2.5,
-        "duration": 60,
-        "duration_dmg_scaling": 45,
-        "max_duration": 1800
-      },
-      {
-        "id": "bleed",
-        "dmg_type": "stab",
-        "dmg_threshold": 3,
-        "dmg_scale_increment": 2,
-        "duration": 60,
-        "duration_dmg_scaling": 60,
-        "max_duration": 1800
-      },
-      {
-        "id": "bleed",
-        "dmg_type": "bullet",
-        "dmg_threshold": 3,
-        "dmg_scale_increment": 2,
-        "duration": 60,
-        "duration_dmg_scaling": 60,
-        "max_duration": 1800
-      },
       {
         "id": "bouldering",
         "dmg_threshold": 5,
@@ -794,7 +600,6 @@
     "limb_types": "foot",
     "limb_scores": [ [ "manip", 0.1, 0.2 ], [ "footing", 0.5 ], [ "swim", 0.1 ] ],
     "side": "left",
-    "legacy_id": "FOOT_L",
     "hot_morale_mod": 0.5,
     "cold_morale_mod": 0.5,
     "fire_warmth_bonus": 300,
@@ -827,7 +632,6 @@
     "limb_types": "foot",
     "limb_scores": [ [ "manip", 0.1, 0.2 ], [ "footing", 0.5 ], [ "swim", 0.1 ] ],
     "side": "right",
-    "legacy_id": "FOOT_R",
     "hot_morale_mod": 0.5,
     "cold_morale_mod": 0.5,
     "fire_warmth_bonus": 300,

@@ -1,3 +1,4 @@
+#include <array>
 #include <cmath>
 #include <cstddef>
 #include <set>
@@ -9,10 +10,12 @@
 #include "cata_catch.h"
 #include "character.h"
 #include "coordinates.h"
+#include "creature_tracker.h"
 #include "enums.h"
 #include "map.h"
 #include "map_helpers.h"
 #include "map_helpers_tests.h"
+#include "monster.h"
 #include "pathfinding.h"
 #include "player_helpers.h"
 #include "point.h"
@@ -23,6 +26,8 @@
 #include "vehicle.h"
 #include "vpart_position.h"
 #include "vpart_range.h"
+class Creature;
+static const ter_str_id ter_t_concrete_wall( "t_concrete_wall" );
 
 static const vproto_id vehicle_prototype_bicycle( "bicycle" );
 static const vproto_id vehicle_prototype_obstacle_test( "obstacle_test" );
@@ -50,6 +55,72 @@ static int num_active_fake_parts( const vehicle &veh )
     }
     return ret;
 }
+
+static int num_projected_active_fake_parts( const vehicle &veh )
+{
+    int ret = 0;
+    for( const int fake_index : veh.fake_parts ) {
+        cata_assert( fake_index < veh.part_count() );
+        ret += veh.part( fake_index ).is_active_fake_next ? 1 : 0;
+    }
+    return ret;
+}
+
+static tripoint_rel_ms project_vehicle_turn( map &here, vehicle &veh, const tripoint_rel_ms &dp,
+        const units::angle &target_dir )
+{
+    veh.precalc_mounts( 1, target_dir, veh.pivot_point( here ) );
+    const tripoint_rel_ms dp1 = dp - veh.pivot_displacement();
+    std::vector<veh_collision> colls;
+    REQUIRE_FALSE( veh.collision( here, colls, dp1, /*just_detect=*/true ) );
+    return dp1;
+}
+
+static std::set<tripoint_abs_ms> find_newly_activating_fake_only_tiles( const vehicle &veh,
+        const tripoint_rel_ms &dp1 )
+{
+    const std::set<tripoint_abs_ms> &cur_points = veh.get_points( true );
+    std::set<tripoint_abs_ms> real_projected_points;
+    for( const vpart_reference &vp : veh.get_all_parts() ) {
+        real_projected_points.insert( veh.pos_abs() + dp1 + vp.part().precalc[1] );
+    }
+
+    std::set<tripoint_abs_ms> result;
+    for( const int fake_index : veh.fake_parts ) {
+        const vehicle_part &vp = veh.part( fake_index );
+        if( vp.removed || vp.is_active_fake || !vp.is_active_fake_next ) {
+            continue;
+        }
+        if( cur_points.count( vp.next_pos ) > 0 || real_projected_points.count( vp.next_pos ) > 0 ) {
+            continue;
+        }
+        result.insert( vp.next_pos );
+    }
+    return result;
+}
+
+static std::set<tripoint_abs_ms> find_newly_deactivating_fake_only_tiles( const vehicle &veh,
+        const tripoint_rel_ms &dp1 )
+{
+    const std::set<tripoint_abs_ms> &cur_points = veh.get_points( true );
+    const std::set<tripoint_abs_ms> projected_points = veh.get_projected_part_points();
+
+    std::set<tripoint_abs_ms> result;
+    for( const int fake_index : veh.fake_parts ) {
+        const vehicle_part &vp = veh.part( fake_index );
+        if( vp.removed || !vp.is_active_fake || vp.is_active_fake_next ) {
+            continue;
+        }
+        const tripoint_abs_ms stale_projected = veh.pos_abs() + dp1 + vp.precalc[1];
+        if( cur_points.count( stale_projected ) > 0 ||
+            projected_points.count( stale_projected ) > 0 ) {
+            continue;
+        }
+        result.insert( stale_projected );
+    }
+    return result;
+}
+
 
 static void validate_part_count( const vehicle &veh, const int target_velocity,
                                  const units::angle &face_dir, const int real_parts,
@@ -458,4 +529,263 @@ TEST_CASE( "open_and_close_fake_doors", "[vehicle][vehicle_fake]" )
         }
     }
     REQUIRE( fakes_tested == 4 );
+}
+
+TEST_CASE( "projected_fake_parts_track_precalc_1_without_mutating_precalc_0",
+           "[vehicle][vehicle_fake]" )
+{
+    clear_avatar();
+    const tripoint_bub_ms test_origin( 30, 30, 0 );
+
+    SECTION( "turning off cardinal activates projected fakes only" ) {
+        really_clear_map_without_vision();
+        map &here = get_map();
+        vehicle *veh = here.add_vehicle( vehicle_prototype_test_van, test_origin, 0_degrees, 100,
+                                         veh_spawn_status::UNDAMAGED );
+        REQUIRE( veh != nullptr );
+        for( const vpart_reference &vp : veh->get_avail_parts( "OPENABLE" ) ) {
+            veh->close( here, vp.part_index() );
+        }
+        REQUIRE( num_active_fake_parts( *veh ) == 0 );
+
+        project_vehicle_turn( here, *veh, tripoint_rel_ms( 1, 1, 0 ), 45_degrees );
+
+        CHECK( num_active_fake_parts( *veh ) == 0 );
+        CHECK( num_projected_active_fake_parts( *veh ) > 0 );
+    }
+
+    SECTION( "turning back to cardinal deactivates projected fakes only" ) {
+        really_clear_map_without_vision();
+        map &here = get_map();
+        vehicle *veh = here.add_vehicle( vehicle_prototype_test_van, test_origin, 45_degrees, 100,
+                                         veh_spawn_status::UNDAMAGED );
+        REQUIRE( veh != nullptr );
+        const int active_before = num_active_fake_parts( *veh );
+        REQUIRE( active_before > 0 );
+
+        project_vehicle_turn( here, *veh, tripoint_rel_ms( 1, 0, 0 ), 0_degrees );
+
+        CHECK( num_active_fake_parts( *veh ) == active_before );
+        CHECK( num_projected_active_fake_parts( *veh ) == 0 );
+    }
+}
+
+TEST_CASE( "get_projected_part_points_excludes_unprojected_and_inactive_parts",
+           "[vehicle][vehicle_fake]" )
+{
+    clear_avatar();
+    really_clear_map_without_vision();
+    map &here = get_map();
+    const tripoint_bub_ms test_origin( 30, 30, 0 );
+    vehicle *veh = here.add_vehicle( vehicle_prototype_test_van, test_origin, 0_degrees, 100,
+                                     veh_spawn_status::UNDAMAGED );
+    REQUIRE( veh != nullptr );
+    for( const vpart_reference &vp : veh->get_avail_parts( "OPENABLE" ) ) {
+        veh->close( here, vp.part_index() );
+    }
+
+    const tripoint_rel_ms dp1 =
+        project_vehicle_turn( here, *veh, tripoint_rel_ms( 1, 1, 0 ), 45_degrees );
+    const std::set<tripoint_abs_ms> projected = veh->get_projected_part_points();
+
+    // Unprojected non-structure parts must not leak default-constructed (0,0,0) into the set (like seats or cargo)
+    CHECK( projected.count( tripoint_abs_ms::zero ) == 0 );
+
+    // Fake parts that turn on for the new angle should show up in the projected spots.
+    const std::set<tripoint_abs_ms> fake_only =
+        find_newly_activating_fake_only_tiles( *veh, dp1 );
+    REQUIRE_FALSE( fake_only.empty() );
+    for( const tripoint_abs_ms &pt : fake_only ) {
+        CHECK( projected.count( pt ) == 1 );
+    }
+
+    // Turning back to 0 degrees should drop fake parts that turn off from the projected spots.
+    const tripoint_rel_ms dp1_cardinal =
+        project_vehicle_turn( here, *veh, tripoint_rel_ms( 1, 0, 0 ), 0_degrees );
+    const std::set<tripoint_abs_ms> cardinal_projected = veh->get_projected_part_points();
+    CHECK( cardinal_projected.count( tripoint_abs_ms::zero ) == 0 );
+    CHECK( num_projected_active_fake_parts( *veh ) == 0 );
+    for( const int fake_index : veh->fake_parts ) {
+        const vehicle_part &vp = veh->part( fake_index );
+        if( vp.removed ) {
+            continue;
+        }
+        const tripoint_abs_ms stale_pos = veh->pos_abs() + dp1_cardinal + vp.precalc[1];
+        bool covered_by_real = false;
+        for( const vpart_reference &rvp : veh->get_all_parts() ) {
+            if( veh->pos_abs() + dp1_cardinal + rvp.part().precalc[1] == stale_pos ) {
+                covered_by_real = true;
+                break;
+            }
+        }
+        if( !covered_by_real ) {
+            CHECK( cardinal_projected.count( stale_pos ) == 0 );
+        }
+    }
+}
+
+TEST_CASE( "vehicle_collision_detects_creatures_on_newly_activating_fake_parts",
+           "[vehicle][vehicle_fake]" )
+{
+    clear_avatar();
+    const tripoint_bub_ms test_origin( 30, 30, 0 );
+
+    struct turn_case {
+        const char *label;
+        units::angle start_dir;
+        units::angle end_dir;
+        tripoint_rel_ms dp;
+        int velocity;
+    };
+
+    const std::vector<turn_case> cases = {
+        { "cardinal 0 -> 45 forward", 0_degrees, 45_degrees, tripoint_rel_ms( 1, 1, 0 ), 400 },
+        { "angled 15 -> 45 forward", 15_degrees, 45_degrees, tripoint_rel_ms( 1, 1, 0 ), 400 },
+        { "angled 345 -> 315 reverse", 345_degrees, 315_degrees, tripoint_rel_ms( -1, 1, 0 ), -400 },
+    };
+
+    for( const turn_case &tc : cases ) {
+        DYNAMIC_SECTION( tc.label ) {
+            really_clear_map_without_vision();
+            map &here = get_map();
+            vehicle *veh = here.add_vehicle( vehicle_prototype_test_van, test_origin, tc.start_dir,
+                                             100, veh_spawn_status::UNDAMAGED );
+            REQUIRE( veh != nullptr );
+            for( const vpart_reference &vp : veh->get_avail_parts( "OPENABLE" ) ) {
+                veh->close( here, vp.part_index() );
+            }
+            veh->velocity = tc.velocity;
+
+            const tripoint_rel_ms dp1 = project_vehicle_turn( here, *veh, tc.dp, tc.end_dir );
+            const std::set<tripoint_abs_ms> fake_only =
+                find_newly_activating_fake_only_tiles( *veh, dp1 );
+            REQUIRE_FALSE( fake_only.empty() );
+
+            const tripoint_abs_ms target_abs = *fake_only.begin();
+            monster &z = spawn_test_monster( "mon_zombie", here.get_bub( target_abs ) );
+            REQUIRE( z.pos_abs() == target_abs );
+
+            std::vector<veh_collision> colls;
+            const bool collided = veh->collision( here, colls, dp1, /*just_detect=*/true );
+            REQUIRE( collided );
+
+            bool hit_zombie = false;
+            for( const veh_collision &coll : colls ) {
+                if( coll.type == veh_coll_body &&
+                    coll.target == static_cast<const Creature *>( &z ) ) {
+                    hit_zombie = true;
+                    break;
+                }
+            }
+            CHECK( hit_zombie );
+        }
+    }
+}
+
+TEST_CASE( "vehicle_collision_ignores_newly_deactivating_fake_parts",
+           "[vehicle][vehicle_fake]" )
+{
+    clear_avatar();
+    really_clear_map_without_vision();
+    map &here = get_map();
+    const tripoint_bub_ms test_origin( 30, 30, 0 );
+    vehicle *veh = here.add_vehicle( vehicle_prototype_test_van, test_origin, 45_degrees, 100,
+                                     veh_spawn_status::UNDAMAGED );
+    REQUIRE( veh != nullptr );
+    for( const vpart_reference &vp : veh->get_avail_parts( "OPENABLE" ) ) {
+        veh->close( here, vp.part_index() );
+    }
+    veh->velocity = 400;
+
+    const tripoint_rel_ms dp1 =
+        project_vehicle_turn( here, *veh, tripoint_rel_ms( 1, 0, 0 ), 0_degrees );
+    const std::set<tripoint_abs_ms> deactivating =
+        find_newly_deactivating_fake_only_tiles( *veh, dp1 );
+    REQUIRE_FALSE( deactivating.empty() );
+
+    const tripoint_abs_ms ghost_abs = *deactivating.begin();
+    monster &z = spawn_test_monster( "mon_zombie", here.get_bub( ghost_abs ) );
+    REQUIRE( z.pos_abs() == ghost_abs );
+
+    std::vector<veh_collision> colls;
+    const bool collided = veh->collision( here, colls, dp1, /*just_detect=*/true );
+    CHECK_FALSE( collided );
+    CHECK( colls.empty() );
+}
+
+TEST_CASE( "move_vehicle_does_not_phase_zombie_into_newly_activated_fake_obstacle",
+           "[vehicle][vehicle_fake]" )
+{
+    clear_avatar();
+    const tripoint_bub_ms test_origin( 30, 30, 0 );
+
+    SECTION( "turning 0 -> 45 onto zombie collides instead of spawning fake obstacle on top" ) {
+        really_clear_map_without_vision();
+        map &here = get_map();
+        vehicle *veh = here.add_vehicle( vehicle_prototype_test_van, test_origin, 0_degrees, 100,
+                                         veh_spawn_status::UNDAMAGED );
+        REQUIRE( veh != nullptr );
+        for( const vpart_reference &vp : veh->get_avail_parts( "OPENABLE" ) ) {
+            veh->close( here, vp.part_index() );
+        }
+        veh->velocity = 400;
+
+        const tripoint_rel_ms dp1 =
+            project_vehicle_turn( here, *veh, tripoint_rel_ms( 1, 1, 0 ), 45_degrees );
+        const std::set<tripoint_abs_ms> fake_only =
+            find_newly_activating_fake_only_tiles( *veh, dp1 );
+        REQUIRE_FALSE( fake_only.empty() );
+
+        const tripoint_abs_ms target_abs = *fake_only.begin();
+        monster &z = spawn_test_monster( "mon_zombie", here.get_bub( target_abs ) );
+        const int hp_before = z.get_hp();
+
+        veh = here.move_vehicle( *veh, tripoint_rel_ms( 1, 1, 0 ), tileray( 45_degrees ) );
+        REQUIRE( veh != nullptr );
+
+        const bool zombie_interacted =
+            z.is_dead_state() || z.get_hp() < hp_before || z.pos_abs() != target_abs ||
+            veh->velocity == 0;
+        CHECK( zombie_interacted );
+
+        // No living monster should end up occupying an unbroken obstacle tile (real or fake).
+        creature_tracker &creatures = get_creature_tracker();
+        for( const vpart_reference &vp : veh->get_all_parts_with_fakes() ) {
+            if( !vp.info().has_flag( "OBSTACLE" ) || vp.part().hp() <= 0 ) {
+                continue;
+            }
+            monster *trapped = creatures.creature_at<monster>( vp.pos_bub( here ), true );
+            if( trapped != nullptr ) {
+                CAPTURE( vp.part().name(), vp.part().is_fake, vp.pos_bub( here ),
+                         trapped->disp_name(), vp.part().open );
+                CHECK( trapped->is_dead_state() );
+            }
+        }
+    }
+
+    SECTION( "short turn into concrete wall leaves precalc_0 is_active_fake unchanged" ) {
+        really_clear_map_without_vision();
+        map &here = get_map();
+        vehicle *veh = here.add_vehicle( vehicle_prototype_test_van, test_origin, 0_degrees, 100,
+                                         veh_spawn_status::UNDAMAGED );
+        REQUIRE( veh != nullptr );
+        for( const vpart_reference &vp : veh->get_avail_parts( "OPENABLE" ) ) {
+            veh->close( here, vp.part_index() );
+        }
+        veh->velocity = 400;
+
+        const tripoint_rel_ms dp1 =
+            project_vehicle_turn( here, *veh, tripoint_rel_ms( 1, 1, 0 ), 45_degrees );
+        const std::set<tripoint_abs_ms> fake_only =
+            find_newly_activating_fake_only_tiles( *veh, dp1 );
+        REQUIRE_FALSE( fake_only.empty() );
+
+        const tripoint_abs_ms wall_abs = *fake_only.begin();
+        here.ter_set( here.get_bub( wall_abs ), ter_t_concrete_wall );
+
+        veh = here.move_vehicle( *veh, tripoint_rel_ms( 1, 1, 0 ), tileray( 45_degrees ) );
+        REQUIRE( veh != nullptr );
+        CHECK( veh->velocity == 0 );
+        CHECK( num_active_fake_parts( *veh ) == 0 );
+    }
 }

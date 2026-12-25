@@ -135,6 +135,13 @@ struct w_map {
     catacurses::window win;
 };
 
+struct wet_items {
+    std::vector<item_location> dissolved;
+    std::vector<item_location> destroyed;
+    std::vector<item_location> wet;
+    std::vector<item_location> towels;
+};
+
 struct pulp_data {
     // how far the splatter goes
     int mess_radius = 1;
@@ -163,6 +170,9 @@ struct pulp_data {
 };
 
 bool is_valid_in_w_terrain( const point_rel_ms &p );
+// returns lists of all items affected by water.
+wet_items visit_water_affect_items( Character &you );
+
 namespace turn_handler
 {
 bool cleanup_at_end();
@@ -990,6 +1000,16 @@ class game
 
         void reload( item_location &loc, bool prompt = false, bool empty = true );
     public:
+        /*
+        * Helper function for all the examine functions for terrain and furniture. Checks if its FREE_TO_EXAMINE and calls
+        *   warn_player_maybe_anger_local_faction.
+        * alarming_action - if nullopt is passed it defaults to use a built in check for if the ter/furn has specific flags
+        *                   otherwise it passes the provided bool to warn_player_maybe_anger_local_faction for really_bad_offense
+        * public_goods - same as above except for the asking_for_public_goods parameter
+        */
+        bool examine_ter_furn_faction_anger_check( const tripoint_bub_ms &examp,
+                std::optional<bool> alarming_action = std::nullopt,
+                std::optional<bool> public_goods = std::nullopt );
         /* Returns true if there's nobody to anger, player is already allowed to do this, or player answered yes to warning query
         * This function also handles changing the faction opinion if player proceeds despite warning
         * Returns false only if player declined query

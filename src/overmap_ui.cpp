@@ -97,8 +97,6 @@
 enum class cube_direction : int;
 class JsonObject;
 
-static const activity_id ACT_TRAVELLING( "ACT_TRAVELLING" );
-
 static const flag_id json_flag_LEVITATION( "LEVITATION" );
 
 static const mongroup_id GROUP_FOREST( "GROUP_FOREST" );
@@ -1114,7 +1112,7 @@ static void draw_ascii( const catacurses::window &w, overmap_draw_data_t &data )
 
             const om_vision_level vision = has_debug_vision ? om_vision_level::full :
                                            overmap_buffer.seen( omp );
-            if( vision == om_vision_level::unseen ) {
+            if( vision != om_vision_level::unseen ) {
                 // Only load terrain if we can actually see it
                 cur_ter = overmap_buffer.ter( omp );
             }
@@ -2059,7 +2057,7 @@ static bool try_travel_to_destination( avatar &player_character, const tripoint_
             player_character.assign_activity( autodrive_activity_actor() );
         } else {
             player_character.reset_move_mode();
-            player_character.assign_activity( ACT_TRAVELLING );
+            player_character.assign_activity( autotravel_activity_actor() );
         }
         return true;
     }

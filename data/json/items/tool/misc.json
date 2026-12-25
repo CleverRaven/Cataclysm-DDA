@@ -259,7 +259,7 @@
     "material": [ "cotton", "steel" ],
     "symbol": ";",
     "color": "light_gray",
-    "techniques": [ "SPIN", "WRAP" ],
+    "techniques": [ "SPIN", "WRAP", "OFFHAND" ],
     "qualities": [ [ "COOK", 1 ], [ "ROPE", 2 ] ],
     "extend": { "flags": [ "DURABLE_MELEE", "NONCONDUCTIVE" ] },
     "use_action": { "type": "deploy_furn", "furn_type": "f_rope_up" },
@@ -892,6 +892,16 @@
     "symbol": ";",
     "color": "white",
     "use_action": { "menu_text": "Collapse", "type": "transform", "target": "toilet_travel", "msg": "You unfold the travel toilet." }
+  },
+  {
+    "id": "hub_teleport",
+    "copy-from": "silver_necklace",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str": "Hub transposer" },
+    "description": "Debug item, teleports you to Hub 01.  Don't use it in other dimensions.",
+    "use_action": { "type": "effect_on_conditions", "description": "Transpose!", "effect_on_conditions": [ "EOC_HUB_TELEPORT" ] },
+    "variants": [  ]
   },
   {
     "id": "testflames",

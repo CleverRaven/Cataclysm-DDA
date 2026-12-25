@@ -174,9 +174,13 @@ void Character::handle_contents_changed( const std::vector<item_location> &conta
             if( pocket && handle_drop && pocket->will_spill() ) {
                 // the pocket's contents (with a larger depth value) are not
                 // inside `sorted_containers` and can be safely disposed of.
-                pocket->handle_liquid_or_spill( *this, /*avoid=*/&*loc );
+                bool assigned = pocket->handle_liquid_or_spill( *this, loc );
+                // npc liquid handling dropped `loc`
+                if( !loc ) {
+                    continue;
+                }
                 // drop the container instead if canceled.
-                if( !pocket->empty() ) {
+                if( !assigned ) {
                     // drop later since we still need to access the container item
                     drop_unhandled = true;
                     // canceling one pocket cancels spilling for the whole container
@@ -544,24 +548,6 @@ ret_val<item_location> Character::i_add_or_fill( item &it, bool should_stack, co
     }
 }
 
-// Negative positions indicate weapon/clothing, >=0 is obsolete
-const item &Character::i_at( int position ) const
-{
-    if( position == -1 ) {
-        return weapon;
-    }
-    if( position < -1 ) {
-        return worn.i_at( worn_position_to_index( position ) );
-    }
-
-    return null_item_reference();
-}
-
-item &Character::i_at( int position )
-{
-    return const_cast<item &>( const_cast<const Character *>( this )->i_at( position ) );
-}
-
 item Character::i_rem( const item *it )
 {
     auto tmp = remove_items_with( [&it]( const item & i ) {
@@ -621,39 +607,6 @@ bool Character::i_drop_at( item &it, int qty )
     return retval;
 }
 
-static void recur_internal_locations( item_location parent, std::vector<item_location> &list )
-{
-    for( item *it : parent->all_items_top( pocket_type::CONTAINER ) ) {
-        item_location child( parent, it );
-        recur_internal_locations( child, list );
-    }
-    list.push_back( parent );
-}
-
-std::vector<item_location> outfit::all_items_loc( Character &guy )
-{
-    std::vector<item_location> ret;
-    for( item &worn_it : worn ) {
-        item_location worn_loc( guy, &worn_it );
-        std::vector<item_location> worn_internal_items;
-        recur_internal_locations( worn_loc, worn_internal_items );
-        ret.insert( ret.end(), worn_internal_items.begin(), worn_internal_items.end() );
-    }
-    return ret;
-}
-
-std::vector<item_location> Character::all_items_loc()
-{
-    std::vector<item_location> ret;
-    item_location weap_loc( *this, &weapon );
-    std::vector<item_location> weapon_internal_items;
-    recur_internal_locations( weap_loc, weapon_internal_items );
-    ret.insert( ret.end(), weapon_internal_items.begin(), weapon_internal_items.end() );
-    std::vector<item_location> outfit_items = worn.all_items_loc( *this );
-    ret.insert( ret.end(), outfit_items.begin(), outfit_items.end() );
-    return ret;
-}
-
 std::vector<item_location> outfit::top_items_loc( Character &guy )
 {
     std::vector<item_location> ret;
@@ -695,17 +648,9 @@ item_location Character::invlet_to_item( const int linvlet ) const
     return invlet_item;
 }
 
-int Character::get_item_position( const item *it ) const
+bool Character::is_worn_or_wielded( const item_location &thing ) const
 {
-    if( weapon.has_item( *it ) ) {
-        return -1;
-    }
-
-    std::optional<int> pos = worn.get_item_position( *it );
-    if( pos ) {
-        return worn_position_to_index( *pos );
-    }
-    return INT_MIN;
+    return worn.is_worn( *thing ) || get_wielded_item() == thing;
 }
 
 void Character::drop( item_location loc, const tripoint_bub_ms &where )
@@ -871,7 +816,7 @@ bool Character::dispose_item( item_location &&obj, const std::string &prompt )
         can_stash( *obj ), '1',
         item_handling_cost( *obj ),
         [this, bucket, &obj] {
-            if( bucket && !obj->spill_open_pockets( *this, obj.get_item() ) )
+            if( bucket && !obj->spill_open_pockets( *this, obj ) )
             {
                 return false;
             }
@@ -903,7 +848,7 @@ bool Character::dispose_item( item_location &&obj, const std::string &prompt )
             item it = *obj;
             obj.remove_item();
             const std::optional<std::list<item>::iterator> worn_it = wear_item( it );
-            if( worn_it )
+            if( worn_it && *worn_it != worn.worn.end() )
             {
                 craft_relocated( item_location( *this, & **worn_it ) );
             }
@@ -1064,6 +1009,18 @@ std::vector<const item *> Character::get_pseudo_items() const
         pseudo_items_valid = true;
     }
     return pseudo_items;
+}
+
+std::vector<item_location> Character::get_pseudo_items_locs()
+{
+    std::vector<item_location> ret;
+    for( const item *it : get_pseudo_items() ) {
+        // i don't like const casting
+        item_location loc( *this, const_cast<item *>( it ) );
+        ret.emplace_back( loc );
+    }
+
+    return ret;
 }
 
 std::vector<item> Character::crafting_pseudo_items() const
@@ -1811,6 +1768,16 @@ std::string Character::weapname_ammo() const
     }
 }
 
+std::vector<item_location> Character::inv_dump_loc()
+{
+    std::vector<item_location> ret;
+    if( is_armed() && can_drop( weapon ).success() ) {
+        ret.push_back( get_wielded_item() );
+    }
+    worn.inv_dump_locs( *this, ret );
+    return ret;
+}
+
 std::vector<item *> Character::inv_dump()
 {
     std::vector<item *> ret;
@@ -2047,13 +2014,13 @@ bool Character::can_use_pockets() const
 // If the player's head is not encumbered, check if hood can be put up
 bool Character::can_use_hood() const
 {
-    return encumb( body_part_head ) < 10;
+    return encumb( get_only_body_part_of_type( bp_type::head ) ) < 10;
 }
 
 // If the player's mouth is not encumbered, check if collar can be put up
 bool Character::can_use_collar() const
 {
-    return encumb( body_part_mouth ) < 10;
+    return encumb( get_only_body_part_of_type( bp_type::mouth ) ) < 10;
 }
 
 void Character::cache_visit_items_with( const itype_id &type,
@@ -2344,25 +2311,34 @@ bool Character::has_charges( const itype_id &it, int quantity,
     return charges_of( it, quantity, filter ) == quantity;
 }
 
-item Character::find_firestarter_with_charges( const int quantity ) const
+item_location Character::find_firestarter_with_charges( const int quantity ) const
 {
-    item ret;
-    cache_has_item_with( flag_FIRESTARTER, [&]( const item & it ) {
-        if( !it.typeId()->can_have_charges() ) {
-            const use_function *usef = it.type->get_use( "firestarter" );
-            if( usef != nullptr && usef->get_actor_ptr() != nullptr ) {
-                const firestarter_actor *actor = dynamic_cast<const firestarter_actor *>( usef->get_actor_ptr() );
-                if( actor->can_use( *this->as_character(), it, &get_map(), tripoint_bub_ms::zero ).success() ) {
-                    ret = it;
-                    return true;
-                }
-            }
-        } else if( it.ammo_sufficient( this, quantity ) ) {
-            ret = it;
-            return true;
+    item_location ret;
+    visit_items( [this, &ret, quantity]( const item_location & node ) {
+
+        if( !node->has_flag( flag_FIRESTARTER ) ) {
+            return VisitResponse::NEXT;
         }
-        return false;
+
+        if( node->type->can_have_charges() ) {
+            const use_function *usef = node->type->get_use( "firestarter" );
+            if( usef == nullptr || usef->get_actor_ptr() == nullptr ) {
+                return VisitResponse::NEXT;
+            }
+
+            const firestarter_actor *actor = dynamic_cast<const firestarter_actor *>( usef->get_actor_ptr() );
+            if( actor->can_use( *this, node, &get_map(), tripoint_bub_ms::zero ).success() ) {
+                ret = node;
+                return VisitResponse::ABORT;
+            }
+        } else  if( node->ammo_sufficient( this, quantity ) ) {
+            ret = node;
+            return VisitResponse::ABORT;
+        }
+
+        return VisitResponse::NEXT;
     } );
+
     return ret;
 }
 
@@ -2376,7 +2352,7 @@ bool Character::has_fire( const int quantity ) const
     if( cache_has_item_with( flag_FIRE ) ) {
         return true;
     }
-    if( !find_firestarter_with_charges( quantity ).is_null() ) {
+    if( find_firestarter_with_charges( quantity ).valid() ) {
         return true;
     }
     if( is_npc() ) {
@@ -2488,8 +2464,7 @@ bool Character::add_or_drop_with_msg( item &it, const bool /*unloading*/, const 
                                       const item *original_inventory_item )
 {
     if( it.made_of( phase_id::LIQUID ) ) {
-        liquid_handler::consume_liquid( it, 1, avoid );
-        return it.charges <= 0;
+        return liquid_handler::handle_liquid( liquid_wrapper( it ), std::nullopt, 1 );
     }
     if( !this->can_pickVolume( it, false, avoid ) ) {
         put_into_vehicle_or_drop( *this, item_drop_reason::too_large, { it } );
@@ -2526,6 +2501,17 @@ bool Character::add_or_drop_with_msg( item &it, const bool /*unloading*/, const 
         }
     }
     return true;
+}
+
+bool Character::add_or_drop_with_msg( item_location &it, const bool /*unloading*/,
+                                      const item *avoid,
+                                      const item *original_inventory_item )
+{
+    if( it->made_of( phase_id::LIQUID ) ) {
+        liquid_wrapper handled_liquid = liquid_wrapper( it );
+        return liquid_handler::handle_liquid( *this, handled_liquid, std::nullopt, 1 );
+    }
+    return add_or_drop_with_msg( *it, false, avoid, original_inventory_item );
 }
 
 static bool has_drainable_integral_pocket( const item &target )
@@ -2752,7 +2738,8 @@ bool Character::unload( item_location &loc, bool bypass_activity,
             }
         }
         for( item *mag : mags_to_eject ) {
-            if( !this->add_or_drop_with_msg( *mag, true, nullptr, mag ) ) {
+            item_location magazine_loc( targloc, mag );
+            if( !this->add_or_drop_with_msg( magazine_loc, true, nullptr, mag ) ) {
                 return false;
             }
             // Eject magazine consuming half as much time as required to insert it
@@ -2805,13 +2792,7 @@ bool Character::unload( item_location &loc, bool bypass_activity,
         }
 
         if( ammo.made_of_from_type( phase_id::LIQUID ) ) {
-            if( !this->add_or_drop_with_msg( ammo ) ) {
-                qty -= ammo.charges; // only handled part (or none) of the liquid
-            }
-            if( qty <= 0 ) {
-                return false; // no liquid was moved
-            }
-
+            return liquid_handler::handle_liquid( liquid_wrapper( loc ), std::nullopt, 1 );
         } else if( !this->add_or_drop_with_msg( ammo, qty > 1 ) ) {
             return false;
         }
@@ -2883,7 +2864,8 @@ void Character::leak_items()
 
 void Character::process_items( map *here )
 {
-    if( weapon.process( *here, this, pos_bub( *here ) ) ) {
+    if( !weapon.is_null() &&
+        weapon.process( *here, this, pos_bub( *here ), item_location( *this, &weapon ) ) ) {
         weapon.spill_contents( here,  pos_bub( *here ) );
         remove_weapon();
     }
@@ -2893,7 +2875,7 @@ void Character::process_items( map *here )
         if( !it ) {
             continue;
         }
-        if( it->process( *here, this, pos_bub( *here ) ) ) {
+        if( it->process( *here, this, pos_bub( *here ), it ) ) {
             it->spill_contents( here, pos_bub( *here ) );
             removed_items.push_back( it );
         }

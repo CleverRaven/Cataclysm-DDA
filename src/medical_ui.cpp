@@ -1,18 +1,17 @@
 #include <algorithm>
+#include <imgui/imgui.h>
 #include <cstdlib>
 #include <functional>
-#include <imgui/imgui.h>
-#include <iterator>
-#include <map>
 #include <memory>
 #include <optional>
 #include <set>
 #include <string>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
 #include "activity_actor_definitions.h"
-#include "avatar_action.h"
+#include "body_status_ui.h"
 #include "bodypart.h"
 #include "calendar.h"
 #include "cata_imgui.h"
@@ -21,20 +20,16 @@
 #include "character_attire.h"
 #include "color.h"
 #include "coordinates.h"
-#include "creature.h"
 #include "debug.h"
 #include "display.h"
 #include "effect.h"
-#include "enum_traits.h"
-#include "enums.h"
+#include "enum_conversions.h"
 #include "flag.h"
 #include "game.h"
 #include "game_constants.h"
-#include "input_context.h"
 #include "item.h"
 #include "item_location.h"
 #include "math_parser_diag_value.h"
-#include "messages.h"
 #include "output.h"
 #include "proficiency.h"
 #include "requirements.h"
@@ -43,7 +38,6 @@
 #include "translation.h"
 #include "translations.h"
 #include "type_id.h"
-#include "ui_manager.h"
 #include "uilist.h"
 #include "units.h"
 #include "units_utility.h"
@@ -61,129 +55,7 @@ static const json_character_flag json_flag_PAIN_IMMUNE( "PAIN_IMMUNE" );
 static const trait_id trait_DEBUG_HS( "DEBUG_HS" );
 static const trait_id trait_SUNLIGHT_DEPENDENT( "SUNLIGHT_DEPENDENT" );
 
-template <typename T> struct enum_traits;
-
 class temp_crafting_inventory;
-
-namespace
-{
-enum class medical_tab_mode {
-    TAB_LIMBS,
-    TAB_SUMMARY,
-    last
-};
-} // namespace
-
-template<>
-struct enum_traits<medical_tab_mode> {
-    static constexpr medical_tab_mode last = medical_tab_mode::last;
-    static constexpr medical_tab_mode first = medical_tab_mode::TAB_LIMBS;
-};
-
-namespace
-{
-class medical_ui : public cataimgui::window
-{
-    public:
-        explicit medical_ui( Character *guy ) : cataimgui::window( _( "Medical" ),
-                    ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoNav ) {
-            you = guy;
-        };
-
-        bool execute();
-        std::string get_limb_effects( const bodypart_id &part ) const;
-        std::string get_limb_wounds( const bodypart_id &part ) const;
-        std::string get_limb_scores_and_modifiers( const bodypart_id &part ) const;
-        std::string get_modified_limb_name( const bodypart_id &part ) const;
-
-        void draw_limbs_list( const std::vector<bodypart_id> &bodyparts );
-        void summary_tab() const;
-        void limb_tab( const std::vector<bodypart_id> &bodyparts );
-
-        void draw_hint_section();
-
-        std::string last_action;
-    protected:
-
-        void draw_controls() override;
-        cataimgui::bounds get_bounds() override {
-
-            const float window_width = std::clamp( float( str_width_to_pixels( EVEN_MINIMUM_TERM_WIDTH ) ),
-                                                   ImGui::GetMainViewport()->Size.x / 2,
-                                                   ImGui::GetMainViewport()->Size.x );
-            const float window_height = std::clamp( float( str_height_to_pixels( EVEN_MINIMUM_TERM_HEIGHT ) ),
-                                                    ImGui::GetMainViewport()->Size.y / 2,
-                                                    ImGui::GetMainViewport()->Size.y );
-
-            const cataimgui::bounds bounds{ -1.f, -1.f, window_width, window_height };
-            return bounds;
-        }
-
-    private:
-        Character *you;
-        bodypart_id bp;
-        input_context ctxt;
-        cataimgui::scroll s = cataimgui::scroll::none;
-        medical_tab_mode selected_tab = medical_tab_mode::TAB_LIMBS;
-
-        float get_table_column_width() const {
-            return ImGui::GetWindowSize().x / 2;
-        }
-};
-} // namespace
-
-bool Character::disp_medical()
-{
-    medical_ui medic( this );
-    return medic.execute();
-}
-
-bool medical_ui::execute()
-{
-    ctxt.register_action( "UP", to_translation( "Move cursor up" ) );
-    ctxt.register_action( "DOWN", to_translation( "Move cursor down" ) );
-    ctxt.register_action( "SCROLL_UP", to_translation( "Move cursor up" ) );
-    ctxt.register_action( "SCROLL_DOWN", to_translation( "Move cursor down" ) );
-    ctxt.register_action( "PAGE_UP", to_translation( "Scroll description up" ) );
-    ctxt.register_action( "PAGE_DOWN", to_translation( "Scroll description down" ) );
-    ctxt.register_action( "HOME", to_translation( "Scroll description to top" ) );
-    ctxt.register_action( "END", to_translation( "Scroll description to bottom" ) );
-    ctxt.register_leftright();
-    ctxt.register_action( "NEXT_TAB" );
-    ctxt.register_action( "PREV_TAB" );
-    ctxt.register_action( "MOUSE_MOVE" );
-    ctxt.register_action( "APPLY", to_translation( "Use item" ) );
-    ctxt.register_action( "CONFIRM", to_translation( "Pick bodypart to be mended" ) );
-    ctxt.register_action( "QUIT" );
-    ctxt.register_action( "HELP_KEYBINDINGS" );
-    ctxt.set_timeout( 16 );
-
-    while( true ) {
-        ui_manager::redraw_invalidated();
-        last_action = ctxt.handle_input();
-        if( last_action == "QUIT" || !get_is_open() ) {
-            break;
-        }
-
-        // creating a new window within main loop of draw_controls() causes destructor to destroy wrong window
-        // so moved here, outside of draw_controls()
-        if( last_action == "CONFIRM" ) {
-            if( you->pick_wound_fix( bp ) ) {
-                return true;
-            }
-        }
-
-        if( last_action == "APPLY" ) {
-            if( you->is_avatar() ) {
-                avatar_action::use_item( *you->as_avatar() );
-            } else {
-                popup( _( "Applying not implemented for NPCs." ) );
-            }
-        }
-
-    }
-    return false;
-}
 
 static std::string coloured_stat_display( int statCur, int statMax )
 {
@@ -205,123 +77,261 @@ static std::string coloured_stat_display( int statCur, int statMax )
     return string_format( _( "%s (%d)" ), cur, statMax );
 }
 
-std::string medical_ui::get_limb_effects( const bodypart_id &part ) const
+std::string medical_ui::get_limb_effects( const Character &you, const bodypart_id &part )
 {
     std::string description;
 
-    const int bleed_intensity = you->get_effect_int( effect_bleed, part );
+    const int bleed_intensity = you.get_effect_int( effect_bleed, part );
     const bool bleeding = bleed_intensity > 0;
-    const bool bitten = you->has_effect( effect_bite, part.id() );
-    const bool infected = you->has_effect( effect_infected, part.id() );
+    const bool bitten = you.has_effect( effect_bite, part.id() );
+    const bool infected = you.has_effect( effect_infected, part.id() );
 
     // BLEEDING block
     if( bleeding ) {
-        const effect bleed_effect = you->get_effect( effect_bleed, part );
+        const effect bleed_effect = you.get_effect( effect_bleed, part );
         const nc_color bleeding_color = colorize_bleeding_intensity( bleed_intensity );
         description += string_format( "[ %s ] - %s\n",
                                       colorize( bleed_effect.get_speed_name(), bleeding_color ),
-                                      string_format( bleed_effect.disp_short_desc(), body_part_name( bp.id() ) ) );
+                                      string_format( bleed_effect.disp_short_desc(), body_part_name( part.id() ) ) );
     }
 
     // BITTEN block
     if( bitten ) {
-        const effect bite_effect = you->get_effect( effect_bite, part );
+        const effect bite_effect = you.get_effect( effect_bite, part );
         description += string_format( "[ %s ] - %s\n",
                                       colorize( bite_effect.get_speed_name(), c_yellow ),
-                                      string_format( bite_effect.disp_short_desc(), body_part_name( bp.id() ) ) );
+                                      string_format( bite_effect.disp_short_desc(), body_part_name( part.id() ) ) );
     }
 
     // INFECTED block
     if( infected ) {
-        const effect infected_effect = you->get_effect( effect_infected, part );
+        const effect infected_effect = you.get_effect( effect_infected, part );
         description += string_format( "[ %s ] - %s\n",
                                       colorize( infected_effect.get_speed_name(), c_pink ),
-                                      string_format( infected_effect.disp_short_desc(), body_part_name( bp.id() ) ) );
+                                      string_format( infected_effect.disp_short_desc(), body_part_name( part.id() ) ) );
     }
 
     // rest of effects
-    for( const effect &eff : you->get_effects_from_bp( part ) ) {
+    for( const effect &eff : you.get_effects_from_bp( part ) ) {
         if( eff.get_id() != effect_bleed &&
             eff.get_id() != effect_bite &&
             eff.get_id() != effect_infected ) {
             description += string_format( "[ %s ] - %s\n", colorize( eff.get_speed_name(), c_bold ),
-                                          string_format( eff.disp_short_desc(), body_part_name( bp.id() ) ) );
+                                          string_format( eff.disp_short_desc(), body_part_name( part.id() ) ) );
         }
     }
 
-    return description;
+    return description.empty() ? _( "None" ) : description;
 }
 
-std::string medical_ui::get_limb_wounds( const bodypart_id &part ) const
+std::string medical_ui::get_limb_wounds( const Character &you, const bodypart_id &part )
 {
 
     std::string detail_str;
-    const bodypart *bp = you->get_part( part );
+    const bodypart *bp = you.get_part( part );
 
     // for existing wounds
-    const std::vector<wound> &wds = bp->get_wounds();
+    std::vector<wound> wds = bp->get_wounds();
+
+    std::sort( wds.begin(), wds.end(), []( wound & wd_a, wound & wd_b ) {
+        // todo: sort by wound categories as well, later, when they will be added
+        return wd_a.type->severity > wd_b.type->severity;
+    } );
+
     if( !wds.empty() ) {
         detail_str += _( "Current wounds" );
         detail_str += ":\n";
         for( const wound &wd : wds ) {
-            if( !debug_mode ) {
-                detail_str +=
-                    string_format( "%s - %s\n", colorize( wd.type->get_name(), c_cyan ), wd.type->get_description() );
-            } else {
 
-                std::string limb_score_output = "limb scores applied:\n";
-                for( const wound_limb_score &s : wd.type->get_limb_scores() ) {
-                    limb_score_output += string_format( "%s: %.3f\n", s.score.str(), s.value );
-                }
+            nc_color severity_color;
+            switch( wd.type->severity ) {
+                case wound_severity::MINOR:
+                    severity_color = c_cyan;
+                    break;
+                case wound_severity::MAJOR:
+                    severity_color = c_light_red;
+                    break;
+                case wound_severity::CRITICAL:
+                    severity_color = c_red;
+                    break;
+                default:
+                    severity_color = c_cyan;
+            }
 
-                detail_str += string_format( "%s (%s) - %s\n",
-                                             colorize( wd.type->get_name(), c_cyan ), wd.type.str(), wd.type->get_description() );
-                detail_str += string_format( "healing time: %s\n", to_string( wd.get_healing_time() ) );
-                detail_str += string_format( "lifetime: %s\n", to_string( wd.get_healing_progress() ) );
-                detail_str += string_format( "healing percentage: %.3f%%\n", wd.healing_percentage() );
-                detail_str += string_format( "gives pain: %d\n", wd.get_pain() );
-                if( wd.wound_progress_timer.has_value() ) {
-                    detail_str += string_format( "progresses into: %s, in %s\n", wd.wound_progress_timer->first.str(),
-                                                 to_string( wd.wound_progress_timer->second - wd.get_healing_progress() ) );
+            detail_str +=
+                string_format( "%s - %s\n", colorize( wd.type->get_name(), severity_color ),
+                               wd.type->get_description() );
+
+            for( const wound_progress_timer &t : wd.progress_timer ) {
+                for( const wound_timer_flag_id &fl : t.get()->provides_flags ) {
+                    // guard against flags that are not defined in json
+                    // and, therefore, do not have info
+                    if( fl.is_valid() && !fl->info().empty() ) {
+                        detail_str += string_format( " - %s\n", fl->info() );
+                    }
                 }
-                detail_str += string_format( "%s\n", limb_score_output );
             }
         }
     }
-    if( debug_mode ) {
-        detail_str += "All potential wounds:\n";
+
+    return detail_str.empty() ? _( "None" ) : detail_str;
+}
+
+void medical_ui::print_debug_wound_info( const Character &you, const bodypart_id &part )
+{
+    const bodypart *bp = you.get_part( part );
+
+    if( !bp->get_wounds().empty() ) {
+
+        ImGui::BeginTable( "Debug wound info", 8,
+                           ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_Borders | ImGuiTableFlags_HighlightHoveredColumn |
+                           ImGuiTableFlags_Hideable );
+        ImGui::TableSetupColumn( "id" );
+        ImGui::TableSetupColumn( "heal time" );
+        ImGui::TableSetupColumn( "heal progr" );
+        ImGui::TableSetupColumn( "heal %" );
+        ImGui::TableSetupColumn( "heal spd mult" );
+        ImGui::TableSetupColumn( "pain" );
+        ImGui::TableSetupColumn( "damage" );
+        ImGui::TableSetupColumn( "misc" );
+        ImGui::TableHeadersRow();
+        ImGui::TableNextColumn();
+
+        for( const wound &wd : bp->get_wounds() ) {
+
+            // id
+            cataimgui::draw_colored_text( wd.type.str() );
+            ImGui::TableNextColumn();
+            // healing_time
+            cataimgui::draw_colored_text( to_string( wd.get_healing_time(), true ) );
+            ImGui::TableNextColumn();
+            // healing progress
+            cataimgui::draw_colored_text( to_string( time_duration::from_seconds(
+                                              wd.get_healing_progress() ), true ) );
+            ImGui::TableNextColumn();
+            // healing percentage
+            cataimgui::draw_colored_text( string_format( "%.3f%%", wd.healing_percentage() ) );
+            ImGui::TableNextColumn();
+            // healing speed multiplier
+            cataimgui::draw_colored_text( string_format( "%.3fx", wd.get_wound_healing_modifier( &you ) ) );
+            ImGui::TableNextColumn();
+            // pain
+            cataimgui::draw_colored_text( string_format( "%d (raw %d)", wd.get_pain( &you ),
+                                          wd.get_pain_raw() ) );
+            ImGui::TableNextColumn();
+            // damage
+            cataimgui::draw_colored_text( string_format( "%.1f (raw %.1f)", wd.get_hp_damage(),
+                                          wd.hp_damage ) );
+            ImGui::TableNextColumn();
+            // mics
+            cataimgui::draw_colored_text( "[hover]" );
+            if( ImGui::IsItemHovered( ImGuiHoveredFlags_AllowWhenDisabled ) ) {
+                std::string tooltip;
+
+                if( !wd.progress_timer.empty() ) {
+                    tooltip += "progresses:\n";
+                    for( const wound_progress_timer &wpt : wd.progress_timer ) {
+                        tooltip += string_format( "%s: %s/%s (%.2f%%)\n", wpt.id,
+                                                  to_string( time_duration::from_seconds( wpt.progress ), true ),
+                                                  to_string( wpt.duration, true ),
+                                                  wpt.progress / to_seconds<float>( wpt.duration ) * 100.f );
+                    }
+                    tooltip += "-----\n";
+                }
+
+                if( !wd.type->get_limb_scores().empty() ) {
+                    tooltip += "limb scores applied:\n";
+                    for( const wound_limb_score &s : wd.type->get_limb_scores() ) {
+                        tooltip += string_format( "%s: %s%s\n", s.score.str(),
+                                                  s.value != 0.f ? string_format( "%.2f", s.value ) : "",
+                                                  s.mod != 1.f ? string_format( "%.2f", s.mod ) : "" );
+
+                    }
+                    tooltip += "-----\n";
+                }
+
+
+                if( !wd.type->get_modify_values().empty() ) {
+                    tooltip += "mod_values:\n";
+                    for( const wound_mod_values &mv : wd.type->get_modify_values() ) {
+                        tooltip += string_format( "%s%s, %d every %s\n",
+                                                  io::enum_to_string( mv.type ),
+                                                  mv.vitamin.has_value() ? string_format( " (%s)", mv.vitamin->str() ) : "",
+                                                  mv.amount,
+                                                  to_string( mv.rate ) );
+                    }
+                    tooltip += "-----\n";
+                }
+
+                if( !wd.type->armor_penalty.empty() ) {
+                    tooltip += "armor penalty applied:\n";
+                    for( const std::pair<const damage_type_id, float> &res : wd.type->armor_penalty ) {
+                        tooltip += string_format( "%s: %.0f\n", res.first.str(), wd.get_armor_penalty( res.first ) );
+                    }
+                    tooltip += "-----\n";
+                }
+
+                ImGui::SetTooltip( "%s", tooltip.c_str() );
+            }
+
+            ImGui::TableNextColumn();
+        }
+        ImGui::EndTable();
+
+        ImGui::Separator();
+    }
+
+    if( !bp->get_id()->potential_wounds.empty() ) {
+
+        ImGui::BeginTable( "Possible wounds", 4,
+                           ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_Borders | ImGuiTableFlags_HighlightHoveredColumn |
+                           ImGuiTableFlags_Hideable );
+        ImGui::TableSetupColumn( "id" );
+        ImGui::TableSetupColumn( "weight" );
+        ImGui::TableSetupColumn( "damage type" );
+        ImGui::TableSetupColumn( "damage amt" );
+        ImGui::TableHeadersRow();
+        ImGui::TableNextColumn();
+
         for( const std::pair<bp_wounds, int> &wd : bp->get_id()->potential_wounds ) {
             std::string damage_types;
 
-            for( const damage_type_id dt : wd.first.damage_type ) {
-                damage_types += dt.c_str();
-                damage_types += ", ";
-            }
-            damage_types.pop_back();
-            damage_types.pop_back();
-            detail_str +=
-                string_format( "%s:\nweight: %d\ndamage types required: %s\ndamage required: [ %d - %d ]\n",
-                               colorize( wd.first.id.c_str(), c_yellow ), wd.second, damage_types, wd.first.damage_required.first,
-                               wd.first.damage_required.second );
+            // id
+            cataimgui::draw_colored_text( wd.first.id.str() );
+            ImGui::TableNextColumn();
+            // weight
+            cataimgui::draw_colored_text( std::to_string( wd.second ) );
+            ImGui::TableNextColumn();
+            // damage type
+            cataimgui::draw_colored_text( enumerate_as_string( wd.first.damage_type, [](
+            const damage_type_id & dt ) {
+                return dt.str();
+            },
+            enumeration_conjunction::none ) );
+            ImGui::TableNextColumn();
+            // damage amt
+            cataimgui::draw_colored_text(
+                string_format( "%d - %d", wd.first.damage_required.first, wd.first.damage_required.second ) );
+            ImGui::TableNextColumn();
         }
+        ImGui::EndTable();
     }
-
-    return detail_str;
 }
 
-std::string medical_ui::get_limb_scores_and_modifiers( const bodypart_id &part ) const
+std::string medical_ui::get_limb_scores_and_modifiers( const Character &you,
+        const bodypart_id &part )
 {
-    const bodypart *bp = you->get_part( part );
+    const bodypart *bp = you.get_part( part );
     std::string detail_str;
     for( const limb_score &sc : limb_score::get_all() ) {
         if( !part->has_limb_score( sc.getId() ) ) {
             continue;
         }
 
-        float injury_score = bp->get_limb_score( *you, sc.getId() );
+        float injury_score = bp->get_limb_score( you, sc.getId() );
         float max_score = part->get_limb_score( sc.getId() );
 
-        if( injury_score < max_score ) {
+        if( !debug_mode ) {
             std::pair<std::string, nc_color> score_c;
             if( injury_score < max_score * 0.4f ) {
                 score_c.first = _( "Crippled" );
@@ -342,7 +352,7 @@ std::string medical_ui::get_limb_scores_and_modifiers( const bodypart_id &part )
             detail_str += string_format( _( "%s: %s\n" ), sc.name().translated(), colorize( score_c.first,
                                          score_c.second ) );
         } else {
-            detail_str += string_format( _( "%s: %s\n" ), sc.name().translated(), colorize( "OK", c_green ) );
+            detail_str += string_format( _( "%s: %.2f/%.2f\n" ), sc.getId().str(), injury_score, max_score );
         }
     }
 
@@ -364,29 +374,47 @@ static std::string hp_feeling( const float cur_hp_pcnt )
     }
 }
 
-std::string medical_ui::get_modified_limb_name( const bodypart_id &part ) const
+static nc_color colorize_bleeding_wound( const wound_severity severity )
+{
+    switch( severity ) {
+        case wound_severity::MINOR:
+            return c_white;
+        case wound_severity::MAJOR:
+            return c_light_red;
+        case wound_severity::CRITICAL:
+            return c_red;
+        case wound_severity::LAST:
+            return c_unset;
+    }
+    return c_unset;
+}
+
+std::string medical_ui::get_modified_limb_name( const Character &you,
+        const bodypart_id &part )
 {
     std::string header; // Bodypart Title
     std::string hp_str; // Bodypart HP, later merged into the header
     std::string detail; // additional info, like [ BLEEDING ]
 
-    const int bleed_intensity = you->get_effect_int( effect_bleed, part );
+    const int bleed_intensity = you.get_effect_int( effect_bleed, part );
     const bool bleeding = bleed_intensity > 0;
-    const bool bitten = you->has_effect( effect_bite, part.id() );
-    const bool infected = you->has_effect( effect_infected, part.id() );
-    const bool wounded = you->has_wounds( part.id() );
-    const bool no_feeling = you->has_flag( json_flag_PAIN_IMMUNE );
-    const int maximal_hp = you->get_part_hp_max( part );
-    const int current_hp = you->get_part_hp_cur( part );
-    const bool limb_is_broken = you->is_limb_broken( part );
-    const bool limb_is_mending = you->worn_with_flag( flag_SPLINT, part );
+    const bool bleeding_wound = you.has_bleeding_wound( part.id() );
+    const bool bitten = you.has_effect( effect_bite, part.id() );
+    const bool infected = you.has_effect( effect_infected, part.id() );
+    const bool wounded = you.has_wounds( part.id() );
+    const bool has_tourniquet = you.has_tourniquet_applied( part.id() );
+    const bool no_feeling = you.has_flag( json_flag_PAIN_IMMUNE );
+    const int maximal_hp = you.get_part_hp_max( part );
+    const int current_hp = you.get_part_hp_cur( part );
+    const bool limb_is_broken = you.is_limb_broken( part );
+    const bool limb_is_mending = you.worn_with_flag( flag_SPLINT, part );
 
     if( limb_is_mending ) {
         detail += string_format( _( "[ %s ]" ), colorize( _( "SPLINTED" ), c_yellow ) );
         if( no_feeling ) {
             hp_str = colorize( "==%==", c_blue );
         } else {
-            const effect &eff = you->get_effect( effect_mending, part );
+            const effect &eff = you.get_effect( effect_mending, part );
             const int mend_perc = eff.is_null() ? 0.0 : 100 * eff.get_duration() / eff.get_max_duration();
 
             const int num = mend_perc / 20;
@@ -405,34 +433,37 @@ std::string medical_ui::get_modified_limb_name( const bodypart_id &part ) const
     }
     const std::string bp_name = uppercase_first_letter( body_part_name( part, 1 ) );
     header += colorize( bp_name,
-                        display::limb_color( *you,
+                        display::limb_color( you,
                                 part, true, true, true ) ) + " " + hp_str;
 
-    // BLEEDING block
     if( bleeding ) {
         const nc_color bleeding_color = colorize_bleeding_intensity( bleed_intensity );
         detail += string_format( _( "[ %s ]" ), colorize( _( "BLEEDING" ), bleeding_color ) );
+    } else if( bleeding_wound ) {
+        detail += string_format( _( "[ %s ]" ), colorize( _( "BLEEDING" ),
+                                 colorize_bleeding_wound( you.get_bleeding_wound_severity( part.id() ).value() ) ) );
+    } else if( wounded ) {
+        detail += string_format( _( "[ %s ]" ), colorize( _( "WOUNDED" ),
+                                 you.has_fixable_wounds( part.id() ) ? c_light_blue : c_cyan ) );
     }
 
-    // BITTEN block
     if( bitten ) {
         detail += string_format( _( "[ %s ]" ), colorize( _( "BITTEN" ), c_yellow ) );
     }
 
-    // INFECTED block
     if( infected ) {
         detail += string_format( _( "[ %s ]" ), colorize( _( "SEPTIC" ), c_pink ) );
     }
 
-    if( wounded ) {
-        detail += string_format( _( "[ %s ]" ), colorize( _( "WOUNDED" ), c_cyan ) );
+    if( has_tourniquet ) {
+        detail += string_format( _( "[ %s ]" ), colorize( _( "TOURNIQUET" ), c_yellow ) );
     }
 
     return string_format( "%s %s", header, detail );
 
 }
 
-static std::string draw_speed_summary( Character &you )
+static std::string draw_speed_summary( const Character &you )
 {
     std::string desc;
 
@@ -459,8 +490,10 @@ static std::string draw_speed_summary( Character &you )
     }
 
     int pen = 0;
-    if( you.weight_carried() > you.weight_capacity() ) {
-        pen = 25 * ( you.weight_carried() - you.weight_capacity() ) / you.weight_capacity();
+    // guard against division by zero
+    units::mass current_capacity = std::max( 1_gram, you.weight_capacity() );
+    if( you.weight_carried() > current_capacity ) {
+        pen = 25 * ( you.weight_carried() - current_capacity ) / current_capacity;
         pge_str = pgettext( "speed penalty", "Overburdened" );
         desc += colorize( string_format( _( "%s: -%2d%%" ), pge_str, pen ), c_red );
         desc += "\n";
@@ -510,7 +543,7 @@ static std::string draw_speed_summary( Character &you )
     return desc;
 }
 
-static std::string draw_stats_summary( Character &you )
+static std::string draw_stats_summary( const Character &you )
 {
 
     std::string desc;
@@ -532,7 +565,7 @@ static std::string draw_stats_summary( Character &you )
 
     return desc;
 }
-
+/*
 void medical_ui::draw_limbs_list( const std::vector<bodypart_id> &bodyparts )
 {
     if( ImGui::BeginListBox( "##LISTBOX", ImGui::GetContentRegionAvail() ) ) {
@@ -559,21 +592,21 @@ void medical_ui::draw_limbs_list( const std::vector<bodypart_id> &bodyparts )
         ImGui::EndListBox();
     }
 }
-
-void medical_ui::summary_tab() const
+*/
+void medical_ui::summary_tab( const Character &you )
 {
     const float col_width = ImGui::GetContentRegionAvail().x;
 
-    cataimgui::draw_colored_text( draw_speed_summary( *you ), col_width );
+    cataimgui::draw_colored_text( draw_speed_summary( you ), col_width );
 
     ImGui::Separator();
 
-    cataimgui::draw_colored_text( draw_stats_summary( *you ), col_width );
+    cataimgui::draw_colored_text( draw_stats_summary( you ), col_width );
 
-    const diag_value *last_weighting_time = you->maybe_get_value( "last_weighting_time" );
+    const diag_value *last_weighting_time = you.maybe_get_value( "last_weighting_time" );
     if( last_weighting_time != nullptr ) {
         const std::string last_weighting_weight = string_format( "%.0f %s",
-                convert_weight( units::from_kilogram( you->get_value( "last_weighting_weight_kg" ).dbl() ) ),
+                convert_weight( units::from_kilogram( you.get_value( "last_weighting_weight_kg" ).dbl() ) ),
                 weight_units() );
         const std::string last_weighted_time = string_format( _( "last weighed %s ago." ),
                                                to_string_approx( calendar::turn - time_point( last_weighting_time->dbl() ) ) );
@@ -593,131 +626,55 @@ void medical_ui::summary_tab() const
         ImGui::Separator();
         cataimgui::draw_colored_text( "Debug:", c_red );
         std::string txt;
-        txt += string_format( "bodyweight: %.2f kg\n", units::to_kilogram( you->bodyweight() ) );
-        const units::mass wornWeight = you->worn.weight();
+        txt += string_format( "bodyweight: %.2f kg\n", units::to_kilogram( you.bodyweight() ) );
+        const units::mass wornWeight = you.worn.weight();
         txt += string_format( "worn: %.2f kg\n", units::to_kilogram( wornWeight ) );
 
-        const item_location &wield = you->get_wielded_item();
+        const item_location &wield = you.get_wielded_item();
         if( wield ) {
             txt += string_format( "wielded: %.2f kg\n", units::to_kilogram( wield->weight() ) );
         }
-        txt += string_format( "bionic: %.2f kg\n", units::to_kilogram( you->bionics_weight() ) );
+        txt += string_format( "bionic: %.2f kg\n", units::to_kilogram( you.bionics_weight() ) );
 
         cataimgui::draw_colored_text( txt, col_width );
     }
 
 }
 
-void medical_ui::limb_tab( const std::vector<bodypart_id> &bodyparts )
+void medical_ui::draw_limbs_details( const Character &you, const bodypart_id &bp )
 {
-    if( ImGui::BeginTable( "##Limbs", 2, ImGuiTableFlags_SizingFixedFit ) ) {
-        ImGui::TableSetupColumn( _( "Limbs" ), ImGuiTableColumnFlags_WidthFixed,
-                                 get_table_column_width() * 0.7 );
+    ImGui::BeginChild( "##Limb_Info" );
 
-        const std::string limb_name = uppercase_first_letter( body_part_name( bp, 1 ) );
-        ImGui::TableSetupColumn( limb_name.c_str(), ImGuiTableColumnFlags_WidthStretch );
-        ImGui::TableHeadersRow();
-        ImGui::TableNextColumn();
-        draw_limbs_list( bodyparts );
-        ImGui::TableNextColumn();
-        ImGui::BeginChild( "##Limb_Info" );
+    cataimgui::scroll s = cataimgui::scroll::none;
+    cataimgui::set_scroll( s );
 
-        cataimgui::set_scroll( s );
+    const int table_width = ImGui::GetContentRegionAvail().x;
 
-        const int table_width = ImGui::GetContentRegionAvail().x;
-
-        const std::string limb_effects = get_limb_effects( bp );
-        if( !limb_effects.empty() ) {
-            cataimgui::draw_colored_text( limb_effects, c_unset, table_width );
-            ImGui::Separator();
-        }
-
-        const std::string limb_wounds = get_limb_wounds( bp );
-        if( !limb_wounds.empty() ) {
-            cataimgui::draw_colored_text( limb_wounds, c_unset, table_width );
-            ImGui::Separator();
-        }
-
-        const std::string limb_scores = get_limb_scores_and_modifiers( bp );
-        if( !limb_scores.empty() ) {
-            cataimgui::draw_colored_text( limb_scores, c_unset, table_width );
-        }
-
-        ImGui::EndChild();
-        ImGui::EndTable();
-    }
-}
-
-void medical_ui::draw_hint_section()
-{
-    const std::string desc = string_format(
-                                 _( "[<color_yellow>%s</color>] Use item [<color_yellow>%s</color>] Treat, [<color_yellow>%s</color>] Keybindings" ),
-                                 ctxt.get_desc( "APPLY" ), ctxt.get_desc( "CONFIRM" ), ctxt.get_desc( "HELP_KEYBINDINGS" ) );
-    cataimgui::draw_colored_text( desc, c_unset );
-    ImGui::Separator();
-}
-
-void medical_ui::draw_controls()
-{
-    // no need to draw anything if we are exiting
-    if( last_action == "QUIT" ) {
-        return;
-    } else if( last_action == "NEXT_TAB" || last_action == "RIGHT" ) {
-        s = cataimgui::scroll::begin;
-        ++selected_tab;
-    } else if( last_action == "PREV_TAB" || last_action == "LEFT" ) {
-        s = cataimgui::scroll::begin;
-        --selected_tab;
+    ImGui::SeparatorText( _( "Limb Effects:" ) );
+    const std::string limb_effects = get_limb_effects( you, bp );
+    if( !limb_effects.empty() ) {
+        cataimgui::draw_colored_text( limb_effects, c_unset, table_width );
+        ImGui::Separator();
     }
 
-    const std::vector<bodypart_id> bodyparts = you->get_all_body_parts( get_body_part_flags::sorted );
-    size_t num_entries = bodyparts.size();
-    const int last_entry = num_entries == 0 ? 0 : ( static_cast<int>( num_entries ) - 1 );
-
-    // initialize selected_limb either from already set bp, or from zero if not set
-    auto it = std::find( bodyparts.begin(), bodyparts.end(), bp );
-    int selected_limb = ( it != bodyparts.end() ) ? std::distance( bodyparts.begin(), it ) : 0;
-    if( last_action == "UP" ) {
-        selected_limb--;
-    } else if( last_action == "DOWN" ) {
-        selected_limb++;
+    ImGui::SeparatorText( _( "Limb Wounds:" ) );
+    const std::string limb_wounds = get_limb_wounds( you, bp );
+    if( !limb_wounds.empty() ) {
+        cataimgui::draw_colored_text( limb_wounds, c_unset, table_width );
+        ImGui::Separator();
     }
 
-    if( last_action == "PAGE_UP" || last_action == "SCROLL_UP" ) {
-        s = cataimgui::scroll::page_up;
-    } else if( last_action == "PAGE_DOWN" || last_action == "SCROLL_DOWN" ) {
-        s = cataimgui::scroll::page_down;
-    } else if( last_action == "HOME" ) {
-        s = cataimgui::scroll::begin;
-    } else if( last_action == "END" ) {
-        s = cataimgui::scroll::end;
+    if( debug_mode ) {
+        print_debug_wound_info( you, bp );
     }
 
-    if( selected_limb < 0 ) {
-        selected_limb = last_entry;
-    } else if( selected_limb > last_entry ) {
-        selected_limb = 0;
-    };
-
-    bp = bodyparts[selected_limb];
-
-    draw_hint_section();
-
-    if( ImGui::BeginTabBar( "##Tabs" ) ) {
-        if( cataimgui::BeginTabItem( _( "Limbs" ), selected_tab == medical_tab_mode::TAB_LIMBS ) ) {
-            // if we picked the tab via mouse imput, update selected_tab
-            // TODO there seems to be some lag appearing when you pick it with mouse?
-            selected_tab = ImGui::IsItemActive() ? medical_tab_mode::TAB_LIMBS : selected_tab;
-            limb_tab( bodyparts );
-            ImGui::EndTabItem();
-        }
-        if( cataimgui::BeginTabItem( _( "Summary" ), selected_tab == medical_tab_mode::TAB_SUMMARY ) ) {
-            selected_tab = ImGui::IsItemActive() ? medical_tab_mode::TAB_SUMMARY : selected_tab;
-            summary_tab();
-            ImGui::EndTabItem();
-        }
-        ImGui::EndTabBar();
+    ImGui::SeparatorText( _( "Limb Scores/Modifiers:" ) );
+    const std::string limb_scores = get_limb_scores_and_modifiers( you, bp );
+    if( !limb_scores.empty() ) {
+        cataimgui::draw_colored_text( limb_scores, c_unset, table_width );
     }
+
+    ImGui::EndChild();
 }
 
 namespace
@@ -727,73 +684,157 @@ struct healing_option {
     wound_fix_id fix;
     bool doable;
     time_duration time_to_apply;
+    unsigned int amount = 1;
 };
 } // namespace
 
-bool Character::pick_wound_fix( const bodypart_id &bp_id )
+static bool optional_debug_modify_wounds( const Character &you, bodypart &bp )
 {
-    std::vector<healing_option> healing_options;
-    const temp_crafting_inventory &inv = crafting_inventory();
-
-    bodypart *bp = get_part( bp_id );
-    const std::vector<wound> wounds = bp->get_wounds();
-
-    if( debug_mode || has_trait( trait_DEBUG_HS ) ) {
+    if( debug_mode || you.has_trait( trait_DEBUG_HS ) ) {
         if( query_yn( "Open debug insertion and removing wounds?" ) ) {
             uilist menu;
             do {
                 menu.reset();
                 menu.text = "Toggle which wound?";
                 std::vector<std::pair<wound_type_id, bool>> opts;
-                for( const auto& [wound, weight] : bp_id->potential_wounds ) {
-                    opts.emplace_back( wound.id, bp->has_wound( wound.id ) );
+                for( const auto& [wound, weight] : bp.get_id()->potential_wounds ) {
+                    opts.emplace_back( wound.id, bp.has_wound( wound.id ) );
                     menu.addentry( -1, true, -1, string_format( opts.back().second ? "Treat: %s" : "Set: %s",
                                    wound.id.str() ) );
                 }
                 if( opts.empty() ) {
-                    popup( string_format( "The %s doesn't have any wounds to toggle.", bp_id->name ) );
+                    popup( string_format( "The %s doesn't have any wounds to toggle.", bp.get_id()->name ) );
                     return false;
                 }
                 menu.query();
                 if( menu.ret >= 0 ) {
                     if( opts[menu.ret].second ) {
-                        bp->remove_wound( opts[menu.ret].first );
+                        bp.remove_wound( opts[menu.ret].first );
                     } else {
-                        bp->add_wound( opts[menu.ret].first );
+                        int hp_damage = 10;
+                        query_int( hp_damage, true,  "set hp damage amount:" );
+                        bp.add_wound( opts[menu.ret].first, you, hp_damage );
                     }
                 }
             } while( menu.ret >= 0 );
             return false;
         }
     }
+    return true;
+}
 
-    for( const wound &wd : wounds ) {
+static bool timer_allows_the_fix( const wound_fix &wd_fix, const wound &wd )
+{
+    for( const wound_type_progress_timer_id &wtpt_id_fix : wd_fix.timers_added ) {
+        const wound_type_progress_timer wtpt_fix = *get_progress_timer( wtpt_id_fix );
+        // timers without provides_flags have no conflicts, so go ahead
+        if( wtpt_fix.provides_flags.empty() ) {
+            continue;
+        }
+        // block if an existing timer already provides all provides_flags the fix in question would provide
+        // e.g. CLEANED blocks CLEANED, and CLEANED+BANDAGED blocks CLEANED, but CLEANED does not block CLEANED+BANDAGED
+        // also allow during grace period
+        for( const wound_progress_timer &wpt : wd.progress_timer ) {
+            const std::set<flag_id> &current = wpt.get()->provides_flags;
+            if( std::includes( current.begin(), current.end(), wtpt_fix.provides_flags.begin(),
+                               wtpt_fix.provides_flags.end() ) && ( wtpt_fix.grace_period == 0_seconds ||
+                                       wpt.duration - time_duration::from_seconds( wpt.progress ) > wtpt_fix.grace_period ) ) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+std::pair<bool, float> wound_fix::doable_by( const Character &c, const wound &wd ) const
+{
+    float time_save = 1.0f;
+
+    if( !timer_allows_the_fix( *this, wd ) ) {
+        return {false, 1.0f};
+    }
+
+    for( const wound_skill &sk : skills ) {
+        const int current_skill = static_cast<int>( c.get_greater_skill_or_knowledge_level( sk.skill ) );
+        const bool skill_is_sufficient = current_skill >= sk.level;
+        if( sk.is_mandatory && !skill_is_sufficient ) {
+            return {false, 1.0f};
+        }
+
+        if( skill_is_sufficient ) {
+            time_save *= sk.time_save;
+        }
+    }
+
+    for( const wound_proficiency &w_prof : proficiencies ) {
+        const bool has_prof = c.has_proficiency( w_prof.prof );
+
+        if( w_prof.is_mandatory && !has_prof ) {
+            return {false, 1.0f};
+        }
+
+        if( has_prof ) {
+            time_save *= w_prof.time_save;
+        }
+    }
+
+    // Calling crafting_inventory a lot (e.g. if iterating over wounds and calling this
+    // Doesn't seem cheap...
+    bool doable = get_requirements().can_make_with_inventory( &c, c.crafting_inventory(),
+                  is_crafting_component );
+    return {doable, time_save};
+}
+
+bool Character::pick_wound_fix( const bodypart_id &bp_id )
+{
+    bodypart *bp = get_part( bp_id );
+
+    if( !optional_debug_modify_wounds( *this, *bp ) ) {
+        return false;
+    }
+
+    std::vector<healing_option> healing_options;
+    const temp_crafting_inventory &inv = crafting_inventory();
+
+    for( const wound &wd : bp->get_wounds() ) {
         for( const wound_fix_id &fix_id : wd.type->fixes ) {
             healing_option opt{wd.type, fix_id, true, fix_id->time};
+            std::pair<bool, float> doable = fix_id->doable_by( *this, wd );
+            opt.doable = doable.first;
+            opt.time_to_apply *= doable.second;
 
-            for( const auto &[skill_id, level] : fix_id->skills ) {
-                if( get_greater_skill_or_knowledge_level( skill_id ) < level ) {
-                    opt.doable = false;
-                    break;
+            // check if equal healing option already exists in vector
+            std::vector<healing_option>::iterator it = std::find_if( healing_options.begin(),
+            healing_options.end(), [opt]( const healing_option & stored_opt ) {
+                return stored_opt.fix == opt.fix && stored_opt.doable == opt.doable;
+            } );
+            if( it != healing_options.end() ) {
+                if( it->fix->get_requirements().can_make_with_inventory( this, inv,
+                        is_crafting_component, it->amount + opt.amount ) ) {
+                    // if still can craft after increasing the amount, we can safely increase the amount
+                    it->amount += opt.amount;
+                    it->time_to_apply += opt.time_to_apply;
+                    continue;
                 }
+
+                // check if there are other instances that cannot be crafted
+                opt.doable = false;
+                std::vector<healing_option>::iterator it_bad = std::find_if( healing_options.begin(),
+                healing_options.end(), [opt]( const healing_option & stored_opt ) {
+                    return stored_opt.fix == opt.fix && stored_opt.doable == opt.doable;
+                } );
+
+                if( it_bad != healing_options.end() ) {
+                    // if there are, increase said inaccessible options
+                    it_bad->amount += opt.amount;
+                    it_bad->time_to_apply += opt.time_to_apply;
+                    continue;
+                }
+                // if not, emplace
+                healing_options.emplace_back( opt );
+                continue;
             }
-
-            for( const wound_proficiency &w_prof : fix_id->proficiencies ) {
-
-                const bool has_prof = has_proficiency( w_prof.prof );
-
-                if( w_prof.is_mandatory && !has_prof ) {
-                    opt.doable = false;
-                }
-
-                if( has_prof ) {
-                    opt.time_to_apply *= w_prof.time_save;
-                }
-            }
-
-            opt.doable &= fix_id->get_requirements().can_make_with_inventory( this, inv,
-                          is_crafting_component );
-
+            // emplace first of it's kind
             healing_options.emplace_back( opt );
         }
     }
@@ -822,6 +863,7 @@ bool Character::pick_wound_fix( const bodypart_id &bp_id )
     uilist menu;
     menu.title = _( "Treat which wound?" );
     menu.desc_enabled = true;
+    menu.hilight_disabled = true;
 
     constexpr int fold_width = 80;
 
@@ -831,9 +873,12 @@ bool Character::pick_wound_fix( const bodypart_id &bp_id )
         const requirement_data &reqs = fix.get_requirements();
         const nc_color col = opt.doable ? c_white : c_light_gray;
 
-        const std::vector<std::string> tools = reqs.get_folded_tools_list( this, fold_width, col, inv );
+        const std::vector<std::string> tools = reqs.get_folded_tools_list( this, fold_width, col, inv,
+                                               opt.amount );
         const std::vector<std::string> comps = reqs.get_folded_components_list( this, fold_width, col, inv,
-                                               is_crafting_component );
+                                               is_crafting_component, opt.amount );
+
+        const std::string name = string_format( "%s (x%d)", fix.get_name(), opt.amount );
 
         std::string descr = word_rewrap( fix.get_description(), 80 ) + "\n\n";
 
@@ -841,22 +886,29 @@ bool Character::pick_wound_fix( const bodypart_id &bp_id )
                                 to_string_approx( opt.time_to_apply ) );
 
         if( !fix.skills.empty() ) {
+
             descr += string_format( _( "Skills: %s\n" ), enumerate_as_string(
-            fix.skills.begin(), fix.skills.end(), [&]( const std::pair<skill_id, int> &sk ) {
-                if( get_greater_skill_or_knowledge_level( sk.first ) >= sk.second ) {
-                    return string_format( pgettext( "skill requirement",
-                                                    //~ %1$s: skill name, %2$s: current skill level, %3$s: required skill level
-                                                    "<color_cyan>%1$s</color> <color_green>(%2$d/%3$d)</color>" ),
-                                          sk.first->name(), static_cast<int>( get_greater_skill_or_knowledge_level( sk.first ) ), sk.second );
+            fix.skills.begin(), fix.skills.end(), [this]( const wound_skill & sk ) {
+
+                const int current_skill = static_cast<int>( get_greater_skill_or_knowledge_level( sk.skill ) );
+                const bool skill_is_sufficient = current_skill >= sk.level;
+
+                nc_color col;
+                if( skill_is_sufficient ) {
+                    col = c_green;
+                } else if( !skill_is_sufficient && !sk.is_mandatory ) {
+                    col = c_light_gray;
                 } else {
-                    return string_format( pgettext( "skill requirement",
-                                                    //~ %1$s: skill name, %2$s: current skill level, %3$s: required skill level
-                                                    "<color_cyan>%1$s</color> <color_red>(%2$d/%3$d)</color>" ),
-                                          sk.first->name(), static_cast<int>( get_greater_skill_or_knowledge_level( sk.first ) ), sk.second );
+                    col = c_red;
                 }
+
+                return string_format( pgettext( "skill requirement",
+                                                //~ %1$s: skill name, %2$s: current skill level / required skill level
+                                                "%1$s %2$s" ),
+                                      colorize( sk.skill->name(), c_cyan ),
+                                      colorize( string_format( "(%1$d/%2$d)", current_skill, sk.level ), col ) );
             } ) );
         }
-
 
         if( !fix.proficiencies.empty() ) {
             descr += string_format( _( "Proficiencies: %s\n" ), enumerate_as_string(
@@ -879,7 +931,8 @@ bool Character::pick_wound_fix( const bodypart_id &bp_id )
         for( const std::string &line : comps ) {
             descr += line + "\n";
         }
-        menu.addentry_desc( -1, true, -1, fix.get_name(), colorize( descr, col ) );
+
+        menu.addentry_desc( -1, opt.doable, -1, name, colorize( descr, col ) );
 
     }
 
@@ -890,13 +943,9 @@ bool Character::pick_wound_fix( const bodypart_id &bp_id )
     }
 
     const healing_option &opt = healing_options[menu.ret];
-    if( !opt.doable ) {
-        add_msg( m_info, _( "You are currently unable to treat the %s this way." ),
-                 opt.wd->get_name() );
-        return false;
-    }
 
-    assign_activity( fix_wound_activity_actor( opt.time_to_apply, bp_id, opt.wd, opt.fix ) );
+    assign_activity( fix_wound_activity_actor( opt.time_to_apply, bp_id, opt.wd, opt.fix,
+                     opt.amount ) );
 
     return true;
 }

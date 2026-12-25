@@ -226,6 +226,28 @@ double charge_count_eval( const_dialogue const &d, char scope,
     return d.const_actor( is_beta( scope ) )->charges_of( itype_id( params[0].str( d ) ) );
 }
 
+double rot_timer_eval( const_dialogue const &d, char scope,
+                       std::vector<diag_value> const & /* params */, diag_kwargs const & /* kwargs */ )
+{
+    item_location const *it = d.const_actor( is_beta( scope ) )->get_const_item();
+    if( it == nullptr ) {
+        throw math::runtime_error( "subject of rot_timer_eval() must be an item" );
+    } else {
+        return to_seconds<double>( ( *it )->get_rot() );
+    }
+}
+
+void rot_timer_ass( double val, dialogue &d, char scope,
+                    std::vector<diag_value> const & /* params */, diag_kwargs const & /* kwargs */ )
+{
+    item_location const *it = d.const_actor( is_beta( scope ) )->get_const_item();
+    if( it == nullptr ) {
+        throw math::runtime_error( "subject of rot_timer_ass() must be an item" );
+    } else {
+        d.actor( is_beta( scope ) )->set_rot( time_duration::from_seconds( val ) );
+    }
+}
+
 double coverage_eval( const_dialogue const &d, char scope, std::vector<diag_value> const &params,
                       diag_kwargs const & /* kwargs */ )
 {
@@ -1941,6 +1963,7 @@ std::map<std::string_view, dialogue_func> const dialogue_funcs{
     { "spellcasting_adjustment", { "u", 1, {}, spellcasting_adjustment_ass, { "mod", "school", "spell", "flag_whitelist", "flag_blacklist" } } },
     { "get_calories_daily", { "g", 0, get_daily_calories, {}, { "type", "day" } } },
     { "quality", { "un", 1, quality_eval, {}, { "strict" } } },
+    { "rot_timer", { "un", 0, rot_timer_eval, rot_timer_ass } },
     { "skill", { "un", 1, skill_eval, skill_ass } },
     { "skill_exp", { "un", 1, skill_exp_eval, skill_exp_ass, { "format" } } },
     { "spell_count", { "un", 0, spell_count_eval, {}, { "school" } } },

@@ -333,6 +333,28 @@ point_of_interest avatar::get_active_point_of_interest() const
     return active_point_of_interest;
 }
 
+// moving further than this from the anchor counts as travelling
+static constexpr int relocation_radius = 6;
+
+void avatar::on_move( const tripoint_abs_ms &old_pos )
+{
+    Character::on_move( old_pos );
+    const tripoint_abs_ms now_pos = pos_abs();
+    if( !relocation_anchor || now_pos.z() != relocation_anchor->z() ||
+        rl_dist( now_pos, *relocation_anchor ) > relocation_radius ) {
+        relocation_anchor = now_pos;
+        relocated_at = calendar::turn;
+    }
+}
+
+time_duration avatar::time_since_relocated() const
+{
+    if( !relocation_anchor ) {
+        return 0_turns;
+    }
+    return std::max( calendar::turn - relocated_at, 0_turns );
+}
+
 void avatar::reset_all_missions()
 {
     active_mission = nullptr;
@@ -517,7 +539,7 @@ bool avatar::read( item_location &book, item_location ereader )
             return false;
         }
 
-        book->get_use( "learn_spell" )->call( this, *book, pos_bub() );
+        book->get_use( "learn_spell" )->call( this, book, pos_bub() );
         return true;
     }
     bool continuous = false;
@@ -953,7 +975,7 @@ void avatar::vomit()
 
 bool avatar::try_break_relax_gas( const std::string &msg_success, const std::string &msg_failure )
 {
-    const effect &pacify = get_effect( effect_relax_gas, body_part_mouth );
+    const effect &pacify = get_effect( effect_relax_gas, get_only_body_part_of_type( bp_type::mouth ) );
     if( pacify.is_null() ) {
         return true;
     } else if( one_in( pacify.get_intensity() ) ) {
@@ -1002,13 +1024,9 @@ int avatar::print_info( const catacurses::window &w, int vStart, int, int column
                                     get_name() ) - 1;
 }
 
-std::string avatar::display_name( bool possessive, bool capitalize_first ) const
+std::string avatar::display_name( bool capitalize_first ) const
 {
-    if( !possessive ) {
-        return capitalize_first ? _( "You" ) : _( "you" );
-    } else {
-        return capitalize_first ? _( "Your" ) : _( "your" );
-    }
+    return capitalize_first ? _( "You" ) : _( "you" );
 }
 
 mfaction_id avatar::get_monster_faction() const
@@ -1031,7 +1049,7 @@ void avatar::reset_stats()
         add_miss_reason( _( "Your insect limbs get in the way." ), 2 );
     }
     if( has_trait( trait_INSECT_ARMS_OK ) ) {
-        if( !wearing_fitting_on( bodypart_id( "torso" ) ) ) {
+        if( !wearing_fitting_on( body_part_torso ) ) {
             mod_dex_bonus( 1 );
         } else {
             add_miss_reason( _( "Your clothing restricts your insect arms." ), 1 );
@@ -1044,7 +1062,7 @@ void avatar::reset_stats()
         add_miss_reason( _( "Your arachnid limbs get in the way." ), 4 );
     }
     if( has_trait( trait_ARACHNID_ARMS_OK ) ) {
-        if( !wearing_fitting_on( bodypart_id( "torso" ) ) ) {
+        if( !wearing_fitting_on( body_part_torso ) ) {
             mod_dex_bonus( 2 );
         } else {
             add_miss_reason( _( "Your clothing constricts your arachnid limbs." ), 2 );
@@ -1128,10 +1146,10 @@ void avatar::reset_stats()
     // Dodge-related effects
     mod_dodge_bonus( mabuff_dodge_bonus() );
     // Whiskers don't work so well if they're covered
-    if( has_trait( trait_WHISKERS ) && !natural_attack_restricted_on( bodypart_id( "mouth" ) ) ) {
+    if( has_trait( trait_WHISKERS ) && !natural_attack_restricted_on( body_part_mouth ) ) {
         mod_dodge_bonus( 1 );
     }
-    if( has_trait( trait_WHISKERS_RAT ) && !natural_attack_restricted_on( bodypart_id( "mouth" ) ) ) {
+    if( has_trait( trait_WHISKERS_RAT ) && !natural_attack_restricted_on( body_part_mouth ) ) {
         mod_dodge_bonus( 2 );
     }
     // depending on mounts size, attacks will hit the mount and use their dodge rating.
@@ -1141,18 +1159,18 @@ void avatar::reset_stats()
     }
     // Spider hair is basically a full-body set of whiskers, once you get the brain for it
     if( has_trait( trait_CHITIN_FUR3 ) ) {
-        static const std::array<bodypart_str_id, 5> parts {
-            body_part_head, body_part_arm_r, body_part_arm_l,
-            body_part_leg_r, body_part_leg_l
-        };
-        for( const bodypart_str_id &bp : parts ) {
-            if( !wearing_something_on( bp ) ) {
-                mod_dodge_bonus( +1 );
+        // todo: figure how it can be moved to enchantment
+        // probably with some eoc math, if wearing_something_on() will be exposed
+        for( const bodypart_id &bp : get_all_body_parts() ) {
+            const bool arm_leg_or_head = bp->has_type( bp_type::arm ) ||
+                                         bp->has_type( bp_type::leg ) ||
+                                         bp->has_type( bp_type::head );
+            if( arm_leg_or_head && !wearing_something_on( bp ) ) {
+                mod_dodge_bonus( 1 );
+            } else if( bp->has_type( bp_type::torso ) &&
+                       !wearing_something_on( bp ) ) {
+                mod_dodge_bonus( 4 );
             }
-        }
-        // Torso handled separately, bigger bonus
-        if( !wearing_something_on( bodypart_id( "torso" ) ) ) {
-            mod_dodge_bonus( 4 );
         }
     }
 
@@ -1442,7 +1460,7 @@ item::reload_option avatar::select_ammo( const item_location &base, bool prompt,
     return game_menus::inv::select_ammo( *this, base, prompt, empty );
 }
 
-bool avatar::invoke_item( item *used, const tripoint_bub_ms &pt, int pre_obtain_moves )
+bool avatar::invoke_item( item_location &used, const tripoint_bub_ms &pt, int pre_obtain_moves )
 {
     const std::map<std::string, use_function> &use_methods = used->type->use_methods;
     const int num_methods = use_methods.size();
@@ -1462,7 +1480,7 @@ bool avatar::invoke_item( item *used, const tripoint_bub_ms &pt, int pre_obtain_
     umenu.hilight_disabled = true;
 
     for( const auto &e : use_methods ) {
-        const auto res = e.second.can_call( *this, *used, pt );
+        const auto res = e.second.can_call( *this, used, pt );
         umenu.addentry_desc( MENU_AUTOASSIGN, res.success(), MENU_AUTOASSIGN, e.second.get_name(),
                              res.str() );
     }
@@ -1492,12 +1510,12 @@ bool avatar::invoke_item( item *used, const tripoint_bub_ms &pt, int pre_obtain_
     return invoke_item( used, method, pt, pre_obtain_moves );
 }
 
-bool avatar::invoke_item( item *used )
+bool avatar::invoke_item( item_location &used )
 {
     return Character::invoke_item( used );
 }
 
-bool avatar::invoke_item( item *used, const std::string &method, const tripoint_bub_ms &pt,
+bool avatar::invoke_item( item_location &used, const std::string &method, const tripoint_bub_ms &pt,
                           int pre_obtain_moves )
 {
     if( pre_obtain_moves == -1 ) {
@@ -1506,7 +1524,7 @@ bool avatar::invoke_item( item *used, const std::string &method, const tripoint_
     return Character::invoke_item( used, method, pt, pre_obtain_moves );
 }
 
-bool avatar::invoke_item( item *used, const std::string &method )
+bool avatar::invoke_item( item_location &used, const std::string &method )
 {
     return Character::invoke_item( used, method );
 }

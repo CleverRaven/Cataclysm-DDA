@@ -9,7 +9,9 @@
 #include "character_attire.h"
 #include "debug.h"
 #include "item.h"
+#include "item_location.h"
 #include "map_helpers.h"
+#include "messages.h"
 #include "player_activity.h"
 #include "player_helpers.h"
 #include "stomach.h"
@@ -17,6 +19,7 @@
 
 static const efftype_id effect_sleep( "sleep" );
 
+static const itype_id itype_debug_backpack( "debug_backpack" );
 static const itype_id itype_duffelbag( "duffelbag" );
 static const itype_id itype_test_lamp( "test_lamp" );
 
@@ -42,9 +45,20 @@ void activity_schedule::do_turn( avatar &guy ) const
     }
 }
 
+void action_schedule::setup( avatar & ) const
+{
+    add_msg( "Starting cycle" );
+}
+
+void action_schedule::do_turn( avatar &guy ) const
+{
+    action( guy );
+}
+
 void meal_schedule::setup( avatar &guy ) const
 {
-    item eaten( food );
+    guy.wear_item( item( itype_debug_backpack ), false, false );
+    item_location eaten = guy.i_add( item( food ) );
     guy.consume( eaten );
 }
 
@@ -84,7 +98,7 @@ void sleep_schedule::do_turn( avatar &guy ) const
     }
 }
 
-weariness_events do_activity( tasklist tasks, bool do_clear_avatar )
+weariness_events do_activity( tasklist tasks, bool do_clear_avatar, bool fixed )
 {
     // Clear stuff, ensure we're in the right place
     if( do_clear_avatar ) {
@@ -109,7 +123,10 @@ weariness_events do_activity( tasklist tasks, bool do_clear_avatar )
         task.setup( guy );
 
         // How many turn's we've been at it
-        time_duration turns = 0_seconds;
+        // This has an off-by-one error, i.e. it will always execute one too many times.
+        // If fixed == true, init to 1_seconds to correct for that in an opt-in way.
+        // Once all the tests are migrated over we can get rid of this.
+        time_duration turns = fixed ? 1_seconds : 0_seconds;
         while( turns <= task.interval && !task.instantaneous() ) {
             // Advance a turn
             calendar::turn += 1_turns;
@@ -130,8 +147,8 @@ weariness_events do_activity( tasklist tasks, bool do_clear_avatar )
         if( new_weariness != weariness_lvl ) {
             int new_weary = guy.weariness();
             int new_thresh = guy.weary_threshold();
-            int intake = guy.activity_history.intake;
-            int tracker = guy.activity_history.tracker;
+            int intake = guy.activity_history.debug_get_intake();
+            int tracker = guy.activity_history.debug_get_tracker();
             activity_log.log( weariness_lvl, new_weariness, spent,
                               new_weary, new_thresh, intake, tracker );
             weariness_lvl = new_weariness;

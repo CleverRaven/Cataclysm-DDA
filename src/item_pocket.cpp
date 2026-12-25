@@ -824,34 +824,28 @@ void item_pocket::casings_handle( const std::function<bool( item & )> &func )
     }
 }
 
-void item_pocket::handle_liquid_or_spill( Character &guy, const item *avoid )
+bool item_pocket::handle_liquid_or_spill( Character &guy, const item_location &parent_container )
 {
-    if( guy.is_npc() ) {
-        spill_contents( guy.pos_bub() );
-        return;
-    }
-
     for( auto iter = contents.begin(); iter != contents.end(); ) {
+        if( !parent_container ) {
+            return false;
+        }
         if( iter->made_of( phase_id::LIQUID ) ) {
-            liquid_dest_opt liquid_target;
-            while( iter->charges > 0 && liquid_handler::handle_liquid( *iter, liquid_target, avoid, 1 ) ) {
-                // Reset so the next iteration re-prompts for a target,
-                // matching consume_liquid (handle_liquid.cpp).
-                liquid_target.dest_opt = LD_NULL;
+            liquid_wrapper handled_liquid = liquid_wrapper(
+                                                item_location( parent_container, &*iter ) );
+            if( !liquid_handler::handle_liquid( guy, handled_liquid, std::nullopt, 1 ) ) {
+                return false;
             }
-            if( iter->charges == 0 ) {
-                iter = contents.erase( iter );
-            } else {
-                return;
-            }
+            iter = contents.begin(); // liquid handling takes care of source liquid
         } else {
             item i_copy( *iter );
-            guy.i_add_or_drop( i_copy, 1, avoid, &*iter );
+            guy.i_add_or_drop( i_copy, 1, parent_container.get_item(), &*iter );
             iter = contents.erase( iter );
             guy.add_msg_if_player( m_warning, _( "The %1$s falls out of the %2$s." ), i_copy.display_name(),
                                    get_name() );
         }
     }
+    return true;
 }
 
 bool item_pocket::use_amount( item_location &parent, const itype_id &it, int &quantity,
@@ -1919,11 +1913,15 @@ void item_pocket::overflow( map &here, const tripoint_bub_ms &pos, const item_lo
     }
 }
 
-void item_pocket::on_pickup( Character &guy, item *avoid )
+void item_pocket::on_pickup( Character &guy, const item_location &parent_container )
 {
     if( will_spill() ) {
         while( !empty() ) {
-            handle_liquid_or_spill( guy, avoid );
+            handle_liquid_or_spill( guy, parent_container );
+            // can't put down carried container, so spill what's left
+            if( guy.is_npc() && !empty() ) {
+                spill_contents( guy.pos_bub() );
+            }
         }
         restack();
     }
@@ -1995,15 +1993,17 @@ void item_pocket::remove_items_if( const std::function<bool( item & )> &filter )
 }
 
 void item_pocket::process( map &here, Character *carrier, const tripoint_bub_ms &pos,
-                           float insulation,
+                           const item_location &parent_loc, float insulation,
                            temperature_flag flag, float spoil_multiplier_parent, bool watertight_container )
 {
     for( auto iter = contents.begin(); iter != contents.end(); ) {
-        if( iter->process( here, carrier, pos, insulation, flag,
+        const item_location child_loc =
+            parent_loc ? item_location( parent_loc, &*iter ) : item_location::nowhere;
+        if( iter->process( here, carrier, pos, child_loc, insulation, flag,
                            // spoil multipliers on pockets are not additive or multiplicative, they choose the best
                            std::min( spoil_multiplier_parent, spoil_multiplier() ),
                            watertight_container || can_contain_liquid( false ) ) ) {
-            iter->spill_contents( pos );
+            iter->spill_contents( &here, pos );
             iter = contents.erase( iter );
         } else {
             ++iter;

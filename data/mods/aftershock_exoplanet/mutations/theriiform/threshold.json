@@ -1,0 +1,22 @@
+[
+  {
+    "type": "mutation_category",
+    "id": "AFS_MAMMAL",
+    "name": "Theriiform",
+    "threshold_mut": "THRESH_AFS_MAMMAL",
+    "mutagen_message": "You have a peaceful vision of the primordial gardens of Earth.",
+    "memorial_message": "Became an exemplar of Earth's natural diversity."
+  },
+  {
+    "type": "mutation",
+    "id": "THRESH_AFS_MAMMAL",
+    "name": { "str": "Theriiform" },
+    "points": 1,
+    "description": "Millions of years of Earth based evolution express themselves across your body in all their varied glories.",
+    "valid": false,
+    "purifiable": false,
+    "threshold": true,
+    "flags": [ "THRESH_ALLOWS_QUADRUPEDAL_MOVEMENT" ],
+    "threshold_substitutes": [ "THRESH_CHIMERA" ]
+  }
+]

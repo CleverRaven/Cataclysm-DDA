@@ -1,0 +1,138 @@
+[
+  {
+    "id": "bleed_laceration_medium_fix",
+    "copy-from": "bleed_wound_medium",
+    "type": "wound_fix",
+    "name": "Staunch the bleeding",
+    "description": "Use an absorbant material to apply pressure to your torn skin and stop the bleeding.",
+    "wounds_removed": [ "bleeding_laceration_medium" ],
+    "wounds_added": [ "laceration_medium" ],
+    "success_msg": "You apply pressure, and the flow of blood from the torn skin stops."
+  },
+  {
+    "id": "bleed_laceration_bad_fix",
+    "copy-from": "bleed_wound_bad",
+    "type": "wound_fix",
+    "name": "Staunch the bleeding",
+    "description": "Use an absorbant material to apply pressure to your badly torn skin and stop the bleeding.",
+    "wounds_removed": [ "bleeding_laceration_bad" ],
+    "wounds_added": [ "laceration_bad" ],
+    "success_msg": "You apply pressure, and the flow of blood from the badly torn skin stops."
+  },
+  {
+    "id": "clean_laceration_medium_fix",
+    "copy-from": "clean_wound_medium",
+    "type": "wound_fix",
+    "name": "Clean your torn skin",
+    "description": "Use water to wash the torn skin of dirt, debris, and bacteria.  You should also bandage it to promote healing and stave off infection.",
+    "wounds_applicable": [ "laceration_medium" ],
+    "timers_added": [
+      {
+        "time": [ "11 hours", "13 hours" ],
+        "provides_flags": [ "CLEANED" ],
+        "message": "The torn skin on your %s needs cleaning."
+      }
+    ],
+    "success_msg": "You wipe down the area, paying extra attention to where the skin has broken."
+  },
+  {
+    "id": "clean_laceration_bad_fix",
+    "copy-from": "clean_wound_bad",
+    "type": "wound_fix",
+    "name": "Flush your badly torn skin",
+    "description": "Use water to flush foreign contaminants out of where the skin has ripped apart.  You should also bandage it to promote healing and stave off infection.",
+    "wounds_applicable": [ "laceration_bad" ],
+    "timers_added": [
+      {
+        "time": [ "11 hours", "13 hours" ],
+        "provides_flags": [ "CLEANED" ],
+        "message": "The badly torn skin on your %s needs cleaning."
+      }
+    ],
+    "success_msg": "You wipe down the area and thoroughly flush the ripped open skin with water."
+  },
+  {
+    "id": "bandage_laceration_medium_fix",
+    "copy-from": "bandage_wound_medium",
+    "type": "wound_fix",
+    "name": "Bandage your torn skin",
+    "description": "Clean and apply a bandage to cover your torn skin from contamination.",
+    "wounds_applicable": [ "laceration_medium" ],
+    "timers_added": [
+      {
+        "time": [ "1 days", "2 days" ],
+        "grace_period": "6 hours",
+        "provides_flags": [ "CLEANED", "BANDAGED" ],
+        "message": "The torn skin on your %s needs a new bandage."
+      }
+    ],
+    "success_msg": "You clean and apply a bandage to your torn skin."
+  },
+  {
+    "id": "bandage_laceration_bad_fix",
+    "copy-from": "bandage_wound_bad",
+    "type": "wound_fix",
+    "name": "Bandage your badly torn skin",
+    "description": "Clean and apply a bandage to cover your badly torn skin from contamination.",
+    "wounds_applicable": [ "laceration_bad" ],
+    "timers_added": [
+      {
+        "time": [ "1 days", "2 days" ],
+        "grace_period": "6 hours",
+        "provides_flags": [ "CLEANED", "BANDAGED" ],
+        "message": "The badly torn skin on your %s needs a new bandage."
+      }
+    ],
+    "success_msg": "You clean and wrap a bandage around your badly torn skin."
+  },
+  {
+    "id": "set_bone_good_fix",
+    "type": "wound_fix",
+    "name": "Set your broken bone",
+    "description": "Realign your broken bone before splinting it so that it can heal normally.",
+    "time": "10 minutes",
+    "skills": [ { "skill": "firstaid", "level": 6 } ],
+    "wounds_removed": [ "bone_broken" ],
+    "wounds_added": [ "bone_broken_healing_good" ],
+    "success_msg": "You realign the bone and hold it firmly in place with a splint.  Ow.",
+    "requirements": [ [ "wound_bone", 1 ] ],
+    "proficiencies": [ { "proficiency": "prof_wound_care_expert", "is_mandatory": true } ]
+  },
+  {
+    "id": "set_bone_partial_fix",
+    "type": "wound_fix",
+    "name": "Poorly set your broken bone",
+    "description": "Attempt to realign your broken bone as best you can before splinting it.  You're no professional, so you're going to have some permanent loss of function.",
+    "time": "10 minutes",
+    "skills": [ { "skill": "firstaid", "level": 4 } ],
+    "wounds_removed": [ "bone_broken" ],
+    "wounds_added": [ "bone_broken_healing_partial" ],
+    "success_msg": "It's painful and of subpar quality, but the bone is mostly aligned in the correct direction and now held firmly with a splint.",
+    "requirements": [ [ "wound_bone", 1 ] ],
+    "proficiencies": [ { "proficiency": "prof_wound_care", "is_mandatory": true } ]
+  },
+  {
+    "id": "set_bone_bad_fix",
+    "type": "wound_fix",
+    "name": "Splint your bone without setting it",
+    "description": "Haphazardly bend your broken bone back into place before splinting it.  While the bone will fuse back together like this, there's going to be significant permanent damage.",
+    "time": "10 minutes",
+    "skills": [ { "skill": "firstaid", "level": 2 } ],
+    "wounds_removed": [ "bone_broken" ],
+    "wounds_added": [ "bone_broken_healing_bad" ],
+    "success_msg": "You hear a crack and an jolt of pain shoots through your entire limb that's almost worse than the initial break, before managing to fight through the pain and force it into the splint.",
+    "requirements": [ [ "wound_bone", 1 ] ]
+  },
+  {
+    "id": "splint_bone_fix",
+    "type": "wound_fix",
+    "name": "Splint your fractured bone",
+    "description": "Firmly hold your fractured limb still with a splint so that it has time to heal without being aggravated and damaged further.",
+    "time": "1 minutes",
+    "skills": [ { "skill": "firstaid", "level": 2 } ],
+    "wounds_removed": [ "bone_fractured" ],
+    "wounds_added": [ "bone_fractured_healing" ],
+    "success_msg": "You gingerly place your fractured limb into a splint, and let your body's natural healing process commence.",
+    "requirements": [ [ "wound_bone", 1 ] ]
+  }
+]

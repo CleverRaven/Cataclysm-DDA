@@ -78,6 +78,7 @@
 #include "weather.h"
 #include "widget.h"
 #include "worldfactory.h"
+#include "wound.h"
 
 // IWYU pragma: no_forward_declare cardinal_direction // need its enum_traits
 class recipe;
@@ -271,13 +272,6 @@ void var_info::_deserialize( JsonObject const &jo )
         // loaded in value_or_var
         static_cast<void>( jo.get_member( "default" ) );
     }
-}
-
-var_info read_var_info( const JsonObject &jo )
-{
-    var_info temp;
-    temp._deserialize( jo );
-    return temp;
 }
 
 namespace
@@ -664,6 +658,21 @@ conditional_t::func f_has_part_temp( const JsonObject &jo, std::string_view memb
     };
 }
 
+conditional_t::func f_has_body_part( const JsonObject &jo, std::string_view member,
+                                     bool is_npc )
+{
+    str_or_var sov = get_str_or_var( jo.get_member( member ), member, true );
+    return [sov, is_npc]( const_dialogue const & d ) {
+        for( const bodypart_id &bid : d.const_actor( is_npc )->get_all_body_parts(
+                 get_body_part_flags::none ) ) {
+            if( bid == get_bp_from_str( sov.evaluate( d ) ) ) {
+                return true;
+            }
+        }
+        return false;
+    };
+}
+
 conditional_t::func f_is_wearing( const JsonObject &jo, std::string_view member,
                                   bool is_npc )
 {
@@ -882,6 +891,159 @@ conditional_t::func f_has_effect( const JsonObject &jo, std::string_view member,
     };
 }
 
+conditional_t::func f_has_any_wound( const JsonObject &jo, std::string_view member,
+                                     bool is_npc )
+{
+    std::vector<str_or_var> wounds_to_check;
+    for( JsonValue jv : jo.get_array( member ) ) {
+        wounds_to_check.emplace_back( get_str_or_var( jv, member ) );
+    }
+    str_or_var bp;
+    optional( jo, false, "bodypart", bp );
+
+    return [wounds_to_check, bp, is_npc]( const_dialogue const & d ) {
+        bodypart_id bid = bp.evaluate( d ).empty() ? bodypart_str_id::NULL_ID() :
+                          bodypart_id( bp.evaluate( d ) );
+        for( const str_or_var &wd_id : wounds_to_check ) {
+            wound_type_id wd( wd_id.evaluate( d ) );
+
+            if( bid == bodypart_str_id::NULL_ID() ) {
+                if( d.const_actor( is_npc )->has_wound( wd ) ) {
+                    return true;
+                }
+            } else {
+                if( d.const_actor( is_npc )->has_wound( wd, bid ) ) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    };
+}
+
+conditional_t::func f_bodypart_is_wounded_and_fixable( const JsonObject &jo,
+        std::string_view member, bool is_npc )
+{
+    str_or_var bp = get_str_or_var( jo.get_member( member ), member, true );
+    const bool check_sublimbs = jo.get_bool( "check_sublimbs", false );
+
+    return [bp, is_npc, check_sublimbs]( const_dialogue const & d ) {
+        bodypart_id bid = bodypart_id( bp.evaluate( d ) );
+        const const_talker &who = *d.const_actor( is_npc );
+        const bodypart *bpart = who.get_bodypart( bid );
+        if( bpart == nullptr ) {
+            return false;
+        }
+
+        if( bpart->has_fixable_wound() ) {
+            return true;
+        }
+
+        if( check_sublimbs ) {
+            for( const bodypart_id sid : who.get_all_body_parts( get_body_part_flags::only_minor ) ) {
+                if( sid->main_part == bid->id ) {
+                    const bodypart *spart = who.get_bodypart( sid );
+                    if( spart == nullptr ) {
+                        // Should not get this, get_bodypart will debugmsg if it does fail
+                        return false;
+                    }
+
+                    if( spart->has_fixable_wound() ) {
+                        return true;
+                    }
+                }
+            }
+        }
+
+        return false;
+    };
+}
+
+conditional_t::func f_bodypart_is_wounded( const JsonObject &jo, std::string_view member,
+        bool is_npc )
+{
+    str_or_var bp = get_str_or_var( jo.get_member( member ), member, true );
+    const bool check_sublimbs = jo.get_bool( "check_sublimbs", false );
+
+    return [bp, is_npc, check_sublimbs]( const_dialogue const & d ) {
+        bodypart_id bid = bodypart_id( bp.evaluate( d ) );
+        const const_talker &who = *d.const_actor( is_npc );
+        const bodypart *bpart = who.get_bodypart( bid );
+        if( bpart == nullptr ) {
+            return false;
+        }
+
+        if( bpart->has_wounds() ) {
+            return true;
+        }
+
+        if( check_sublimbs ) {
+            for( const bodypart_id sid : who.get_all_body_parts( get_body_part_flags::only_minor ) ) {
+                if( sid->main_part == bid->id ) {
+                    const bodypart *spart = who.get_bodypart( sid );
+                    if( spart == nullptr ) {
+                        // Should not get this, get_bodypart will debugmsg if it does fail
+                        return false;
+                    }
+
+                    if( spart->has_wounds() ) {
+                        return true;
+                    }
+                }
+            }
+        }
+
+        return false;
+    };
+}
+
+conditional_t::func f_bodypart_is_bleeding( const JsonObject &jo, std::string_view member,
+        bool is_npc )
+{
+    str_or_var bp = get_str_or_var( jo.get_member( member ), member, true );
+
+    str_or_var severity_var;
+    optional( jo, false, "severity", severity_var );
+    const bool check_sublimbs = jo.get_bool( "check_sublimbs", false );
+
+    return [bp, severity_var, is_npc, check_sublimbs]( const_dialogue const & d ) {
+        bodypart_id bid = bp.evaluate( d ).empty() ? bodypart_str_id::NULL_ID() :
+                          bodypart_id( bp.evaluate( d ) );
+        const std::string severity_str = severity_var.evaluate( d );
+        wound_severity severity = wound_severity::MINOR;
+        if( !severity_str.empty() ) {
+            severity = io::string_to_enum<wound_severity>( severity_str );
+        }
+        const const_talker &who = *d.const_actor( is_npc );
+
+        for( const wound &wd : who.get_bodypart( bid )->get_wounds() ) {
+            if( wd.type->is_bleeding_wound() && wd.type->severity >= severity ) {
+                return true;
+            }
+        }
+
+        if( check_sublimbs ) {
+            for( const bodypart_id sid : who.get_all_body_parts( get_body_part_flags::only_minor ) ) {
+                if( sid->main_part == bid->id ) {
+                    const bodypart *spart = who.get_bodypart( sid );
+                    if( spart == nullptr ) {
+                        // Should not get this, get_bodypart will debugmsg if it does fail
+                        return false;
+                    }
+
+                    for( const wound &wd : spart->get_wounds() ) {
+                        if( wd.type->is_bleeding_wound() && wd.type->severity >= severity ) {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+
+        return false;
+    };
+}
+
 conditional_t::func f_need( const JsonObject &jo, std::string_view member, bool is_npc )
 {
     str_or_var need = get_str_or_var( jo.get_member( member ), member, true );
@@ -1007,7 +1169,7 @@ conditional_t::func f_expects_vars( const JsonObject &jo, std::string_view membe
             }
         }
         if( !missing_variables.empty() ) {
-            debugmsg( string_format( "Missing required variables: %s", missing_variables ) );
+            debugmsg( "Missing required variables: %s", missing_variables );
             return false;
         }
         return true;
@@ -1637,10 +1799,59 @@ conditional_t::func f_tile_is_outside( const JsonObject &jo, std::string_view me
 
 conditional_t::func f_is_underwater( bool is_npc )
 {
-    const map &here = get_map();
+    return [is_npc]( const_dialogue const & d ) {
+        return d.const_actor( is_npc )->is_underwater();
+    };
+}
 
-    return [is_npc, &here]( const_dialogue const & d ) {
-        return here.is_divable( d.const_actor( is_npc )->pos_bub( here ) );
+conditional_t::func f_is_swimming( bool is_npc )
+{
+    return [is_npc]( const_dialogue const & d ) {
+        return d.const_actor( is_npc )->is_swimming();
+    };
+}
+
+conditional_t::func f_is_bleeding( bool is_npc )
+{
+    return [is_npc]( const_dialogue const & d ) {
+        const const_talker &who = *d.const_actor( is_npc );
+
+        for( const bodypart_id &bp_id : who.get_all_body_parts( get_body_part_flags::none ) ) {
+            for( const wound &wd : who.get_bodypart( bp_id )->get_wounds() ) {
+                if( wd.type->is_bleeding_wound() ) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    };
+}
+
+conditional_t::func f_is_bleeding( const JsonObject &jo, std::string_view member,
+                                   bool is_npc )
+{
+    str_or_var severity_var = get_str_or_var( jo.get_member( member ), member, true );
+
+    return [severity_var, is_npc]( const_dialogue const & d ) {
+        const std::string severity_str = severity_var.evaluate( d );
+
+        wound_severity severity = wound_severity::MINOR;
+        if( !severity_str.empty() ) {
+            severity = io::string_to_enum<wound_severity>( severity_str );
+        }
+
+        const const_talker &who = *d.const_actor( is_npc );
+
+        for( const bodypart_id &bp_id : who.get_all_body_parts( get_body_part_flags::none ) ) {
+            for( const wound &wd : who.get_bodypart( bp_id )->get_wounds() ) {
+                if( wd.type->is_bleeding_wound() && wd.type->severity >= severity ) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     };
 }
 
@@ -1655,8 +1866,13 @@ conditional_t::func f_one_in_chance( const JsonObject &jo, std::string_view memb
 conditional_t::func f_line_of_sight( const JsonObject &jo, std::string_view member )
 {
     dbl_or_var range = get_dbl_or_var( jo, member );
-    var_info loc_var_1 = read_var_info( jo.get_object( "loc_1" ) );
-    var_info loc_var_2 = read_var_info( jo.get_object( "loc_2" ) );
+
+    var_info loc_var_1;
+    mandatory( jo, false, "loc_1", loc_var_1 );
+
+    var_info loc_var_2;
+    mandatory( jo, false, "loc_2", loc_var_2 );
+
     bool with_fields = true;
     if( jo.has_bool( "with_fields" ) ) {
         with_fields = jo.get_bool( "with_fields" );
@@ -1707,7 +1923,8 @@ conditional_t::func f_is_weather( const JsonObject &jo, std::string_view member 
 conditional_t::func f_map_ter_furn_with_flag( const JsonObject &jo, std::string_view member )
 {
     str_or_var furn_type = get_str_or_var( jo.get_member( member ), member, true );
-    var_info loc_var = read_var_info( jo.get_object( "loc" ) );
+    var_info loc_var;
+    mandatory( jo, false, "loc", loc_var );
     bool terrain = true;
     if( member == "map_terrain_with_flag" ) {
         terrain = true;
@@ -1727,7 +1944,8 @@ conditional_t::func f_map_ter_furn_with_flag( const JsonObject &jo, std::string_
 
 conditional_t::func f_map_is_passable( const JsonObject &jo, std::string_view member )
 {
-    var_info loc_var = read_var_info( jo.get_object( member ) );
+    var_info loc_var;
+    mandatory( jo, false, member, loc_var );
     return [loc_var]( const_dialogue const & d ) {
         map &here = get_map();
         const tripoint_bub_ms loc = here.get_bub( read_var_value( loc_var, d ).tripoint() );
@@ -1738,7 +1956,8 @@ conditional_t::func f_map_is_passable( const JsonObject &jo, std::string_view me
 conditional_t::func f_map_ter_furn_id( const JsonObject &jo, std::string_view member )
 {
     str_or_var furn_type = get_str_or_var( jo.get_member( member ), member, true );
-    var_info loc_var = read_var_info( jo.get_object( "loc" ) );
+    var_info loc_var;
+    mandatory( jo, false, "loc", loc_var );
 
     return [member, furn_type, loc_var]( const_dialogue const & d ) {
         map &here = get_map();
@@ -1759,7 +1978,8 @@ conditional_t::func f_map_ter_furn_id( const JsonObject &jo, std::string_view me
 
 conditional_t::func f_map_in_city( const JsonObject &jo, std::string_view member )
 {
-    var_info target = read_var_info( jo.get_member( member ) );
+    var_info target;
+    mandatory( jo, false, member, target );
     return [target]( const_dialogue const & d ) {
         tripoint_abs_omt target_pos = project_to<coords::omt>( read_var_value( target, d ).tripoint() );
 
@@ -1774,7 +1994,8 @@ conditional_t::func f_map_in_city( const JsonObject &jo, std::string_view member
 
 conditional_t::func f_map_is_outside( const JsonObject &jo, std::string_view member )
 {
-    var_info loc_var = read_var_info( jo.get_member( member ) );
+    var_info loc_var;
+    mandatory( jo, false, member, loc_var );
     return [loc_var]( const_dialogue const & d ) {
         map &here = get_map();
         tripoint_bub_ms loc = here.get_bub( read_var_value( loc_var, d ).tripoint() );
@@ -2114,7 +2335,8 @@ conditional_t::func f_has_move_mode( const JsonObject &jo, std::string_view memb
 conditional_t::func f_can_see_location( const JsonObject &jo, std::string_view member,
                                         bool is_npc )
 {
-    var_info target = read_var_info( jo.get_member( member ) );
+    var_info target;
+    mandatory( jo, false, member, target );
     return [is_npc, target]( const_dialogue const & d ) {
         tripoint_abs_ms const &target_pos = read_var_value( target, d ).tripoint();
         return d.const_actor( is_npc )->can_see_location( get_map().get_bub( target_pos ) );
@@ -2516,6 +2738,7 @@ parsers = {
     {"u_has_intelligence", "npc_has_intelligence", jarg::member | jarg::array, &conditional_fun::f_has_intelligence },
     {"u_has_perception", "npc_has_perception", jarg::member | jarg::array, &conditional_fun::f_has_perception },
     {"u_has_part_temp", "npc_has_part_temp", jarg::member | jarg::array, &conditional_fun::f_has_part_temp },
+    {"u_has_body_part", "npc_has_body_part", jarg::member, &conditional_fun::f_has_body_part },
     {"u_is_wearing", "npc_is_wearing", jarg::member, &conditional_fun::f_is_wearing },
     {"is_outside", jarg::member, &conditional_fun::f_tile_is_outside },
     {"current_dimension", jarg::member, &conditional_fun::current_dimension },
@@ -2528,6 +2751,11 @@ parsers = {
     {"u_has_bionics", "npc_has_bionics", jarg::member, &conditional_fun::f_has_bionics },
     {"u_has_any_effect", "npc_has_any_effect", jarg::array, &conditional_fun::f_has_any_effect },
     {"u_has_effect", "npc_has_effect", jarg::member, &conditional_fun::f_has_effect },
+    {"u_has_any_wound", "npc_has_any_wound", jarg::array, &conditional_fun::f_has_any_wound },
+    {"u_is_bleeding", "npc_is_bleeding", jarg::array, &conditional_fun::f_is_bleeding },
+    {"u_bodypart_is_bleeding", "npc_bodypart_is_bleeding", jarg::member, &conditional_fun::f_bodypart_is_bleeding },
+    {"u_bodypart_is_wounded", "npc_bodypart_is_wounded", jarg::member, &conditional_fun::f_bodypart_is_wounded },
+    {"u_bodypart_is_wounded_and_fixable", "npc_bodypart_is_wounded_and_fixable", jarg::member, &conditional_fun::f_bodypart_is_wounded_and_fixable },
     {"u_need", "npc_need", jarg::member, &conditional_fun::f_need },
     {"u_query", "npc_query", jarg::member, &conditional_fun::f_query },
     {"u_at_om_location", "npc_at_om_location", jarg::member, &conditional_fun::f_at_om_location },
@@ -2630,6 +2858,8 @@ parsers_simple = {
     {"u_has_stolen_item", "npc_has_stolen_item", &conditional_fun::f_has_stolen_item },
     {"u_is_outside", "npc_is_outside", &conditional_fun::f_is_outside },
     {"u_is_underwater", "npc_is_underwater", &conditional_fun::f_is_underwater },
+    {"u_is_swimming", "npc_is_swimming", &conditional_fun::f_is_swimming },
+    {"u_is_bleeding", "npc_is_bleeding", &conditional_fun::f_is_bleeding },
     {"u_has_camp", &conditional_fun::f_u_has_camp },
     {"npc_has_assigned_camp", &conditional_fun::f_npc_has_assigned_camp },
     {"u_has_pickup_list", "has_pickup_list", &conditional_fun::f_has_pickup_list },

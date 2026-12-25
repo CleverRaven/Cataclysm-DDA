@@ -759,5 +759,25 @@
       "This will haunt you in your dreams.",
       "You try to look away, but this gruesome image will stay on your mind for some time."
     ]
+  },
+  {
+    "type": "snippet",
+    "category": "<pride_name>",
+    "text": [
+      "Pride",
+      "Gay",
+      "Lesbian",
+      "Bisexual",
+      "Trans",
+      "Progress pride",
+      "Asexual",
+      "Agender",
+      "Genderqueer",
+      "Genderfluid",
+      "Intersex",
+      "Non-binary",
+      "Pansexual",
+      "Polysexual"
+    ]
   }
 ]

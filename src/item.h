@@ -577,6 +577,7 @@ class item
                                bool debug ) const;
         void qualities_info( std::vector<iteminfo> &info, const iteminfo_query *parts, int batch,
                              bool debug ) const;
+        void use_methods_info( std::vector<iteminfo> &info, const iteminfo_query *parts, int, bool ) const;
         void bionic_info( std::vector<iteminfo> &info, const iteminfo_query *parts, int batch,
                           bool debug ) const;
         void melee_combat_info( std::vector<iteminfo> &info, const iteminfo_query *parts, int batch,
@@ -601,6 +602,8 @@ class item
          * @return Amount of "burn" that would be applied to the item.
          */
         float simulate_burn( fire_data &frd ) const;
+        /** The burn that @ref burn would apply to the item; 0 for an UNBREAKABLE item. */
+        float burn_amount( fire_data &frd ) const;
         /** Burns the item. Returns true if the item was destroyed. */
         bool burn( fire_data &frd );
 
@@ -1482,7 +1485,9 @@ class item
         */
         bool activation_success() const;
 
-        /** Modifiy melee weapon damage to account for item's damage. */
+        /** Multiplier for attack speed from item's faults. Always 1.0 if faults aren't present. */
+        double attack_time_modifier_from_faults() const;
+        /** Modifiy melee weapon damage to account for item's damage, faults. */
         float damage_adjusted_melee_weapon_damage( float value, const damage_type_id &dt ) const;
         /** Modifiy gun damage to account for item's damage. */
         float damage_adjusted_gun_damage( float value ) const;
@@ -1590,7 +1595,8 @@ class item
          * should than delete the item wherever it was stored.
          * Returns false if the item is not destroyed.
          */
-        bool process( map &here, Character *carrier, const tripoint_bub_ms &pos, float insulation = 1,
+        bool process( map &here, Character *carrier, const tripoint_bub_ms &pos,
+                      const item_location &loc, float insulation = 1,
                       temperature_flag flag = temperature_flag::NORMAL, float spoil_multiplier_parent = 1.0f,
                       bool watertight_container = false, bool recursive = true );
 
@@ -1983,7 +1989,7 @@ class item
          *          If c is the player, liquids will be handled, otherwise they will be spilled.
          * @return If the item is now empty.
          */
-        bool spill_contents( Character &c );
+        bool spill_contents( Character &c, const item_location &parent_container = item_location::nowhere );
         /**
          * Unloads the item's contents.
          * @param pos Position to dump the contents on.
@@ -1991,7 +1997,8 @@ class item
          */
         bool spill_contents( const tripoint_bub_ms &pos );
         bool spill_contents( map *here, const tripoint_bub_ms &pos );
-        bool spill_open_pockets( Character &guy, const item *avoid = nullptr );
+        bool spill_open_pockets( Character &guy,
+                                 const item_location &parent_container = item_location::nowhere );
         /** Spill items that don't fit in the container. */
         void overflow( map &here, const tripoint_bub_ms &pos,
                        const item_location &loc = item_location::nowhere );
@@ -2271,6 +2278,10 @@ class item
          */
         bool covers( const bodypart_id &bp, bool check_ablative_armor = true ) const;
         /**
+         * Returns true if all bodyparts of this type are covered
+         */
+        bool covers( const Character &p, const bp_type &bp_type, bool check_ablative_armor = true ) const;
+        /**
          * Whether this item (when worn) covers the given sub body part.
          */
         bool covers( const sub_bodypart_id &bp, bool check_ablative_armor = true ) const;
@@ -2372,6 +2383,11 @@ class item
          * is a relative value that affects the items resistance against bash / cutting / bullet damage.
          */
         float get_thickness( const sub_bodypart_id &bp ) const;
+
+        /**
+        * Used by items that do not have actual coverage, but has to cover some location still (like tourniquets)
+        */
+        std::optional<bodypart_str_id> get_pseudo_cover_location() const;
         /**
          * Returns clothing layer for item.
          */
@@ -2705,7 +2721,8 @@ class item
          * in the container if the player cancels spilling. Removing liquid from
          * a magazine requires unload logic.
          */
-        void handle_liquid_or_spill( Character &guy, const item *avoid = nullptr );
+        void handle_liquid_or_spill( Character &guy,
+                                     const item_location &parent_container = item_location::nowhere );
 
         /**
          * Check if sufficient ammo is loaded for given number of uses
@@ -3094,6 +3111,8 @@ class item
          */
         const item *get_usable_item( const std::string &use_name ) const;
         item *get_usable_item( const std::string &use_name );
+        item_location get_usable_item_loc( const item_location &loc, const std::string &use_name ) const;
+
 
         /**
          * Returns name of deceased being if it had any or empty string if not
@@ -3210,6 +3229,15 @@ class item
         int get_making_batch_size() const;
 
         /**
+         * Format craft's name and primary skill for display in a list.
+         * eg. 50% medium steel spear [fabrication 4]
+         * eg. 95% disassembly of wedding ring
+         * Causes a debugmsg if called on a non-craft and returns the tname.
+         * @return craft/disassembly name in uilist format
+         */
+        std::string get_craft_listing_name( const Character &crafter ) const;
+
+        /**
          * Get the failure point stored in this item.
          * returns INT_MAX if the failure point is unset.
          * Causes a debugmsg and returns INT_MAX if called on a non-craft.
@@ -3268,6 +3296,9 @@ class item
         double get_step_progress() const;
         void set_step_progress( double progress );
         void mod_step_progress( double delta );
+
+        // Get displayable progress percentage [0-100] for in-progress crafts.
+        int get_display_progress_percent() const;
 
         // Per-step plan from the craft planning modal.
         const std::vector<attention_plan> &get_step_plans() const;
@@ -3458,7 +3489,8 @@ class item
         const use_function *get_use_internal( const std::string &use_name ) const;
         template<typename Item>
         static Item *get_usable_item_helper( Item &self, const std::string &use_name );
-        bool process_internal( map &here, Character *carrier, const tripoint_bub_ms &pos, float insulation,
+        bool process_internal( map &here, Character *carrier, const tripoint_bub_ms &pos,
+                               const item_location &loc, float insulation,
                                temperature_flag flag, float spoil_modifier, bool watertight_container );
         void iterate_covered_body_parts_internal( side s,
                 const std::function<void( const bodypart_str_id & )> &cb,
@@ -3519,8 +3551,10 @@ class item
         // The interface is the same as for @ref process.
         bool process_corpse( map &here, Character *carrier, const tripoint_bub_ms &pos );
         bool process_wet( Character *carrier, const tripoint_bub_ms &pos );
-        bool process_litcig( map &here, Character *carrier, const tripoint_bub_ms &pos );
-        bool process_extinguish( map &here, Character *carrier, const tripoint_bub_ms &pos );
+        bool process_litcig( map &here, Character *carrier, const tripoint_bub_ms &pos,
+                             const item_location &loc );
+        bool process_extinguish( map &here, Character *carrier, const tripoint_bub_ms &pos,
+                                 const item_location &loc );
         // Place conditions that should remove fake smoke item in this sub-function
         bool process_fake_smoke( map &here, Character *carrier, const tripoint_bub_ms &pos );
         bool process_fake_mill( map &here, Character *carrier, const tripoint_bub_ms &pos );
@@ -3529,7 +3563,8 @@ class item
                                   link_state required_state );
         bool process_blackpowder_fouling( Character *carrier );
         bool process_gun_cooling( Character *carrier );
-        bool process_tool( Character *carrier, const tripoint_bub_ms &pos );
+        bool process_tool( map &here, Character *carrier, const tripoint_bub_ms &pos,
+                           const item_location &loc );
         bool process_decay_in_air( map &here, Character *carrier, const tripoint_bub_ms &pos,
                                    int max_air_exposure_hours,
                                    time_duration time_delta );
@@ -3669,14 +3704,13 @@ class item
     public:
         // any relic data specific to this item
         cata::value_ptr<relic> relic_data;
-        int charges = 0;
         units::energy energy = 0_mJ; // Amount of energy currently stored in a battery
-
+        int charges = 0;
         int recipe_charges = 1;    // The number of charges a recipe creates.
         int burnt = 0;             // How badly we're burnt
         int poison = 0;            // How badly poisoned is it?
-        int frequency = 0;         // Radio frequency
         snippet_id snip_id = snippet_id::NULL_ID(); // Associated dynamic text snippet id.
+        int frequency = 0;         // Radio frequency
         int irradiation = 0;       // Tracks radiation dosage.
         int item_counter = 0;      // generic counter to be used with item flags
 
@@ -3688,7 +3722,6 @@ class item
         units::temperature temperature = units::from_kelvin( 0 );       // Temperature of the item .
         int mission_id = -1;       // Refers to a mission in game's master list
         int player_id = -1;        // Only give a mission to the right player!
-        bool ethereal = false;
         int wetness = 0;           // Turns until this item is completely dry.
 
         int seed = rng( 0, INT_MAX );  // A random seed for layering and other options
@@ -3711,7 +3744,10 @@ class item
             return contents;
         };
 
+        bool ethereal = false;
+
     private:
+        light_emission light = nolight;
         /**
          * Accumulated rot, expressed as time the item has been in standard temperature.
          * It is compared to shelf life (@ref islot_comestible::spoils) to decide if
@@ -3722,7 +3758,6 @@ class item
         time_point last_temp_check = calendar::turn_zero;
         /// The time the item was created.
         time_point bday;
-        item_uid uid_; // persistent unique identifier, survives save/load
         /**
          * Current phase state, inherits a default at room temperature from
          * itype and can be changed through item processing.  This is a static
@@ -3730,13 +3765,14 @@ class item
          * PNULL.
          */
         phase_id current_phase = static_cast<phase_id>( 0 );
+        /** persistent unique identifier, survives save/load */
+        item_uid uid_;
         /** The faction that owns this item. */
         mutable faction_id owner = faction_id::NULL_ID();
         /** The faction that previously owned this item. */
         mutable faction_id old_owner = faction_id::NULL_ID();
         int damage_ = 0;
         int degradation_ = 0;
-        light_emission light = nolight;
         mutable std::optional<float> cached_relative_encumbrance;
         mutable cata::value_ptr<link_data> link_;
 
@@ -3746,10 +3782,10 @@ class item
         };
         mutable cat_cache cached_category;
 
-        /** Is this item electronically browsed? */
-        bool browsed;
         /** Additional encumbrance this item, not itype, has. */
         units::volume additional_encumbrance = 0_ml;
+        /** Is this item electronically browsed? */
+        bool browsed;
 
     public:
         char invlet = 0;      // Inventory letter

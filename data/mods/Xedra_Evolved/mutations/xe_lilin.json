@@ -55,7 +55,7 @@
     ],
     "activated_eocs": [ "EOC_LILIN_SPEND_RUACH_FOR_POWERS" ],
     "activation_msg": "You dedicate some ruach to increasing your power.",
-    "cancels": [ "DREAMER", "DREAMSMITH", "EATER", "INVENTOR", "CHAOTIC", "CHAOTIC_BAD" ],
+    "cancels": [ "DREAMER", "DREAMSMITH", "EATER", "INVENTOR", "CHAOTIC", "CHAOTIC_BAD", "NYCTOPHOBIA" ],
     "allowed_category": [ "LILIN" ],
     "flags": [ "HERITAGE" ]
   },
@@ -686,7 +686,10 @@
     "enchantments": [
       {
         "condition": "ALWAYS",
-        "values": [ { "value": "REGEN_HP", "multiply": { "math": [ "(u_vitamin('lilin_ruach_vitamin') / 250)" ] } } ]
+        "values": [
+          { "value": "REGEN_HP", "multiply": { "math": [ "(u_vitamin('lilin_ruach_vitamin') / 250)" ] } },
+          { "value": "REGEN_WOUND", "multiply": { "math": [ "(u_vitamin('lilin_ruach_vitamin') / 250)" ] } }
+        ]
       }
     ]
   },

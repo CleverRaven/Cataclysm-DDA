@@ -12,6 +12,8 @@
 #include "panels.h"
 #include "translations.h"
 
+constexpr int ascii_portrait_max_width = 28;
+
 class dialogue_imgui
 {
         friend class dialogue_imgui_impl;

@@ -217,5 +217,13 @@
         ]
       }
     ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_DAILY_BALTHAZAR_POWER",
+    "//": "Balthazar gains power daily",
+    "recurrence": "3d",
+    "global": true,
+    "effect": [ { "math": [ "balthazar_power += rand(1)" ] }, { "run_eocs": "EOC_BALTHAZAR_CHECK_PROGRESS" } ]
   }
 ]

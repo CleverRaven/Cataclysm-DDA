@@ -16,6 +16,7 @@
 #include <ostream>
 #include <queue>
 #include <set>
+#include <stdexcept>
 #include <string>
 #include <tuple>
 #include <unordered_set>
@@ -29,6 +30,7 @@
 #include "advanced_inv.h"
 #include "avatar.h"
 #include "avatar_action.h"
+#include "basecamp.h"
 #include "bionics.h"
 #include "bodypart.h"
 #include "butchery.h"
@@ -123,6 +125,7 @@
 #include "shearing.h"
 #include "skill.h"
 #include "sounds.h"
+#include "stomach.h"
 #include "string_formatter.h"
 #include "talker.h"
 #include "temp_crafting_inventory.h"
@@ -160,6 +163,7 @@ static const activity_id ACT_BOLTCUTTING( "ACT_BOLTCUTTING" );
 static const activity_id ACT_BUILD( "ACT_BUILD" );
 static const activity_id ACT_BUTCHER( "ACT_BUTCHER" );
 static const activity_id ACT_BUTCHER_FULL( "ACT_BUTCHER_FULL" );
+static const activity_id ACT_CAMP_MEAL( "ACT_CAMP_MEAL" );
 static const activity_id ACT_CHOP_LOGS( "ACT_CHOP_LOGS" );
 static const activity_id ACT_CHOP_PLANKS( "ACT_CHOP_PLANKS" );
 static const activity_id ACT_CHOP_TREE( "ACT_CHOP_TREE" );
@@ -180,6 +184,7 @@ static const activity_id ACT_E_FILE( "ACT_E_FILE" );
 static const activity_id ACT_FERTILIZE_PLANT( "ACT_FERTILIZE_PLANT" );
 static const activity_id ACT_FETCH_REQUIRED( "ACT_FETCH_REQUIRED" );
 static const activity_id ACT_FIELD_DRESS( "ACT_FIELD_DRESS" );
+static const activity_id ACT_FILL_LIQUID( "ACT_FILL_LIQUID" );
 static const activity_id ACT_FIND_MOUNT( "ACT_FIND_MOUNT" );
 static const activity_id ACT_FIRSTAID( "ACT_FIRSTAID" );
 static const activity_id ACT_FISH( "ACT_FISH" );
@@ -215,6 +220,7 @@ static const activity_id ACT_MULTIPLE_CHOP_TREES( "ACT_MULTIPLE_CHOP_TREES" );
 static const activity_id ACT_MULTIPLE_CONSTRUCTION( "ACT_MULTIPLE_CONSTRUCTION" );
 static const activity_id ACT_MULTIPLE_CRAFT( "ACT_MULTIPLE_CRAFT" );
 static const activity_id ACT_MULTIPLE_DIS( "ACT_MULTIPLE_DIS" );
+static const activity_id ACT_MULTIPLE_DISSECT( "ACT_MULTIPLE_DISSECT" );
 static const activity_id ACT_MULTIPLE_FARM( "ACT_MULTIPLE_FARM" );
 static const activity_id ACT_MULTIPLE_FISH( "ACT_MULTIPLE_FISH" );
 static const activity_id ACT_MULTIPLE_MINE( "ACT_MULTIPLE_MINE" );
@@ -236,6 +242,7 @@ static const activity_id ACT_QUARTER( "ACT_QUARTER" );
 static const activity_id ACT_READ( "ACT_READ" );
 static const activity_id ACT_REEL_CABLE( "ACT_REEL_CABLE" );
 static const activity_id ACT_RELOAD( "ACT_RELOAD" );
+static const activity_id ACT_REPAIR_ITEM( "ACT_REPAIR_ITEM" );
 static const activity_id ACT_ROBOT_CONTROL( "ACT_ROBOT_CONTROL" );
 static const activity_id ACT_SHAVE( "ACT_SHAVE" );
 static const activity_id ACT_SHEARING( "ACT_SHEARING" );
@@ -251,6 +258,7 @@ static const activity_id ACT_TENT_DECONSTRUCT( "ACT_TENT_DECONSTRUCT" );
 static const activity_id ACT_TENT_PLACE( "ACT_TENT_PLACE" );
 static const activity_id ACT_TOOLMOD_ADD( "ACT_TOOLMOD_ADD" );
 static const activity_id ACT_TRAIN( "ACT_TRAIN" );
+static const activity_id ACT_TRAVELLING( "ACT_TRAVELLING" );
 static const activity_id ACT_TREE_COMMUNION( "ACT_TREE_COMMUNION" );
 static const activity_id ACT_TRY_SLEEP( "ACT_TRY_SLEEP" );
 static const activity_id ACT_UNLOAD( "ACT_UNLOAD" );
@@ -308,7 +316,12 @@ static const fault_id fault_fail_to_feed( "fault_fail_to_feed" );
 static const flag_id json_flag_ALWAYS_AIMED( "ALWAYS_AIMED" );
 static const flag_id json_flag_NO_RELOAD( "NO_RELOAD" );
 
+static const furn_str_id furn_f_compost_empty( "f_compost_empty" );
+static const furn_str_id furn_f_compost_full( "f_compost_full" );
 static const furn_str_id furn_f_crate_o( "f_crate_o" );
+static const furn_str_id furn_f_fvat_empty( "f_fvat_empty" );
+static const furn_str_id furn_f_fvat_wood_empty( "f_fvat_wood_empty" );
+static const furn_str_id furn_f_fvat_wood_full( "f_fvat_wood_full" );
 static const furn_str_id furn_f_gunsafe_mj( "f_gunsafe_mj" );
 static const furn_str_id furn_f_gunsafe_ml( "f_gunsafe_ml" );
 static const furn_str_id furn_f_kiln_empty( "f_kiln_empty" );
@@ -847,6 +860,17 @@ std::unique_ptr<activity_actor> autodrive_activity_actor::deserialize( JsonValue
     return autodrive_activity_actor().clone();
 }
 
+void autotravel_activity_actor::serialize( JsonOut &jsout ) const
+{
+    // Activity is not being saved but still provide some valid json if called.
+    jsout.write_null();
+}
+
+std::unique_ptr<activity_actor> autotravel_activity_actor::deserialize( JsonValue & )
+{
+    return autotravel_activity_actor().clone();
+}
+
 void bash_activity_actor::do_turn( player_activity &, Character &who )
 {
     avatar *player = who.as_avatar();
@@ -994,7 +1018,6 @@ enum class hack_result : int {
 enum class hack_type : int {
     SAFE,
     DOOR,
-    GAS,
     NONE
 };
 } // namespace
@@ -1047,10 +1070,8 @@ static hack_type get_hack_type( const tripoint_bub_ms &examp )
     map &here = get_map();
     const furn_t &xfurn_t = here.furn( examp ).obj();
     const ter_t &xter_t = here.ter( examp ).obj();
-    if( xter_t.has_examine( iexamine::pay_gas ) || xfurn_t.has_examine( iexamine::pay_gas ) ) {
-        type = hack_type::GAS;
-    } else if( xter_t.has_examine( "cardreader" ) ||
-               xfurn_t.has_examine( "cardreader" ) ) {
+    if( xter_t.has_examine( "cardreader" ) ||
+        xfurn_t.has_examine( "cardreader" ) ) {
         type = hack_type::DOOR;
     } else if( xter_t.has_examine( iexamine::gunsafe_el ) ||
                xfurn_t.has_examine( iexamine::gunsafe_el ) ) {
@@ -1080,25 +1101,7 @@ void hacking_activity_actor::finish( player_activity &act, Character &who )
             break;
         case hack_result::SUCCESS:
             map &here = get_map();
-            if( type == hack_type::GAS ) {
-                int tankUnits;
-                fuel_station_fuel_type fuelType;
-                const std::optional<tripoint_bub_ms> pTank_ = iexamine::getNearFilledGasTank( examp, tankUnits,
-                        fuelType );
-                if( !pTank_ ) {
-                    break;
-                }
-                const tripoint_bub_ms pTank = *pTank_;
-                const std::optional<tripoint_bub_ms> pGasPump = iexamine::getGasPumpByNumber( examp,
-                        uistate.ags_pay_gas_selected_pump );
-                if( pGasPump && iexamine::toPumpFuel( pTank, *pGasPump, tankUnits ) ) {
-                    who.add_msg_if_player( _( "You hack the terminal and route all available fuel to your pump!" ) );
-                    sounds::sound( examp, 6, sounds::sound_t::activity,
-                                   _( "Glug Glug Glug Glug Glug Glug Glug Glug Glug" ), true, "tool", "gaspump" );
-                } else {
-                    who.add_msg_if_player( _( "Nothing happens." ) );
-                }
-            } else if( type == hack_type::SAFE ) {
+            if( type == hack_type::SAFE ) {
                 who.add_msg_if_player( m_good, _( "The door on the safe swings open." ) );
                 here.furn_set( examp, furn_f_safe_o );
             } else if( type == hack_type::DOOR ) {
@@ -1343,8 +1346,8 @@ static void tool_out_of_charges( Character &who, const std::string &tool_name )
     if( who.is_avatar() ) {
         who.add_msg_if_player( m_bad, _( "Your %1$s ran out of charges." ), tool_name );
     } else { // who.is_npc()
-        add_msg_if_player_sees( who.pos_bub(), _( "%1$s %2$s ran out of charges." ), who.disp_name( false,
-                                true ), tool_name );
+        add_msg_if_player_sees( who.pos_bub(), _( "%1$s %2$s ran out of charges." ),
+                                who.disp_name( true ), tool_name );
     }
     who.cancel_activity();
 }
@@ -1666,13 +1669,13 @@ void bionic_operation_activity_actor::do_turn( player_activity &act, Character &
                                                    _( "<npcname>'s %s is ripped open." ), body_part_name_accusative( bp ) );
                     }
 
-                    if( bp == bodypart_id( "eyes" ) ) {
+                    if( bp == body_part_eyes ) {
                         who.add_effect( effect_blind, 1_hours );
                     }
                 }
             } else {
                 who.add_effect( effect_bleed, 1_minutes * difficulty, bodypart_str_id::NULL_ID(), true, 1 );
-                who.apply_damage( nullptr, bodypart_id( "torso" ), 20 * difficulty );
+                who.apply_damage( nullptr, body_part_torso, 20 * difficulty );
             }
         }
     }
@@ -1703,7 +1706,7 @@ void bionic_operation_activity_actor::do_turn( player_activity &act, Character &
             if( std::optional<bionic *> bio = who.find_bionic_by_uid( uninstalled_bionic ) ) {
                 who.perform_uninstall( **bio, operation_difficulty, operation_success, operation_skill );
             } else {
-                debugmsg( _( "Tried to uninstall bionic with UID %u, but you don't have this bionic installed." ),
+                debugmsg( "Tried to uninstall bionic with UID %u, but you don't have this bionic installed.",
                           uninstalled_bionic );
                 who.remove_effect( effect_under_operation );
                 act.set_to_null();
@@ -1724,7 +1727,7 @@ void bionic_operation_activity_actor::do_turn( player_activity &act, Character &
                 who.perform_install( bid, upbio_uid, operation_difficulty, operation_success, operation_skill,
                                      installer_name, bid->canceled_mutations, actor_pos );
             } else {
-                debugmsg( _( "%s is not a valid bionic_id" ), bid.c_str() );
+                debugmsg( "%s is not a valid bionic_id", bid.c_str() );
                 who.remove_effect( effect_under_operation );
                 act.set_to_null();
             }
@@ -2184,10 +2187,9 @@ void read_activity_actor::do_turn( player_activity &act, Character &who )
     }
 
     if( using_ereader && !ereader->ammo_sufficient( &who ) ) {
-        add_msg_if_player_sees(
-            who,
-            _( "%1$s %2$s ran out of batteries." ),
-            who.disp_name( true, true ),
+        who.add_msg_player_or_npc(
+            _( "Your %s ran out of batteries." ),
+            _( "<npcname>'s %s ran out of batteries." ),
             item::nname( ereader->typeId() ) );
         who.cancel_activity();
         return;
@@ -2410,7 +2412,7 @@ bool read_activity_actor::player_readma( avatar &you )
 
     if( one_in( difficulty ) ) {
         // learn martial art
-        mart_iter->second.call( &you, *book, you.pos_bub() );
+        mart_iter->second.call( &you, book, you.pos_bub() );
         return true;
     } else if( continuous ) {
         switch( rng( 1, 5 ) ) {
@@ -3665,10 +3667,9 @@ void ebooksave_activity_actor::do_turn( player_activity &act, Character &who )
     // only consume charges every pages_per_charge pages
     if( calendar::once_every( pages_per_charge * time_per_page ) ) {
         if( !ereader->ammo_sufficient( &who ) ) {
-            add_msg_if_player_sees(
-                who,
-                _( "%1$s %2$s ran out of batteries." ),
-                who.disp_name( true, true ),
+            who.add_msg_player_or_npc(
+                _( "Your %s ran out of batteries." ),
+                _( "<npcname>'s %s ran out of batteries." ),
                 item::nname( ereader->typeId() ) );
             who.cancel_activity();
             return;
@@ -3717,11 +3718,11 @@ void ebooksave_activity_actor::finish( player_activity &act, Character &who )
         completed_scanning_current_book( act, who );
     }
     if( who.is_avatar() ) {
-        add_msg( m_info, _( "You scan %d %s into your device." ), handled_books,
+        add_msg( m_info, _( "You scan %1$d %2$s into your device." ), handled_books,
                  n_gettext( "book", "books", handled_books ) );
     } else { // who.is_npc()
-        add_msg_if_player_sees( who, _( "%s scans %d %s into their device." ),
-                                who.disp_name( false, true ), handled_books, n_gettext( "book", "books", handled_books ) );
+        add_msg_if_player_sees( who, _( "%1$s scans %2$d %3$s into their device." ),
+                                who.disp_name( true ), handled_books, n_gettext( "book", "books", handled_books ) );
     }
     act.set_to_null();
 }
@@ -3732,7 +3733,7 @@ void ebooksave_activity_actor::canceled( player_activity &act, Character &who )
         add_msg( m_info, _( "You stop scanning the remaining books." ) );
     } else { // who.is_npc()
         add_msg_if_player_sees( who, _( "%s stops scanning books." ),
-                                who.disp_name( false, true ) );
+                                who.disp_name( true ) );
     }
     act.set_to_null();
 }
@@ -3782,6 +3783,74 @@ std::string enum_to_string<zone_activity_stage>( zone_activity_stage stage )
     }
 }
 template<>
+std::string enum_to_string<do_activity_reason>( do_activity_reason reason )
+{
+    switch( reason ) {
+        case do_activity_reason::CAN_DO_CONSTRUCTION:
+            return _( "The construction can be performed." );
+        case do_activity_reason::CAN_DO_FETCH:
+            return _( "The needed items are being fetched." );
+        case do_activity_reason::NO_COMPONENTS:
+            return _( "The required components or tools are missing." );
+        case do_activity_reason::DONT_HAVE_SKILL:
+            return _( "The required skill is missing." );
+        case do_activity_reason::NO_ZONE:
+            return _( "The required zone could not be found." );
+        case do_activity_reason::NO_VEHICLE:
+            return _( "No accessible vehicle was found at this location." );
+        case do_activity_reason::ALREADY_DONE:
+            return _( "The work has already been completed." );
+        case do_activity_reason::UNKNOWN_ACTIVITY:
+            return _( "The activity could not be identified." );
+        case do_activity_reason::NEEDS_CLEARING:
+            return _( "This tile can be cleared." );
+        case do_activity_reason::NEEDS_HARVESTING:
+            return _( "This tile can be harvested." );
+        case do_activity_reason::NEEDS_PLANTING:
+            return _( "This tile can be planted." );
+        case do_activity_reason::NEEDS_TILLING:
+            return _( "This tile can be tilled." );
+        case do_activity_reason::NEEDS_FERTILIZING:
+            return _( "This tile can be fertilized." );
+        case do_activity_reason::BLOCKING_TILE:
+            return _( "Something is blocking this tile." );
+        case do_activity_reason::NEEDS_BOOK_TO_LEARN:
+            return _( "There is a book here to learn from." );
+        case do_activity_reason::NEEDS_CHOPPING:
+            return _( "There is wood here to chop." );
+        case do_activity_reason::NEEDS_TREE_CHOPPING:
+            return _( "There is a tree here to chop." );
+        case do_activity_reason::NEEDS_BIG_BUTCHERING:
+            return _( "There is a large corpse here to butcher." );
+        case do_activity_reason::NEEDS_BUTCHERING:
+            return _( "There is a corpse here to butcher." );
+        case do_activity_reason::NEEDS_CUT_HARVESTING:
+            return _( "This plant needs a grass-cutting tool to harvest." );
+        case do_activity_reason::ALREADY_WORKING:
+            return _( "Someone is already working here." );
+        case do_activity_reason::NEEDS_VEH_DECONST:
+            return _( "There is a vehicle part here to deconstruct." );
+        case do_activity_reason::NEEDS_VEH_REPAIR:
+            return _( "There is a vehicle part here to repair." );
+        case do_activity_reason::WOULD_PREVENT_VEH_FLYING:
+            return _( "This work would prevent the vehicle from flying." );
+        case do_activity_reason::NEEDS_MINING:
+            return _( "This spot can be mined with the right tool." );
+        case do_activity_reason::NEEDS_MOP:
+            return _( "This spot can be mopped." );
+        case do_activity_reason::NEEDS_FISHING:
+            return _( "This spot can be fished with the right tool." );
+        case do_activity_reason::NEEDS_CRAFT:
+            return _( "There is at least one item to craft." );
+        case do_activity_reason::NEEDS_DISASSEMBLE:
+            return _( "There is at least one item to disassemble." );
+        case do_activity_reason::REFUSES_THIS_WORK:
+            return _( "The character refuses to do this work." );
+        default:
+            cata_fatal( "Invalid do_activity_reason in enum_to_string" );
+    }
+}
+template<>
 std::string enum_to_string<efile_action>( efile_action data )
 {
     return efile_activity_actor::efile_action_name( data );
@@ -3818,6 +3887,25 @@ std::string enum_to_string<close_tile_result>( close_tile_result data )
             // *INDENT-OFF*
         case close_tile_result::CLOSE_DOOR: return "CLOSE_DOOR";
         case close_tile_result::CLOSE_VEHICLE: return "CLOSE_VEHICLE";
+            // *INDENT-ON*
+        default:
+            cata_fatal( "Invalid based_on_type in enum_to_string" );
+    }
+}
+template<>
+std::string enum_to_string<repair_stage>(
+    repair_stage data )
+{
+    switch( data ) {
+            // *INDENT-OFF*
+        case repair_stage::INIT: return "INIT";
+        case repair_stage::ONCE: return "ONCE";
+        case repair_stage::FULL: return "FULL";
+        case repair_stage::EVENT: return "EVENT";
+        case repair_stage::REFIT_ONCE: return "REFIT_ONCE";
+        case repair_stage::REFIT_FULL: return "REFIT_FULL";
+        case repair_stage::CANCEL: return "CANCEL";
+        case repair_stage::LAST: return "LAST";
             // *INDENT-ON*
         default:
             cata_fatal( "Invalid based_on_type in enum_to_string" );
@@ -4061,9 +4149,38 @@ void efile_activity_actor::completed_processing_current_efile( player_activity &
         }
     };
 
-    add_msg_if_player_sees( who, m_info, string_format( _( "%s %s %s." ),
-                            who.disp_name( false, true ), efile_action_name( action_type, true, false ),
-                            current_efile->display_name() ) );
+    const auto add_completion_message = [&]( const std::string & player_message,
+    const std::string & npc_message ) {
+        who.add_msg_player_or_npc( m_info, player_message, npc_message,
+                                   current_efile->display_name() );
+    };
+    switch( action_type ) {
+        case EF_BROWSE:
+            add_completion_message( _( "You finish browsing a file: %s." ),
+                                    _( "<npcname> finishes browsing a file: %s." ) );
+            break;
+        case EF_READ:
+            add_completion_message( _( "You finish reading a file: %s." ),
+                                    _( "<npcname> finishes reading a file: %s." ) );
+            break;
+        case EF_MOVE_FROM_THIS:
+        case EF_MOVE_ONTO_THIS:
+            add_completion_message( _( "You finish moving a file: %s." ),
+                                    _( "<npcname> finishes moving a file: %s." ) );
+            break;
+        case EF_COPY_FROM_THIS:
+        case EF_COPY_ONTO_THIS:
+            add_completion_message( _( "You finish copying a file: %s." ),
+                                    _( "<npcname> finishes copying a file: %s." ) );
+            break;
+        case EF_WIPE:
+            add_completion_message( _( "You finish wiping a file: %s." ),
+                                    _( "<npcname> finishes wiping a file: %s." ) );
+            break;
+        case EF_INVALID:
+        case EF_ACTION_COUNT:
+            break;
+    }
     switch( action_type ) {
         case EF_BROWSE:
             if( current_efile->typeId() == itype_efile_junk ) {
@@ -4265,7 +4382,7 @@ void efile_activity_actor::canceled( player_activity &act, Character &who )
         add_msg( m_info, _( "You stop processing the remaining devices." ) );
     } else {
         add_msg_if_player_sees( who, _( "%s stops processing devices." ),
-                                who.disp_name( false, true ) );
+                                who.disp_name( true ) );
     }
     act.set_to_null();
 }
@@ -5329,6 +5446,8 @@ bool multi_zone_activity_actor::simulate_turn( player_activity &act, Character &
         tripoint_abs_ms origin;
         character_id who;
         unsigned int zone_count = 0;
+        // one report per scan, not per site lacking the same items
+        bool missing_items_reported = false;
     };
     static source_cache cache;
 
@@ -5354,10 +5473,20 @@ bool multi_zone_activity_actor::simulate_turn( player_activity &act, Character &
             cache.origin = abspos;
             cache.who = you.getID();
             cache.zone_count = cur_zone_count;
+            cache.missing_items_reported = false;
         }
     }
 
     std::vector<tripoint_abs_ms> src_sorted = get_sorted_tiles_by_distance( abspos, src_set );
+    if( current_activity == ACT_MULTIPLE_CONSTRUCTION ) {
+        // joins another builder's site only once no free site can be worked
+        const std::unordered_set<tripoint_abs_ms> occupied =
+            multi_activity_actor::occupied_construction_sites( you );
+        std::stable_partition( src_sorted.begin(), src_sorted.end(),
+        [&occupied]( const tripoint_abs_ms & site ) {
+            return occupied.count( site ) == 0;
+        } );
+    }
     // now loop through the work-spot tiles and judge whether its worth traveling to it yet
     // or if we need to fetch something first.
 
@@ -5365,16 +5494,28 @@ bool multi_zone_activity_actor::simulate_turn( player_activity &act, Character &
     // may cause infinite loop if something goes wrong
     // TODO: this could be moved to a multi_zone_activity_actor virtual function for post-location checking
     if( current_activity == ACT_FETCH_REQUIRED && src_sorted.empty() ) {
-        // remind what you failed to fetch
+        fetch_required_activity_actor *as_fetch = static_cast<fetch_required_activity_actor *>( this );
         if( !check_only ) {
-            fetch_required_activity_actor *as_fetch = static_cast<fetch_required_activity_actor *>( this );
+            // remind what you failed to fetch
             as_fetch->set_npc_fetch_history( you );
+        }
+        if( !check_only &&
+            as_fetch->last_plan == fetch_required_activity_actor::fetch_plan::cannot_supply ) {
+            // task asks for same fetch every turn if left alone
+            add_msg_if_player_sees( you, m_info,
+                                    _( "%1$s can't bring what the \"%2$s\" task still needs." ),
+                                    you.disp_name( true ), you.backlog.front().id().obj().verb().translated() );
+            multi_activity_actor::call_off_fetch_and_task( you );
+            return false;
         }
         act.set_to_null();
         return true;
     }
 
     requirement_failure_reasons req_fail_reason;
+    bool uncached_missing_items_reported = false;
+    bool &missing_items_reported = use_cache ? cache.missing_items_reported :
+                                   uncached_missing_items_reported;
 
     for( const tripoint_abs_ms &src : src_sorted ) {
         const tripoint_bub_ms &src_bub = here.get_bub( src );
@@ -5403,7 +5544,7 @@ bool multi_zone_activity_actor::simulate_turn( player_activity &act, Character &
         // see activity_handlers.h enum for requirement_check_result
         req_fail_reason = requirement_failure_reasons();
         const requirement_check_result req_res = check_requirements( you, act_info, src, src_bub, src_set,
-                check_only );
+                missing_items_reported, check_only );
         if( req_res == requirement_check_result::RETURN_EARLY || !you.activity ) {
             // Fetch dispatched -- prune so we don't re-trigger it.
             if( use_cache ) {
@@ -5432,6 +5573,11 @@ bool multi_zone_activity_actor::simulate_turn( player_activity &act, Character &
         // can_resume_with_internal() in Character::assign_activity()
         std::optional<bool> route_result = multi_activity_actor::route(
                                                you, current_act_copy, src_bub, req_fail_reason, check_only );
+        if( !you.activity ) {
+            debugmsg( "%s lost its \"%s\" activity while routing to a work spot", you.disp_name(),
+                      current_activity.str() );
+            return false;
+        }
         if( !route_result ) {
             if( use_cache ) {
                 cache.sources.erase( src );
@@ -5452,8 +5598,8 @@ bool multi_zone_activity_actor::simulate_turn( player_activity &act, Character &
         if( !multi_activity_actor::can_do_in_dark( current_activity ) &&
             you.fine_detail_vision_mod( you.pos_bub() ) > LIGHT_AMBIENT_DIM ) {
             you.add_msg_player_or_npc( m_info, _( "It is too dark to work here." ),
-                                       _( "%s aborts the %s activity because it's too dark to continue." ), you.disp_name(),
-                                       current_activity.c_str() );
+                                       _( "%s aborts the \"%s\" activity because it's too dark to continue." ), you.disp_name(),
+                                       current_activity.obj().verb().translated() );
             return false;
         }
 
@@ -5464,6 +5610,11 @@ bool multi_zone_activity_actor::simulate_turn( player_activity &act, Character &
                 // then a new activity was assigned
                 // and the multi-act is now in the backlog
                 return true;
+            }
+            if( !you.activity ) {
+                debugmsg( "%s lost its \"%s\" activity in a work step that went on scanning",
+                          you.disp_name(), current_activity.str() );
+                return false;
             }
         } else {
             return true;
@@ -5491,7 +5642,7 @@ bool multi_zone_activity_actor::simulate_turn( player_activity &act, Character &
 requirement_check_result multi_zone_activity_actor::check_requirements( Character &you,
         activity_reason_info &act_info,
         const tripoint_abs_ms &src, const tripoint_bub_ms &src_loc,
-        const std::unordered_set<tripoint_abs_ms> &src_set,
+        const std::unordered_set<tripoint_abs_ms> &src_set, bool &missing_items_reported,
         bool check_only )
 {
     map &here = get_map();
@@ -5530,15 +5681,17 @@ requirement_check_result multi_zone_activity_actor::check_requirements( Characte
     } else if( multi_activity_actor::activity_reason_continue( reason ) ) {
         // we can do it, but we need to fetch some stuff first
         // before we set the task to fetch components - is it even worth it? are the components anywhere?
-        if( you.is_npc() ) {
+        if( you.is_npc() && !missing_items_reported ) {
             if( zone ) {
                 add_msg_if_player_sees( you, m_info,
-                                        _( "%s is trying to find necessary items to do the %s job on zone %s, reason %s" ),
-                                        you.disp_name(), act_id.c_str(), zone->get_name(), do_activity_reason_string[int( reason )] );
+                                        _( "%1$s is trying to find necessary items for \"%2$s\" in zone %3$s. %4$s" ),
+                                        you.disp_name(), act_id.obj().verb().translated(), zone->get_name(),
+                                        io::enum_to_string( reason ) );
             } else {
                 add_msg_if_player_sees( you, m_info,
-                                        _( "%s is trying to find necessary items to do the %s job, reason %s" ),
-                                        you.disp_name(), act_id.c_str(), do_activity_reason_string[int( reason )] );
+                                        _( "%1$s is trying to find necessary items for \"%2$s\". %3$s" ),
+                                        you.disp_name(), act_id.obj().verb().translated(),
+                                        io::enum_to_string( reason ) );
             }
         }
 
@@ -5575,15 +5728,16 @@ requirement_check_result multi_zone_activity_actor::check_requirements( Characte
         if( !multi_activity_actor::are_requirements_nearby( tool_pickup ? loot_zone_spots : combined_spots,
                 what_we_need, you, act_id, tool_pickup, src_loc ) ) {
             const tripoint_bub_ms you_pos_bub = you.pos_bub();
-            if( zone ) {
+            if( !missing_items_reported && zone ) {
                 add_msg_if_player_sees( you_pos_bub, m_info, string_format(
-                                            _( "The required items are not available to complete the %s task at zone %s." ),
-                                            act_id.c_str(), zone->get_name() ) );
-            } else {
+                                            _( "The required items are not available to complete the \"%1$s\" task at zone %2$s." ),
+                                            act_id.obj().verb().translated(), zone->get_name() ) );
+            } else if( !missing_items_reported ) {
                 add_msg_if_player_sees( you_pos_bub, m_info, string_format(
-                                            _( "The required items are not available to complete the %s task." ),
-                                            act_id.c_str() ) );
+                                            _( "The required items are not available to complete the \"%s\" task." ),
+                                            act_id.obj().verb().translated() ) );
             }
+            missing_items_reported = true;
             //TODO: this is hacky, move it
             if( reason == do_activity_reason::NEEDS_VEH_DECONST ||
                 reason == do_activity_reason::NEEDS_VEH_REPAIR ) {
@@ -6044,9 +6198,19 @@ void close_tile_activity_actor::finish( player_activity &act, Character &who )
     }
 
     if( close_success == close_tile_result::CLOSE_VEHICLE ) {
-        optional_vpart_position vp = here.veh_at( closep );
-        // There is a vehicle part here; see if it has anything that can be closed
+        // vehicle might have moved since start(): close what's on the tile now, if anything
+        const optional_vpart_position vp = here.veh_at( closep );
+        if( !vp ) {
+            act.set_to_null();
+            return;
+        }
         vehicle *const veh = &vp->vehicle();
+        closed_vehicle_part = veh->next_part_to_close( vp->part_index(),
+                              veh_pointer_or_null( here.veh_at( who.pos_bub() ) ) != veh );
+        if( closed_vehicle_part < 0 ) {
+            act.set_to_null();
+            return;
+        }
         who.add_msg_if_player( _( "You close the %1$s's %2$s." ), veh->name,
                                veh->part( closed_vehicle_part ).name() );
         // close vehicle part
@@ -6101,24 +6265,21 @@ std::unique_ptr<activity_actor> close_tile_activity_actor::deserialize( JsonValu
 void consume_activity_actor::start( player_activity &act, Character &guy )
 {
     int moves = 0;
-    Character &player_character = get_player_character();
-    //TODO: why use both `player_character` and `guy`?
-    auto player_will_eat = [this, &moves, &player_character, &guy]( const item & it ) {
-        ret_val<edible_rating> ret = player_character.will_eat( it, true );
+    auto will_eat = [this, &moves, &guy]( const item & it ) {
+        ret_val<edible_rating> ret = guy.will_eat( it, guy.is_avatar() );
         if( !ret.success() ) {
             was_canceled = true;
-            uistate.consume_uistate.clear();
+            if( guy.is_avatar() ) {
+                uistate.consume_uistate.clear();
+            }
         } else {
             moves = to_moves<int>( guy.get_consume_time( it ) );
         }
     };
 
-    if( consume_location ) {
-        player_will_eat( *consume_location );
-    } else if( !consume_item.is_null() ) {
-        player_will_eat( consume_item );
+    if( !consume_location.is_null() ) {
+        will_eat( *consume_location.get_item() );
     } else {
-        debugmsg( "Item/location to be consumed should not be null." );
         was_canceled = true;
     }
 
@@ -6126,26 +6287,35 @@ void consume_activity_actor::start( player_activity &act, Character &guy )
     act.moves_left = moves;
 }
 
-void consume_activity_actor::finish( player_activity &act, Character & )
+void consume_activity_actor::finish( player_activity &act, Character &who )
 {
     // Prevent interruptions from this point onwards, so that e.g. pain from
     // injecting serum doesn't pop up messages about cancelling consuming (it's
     // too late; we've already consumed).
     act.interruptable = false;
 
-    item_location consume_loc = consume_location;
+    bool liquid_source_valid = !!consume_location;
 
-    avatar &player_character = get_avatar();
     if( !was_canceled ) {
-        if( consume_loc ) {
-            player_character.consume( consume_loc, /*force=*/true );
-        } else if( !consume_item.is_null() ) {
-            player_character.consume( consume_item, /*force=*/true );
+        if( liquid_source_valid ) {
+            if( !consume_location.standard_item ) {
+                who.consume( consume_location.standard_item, true );
+            } else {
+                // food that changed hands, was claimed or serves no need is left uneaten
+                // only applicable for item_location
+                item_location consume_loc = consume_location.standard_item;
+                if( !was_canceled && consume_loc && who.is_npc() &&
+                    !who.as_npc()->may_eat_from( consume_loc ) ) {
+                    was_canceled = true;
+                }
+                if( !was_canceled ) {
+                    who.consume( consume_loc, true );
+                }
+            }
         } else {
             debugmsg( "Item location/name to be consumed should not be null." );
         }
     }
-
     /*
     At this point, this consume_activity_actor may have been cancelled
     and a new activity (e.g. firstaid_activity_actor) assigned.
@@ -6155,10 +6325,15 @@ void consume_activity_actor::finish( player_activity &act, Character & )
         act.set_to_null();
     }
 
-    if( act.id() == ACT_FIRSTAID && consume_loc ) {
-        uistate.consume_uistate.consume_menu_selected_items = { consume_loc };
+    if( !who.is_avatar() ) {
+        return;
+    }
+    if( act.id() == ACT_FIRSTAID && liquid_source_valid &&
+        consume_location.type != liquid_source_type::NEW_ITEM ) {
+        uistate.consume_uistate.consume_menu_selected_items = { consume_location.standard_item };
     }
 
+    avatar &player_character = *who.as_avatar();
     if( !avatar_action::eat_here( player_character ) && reprompt_consume_menu ) {
         uistate.open_menu = []() {
             avatar_action::eat_or_use( get_avatar(),
@@ -6178,8 +6353,7 @@ void consume_activity_actor::serialize( JsonOut &jsout ) const
 {
     jsout.start_object();
 
-    jsout.member( "consume_location", consume_location );
-    jsout.member( "consume_item", consume_item );
+    jsout.member( "consume_liquid_wrapper", consume_location );
     jsout.member( "canceled", was_canceled );
     jsout.member( "reprompt_consume_menu", reprompt_consume_menu );
 
@@ -6188,13 +6362,19 @@ void consume_activity_actor::serialize( JsonOut &jsout ) const
 
 std::unique_ptr<activity_actor> consume_activity_actor::deserialize( JsonValue &jsin )
 {
-    item_location null;
-    consume_activity_actor actor( null );
-
+    liquid_wrapper consume_wrapper;
     JsonObject data = jsin.get_object();
 
-    data.read( "consume_location", actor.consume_location );
-    data.read( "consume_item", actor.consume_item );
+    // Remove item_location read after 0.J
+    if( data.has_member( "consume_location" ) ) {
+        item_location migrated_loc;
+        data.read( "consume_location", migrated_loc );
+        consume_wrapper = liquid_wrapper( migrated_loc );
+    } else {
+        data.read( "consume_liquid_wrapper", consume_wrapper );
+    }
+    consume_activity_actor actor( consume_wrapper );
+
     data.read( "canceled", actor.was_canceled );
     if( data.has_member( "reprompt_consume_menu" ) ) {
         data.read( "reprompt_consume_menu", actor.reprompt_consume_menu );
@@ -6209,6 +6389,59 @@ std::unique_ptr<activity_actor> consume_activity_actor::deserialize( JsonValue &
     data.read( "consume_menu_filter", obsolete_cconsume_menu_filter );
     data.read( "type", obsolete_type );
 
+    return actor.clone();
+}
+
+static item camp_meal_of( const basecamp &camp, const int kcal )
+{
+    nutrients portion;
+    portion.calories = static_cast<int64_t>( kcal ) * 1000;
+    return camp.make_fake_food( portion );
+}
+
+void camp_meal_activity_actor::start( player_activity &act, Character &who )
+{
+    const basecamp *bcp = overmap_buffer.find_camp( camp.xy() ).value_or( nullptr );
+    if( bcp == nullptr || kcal <= 0 ) {
+        act.set_to_null();
+        return;
+    }
+    act.moves_total = to_moves<int>( who.get_consume_time( camp_meal_of( *bcp, kcal ) ) );
+    act.moves_left = act.moves_total;
+}
+
+void camp_meal_activity_actor::finish( player_activity &act, Character &who )
+{
+    act.set_to_null();
+    basecamp *bcp = overmap_buffer.find_camp( camp.xy() ).value_or( nullptr );
+    if( bcp == nullptr || !bcp->allowed_access_by( who ) ) {
+        return;
+    }
+    // whether more food fits is asked again at the end, as for any meal
+    if( who.is_npc() && !who.as_npc()->intake_fits( npc::need_goal_id::eat_food ) ) {
+        return;
+    }
+    // refused meal satisfies nothing; NPC turns to its own food
+    if( bcp->feed_workers( who, bcp->camp_food_supply( -kcal ), camp_meal::personal ) <= 0 &&
+        who.is_npc() ) {
+        who.as_npc()->refuse_camp_meal();
+    }
+}
+
+void camp_meal_activity_actor::serialize( JsonOut &jsout ) const
+{
+    jsout.start_object();
+    jsout.member( "camp", camp );
+    jsout.member( "kcal", kcal );
+    jsout.end_object();
+}
+
+std::unique_ptr<activity_actor> camp_meal_activity_actor::deserialize( JsonValue &jsin )
+{
+    camp_meal_activity_actor actor( tripoint_abs_omt(), 0 );
+    JsonObject data = jsin.get_object();
+    data.read( "camp", actor.camp );
+    data.read( "kcal", actor.kcal );
     return actor.clone();
 }
 
@@ -6444,12 +6677,14 @@ void unload_activity_actor::unload( Character &who, item_location &target )
 
             for( item *contained : it.all_items_top( ptype, true ) ) {
                 int old_charges = contained->charges;
-                const bool consumed = who.add_or_drop_with_msg( *contained, true, &it, contained );
+                item_location contained_loc( target, contained );
+                const bool consumed = who.add_or_drop_with_msg( contained_loc, true, &it, contained );
                 if( consumed || contained->charges != old_charges ) {
                     changed = true;
                     handler.unseal_pocket_containing( item_location( target, contained ) );
                 }
-                if( consumed ) {
+                // handle_liquid handles removal
+                if( consumed && !contained->made_of( phase_id::LIQUID ) ) {
                     target.remove_item( *contained );
                 }
             }
@@ -6476,10 +6711,14 @@ void unload_activity_actor::unload( Character &who, item_location &target )
         if( contained->ammo_type() == ammo_plutonium ) {
             contained->charges /= PLUTONIUM_CHARGES;
         }
-        if( who.add_or_drop_with_msg( *contained, true, &it, contained.get_item() ) ) {
-            qty += contained->charges;
-            remove_contained.push_back( contained );
-            actually_unloaded = true;
+        if( who.add_or_drop_with_msg( contained, true, &it, contained.get_item() ) ) {
+            if( !contained->made_of_from_type( phase_id::LIQUID ) ) {
+                qty += contained->charges;
+                remove_contained.push_back( contained );
+                actually_unloaded = true;
+            } else {
+                return VisitResponse::ABORT;
+            }
         }
 
         return VisitResponse::SKIP;
@@ -6532,6 +6771,227 @@ std::unique_ptr<activity_actor> unload_activity_actor::deserialize( JsonValue &j
 
     data.read( "moves_total", actor.moves_total );
     data.read( "target", actor.target );
+
+    return actor.clone();
+}
+
+void fill_liquid_activity_actor::reprompt()
+{
+    //act.set_to_null();
+    if( source.source_item_was_new() ) {
+        liquid_handler::handle_liquid( source, std::nullopt, dest_container_search_radius );
+    }
+}
+
+void fill_liquid_activity_actor::do_turn( player_activity &, Character &who )
+{
+    handle_liquid( who );
+}
+
+void fill_liquid_activity_actor::handle_liquid( Character &who )
+{
+    try {
+        // 1. Gather the source item.
+        if( source.is_null( true ) ) {
+            return;
+        }
+
+        item &liquid = *source.get_item();
+        map &here = get_map();
+        const tripoint_bub_ms source_pos = source.get_item_pos_bub(
+                                               here );
+        const liquid_source_type source_type = source.type;
+
+        // we can't (currently) specify a charge amount for the pour_into functions
+        // so make a copy of the liquid transferred and find how many charges were removed
+        item liquid_copy = liquid;
+        const int original_charges = liquid.charges;
+        if( liquid.has_temperature() && units::to_joule_per_gram( liquid.specific_energy ) < 0 ) {
+            liquid.set_item_temperature( std::max( get_weather().get_temperature( who.pos_bub() ),
+                                                   temperatures::cold ) );
+        }
+
+        // 2. Transfer charges.
+
+        const vehicle *veh = nullptr;
+        size_t part;
+        switch( destination.dest_opt ) {
+            case liquid_dest::LD_VEH: {
+                const optional_vpart_position vp = here.veh_at( destination.pos );
+                if( vp ) {
+                    std::function<bool ( const vehicle_part & )> match_vp = [&veh, &part]( const vehicle_part & pa ) {
+                        return &veh->part( part ) != &pa;
+                    };
+
+                    const vpart_reference vpr( vp->vehicle(), destination.vp_index );
+                    veh = &vp->vehicle();
+                    if( source.type == liquid_source_type::VEHICLE &&
+                        here.veh_at( *source.as_vehicle_part )->vehicle().fuel_left( here, liquid.typeId(),
+                                ( veh ? match_vp : return_true<const vehicle_part &> ) ) <= 0 ) {
+                        // there is no liquid to transfer at source, cancel activity
+                        //act.set_to_null();
+                        return;
+                    }
+                    who.pour_into( vpr, liquid_copy );
+
+                } else {
+                    throw std::runtime_error( "could not find target vehicle for liquid transfer" );
+                }
+                break;
+            }
+            case liquid_dest::LD_ITEM:
+                who.pour_into( destination.item_loc, liquid_copy, true, true );
+                break;
+            case liquid_dest::LD_GROUND:
+            case liquid_dest::LD_KEG:
+                if( iexamine::has_keg( destination.pos ) ) {
+                    iexamine::pour_into_keg( destination.pos, liquid_copy, false );
+                } else {
+                    here.add_item_or_charges( destination.pos, liquid_copy );
+                    who.add_msg_if_player( _( "You pour %1$s onto the ground." ), liquid.tname() );
+                    liquid_copy.charges = 0;
+                }
+                break;
+            default:
+                debugmsg( "invalid liquid destination provided to fill_liquid_activity_actor" );
+                break;
+        }
+
+        const int removed_charges = original_charges - liquid_copy.charges;
+        if( removed_charges == 0 ) {
+            // Nothing has been transferred, target must be full.
+            reprompt();
+            return;
+        }
+
+        // successfully completing a liquid transfer uses all moves
+        who.set_moves( 0 );
+
+        // 3. Remove charges from source.
+
+        switch( source_type ) {
+            case liquid_source_type::VEHICLE: {
+                vehicle &source_veh = here.veh_at( source_pos )->vehicle();
+
+                const size_t vp_index = source.vp_index;
+                const vehicle_part &pt = source_veh.part( vp_index );
+                if( pt.is_leaking() && !pt.ammo_remaining() ) {
+                    // leaky tank spilled while we were transferring; source liquid gone
+                    //act.set_to_null();
+                    return;
+                }
+                source_veh.drain( here, vp_index, removed_charges );
+                liquid.charges -= removed_charges;
+                // If there's no liquid left in this tank we're done, otherwise
+                // we need to update our liquid serialization to reflect how
+                // many charges are actually left for the next time we come
+                // around this loop.
+                if( !liquid.charges ) {
+                    //act.set_to_null();
+                }
+
+                break;
+            }
+            case liquid_source_type::MAP_ITEM: {
+                liquid.charges -= removed_charges;
+                if( liquid.charges <= 0 ) {
+                    if( here.ter( source_pos )->has_examine( iexamine::gaspump ) ) {
+                        add_msg( _( "With a clang and a shudder, the %s pump goes silent." ),
+                                 liquid.type_name( 1 ) );
+                    } else if( const furn_id &f = here.furn( source_pos ); f->has_examine( iexamine::fvat_full ) ) {
+                        add_msg( _( "You squeeze the last drops of %s from the vat." ),
+                                 liquid.type_name( 1 ) );
+                        map_stack items_here = here.i_at( source_pos );
+                        if( items_here.empty() ) {
+                            if( f == furn_f_fvat_wood_full ) {
+                                here.furn_set( source_pos, furn_f_fvat_wood_empty );
+                            } else {
+                                here.furn_set( source_pos, furn_f_fvat_empty );
+                            }
+                        }
+                    } else if( f->has_examine( iexamine::compost_full ) ) {
+                        add_msg( _( "You squeeze the last drops of %s from the tank." ),
+                                 liquid.type_name( 1 ) );
+                        map_stack items_here = here.i_at( source_pos );
+                        if( items_here.empty() ) {
+                            if( f == furn_f_compost_full ) {
+                                here.furn_set( source_pos, furn_f_compost_empty );
+                            }
+                        }
+                    }
+                    //act.set_to_null();
+                    source.standard_item.remove_item();
+                }
+                break;
+            }
+            case liquid_source_type::INFINITE_MAP:
+                // nothing, the liquid source is infinite
+                break;
+            case liquid_source_type::MONSTER:
+            case liquid_source_type::NEW_ITEM:
+                // liquid source charges handled in monexamine::milk_source
+                liquid.charges -= removed_charges;
+                if( liquid.charges == 0 ) {
+                    //act.set_to_null();
+                }
+                break;
+            default:
+                debugmsg( "invalid liquid wrapper provided to fill_liquid_activity_actor" );
+                break;
+        }
+
+        if( removed_charges < original_charges ) {
+            // Transferred less than the available charges -> target must be full
+            reprompt();
+        }
+
+    } catch( const std::runtime_error &err ) {
+        debugmsg( "error in activity data: \"%s\"", err.what() );
+        //act.set_to_null();
+        return;
+    }
+    finish();
+}
+
+void fill_liquid_activity_actor::finish()
+{
+    /*
+        item_location &dest_loc = destination.item_loc;
+        if( dest_loc != item_location::nowhere ) {
+            if( ( destination.dest_opt == LD_ITEM &&
+                  dest_loc->is_watertight_container() ) || destination.dest_opt == LD_KEG ) {
+                //dest_loc->unset_flag(flag_id(json_flag_FROM_FROZEN_LIQUID));
+                if( dest_loc.where() == item_location::type::container ) {
+                    dest_loc.parent_item().on_contents_changed();
+                }
+                if( dest_loc->charges == 0 ) {
+                    dest_loc.remove_item();
+                }
+            }
+        }*/
+
+}
+
+void fill_liquid_activity_actor::serialize( JsonOut &jsout ) const
+{
+    jsout.start_object();
+
+    jsout.member( "source", source );
+    jsout.member( "destination", destination );
+    jsout.member( "dest_container_search_radius", dest_container_search_radius );
+
+    jsout.end_object();
+}
+
+std::unique_ptr<activity_actor> fill_liquid_activity_actor::deserialize( JsonValue &jsin )
+{
+    fill_liquid_activity_actor actor;
+
+    JsonObject data = jsin.get_object();
+
+    data.read( "source", actor.source );
+    data.read( "destination", actor.destination );
+    data.read( "dest_container_search_radius", actor.dest_container_search_radius );
 
     return actor.clone();
 }
@@ -6602,121 +7062,12 @@ void craft_activity_actor::do_turn( player_activity &act, Character &crafter )
             ? std::optional<tripoint_bub_ms>() : std::optional<tripoint_bub_ms>( craft_item.pos_bub( here ) );
     const recipe &rec = craft.get_making();
 
-    // Legacy migration: older saves have step recipes with item_counter but no
-    // current_step/step_progress. Derive step state once, before any work or
-    // exertion computation. Guard ensures this runs at most once.
-    if( rec.has_steps() && craft.get_current_step() == 0 &&
-        craft.get_step_progress() == 0.0 && craft.item_counter > 0 ) {
-        // Need base_total_moves for conversion; compute it fresh here.
-        const crafting_cost_context migration_ctx{ crafter.book_bonuses_nearby(),
-                compute_tool_speeds( rec, crafter ) };
-        const double migration_base = std::max( 1.0,
-                                                static_cast<double>( rec.batch_time( crafter, craft.get_making_batch_size(), 1.0f, 0,
-                                                        migration_ctx ) ) );
-        double accumulated = craft.item_counter * migration_base / 10000000.0;
-        for( size_t i = 0; i < rec.steps().size(); ++i ) {
-            double budget = rec.step_budget_moves( crafter, i,
-                                                   craft.get_making_batch_size(), migration_ctx );
-            if( accumulated < budget || i == rec.steps().size() - 1 ) {
-                craft.set_current_step( static_cast<int>( i ) );
-                craft.set_step_progress( accumulated );
-                break;
-            }
-            accumulated -= budget;
-        }
-    }
+    migrate_craft_step( crafter );
 
-    // Mode is derived from craft state every turn so wakeup handlers that
-    // advance current_step do not need to reach into the live actor.
-    auto derive_mode = [&]() -> mode {
-        if( !rec.has_steps() )
-        {
-            return mode::active;
-        }
-        const recipe_step &s = rec.steps()[craft.get_current_step()];
-        if( s.attention != step_attention::unattended )
-        {
-            return mode::active;
-        }
-        if( craft.get_passive_started_at() == calendar::before_time_starts )
-        {
-            return mode::active;
-        }
-        const std::vector<attention_plan> &plans = craft.get_step_plans();
-        const int idx = craft.get_current_step();
-        if( idx >= static_cast<int>( plans.size() ) )
-        {
-            return mode::waiting;
-        }
-        return plans[idx].choice == step_choice::do_wait ? mode::waiting : mode::active;
-    };
     mode_ = derive_mode();
 
-    if( rec.has_steps() ) {
-        const recipe_step &cur_step = rec.steps()[craft.get_current_step()];
-        if( cur_step.attention == step_attention::unattended ) {
-            // Parked awaiting collection: stop the actor instead of re-stamping a
-            // fresh passive entry.  The player collects via an explicit activate.
-            if( craft.is_awaiting_collection() ) {
-                act.set_to_null();
-                crafter.set_moves( 0 );
-                return;
-            }
-            const std::vector<attention_plan> &plans = craft.get_step_plans();
-            const int idx = craft.get_current_step();
-            const attention_plan plan = idx < static_cast<int>( plans.size() ) ? plans[idx] :
-                                        attention_plan{};
-
-            // Past-due wakeup (off-bubble drop or same-turn race): advance inline.
-            if( craft.get_passive_started_at() != calendar::before_time_starts &&
-                craft.get_ready_at() != calendar::before_time_starts &&
-                calendar::turn >= craft.get_ready_at() ) {
-                craft_actualize_scheduled( craft, item_wakeup_kind::ready_check,
-                                           calendar::turn, craft_item );
-                return;
-            }
-
-            if( craft.get_passive_started_at() == calendar::before_time_starts ) {
-                // Unattended steps cannot draw resources from the crafter over time, so consume
-                // the remaining character resource cost before the passive work begins.
-                if( !crafter.craft_consume_character_resources( craft, 10000000 ) ) {
-                    craft.erase_var( "crafter" );
-                    crafter.cancel_activity();
-                    return;
-                }
-
-                craft_stamp_passive_entry( craft, crafter, calendar::turn, craft_item );
-                mode_ = derive_mode();
-                // Back-dated entry can leave alarm and/or ready already due.
-                // Alarm runs first; the alarm handler elides itself if ready
-                // also fires same turn.
-                if( craft.get_alarm_at() != calendar::before_time_starts &&
-                    calendar::turn >= craft.get_alarm_at() ) {
-                    craft_actualize_scheduled( craft, item_wakeup_kind::alarm,
-                                               calendar::turn, craft_item );
-                }
-                if( craft.get_ready_at() != calendar::before_time_starts &&
-                    calendar::turn >= craft.get_ready_at() ) {
-                    craft_actualize_scheduled( craft, item_wakeup_kind::ready_check,
-                                               calendar::turn, craft_item );
-                    return;
-                }
-            }
-
-            if( plan.choice == step_choice::do_wait ) {
-                // Per-turn env check fast-path.  do_something / set_timer
-                // rely on the periodic env_check wakeup at 1-minute cadence
-                // since no actor runs for those modes.
-                craft_actualize_scheduled( craft, item_wakeup_kind::env_check,
-                                           calendar::turn, craft_item );
-                crafter.set_moves( 0 );
-                return;
-            }
-            // do_something / set_timer: end activity without backlog.
-            act.set_to_null();
-            crafter.set_moves( 0 );
-            return;
-        }
+    if( unattended_craft_step( act, crafter ) ) {
+        return;
     }
 
     if( !use_cached_workbench_multiplier ) {
@@ -6895,6 +7246,8 @@ void craft_activity_actor::do_turn( player_activity &act, Character &crafter )
                     return;
                 }
             } else if( crafter.is_npc() ) {
+                add_msg_if_player_sees( crafter, _( "%s stops practicing." ),
+                                        crafter.disp_name( true ) );
                 crafter.cancel_activity();
                 return;
             }
@@ -6911,6 +7264,125 @@ void craft_activity_actor::do_turn( player_activity &act, Character &crafter )
             }
         }
     }
+}
+
+void craft_activity_actor::migrate_craft_step( Character &crafter )
+{
+    const recipe &rec = craft_item->get_making();
+    if( rec.has_steps() && craft_item->get_current_step() == 0 &&
+        craft_item->get_step_progress() == 0.0 && craft_item->item_counter > 0 ) {
+        // Need base_total_moves for conversion; compute it fresh here.
+        const crafting_cost_context migration_ctx{ crafter.book_bonuses_nearby(),
+                compute_tool_speeds( rec, crafter ) };
+        const double migration_base = std::max( 1.0,
+                                                static_cast<double>( rec.batch_time( crafter, craft_item->get_making_batch_size(), 1.0f, 0,
+                                                        migration_ctx ) ) );
+        double accumulated = craft_item->item_counter * migration_base / 10000000.0;
+        for( size_t i = 0; i < rec.steps().size(); ++i ) {
+            double budget = rec.step_budget_moves( crafter, i,
+                                                   craft_item->get_making_batch_size(), migration_ctx );
+            if( accumulated < budget || i == rec.steps().size() - 1 ) {
+                craft_item->set_current_step( static_cast<int>( i ) );
+                craft_item->set_step_progress( accumulated );
+                break;
+            }
+            accumulated -= budget;
+        }
+    }
+}
+
+craft_activity_actor::mode craft_activity_actor::derive_mode() const
+{
+    const recipe &rec = craft_item->get_making();
+    if( !rec.has_steps() ) {
+        return mode::active;
+    }
+    const recipe_step &s = rec.steps()[craft_item->get_current_step()];
+    if( s.attention != step_attention::unattended ) {
+        return mode::active;
+    }
+    if( craft_item->get_passive_started_at() == calendar::before_time_starts ) {
+        return mode::active;
+    }
+    const std::vector<attention_plan> &plans = craft_item->get_step_plans();
+    const int idx = craft_item->get_current_step();
+    if( idx >= static_cast<int>( plans.size() ) ) {
+        return mode::waiting;
+    }
+    return plans[idx].choice == step_choice::do_wait ? mode::waiting : mode::active;
+}
+
+bool craft_activity_actor::unattended_craft_step( player_activity &act, Character &crafter )
+{
+    const recipe &rec = craft_item->get_making();
+    if( !rec.has_steps() ) {
+        return false;
+    }
+    if( rec.steps()[craft_item->get_current_step()].attention != step_attention::unattended ) {
+        return false;
+    }
+
+    // Parked awaiting collection: stop the actor instead of re-stamping a
+    // fresh passive entry.  The player collects via an explicit activate.
+    if( craft_item->is_awaiting_collection() ) {
+        act.set_to_null();
+        crafter.set_moves( 0 );
+        return true;
+    }
+    const std::vector<attention_plan> &plans = craft_item->get_step_plans();
+    const int idx = craft_item->get_current_step();
+    const attention_plan plan = idx < static_cast<int>( plans.size() ) ? plans[idx] :
+                                attention_plan{};
+
+    // Past-due wakeup (off-bubble drop or same-turn race): advance inline.
+    if( craft_item->get_passive_started_at() != calendar::before_time_starts &&
+        craft_item->get_ready_at() != calendar::before_time_starts &&
+        calendar::turn >= craft_item->get_ready_at() ) {
+        craft_actualize_scheduled( *craft_item, item_wakeup_kind::ready_check,
+                                   calendar::turn, craft_item );
+        return true;
+    }
+
+    if( craft_item->get_passive_started_at() == calendar::before_time_starts ) {
+        // Unattended steps cannot draw resources from the crafter over time, so consume
+        // the remaining character resource cost before the passive work begins.
+        if( !crafter.craft_consume_character_resources( *craft_item, 10000000 ) ) {
+            craft_item->erase_var( "crafter" );
+            crafter.cancel_activity();
+            return true;
+        }
+
+        craft_stamp_passive_entry( *craft_item, crafter, calendar::turn, craft_item );
+        mode_ = derive_mode();
+        // Back-dated entry can leave alarm and/or ready already due.
+        // Alarm runs first; the alarm handler elides itself if ready
+        // also fires same turn.
+        if( craft_item->get_alarm_at() != calendar::before_time_starts &&
+            calendar::turn >= craft_item->get_alarm_at() ) {
+            craft_actualize_scheduled( *craft_item, item_wakeup_kind::alarm,
+                                       calendar::turn, craft_item );
+        }
+        if( craft_item->get_ready_at() != calendar::before_time_starts &&
+            calendar::turn >= craft_item->get_ready_at() ) {
+            craft_actualize_scheduled( *craft_item, item_wakeup_kind::ready_check,
+                                       calendar::turn, craft_item );
+            return true;
+        }
+    }
+
+    if( plan.choice == step_choice::do_wait ) {
+        // Per-turn env check fast-path.  do_something / set_timer
+        // rely on the periodic env_check wakeup at 1-minute cadence
+        // since no actor runs for those modes.
+        craft_actualize_scheduled( *craft_item, item_wakeup_kind::env_check,
+                                   calendar::turn, craft_item );
+        crafter.set_moves( 0 );
+        return true;
+    }
+    // do_something / set_timer: end activity without backlog.
+    act.set_to_null();
+    crafter.set_moves( 0 );
+    return true;
 }
 
 void craft_activity_actor::finish( player_activity &act, Character & )
@@ -7404,9 +7876,10 @@ std::unique_ptr<activity_actor> drop_activity_actor::deserialize( JsonValue &jsi
 void harvest_activity_actor::start( player_activity &act, Character &who )
 {
     map &here = get_map();
+    const tripoint_bub_ms pos = here.get_bub( target );
 
-    if( here.has_furn( target ) ) {
-        const furn_id &furn = here.furn( target );
+    if( here.has_furn( pos ) ) {
+        const furn_id &furn = here.furn( pos );
 
         if( furn->has_examine( iexamine::harvest_furn ) ) {
             // TODO: Should be generified as a harvest field
@@ -7425,7 +7898,7 @@ void harvest_activity_actor::start( player_activity &act, Character &who )
         }
     }
 
-    const harvest_id harvest = here.get_harvest( target );
+    const harvest_id harvest = here.get_harvest( pos );
     if( harvest.is_null() || harvest->empty() ) {
         if( !auto_forage ) {
             who.add_msg_if_player( m_info,
@@ -7433,7 +7906,7 @@ void harvest_activity_actor::start( player_activity &act, Character &who )
         }
 
         if( who.manual_examine ) {
-            iexamine::none( who, target );
+            iexamine::none( who, pos );
         }
 
         act.set_to_null();
@@ -7451,16 +7924,17 @@ void harvest_activity_actor::finish( player_activity &act, Character &who )
     act.set_to_null();
 
     map &here = get_map();
+    const tripoint_bub_ms pos = here.get_bub( target );
 
     // If nothing can be harvested, neither can nectar
     // Incredibly low priority TODO: Allow separating nectar seasons
-    if( nectar && iexamine_helper::drink_nectar( who ) ) {
+    if( nectar && iexamine_helper::drink_nectar( who, pos ) ) {
         return;
     }
 
     const float survival_skill = who.get_skill_level( skill_survival );
     bool got_anything = false;
-    for( const harvest_entry &entry : here.get_harvest( target ).obj() ) {
+    for( const harvest_entry &entry : here.get_harvest( pos ).obj() ) {
         const float min_num = entry.scale_num.first * survival_skill + entry.base_num.first;
         const float max_num = entry.scale_num.second * survival_skill + entry.base_num.second;
         const int roll = std::min<int>( entry.max, std::round( rng_float( min_num, max_num ) ) );
@@ -7476,9 +7950,9 @@ void harvest_activity_actor::finish( player_activity &act, Character &who )
     }
 
     if( exam_furn ) {
-        here.furn_set( target, furn_str_id::NULL_ID() );
+        here.furn_set( pos, furn_str_id::NULL_ID() );
     } else {
-        here.ter_set( target, here.get_ter_transforms_into( target ) );
+        here.ter_set( pos, here.get_ter_transforms_into( pos ) );
     }
 
     iexamine::practice_survival_while_foraging( who );
@@ -7487,7 +7961,7 @@ void harvest_activity_actor::finish( player_activity &act, Character &who )
 void harvest_activity_actor::serialize( JsonOut &jsout ) const
 {
     jsout.start_object();
-    jsout.member( "target", target );
+    jsout.member( "target_abs", target );
     jsout.member( "exam_furn", exam_furn );
     jsout.member( "nectar", nectar );
     jsout.member( "auto_forage", auto_forage );
@@ -7496,10 +7970,18 @@ void harvest_activity_actor::serialize( JsonOut &jsout ) const
 
 std::unique_ptr<activity_actor> harvest_activity_actor::deserialize( JsonValue &jsin )
 {
-    harvest_activity_actor actor{ tripoint_bub_ms::invalid };
+    harvest_activity_actor actor{ tripoint_abs_ms::invalid };
 
     JsonObject jsobj = jsin.get_object();
-    jsobj.read( "target", actor.target );
+    if( jsobj.has_member( "target_abs" ) ) {
+        jsobj.read( "target_abs", actor.target );
+    } else {
+        // save without target_abs holds a bubble position, read on the map loaded at its origin
+        tripoint_bub_ms legacy_target = tripoint_bub_ms::invalid;
+        if( jsobj.read( "target", legacy_target ) ) {
+            actor.target = get_map().get_abs( legacy_target );
+        }
+    }
     jsobj.read( "exam_furn", actor.exam_furn );
     jsobj.read( "nectar", actor.nectar );
     jsobj.read( "auto_forage", actor.auto_forage );
@@ -7813,7 +8295,7 @@ void robot_control_activity_actor::finish( player_activity &act, Character &who 
         //A near success
         who.add_msg_if_player( _( "The %s short circuits as you attempt to reprogram it!" ), z->name() );
         //damage it a little
-        z->apply_damage( &who, bodypart_id( "torso" ), rng( 1, 10 ) );
+        z->apply_damage( &who, body_part_torso, rng( 1, 10 ) );
         if( z->is_dead() ) {
             who.practice( skill_computer, 10 );
             // Do not do the other effects if the robot died
@@ -8555,15 +9037,17 @@ std::unique_ptr<activity_actor> reload_activity_actor::deserialize( JsonValue &j
     return actor.clone();
 }
 
-void milk_activity_actor::start( player_activity &act, Character &/*who*/ )
+void milk_activity_actor::start( player_activity &, Character & )
 {
-    act.moves_total = total_moves;
-    act.moves_left = total_moves;
-    next_unit_move = calendar::turn + time_duration::from_moves( moves_per_unit );
+    turns_until_next_unit = to_turns<int>( time_per_unit );
 }
 
 void milk_activity_actor::do_turn( player_activity &act, Character &who )
 {
+    if( target.dest_opt == LD_NULL ) {
+        act.set_to_null();
+        return;
+    }
     map &here = get_map();
     const tripoint_bub_ms source_pos = here.get_bub( monster_coords );
     monster *source_mon = get_creature_tracker().creature_at<monster>( source_pos );
@@ -8573,30 +9057,35 @@ void milk_activity_actor::do_turn( player_activity &act, Character &who )
         act.set_to_null();
         return;
     }
+    if( target_units == 0 ) {
+        finish( act, who );
+        return;
+    }
 
-    if( target.dest_opt != LD_NULL ) { // Backward compatibility check 2025-04-29.
-        if( calendar::turn >= next_unit_move ) {
-            // Add one since we've included that in next_unit_move.
-            int units = to_moves<int>( calendar::turn - next_unit_move ) / moves_per_unit + 1;
-            next_unit_move += time_duration::from_moves( moves_per_unit );
+    if( turns_until_next_unit == 0 ) {
+        target_units--;
+        turns_until_next_unit = to_turns<int>( time_per_unit );
 
-            auto milked_item = source_mon->ammo.find( source_mon->type->starting_ammo.begin()->first );
-            units = std::min( units, milked_item->second );
-            item milk( milked_item->first, calendar::turn, units );
-            milk.set_item_temperature( units::from_celsius( 38.6 ) );
+        auto milked_item = source_mon->ammo.find( source_mon->type->starting_ammo.begin()->first );
+        item milk( milked_item->first, calendar::turn, 1 );
+        milk.set_item_temperature( units::from_celsius( 38.6 ) );
 
-            if( liquid_handler::handle_liquid( milk, target, nullptr, 1, nullptr, nullptr, -1,
-                                               source_mon, true ) ) {
-                milked_item->second--;
-                if( milked_item->second == 0 ) {
-                    who.add_msg_if_player( _( "The %s's udders run dry." ), source_mon->get_name() );
-                }
+        act.auto_resume = true;
+        if( liquid_handler::handle_liquid( liquid_wrapper( *source_mon, milk ), target, 1 ) ) {
+            // resume milking once done
+            milked_item->second--;
+            if( milked_item->second == 0 ) {
+                // end activity, but not directly -- `act` may no longer be this activity
+                who.add_msg_if_player( _( "The %s's udders run dry." ), source_mon->get_name() );
+                target_units = 0;
             }
         }
+    } else {
+        turns_until_next_unit--;
     }
 }
 
-void milk_activity_actor::finish( player_activity &act, Character &who )
+void milk_activity_actor::finish( player_activity &act, Character & )
 {
     act.set_to_null();
     map &here = get_map();
@@ -8606,59 +9095,18 @@ void milk_activity_actor::finish( player_activity &act, Character &who )
         debugmsg( "could not find source creature for liquid transfer" );
         return;
     }
-    auto milked_item = source_mon->ammo.find( source_mon->type->starting_ammo.begin()->first );
-    if( milked_item == source_mon->ammo.end() ) {
-        debugmsg( "animal has no milkable ammo type" );
-        return;
-    }
-    if( milked_item->second <= 0 ) {
-        debugmsg( "started milking but udders are now empty before milking finishes" );
-        return;
-    }
-    item milk( milked_item->first, calendar::turn, milked_item->second );
-    milk.set_item_temperature( units::from_celsius( 38.6 ) );
-    if( liquid_handler::handle_liquid( milk, target, nullptr, 1, nullptr, nullptr, -1,
-                                       source_mon ) ) {
-        milked_item->second = 0;
-        if( milk.charges > 0 ) {
-            milked_item->second = milk.charges;
-        } else {
-            who.add_msg_if_player( _( "The %s's udders run dry." ), source_mon->get_name() );
-        }
-    }
-    // if the monster was not manually tied up, but needed to be fixed in place temporarily then
-    // remove that now.
-    if( milking_tie ) {
-        source_mon->remove_effect( effect_tied );
-    }
 }
 
 void milk_activity_actor::serialize( JsonOut &jsout ) const
 {
     jsout.start_object();
 
-    jsout.member( "total_moves", total_moves );
     jsout.member( "monster_coords", monster_coords );
     jsout.member( "milking_tie", milking_tie );
-    jsout.member( "targer_dest_opt", static_cast<int>( target.dest_opt ) );
-
-    switch( target.dest_opt ) {
-        case LD_ITEM:
-            jsout.member( "target_item_loc", target.item_loc );
-            break;
-
-        case LD_KEG:
-            jsout.member( "target_pos", target.pos );
-            break;
-
-        case LD_NULL:
-        case LD_CONSUME:
-        case LD_GROUND:
-        case LD_VEH:
-            break;
-    }
-    jsout.member( "moves_per_unit", moves_per_unit );
-    jsout.member( "next_unit_move", next_unit_move );
+    jsout.member( "target", target );
+    jsout.member( "target_units", target_units );
+    jsout.member( "time_per_unit", time_per_unit );
+    jsout.member( "turns_until_next_unit", turns_until_next_unit );
 
     jsout.end_object();
 }
@@ -8668,41 +9116,18 @@ std::unique_ptr<activity_actor> milk_activity_actor::deserialize( JsonValue &jsi
     milk_activity_actor actor;
     JsonObject data = jsin.get_object();
 
-    data.read( "moves_total", actor.total_moves );
     data.read( "monster_coords", actor.monster_coords );
     // Backward compatibility introduced 2025-04-29.
     // When removing it, there's no need for the 'if' check.
-    if( data.read( "milking_tie", actor.milking_tie ) ) {
-        int temp;
-        data.read( "target_dest_opt", temp );
-        actor.target.dest_opt = static_cast<liquid_dest>( temp );
-
-        switch( actor.target.dest_opt ) {
-            case LD_ITEM:
-                data.read( "target_item_loc", actor.target.item_loc );
-                break;
-
-            case LD_KEG:
-                data.read( "target_pos", actor.target.pos );
-                break;
-
-            case LD_NULL:
-            case LD_CONSUME:
-            case LD_GROUND:
-            case LD_VEH:
-                actor.target.dest_opt = LD_NULL;
-                break;
-        }
-
-        data.read( "moves_per_unit", actor.moves_per_unit );
-        data.read( "next_unit_move", actor.next_unit_move );
+    if( !data.read( "milking_tie", actor.milking_tie ) ||
+        !data.read( "time_per_unit", actor.time_per_unit ) ) {
+        actor.target.dest_opt = LD_NULL; // cancel activity
     } else {
-        std::string temp;
-        data.read( "string_values", temp );
-        actor.milking_tie = !temp.empty();
-        actor.target.dest_opt = LD_NULL;
-        actor.moves_per_unit = 3000;
-        actor.next_unit_move = calendar::turn;
+        data.read( "target", actor.target );
+        data.read( "target_units", actor.target_units );
+        data.read( "milking_tie", actor.milking_tie );
+        data.read( "time_per_unit", actor.time_per_unit );
+        data.read( "turns_until_next_unit", actor.turns_until_next_unit );
     }
 
     return actor.clone();
@@ -8717,8 +9142,8 @@ void shearing_activity_actor::start( player_activity &act, Character &who )
         return;
     }
 
-    std::string pet_name_capitalized = mon->unique_name.empty() ? mon->disp_name( false,
-                                       true ) : mon->unique_name;
+    std::string pet_name_capitalized = mon->unique_name.empty() ? mon->disp_name( true ) :
+                                       mon->unique_name;
 
     if( !mon->shearable() ) {
         add_msg( _( "%1$s has nothing %2$s could shear." ), pet_name_capitalized, who.disp_name() );
@@ -8732,7 +9157,7 @@ void shearing_activity_actor::start( player_activity &act, Character &who )
     const int shearing_quality = who.max_quality( qual_SHEAR );
     if( !( shearing_quality > 0 ) ) {
         if( who.is_avatar() ) {
-            add_msg( m_info, _( "%1$s don't have a shearing tool." ), who.disp_name( false, true ) );
+            add_msg( m_info, _( "%1$s don't have a shearing tool." ), who.disp_name( true ) );
         } else { // who.is_npc
             // npcs can't shear monsters yet, this is for when they are able to
             add_msg_if_player_sees( who, _( "%1$s doesn't have a shearing tool." ), who.disp_name(),
@@ -8751,7 +9176,7 @@ void shearing_activity_actor::start( player_activity &act, Character &who )
 
     if( who.is_avatar() ) {
         add_msg( m_info,
-                 _( "%1$s start shearing %2$s." ), who.disp_name( false, true ), mon->disp_name() );
+                 _( "%1$s start shearing %2$s." ), who.disp_name( true ), mon->disp_name() );
     } else { // who.is_npc
         // npcs can't shear monsters yet, this is for when they are able to
         add_msg_if_player_sees( who, _( "%1$s starts shearing %2$s." ), who.disp_name(),
@@ -8769,7 +9194,7 @@ void shearing_activity_actor::do_turn( player_activity &, Character &who )
             add_msg(
                 m_bad,
                 _( "%1$s don't have a shearing tool anymore." ),
-                who.disp_name( false, true ) );
+                who.disp_name( true ) );
         } else {
             add_msg_if_player_sees(
                 who,
@@ -8804,7 +9229,7 @@ void shearing_activity_actor::finish( player_activity &act, Character &who )
     add_msg_if_player_sees( who,
                             string_format(
                                 _( "%1$s finished shearing %2$s and got:" ),
-                                who.disp_name( false, true ),
+                                who.disp_name( true ),
                                 mon->unique_name.empty() ? mon->disp_name() : mon->unique_name ) );
 
     const std::vector<shearing_roll> shear_roll = shear_data.roll_all( *mon );
@@ -9263,11 +9688,39 @@ std::unique_ptr<activity_actor> tent_deconstruct_activity_actor::deserialize( Js
     return actor.clone();
 }
 
+// tile shows what the construction makes, so whoever else worked on it completed it
+static bool construction_done_at( const construction_id &built, const tripoint_bub_ms &p )
+{
+    if( !built.is_valid() || built->post_terrain.empty() ) {
+        return false;
+    }
+    const map &here = get_map();
+    if( built->post_is_furniture ) {
+        return here.furn( p ).id() == furn_str_id( built->post_terrain );
+    }
+    return here.ter( p ).id() == ter_str_id( built->post_terrain );
+}
+
+void build_construction_activity_actor::start( player_activity &act, Character & )
+{
+    // other builders try the tile a builder's activity is placed on last
+    act.placement = construction_location;
+    map &here = get_map();
+    if( const partial_con *pc = here.partial_con_at( here.get_bub( construction_location ) ) ) {
+        building = pc->id;
+    }
+}
+
 void build_construction_activity_actor::do_turn( player_activity &act, Character &you )
 {
     map &here = get_map();
     const tripoint_bub_ms construction_bub = here.get_bub( construction_location );
     partial_con *pc = here.partial_con_at( construction_bub );
+    if( !pc && construction_done_at( building, construction_bub ) ) {
+        // another builder finished it; a multi-activity in the backlog goes on
+        act.set_to_null();
+        return;
+    }
     // Maybe the player and the NPC are working on the same construction at the same time
     if( !pc ) {
         if( you.is_npc() ) {
@@ -9281,6 +9734,7 @@ void build_construction_activity_actor::do_turn( player_activity &act, Character
                  you.disp_name() );
         return;
     }
+    building = pc->id;
     you.set_activity_level( pc->id->activity_level );
     // if you ( or NPC ) are finishing someone else's started construction...
     const construction &built = pc->id.obj();
@@ -9606,7 +10060,7 @@ void play_with_pet_activity_actor::start( player_activity &act, Character & )
 void play_with_pet_activity_actor::finish( player_activity &act, Character &who )
 {
     if( !playstr.empty() ) {
-        who.add_msg_if_player( m_good, playstr, pet_name );
+        who.add_msg_if_player( m_good, _( playstr ), pet_name );
     }
 
     if( !who.has_flag( json_flag_PSYCHOPATH ) && !who.has_flag( json_flag_NUMB ) ) {
@@ -10003,6 +10457,9 @@ std::unique_ptr<activity_actor> haircut_activity_actor::deserialize( JsonValue &
 
 static bool check_stealing( Character &who, item &it )
 {
+    if( !who.is_avatar() ) {
+        return true;
+    }
     if( !it.is_owned_by( who, true ) ) {
         const std::string thief_mode = who.get_value( "THIEF_MODE" ).str();
         if( thief_mode == "THIEF_HONEST" ) {
@@ -10168,11 +10625,11 @@ void invoke_item_activity_actor::do_turn( player_activity &, Character &who )
     std::string _method = method;
     if( method.empty() ) {
         who.cancel_activity();
-        who.invoke_item( _item.get_item() );
+        who.invoke_item( _item );
         return;
     }
     who.cancel_activity();
-    who.invoke_item( _item.get_item(), _method );
+    who.invoke_item( _item, _method );
 }
 
 void invoke_item_activity_actor::serialize( JsonOut &jsout ) const
@@ -11062,6 +11519,69 @@ std::unique_ptr<activity_actor> mend_item_activity_actor::deserialize( JsonValue
     return actor.clone();
 }
 
+item *repair_item_activity_actor::get_repair_tool( player_activity &act )
+{
+    item *main_tool = nullptr;
+
+    if( vp_tool.has_value() ) {
+        main_tool = w_hack.init( vp_tool->first, vp_tool->second ) ?
+                    w_hack.get_item() : tool_to_repair_with.get_item();
+    } else {
+        main_tool = tool_to_repair_with.get_item();
+    }
+
+
+    if( main_tool == nullptr ) {
+        debugmsg( "Invalid tool for repair_item_activity_actor" );
+        act.set_to_null();
+        return nullptr;
+    }
+    item *used_tool = main_tool->get_usable_item( repair_iuse_actor_name );
+    if( used_tool == nullptr ) {
+        debugmsg( "Lost tool used for repair_item_activity_actor" );
+        act.set_to_null();
+        return nullptr;
+    }
+    return used_tool;
+}
+
+void repair_item_activity_actor::start( player_activity &act, Character & )
+{
+    // processing happens in finish()
+    act.moves_total = 0;
+    act.moves_left = act.moves_total;
+}
+
+void repair_item_activity_actor::serialize( JsonOut &jsout ) const
+{
+    jsout.start_object();
+
+    jsout.member( "repaired_item", repaired_item );
+    jsout.member( "stage", stage );
+    jsout.member( "tool_to_repair_with", tool_to_repair_with );
+    jsout.member( "no_menu", no_menu );
+    jsout.member( "repair_iuse_actor_name", repair_iuse_actor_name );
+    jsout.member( "vp_tool", vp_tool );
+
+    jsout.end_object();
+}
+
+std::unique_ptr<activity_actor> repair_item_activity_actor::deserialize( JsonValue &jsin )
+{
+    repair_item_activity_actor actor;
+
+    JsonObject data = jsin.get_object();
+
+    data.read( "repaired_item", actor.repaired_item );
+    data.read( "stage", actor.stage );
+    data.read( "tool_to_repair_with", actor.tool_to_repair_with );
+    data.read( "no_menu", actor.no_menu );
+    data.read( "repair_iuse_actor_name", actor.repair_iuse_actor_name );
+    data.read( "vp_tool", actor.vp_tool );
+
+    return actor.clone();
+}
+
 void fix_wound_activity_actor::start( player_activity &act, Character & )
 {
     act.moves_total = to_moves<int>( initial_moves );
@@ -11094,34 +11614,68 @@ void fix_wound_activity_actor::finish( player_activity &act, Character &who )
         return;
     }
     for( const auto &e : reqs.get_components() ) {
-        who.consume_items( e );
+        who.consume_items( e, amount );
     }
     for( const auto &e : reqs.get_tools() ) {
-        who.consume_tools( e );
+        who.consume_tools( e, amount );
     }
     who.invalidate_crafting_inventory();
 
-    for( const wound_type_id &id : fix.wounds_removed ) {
-        bp->remove_wound( id );
-    }
-
-    for( const wound_type_id &id : fix.wounds_added ) {
-        bp->add_wound( id );
+    for( int i = 0; i < amount; i++ ) {
+        for( const wound_type_id &id : fix.wounds_added ) {
+            const wound *to_be_removed = bp->get_wound( mended_wound );
+            bp->add_wound( id, who, to_be_removed->get_hp_damage() );
+        }
     }
 
     if( fix.mod_hp ) {
-        bp->mod_hp_cur( fix.mod_hp );
+        bp->mod_hp_cur( fix.mod_hp * amount );
     }
 
-    for( const auto& [skill_id, level] : fix.skills ) {
-        who.practice( skill_id, 10, static_cast<int>( level * 1.25 ) );
+    for( const wound_skill &sk : fix.skills ) {
+        who.practice( sk.skill, 10 * amount, static_cast<int>( sk.level * 1.25 ) );
     }
 
     for( const wound_proficiency &wound_prof : fix.proficiencies ) {
         who.practice_proficiency( wound_prof.prof, fix.time );
     }
 
+    for( const wound_type_progress_timer_id &t : fix.timers_added ) {
+        wound *wd_instance = bp->get_wound( mended_wound );
+        if( wd_instance == nullptr ) {
+            continue;
+        }
+
+        wd_instance->add_progress_timer( t );
+    }
+
+    for( int i = 0; i < amount; i++ ) {
+        for( const wound_type_id &id : fix.wounds_removed ) {
+            bp->remove_wound( id );
+        }
+    }
+
     add_msg( m_good, fix.success_msg.translated() );
+
+    const bool has_tourniquet_at_bp = who.has_tourniquet_worn( bp->get_id().id() );
+    const bool has_tourniquet_at_above_bp = who.has_tourniquet_worn( bp->get_id().id()->main_part );
+    const bool bp_stopped_bleeding = !who.has_bleeding_wound( bp->get_id().id() );
+
+    if( ( has_tourniquet_at_bp || has_tourniquet_at_above_bp ) && bp_stopped_bleeding ) {
+
+        add_msg( m_info, _( "Your bleeding at %s is stopped, so you take off your tourniquet." ),
+                 healed_bp->name.translated() );
+        const item_location t_loc = has_tourniquet_at_above_bp ? who.get_tourniquet_at_bp(
+                                        bp->get_id().id()->main_part ) : who.get_tourniquet_at_bp( bp->get_id().id() );
+
+        // i was told that tourniquets are, effectively, a single use tool
+        // maybe delete after using? or equivalent?
+        who.takeoff( t_loc );
+    }
+
+    if( who.has_fixable_wounds( healed_bp.id() ) ) {
+        who.pick_wound_fix( healed_bp );
+    }
 }
 
 void fix_wound_activity_actor::serialize( JsonOut &jsout ) const
@@ -11131,6 +11685,7 @@ void fix_wound_activity_actor::serialize( JsonOut &jsout ) const
     jsout.member( "healed_bp", healed_bp );
     jsout.member( "mended_wound", mended_wound );
     jsout.member( "mending_method", mending_method );
+    jsout.member( "amount", amount );
 
     jsout.end_object();
 }
@@ -11144,6 +11699,7 @@ std::unique_ptr<activity_actor> fix_wound_activity_actor::deserialize( JsonValue
     data.read( "healed_bp", actor.healed_bp );
     data.read( "mended_wound", actor.mended_wound );
     data.read( "mending_method", actor.mending_method );
+    data.read( "amount", actor.amount );
 
     return actor.clone();
 }
@@ -11278,8 +11834,6 @@ std::unique_ptr<activity_actor> toolmod_add_activity_actor::deserialize( JsonVal
 
 void longsalvage_activity_actor::start( player_activity &act, Character & )
 {
-    act.index = index;
-
     //todo: refactor the actor to process items in ::do_turn, then remove setting the moves to 0
     //this currently still can't get interrupted before you get attacked
     act.moves_left = 0;
@@ -11287,12 +11841,16 @@ void longsalvage_activity_actor::start( player_activity &act, Character & )
 
 void longsalvage_activity_actor::finish( player_activity &act, Character &who )
 {
+    if( !salvage_tool.valid() ) {
+        debugmsg( "Lost tool used for long salvage" );
+        act.set_to_null();
+        return;
+    }
     static const std::string salvage_string = "salvage";
-    item &main_tool = who.i_at( act.index );
     map &here = get_map();
     map_stack items = here.i_at( who.pos_bub() );
-    item *salvage_tool = main_tool.get_usable_item( salvage_string );
-    if( salvage_tool == nullptr ) {
+    item *found_usable_item = salvage_tool->get_usable_item( salvage_string );
+    if( found_usable_item == nullptr ) {
         debugmsg( "Lost tool used for long salvage" );
         act.set_to_null();
         return;
@@ -11324,18 +11882,24 @@ void longsalvage_activity_actor::serialize( JsonOut &jsout ) const
 {
     jsout.start_object();
 
-    jsout.member( "index", index );
+    jsout.member( "salvage_tool", salvage_tool );
 
     jsout.end_object();
 }
 
 std::unique_ptr<activity_actor> longsalvage_activity_actor::deserialize( JsonValue &jsin )
 {
-    longsalvage_activity_actor actor( {} );
+    longsalvage_activity_actor actor;
 
     JsonObject data = jsin.get_object();
 
-    data.read( "index", actor.index );
+    // REMOVE "index" AFTER 0.K
+    if( data.has_member( "index" ) ) {
+        int index = 0;
+        // don't attempt to find an item, let activity from legacy save fail safely
+        data.read( "index", index );
+    }
+    data.read( "salvage_tool", actor.salvage_tool );
 
     return actor.clone();
 }
@@ -12552,14 +13116,14 @@ void heat_activity_actor::finish( player_activity &act, Character &p )
                 cold_item.remove_item();
             }
             if( copy.made_of( phase_id::LIQUID ) ) {
-                liquid_handler::handle_all_liquid( copy, PICKUP_RANGE );
+                liquid_handler::handle_liquid( liquid_wrapper( copy ), std::nullopt, PICKUP_RANGE );
             } else {
                 p.i_add_or_drop( copy );
             }
         } else {
             cold_item->heat_up();
             if( cold_item.get_item()->made_of( phase_id::LIQUID ) ) {
-                liquid_handler::handle_all_liquid( *cold_item, PICKUP_RANGE );
+                liquid_handler::handle_liquid( liquid_wrapper( *cold_item ), std::nullopt, PICKUP_RANGE );
             } else {
                 p.i_add_or_drop( *cold_item );
                 cold_item.remove_item();
@@ -12718,6 +13282,15 @@ void fire_start_activity_actor::finish( player_activity &act, Character &who )
                                      ( use_fun->get_actor_ptr() );
     if( actor == nullptr ) {
         debugmsg( "iuse_actor type descriptor and actual type mismatch" );
+        act.set_to_null();
+        return;
+    }
+
+    // hearth may have changed during lighting
+    const npc *guy = who.as_npc();
+    if( guy != nullptr && !guy->check_fire_spot( here.get_bub( fire_placement ) ).usable() ) {
+        //~ %s: NPC name
+        add_msg_if_player_sees( who, m_info, _( "%s can't light a fire there." ), who.get_name() );
         act.set_to_null();
         return;
     }
@@ -13110,7 +13683,7 @@ void vibe_activity_actor::do_turn( player_activity &act, Character &who )
     item &vibrator_item = *vibe_item;
     Character *who_ptr = &who;
 
-    if( who.encumb( bodypart_id( "mouth" ) ) >= 30 ) {
+    if( who.encumb( body_part_mouth ) >= 30 ) {
         act.moves_left = 0;
         add_msg( m_bad, _( "You have trouble breathing, and stop." ) );
     }
@@ -13320,7 +13893,7 @@ bool pulp_activity_actor::can_pulp( item &corpse, Character &you )
 
     const mtype *corpse_mtype = corpse.get_mtype();
     if( corpse_mtype == nullptr ) {
-        debugmsg( string_format( "Tried to pulp not-a-corpse (id %s)", corpse.typeId().c_str() ) );
+        debugmsg( "Tried to pulp not-a-corpse (id %s)", corpse.typeId().c_str() );
         return false;
     }
 
@@ -13718,6 +14291,8 @@ void butchery_activity_actor::do_turn( player_activity &act, Character &you )
         item &corpse_item = *this_bd->corpse;
         corpse_item.set_var( butcher_progress_time_var(),
                              to_turns<double>( calendar::turn - calendar::start_of_cataclysm ) );
+        corpse_item.set_var( butcher_progress_var( this_bd->b_type ),
+                             this_bd->progress / this_bd->time_to_butcher );
     }
 }
 
@@ -13786,6 +14361,12 @@ std::unique_ptr<activity_actor> butchery_activity_actor::deserialize( JsonValue 
 std::unique_ptr<activity_actor> multi_butchery_activity_actor::deserialize( JsonValue & )
 {
     multi_butchery_activity_actor actor;
+    return actor.clone();
+}
+
+std::unique_ptr<activity_actor> multi_dissection_activity_actor::deserialize( JsonValue & )
+{
+    multi_dissection_activity_actor actor;
     return actor.clone();
 }
 
@@ -14025,7 +14606,7 @@ void zone_activity_actor::do_turn( player_activity &act, Character &you )
         return;
     }
     // If we got here without restarting the activity, it means we're done
-    add_msg( m_info, _( "%s sorted out every item possible." ), you.disp_name( false, true ) );
+    add_msg( m_info, _( "%s sorted out every item possible." ), you.disp_name( true ) );
     if( you.is_npc() ) {
         npc *guy = dynamic_cast<npc *>( &you );
         guy->revert_after_activity();
@@ -15349,6 +15930,7 @@ deserialize_functions = {
     { ACT_BUILD, &build_construction_activity_actor::deserialize },
     { ACT_BUTCHER, &butchery_activity_actor::deserialize },
     { ACT_BUTCHER_FULL, &butchery_activity_actor::deserialize },
+    { ACT_CAMP_MEAL, &camp_meal_activity_actor::deserialize },
     { ACT_CHOP_LOGS, &chop_logs_activity_actor::deserialize },
     { ACT_CHOP_PLANKS, &chop_planks_activity_actor::deserialize },
     { ACT_CHOP_TREE, &chop_tree_activity_actor::deserialize },
@@ -15369,6 +15951,7 @@ deserialize_functions = {
     { ACT_FERTILIZE_PLANT, &fertilize_plant_activity_actor::deserialize },
     { ACT_FETCH_REQUIRED, &fetch_required_activity_actor::deserialize },
     { ACT_FIELD_DRESS, &butchery_activity_actor::deserialize },
+    { ACT_FILL_LIQUID, &fill_liquid_activity_actor::deserialize },
     { ACT_FIND_MOUNT, &find_mount_activity_actor::deserialize },
     { ACT_FIRSTAID, &firstaid_activity_actor::deserialize },
     { ACT_FISH, &fish_activity_actor::deserialize },
@@ -15404,6 +15987,7 @@ deserialize_functions = {
     { ACT_MULTIPLE_CONSTRUCTION, &multi_build_construction_activity_actor::deserialize },
     { ACT_MULTIPLE_CRAFT, &multi_craft_activity_actor::deserialize },
     { ACT_MULTIPLE_DIS, &multi_disassemble_activity_actor::deserialize },
+    { ACT_MULTIPLE_DISSECT, &multi_dissection_activity_actor::deserialize },
     { ACT_MULTIPLE_FARM, &multi_farm_activity_actor::deserialize },
     { ACT_MULTIPLE_FISH, &multi_fish_activity_actor::deserialize },
     { ACT_MULTIPLE_MINE, &multi_mine_activity_actor::deserialize },
@@ -15425,6 +16009,7 @@ deserialize_functions = {
     { ACT_READ, &read_activity_actor::deserialize },
     { ACT_REEL_CABLE, &reel_cable_activity_actor::deserialize },
     { ACT_RELOAD, &reload_activity_actor::deserialize },
+    { ACT_REPAIR_ITEM, &repair_item_activity_actor::deserialize },
     { ACT_ROBOT_CONTROL, &robot_control_activity_actor::deserialize },
     { ACT_SHAVE, &shave_activity_actor::deserialize },
     { ACT_SHEARING, &shearing_activity_actor::deserialize },
@@ -15440,6 +16025,7 @@ deserialize_functions = {
     { ACT_TENT_PLACE, &tent_placement_activity_actor::deserialize },
     { ACT_TOOLMOD_ADD, &toolmod_add_activity_actor::deserialize },
     { ACT_TRAIN, &training_activity_actor::deserialize },
+    { ACT_TRAVELLING, &autotravel_activity_actor::deserialize },
     { ACT_TREE_COMMUNION, &tree_communion_activity_actor::deserialize },
     { ACT_TRY_SLEEP, &try_sleep_activity_actor::deserialize },
     { ACT_UNLOAD, &unload_activity_actor::deserialize },

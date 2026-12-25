@@ -27,7 +27,7 @@
     "weather": "reverberation_rainy_weather",
     "npc_spawntime": 0,
     "place_roads": false,
-    "place_specials": false,
+    "place_specials": true,
     "neighbor_connections": false,
     "default_oter": [
       "open_air",
@@ -52,6 +52,7 @@
       "open_air",
       "radiosphere_deletion_plane_north"
     ],
+    "feature_flag_settings": { "blacklist": [  ], "whitelist": [ "RADIOSPHERE" ] },
     "default_groundcover": [ [ "t_region_groundcover", 1 ] ],
     "connections": {
       "intra_city_road_connection": "local_road",

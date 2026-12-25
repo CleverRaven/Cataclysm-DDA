@@ -69,7 +69,7 @@ void fungal_effects::fungalize( const tripoint_bub_ms &p, Creature *origin, doub
         if( !critter.make_fungus() ) {
             // Don't insta-kill non-fungables. Jabberwocks, for example
             critter.add_effect( effect_stunned, rng( 1_turns, 3_turns ) );
-            critter.apply_damage( origin, bodypart_id( "torso" ), rng( 25, 50 ) );
+            critter.apply_damage( origin, body_part_torso, rng( 25, 50 ) );
         }
     } else if( player_character.pos_bub() == p ) {
         // TODO: Make this accept NPCs when they understand fungals
@@ -83,23 +83,23 @@ void fungal_effects::fungalize( const tripoint_bub_ms &p, Creature *origin, doub
         // Spores hit the player--is there any hope?
         bool hit = false;
         hit |= one_in( 4 ) &&
-               player_character.add_env_effect( effect_spores, bodypart_id( "head" ), 3, 9_minutes,
-                                                bodypart_id( "head" ) );
+               player_character.add_env_effect( effect_spores, body_part_head, 3, 9_minutes,
+                                                body_part_head );
         hit |= one_in( 2 ) &&
-               player_character.add_env_effect( effect_spores, bodypart_id( "torso" ), 3, 9_minutes,
-                                                bodypart_id( "torso" ) );
+               player_character.add_env_effect( effect_spores, body_part_torso, 3, 9_minutes,
+                                                body_part_torso );
         hit |= one_in( 4 ) &&
-               player_character.add_env_effect( effect_spores, bodypart_id( "arm_l" ), 3, 9_minutes,
-                                                bodypart_id( "arm_l" ) );
+               player_character.add_env_effect( effect_spores, body_part_arm_l, 3, 9_minutes,
+                                                body_part_arm_l );
         hit |= one_in( 4 ) &&
-               player_character.add_env_effect( effect_spores, bodypart_id( "arm_r" ), 3, 9_minutes,
-                                                bodypart_id( "arm_r" ) );
+               player_character.add_env_effect( effect_spores, body_part_arm_r, 3, 9_minutes,
+                                                body_part_arm_r );
         hit |= one_in( 4 ) &&
-               player_character.add_env_effect( effect_spores, bodypart_id( "leg_l" ), 3, 9_minutes,
-                                                bodypart_id( "leg_l" ) );
+               player_character.add_env_effect( effect_spores, body_part_leg_l, 3, 9_minutes,
+                                                body_part_leg_l );
         hit |= one_in( 4 ) &&
-               player_character.add_env_effect( effect_spores, bodypart_id( "leg_r" ), 3, 9_minutes,
-                                                bodypart_id( "leg_r" ) );
+               player_character.add_env_effect( effect_spores, body_part_leg_r, 3, 9_minutes,
+                                                body_part_leg_r );
         if( hit ) {
             add_msg( m_warning, _( "You're covered in tiny spores!" ) );
         }

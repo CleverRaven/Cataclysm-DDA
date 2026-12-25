@@ -71,6 +71,7 @@
 static const addiction_id addiction_alcohol( "alcohol" );
 static const addiction_id addiction_nicotine( "nicotine" );
 
+static const bionic_id bio_creeyncaggii( "bio_creeyncaggii" );
 static const bionic_id bio_dis_acid( "bio_dis_acid" );
 static const bionic_id bio_dis_shock( "bio_dis_shock" );
 static const bionic_id bio_geiger( "bio_geiger" );
@@ -337,7 +338,7 @@ void suffer::while_underwater( Character &you )
             you.mod_power_level( -bio_gills->power_trigger );
         } else {
             you.add_msg_if_player( m_bad, _( "You're drowning!" ) );
-            you.apply_damage( nullptr, bodypart_id( "torso" ), rng( 1, 4 ) );
+            you.apply_damage( nullptr, body_part_torso, rng( 1, 4 ) );
         }
     }
     if( you.has_trait( trait_FRESHWATEROSMOSIS ) &&
@@ -726,7 +727,7 @@ void suffer::in_sunlight( Character &you )
         const bool leafier = you.has_trait( trait_LEAVES2 );
         const bool leafiest = you.has_trait( trait_LEAVES3 );
         const double sleeve_factor = you.armwear_factor();
-        const bool has_hat = you.wearing_something_on( bodypart_id( "head" ) );
+        const bool has_hat = you.wearing_something_on( body_part_head );
         const float weather_factor = std::min( incident_sun_irradiance( get_weather().weather_id,
                                                calendar::turn ) / irradiance::moderate, 1.f );
         const int player_local_temp = units::to_fahrenheit( get_weather().get_temperature(
@@ -857,7 +858,7 @@ void suffer::from_sunburn( Character &you, bool severe )
             // Because hands and feet share an HP pool with arms and legs, and the mouth shares
             // an HP pool with the head, those parts take an unfair share of damage in relation
             // to the torso, which only has one part.  Increase torso damage to balance this.
-            if( bp == bodypart_id( "torso" ) ) {
+            if( bp == body_part_torso ) {
                 you.apply_damage( nullptr, bp, 2 );
             } else {
                 you.apply_damage( nullptr, bp, 1 );
@@ -901,7 +902,7 @@ void suffer::from_sunburn( Character &you, bool severe )
             exposure = 1;
         }
 
-        if( bp == bodypart_id( "eyes" ) && !you.has_flag( json_flag_SUNBURN_SUPERNATURAL ) ) {
+        if( bp == body_part_eyes && !you.has_flag( json_flag_SUNBURN_SUPERNATURAL ) ) {
             // Sunglasses can keep the sun off the eyes. SUNBURN_SUPERNATURAL ignores clothing
             if( you.has_flag( json_flag_GLARE_RESIST )
                 || you.worn_with_flag( flag_SUN_GLASSES )
@@ -912,13 +913,13 @@ void suffer::from_sunburn( Character &you, bool severe )
             exposure = 1.0;
         } else if( !you.has_flag( json_flag_SUNBURN_SUPERNATURAL ) && ( ( you.get_wielded_item() &&
                    you.get_wielded_item()->has_flag( flag_RAIN_PROTECT ) )
-                   || ( ( bp == body_part_hand_l || bp == body_part_hand_r )
+                   || ( bp->has_type( bp_type::hand )
                         && you.worn_with_flag( flag_POCKETS )
                         && you.can_use_pockets() )
-                   || ( bp == body_part_head
+                   || ( bp->has_type( bp_type::head )
                         && you.worn_with_flag( flag_HOOD )
                         && you.can_use_hood() )
-                   || ( bp == body_part_mouth
+                   || ( bp ->has_type( bp_type::mouth )
                         && you.worn_with_flag( flag_COLLAR )
                         && you.can_use_collar() ) ) ) {
             // Eyes suffer even in the presence of the checks in this branch!
@@ -980,7 +981,7 @@ void suffer::from_sunburn( Character &you, bool severe )
         // If same, it's a central body part with no opposite, like head or torso.
         // Used to generate a simpler message when both arms or both legs are affected.
         int count_limbs = 1;
-        if( bp == bodypart_id( "eyes" ) ) {
+        if( bp == body_part_eyes ) {
             contains_eyes = true;
         }
         if( bp != opposite_bp ) {
@@ -1083,7 +1084,7 @@ void suffer::from_other_mutations( Character &you )
 
     if( you.has_trait( trait_SORES ) ) {
         for( const bodypart_id &bp : you.get_all_body_parts() ) {
-            if( bp == bodypart_id( "head" ) ) {
+            if( bp == body_part_head ) {
                 continue;
             }
             int sores_pain = 5 + 0.4 * std::abs( you.encumb( bp ) );
@@ -1277,6 +1278,16 @@ void suffer::from_bad_bionics( Character &you )
         } else {
             you.mod_stamina( -2000 );
             you.add_msg_if_player( m_bad, _( "Emergency!  User's lungs are not powered!" ) );
+        }
+    }
+    if( you.has_bionic( bio_creeyncaggii ) && !you.has_active_bionic( bio_creeyncaggii ) &&
+        !you.has_effect( effect_narcosis ) ) {
+        if( you.get_power_level() >= bio_creeyncaggii->power_trigger ) {
+            std::optional<bionic *> bio_opt = you.find_bionic_by_type( bio_creeyncaggii );
+            you.activate_bionic( **bio_opt );
+        } else {
+            you.mod_stamina( -2000 );
+            you.add_msg_if_player( m_bad, _( "Your bionic heart beats slowly and loudly, without power!" ) );
         }
     }
     if( you.has_bionic( bio_dis_shock ) && you.get_power_level() > bio_dis_shock->power_trigger &&
@@ -1570,14 +1581,20 @@ void suffer::without_sleep( Character &you, const int sleep_deprivation )
 
 void suffer::from_tourniquet( Character &you )
 {
+    if( !one_turn_in( 30_seconds ) ) {
+        return;
+    }
+
     // shortcut for the most common scenario.
     if( !you.worn_with_flag( flag_TOURNIQUET ) ) {
         return;
     }
+
     for( const bodypart_id &bp : you.get_all_body_parts( get_body_part_flags::only_main ) ) {
-        if( you.worn_with_flag( flag_TOURNIQUET, bp ) && one_turn_in( 30_seconds ) ) {
-            you.mod_pain( 1 );
-            you.apply_damage( nullptr, bp, 1, true );
+
+        if( you.has_tourniquet_worn( bp.id() ) ) {
+            you.mod_pain( 1, bp );
+            // todo: reduce limb score of bodypart over time
             you.add_msg_player_or_npc( m_bad, _( "Your tourniquet hurts you." ),
                                        _( "<npcname> is hurting from the tourniquet." ) );
         }
@@ -1976,8 +1993,8 @@ void Character::drench( int saturation, const body_part_set &flags, bool ignore_
             set_part_wetness( bp, std::min( wetness_max, curr_wetness + wetness_increment * 100 ) );
         }
     }
-    const int torso_wetness = get_part_wetness( bodypart_id( "torso" ) );
-    if( torso_wetness >= get_part_drench_capacity( bodypart_id( "torso" ) ) / 2.0 &&
+    const int torso_wetness = get_part_wetness( body_part_torso );
+    if( torso_wetness >= get_part_drench_capacity( body_part_torso ) / 2.0 &&
         has_effect( effect_masked_scent ) &&
         !maybe_get_value( "waterproof_scent" ) ) {
         add_msg_if_player( m_info, _( "The water washes away the scent." ) );

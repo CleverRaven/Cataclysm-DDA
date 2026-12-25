@@ -1264,11 +1264,11 @@ size_t item_contents::num_item_stacks() const
     return num;
 }
 
-void item_contents::on_pickup( Character &guy, item *avoid )
+void item_contents::on_pickup( Character &guy, const item_location &parent_container )
 {
     for( item_pocket &pocket : contents ) {
         if( !pocket.is_type( pocket_type::MOD ) ) {
-            pocket.on_pickup( guy, avoid );
+            pocket.on_pickup( guy, parent_container );
         }
     }
 }
@@ -1571,11 +1571,11 @@ bool item_contents::will_spill_if_unsealed() const
     return false;
 }
 
-bool item_contents::spill_open_pockets( Character &guy, const item *avoid )
+bool item_contents::spill_open_pockets( Character &guy, const item_location &parent_container )
 {
     for( item_pocket &pocket : contents ) {
         if( pocket.is_standard_type() && pocket.will_spill() ) {
-            pocket.handle_liquid_or_spill( guy, avoid );
+            pocket.handle_liquid_or_spill( guy, parent_container );
             if( !pocket.empty() ) {
                 return false;
             }
@@ -1584,11 +1584,11 @@ bool item_contents::spill_open_pockets( Character &guy, const item *avoid )
     return true;
 }
 
-void item_contents::handle_liquid_or_spill( Character &guy, const item *const avoid )
+void item_contents::handle_liquid_or_spill( Character &guy, const item_location &parent_container )
 {
     for( item_pocket &pocket : contents ) {
         if( pocket.is_standard_type() ) {
-            pocket.handle_liquid_or_spill( guy, avoid );
+            pocket.handle_liquid_or_spill( guy, parent_container );
         }
     }
 }
@@ -2750,13 +2750,13 @@ void item_contents::remove_internal( const std::function<bool( item & )> &filter
 }
 
 void item_contents::process( map &here, Character *carrier, const tripoint_bub_ms &pos,
-                             float insulation,
+                             const item_location &parent_loc, float insulation,
                              temperature_flag flag, float spoil_multiplier_parent, bool watertight_container )
 {
     for( item_pocket &pocket : contents ) {
         if( pocket.is_type( pocket_type::CONTAINER ) || pocket.is_type( pocket_type::MOD ) ||
             pocket.is_type( pocket_type::MAGAZINE_WELL ) )  {
-            pocket.process( here, carrier, pos, std::max( pocket.insulation(), insulation ), flag,
+            pocket.process( here, carrier, pos, parent_loc, std::max( pocket.insulation(), insulation ), flag,
                             spoil_multiplier_parent,
                             watertight_container );
         }

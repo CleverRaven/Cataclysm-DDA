@@ -23,6 +23,7 @@
     "type": "activity_type",
     "activity_level": "NO_EXERCISE",
     "verb": "seeking knowledge from the Unseen World",
+    "render_blocked": true,
     "rooted": true,
     "based_on": "time",
     "can_resume": false,

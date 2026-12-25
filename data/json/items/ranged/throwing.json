@@ -108,12 +108,13 @@
     "description": "A lightweight hatchet made for throwing.  Its ineffective cutting edge and light weight make it unsuitable for use as a tool.",
     "material": [ "steel", "wood" ],
     "volume": "3058 ml",
-    "weight": "1000 g",
-    "longest_side": "43 cm",
+    "weight": "635 g",
+    "longest_side": "41 cm",
+    "//": "https://www.amazon.com/WICING-16-2-inch-Tomahawks-Recreation-Competition/dp/B09ZQSVX8G",
     "to_hit": { "grip": "weapon", "length": "short", "surface": "line", "balance": "uneven" },
     "weapon_category": [ "HAND_AXES" ],
     "thrown_damage": [ { "damage_type": "bash", "amount": 6 }, { "damage_type": "cut", "amount": 16 } ],
-    "melee_damage": { "bash": 10, "cut": 17 }
+    "melee_damage": { "bash": 6, "cut": 17 }
   },
   {
     "type": "ITEM",

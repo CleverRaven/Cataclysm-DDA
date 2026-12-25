@@ -485,6 +485,12 @@ std::vector<string_id<profession>> scenario::permitted_hobbies( bool is_npc ) co
         if( is_npc && !hobby->chargen_allow_npc() ) {
             continue;
         }
+        if( hobby->has_flag( "SCEN_ONLY" ) ) {
+            if( hobbies_whitelist && !hobby_exclusion.empty() && hobby_exclusion.count( hobby ) != 0 ) {
+                res.push_back( hobby );
+            }
+            continue;
+        }
 
         res.push_back( hobby );
     }
@@ -728,8 +734,6 @@ bool scenario_sorter::operator()( const scenario *a, const scenario *b ) const
 
     if( !cities_enabled && a->has_flag( "CITY_START" ) != b->has_flag( "CITY_START" ) ) {
         return a->has_flag( "CITY_START" ) < b->has_flag( "CITY_START" );
-    } else if( sort_by_points ) {
-        return a->point_cost() < b->point_cost();
     } else {
         return localized_compare( a->gender_appropriate_name( male ),
                                   b->gender_appropriate_name( male ) );

@@ -201,7 +201,10 @@
               { "u_mutate": 0 },
               { "math": [ "u_vitamin('mutagen_fair_folk_noble') -= 2500" ] },
               { "math": [ "u_vitamin('mutagen') -= 1000" ] },
-              { "math": [ "u_changeling_advancement_dreams_counter--" ] }
+              {
+                "if": { "math": [ "u_changeling_advancement_dreams_counter >= 1" ] },
+                "then": { "math": [ "u_changeling_advancement_dreams_counter--" ] }
+              }
             ]
           }
         ]
@@ -232,7 +235,10 @@
               { "u_mutate": 0 },
               { "math": [ "u_vitamin('mutagen_fair_folk_commoner_brownie') -= 2500" ] },
               { "math": [ "u_vitamin('mutagen') -= 1000" ] },
-              { "math": [ "u_changeling_advancement_dreams_counter--" ] }
+              {
+                "if": { "math": [ "u_changeling_advancement_dreams_counter >= 1" ] },
+                "then": { "math": [ "u_changeling_advancement_dreams_counter--" ] }
+              }
             ]
           }
         ]
@@ -263,7 +269,10 @@
               { "u_mutate": 0 },
               { "math": [ "u_vitamin('mutagen_fair_folk_commoner_pooka') -= 2500" ] },
               { "math": [ "u_vitamin('mutagen') -= 1000" ] },
-              { "math": [ "u_changeling_advancement_dreams_counter--" ] }
+              {
+                "if": { "math": [ "u_changeling_advancement_dreams_counter >= 1" ] },
+                "then": { "math": [ "u_changeling_advancement_dreams_counter--" ] }
+              }
             ]
           }
         ]
@@ -294,7 +303,10 @@
               { "u_mutate": 0 },
               { "math": [ "u_vitamin('mutagen_fair_folk_commoner_selkie') -= 2500" ] },
               { "math": [ "u_vitamin('mutagen') -= 1000" ] },
-              { "math": [ "u_changeling_advancement_dreams_counter--" ] }
+              {
+                "if": { "math": [ "u_changeling_advancement_dreams_counter >= 1" ] },
+                "then": { "math": [ "u_changeling_advancement_dreams_counter--" ] }
+              }
             ]
           }
         ]
@@ -325,7 +337,10 @@
               { "u_mutate": 0 },
               { "math": [ "u_vitamin('mutagen_fair_folk_commoner_trow') -= 2500" ] },
               { "math": [ "u_vitamin('mutagen') -= 1000" ] },
-              { "math": [ "u_changeling_advancement_dreams_counter--" ] }
+              {
+                "if": { "math": [ "u_changeling_advancement_dreams_counter >= 1" ] },
+                "then": { "math": [ "u_changeling_advancement_dreams_counter--" ] }
+              }
             ]
           }
         ]

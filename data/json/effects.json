@@ -69,6 +69,16 @@
     ]
   },
   {
+    "type": "effect_type",
+    "id": "effect_robot_anchored",
+    "name": [ "Anchored" ],
+    "desc": [ "You are anchored in place and cannot move." ],
+    "rating": "bad",
+    "show_in_info": true,
+    "remove_message": "You can move again.",
+    "flags": [ "CANNOT_MOVE" ]
+  },
+  {
     "//": "This effect is automatically applied in C++.",
     "type": "effect_type",
     "id": "critter_well_fed",
@@ -2916,19 +2926,36 @@
   {
     "type": "effect_type",
     "id": "fungus",
+    "name": [ "Bumpy skin", "Itchy skin", "Sloughing flesh", "Crumbling self", "Reformation" ],
+    "desc": [
+      "Your skin has little bumps.",
+      "Your skin is pale and the ground inches closer.",
+      "Your skin is pale and the ground inches closer.  You can taste rot on your breath, and you feel like reaching the sky.",
+      "Your skin is pale and covered in gross sores.  It feels like you're being pushed out from the inside.",
+      "You are on the path to something greater than you will ever be."
+    ],
+    "death_msg": "You succumb to your reformation.",
     "apply_memorial_log": "Contracted a fungal infection.",
     "remove_memorial_log": "Cured the fungal infection.",
-    "miss_messages": [ [ "You feel sick inside.", 1 ] ],
-    "speed_name": "Itchy skin",
-    "remove_message": "The itching in your skin fades away.",
-    "rating": "bad",
-    "max_intensity": 3,
-    "int_dur_factor": "6 h",
-    "max_duration": "18 h",
+    "chance_kill": [ [ -1, 1 ], [ -1, 1 ], [ -1, 1 ], [ 1, 100000 ] ],
+    "chance_kill_resist": [ [ -1, 1 ], [ -1, 1 ], [ -1, 1 ], [ 1, 2000000 ] ],
+    "death_event": "dies_of_infection",
     "resist_traits": [ "POISRESIST" ],
     "resist_effects": [ "antifungal" ],
-    "base_mods": { "speed_mod": [ -10 ], "str_mod": [ -1 ], "dex_mod": [ -1 ] },
-    "blood_analysis_description": "Fungal Infection"
+    "max_intensity": 5,
+    "rating": "bad",
+    "show_intensity": false,
+    "harmful_cough": true,
+    "base_mods": {
+      "cough_chance": [ -10, -10 ],
+      "cough_chance_bot": [ 1000, 10000 ],
+      "pain_chance": [ -10, -10 ],
+      "pain_chance_bot": [ 1000, 10000 ],
+      "pain_min": [ 1, 0 ],
+      "pain_max": [ 5, 1 ]
+    },
+    "blood_analysis_description": "Fungal Infection",
+    "scaling_mods": { "cough_chance": [ 5.5, 3.5 ], "cough_chance_bot": [ 1, 5 ], "pain_chance": [ 5.5, 3.5 ], "pain_chance_bot": [ 1, 5 ] }
   },
   {
     "type": "effect_type",
@@ -5074,7 +5101,7 @@
   {
     "type": "effect_type",
     "id": "hunger_full",
-    "name": [ "Full" ],
+    "name": [ { "ctxt": "hunger state", "str": "Full" } ],
     "desc": [ "You feel quite full, and a bit sluggish." ],
     "apply_message": "You feel quite full, and a bit sluggish.",
     "rating": "bad",
@@ -5211,7 +5238,7 @@
   },
   {
     "id": "effect_portal_storm_dungeon_time_tracker",
-    "//": "Hidden effect, tracks how lonig you've been in the portal storm dungeon.  Increments by 1 every minute",
+    "//": "Hidden effect, tracks how long you've been in the portal storm dungeon.  Increments by 1 every minute",
     "type": "effect_type",
     "name": [ "" ],
     "desc": [ "" ],
@@ -5806,14 +5833,7 @@
     "rating": "bad",
     "max_duration": 120,
     "immune_flags": [ "INHALED_TOXIN_IMMUNE" ],
-    "base_mods": {
-      "str_mod": [ -1 ],
-      "dex_mod": [ -1 ],
-      "speed_mod": [ -10 ],
-      "cough_chance": [ 3 ],
-      "vomit_chance": [ 15 ],
-      "vomit_tick": [ 10 ]
-    }
+    "base_mods": { "str_mod": [ -1 ], "dex_mod": [ -1 ], "cough_chance": [ 8 ], "vomit_chance": [ 15 ], "vomit_tick": [ 10 ] }
   },
   {
     "type": "effect_type",
@@ -5840,7 +5860,7 @@
   {
     "id": "effect_scarlet_atmopshere",
     "type": "effect_type",
-    "//": "A nitrogen-rich atmosphere with trace amounts of Bromine, Phosgene, and Nitrogen dioxide.  Insidious killer.",
+    "//": "A nitrogen-rich atmosphere with trace amounts of Bromine, Phosgene, and Nitrogen dioxide.  Also some uknown chemical that, in sufficient quantities, causes death of blood cells when inhaled.  Insidious killer.",
     "name": [ "Scarlet Atmosphere" ],
     "desc": [ "You've been breathing in an alien atmosphere.  Breathing is difficult." ],
     "remove_message": "Your head clears.",
@@ -5851,19 +5871,17 @@
     "max_duration": 18000,
     "int_dur_factor": 144,
     "dur_add_perc": 500,
-    "harmful_cough": true,
+    "harmful_cough": false,
     "immune_flags": [ "INHALED_TOXIN_IMMUNE" ],
     "base_mods": {
       "stamina_amount": [ -200 ],
       "stamina_min": [ -100 ],
       "stamina_chance": [ 10 ],
       "health_min": [ -1 ],
-      "health_chance": [ 300 ],
-      "cough_chance": [ 150 ],
-      "hurt_min": [ 1 ],
-      "hurt_chance": [ 450 ]
+      "health_chance": [ 3000 ],
+      "cough_chance": [ 150 ]
     },
-    "scaling_mods": { "stamina_min": [ -1 ], "stamina_amount": [ -2 ], "stamina_chance": [ 0 ], "hurt_min": [ 0.0125 ] },
+    "scaling_mods": { "stamina_min": [ -1 ], "stamina_amount": [ -2 ], "stamina_chance": [ 0 ] },
     "limb_score_mods": [ { "limb_score": "balance", "modifier": 0.8 }, { "limb_score": "reaction", "modifier": 0.8 } ],
     "flags": [ "EFFECT_LIMB_SCORE_MOD" ]
   },
@@ -5886,12 +5904,10 @@
       "speed_mod": [ -20, 0 ],
       "health_min": [ -2, -1 ],
       "health_chance": [ 300, 900 ],
-      "hurt_min": [ 1, 0 ],
-      "hurt_chance": [ 450, 1350 ],
       "vomit_chance": [ 2400, 7200 ],
       "vomit_tick": [ 1200 ]
     },
-    "scaling_mods": { "hurt_min": [ 3 ], "vomit_tick": [ -225 ], "per_mod": [ -0.5 ], "dex_mod": [ -0.5 ], "str_mod": [ -0.5 ] },
+    "scaling_mods": { "vomit_tick": [ -225 ], "per_mod": [ -0.5 ], "dex_mod": [ -0.5 ], "str_mod": [ -0.5 ] },
     "limb_score_mods": [ { "limb_score": "balance", "modifier": 0.8 }, { "limb_score": "reaction", "modifier": 0.8 } ],
     "flags": [ "EFFECT_LIMB_SCORE_MOD" ]
   },
@@ -5913,10 +5929,8 @@
       "stamina_min": [ -25 ],
       "stamina_chance": [ 75 ],
       "health_min": [ -1 ],
-      "health_chance": [ 2000 ],
-      "cough_chance": [ 150 ],
-      "hurt_chance": [ 2000 ],
-      "hurt_min": [ 1 ]
+      "health_chance": [ 6000 ],
+      "cough_chance": [ 150 ]
     },
     "limb_score_mods": [ { "limb_score": "breathing", "resist_modifier": 1, "scaling": -0.005 } ],
     "flags": [ "EFFECT_LIMB_SCORE_MOD" ],
@@ -5971,5 +5985,114 @@
         ]
       }
     ]
+  },
+  {
+    "type": "effect_type",
+    "id": "bio_creeyncaggii_bonus_human",
+    "name": [ "Deja Vu" ],
+    "desc": [
+      "Your arms and fingers twitch with muscle memory you don't recall having.  How long have you been fighting the undead?"
+    ],
+    "rating": "good",
+    "base_mods": { "hit_mod": [ 1.1 ], "dodge_mod": [ 1.1 ] },
+    "enchantments": [ { "condition": "ALWAYS", "values": [ { "value": "WEAPON_DISPERSION", "add": -0.05 } ] } ]
+  },
+  {
+    "type": "effect_type",
+    "id": "bio_creeyncaggii_bonus_cyberframe",
+    "name": [ "Memento Mortuorum" ],
+    "desc": [ "Your cyberframe moves with memories you don't recall - digital dreams of forgotten battles with the Enemy." ],
+    "rating": "good",
+    "base_mods": { "hit_mod": [ 1.25 ], "dodge_mod": [ 1.25 ] },
+    "enchantments": [ { "condition": "ALWAYS", "values": [ { "value": "WEAPON_DISPERSION", "add": -0.25 } ] } ]
+  },
+  {
+    "type": "effect_type",
+    "id": "effect_skeleton_hulk_charge_up",
+    "name": [ "Winded up" ],
+    "desc": [ "The monsters arm is winded up, as if it got ready to cleave you." ],
+    "remove_message": "messages",
+    "rating": "good",
+    "max_intensity": 1,
+    "int_add_val": 1,
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "effect_skeleton_hulk_charge_removal",
+    "name": [ "" ],
+    "desc": [ "" ],
+    "removes_effects": [ "effect_skeleton_hulk_charge_up" ],
+    "remove_message": "message"
+  },
+  {
+    "type": "effect_type",
+    "id": "effect_mom_sensed_minds",
+    "//": "Used in Mind Over Matter-only dialogue choices, so the same option doesn't keep showing up after you've already done it once",
+    "name": [ "" ],
+    "desc": [ "" ]
+  },
+  {
+    "id": "crowned_speaking",
+    "type": "effect_type",
+    "name": [ "Inhuman Migraine" ],
+    "desc": [
+      "Some alien mind reached out and touched yours with the finesse and gentleness of a sledgehammer.  Your head throbs like it'll explode, and it's hard to think."
+    ],
+    "apply_message": "You feel a sudden, violent sensation of vertigo as your head is flooded with noise.",
+    "rating": "bad",
+    "max_duration": "1 m",
+    "base_mods": {
+      "vomit_chance": [ 250 ],
+      "int_mod": [ -4, -2 ],
+      "pain_min": [ 10 ],
+      "pain_max": [ 20 ],
+      "pain_max_val": [ 50 ],
+      "pain_amount": [ 2, 5 ],
+      "pain_chance": [ 5 ]
+    }
+  },
+  {
+    "type": "effect_type",
+    "id": "ra21e_healing",
+    "name": [ "RA21E active" ],
+    "desc": [ "The cellular repair compounds are actively healing your wounds." ],
+    "rating": "good",
+    "max_duration": "120 minutes"
+  },
+  {
+    "type": "effect_type",
+    "id": "ra21e_overdose",
+    "name": [ "RA21E overdose", "Severe RA21E overdose" ],
+    "desc": [
+      "Severe cardiovascular strain and feverish tremors are sapping your strength.",
+      "Your whole body is screaming in pain from the chemical overload!"
+    ],
+    "rating": "bad",
+    "show_intensity": true,
+    "max_intensity": 2,
+    "int_decay_step": -1,
+    "int_decay_tick": 14400,
+    "base_mods": {
+      "speed_mod": [ -10 ],
+      "str_mod": [ -2 ],
+      "dex_mod": [ -1 ],
+      "stamina_min": [ -50 ],
+      "stamina_chance": [ 30 ],
+      "pain_min": [ 1 ],
+      "pain_chance": [ 60 ],
+      "pain_max_val": [ 15 ],
+      "stim_min": [ 1 ],
+      "stim_tick": [ 300 ]
+    },
+    "scaling_mods": {
+      "speed_mod": [ -10 ],
+      "str_mod": [ -1 ],
+      "dex_mod": [ -2 ],
+      "stamina_min": [ -100 ],
+      "pain_min": [ 2 ],
+      "pain_max_val": [ 30 ],
+      "stim_tick": [ -150 ]
+    }
   }
 ]

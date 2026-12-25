@@ -2,6 +2,7 @@
   {
     "type": "talk_topic",
     "id": "COMP_LS_Entrance_Controls",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "&You see a black computer screen with a flickering cursor and some text.  The cursor looks to be controlled by an old mouse that has been hard-wired to the side of terminal.  Only one option appears:\n\n<color_light_green> Labyrinth AB02123.3-4a</color>",
     "responses": [
       {
@@ -104,30 +105,35 @@
   {
     "type": "talk_topic",
     "id": "COMP_LS_Entrance_Controls2_no",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "& User not permitted.",
     "responses": [ { "text": "[Step away]", "topic": "TALK_DONE" } ]
   },
   {
     "type": "talk_topic",
     "id": "COMP_LS_Entrance_Controls2_wait",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "& Cycle in effect.  Wait five days from last jump.",
     "responses": [ { "text": "[Step away]", "topic": "TALK_DONE" } ]
   },
   {
     "type": "talk_topic",
     "id": "COMP_LS_Entrance_Controls2_no_access",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "& ERROR: Doing 'wobble()' terminated unwarly.  DIAGNOSTIC: Labyrinth coordinate update required.",
     "responses": [ { "text": "[Step away]", "topic": "TALK_DONE" } ]
   },
   {
     "type": "talk_topic",
     "id": "COMP_LS_Entrance_Controls2_no_charges",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "& ERROR: Doing 'wobble()' terminated unwarly.  DIAGNOSTIC: No valid coordinates in attached device.",
     "responses": [ { "text": "[Step away]", "topic": "TALK_DONE" } ]
   },
   {
     "type": "talk_topic",
     "id": "COMP_LS_Entrance_Controls2",
+    "portrait_override": "portrait_altaros_terminal",
     "dynamic_line": "& Truly?  Aye/Nay",
     "responses": [
       {

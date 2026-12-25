@@ -54,6 +54,7 @@
 #include "body_part_set.h"
 #include "bodygraph.h"
 #include "bodypart.h"
+#include "body_status_ui.h"
 #include "butchery_requirements.h"
 #include "butchery.h"
 #include "cached_options.h"
@@ -1077,6 +1078,8 @@ bool game::start_game()
     if( debug_menu::is_debug_character() ) {
         debug_menu::do_debug_quick_setup();
         add_msg( m_good, _( "Debug character detected.  Quick setup applied, good luck on the testing!" ) );
+    } else {
+        debug_mode = false;
     }
     return true;
 }
@@ -2452,6 +2455,7 @@ int game::inventory_item_menu( item_location locThisItem,
 // Returns true if input requires breaking out into a game action.
 bool game::handle_mouseview( input_context &ctxt, std::string &action )
 {
+    cata_timer handle_mousemove_timer( "handle_mousemove" );
     std::optional<tripoint_bub_ms> liveview_pos;
 
     do {
@@ -3359,6 +3363,12 @@ bool game::has_blink_curses()
 
 void game::draw( ui_adaptor &ui )
 {
+    if( u.activity_limits_rendering() ) {
+        // We still want to draw the sidebar, so the player can see the time of day and be sure the game hasn't gotten stuck.
+        // There is no measurable performance impact for drawing it, so it's free!
+        draw_panels( true );
+        return;
+    }
     map &here = get_map();
 
     if( test_mode ) {
@@ -3825,6 +3835,7 @@ std::vector<monster *> game::get_fishable_monsters( std::unordered_set<tripoint_
 
 void game::mon_info_update( )
 {
+    cata_timer mon_info_update_timer( "mon_info_update" );
     const map &here = get_map();
     const tripoint_bub_ms pos = u.pos_bub( here );
 
@@ -4049,6 +4060,7 @@ void game::mon_info_update( )
 
 void game::cleanup_dead()
 {
+    cata_timer cleanup_dead_timer( "cleanup_dead" );
     map &here = get_map();
 
     // Dead monsters need to stay in the tracker until everything else that needs to die does so
@@ -4117,7 +4129,7 @@ void game::knockback( std::vector<tripoint_bub_ms> &traj, int stun, int dam_mult
 
     creature_tracker &creatures = get_creature_tracker();
     if( !creatures.creature_at( tp ) ) {
-        debugmsg( _( "Nothing at (%d,%d,%d) to knockback!" ), tp.x(), tp.y(), tp.z() );
+        debugmsg( "Nothing at (%d,%d,%d) to knockback!", tp.x(), tp.y(), tp.z() );
         return;
     }
     std::size_t force_remaining = traj.size();
@@ -4136,7 +4148,7 @@ void game::knockback( std::vector<tripoint_bub_ms> &traj, int stun, int dam_mult
                     targ->add_effect( effect_stunned, 1_turns * force_remaining );
                     add_msg( _( "%s was stunned!" ), targ->name() );
                     add_msg( _( "%s slammed into an obstacle!" ), targ->name() );
-                    targ->apply_damage( nullptr, bodypart_id( "torso" ), dam_mult * force_remaining );
+                    targ->apply_damage( nullptr, body_part_torso, dam_mult * force_remaining );
                     targ->check_dead_state( &here );
                 }
                 here.bash( traj[i], 2 * dam_mult * force_remaining );
@@ -4199,11 +4211,11 @@ void game::knockback( std::vector<tripoint_bub_ms> &traj, int stun, int dam_mult
                     }
 
                     std::array<bodypart_id, 8> bps = {{
-                            bodypart_id( "head" ),
-                            bodypart_id( "arm_l" ), bodypart_id( "arm_r" ),
-                            bodypart_id( "hand_l" ), bodypart_id( "hand_r" ),
-                            bodypart_id( "torso" ),
-                            bodypart_id( "leg_l" ), bodypart_id( "leg_r" )
+                            body_part_head,
+                            body_part_arm_l, body_part_arm_r,
+                            body_part_hand_l, body_part_hand_r,
+                            body_part_torso,
+                            body_part_leg_l, body_part_leg_r
                         }
                     };
                     for( const bodypart_id &bp : bps ) {
@@ -4272,11 +4284,11 @@ void game::knockback( std::vector<tripoint_bub_ms> &traj, int stun, int dam_mult
                     }
                     u.add_effect( effect_stunned, 1_turns * force_remaining );
                     std::array<bodypart_id, 8> bps = {{
-                            bodypart_id( "head" ),
-                            bodypart_id( "arm_l" ), bodypart_id( "arm_r" ),
-                            bodypart_id( "hand_l" ), bodypart_id( "hand_r" ),
-                            bodypart_id( "torso" ),
-                            bodypart_id( "leg_l" ), bodypart_id( "leg_r" )
+                            body_part_head,
+                            body_part_arm_l, body_part_arm_r,
+                            body_part_hand_l, body_part_hand_r,
+                            body_part_torso,
+                            body_part_leg_l, body_part_leg_r
                         }
                     };
                     for( const bodypart_id &bp : bps ) {
@@ -4359,24 +4371,27 @@ void game::use_computer( const tripoint_bub_ms &p )
         return;
     }
 
-    computer *used = here.computer_at( p );
+    if( examine_ter_furn_faction_anger_check( p ) ) {
+        computer *used = here.computer_at( p );
 
-    if( used == nullptr ) {
-        if( here.has_flag( ter_furn_flag::TFLAG_CONSOLE, p ) ) { //Console without map data
-            add_msg( m_bad, _( "The console doesn't display anything coherent." ) );
-        } else {
-            dbg( D_ERROR ) << "game:use_computer: Tried to use computer at (" <<
-                           p.x() << ", " << p.y() << ", " << p.z() << ") - none there";
-            debugmsg( "Tried to use computer at (%d, %d, %d) - none there", p.x(), p.y(), p.z() );
+        if( used == nullptr ) {
+            if( here.has_flag( ter_furn_flag::TFLAG_CONSOLE, p ) ) { //Console without map data
+                add_msg( m_bad, _( "The console doesn't display anything coherent." ) );
+            } else {
+                dbg( D_ERROR ) << "game:use_computer: Tried to use computer at (" <<
+                               p.x() << ", " << p.y() << ", " << p.z() << ") - none there";
+                debugmsg( "Tried to use computer at (%d, %d, %d) - none there", p.x(), p.y(), p.z() );
+            }
+            return;
         }
-        return;
-    }
-    if( used->eocs.empty() ) {
-        computer_session( *used ).use();
-    } else {
-        dialogue d( get_talker_for( get_avatar() ), get_talker_for( used ) );
-        for( const effect_on_condition_id &eoc : used->eocs ) {
-            eoc->activate( d );
+
+        if( used->eocs.empty() ) {
+            computer_session( *used ).use();
+        } else {
+            dialogue d( get_talker_for( get_avatar() ), get_talker_for( used ) );
+            for( const effect_on_condition_id &eoc : used->eocs ) {
+                eoc->activate( d );
+            }
         }
     }
 }
@@ -5380,7 +5395,8 @@ bool game::npc_menu( npc &who )
         if( debug_mode || ( who.is_npc() && ( who.as_npc()->op_of_u.trust >= 5 ||
                                               who.is_friendly( u ) ) ) ||
             who.in_sleep_state() ) {
-            display_bodygraph( who );
+            body_status_ui bsui( who );
+            bsui.display();
         } else {
             who.say( SNIPPET.random_from_category( "<no>" ).value_or( translation() ).translated() );
         }
@@ -5415,7 +5431,7 @@ bool game::npc_menu( npc &who )
                 u.i_rem( &used );
             }
         } else {
-            bool did_use = u.invoke_item( &used, heal_string, who.pos_bub() );
+            bool did_use = u.invoke_item( loc, heal_string, who.pos_bub() );
             if( did_use ) {
                 // Note: exiting a body part selection menu counts as use here
                 u.mod_moves( -300 );
@@ -5625,18 +5641,10 @@ void game::examine( const tripoint_bub_ms &examp, bool with_pickup )
 
     if( here.has_furn( examp ) ) {
         if( !u.cant_do_mounted() ) {
-            if( !here.has_flag( "FREE_TO_EXAMINE", examp ) &&
-                !warn_player_maybe_anger_local_faction( false, true ) ) {
-                return; // player declined to mess with faction's stuff
-            }
             xfurn_t.examine( u, examp );
         }
     } else {
         if( xter_t.can_examine( examp ) && !u.is_mounted() ) {
-            if( !here.has_flag( "FREE_TO_EXAMINE", examp ) &&
-                !warn_player_maybe_anger_local_faction( false, true ) ) {
-                return; // player declined to mess with faction's stuff
-            }
             xter_t.examine( u, examp );
         }
     }
@@ -5690,6 +5698,20 @@ void game::examine( const tripoint_bub_ms &examp, bool with_pickup )
             }
         }
     }
+}
+
+bool game::examine_ter_furn_faction_anger_check( const tripoint_bub_ms &examp,
+        std::optional<bool> alarming_action, std::optional<bool> public_goods )
+{
+    map &here = get_map();
+    bool is_alarming_action = alarming_action.value_or( here.has_flag( "FACTION_SECURITY", examp ) );
+    // this could be a default false parameter instead but I went with optional so this logic could be expanded in the future
+    bool is_public_goods = public_goods.value_or( false );
+    if( !here.has_flag( "FREE_TO_EXAMINE", examp ) &&
+        !warn_player_maybe_anger_local_faction( is_alarming_action, is_public_goods ) ) {
+        return false;
+    }
+    return true;
 }
 
 bool game::warn_player_maybe_anger_local_faction( bool really_bad_offense,
@@ -6791,12 +6813,10 @@ void game::butcher( const std::optional<tripoint_bub_ms> &p )
     };
 
     std::vector< item * > salvage_tools = u.items_with( salvage_filter );
-    int salvage_tool_index = INT_MIN;
-    item *salvage_tool = nullptr;
+    item_location salvage_tool = item_location::nowhere;
     const salvage_actor *salvage_iuse = nullptr;
     if( !salvage_tools.empty() ) {
-        salvage_tool = salvage_tools.front();
-        salvage_tool_index = u.get_item_position( salvage_tool );
+        salvage_tool = item_location( u, salvage_tools.front() );
         item *usable = salvage_tool->get_usable_item( salvage_string );
         salvage_iuse = dynamic_cast<const salvage_actor *>(
                            usable->get_use( salvage_string )->get_actor_ptr() );
@@ -6815,7 +6835,7 @@ void game::butcher( const std::optional<tripoint_bub_ms> &p )
         if( it->is_corpse() ) {
             corpses.push_back( it );
         } else {
-            if( ( salvage_tool_index != INT_MIN ) && salvage_iuse->valid_to_cut_up( nullptr, *it ) ) {
+            if( salvage_tool.valid() && salvage_iuse->valid_to_cut_up( nullptr, *it ) ) {
                 salvageables.push_back( it );
             }
             if( u.can_disassemble( *it, crafting_inv ).success() ) {
@@ -6980,7 +7000,7 @@ void game::butcher( const std::optional<tripoint_bub_ms> &p )
         case BUTCHER_OTHER:
             switch( indexer_index ) {
                 case MULTISALVAGE:
-                    u.assign_activity( longsalvage_activity_actor( salvage_tool_index ) );
+                    u.assign_activity( longsalvage_activity_actor( salvage_tool ) );
                     break;
                 case MULTIBUTCHER: {
                     const std::optional<butcher_type> bt = butcher_submenu( corpses );
@@ -7563,15 +7583,16 @@ std::vector<std::string> game::get_dangerous_tile( const tripoint_bub_ms &dest_l
         }
     }
 
-    static const std::set< bodypart_str_id > sharp_bps = {
-        body_part_eyes, body_part_mouth, body_part_head,
-        body_part_leg_l, body_part_leg_r, body_part_foot_l,
-        body_part_foot_r, body_part_arm_l, body_part_arm_r,
-        body_part_hand_l, body_part_hand_r, body_part_torso
+    std::vector<bodypart_id> u_all_bps = u.get_all_body_parts();
+    const auto sharp_bp_check = [this]( const bodypart_id & bp ) {
+        return u.immune_to( bp, { damage_cut, 10 } );
     };
 
-    const auto sharp_bp_check = [this]( bodypart_id bp ) {
-        return u.immune_to( bp, { damage_cut, 10 } );
+    std::vector<bodypart_id> legs_and_feets = u.get_all_body_parts_of_type( bp_type::leg );
+    const std::vector<bodypart_id> feets = u.get_all_body_parts_of_type( bp_type::foot );
+    legs_and_feets.insert( legs_and_feets.end(), feets.begin(), feets.end() );
+    const auto bash_legs_check = [this]( const bodypart_id & bp ) {
+        return u.get_armor_type( damage_bash, bp ) >= 5;
     };
 
     // For future reference... It turns out that 78 is exactly the dex required to avoid all damage at the function call used elsewhere.
@@ -7579,24 +7600,39 @@ std::vector<std::string> game::get_dangerous_tile( const tripoint_bub_ms &dest_l
     // x_in_y(1+u.get_dex()/2, 40)
     const int magic_number_78 = 78;
 
-    if( here.has_flag( ter_furn_flag::TFLAG_ROUGH, dest_loc ) &&
-        !here.has_flag( ter_furn_flag::TFLAG_ROUGH, u.pos_bub() ) &&
-        !u.has_flag( json_flag_ALL_TERRAIN_NAVIGATION ) &&
+    const bool dest_is_rough = here.has_flag( ter_furn_flag::TFLAG_ROUGH, dest_loc );
+    const bool current_is_rough = here.has_flag( ter_furn_flag::TFLAG_ROUGH, u.pos_bub() );
+    const bool u_have_all_ter_nav = u.has_flag( json_flag_ALL_TERRAIN_NAVIGATION );
+
+    const bool u_leg_armor_is_sufficient = std::all_of(
+            legs_and_feets.begin(), legs_and_feets.end(), bash_legs_check );
+
+    const bool dest_is_sharp = here.has_flag( ter_furn_flag::TFLAG_SHARP, dest_loc );
+    const bool current_is_sharp = here.has_flag( ter_furn_flag::TFLAG_SHARP, u.pos_bub() );
+    const bool move_is_within_the_veh = u.in_vehicle || here.veh_at( dest_loc );
+    // me no liking this bit here
+    const bool u_dex_is_78 = u.get_dex() >= magic_number_78;
+    // none is a dummy part here, since only monsters can be mounted, and monsters do not have bp
+    const bool mount_protects_u = u.is_mounted() &&
+                                  u.mounted_creature->get_armor_type( damage_cut, bodypart_str_id::NULL_ID() ) >= 10;
+    const bool u_are_immune_to_damage = std::all_of(
+                                            u_all_bps.begin(), u_all_bps.end(), sharp_bp_check );
+
+    if( dest_is_rough &&
+        !current_is_rough &&
+        !u_have_all_ter_nav &&
         !veh_dest &&
-        ( u.get_armor_type( damage_bash, bodypart_id( "foot_l" ) ) < 5 ||
-          u.get_armor_type( damage_bash, bodypart_id( "foot_r" ) ) < 5 ) ) { // NOLINT(bugprone-branch-clone)
+        !u_leg_armor_is_sufficient ) {
         harmful_stuff.emplace_back( here.name( dest_loc ) );
-    } else if( here.has_flag( ter_furn_flag::TFLAG_SHARP, dest_loc ) &&
-               !here.has_flag( ter_furn_flag::TFLAG_SHARP, u.pos_bub() ) &&
-               !u.has_flag( json_flag_ALL_TERRAIN_NAVIGATION ) &&
-               !( u.in_vehicle || here.veh_at( dest_loc ) ) &&
-               u.get_dex() < magic_number_78 &&
-               !( u.is_mounted() &&
-                  u.mounted_creature->get_armor_type( damage_cut, bodypart_id( "torso" ) ) >= 10 ) &&
-               !std::all_of( sharp_bps.begin(), sharp_bps.end(), sharp_bp_check ) ) {
+    } else if( dest_is_sharp &&
+               !current_is_sharp &&
+               !u_have_all_ter_nav &&
+               !move_is_within_the_veh &&
+               !u_dex_is_78 &&
+               !mount_protects_u &&
+               !u_are_immune_to_damage ) {
         harmful_stuff.push_back( here.name( dest_loc ) );
     }
-
     return harmful_stuff;
 }
 
@@ -8157,19 +8193,19 @@ point_rel_sm game::place_player( const tripoint_bub_ms &dest_loc, bool quick )
     // TODO: Move the stuff below to a Character method so that NPCs can reuse it
     if( here.has_flag( ter_furn_flag::TFLAG_ROUGH, dest_loc ) && ( !u.in_vehicle ) &&
         ( !u.is_mounted() ) && !u.has_flag( json_flag_ALL_TERRAIN_NAVIGATION ) ) {
-        if( one_in( 5 ) && u.get_armor_type( damage_bash, bodypart_id( "foot_l" ) ) < rng( 2, 5 ) ) {
+        if( one_in( 5 ) && u.get_armor_type( damage_bash, body_part_foot_l ) < rng( 2, 5 ) ) {
             add_msg( m_bad, _( "You hurt your left foot on the %s!" ),
                      here.has_flag_ter( ter_furn_flag::TFLAG_ROUGH,
                                         dest_loc ) ? here.tername( dest_loc ) : here.furnname(
                          dest_loc ) );
-            u.deal_damage( nullptr, bodypart_id( "foot_l" ), damage_instance( damage_cut, 1 ) );
+            u.deal_damage( nullptr, body_part_foot_l, damage_instance( damage_cut, 1 ) );
         }
-        if( one_in( 5 ) && u.get_armor_type( damage_bash, bodypart_id( "foot_r" ) ) < rng( 2, 5 ) ) {
+        if( one_in( 5 ) && u.get_armor_type( damage_bash, body_part_foot_r ) < rng( 2, 5 ) ) {
             add_msg( m_bad, _( "You hurt your right foot on the %s!" ),
                      here.has_flag_ter( ter_furn_flag::TFLAG_ROUGH,
                                         dest_loc ) ? here.tername( dest_loc ) : here.furnname(
                          dest_loc ) );
-            u.deal_damage( nullptr, bodypart_id( "foot_l" ), damage_instance( damage_cut, 1 ) );
+            u.deal_damage( nullptr, body_part_foot_l, damage_instance( damage_cut, 1 ) );
         }
     }
     ///\EFFECT_DEX increases chance of avoiding cuts on sharp terrain
@@ -8180,10 +8216,10 @@ point_rel_sm game::place_player( const tripoint_bub_ms &dest_loc, bool quick )
                 one_in( 4 ) ) && ( u.has_trait( trait_THICKSKIN ) ? !one_in( 8 ) : true ) ) {
         const int sharp_damage = rng( 1, 10 );
         if( u.is_mounted() ) {
-            if( u.mounted_creature->get_armor_type( damage_cut, bodypart_id( "torso" ) ) < sharp_damage &&
+            if( u.mounted_creature->get_armor_type( damage_cut, body_part_torso ) < sharp_damage &&
                 u.mounted_creature->get_hp() > sharp_damage ) {
                 add_msg( _( "Your %s gets cut!" ), u.mounted_creature->get_name() );
-                u.mounted_creature->apply_damage( nullptr, bodypart_id( "torso" ), sharp_damage );
+                u.mounted_creature->apply_damage( nullptr, body_part_torso, sharp_damage );
             }
         } else {
             if( u.get_hp() > sharp_damage ) {
@@ -8920,17 +8956,17 @@ bool game::grabbed_furn_move( const tripoint_rel_ms &dp )
         if( dst_item_ok && src_item_ok ) {
             // Assume contents of both cells are legal, so we can just swap contents.
             std::list<item> temp;
-            map_stack ms = here.i_at( fpos );
+            map_stack ms = here.i_at( fpos ); // Think of it as Tile A
+            map_stack dest = here.i_at( fdest ); // Respecitvely Tile B. Destination.
             std::move( ms.begin(), ms.end(),
                        std::back_inserter( temp ) );
             here.i_clear( fpos );
-            for( auto item_iter = ms.begin();
-                 item_iter != ms.end(); ++item_iter ) {
-                ms.insert( *item_iter );
+            for( item &item_iter : dest ) {
+                ms.insert( item_iter );
             }
             here.i_clear( fdest );
             for( item &cur_item : temp ) {
-                ms.insert( cur_item );
+                dest.insert( cur_item );
             }
         } else {
             add_msg( _( "Stuff spills from the %s!" ), furntype.name() );
@@ -9047,41 +9083,71 @@ void game::on_options_changed()
     refresh_mouse_config();
 }
 
+wet_items visit_water_affect_items( Character &you )
+{
+    wet_items ret;
+    if( !you.has_flag( json_flag_ITEM_WATERPROOFING ) ) {
+        you.visit_carried( [&ret]( const item_location & loc ) {
+            if( loc->has_flag( flag_WATER_DISSOLVE ) ) {
+                ret.dissolved.emplace_back( loc );
+            } else if( loc->has_flag( flag_WATER_BREAK ) && !loc->is_broken() ) {
+                ret.destroyed.emplace_back( loc );
+            } else if( loc->has_flag( flag_WATER_BREAK_ACTIVE ) && !loc->is_broken() ) {
+                ret.wet.emplace_back( loc );
+            } else if( loc->typeId() == itype_towel ) {
+                ret.towels.emplace_back( loc );
+            }
+            if( loc->is_watertight_container() && !loc->will_spill() ) {
+                return VisitResponse::SKIP;
+            }
+            return VisitResponse::NEXT;
+        } );
+    }
+    return ret;
+}
+
+static std::vector<item_location> apply_water_damage( Character &ch )
+{
+    wet_items wet_items_lists = visit_water_affect_items( ch );
+
+    for( item_location loc : wet_items_lists.dissolved ) {
+        ch.add_msg_player_or_npc( m_bad,
+                                  _( "One of your items dissolves in the water: %s!" ),
+                                  _( "<npcname> loses an item as it dissolves "
+                                     "in the water: %s!" ),
+                                  loc->display_name() );
+    }
+    for( item_location loc : wet_items_lists.destroyed ) {
+        ch.add_msg_player_or_npc( m_bad,
+                                  _( "The water destroys one of your items: %s!" ),
+                                  _( "<npcname> loses an item to water damage: %s!" ),
+                                  loc->display_name() );
+        loc->deactivate();
+        // TODO: Maybe different types of wet faults? But I can't think of any.
+        // This just means it's still too wet to use.
+        // TODO2: add fault types to electronics, remove `force` argument from here
+        loc->set_random_fault_of_type( "wet", true );
+        // An electronic item in water is also shorted.
+        if( loc->has_flag( flag_ELECTRONIC ) ) {
+            loc->set_random_fault_of_type( "shorted", true );
+        }
+    }
+    for( item_location loc : wet_items_lists.wet ) {
+        const int wetness_add = 5100 * std::log10( units::to_milliliter( loc->volume() ) );
+        loc->wetness += wetness_add;
+        loc->wetness = std::min( loc->wetness, 5 * wetness_add );
+    }
+    for( item_location loc : wet_items_lists.towels ) {
+        loc->convert( itype_towel_wet, &ch ).active = true;
+    }
+    std::reverse( wet_items_lists.dissolved.begin(), wet_items_lists.dissolved.end() );
+    return wet_items_lists.dissolved;
+}
+
 void game::water_affect_items( Character &ch ) const
 {
-    bool gear_waterproofed = ch.has_flag( json_flag_ITEM_WATERPROOFING );
-
-    for( item_location &loc : ch.all_items_loc() ) {
-        if( gear_waterproofed ) {
-            break;
-        }
-        // check flag first because its cheaper
-        if( loc->has_flag( flag_WATER_DISSOLVE ) && !loc.protected_from_liquids() ) {
-            add_msg_if_player_sees( ch.pos_bub(), m_bad, _( "%1$s %2$s dissolved in the water!" ),
-                                    ch.disp_name( true, true ), loc->display_name() );
-            loc.remove_item();
-        } else if( loc->has_flag( flag_WATER_BREAK ) && !loc->is_broken()
-                   && !loc.protected_from_liquids() ) {
-
-            add_msg_if_player_sees( ch.pos_bub(), m_bad, _( "The water destroyed %1$s %2$s!" ),
-                                    ch.disp_name( true ), loc->display_name() );
-            loc->deactivate();
-            // TODO: Maybe different types of wet faults? But I can't think of any.
-            // This just means it's still too wet to use.
-            // TODO2: add fault types to electronics, remove `force` argument from here
-            loc->set_random_fault_of_type( "wet", true );
-            // An electronic item in water is also shorted.
-            if( loc->has_flag( flag_ELECTRONIC ) ) {
-                loc->set_random_fault_of_type( "shorted", true );
-            }
-        } else if( loc->has_flag( flag_WATER_BREAK_ACTIVE ) && !loc->is_broken()
-                   && !loc.protected_from_liquids() ) {
-            const int wetness_add = 5100 * std::log10( units::to_milliliter( loc->volume() ) );
-            loc->wetness += wetness_add;
-            loc->wetness = std::min( loc->wetness, 5 * wetness_add );
-        } else if( loc->typeId() == itype_towel && !loc.protected_from_liquids() ) {
-            loc->convert( itype_towel_wet, &ch ).active = true;
-        }
+    for( item_location &to_remove : apply_water_damage( ch ) ) {
+        to_remove.remove_item();
     }
 }
 
@@ -9169,9 +9235,9 @@ bool game::fling_creature( Creature *c, const units::angle &dir, float flvel, bo
             c->impact( damage, pt );
             // Multiply zed damage by 6 because no body parts
             const int zed_damage = std::max( 0,
-                                             ( damage - critter.get_armor_type( damage_bash, bodypart_id( "torso" ) ) ) * 6 );
+                                             ( damage - critter.get_armor_type( damage_bash, body_part_torso ) ) * 6 );
             // TODO: Pass the "flinger" here - it's not the flung critter that deals damage
-            critter.apply_damage( c, bodypart_id( "torso" ), zed_damage );
+            critter.apply_damage( c, body_part_torso, zed_damage );
             critter.check_dead_state( &here );
             if( !critter.is_dead() ) {
                 thru = false;
@@ -10113,7 +10179,7 @@ std::optional<tripoint_bub_ms> game::find_or_make_stairs( map &mp, const int z_a
                     rope_ladder = true;
                     add_msg( m_bad, _( "You descend on your vines, though leaving a part of you behind stings." ) );
                     u.mod_pain( 5 );
-                    u.apply_damage( nullptr, bodypart_id( "torso" ), 5 );
+                    u.apply_damage( nullptr, body_part_torso, 5 );
                     u.mod_stored_kcal( -87 );
                     u.mod_thirst( 10 );
                 } else {
@@ -11285,7 +11351,7 @@ void game::climb_down_using( const tripoint_bub_ms &examp, climbing_aid_id aid_i
 
     // You ride the ride, you pay the tithe.
     if( aid.down.cost.damage > 0 ) {
-        you.apply_damage( nullptr, bodypart_id( "torso" ), aid.down.cost.damage );
+        you.apply_damage( nullptr, body_part_torso, aid.down.cost.damage );
     }
     if( aid.down.cost.pain > 0 ) {
         you.mod_pain( aid.down.cost.pain );

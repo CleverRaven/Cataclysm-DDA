@@ -22,6 +22,7 @@
 #include "item.h"
 #include "itype.h"
 #include "item_location.h"
+#include "iuse_actor.h"
 #include "memory_fast.h"
 #include "npctalk.h"
 #include "pickup.h"
@@ -74,6 +75,19 @@ enum class close_tile_result {
     CLOSE_TILE_RESULT_LAST
 };
 
+enum class repair_stage : int {
+    // INIT should be zero. In some scenarios (vehicle welder), activity value default to zero.
+    INIT = 0,       // Haven't found repeat value yet.
+    ONCE = 1,       // Attempt repair (and refit if possible) just once
+    // value 2 obsolete - previously used for reinforcement
+    FULL = 3,       // Continue repairing until damage==0 (and until refitted if possible)
+    EVENT = 4,      // Continue repairing (and refit if possible) until something interesting happens
+    REFIT_ONCE = 5, // Try refitting once, but don't repair
+    REFIT_FULL = 6, // Continue refitting until item fits, but don't repair
+    CANCEL = 7,     // Stop repeating
+    LAST = 8
+};
+
 template<>
 struct enum_traits<open_tile_result> {
     static constexpr open_tile_result last = open_tile_result::OPEN_TILE_RESULT_LAST;
@@ -81,6 +95,11 @@ struct enum_traits<open_tile_result> {
 template<>
 struct enum_traits<close_tile_result> {
     static constexpr close_tile_result last = close_tile_result::CLOSE_TILE_RESULT_LAST;
+};
+template<>
+struct enum_traits<repair_stage> {
+    static constexpr repair_stage last =
+        repair_stage::LAST;
 };
 
 /**
@@ -167,7 +186,8 @@ class multi_zone_activity_actor : public activity_actor
         /** Check whether activity can be done immediately if it has requirements */
         requirement_check_result check_requirements( Character &you, activity_reason_info &act_info,
                 const tripoint_abs_ms &src, const tripoint_bub_ms &src_loc,
-                const std::unordered_set<tripoint_abs_ms> &src_set, bool check_only = false );
+                const std::unordered_set<tripoint_abs_ms> &src_set, bool &missing_items_reported,
+                bool check_only = false );
         // assigns fetch activity to find provided requirements
         requirement_check_result fetch_requirements( Character &you, requirement_id what_we_need,
                 activity_reason_info &act_info, const tripoint_abs_ms &src, const tripoint_bub_ms &src_loc,
@@ -492,6 +512,27 @@ class multi_butchery_activity_actor : public multi_zone_activity_actor
         static std::unique_ptr<activity_actor> deserialize( JsonValue & );
 };
 
+class multi_dissection_activity_actor : public multi_zone_activity_actor
+{
+    public:
+        using multi_zone_activity_actor::multi_zone_activity_actor;
+        const activity_id &get_type() const override {
+            static const activity_id ACT_MULTIPLE_DISSECT( "ACT_MULTIPLE_DISSECT" );
+            return ACT_MULTIPLE_DISSECT;
+        }
+        activity_reason_info multi_activity_can_do( Character &you,
+                const tripoint_bub_ms &src_loc ) override;
+        std::optional<requirement_id> multi_activity_requirements( Character &you,
+                activity_reason_info &act_info, const tripoint_bub_ms &src_loc,
+                const zone_data *zone = nullptr ) override;
+        bool multi_activity_do( Character &you, const activity_reason_info &act_info,
+                                const tripoint_abs_ms &src, const tripoint_bub_ms &src_loc ) override;
+        std::unique_ptr<activity_actor> clone() const override {
+            return std::make_unique<multi_dissection_activity_actor>( *this );
+        }
+        static std::unique_ptr<activity_actor> deserialize( JsonValue & );
+};
+
 // find and retrieve items for the front multi-activity of the backlog
 // NOTE: ACT_FETCH_REQUIRED is not a multi-activity but still uses the framework
 class fetch_required_activity_actor : public multi_zone_activity_actor
@@ -510,9 +551,14 @@ class fetch_required_activity_actor : public multi_zone_activity_actor
             return ACT_FETCH_REQUIRED;
         }
 
+        // from last requirements_map call
+        enum class fetch_plan : int { met, fetching, cannot_supply };
+        fetch_plan last_plan = fetch_plan::fetching; // NOLINT(cata-serialize)
+
         void set_npc_fetch_history( Character &you );
         std::vector<std::tuple<tripoint_bub_ms, itype_id, int>> requirements_map( Character &you,
                 int distance = MAX_VIEW_DISTANCE );
+        // true when this turn's fetch step is over: item moved or task called off
         bool fetch_activity( Character &you, const tripoint_bub_ms &src_loc,
                              const activity_id &activity_to_restore, int distance = MAX_VIEW_DISTANCE );
         // is the front of the activity backlog a multi-activity?
@@ -633,6 +679,32 @@ class autodrive_activity_actor : public activity_actor
 
         std::unique_ptr<activity_actor> clone() const override {
             return std::make_unique<autodrive_activity_actor>( *this );
+        }
+
+        void serialize( JsonOut &jsout ) const override;
+        static std::unique_ptr<activity_actor> deserialize( JsonValue &jsin );
+};
+
+/**
+* Currently contains no state data;
+* see Character::omt_path and related functions
+*/
+class autotravel_activity_actor : public activity_actor
+{
+    public:
+        autotravel_activity_actor() = default;
+
+        const activity_id &get_type() const override {
+            static const activity_id ACT_TRAVELLING( "ACT_TRAVELLING" );
+            return ACT_TRAVELLING;
+        }
+
+        void start( player_activity &, Character & ) override {};
+        void do_turn( player_activity &act, Character &who ) override;
+        void finish( player_activity &, Character & ) override {};
+
+        std::unique_ptr<activity_actor> clone() const override {
+            return std::make_unique<autotravel_activity_actor>( *this );
         }
 
         void serialize( JsonOut &jsout ) const override;
@@ -1920,8 +1992,7 @@ class close_tile_activity_actor : public activity_actor
 class consume_activity_actor : public activity_actor
 {
     private:
-        item_location consume_location;
-        item consume_item;
+        liquid_wrapper consume_location; // NOLINT(cata-serialize)
         bool was_canceled = false;
         // whether to show the consume menu after this activity finishes
         bool reprompt_consume_menu = false;
@@ -1931,16 +2002,27 @@ class consume_activity_actor : public activity_actor
          */
         bool can_resume_with_internal( const activity_actor &other, const Character & ) const override {
             const consume_activity_actor &c_actor = static_cast<const consume_activity_actor &>( other );
-            return consume_location == c_actor.consume_location &&
-                   was_canceled == c_actor.was_canceled && &consume_item == &c_actor.consume_item;
+            return consume_location.standard_item == c_actor.consume_location.standard_item &&
+                   was_canceled == c_actor.was_canceled;
         }
     public:
         explicit consume_activity_actor( const item_location &consume_location,
                                          bool reprompt_consume_menu = false ) :
             consume_location( consume_location ), reprompt_consume_menu( reprompt_consume_menu ) {}
 
-        explicit consume_activity_actor( const item &consume_item, bool reprompt_consume_menu = false ) :
-            consume_item( consume_item ), reprompt_consume_menu( reprompt_consume_menu ) {}
+        //explicitly copies the item from the liquid_wrapper but decrements the wrapper item's charges
+        explicit consume_activity_actor( const liquid_wrapper &consume_location,
+                                         bool reprompt_consume_menu = false ) :
+            consume_location( consume_location ), reprompt_consume_menu( reprompt_consume_menu ) {
+        }
+
+        const item_location &location() const {
+            return consume_location.standard_item;
+        }
+        // false once food is gone, taken or not found by a load
+        bool has_food() const {
+            return consume_location.standard_item.valid();
+        }
 
         const activity_id &get_type() const override {
             static const activity_id ACT_CONSUME( "ACT_CONSUME" );
@@ -1954,6 +2036,34 @@ class consume_activity_actor : public activity_actor
 
         std::unique_ptr<activity_actor> clone() const override {
             return std::make_unique<consume_activity_actor>( *this );
+        }
+
+        void serialize( JsonOut &jsout ) const override;
+        static std::unique_ptr<activity_actor> deserialize( JsonValue &jsin );
+};
+
+// meal from a camp's larder, eaten over its consume time; portion leaves the larder only when
+// the meal ends, so an interrupted meal takes nothing
+class camp_meal_activity_actor : public activity_actor
+{
+    private:
+        tripoint_abs_omt camp;
+        int kcal = 0;
+
+    public:
+        camp_meal_activity_actor( const tripoint_abs_omt &camp, int kcal ) : camp( camp ), kcal( kcal ) {}
+
+        const activity_id &get_type() const override {
+            static const activity_id ACT_CAMP_MEAL( "ACT_CAMP_MEAL" );
+            return ACT_CAMP_MEAL;
+        }
+
+        void start( player_activity &act, Character &who ) override;
+        void do_turn( player_activity &, Character & ) override {}
+        void finish( player_activity &act, Character &who ) override;
+
+        std::unique_ptr<activity_actor> clone() const override {
+            return std::make_unique<camp_meal_activity_actor>( *this );
         }
 
         void serialize( JsonOut &jsout ) const override;
@@ -2066,6 +2176,48 @@ class unload_activity_actor : public activity_actor
         static std::unique_ptr<activity_actor> deserialize( JsonValue &jsin );
 };
 
+/**
+* moving a liquid from a source to a destination
+* see handle_liquid.cpp
+* TODO: this activity is effectively unused; once we have better activity queueing,
+* it needs to handle liquids on a per-turn basis instead of instantaneously;
+* construct an actor and call actor.handle_liquid() directly
+*/
+class fill_liquid_activity_actor : public activity_actor
+{
+    private:
+        fill_liquid_activity_actor() = default;
+        liquid_wrapper source;
+        liquid_dest_opt destination;
+        int dest_container_search_radius;
+
+    public:
+        explicit fill_liquid_activity_actor( const liquid_wrapper &source,
+                                             const liquid_dest_opt &destination, int dest_container_search_radius = 0 ) :
+            source( source ), destination( destination ),
+            dest_container_search_radius( dest_container_search_radius ) {
+        };
+        const activity_id &get_type() const override {
+            static const activity_id ACT_FILL_LIQUID( "ACT_FILL_LIQUID" );
+            return ACT_FILL_LIQUID;
+        }
+
+        void start( player_activity &, Character & ) override {};
+        void do_turn( player_activity &, Character &who ) override;
+        void handle_liquid( Character &who );
+        void finish( player_activity &, Character & ) override {};
+        void finish();
+
+        void reprompt();
+
+        std::unique_ptr<activity_actor> clone() const override {
+            return std::make_unique<fill_liquid_activity_actor>( *this );
+        }
+
+        void serialize( JsonOut &jsout ) const override;
+        static std::unique_ptr<activity_actor> deserialize( JsonValue &jsin );
+};
+
 class craft_activity_actor : public activity_actor
 {
     public:
@@ -2088,6 +2240,16 @@ class craft_activity_actor : public activity_actor
         float cached_workbench_multiplier; // NOLINT(cata-serialize)
         bool use_cached_workbench_multiplier; // NOLINT(cata-serialize)
         bool check_if_craft_okay( item_location &craft_item, Character &crafter );
+
+        // Legacy migration: older saves have step recipes with item_counter but no
+        // current_step/step_progress. Derive step state once, before any work or
+        // exertion computation. Guard ensures this runs at most once.
+        void migrate_craft_step( Character &crafter );
+        // Mode is derived from craft state every turn so wakeup handlers that
+        // advance current_step do not need to reach into the live actor.
+        mode derive_mode() const;
+        // returns whether we abort do_turn early
+        bool unattended_craft_step( player_activity &act, Character &crafter );
     public:
         craft_activity_actor( item_location &it, bool is_long );
 
@@ -2263,7 +2425,7 @@ class stash_activity_actor: public activity_actor
 class harvest_activity_actor : public activity_actor
 {
     public:
-        explicit harvest_activity_actor( const tripoint_bub_ms &target,
+        explicit harvest_activity_actor( const tripoint_abs_ms &target,
                                          bool auto_forage = false ) :
             target( target ), auto_forage( auto_forage ) {};
 
@@ -2284,7 +2446,7 @@ class harvest_activity_actor : public activity_actor
         static std::unique_ptr<activity_actor> deserialize( JsonValue &jsin );
 
     private:
-        tripoint_bub_ms target;
+        tripoint_abs_ms target;
         bool exam_furn = false;
         bool nectar = false;
         bool auto_forage = false;
@@ -2377,20 +2539,20 @@ class milk_activity_actor : public activity_actor
 {
     public:
         milk_activity_actor() = default;
-        milk_activity_actor( int moves, int moves_per_unit, tripoint_abs_ms coords,
-                             liquid_dest_opt &target, bool milking_tie = true ) : total_moves( moves ),
-            moves_per_unit( moves_per_unit ), monster_coords( coords ), target( target ),
-            milking_tie( milking_tie ) {}
-
+        milk_activity_actor( int target_units, time_duration time_per_unit, tripoint_abs_ms coords,
+                             liquid_dest_opt &target, bool milking_tie = true ) : target_units( target_units ),
+            time_per_unit( time_per_unit ), monster_coords( coords ), target( target ),
+            milking_tie( milking_tie ) {
+        };
         const activity_id &get_type() const override {
             static const activity_id ACT_MILK( "ACT_MILK" );
             return ACT_MILK;
         }
 
-        void start( player_activity &act, Character &/*who*/ ) override;
-        void do_turn( player_activity &/*act*/, Character &/*who*/ ) override;
-        void finish( player_activity &act, Character &who ) override;
-        void canceled( player_activity &/*act*/, Character &/*who*/ ) override {}
+        void start( player_activity &, Character & ) override;
+        void do_turn( player_activity &, Character & ) override;
+        void finish( player_activity &act, Character & ) override;
+        void canceled( player_activity &, Character & ) override {};
 
         std::unique_ptr<activity_actor> clone() const override {
             return std::make_unique<milk_activity_actor>( *this );
@@ -2400,12 +2562,12 @@ class milk_activity_actor : public activity_actor
         static std::unique_ptr<activity_actor> deserialize( JsonValue &jsin );
 
     private:
-        int total_moves {};
-        int moves_per_unit;
+        int target_units;
+        time_duration time_per_unit;
         tripoint_abs_ms monster_coords;
         liquid_dest_opt target;
-        bool milking_tie; // was the monster tied due to milking.
-        time_point next_unit_move;
+        bool milking_tie = true; // was the monster tied due to milking.
+        int turns_until_next_unit = 0;
 };
 
 class shearing_activity_actor : public activity_actor
@@ -2844,7 +3006,7 @@ class build_construction_activity_actor : public activity_actor
             return ACT_BUILD;
         }
 
-        void start( player_activity &, Character & ) override {};
+        void start( player_activity &act, Character & ) override;
         void do_turn( player_activity &act, Character &you ) override;
         void finish( player_activity &, Character & ) override {};
 
@@ -2860,6 +3022,8 @@ class build_construction_activity_actor : public activity_actor
 
     private:
         tripoint_abs_ms construction_location;
+        // not saved; the first turn after loading sets it again
+        construction_id building = construction_id( -1 ); // NOLINT(cata-serialize)
 
 };
 
@@ -3803,6 +3967,7 @@ class forage_activity_actor : public activity_actor
         int moves;
 };
 
+// mends item faults
 class mend_item_activity_actor : public activity_actor
 {
     public:
@@ -3835,13 +4000,86 @@ class mend_item_activity_actor : public activity_actor
         fault_fix_id mending_method;
 };
 
+/*
+* HACK: Provides vehicle power to pseudo items for repair_item_activity_actor
+* An item_location for vehicle-mounted tools would be preferable!
+*/
+struct weldrig_hack {
+    std::optional<vpart_reference> part_with_pseudo_tool;
+    item pseudo_tool;
+
+    weldrig_hack() : part_with_pseudo_tool( std::nullopt ) {}
+
+    bool init( itype_id vp_tool_id, const tripoint_bub_ms &vp_pos );
+    // get pointer to either `pseudo` or the tool used at `part`
+    // should be called every time access to the item is needed
+    item *get_item();
+    // drains ammo used in `pseudo` from `part`
+    void vehicle_drain();
+};
+
+// mends item degradation, refits if necessary
+class repair_item_activity_actor : public activity_actor
+{
+    public:
+        explicit repair_item_activity_actor( const item_location &repaired_item = item_location::nowhere,
+                                             const item_location &tool_to_repair_with = item_location::nowhere,
+                                             std::optional<std::pair<itype_id, tripoint_bub_ms>> vp_tool = std::nullopt,
+                                             const std::string &repair_iuse_actor_name = "repair_item",
+                                             repair_stage stage = repair_stage::INIT,
+                                             bool no_menu = false ) :
+            repaired_item( repaired_item ), tool_to_repair_with( tool_to_repair_with ), vp_tool( vp_tool ),
+            repair_iuse_actor_name( repair_iuse_actor_name ), stage( stage ), no_menu( no_menu ) {
+        };
+
+        const activity_id &get_type() const override {
+            static const activity_id ACT_REPAIR_ITEM( "ACT_REPAIR_ITEM" );
+            return ACT_REPAIR_ITEM;
+        }
+
+        static repair_stage repeat_menu( const std::string &title, repair_stage last_selection,
+                                         bool can_refit );
+
+        void start( player_activity &act, Character & ) override;
+        void do_turn( player_activity &, Character & ) override;
+        void finish( player_activity &act, Character &who ) override;
+
+        // every activity turn the repaired item AND repair tool must be re-validated
+        // TODO: no way to item_location wrap a weldrig_hack pseudo-item
+        item *get_repair_tool( player_activity &act );
+
+        void init_repair( player_activity &act, Character &who, const repair_item_actor *repair_iuse,
+                          item &repair_tool );
+        void do_repair( player_activity &act, Character &who, const repair_item_actor *repair_iuse,
+                        item &repair_tool );
+
+        std::unique_ptr<activity_actor> clone() const override {
+            return std::make_unique<repair_item_activity_actor>( *this );
+        }
+
+        void serialize( JsonOut &jsout ) const override;
+        static std::unique_ptr<activity_actor> deserialize( JsonValue &jsin );
+
+    private:
+        item_location repaired_item;
+        item_location tool_to_repair_with;
+        // for `weldrig_hack`
+        std::optional<std::pair<itype_id, tripoint_bub_ms>> vp_tool;
+        std::string repair_iuse_actor_name;
+        repair_stage stage;
+        // whether to prompt the repair menu during the activity
+        bool no_menu;
+
+        weldrig_hack w_hack; // NOLINT(cata-serialize)
+};
+
 class fix_wound_activity_actor : public activity_actor
 {
     public:
         fix_wound_activity_actor( time_duration initial_moves, bodypart_id healed_bp,
-                                  wound_type_id mended_wound, wound_fix_id mending_method ) :
+                                  wound_type_id mended_wound, wound_fix_id mending_method, int amount ) :
             initial_moves( initial_moves ), healed_bp( healed_bp ),
-            mended_wound( mended_wound ), mending_method( mending_method ) { }
+            mended_wound( mended_wound ), mending_method( mending_method ), amount( amount ) { }
 
         const activity_id &get_type() const override {
             static const activity_id ACT_TREAT_WOUND( "ACT_TREAT_WOUND" );
@@ -3863,8 +4101,10 @@ class fix_wound_activity_actor : public activity_actor
         fix_wound_activity_actor() = default;
         time_duration initial_moves; // NOLINT(cata-serialize)
         bodypart_id healed_bp;
+        // todo: pass std::<vector> instead of a single id
         wound_type_id mended_wound;
         wound_fix_id mending_method;
+        int amount;
 };
 
 class gunmod_add_activity_actor : public activity_actor
@@ -3929,7 +4169,8 @@ class longsalvage_activity_actor : public activity_actor
 {
     public:
         longsalvage_activity_actor() = default;
-        explicit longsalvage_activity_actor( int index ) : index( index ) {}
+        explicit longsalvage_activity_actor( const item_location &salvage_tool ) : salvage_tool(
+                salvage_tool ) {}
 
         const activity_id &get_type() const override {
             static const activity_id ACT_LONGSALVAGE( "ACT_LONGSALVAGE" );
@@ -3948,7 +4189,7 @@ class longsalvage_activity_actor : public activity_actor
         static std::unique_ptr<activity_actor> deserialize( JsonValue &jsin );
 
     private:
-        int index;
+        item_location salvage_tool;
 };
 
 class mop_activity_actor : public activity_actor

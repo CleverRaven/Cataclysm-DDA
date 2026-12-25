@@ -93,6 +93,11 @@ bool talker_npc::will_talk_to_u( const Character &you, bool force ) const
         }
         me_npc->set_known_to_u( true );
     }
+    if( me_npc->get_faction() && me_npc->get_faction()->wont_talk_to_you() ) {
+        add_msg( _( "%s wants nothing to do with you." ), me_npc->get_faction()->get_name() );
+        return false;
+    }
+
     // This is necessary so that we don't bug the player over and over
     if( me_npc->get_attitude() == NPCATT_TALK ) {
         me_npc->set_attitude( NPCATT_NULL );
@@ -338,45 +343,44 @@ enum consumption_result {
 
 // Returns true if we destroyed the item through consumption
 // does not try to consume contents
-static consumption_result try_consume( npc &p, item &it, std::string &reason )
+static consumption_result try_consume( npc &p, item_location &it, std::string &reason )
 {
     // TODO: Unify this with 'player::consume_item()'
-    item &to_eat = it;
-    if( to_eat.is_null() ) {
+    if( it->is_null() ) {
         debugmsg( "Null item to try_consume." );
         return REFUSED;
     }
-    const auto &comest = to_eat.get_comestible();
+    const auto &comest = it->get_comestible();
     if( !comest ) {
         // Don't inform the player that we don't want to eat the lighter
         return REFUSED;
     }
 
-    if( !p.will_accept_from_player( it ) ) {
+    if( !p.will_accept_from_player( *it ) ) {
         reason = p.chat_snippets().snip_consume_cant_accept.translated();
         return REFUSED;
     }
 
     // TODO: Make it not a copy+paste from player::consume_item
     int amount_used = 1;
-    if( to_eat.is_food() ) {
-        if( !p.can_consume_as_is( to_eat ) ) {
+    if( it->is_food() ) {
+        if( !p.can_consume_as_is( *it ) ) {
             reason = p.chat_snippets().snip_consume_cant_consume.translated();
             return REFUSED;
         } else {
-            if( to_eat.rotten() && !p.as_character()->has_trait( trait_SAPROVORE ) ) {
+            if( it->rotten() && !p.as_character()->has_trait( trait_SAPROVORE ) ) {
                 //TODO: once npc needs are operational again check npc hunger state and allow eating if desperate
                 reason = p.chat_snippets().snip_consume_rotten.translated();
                 return REFUSED;
             }
 
-            const time_duration &consume_time = p.get_consume_time( to_eat );
+            const time_duration &consume_time = p.get_consume_time( *it );
             p.mod_moves( -to_moves<int>( consume_time ) );
-            p.consume( to_eat );
+            p.consume( it );
             reason = p.chat_snippets().snip_consume_eat.translated();
         }
 
-    } else if( to_eat.is_medication() ) {
+    } else if( it->is_medication() ) {
         if( !comest->tool.is_null() ) {
             bool has = p.has_amount( comest->tool, 1 );
             if( item::count_by_charges( comest->tool ) ) {
@@ -391,8 +395,8 @@ static consumption_result try_consume( npc &p, item &it, std::string &reason )
             p.use_charges( comest->tool, 1 );
             reason = p.chat_snippets().snip_consume_med.translated();
         }
-        if( to_eat.type->has_use() ) {
-            amount_used = to_eat.type->invoke( &p, to_eat, p.pos_bub() ).value_or( 0 );
+        if( it->type->has_use() ) {
+            amount_used = it->type->invoke( &p, it, p.pos_bub() ).value_or( 0 );
             if( amount_used <= 0 ) {
                 reason = p.chat_snippets().snip_consume_nocharge.translated();
                 return REFUSED;
@@ -400,14 +404,14 @@ static consumption_result try_consume( npc &p, item &it, std::string &reason )
             reason = p.chat_snippets().snip_consume_use_med.translated();
         }
 
-        p.consume_effects( to_eat );
-        to_eat.charges -= amount_used;
+        p.consume_effects( *it );
+        it->charges -= amount_used;
         p.mod_moves( -to_moves<int>( 1_seconds ) * 2.5 );
     } else {
-        debugmsg( "Unknown comestible type of item: %s\n", to_eat.tname() );
+        debugmsg( "Unknown comestible type of item: %s\n", it->tname() );
     }
 
-    if( to_eat.charges > 0 ) {
+    if( it.valid() && it->charges > 0 ) {
         return CONSUMED_SOME;
     }
 
@@ -453,7 +457,7 @@ std::string talker_npc::give_item_to( const bool to_use )
                    given.typeId().str(), new_weapon_value );
     if( to_use ) {
         // Eating first, to avoid evaluating bread as a weapon
-        const consumption_result consume_res = try_consume( *me_npc, given, reason );
+        const consumption_result consume_res = try_consume( *me_npc, loc, reason );
         if( consume_res != REFUSED ) {
             player_character.mod_moves( -to_moves<int>( 1_seconds ) );
             if( consume_res == CONSUMED_ALL ) {
@@ -839,7 +843,7 @@ std::string talker_npc_const::evaluation_by( const_talker const &alpha ) const
 
 bool talker_npc_const::has_activity() const
 {
-    return !me_npc->activity.is_null();
+    return !me_npc->activity.is_null() || me_npc->get_suspended_task();
 }
 
 bool talker_npc_const::is_myclass( const npc_class_id &class_to_check ) const

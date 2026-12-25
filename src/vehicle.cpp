@@ -6350,9 +6350,9 @@ void vehicle::idle( map &here, bool on_map )
         item_location base = turret_query( *turret ).base();
         // Notify player about status of a turret if they're on the same tile
         if( player_at_controls || player_character.pos_abs( ) == base.pos_abs() ) {
-            base->process( here, &player_character, base.pos_bub( here ) );
+            base->process( here, &player_character, base.pos_bub( here ), base );
         } else {
-            base->process( here, nullptr, base.pos_bub( here ) );
+            base->process( here, nullptr, base.pos_bub( here ), base );
         }
     }
 }
@@ -6468,20 +6468,33 @@ void vehicle::make_active( item_location &loc )
     active_items.add( target, cargo_part->mount );
 }
 
-int vehicle::add_charges( map &here, vehicle_part &vp, const item &itm )
+std::optional<vehicle_stack::iterator> vehicle::add_charges_where( map &here, vehicle_part &vp,
+        const item &itm, int &added )
 {
+    added = 0;
     if( !itm.count_by_charges() ) {
         debugmsg( "Add charges was called for an item not counted by charges!" );
-        return 0;
+        return std::nullopt;
     }
     const int ret = get_items( vp ).amount_can_fit( itm );
     if( ret == 0 ) {
-        return 0;
+        return std::nullopt;
     }
 
     item itm_copy = itm;
     itm_copy.charges = ret;
-    return add_item( here, vp, itm_copy ) ? ret : 0;
+    std::optional<vehicle_stack::iterator> where = add_item( here, vp, itm_copy );
+    if( where ) {
+        added = ret;
+    }
+    return where;
+}
+
+int vehicle::add_charges( map &here, vehicle_part &vp, const item &itm )
+{
+    int added = 0;
+    add_charges_where( here, vp, itm, added );
+    return added;
 }
 
 std::optional<vehicle_stack::iterator> vehicle::add_item( map &here, vehicle_part &vp,
@@ -8452,9 +8465,10 @@ const std::set<tripoint_abs_ms> &vehicle::get_points( const bool force_refresh,
 
 void vehicle::part_project_points( const tripoint_rel_ms &dp )
 {
+    update_projected_active_fakes();
     for( int p = 0; p < part_count(); p++ ) {
         vehicle_part &vp = parts.at( p );
-        if( vp.removed || !vp.is_real_or_active_fake() ) {
+        if( vp.removed || !vp.is_real_or_projected_active_fake() ) {
             continue;
         }
 
@@ -8474,6 +8488,13 @@ std::set<tripoint_abs_ms> vehicle::get_projected_part_points() const
 
     for( int p = 0; p < part_count(); p++ ) {
         const vehicle_part &vp = parts.at( p );
+        if( vp.removed || !vp.is_real_or_projected_active_fake() ) {
+            continue;
+        }
+        const vpart_info &info = vp.info();
+        if( !vp.is_fake && info.location != vpart_location_structure && !info.has_flag( VPFLAG_ROTOR ) ) {
+            continue;
+        }
         projected_points.insert( vp.next_pos );
     }
     return projected_points;

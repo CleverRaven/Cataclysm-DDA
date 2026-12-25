@@ -15,6 +15,7 @@
       "practice_biokin_breathe_skin",
       "practice_biokin_flexibility",
       "practice_biokin_dash",
+      "practice_biokin_hurling_punch",
       "practice_biokin_climate_control",
       "practice_biokin_enhance_mobility",
       "practice_biokin_armor_skin",
@@ -282,7 +283,65 @@
   {
     "type": "recipe",
     "activity_level": "LIGHT_EXERCISE",
-    "name": "contemplation: armor skin",
+    "name": "contemplation: catapult punch",
+    "id": "practice_biokin_hurling_punch",
+    "description": "Contemplate your powers and improve your ability to send targets flying with your unarmed strikes.\n\nPower Difficulty: 3\n\nCurrent Power Level: <u_spell_level:biokin_hurling_punch>",
+    "category": "CC_*",
+    "subcategory": "CSC_*_NESTED",
+    "skill_used": "metaphysics",
+    "difficulty": 0,
+    "time": "0 s",
+    "autolearn": false,
+    "proficiencies": [ { "proficiency": "prof_contemplation_biokinesis", "required": false } ],
+    "tools": [
+      [
+        [ "matrix_crystal_drained", -1 ],
+        [ "black_nether_crystal_pseudo_tool", -1 ],
+        [ "matrix_crystal_biokinesis", -1 ],
+        [ "matrix_crystal_biokinesis_artifact", -1 ]
+      ]
+    ],
+    "flags": [ "SECRET", "BLIND_EASY", "NO_MANIP", "AFFECTED_BY_PAIN", "NO_BENCH", "NO_ENCHANTMENT" ],
+    "result_eocs": [
+      {
+        "id": "EOC_PRACTICE_BIOKIN_HURLING_PUNCH",
+        "condition": { "u_has_trait": "BIOKINETIC" },
+        "effect": [
+          { "set_string_var": "biokin_hurling_punch", "target_var": { "u_val": "latest_studied_power_name" } },
+          { "run_eocs": "EOC_PSI_STUDYING_BIOKIN_POWER_SETUP" },
+          {
+            "if": { "math": [ "u_spell_level('biokin_hurling_punch') >= 1" ] },
+            "then": { "run_eocs": [ "EOC_PSI_STUDYING_POWER_BEGIN", "EOC_PSI_STUDYING_POWER_SIDE_EFFECTS" ] },
+            "else": [
+              { "run_eocs": [ "EOC_PSI_STUDYING_POWER_INITIAL_SETUP", "EOC_PSI_PRACTICE_FOCUS_MOD" ] },
+              {
+                "run_eocs": "EOC_PRACTICE_BIOKIN_HURLING_PUNCH_LEARNING",
+                "time_in_future": [
+                  { "math": [ "learn_new_power_lower_time_bound(u_latest_studied_power_difficulty)" ] },
+                  { "math": [ "learn_new_power_upper_time_bound(u_latest_studied_power_difficulty)" ] }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PRACTICE_BIOKIN_HURLING_PUNCH_LEARNING",
+    "condition": {
+      "and": [
+        { "compare_string": [ "biokin_hurling_punch", { "u_val": "latest_studied_power_name" } ] },
+        { "test_eoc": "EOC_CONDITION_PSI_REQUIRED_FOR_LEARNING_NEW_POWER" }
+      ]
+    },
+    "effect": [ { "run_eocs": "EOC_PRACTICE_PSIONICS_FINAL_LEARNING_CHECK" } ]
+  },
+  {
+    "type": "recipe",
+    "activity_level": "LIGHT_EXERCISE",
+    "name": "contemplation: hardened skin",
     "id": "practice_biokin_armor_skin",
     "description": "Contemplate your powers and improve your ability to harden your flesh against incoming damage.\n\nPower Difficulty: 4\n\nCurrent Power Level: <u_spell_level:biokin_armor_skin>",
     "category": "CC_*",

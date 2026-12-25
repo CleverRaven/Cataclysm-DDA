@@ -10,8 +10,13 @@ Runtime selects the matching artifact via SDL_GetGPUShaderFormats; build-time
 translation avoids the SPIRV-Cross + DXIL runtime dependency that
 SDL_shadercross would otherwise require at runtime.
 
-Invoked by Make/CMake/MSVC build rules for tiles builds. Skips writing if
-the source is older than the artifact.
+Invoked by Make/CMake/MSVC/Gradle build rules for tiles builds. Artifacts
+fresher than their source (and than any included .glsl file) are left alone,
+so a build where the artifacts were shipped prebuilt - as the release
+workflow does - needs none of the tools below.
+
+Tools required (only when something actually needs rebuilding;
+override via env vars when not on PATH):
 
 Tools required (override via env vars when not on PATH):
   GLSLANG          - glslangValidator binary  (default: glslangValidator)
@@ -58,6 +63,32 @@ def stage_for_source(src: Path) -> str:
         "Unsupported shader stage extension: {} "
         "(expected .frag or .vert)".format(suffix)
     )
+
+
+def include_mtime(shader_dir: Path) -> float:
+    """Newest mtime of the shared .glsl includes, or 0 when there are none."""
+    return max(
+        (p.stat().st_mtime for p in shader_dir.glob("*.glsl")),
+        default=0.0,
+    )
+
+
+def artifact_path(src: Path, fmt: str) -> Path:
+    return src.with_suffix(src.suffix + ".{}".format(fmt))
+
+
+def needs_rebuild(src: Path, formats: set[str], includes_mtime: float) -> bool:
+    """True when any artifact for this source is stale or missing."""
+    src_mtime = max(src.stat().st_mtime, includes_mtime)
+    spv = artifact_path(src, "spv")
+    if not spv.is_file() or spv.stat().st_mtime < src_mtime:
+        return True
+    for fmt in ("dxil", "msl"):
+        if fmt in formats:
+            art = artifact_path(src, fmt)
+            if not art.is_file() or art.stat().st_mtime < spv.stat().st_mtime:
+                return True
+    return False
 
 
 def compile_glsl_to_spv(glslang: str, src: Path, dst: Path) -> None:
@@ -130,6 +161,23 @@ def main() -> int:
     if formats & {"dxil", "msl"}:
         formats.add("spv")
 
+    if args.shader:
+        sources = [args.shader]
+    else:
+        sources = collect_sources(args.shader_dir)
+    if not sources:
+        print("build_shaders: no shader sources found in {}".format(
+              shader_dir), file=sys.stderr)
+
+    includes_mtime = include_mtime(args.shader_dir)
+    stale = [s for s in sources if needs_rebuild(s, formats, includes_mtime)]
+    if not stale:
+        print("build_shaders: artifacts up to date")
+        if args.stamp is not None:
+            args.stamp.parent.mkdir(parents=True, exist_ok=True)
+            args.stamp.touch()
+        return 0
+
     try:
         glslang = find_tool("GLSLANG", "glslangValidator")
         shadercross = None
@@ -139,16 +187,8 @@ def main() -> int:
         print("build_shaders: {}".format(exc), file=sys.stderr)
         return 3
 
-    if args.shader:
-        sources = [args.shader]
-    else:
-        sources = collect_sources(args.shader_dir)
-    if not sources:
-        print("build_shaders: no shader sources found in {}".format(
-              shader_dir), file=sys.stderr)
-
     try:
-        for src in sources:
+        for src in stale:
             spv = src.with_suffix(src.suffix + ".spv")
             if "spv" in formats:
                 print("build_shaders: {} -> {}".format(src.name, spv.name))

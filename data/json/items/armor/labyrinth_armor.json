@@ -1,0 +1,219 @@
+[
+  {
+    "id": "armor_nl_bronze_chestplate",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "category": "armor",
+    "name": { "str": "polyhedral chestplate" },
+    "description": "Burnished bronze shaped into a harsh-angled plate over twinkling mail, held together by bone-like chains with tight-fitting clasps.  It lacks the gaps and rivets of hand-made armor, flowing from plate to mail quite suddenly.",
+    "weight": "21175 g",
+    "volume": "17500 ml",
+    "price": "600 USD",
+    "price_postapoc": "120 USD",
+    "to_hit": { "grip": "none", "length": "short", "surface": "any", "balance": "clumsy" },
+    "material": [ "cyber_bone", "fancy_bronze", "fancy_bronze_chain" ],
+    "symbol": "[",
+    "color": "light_red",
+    "warmth": 20,
+    "longest_side": "60 cm",
+    "material_thickness": 4,
+    "flags": [ "OUTER", "STURDY", "CONDUCTIVE", "ALLOWS_GASTROPOD_FOOT", "ALLOWS_LEG_TENTACLES" ],
+    "max_worn": 1,
+    "armor": [
+      {
+        "material": [
+          { "type": "fancy_bronze", "covered_by_mat": 95, "thickness": 3.1 },
+          { "type": "fancy_bronze_chain", "covered_by_mat": 100, "thickness": 1.2 },
+          { "type": "cyber_bone", "covered_by_mat": 1, "thickness": 1.0 }
+        ],
+        "covers": [ "torso" ],
+        "specifically_covers": [ "torso_upper" ],
+        "coverage": 100,
+        "cover_vitals": 98,
+        "encumbrance": 18
+      },
+      {
+        "material": [
+          { "type": "fancy_bronze", "covered_by_mat": 95, "thickness": 2.5 },
+          { "type": "fancy_bronze_chain", "covered_by_mat": 100, "thickness": 1.2 },
+          { "type": "cyber_bone", "covered_by_mat": 1, "thickness": 1.0 }
+        ],
+        "covers": [ "torso" ],
+        "specifically_covers": [ "torso_lower" ],
+        "cover_vitals": 100,
+        "coverage": 100
+      },
+      {
+        "material": [
+          { "type": "fancy_bronze", "covered_by_mat": 90, "thickness": 3 },
+          { "type": "fancy_bronze_chain", "covered_by_mat": 100, "thickness": 1.2 },
+          { "type": "cyber_bone", "covered_by_mat": 1, "thickness": 1.0 }
+        ],
+        "covers": [ "leg_l", "leg_r", "gastropod_foot" ],
+        "specifically_covers": [ "leg_hip_l", "leg_hip_r", "leg_hip_gastropod_l", "leg_hip_gastropod_r" ],
+        "coverage": 100,
+        "encumbrance": 6,
+        "cover_vitals": 90
+      },
+      {
+        "material": [
+          { "type": "fancy_bronze", "covered_by_mat": 95, "thickness": 3 },
+          { "type": "fancy_bronze_chain", "covered_by_mat": 100, "thickness": 1.2 },
+          { "type": "cyber_bone", "covered_by_mat": 1, "thickness": 1.0 }
+        ],
+        "covers": [
+          "tentacle_lower_front_l",
+          "tentacle_lower_middle_l",
+          "tentacle_lower_rear_l",
+          "tentacle_lower_front_r",
+          "tentacle_lower_middle_r",
+          "tentacle_lower_rear_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 6,
+        "cover_vitals": 90,
+        "specifically_covers": [
+          "tentacle_lower_front_base_l",
+          "tentacle_lower_middle_base_l",
+          "tentacle_lower_rear_base_l",
+          "tentacle_lower_middle_base_r",
+          "tentacle_lower_middle_base_r",
+          "tentacle_lower_rear_base_r"
+        ]
+      },
+      {
+        "material": [
+          { "type": "fancy_bronze", "covered_by_mat": 95, "thickness": 3 },
+          { "type": "fancy_bronze_chain", "covered_by_mat": 100, "thickness": 1.2 },
+          { "type": "cyber_bone", "covered_by_mat": 1, "thickness": 1.0 }
+        ],
+        "covers": [ "arm_l", "arm_r" ],
+        "specifically_covers": [ "arm_shoulder_r", "arm_shoulder_l" ],
+        "coverage": 100,
+        "encumbrance": 4
+      }
+    ],
+    "melee_damage": { "bash": 8 }
+  },
+  {
+    "id": "armor_nl_bronze_armguard",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "category": "armor",
+    "name": { "str": "polyhedral arm guard" },
+    "description": "Burnished bronze shaped into a harsh-angled armguard over twinkling mail, held together by bone-like chains with tight-fitting clasps.  It lacks the gaps and rivets of hand-made armor, flowing from plate to mail quite suddenly.",
+    "weight": "3528 g",
+    "volume": "2916 ml",
+    "price": "600 USD",
+    "price_postapoc": "120 USD",
+    "to_hit": { "grip": "none", "length": "hand", "surface": "any", "balance": "uneven" },
+    "symbol": "[",
+    "material": [ "cyber_bone", "fancy_bronze", "fancy_bronze_chain" ],
+    "color": "light_red",
+    "warmth": 20,
+    "longest_side": "60 cm",
+    "sided": true,
+    "material_thickness": 4,
+    "flags": [ "OUTER", "STURDY", "CONDUCTIVE", "BLOCK_WHILE_WORN" ],
+    "armor": [
+      {
+        "material": [
+          { "type": "fancy_bronze", "covered_by_mat": 95, "thickness": 1.15 },
+          { "type": "fancy_bronze_chain", "covered_by_mat": 100, "thickness": 1.2 },
+          { "type": "cyber_bone", "covered_by_mat": 1, "thickness": 1.0 }
+        ],
+        "covers": [ "arm_l", "arm_r" ],
+        "specifically_covers": [ "arm_lower_l", "arm_lower_r" ],
+        "coverage": 100,
+        "cover_vitals": 100,
+        "encumbrance": 10
+      },
+      {
+        "material": [
+          { "type": "fancy_bronze", "covered_by_mat": 95, "thickness": 1.15 },
+          { "type": "fancy_bronze_chain", "covered_by_mat": 100, "thickness": 1.2 },
+          { "type": "cyber_bone", "covered_by_mat": 1, "thickness": 1.0 }
+        ],
+        "covers": [ "arm_l", "arm_r" ],
+        "specifically_covers": [ "arm_upper_l", "arm_upper_r", "arm_elbow_l", "arm_elbow_r" ],
+        "coverage": 100,
+        "cover_vitals": 90
+      }
+    ],
+    "melee_damage": { "bash": 8 }
+  },
+  {
+    "id": "armor_nl_bronze_leg_guard",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "category": "armor",
+    "name": { "str": "polyhedral leg guard" },
+    "description": "Burnished bronze shaped into a harsh-angled leg guard over twinkling mail, held together by bone-like chains with tight-fitting clasps.  It lacks the gaps and rivets of hand-made armor, flowing from plate to mail quite suddenly.",
+    "weight": "3528 g",
+    "volume": "2916 ml",
+    "price": "600 USD",
+    "price_postapoc": "120 USD",
+    "to_hit": { "grip": "none", "length": "short", "surface": "any", "balance": "clumsy" },
+    "material": [ "cyber_bone", "fancy_bronze", "fancy_bronze_chain" ],
+    "symbol": "[",
+    "color": "light_red",
+    "warmth": 20,
+    "longest_side": "60 cm",
+    "sided": true,
+    "material_thickness": 4,
+    "flags": [ "OUTER", "STURDY", "CONDUCTIVE", "BLOCK_WHILE_WORN" ],
+    "armor": [
+      {
+        "material": [
+          { "type": "fancy_bronze", "covered_by_mat": 95, "thickness": 1.15 },
+          { "type": "fancy_bronze_chain", "covered_by_mat": 100, "thickness": 1.2 },
+          { "type": "cyber_bone", "covered_by_mat": 1, "thickness": 1.0 }
+        ],
+        "covers": [ "leg_l", "leg_r" ],
+        "specifically_covers": [ "leg_upper_l", "leg_upper_r", "leg_knee_l", "leg_knee_r" ],
+        "coverage": 100,
+        "cover_vitals": 90,
+        "encumbrance": 12
+      },
+      {
+        "material": [
+          { "type": "fancy_bronze", "covered_by_mat": 95, "thickness": 1.15 },
+          { "type": "fancy_bronze_chain", "covered_by_mat": 100, "thickness": 1.2 },
+          { "type": "cyber_bone", "covered_by_mat": 1, "thickness": 1.0 }
+        ],
+        "covers": [ "leg_l", "leg_r" ],
+        "specifically_covers": [ "leg_lower_l", "leg_lower_r" ],
+        "coverage": 100,
+        "cover_vitals": 100
+      }
+    ],
+    "melee_damage": { "bash": 8 }
+  },
+  {
+    "id": "armor_nl_bronze_helmet",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "category": "armor",
+    "name": { "str": "polyhedral helmet" },
+    "description": "Burnished bronze shaped into a harsh-angled helmet.  The thin eye slit is angled such that neither eye gets a very good view.  It looks study, but cumbersome.",
+    "weight": "3328 g",
+    "volume": "2750 ml",
+    "price": "400 USD",
+    "price_postapoc": "50 USD",
+    "material": [ "fancy_bronze" ],
+    "symbol": "[",
+    "color": "light_red",
+    "armor": [
+      { "covers": [ "head" ], "coverage": 100, "encumbrance_modifiers": [ "RESTRICTS_NECK", "WELL_SUPPORTED" ] },
+      { "covers": [ "mouth" ], "rigid_layer_only": true, "coverage": 100, "encumbrance": 30 },
+      { "covers": [ "eyes" ], "rigid_layer_only": true, "coverage": 97, "encumbrance": 40 }
+    ],
+    "warmth": 10,
+    "material_thickness": 5,
+    "environmental_protection": 1,
+    "techniques": [ "WBLOCK_1" ],
+    "flags": [ "VARSIZE", "STURDY", "OUTER" ],
+    "to_hit": { "grip": "none", "length": "hand", "surface": "any", "balance": "clumsy" },
+    "melee_damage": { "bash": 3 }
+  }
+]

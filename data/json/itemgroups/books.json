@@ -844,6 +844,22 @@
     ]
   },
   {
+    "id": "health_books",
+    "type": "item_group",
+    "subtype": "distribution",
+    "entries": [
+      { "group": "SUS_book_nonf_hard_psych", "prob": 160 },
+      { "item": "mag_firstaid", "prob": 80 },
+      { "item": "textbook_firstaid", "prob": 20 },
+      { "item": "manual_first_aid", "prob": 100 },
+      { "item": "pocket_firstaid", "prob": 120 },
+      { "item": "emergency_book", "prob": 10 },
+      { "item": "manual_swimming", "prob": 120 },
+      { "item": "cookbook_eatyrway", "prob": 200 },
+      { "item": "cookbook_foodfashions", "prob": 60 }
+    ]
+  },
+  {
     "id": "doctors_books",
     "type": "item_group",
     "subtype": "distribution",
@@ -858,12 +874,11 @@
       { "item": "adv_chemistry", "prob": 200 },
       { "item": "emergency_book", "prob": 200 },
       { "item": "record_patient", "prob": 100 },
-      { "item": "recipe_medicalmut", "prob": 10 },
-      { "item": "recipe_serum", "prob": 10 },
-      { "item": "recipe_labchem", "prob": 100 },
-      { "item": "recipe_augs", "prob": 100 },
-      { "item": "reference_firstaid1", "prob": 15 },
-      { "item": "textbook_toxicology", "prob": 15 }
+      { "item": "recipe_medicalmut", "prob": 20 },
+      { "item": "recipe_serum", "prob": 20 },
+      { "item": "recipe_labchem", "prob": 10 },
+      { "item": "reference_firstaid1", "prob": 80 },
+      { "item": "textbook_toxicology", "prob": 50 }
     ]
   },
   {

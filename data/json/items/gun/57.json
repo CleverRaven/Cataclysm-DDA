@@ -25,7 +25,7 @@
     "ranged_damage": { "damage_type": "bullet", "amount": -2 },
     "dispersion": 440,
     "valid_mod_locations": [ [ "barrel", 1 ], [ "mechanism", 2 ], [ "rail", 1 ], [ "sights", 1 ], [ "stock mount", 1 ] ],
-    "pocket_data": [ { "magazine_well": "250 ml", "pocket_type": "MAGAZINE_WELL", "item_restriction": [ "fn57mag", "fn57mag_10rd" ] } ]
+    "pocket_data": [ { "magazine_well": "250 ml", "pocket_type": "MAGAZINE_WELL", "item_restriction": [ "fn57mag_10rd", "fn57mag" ] } ]
   },
   {
     "id": "fn_p90",
@@ -93,7 +93,7 @@
       {
         "magazine_well": "250 ml",
         "pocket_type": "MAGAZINE_WELL",
-        "item_restriction": [ "ruger_57mag", "ruger_57_10_round_mag" ]
+        "item_restriction": [ "ruger_57_10_round_mag", "ruger_57mag" ]
       }
     ]
   },
@@ -119,6 +119,7 @@
     "range": 6,
     "ranged_damage": { "damage_type": "bullet", "amount": 2 },
     "modes": [ [ "DEFAULT", "semi-auto", 1 ] ],
-    "valid_mod_locations": [ [ "barrel", 1 ], [ "brass catcher", 1 ], [ "mechanism", 2 ], [ "rail mount", 1 ], [ "sights", 1 ], [ "sling", 1 ] ]
+    "valid_mod_locations": [ [ "barrel", 1 ], [ "brass catcher", 1 ], [ "mechanism", 2 ], [ "rail mount", 1 ], [ "sights", 1 ], [ "sling", 1 ] ],
+    "pocket_data": [ { "magazine_well": "500 ml", "pocket_type": "MAGAZINE_WELL", "item_restriction": [ "fnp90mag_10rd", "fnp90mag" ] } ]
   }
 ]

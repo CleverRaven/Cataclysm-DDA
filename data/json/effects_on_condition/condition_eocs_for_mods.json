@@ -5,5 +5,41 @@
     "id": "EOC_CONDITION_XE_YOU_ARE_FAIR_FOLK",
     "condition": { "mod_is_loaded": "xedra_evolved" },
     "effect": [  ]
+  },
+  {
+    "//": "These EoCs are all overridden in mods",
+    "type": "effect_on_condition",
+    "id": "EOC_CONDITION_MOM_TELEPORT_IMMUNITY",
+    "condition": { "not": { "mod_is_loaded": "mindovermatter" } },
+    "effect": [  ]
+  },
+  {
+    "//": "These EoCs are all overridden in mods",
+    "//2": "Previous EoC checks that you don't have any of the MoM teleporter flags.  This checks that you do have at least one",
+    "type": "effect_on_condition",
+    "id": "EOC_CONDITION_MOM_TELEPORT_IMMUNITY_POSITIVE",
+    "condition": { "mod_is_loaded": "mindovermatter" },
+    "effect": [  ]
+  },
+  {
+    "//": "These EoCs are all overridden in mods",
+    "type": "effect_on_condition",
+    "id": "EOC_CONDITION_MOM_PREMONITION_COLLAPSED_TOWER",
+    "condition": { "mod_is_loaded": "mindovermatter" },
+    "effect": [  ]
+  },
+  {
+    "//": "These EoCs are all overridden in mods",
+    "type": "effect_on_condition",
+    "id": "EOC_CONDITION_MOM_NO_PREMONITION_OR_VANILLA_COLLAPSED_TOWER",
+    "condition": { "not": { "mod_is_loaded": "mindovermatter" } },
+    "effect": [  ]
+  },
+  {
+    "//": "These EoCs are all overridden in mods",
+    "type": "effect_on_condition",
+    "id": "EOC_CONDITION_MOM_TELEPATH_SENSE_MINDS",
+    "condition": { "mod_is_loaded": "mindovermatter" },
+    "effect": [  ]
   }
 ]

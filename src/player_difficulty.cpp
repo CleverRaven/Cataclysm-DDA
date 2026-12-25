@@ -258,10 +258,10 @@ double player_difficulty::calc_armor_value( const Character &u )
     // check any other items the character has on them
     if( u.prof ) {
         for( const item &i : u.prof->items( true, std::vector<trait_id>() ) ) {
-            armor_val += head_protection * i.resist( damage_bash, false, bodypart_id( "head" ) );
-            armor_val += torso_protection * i.resist( damage_bash, false, bodypart_id( "torso" ) );
-            armor_val += arms_protection * i.resist( damage_bash, false, bodypart_id( "arm_r" ) );
-            armor_val += legs_protection * i.resist( damage_bash, false, bodypart_id( "leg_r" ) );
+            armor_val += head_protection * i.resist( damage_bash, false, u.get_part_id( body_part_head ) );
+            armor_val += torso_protection * i.resist( damage_bash, false, u.get_part_id( body_part_torso ) );
+            armor_val += arms_protection * i.resist( damage_bash, false, u.get_part_id( body_part_arm_r ) );
+            armor_val += legs_protection * i.resist( damage_bash, false, u.get_part_id( body_part_leg_r ) );
         }
     }
 

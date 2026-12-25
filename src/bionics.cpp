@@ -5,7 +5,6 @@
 #include <cmath>
 #include <cstdint>
 #include <cstdlib>
-#include <forward_list>
 #include <functional>
 #include <iterator>
 #include <list>
@@ -36,7 +35,6 @@
 #include "dialogue.h"
 #include "dialogue_helpers.h"
 #include "dispersion.h"
-#include "effect.h"
 #include "effect_on_condition.h"
 #include "effect_source.h"
 #include "enums.h"
@@ -106,7 +104,6 @@ static const bionic_id bio_lighter( "bio_lighter" );
 static const bionic_id bio_lockpick( "bio_lockpick" );
 static const bionic_id bio_magnet( "bio_magnet" );
 static const bionic_id bio_meteorologist( "bio_meteorologist" );
-static const bionic_id bio_nanobots( "bio_nanobots" );
 static const bionic_id bio_painkiller( "bio_painkiller" );
 static const bionic_id bio_radscrubber( "bio_radscrubber" );
 static const bionic_id bio_remote( "bio_remote" );
@@ -120,7 +117,6 @@ static const damage_type_id damage_bash( "bash" );
 
 static const efftype_id effect_assisted( "assisted" );
 static const efftype_id effect_asthma( "asthma" );
-static const efftype_id effect_bleed( "bleed" );
 static const efftype_id effect_heating_bionic( "heating_bionic" );
 static const efftype_id effect_narcosis( "narcosis" );
 static const efftype_id effect_operating( "operating" );
@@ -1007,7 +1003,7 @@ bool Character::activate_bionic( bionic &bio, bool eff_only, bool *close_bionics
                                   colorize( it.tname(), it.color_in_inventory() ) ) ) {
                         item water( itype_water_clean, calendar::turn, avail );
                         water.set_item_temperature( it.temperature );
-                        if( liquid_handler::consume_liquid( water ) ) {
+                        if( liquid_handler::handle_liquid( liquid_wrapper( water ), std::nullopt, 1 ) ) {
                             add_msg_activate();
                             extracted = true;
                             it.set_var( "remaining_water", water.charges );
@@ -1132,7 +1128,9 @@ bool Character::activate_bionic( bionic &bio, bool eff_only, bool *close_bionics
                 ctr = item( itype_radiocontrol, calendar::turn_zero );
             }
             ctr.charges = units::to_kilojoule( get_power_level() );
-            int power_use = invoke_item( &ctr );
+            item_location loc( *this, &ctr );
+            invoke_item( loc );
+            int power_use = ctr.type->tool->charges_per_use;
             mod_power_level( units::from_kilojoule( static_cast<std::int64_t>( -power_use ) ) );
             bio.powered = ctr.active;
         } else {
@@ -1680,42 +1678,6 @@ void Character::process_bionic( bionic &bio )
             add_msg_if_player( m_warning, _( "Your %s has lost connection and is turning off." ),
                                bio.info().name );
         }
-    } else if( bio.id == bio_nanobots ) {
-        std::forward_list<bodypart_id> bleeding_bp_parts;
-        for( const bodypart_id &bp : get_all_body_parts() ) {
-            if( has_effect( effect_bleed, bp.id() ) ) {
-                bleeding_bp_parts.push_front( bp );
-            }
-        }
-        std::vector<bodypart_id> damaged_hp_parts;
-        for( const std::pair<const bodypart_str_id, bodypart> &part : get_body() ) {
-            const int hp_cur = part.second.get_hp_cur();
-            if( hp_cur > 0 && hp_cur < part.second.get_hp_max() ) {
-                damaged_hp_parts.push_back( part.first.id() );
-            }
-        }
-        if( damaged_hp_parts.empty() && bleeding_bp_parts.empty() ) {
-            // Nothing to heal. Return the consumed power and exit early
-            mod_power_level( cost );
-            return;
-        }
-        for( const bodypart_id &i : bleeding_bp_parts ) {
-            // effectively reduces by 1 intensity level
-            if( get_stored_kcal() >= 15 ) {
-                get_effect( effect_bleed, i ).mod_duration( -get_effect( effect_bleed, i ).get_int_dur_factor() );
-                mod_stored_kcal( -15 );
-            } else {
-                bleeding_bp_parts.clear();
-                break;
-            }
-        }
-        if( calendar::once_every( 60_turns ) ) {
-            if( get_stored_kcal() >= 5 && !damaged_hp_parts.empty() ) {
-                const bodypart_id part_to_heal = damaged_hp_parts[ rng( 0, damaged_hp_parts.size() - 1 ) ];
-                heal( part_to_heal, 1 );
-                mod_stored_kcal( -5 );
-            }
-        }
     } else if( bio.id == bio_painkiller ) {
         const int pkill = get_painkiller();
         const int pain = get_pain();
@@ -2142,7 +2104,15 @@ bool Character::can_uninstall_bionic( const bionic &bio, Character &installer, b
     }
 
     if( bio.id->cant_remove_reason.has_value() ) {
-        popup( string_format( bio.id->cant_remove_reason.value().translated(), disp_name( true ),
+        std::string possessive_name;
+        if( is_avatar() ) {
+            possessive_name = _( "your" );
+        } else {
+            const std::string profession = disp_profession();
+            possessive_name = profession.empty() ? string_format( _( "%1$s's" ), get_name() ) :
+                              string_format( _( "%1$s, %2$s's" ), get_name(), profession );
+        }
+        popup( string_format( bio.id->cant_remove_reason.value().translated(), possessive_name,
                               disp_name() ) );
         return false;
     }
@@ -2579,7 +2549,7 @@ bool Character::install_bionics( const itype &type, Character &installer, bool a
         return true;
     }
     const std::string installer_name = installer.has_trait( trait_PROF_MED ) ||
-                                       installer.has_trait( trait_PROF_AUTODOC ) ? installer.disp_name( true ) : "NOT_MED";
+                                       installer.has_trait( trait_PROF_AUTODOC ) ? installer.disp_name() : "NOT_MED";
 
     assign_activity( bionic_operation_activity_actor( true, success, autodoc, pl_skill,
                      difficulty, bioid, upbio_uid, installer_name ) );
@@ -2656,8 +2626,7 @@ void Character::bionics_install_failure( const bionic_id &bid, const std::string
 
     if( installer != "NOT_MED" ) {
         //~"Complications" is USian medical-speak for "unintended damage from a medical procedure".
-        add_msg( m_neutral, _( "%s training helps to minimize the complications." ),
-                 installer );
+        add_msg( m_neutral, _( "Medical training helps to minimize the complications." ) );
         // In addition to the bonus, medical residents know enough OR protocol to avoid botching.
         // Take MD and be immune to faulty bionics.
         if( fail_type > 3 ) {

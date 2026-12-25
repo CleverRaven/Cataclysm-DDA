@@ -209,6 +209,10 @@
               {
                 "u_message": "Your eyes grow wide as feathers sprout from your arms and you take to the air on silent wings.",
                 "type": "good"
+              },
+              {
+                "if": { "math": [ "u_characters_nearby('radius': 45, 'attitude': 'any') >= 1" ] },
+                "then": [ { "u_run_npc_eocs": [ "EOC_XE_NPC_FEEL_UNEASY_VIEWING_SHAPESHIFTING" ], "local": true, "npc_must_see": true } ]
               }
             ],
             "false_effect": [
@@ -299,6 +303,28 @@
             "id": "EOC_LILIN_BONUS_HEALING_ACTIVE_maintenance_2",
             "condition": { "math": [ "u_vitamin('lilin_ruach_vitamin') >= 100 * lilin_has_ruach_efficiency()" ] },
             "effect": [
+              {
+                "foreach": "ids",
+                "target": "bodypart",
+                "var": { "context_val": "bodypart" },
+                "effect": [
+                  {
+                    "run_eocs": "EOC_REGEN_MUTATIONS_STOP_BLEEDING_WOUNDS_EFFECTS",
+                    "variables": { "bodypart": { "context_val": "bodypart" } }
+                  }
+                ]
+              },
+              {
+                "foreach": "ids",
+                "target": "bodypart",
+                "var": { "context_val": "bodypart" },
+                "effect": [
+                  {
+                    "run_eocs": "EOC_REGEN_MUTATIONS_CLEANING_WOUNDS_EFFECTS",
+                    "variables": { "bodypart": { "context_val": "bodypart" } }
+                  }
+                ]
+              },
               { "math": [ "u_vitamin('lilin_ruach_vitamin') -= 100 * lilin_has_ruach_efficiency()" ] },
               { "u_message": "You feel icy pinpricks on your skin as your wounds heal.", "type": "mixed" },
               { "if": { "math": [ "u_hp('torso') < u_hp_max('torso')" ] }, "then": { "math": [ "u_hp('torso')++" ] } },
@@ -400,6 +426,13 @@
               {
                 "u_message": "Wings erupt from your shoulders and talons grow from your fingers as you assume the strix form.",
                 "type": "good"
+              },
+              {
+                "if": { "math": [ "u_characters_nearby('radius': 45, 'attitude': 'any') >= 1" ] },
+                "then": [
+                  { "u_run_npc_eocs": [ "EOC_XE_NPC_GO_HOSTILE_VIEWING_SHAPESHIFTING" ], "npc_range": 45, "npc_must_see": true },
+                  { "u_cast_spell": { "id": "xe_shapeshifting_hostility_trigger" } }
+                ]
               }
             ],
             "false_effect": [

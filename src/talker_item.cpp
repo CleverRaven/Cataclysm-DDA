@@ -3,6 +3,7 @@
 #include <vector>
 
 #include "bodypart.h"
+#include "calendar.h"
 #include "cata_utility.h"
 #include "character.h"
 #include "coordinates.h"
@@ -172,6 +173,11 @@ void talker_item::set_all_parts_hp_cur( int set )
 void talker_item::set_degradation( int set )
 {
     me_it->get_item()->set_degradation( set );
+}
+
+void talker_item::set_rot( time_duration time )
+{
+    me_it->get_item()->set_rot( time );
 }
 
 void talker_item::die( map * )

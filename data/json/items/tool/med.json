@@ -5,6 +5,7 @@
     "category": "drugs",
     "name": { "str": "adhesive bandage" },
     "description": "A small medical dressing made of a piece of sterile cloth and sticky tape, used for small injuries not serious enough to require a full-size bandage.",
+    "ascii_picture": "adhesive_bandages",
     "weight": "1 g",
     "volume": "2 ml",
     "price": "5 cent",
@@ -558,5 +559,21 @@
     "color": "dark_gray",
     "qualities": [ [ "LOCKPICK", 1 ], [ "LEATHER_AWL", 1 ], [ "PUNCH", 1 ] ],
     "melee_damage": { "stab": 1 }
+  },
+  {
+    "id": "emergency_bandage",
+    "type": "ITEM",
+    "category": "drugs",
+    "name": { "str": "emergency bandage" },
+    "description": "An emergency bandage, most often used by soldiers.",
+    "weight": "99 g",
+    "volume": "45 ml",
+    "price": "850 cent",
+    "price_postapoc": "150 cent",
+    "material": [ "cotton" ],
+    "symbol": "!",
+    "color": "white",
+    "flags": [ "SINGLE_USE" ],
+    "use_action": { "type": "heal", "bandages_power": 4, "bleed": 15, "move_cost": 6000 }
   }
 ]

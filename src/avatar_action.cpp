@@ -3,7 +3,6 @@
 #include <algorithm>
 #include <climits>
 #include <cstdlib>
-#include <functional>
 #include <map>
 #include <memory>
 #include <ostream>
@@ -61,7 +60,6 @@
 #include "uilist.h"
 #include "veh_type.h"
 #include "vehicle.h"
-#include "visitable.h"
 #include "vpart_position.h"
 
 static const efftype_id effect_amigara( "amigara" );
@@ -88,7 +86,6 @@ static const itype_id itype_underbrush( "underbrush" );
 static const json_character_flag json_flag_CANNOT_ATTACK( "CANNOT_ATTACK" );
 static const json_character_flag json_flag_CANNOT_MOVE( "CANNOT_MOVE" );
 static const json_character_flag json_flag_FLOTATION( "FLOTATION" );
-static const json_character_flag json_flag_ITEM_WATERPROOFING( "ITEM_WATERPROOFING" );
 static const json_character_flag json_flag_WATERWALKING( "WATERWALKING" );
 
 static const move_mode_id move_mode_prone( "prone" );
@@ -120,28 +117,10 @@ static bool check_water_affect_items( avatar &you )
         return true;
     }
 
-    std::vector<item_location> dissolved;
-    std::vector<item_location> destroyed;
-    std::vector<item_location> wet;
+    wet_items wet_items_list = visit_water_affect_items( you );
 
-
-    if( !you.has_flag( json_flag_ITEM_WATERPROOFING ) ) {
-        you.visit_items( [&dissolved, &destroyed, &wet]( const item_location & loc ) {
-            if( loc->has_flag( flag_WATER_DISSOLVE ) ) {
-                dissolved.emplace_back( loc );
-            } else if( loc->has_flag( flag_WATER_BREAK ) && !loc->is_broken() ) {
-                destroyed.emplace_back( loc );
-            } else if( loc->has_flag( flag_WATER_BREAK_ACTIVE ) && !loc->is_broken() ) {
-                wet.emplace_back( loc );
-            }
-            if( loc->is_watertight_container() && !loc->will_spill() ) {
-                return VisitResponse::SKIP;
-            }
-            return VisitResponse::NEXT;
-        } );
-    }
-
-    if( dissolved.empty() && destroyed.empty() && wet.empty() ) {
+    if( wet_items_list.dissolved.empty() && wet_items_list.destroyed.empty() &&
+        wet_items_list.wet.empty() ) {
         return query_yn( _( "Dive into the water?" ) );
     }
 
@@ -159,23 +138,23 @@ static bool check_water_affect_items( avatar &you )
         menu.entries.push_back( header );
     };
 
-    if( !dissolved.empty() ) {
+    if( !wet_items_list.dissolved.empty() ) {
         add_header( _( "Will be dissolved:" ) );
-        for( item_location &it : dissolved ) {
+        for( item_location &it : wet_items_list.dissolved ) {
             menu.addentry( -1, false, -1, it->display_name() );
         }
     }
 
-    if( !destroyed.empty() ) {
+    if( !wet_items_list.destroyed.empty() ) {
         add_header( _( "Will be destroyed:" ) );
-        for( item_location &it : destroyed ) {
+        for( item_location &it : wet_items_list.destroyed ) {
             menu.addentry( -1, false, -1, it->display_name() );
         }
     }
 
-    if( !wet.empty() ) {
+    if( !wet_items_list.wet.empty() ) {
         add_header( _( "Will get wet:" ) );
-        for( item_location &it : wet ) {
+        for( item_location &it : wet_items_list.wet ) {
             menu.addentry( -1, false, -1, it->display_name() );
         }
     }
@@ -236,33 +215,43 @@ bool avatar_action::move( avatar &you, map &m, const tripoint_rel_ms &d )
         dest_loc.z() -= 1;
         via_ramp = true;
     }
-
     // Berserk creatures cannot voluntarily move farther away from visible hostiles.
     if( you.has_effect( effect_berserk ) ) {
-        bool retreating = false;
-
+        // assume we do not chase anyone
+        bool chasing = false;
+        bool there_is_someone_to_chase = false;
         get_creature_tracker().for_each_reachable( you, [&]( Creature * critter ) {
-            if( retreating || critter == &you ) {
+            // if already chasing someone, early return
+            if( chasing ) {
                 return;
             }
 
+            // cannot chase yourself
+            if( critter == &you ) {
+                return;
+            }
+            // cannot chase someone you cannot see
             if( !you.sees( here, *critter ) ) {
                 return;
             }
-
+            // cannot chase non-hostiles
             if( critter->attitude_to( you ) != Creature::Attitude::HOSTILE ) {
                 return;
             }
 
+            there_is_someone_to_chase = true;
+            // check if we actually chase it
             const int current_dist = rl_dist( you_pos, critter->pos_bub() );
             const int new_dist = rl_dist( dest_loc, critter->pos_bub() );
 
-            if( new_dist > current_dist ) {
-                retreating = true;
+            if( new_dist <= current_dist ) {
+                // we either do not increase, or maintain our distance
+                // so we chase at least this pal
+                chasing = chasing || true;
             }
         } );
 
-        if( retreating ) {
+        if( there_is_someone_to_chase && !chasing ) {
             add_msg( m_info, _( "You are too enraged to retreat!" ) );
             return false;
         }
@@ -276,7 +265,7 @@ bool avatar_action::move( avatar &you, map &m, const tripoint_rel_ms &d )
         !m.impassable_field_at( dest_loc ) && !you.has_flag( json_flag_CANNOT_MOVE ) ) {
         if( weapon && weapon->has_flag( flag_DIG_TOOL ) ) {
             if( weapon->type->can_use( "PICKAXE" ) ) {
-                you.invoke_item( &*weapon, "PICKAXE", dest_loc );
+                you.invoke_item( weapon, "PICKAXE", dest_loc );
                 // don't move into the tile until done mining
                 you.defer_move( dest_loc );
                 return true;
@@ -538,6 +527,10 @@ bool avatar_action::move( avatar &you, map &m, const tripoint_rel_ms &d )
         return true;
     }
 
+    if( ( fromSwimmable || fromDeepWater ) && ( !toSwimmable || !toDeepWater || toBoat ) ) {
+        you.is_swimming = false;
+    }
+
     //Wooden Fence Gate (or equivalently walkable doors):
     // open it if we are walking
     // vault over it if we are running
@@ -657,6 +650,8 @@ bool avatar_action::move( avatar &you, map &m, const tripoint_rel_ms &d )
 void avatar_action::swim( map &m, avatar &you, const tripoint_bub_ms &p )
 {
     map &here = get_map();
+
+    you.is_swimming = true;
 
     if( !m.has_flag( ter_furn_flag::TFLAG_SWIMMABLE, p ) ) {
         dbg( D_ERROR ) << "game:plswim: Tried to swim in "
@@ -954,7 +949,8 @@ bool avatar_action::eat_here( avatar &you )
             return true;
         } else {
             here.ter_set( you.pos_bub(), ter_t_grass );
-            item food( itype_underbrush, calendar::turn, 1 );
+            item_location food = here.add_item_or_charges_ret_loc( you.pos_bub(), item( itype_underbrush,
+                                 calendar::turn, 1 ) );
             you.assign_activity( consume_activity_actor( food ) );
             return true;
         }
@@ -967,7 +963,8 @@ bool avatar_action::eat_here( avatar &you )
             return true;
         } else {
             here.furn_set( you.pos_bub(), furn_str_id::NULL_ID() );
-            item food( itype_small_plant, calendar::turn, 1 );
+            item_location food = here.add_item_or_charges_ret_loc( you.pos_bub(), item( itype_small_plant,
+                                 calendar::turn, 1 ) );
             you.assign_activity( consume_activity_actor( food ) );
             return true;
         }
@@ -979,7 +976,8 @@ bool avatar_action::eat_here( avatar &you )
             add_msg( _( "You're too full to graze." ) );
             return true;
         } else {
-            item food( item( itype_grass, calendar::turn, 1 ) );
+            item_location food = here.add_item_or_charges_ret_loc( you.pos_bub(), item( itype_grass,
+                                 calendar::turn, 1 ) );
             you.assign_activity( consume_activity_actor( food ) );
             here.ter_set( you.pos_bub(), here.get_ter_transforms_into( you.pos_bub() ) );
             return true;
@@ -1275,7 +1273,7 @@ void avatar_action::use_item( avatar &you, item_location &loc, std::string const
         you.use( loc, pre_obtain_moves, method );
 
         if( parent_pocket && on_person && parent_pocket->will_spill() ) {
-            parent_pocket->handle_liquid_or_spill( you, loc.parent_item().get_item() );
+            parent_pocket->handle_liquid_or_spill( you, loc.parent_item() );
         }
     }
     if( loc ) {

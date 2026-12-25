@@ -18,7 +18,7 @@
 #include "avatar.h"
 #include "avatar_action.h"
 #include "bionics.h"
-#include "bodygraph.h"
+#include "body_status_ui.h"
 #include "bodypart.h"
 #include "cached_options.h"
 #include "calendar.h"
@@ -78,6 +78,7 @@
 #include "overmap_ui.h"
 #include "panels.h"
 #include "pathfinding.h"
+#include "perf.h"
 #include "point.h"
 #include "popup.h"
 #include "ranged.h"
@@ -162,6 +163,7 @@ static const trait_id trait_WAYFARER( "WAYFARER" );
 static const zone_type_id zone_type_CHOP_TREES( "CHOP_TREES" );
 static const zone_type_id zone_type_CONSTRUCTION_BLUEPRINT( "CONSTRUCTION_BLUEPRINT" );
 static const zone_type_id zone_type_DISASSEMBLE( "DISASSEMBLE" );
+static const zone_type_id zone_type_DISSECT( "DISSECT" );
 static const zone_type_id zone_type_FARM_PLOT( "FARM_PLOT" );
 static const zone_type_id zone_type_LOOT_CORPSE( "LOOT_CORPSE" );
 static const zone_type_id zone_type_LOOT_UNSORTED( "LOOT_UNSORTED" );
@@ -241,6 +243,7 @@ class user_turn
 
 input_context game::get_player_input( std::string &action )
 {
+    cata_timer get_player_input_timer( "get_player_input" );
     map &here = get_map();
 
     const tripoint_bub_ms pos = u.pos_bub( here );
@@ -760,11 +763,15 @@ static void haul()
 
     uilist menu;
 
-    bool hauling = player_character.is_hauling();
-    bool autohaul = player_character.is_autohauling();
     std::vector<item_location> &haul_list = player_character.haul_list;
     std::vector<item_location> haulable_items = get_map().get_haulable_items(
                 player_character.pos_bub() );
+    player_character.trim_haul_list( haulable_items );
+    if( player_character.is_hauling() && haul_list.empty() && !player_character.is_autohauling() ) {
+        player_character.stop_hauling();
+    }
+    bool hauling = player_character.is_hauling();
+    bool autohaul = player_character.is_autohauling();
     int haul_qty = haul_list.size();
     std::string &haul_filter = player_character.hauling_filter;
 
@@ -1052,12 +1059,12 @@ avatar::smash_result avatar::smash( tripoint_bub_ms &smashp )
                     weapon->spill_contents( pos_bub() );
                     sounds::sound( pos_bub(), 24, sounds::sound_t::combat, "CRACK!", true, "smash",
                                    "glass" );
-                    deal_damage( nullptr, bodypart_id( "hand_r" ), damage_instance( damage_cut,
+                    deal_damage( nullptr, body_part_hand_r, damage_instance( damage_cut,
                                  rng( 0,
                                       vol ) ) );
                     if( vol > 20 ) {
                         // Hurt left arm too, if it was big
-                        deal_damage( nullptr, bodypart_id( "hand_l" ), damage_instance( damage_cut,
+                        deal_damage( nullptr, body_part_hand_l, damage_instance( damage_cut,
                                      rng( 0, static_cast<int>( vol * .5 ) ) ) );
                     }
                     remove_weapon();
@@ -1431,7 +1438,8 @@ static void loot()
         MultiDis = 16384,
         MultiMopping = 32768,
         MultiStudy = 131072,
-        UnloadLoot = 65536
+        UnloadLoot = 65536,
+        MultiDissection = 262144
     };
 
     Character &player_character = get_player_character();
@@ -1471,6 +1479,8 @@ static void loot()
                                  player_character.pos_bub() ) ? Multirepairvehicle : 0;
     flags |= g->check_near_zone( zone_type_LOOT_CORPSE,
                                  player_character.pos_bub() ) ? MultiButchery : 0;
+    flags |= g->check_near_zone( zone_type_DISSECT,
+                                 player_character.pos_bub() ) ? MultiDissection : 0;
     flags |= g->check_near_zone( zone_type_MINING, player_character.pos_bub() ) ? MultiMining : 0;
     flags |= g->check_near_zone( zone_type_DISASSEMBLE,
                                  player_character.pos_bub() ) ? MultiDis : 0;
@@ -1532,6 +1542,10 @@ static void loot()
     if( flags & MultiButchery ) {
         menu.addentry_desc( MultiButchery, true, 'B', _( "Butcher corpses" ),
                             wrap60( _( "Auto-butcher anything in corpse loot zones - auto-fetch tools." ) ) );
+    }
+    if( flags & MultiDissection ) {
+        menu.addentry_desc( MultiDissection, true, 'Y', _( "Dissect corpses" ),
+                            wrap60( _( "Auto-dissect anything in designated zone - auto-fetch tools." ) ) );
     }
     if( flags & MultiMining ) {
         menu.addentry_desc( MultiMining, true, 'M', _( "Mine Area" ),
@@ -1615,6 +1629,9 @@ static void loot()
         case MultiButchery:
             player_character.assign_activity( multi_butchery_activity_actor() );
             break;
+        case MultiDissection:
+            player_character.assign_activity( multi_dissection_activity_actor() );
+            break;
         case MultiMining:
             player_character.assign_activity( multi_mine_activity_actor() );
             break;
@@ -1668,7 +1685,7 @@ static void read()
         if( avatar_action::check_stealing( get_player_character(), the_book ) ) {
             item_location parent_loc = loc.parent_item();
             if( loc->type->can_use( "learn_spell" ) ) {
-                the_book.get_use( "learn_spell" )->call( &player_character, the_book, player_character.pos_bub() );
+                the_book.get_use( "learn_spell" )->call( &player_character, loc, player_character.pos_bub() );
             } else if( loc.is_efile() ) {
                 // obtain e-storage device if not allowed to use remotely
                 if( !parent_loc->has_flag( json_flag_ALLOWS_REMOTE_USE ) ) {
@@ -1777,12 +1794,17 @@ static void fire()
     }
     // offer to draw a gun from worn holster
     std::vector<std::string> options;
-    std::vector<std::function<void()>> actions;
+    std::vector<std::pair<item_location, bool>> actions;
     you.worn.fire_options( you, options, actions );
     if( !options.empty() ) {
         int sel = uilist( _( "Draw what?" ), options );
         if( sel >= 0 ) {
-            actions[sel]();
+            // if the item is a holster or slung over the shoulder
+            if( actions[sel].second ) {
+                you.invoke_item( actions[sel].first, "holster" );
+            } else {
+                you.wield( actions[sel].first );
+            }
             return;
         }
     }
@@ -2998,16 +3020,18 @@ bool game::do_regular_action( action_id &act, avatar &player_character,
             player_character.disp_morale();
             break;
 
-        case ACTION_MEDICAL:
-            if( player_character.disp_medical() ) {
+        case ACTION_MEDICAL: {
+            body_status_ui bsui( get_player_character(), body_status_tab::BS_TAB_MEDICAL );
+            if( bsui.display() ) {
                 return false;
             }
             break;
-
-        case ACTION_BODYSTATUS:
-            display_bodygraph( get_player_character() );
+        }
+        case ACTION_BODYSTATUS: {
+            body_status_ui bsui( get_player_character() );
+            bsui.display();
             break;
-
+        }
         case ACTION_MESSAGES:
             Messages::display_messages();
             break;
@@ -3163,6 +3187,7 @@ bool game::do_regular_action( action_id &act, avatar &player_character,
 
 bool game::handle_action()
 {
+    cata_timer handle_action_timer( "handle_action" );
     map &here = get_map();
 
     std::string action;

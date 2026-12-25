@@ -19,6 +19,7 @@ RUN apt-get update && export DEBIAN_FRONTEND=noninteractive \
     wayland-protocols libdecor-0-dev libdrm-dev libgbm-dev libudev-dev \
     libegl-dev libgl-dev libgles-dev libvulkan-dev libpipewire-0.3-dev \
     libdbus-1-dev libibus-1.0-dev \
+    glslang-tools spirv-tools \
     && rm -rf /var/lib/apt/lists/*
 
 RUN set -eux; \

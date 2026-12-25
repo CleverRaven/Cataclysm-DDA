@@ -1811,7 +1811,7 @@
     "flags": [ "OVERSIZE", "WATER_FRIENDLY", "BELTED" ],
     "armor": [
       {
-        "encumbrance": 0,
+        "encumbrance": 1,
         "volume_encumber_modifier": 0.35,
         "coverage": 50,
         "covers": [ "arm_l", "arm_r" ],
@@ -2379,6 +2379,7 @@
         "moves": 150,
         "watertight": true,
         "transparent": true,
+        "open_container": true,
         "ripoff": 3,
         "activity_noise": { "volume": 4, "chance": 10 }
       }
@@ -2686,7 +2687,7 @@
     "id": "suitcase_l",
     "type": "ITEM",
     "subtypes": [ "ARMOR" ],
-    "name": { "str": "suitcase" },
+    "name": { "str": "large suitcase" },
     "//": "You drag it along with you, so it taking a hit is Rare.",
     "description": "A huge wheeled suitcase used mainly for transporting clothes and other possessions during trips, provides a decent amount of storage but hauling it around is neither fast nor comfortable.",
     "weight": "5000 g",

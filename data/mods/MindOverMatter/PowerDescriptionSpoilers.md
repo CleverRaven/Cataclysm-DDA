@@ -62,6 +62,16 @@ This is natural painkiller and so has natural effects (reduces speed slightly)<b
 *Prerequisites*: Physical Enhancement 9 *or* Enhance Mobility 5.<br />
 </details>
 <details>
+<summary><h3>Catapult Strike</h3></summary>
+
+*Difficulty*: 3<br />
+*Duration*: Instant<br />
+*Stamina Cost*: 2500, minus 135 per level to a minimum of 750<br />
+*Channeling Time*: Player speed times 0.75<br />
+*Effects*: Send a single target flying with a powerful blow. The base distance is 1 plus (Catapult Strike level -1, divied by 4) multiplied by the psions's Strength divided by 8, multiplied by the target's weight in kg divided by 81.5 kg (standard weight of a basic zombie).  You must make a normal melee hit roll to hit successfully.<br />
+*Prerequisites*: Physical Enhancement 10 *or* Hammerhand 5<br />
+</details>
+<details>
 <summary><h3>Flexibility</h3></summary>
 
 *Difficulty*: 3<br />
@@ -1649,14 +1659,14 @@ Powers causing telepathic damage have a 5% chance to down the target, a 33% chan
 *Prerequisites*: Starting power<br />
 </details>
 <details>
-<summary><h3>Leucocyte Accumulation</h3></summary>
+<summary><h3>Leukocyte Accumulation</h3></summary>
 
 *Difficulty*: 2<br />
 *Target*: Self<br />
 *Duration*: 5 minutes and 54 seconds to 25 minutes and 50 seconds, plus 21 seconds to 4 minutes and 58 seconds per power level.<br />
 *Stamina Cost*: 3500, minus 80 per level to a minimum of 1350<br />
 *Channeling Time*: 250 moves, minus 9.5 moves per level to a minimum of 35<br />
-*Effects*: Focus the psion's healing on a single body part, increasing its healing rate by 20x + 6x per power level, but reducing the healing rate of every other body part by 99%. Leucocyte Accumulation is incompatible with Healthy Glow.<br />
+*Effects*: Focus the psion's healing on a single body part, causing wounds to heal faster, but reducing the healing rate of every other body part by 99%. Wound timers are advanced by 30 minutes plus 120 to 480 seconds times your power level, every hour minus 30 to 120 seconds times your power level. Leucocyte Accumulation is incompatible with Healthy Glow.<br />
 *Prerequisites*: Healthy Glow 5<br />
 </details>
 <details>
@@ -1666,8 +1676,8 @@ Powers causing telepathic damage have a 5% chance to down the target, a 33% chan
 *Target*: Self<br />
 *Duration*: Instant<br />
 *Stamina Cost*: 3000, minus 125 per level to a minimum of 750<br />
-*Channeling Time*: 50 moves, minus 3 moves per level to a minimum of 20<br />
-*Effects*: With an act of will, the psion closes their wounds. From level 1 to 5, the power has "bandages_power": 1 and "bleed": 7. From level 6 to 11, the power has "bandages_power": 2 and "bleed": 14. At level 12 or above, the power has "bandages_power": 3 and "bleed": 20.<br />
+*Channeling Time*: 3000 moves, minus 50 moves per level to a minimum of 500<br />
+*Effects*: With an act of will, the psion closes their wounds. From level 1 to 6, the power closes medium bleeding wounds, from 8 to 15, the power also closes bad bleeding wounds, and level 16 or above, the power closes terrible bleeding wounds.  Power level is modified by Nether Attunement and intelligence for these calculations<br />
 *Prerequisites*: Coagulation 5<br />
 </details>
 <details>
@@ -1711,7 +1721,7 @@ Powers causing telepathic damage have a 5% chance to down the target, a 33% chan
 *Duration*: 19 minutes and 8 seconds to 47 minutes and 14 seconds, plus 48 seconds to 5 minutes and 11 seconds per power level<br />
 *Stamina Cost*: 5500, minus 125 per level to a minimum of 2500<br />
 *Channeling Time*: 500 moves, minus 18 moves per level to a minimum of 50<br />
-*Effects*: Kick the psion's immune system into overdrive, helping overcome any diseases they are suffering from. Every 10 minutes (minus 5 seconds per power level) to 60 minutes (minus 30 seconds per power level) while the power is active, the psion has a chance equal to 10% plus the power level to cure one disease they're suffering from. It may take some time before the psion's immune system manages to overcome the disease. In addition, if the psion is suffering from hay fever, the power will make it much worse.<br />
+*Effects*: Kick the psion's immune system into overdrive, helping overcome any diseases they are suffering from. Every 10 minutes (minus 5 seconds per power level) to 60 minutes (minus 30 seconds per power level) while the power is active, the psion has a chance equal to 10% plus the power level to cure one disease they're suffering from. It may take some time before the psion's immune system manages to overcome the disease. In addition, if the psion is suffering from hay fever, the power will make it much worse. Finally, if they have any wounds that haven't been cleaned, there's a chance their wounds will clean themselves (or rather, that the infectious potential of contaminents is neutralized).<br />
 *Prerequisites*: Detoxification 5<br />
 </details>
 <details>

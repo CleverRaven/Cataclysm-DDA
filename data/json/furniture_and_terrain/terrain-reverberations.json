@@ -93,7 +93,7 @@
     "name": "power tree",
     "description": "A power pole with a crown of signal antennas on top.  You can hear intermittent buzzing from the \"tree\".",
     "light_emitted": 50,
-    "light_color": [ 0, 200, 200 ],
+    "light_color": [ 0, 100, 100 ],
     "bash": {
       "str_min": 60,
       "str_max": 210,

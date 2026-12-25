@@ -387,6 +387,7 @@
     "condition": { "u_has_effect": "effect_vampire_blood_drinking" },
     "effect": [
       { "run_eocs": [ "EOC_VAMPIRE_GAIN_BLOOD_VITAMIN", "EOC_DHAMPIR_GAIN_CALORIES_FROM_NON_BAGGED_BLOOD" ] },
+      { "u_lose_effect": "vampire_need_living_blood" },
       { "u_message": "You drink some blood.", "type": "good" }
     ]
   },
@@ -1218,61 +1219,71 @@
     "id": "EOC_BLOODHEAL_activated",
     "effect": [
       {
-        "if": { "and": [ { "u_has_trait": "DHAMPIR_TRAIT" }, { "u_has_effect": "disabled", "bodypart": "arm_l" } ] },
-        "then": { "u_message": "But your left arm is too damaged.  Only time can heal it.", "type": "bad" },
-        "else": {
-          "math": [
-            "u_hp('arm_l')",
-            "+=",
-            "min((5 + (vampire_total_tier_one_traits() * 0.75) + (vampire_total_tier_two_traits() * 1) + (vampire_total_tier_three_traits() * 1.25) + (vampire_total_tier_four_traits_plus_potence() * 2.5) + (vampire_total_tier_five_traits() * 3.5)), 25)"
-          ]
-        }
-      },
-      {
-        "if": { "and": [ { "u_has_trait": "DHAMPIR_TRAIT" }, { "u_has_effect": "disabled", "bodypart": "arm_r" } ] },
-        "then": { "u_message": "But your right arm is too damaged.  Only time can heal it.", "type": "bad" },
-        "else": {
-          "math": [
-            "u_hp('arm_r')",
-            "+=",
-            "min((5 + (vampire_total_tier_one_traits() * 0.75) + (vampire_total_tier_two_traits() * 1) + (vampire_total_tier_three_traits() * 1.25) + (vampire_total_tier_four_traits_plus_potence() * 2.5) + (vampire_total_tier_five_traits() * 3.5)), 25)"
-          ]
-        }
-      },
-      {
-        "if": { "and": [ { "u_has_trait": "DHAMPIR_TRAIT" }, { "u_has_effect": "disabled", "bodypart": "leg_l" } ] },
-        "then": { "u_message": "But your left leg is too damaged.  Only time can heal it.", "type": "bad" },
-        "else": {
-          "math": [
-            "u_hp('leg_l')",
-            "+=",
-            "min((5 + (vampire_total_tier_one_traits() * 0.75) + (vampire_total_tier_two_traits() * 1) + (vampire_total_tier_three_traits() * 1.25) + (vampire_total_tier_four_traits_plus_potence() * 2.5) + (vampire_total_tier_five_traits() * 3.5)), 25)"
-          ]
-        }
-      },
-      {
-        "if": { "and": [ { "u_has_trait": "DHAMPIR_TRAIT" }, { "u_has_effect": "disabled", "bodypart": "leg_l" } ] },
-        "then": { "u_message": "But your right leg is too damaged.  Only time can heal it.", "type": "bad" },
-        "else": {
-          "math": [
-            "u_hp('leg_r')",
-            "+=",
-            "min((5 + (vampire_total_tier_one_traits() * 0.75) + (vampire_total_tier_two_traits() * 1) + (vampire_total_tier_three_traits() * 1.25) + (vampire_total_tier_four_traits_plus_potence() * 2.5) + (vampire_total_tier_five_traits() * 3.5)), 25)"
-          ]
-        }
-      },
-      {
-        "math": [
-          "u_hp('torso')",
-          "+=",
-          "min((5 + (vampire_total_tier_one_traits_plus_potency() * 0.75) + (vampire_total_tier_two_traits() * 1) + (vampire_total_tier_three_traits() * 1.25) + (vampire_total_tier_four_traits_plus_potence() * 2.5) + (vampire_total_tier_five_traits_plus_cauldron() * 3.5)), 25)"
+        "foreach": "ids",
+        "target": "bodypart",
+        "var": { "context_val": "id" },
+        "effect": [
+          {
+            "if": { "u_has_body_part": { "context_val": "id" } },
+            "then": {
+              "math": [
+                "u_hp(_id)",
+                "+=",
+                "min((5 + (vampire_total_tier_one_traits() * 0.75) + (vampire_total_tier_two_traits() * 1) + (vampire_total_tier_three_traits() * 1.25) + (vampire_total_tier_four_traits_plus_potence() * 2.5) + (vampire_total_tier_five_traits() * 3.5)), 25)"
+              ]
+            }
+          }
         ]
       },
       {
-        "math": [
-          "u_hp('head')",
-          "+=",
-          "min((5 + (vampire_total_tier_one_traits_plus_potency() * 0.75) + (vampire_total_tier_two_traits() * 1) + (vampire_total_tier_three_traits() * 1.25) + (vampire_total_tier_four_traits_plus_potence() * 2.5) + (vampire_total_tier_five_traits_plus_cauldron() * 3.5)), 25)"
+        "foreach": "ids",
+        "target": "bodypart",
+        "var": { "context_val": "bodypart" },
+        "effect": [
+          {
+            "run_eocs": "EOC_REGEN_MUTATIONS_STOP_BLEEDING_WOUNDS_EFFECTS",
+            "variables": { "bodypart": { "context_val": "bodypart" } }
+          }
+        ]
+      },
+      {
+        "if": { "u_has_trait": "VAMPIRE" },
+        "then": {
+          "foreach": "ids",
+          "target": "bodypart",
+          "var": { "context_val": "bodypart" },
+          "effect": [
+            {
+              "run_eocs": "EOC_REGEN_MUTATIONS_CLEANING_WOUNDS_EFFECTS",
+              "variables": { "bodypart": { "context_val": "bodypart" } }
+            }
+          ]
+        }
+      },
+      {
+        "foreach": "ids",
+        "target": "bodypart",
+        "var": { "context_val": "bodypart" },
+        "effect": [
+          {
+            "if": { "u_has_body_part": { "context_val": "bodypart" } },
+            "then": {
+              "run_eocs": "EOC_GENERIC_SUPERNATURAL_WOUND_HEALING",
+              "variables": {
+                "bodypart": { "context_val": "bodypart" },
+                "minimum_healing_pool": {
+                  "math": [
+                    "min((5 + (vampire_total_tier_one_traits() * 1) + (vampire_total_tier_two_traits() * 1.6) + (vampire_total_tier_three_traits() * 2.4) + (vampire_total_tier_four_traits_plus_potence() * 3.8) + (vampire_total_tier_five_traits() * 5)), 200)"
+                  ]
+                },
+                "maximum_healing_pool": {
+                  "math": [
+                    "min((15 + (vampire_total_tier_one_traits() * 2.25) + (vampire_total_tier_two_traits() * 3.6) + (vampire_total_tier_three_traits() * 5.4) + (vampire_total_tier_four_traits_plus_potence() * 8.5) + (vampire_total_tier_five_traits() * 11.25)), 450)"
+                  ]
+                }
+              }
+            }
+          }
         ]
       }
     ],
@@ -1912,6 +1923,7 @@
     "activity_level": "NO_EXERCISE",
     "verb": "slumbering",
     "based_on": "time",
+    "render_blocked": true,
     "can_resume": false,
     "interruptable": false,
     "interruptable_with_kb": false,
@@ -1944,6 +1956,14 @@
         "values": [
           {
             "value": "REGEN_HP",
+            "multiply": {
+              "math": [
+                "(u_vampire_total_tier_one_traits_plus_potency * 0.05) + (u_vampire_total_tier_two_traits * 0.075) + (u_vampire_total_tier_three_traits * 0.1) + (vampire_total_tier_four_traits_plus_potence() * 0.2) + (u_vampire_total_tier_five_traits_plus_cauldron * 0.3)"
+              ]
+            }
+          },
+          {
+            "value": "REGEN_WOUND",
             "multiply": {
               "math": [
                 "(u_vampire_total_tier_one_traits_plus_potency * 0.05) + (u_vampire_total_tier_two_traits * 0.075) + (u_vampire_total_tier_three_traits * 0.1) + (vampire_total_tier_four_traits_plus_potence() * 0.2) + (u_vampire_total_tier_five_traits_plus_cauldron * 0.3)"
@@ -1989,6 +2009,10 @@
               { "u_add_trait": "VAMPIRE_BAT_FORM_TRAITS" },
               { "u_add_trait": "ECHOLOCATION" },
               { "math": [ "u_calories('dont_affect_weariness': true) /= 4" ] },
+              {
+                "if": { "math": [ "u_characters_nearby('radius': 45, 'attitude': 'any') >= 1" ] },
+                "then": [ { "u_run_npc_eocs": [ "EOC_XE_NPC_FEEL_UNEASY_VIEWING_SHAPESHIFTING" ], "local": true, "npc_must_see": true } ]
+              },
               {
                 "if": { "u_has_trait": "VAMPIRE_BAT_FORM_REFINEMENT_SWARM" },
                 "then": {
@@ -2061,6 +2085,10 @@
               {
                 "u_message": "Your nose pushes out into a muzzle as you fall forward on all fours and let out a snarl.",
                 "type": "good"
+              },
+              {
+                "if": { "math": [ "u_characters_nearby('radius': 45, 'attitude': 'any') >= 1" ] },
+                "then": [ { "u_run_npc_eocs": [ "EOC_XE_NPC_FEEL_UNEASY_VIEWING_SHAPESHIFTING" ], "local": true, "npc_must_see": true } ]
               }
             ],
             "false_effect": [
@@ -2102,7 +2130,21 @@
         "run_eocs": [
           {
             "id": "EOC_VAMPIRE_MIST_FORM_activated_2",
-            "condition": { "math": [ "u_vitamin('human_blood_vitamin') >= -500" ] },
+            "condition": {
+              "and": [
+                { "math": [ "u_vitamin('human_blood_vitamin') >= -500" ] },
+                {
+                  "not": {
+                    "and": [
+                      { "u_has_effect": "effect_vampire_burn_to_death_in_sunlight" },
+                      "u_is_outside",
+                      "is_day",
+                      { "not": { "u_has_effect": "effect_vampire_burn_to_death_in_sunlight_remover" } }
+                    ]
+                  }
+                }
+              ]
+            },
             "effect": [
               { "run_eocs": "EOC_VAMPIRE_CANCEL_BAT_FORM" },
               { "run_eocs": "EOC_VAMPIRE_CANCEL_WOLF_FORM" },
@@ -2117,10 +2159,21 @@
               { "u_add_effect": "effect_vampire_mist_form", "duration": "PERMANENT" },
               { "u_add_effect": "incorporeal", "duration": "PERMANENT" },
               { "math": [ "u_spell_level('vampire_mist_form_pass_through_doors_and_windows') = 0" ] },
-              { "u_message": "Your body falls apart into billowing mist.", "type": "good" }
+              { "u_message": "Your body falls apart into billowing mist.", "type": "good" },
+              {
+                "if": { "math": [ "u_characters_nearby('radius': 45, 'attitude': 'any') >= 1" ] },
+                "then": [
+                  { "u_run_npc_eocs": [ "EOC_XE_NPC_GO_HOSTILE_VIEWING_SHAPESHIFTING" ], "local": true, "npc_must_see": true },
+                  { "u_cast_spell": { "id": "xe_shapeshifting_hostility_trigger" } }
+                ]
+              }
             ],
             "false_effect": [
-              { "u_message": "You don't have enough blood to transform into mist.", "type": "bad" },
+              {
+                "if": { "u_has_effect": "effect_vampire_burn_to_death_in_sunlight" },
+                "then": { "u_message": "You can't stay in your mist form while the sun burns you!", "type": "bad" },
+                "else": { "u_message": "You don't have enough blood to transform into mist.", "type": "bad" }
+              },
               { "run_eocs": "EOC_VAMPIRE_MIST_FORM_deactivate_future", "time_in_future": 0 }
             ]
           }
@@ -2149,6 +2202,31 @@
     "id": "EOC_VAMPIRE_MIST_FORM_deactivate_future",
     "//": "This is necessary because calling u_deactivate_trait from within the trait EoC does not work",
     "effect": { "u_deactivate_trait": "VAMPIRE_MIST_FORM" }
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_VAMPIRE_SUN_CANCELS_MIST",
+    "//": "Cancelling without a recurrence was attempted but resulted in crashes and freezes on every trigger.",
+    "//2": "This is for when you activated it outside the sun, didn't move since then but became exposed to sunlight.",
+    "recurrence": 1,
+    "condition": {
+      "and": [
+        { "u_has_trait": "VAMPIRE_MIST_FORM_TRAITS" },
+        {
+          "and": [
+            { "u_has_effect": "effect_vampire_burn_to_death_in_sunlight" },
+            { "not": { "u_has_effect": "effect_vampire_burn_to_death_in_sunlight_remover" } },
+            "u_is_outside",
+            "is_day"
+          ]
+        }
+      ]
+    },
+    "effect": [
+      { "u_message": "You can't stay in your mist form while the sun burns you!", "type": "bad" },
+      { "run_eocs": "EOC_VAMPIRE_MIST_FORM_deactivated" },
+      { "run_eocs": "EOC_VAMPIRE_MIST_FORM_deactivate_future", "time_in_future": 0 }
+    ]
   },
   {
     "type": "effect_on_condition",
@@ -2975,27 +3053,27 @@
       { "if": { "math": [ "u_hp('torso') < u_hp_max('torso')" ] }, "then": { "math": [ "u_hp('torso') += 1" ] } },
       { "if": { "math": [ "u_hp('head') < u_hp_max('head')" ] }, "then": { "math": [ "u_hp('head') += 1" ] } },
       {
-        "if": { "math": [ "u_effect_intensity('bleed', 'bodypart': 'arm_l') >= 1" ] },
+        "if": { "u_bodypart_is_bleeding": "arm_l" },
         "then": { "u_add_effect": "bleed", "target_part": "arm_l", "duration": 0, "intensity": -1 }
       },
       {
-        "if": { "math": [ "u_effect_intensity('bleed', 'bodypart': 'arm_r') >= 1" ] },
+        "if": { "u_bodypart_is_bleeding": "arm_r" },
         "then": { "u_add_effect": "bleed", "target_part": "arm_r", "duration": 0, "intensity": -1 }
       },
       {
-        "if": { "math": [ "u_effect_intensity('bleed', 'bodypart': 'leg_l') >= 1" ] },
+        "if": { "u_bodypart_is_bleeding": "leg_l" },
         "then": { "u_add_effect": "bleed", "target_part": "leg_l", "duration": 0, "intensity": -1 }
       },
       {
-        "if": { "math": [ "u_effect_intensity('bleed', 'bodypart': 'leg_r') >= 1" ] },
+        "if": { "u_bodypart_is_bleeding": "leg_r" },
         "then": { "u_add_effect": "bleed", "target_part": "leg_r", "duration": 0, "intensity": -1 }
       },
       {
-        "if": { "math": [ "u_effect_intensity('bleed', 'bodypart': 'torso') >= 1" ] },
+        "if": { "u_bodypart_is_bleeding": "torso" },
         "then": { "u_add_effect": "bleed", "target_part": "torso", "duration": 0, "intensity": -1 }
       },
       {
-        "if": { "math": [ "u_effect_intensity('bleed', 'bodypart': 'head') >= 1" ] },
+        "if": { "u_bodypart_is_bleeding": "head" },
         "then": { "u_add_effect": "bleed", "target_part": "head", "duration": 0, "intensity": -1 }
       }
     ]

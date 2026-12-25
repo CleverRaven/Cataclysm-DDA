@@ -982,6 +982,7 @@
       [ "mx_collegekids", 30 ],
       [ "mx_drugdeal", 30 ],
       [ "mx_corpses", 30 ],
+      [ "mx_crownedones", 20 ],
       [ "mx_finalshowdown", 20 ],
       [ "mx_dermatikvictim", 10 ],
       [ "mx_worm_sign", 20 ],
@@ -1028,6 +1029,7 @@
       [ "mx_mayhem", 500 ],
       [ "mx_casings", 1000 ],
       [ "mx_corpses", 300 ],
+      [ "mx_crownedones", 300 ],
       [ "mx_prison_bus", 150 ],
       [ "mx_prison_van", 10 ],
       [ "mx_exocrash_1", 5 ],
@@ -1181,6 +1183,7 @@
     "ter_furn": [
       "default_t_region_groundcover",
       "default_t_region_groundcover_urban",
+      "default_t_region_groundcover_ravine",
       "default_t_region_groundcover_forest",
       "default_t_region_groundcover_swamp",
       "default_t_region_groundcover_barren",
@@ -1244,6 +1247,12 @@
     "id": "default_t_region_groundcover_barren",
     "ter_id": "t_region_groundcover_barren",
     "replace_with_terrain": [ [ "t_dirt", 30 ], [ "t_grass_dead", 2 ], [ "t_railroad_rubble", 1 ] ]
+  },
+  {
+    "type": "region_terrain_furniture",
+    "id": "default_t_region_groundcover_ravine",
+    "ter_id": "t_region_groundcover_ravine",
+    "replace_with_terrain": [ [ "t_grass", 12000 ], [ "t_grass_dead", 2000 ], [ "t_dirt", 1000 ], [ "t_fungus", 10 ] ]
   },
   {
     "type": "region_terrain_furniture",

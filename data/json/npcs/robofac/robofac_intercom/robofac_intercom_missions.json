@@ -764,7 +764,13 @@
       { "text": "Where is this manufacturer?", "topic": "MISSION_ROBOFAC_INTERCOM_3_ADVICE_Location" },
       {
         "text": "You mention hazard pay.  What dangers are there?",
-        "topic": "MISSION_ROBOFAC_INTERCOM_3_ADVICE_DANGERS"
+        "topic": "MISSION_ROBOFAC_INTERCOM_3_ADVICE_DANGERS_MOM_PREMONITION",
+        "condition": { "test_eoc": "EOC_CONDITION_MOM_PREMONITION_COLLAPSED_TOWER" }
+      },
+      {
+        "text": "You mention hazard pay.  What dangers are there?",
+        "topic": "MISSION_ROBOFAC_INTERCOM_3_ADVICE_DANGERS",
+        "condition": { "test_eoc": "EOC_CONDITION_MOM_NO_PREMONITION_OR_VANILLA_COLLAPSED_TOWER" }
       },
       { "text": "What else do you have available?", "topic": "TALK_ROBOFAC_INTERCOM_CONTRACTS" }
     ]
@@ -1840,10 +1846,10 @@
   {
     "id": "TALK_ROBOFAC_INTERCOM_PAY_BACK_RIOT_GEAR_SPECIMENS",
     "type": "talk_topic",
-    "dynamic_line": "[thanks bro this will be very interesting where's the tower?]",
+    "dynamic_line": "Excellent.  Please give us detailed directions.",
     "responses": [
       {
-        "text": "[tell them where scout tower is]",
+        "text": "[Tell them where alien tower is]",
         "effect": [ { "finish_mission": "MISSION_HUB01_PAY_BACK_RIOT_GEAR", "success": true } ],
         "topic": "TALK_ROBOFAC_INTERCOM_SERVICES"
       },

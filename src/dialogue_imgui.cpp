@@ -2,13 +2,16 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstddef>
 #include <imgui/imgui_internal.h>
 #include <optional>
 #include <string>
 #include <unordered_set>
 #include <vector>
 
+#include "ascii_art.h"
 #include "cata_imgui.h"
+#include "catacharset.h"
 #include "debug.h"
 #include "dialogue.h"
 #include "imgui/imgui.h"
@@ -18,6 +21,7 @@
 #include "talker.h"
 #include "text.h"
 #include "translation.h"
+#include "type_id.h"
 #include "ui_manager.h"
 
 #if defined(TILES)
@@ -155,36 +159,53 @@ static void set_cursor_for_center_draw( float width_of_thing_to_draw )
     ImGui::SetCursorPosX( ( avail_width / 2.0f ) - ( width_of_thing_to_draw / 2.0f ) );
 }
 
-static void print_ASCII_portrait()
+static void print_ASCII_portrait( const ascii_art_id &art_id )
 {
     // First line of the ASCII. Should be basically the same width as the next lines.
     set_cursor_for_center_draw( ImGui::CalcTextSize( "|--------------------------|" ).x );
     // This aligns our multi-line text!
     ImGui::BeginGroup();
-    // This is a masterpiece, especially with the double backslashes to escape it. Anybody who disagrees is automatically sentenced to 10 months of converting windows to Dear ImGui.
-    // -Renech "The Greatest" CDDA
-    std::string my_beautiful_NPC_ASCII_portait = string_format(
-                "|--------------------------|\n"
-                "|           _____   -Renech|\n"
-                "|          /     \\         |\n"
-                "|         | 0  0 |         |\n"
-                "|          \\ -  /          |\n"
-                "|          |\\__/|          |\n"
-                "|      ___/------\\___      |\n"
-                "|     / _/        \\_ \\     |\n"
-                "|    / / |  NPC   | \\ \\    |\n"
-                "|   / /  |        |  \\ \\   |\n"
-                "|                          |\n"
-                "|--------------------------|"
-            );
-    cataimgui::draw_colored_text( my_beautiful_NPC_ASCII_portait );
+
+    std::string art;
+    if( art_id.is_valid() ) {
+        const std::vector<std::string> &picture = art_id.obj().picture;
+        for( size_t i = 0; i < picture.size(); i++ ) {
+            if( utf8_width( remove_color_tags( picture[i] ) ) > ascii_portrait_max_width ) {
+                art += trim_by_length( picture[i],
+                                       ascii_portrait_max_width ); // 28 columns max width when implemented
+            } else {
+                art += picture[i];
+            }
+            if( i + 1 < picture.size() ) {
+                art += '\n';
+            }
+        }
+    } else {
+        // This is a masterpiece, especially with the double backslashes to escape it. Anybody who disagrees is automatically sentenced to 10 months of converting windows to Dear ImGui.
+        // -Renech "The Greatest" CDDA
+        art = string_format(
+                  "|--------------------------|\n"
+                  "|           _____   -Renech|\n"
+                  "|          /     \\         |\n"
+                  "|         | 0  0 |         |\n"
+                  "|          \\ -  /          |\n"
+                  "|          |\\__/|          |\n"
+                  "|      ___/------\\___      |\n"
+                  "|     / _/        \\_ \\     |\n"
+                  "|    / / |        | \\ \\    |\n"
+                  "|   / /  |        |  \\ \\   |\n"
+                  "|                          |\n"
+                  "|--------------------------|"
+              );
+    }
+
+    cataimgui::draw_colored_text( art );
     ImGui::EndGroup();
 }
 
 float dialogue_imgui_impl::sidebar_width() const
 {
-    const int num_characters_line_in_ASCII_portrait = 28; // Known fact
-    const int num_characters_width = num_characters_line_in_ASCII_portrait + 4; // Add some padding
+    const int num_characters_width = ascii_portrait_max_width + 4; // Add some padding
     // Portraits are supposed to be 128x128. The extra size is to account for borders and any small padding cases we may have overlooked etc
 #ifdef TILES
     const float min_width = std::max( portrait_tilecontext->get_tile_width() + border_size() * 4,
@@ -300,10 +321,10 @@ void dialogue_imgui_impl::draw_dialogue_sidebar() const
             // We can pass a dummy tripoint because portrait drawing doesn't need or use that information.
             cataimgui::draw_texture( portrait.value(), tripoint_bub_ms() );
         } else {
-            print_ASCII_portrait();
+            print_ASCII_portrait( conversation->ascii_portrait_id() );
         }
 #else
-        print_ASCII_portrait();
+        print_ASCII_portrait( conversation->ascii_portrait_id() );
 #endif
 
         // Name of who we're talking to (in big letter)

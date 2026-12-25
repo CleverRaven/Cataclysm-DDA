@@ -515,7 +515,8 @@ void veh_app_interact::siphon( map &here )
     const int liq_charges = liquid.charges;
     liquid_dest_opt liquid_target;
 
-    if( liquid_handler::handle_liquid( liquid, liquid_target, nullptr, 1, nullptr, veh, idx ) ) {
+    if( liquid_handler::handle_liquid( liquid_wrapper( vpart_reference( *veh, idx ) ), std::nullopt,
+                                       1 ) ) {
         veh->drain( here, idx, liq_charges - liquid.charges );
     }
 }
@@ -596,7 +597,9 @@ void veh_app_interact::plug( map &here )
     item cord( itype_power_cord );
     cord.link_to( *veh, a_point, link_state::automatic );
     if( cord.get_use( "link_up" ) ) {
-        cord.type->get_use( "link_up" )->call( &get_player_character(), cord, pos );
+        // turbo dirty hack to pass item loc instead of item
+        item_location loc( get_player_character(), &cord );
+        cord.type->get_use( "link_up" )->call( &get_player_character(), loc, pos );
     }
 }
 

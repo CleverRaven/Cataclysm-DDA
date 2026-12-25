@@ -59,6 +59,7 @@
 #include "visitable.h"
 #include "weakpoint.h"
 #include "weighted_list.h"
+#include "wound.h"
 
 class JsonObject;
 class JsonOut;
@@ -773,7 +774,7 @@ class Character : public Creature, public visitable
 
         /** Displays character name with an npc_class/profession suffix
         **/
-        std::string disp_name( bool possessive = false, bool capitalize_first = false ) const override;
+        std::string disp_name( bool capitalize_first = false ) const override;
         /** Returns the player's profession or an NPC's suffix if they have one
         * @param npc_override for now, professions don't display by default as suffixes. Set to true to get the profession name if it exists.
         **/
@@ -973,7 +974,6 @@ class Character : public Creature, public visitable
          * Due to eoc event character_takeoff_item trigger here, item that be takeoff successfully may be deleted by eoc.
          */
         bool takeoff( item_location loc, std::list<item> *res = nullptr );
-        bool takeoff( int pos );
 
         /** Handles health fluctuations over time */
         virtual void update_health();
@@ -985,10 +985,14 @@ class Character : public Creature, public visitable
         void update_stomach( const time_point &from, const time_point &to );
         /** Updates the mutations from enchantments */
         void update_cached_mutations();
-        /** Adds this specific wound to bodypart */
-        void apply_wound( bodypart_id bp, wound_type_id wd );
-        /** Updates the status of wounds character has */
+        /** Adds this specific wound to bodypart. 'force' bypasses all conditional checks and applies the wound directly */
+        void apply_wound( bodypart_id bp, wound_type_id wd, dealt_damage_instance &ddi );
+        void apply_wound( bodypart_id bp, const wound &wd, dealt_damage_instance &ddi );
+        /** Updates the status of wounds character has, and applies variety of effects they cause*/
         void update_wounds( time_duration time_passed );
+        void remove_all_wounds();
+        /** Returns true if bodypart in question has any bleeding wound */
+        bool is_bleeding( bodypart_id bp ) const;
         /** Returns true if character needs food, false if character is an NPC with NO_NPC_FOOD set */
         bool needs_food() const;
         /** Increases hunger, thirst, sleepiness and stimulants wearing off. `rate_multiplier` is for retroactive updates. */
@@ -1177,8 +1181,13 @@ class Character : public Creature, public visitable
         bool is_quiet() const;
 
         // melee.cpp
-        /** Checks for valid block abilities and reduces damage accordingly. Returns true if the player blocks */
+        /** Checks for valid block abilities and reduces damage accordingly. Returns true if block is a greater part of defense than dodge, for messaging */
         bool block_hit( Creature *source, bodypart_id &bp_hit, damage_instance &dam ) override;
+        /** Block roll for combined defense */
+        float block_roll( const Creature *source ) override;
+        bodypart_id block_bp;
+        std::string thing_blocked_with;
+        bool block_item = false;
         /** Returns the best item for blocking with */
         item_location best_shield();
         /** Calculates melee weapon wear-and-tear through use, returns true if item is destroyed. */
@@ -1280,7 +1289,9 @@ class Character : public Creature, public visitable
         void calc_all_parts_hp( float hp_mod = 0.0, float hp_adjust = 0.0, int str_max = 0,
                                 int dex_max = 0, int per_max = 0, int int_max = 0, int healthy_mod = 0,
                                 int fat_to_max_hp = 0 );
-
+        float mod_wounds( float dt_seconds, const wound_timer_filter &filter,
+                          int max_targets = 0,
+                          const std::optional<std::vector<bodypart_id>> &bp = std::nullopt );
         /** Returns true if the player has stealthy movement */
         bool is_stealthy() const;
         /** Returns true if the current martial art works with the player's current weapon */
@@ -1329,10 +1340,8 @@ class Character : public Creature, public visitable
         /** Actually hurt the player, hurts a body_part directly, no armor reduction */
         void apply_damage( Creature *source, bodypart_id hurt, int dam,
                            bool bypass_med = false ) override;
-        // checks if amount of specific wounds on bodypart is not higher than `limit`
-        // return false if more than limit
-        bool is_within_wound_limit_for_bp( bodypart_id bp, wound_type_id wound_id ) const;
-        void apply_random_wound( bodypart_id bp, const damage_instance &d );
+        // applies one or two wounds depending on damage dealt
+        void apply_random_wound_from_damage( bodypart_id bp, const dealt_damage_instance &d );
         /** Calls Creature::deal_damage and handles damaged effects (waking up, etc.) */
         dealt_damage_instance deal_damage( Creature *source, bodypart_id bp,
                                            const damage_instance &d,
@@ -1779,6 +1788,7 @@ class Character : public Creature, public visitable
         bool activate_bionic( bionic &bio, bool eff_only = false, bool *close_bionics_ui = nullptr );
         std::vector<bionic_id> get_bionics() const;
         std::vector<const item *> get_pseudo_items() const;
+        std::vector<item_location> get_pseudo_items_locs();
         // Innate items a craft can draw: exposed pseudo items plus the hard-coded
         // digging pair.
         std::vector<item> crafting_pseudo_items() const;
@@ -1884,17 +1894,14 @@ class Character : public Creature, public visitable
          */
         bool wield_contents( item &container, item *internal_item = nullptr, bool penalties = true,
                              int base_cost = INVENTORY_HANDLING_PENALTY );
-        /** Uses a tool */
-        void use( int inventory_position );
+
         /** Uses a tool at location */
         void use( item_location loc, int pre_obtain_moves = -1, std::string const &method = {} );
         /** Uses the current wielded weapon */
         void use_wielded();
-        /** Wear item; returns false on fail. If interactive is false, don't alert the player or drain moves on completion. */
-        std::optional<std::list<item>::iterator>
-        wear( int pos, bool interactive = true );
 
-        /** Wear item; returns false on fail. If interactive is false, don't alert the player or drain moves on completion.
+        /** Wear item; returns nullopt on fail. If interactive is false, don't alert the player or drain moves on completion.
+        * The result can be end() of the worn list; do not dereference it.
         * @param item_wear item_location of item to be worn.
         * @param interactive Alert player and drain moves if true.
         */
@@ -1905,11 +1912,7 @@ class Character : public Creature, public visitable
         *   @returns trinary enum NONE, SOME or ALL amount consumed.
         */
         trinary consume( item_location loc, bool force = false );
-
-        /** Used for eating a particular item that doesn't need to be in inventory.
-         *  @returns trinary enum NONE, SOME or ALL (doesn't remove).
-         */
-        trinary consume( item &target, bool force = false );
+        trinary consume_internal( item_location &target, bool force = false );
 
         /**
          * Stores an item inside another consuming moves proportional to weapon skill and volume.
@@ -2013,8 +2016,6 @@ class Character : public Creature, public visitable
         void disp_info( bool customize_character = false );
         /** Provides the window and detailed morale data */
         void disp_morale();
-        /** Opens the medical window. Returns true if window was closed */
-        bool disp_medical();
         // return true if wound fix was successfully picked
         bool pick_wound_fix( const bodypart_id &bp_id );
         void conduct_blood_analysis();
@@ -2034,6 +2035,9 @@ class Character : public Creature, public visitable
             return -2 - position;
         }
 
+        // checks to see if an item is worn OR wielded
+        bool is_worn_or_wielded( const item_location &thing ) const;
+
         // checks to see if an item is worn
         bool is_worn( const item &thing ) const {
             return worn.is_worn( thing );
@@ -2049,13 +2053,13 @@ class Character : public Creature, public visitable
          * Returns true if it destroys the item. Consumes charges from the item.
          * Multi-use items are ONLY supported when all use_methods are iuse_actor!
          */
-        virtual bool invoke_item( item *, const tripoint_bub_ms &pt, int pre_obtain_moves = -1 );
+        virtual bool invoke_item( item_location &, const tripoint_bub_ms &pt, int pre_obtain_moves = -1 );
         /** As above, but with a pre-selected method. Debugmsg if this item doesn't have this method. */
-        virtual bool invoke_item( item *, const std::string &, const tripoint_bub_ms &pt,
+        virtual bool invoke_item( item_location &, const std::string &, const tripoint_bub_ms &pt,
                                   int pre_obtain_moves = -1 );
         /** As above two, but with position equal to current position */
-        virtual bool invoke_item( item * );
-        virtual bool invoke_item( item *, const std::string & );
+        virtual bool invoke_item( item_location & );
+        virtual bool invoke_item( item_location &, const std::string & );
 
         /**
          * Drop, wear, stash or otherwise try to dispose of an item consuming appropriate moves
@@ -2119,6 +2123,8 @@ class Character : public Creature, public visitable
         int item_wear_cost( const item &it ) const;
 
         /** Wear item; returns nullopt on fail, or pointer to newly worn item on success.
+         * The end() of the worn list means worn but unsorted, or worn and then removed by an
+         * event handler; do not dereference it.
          * If interactive is false, don't alert the player or drain moves on completion.
          * If do_calc_encumbrance is false, don't recalculate encumbrance, caller must call it eventually.
          */
@@ -2149,27 +2155,12 @@ class Character : public Creature, public visitable
 
         void clear_worn();
 
-        // returns a list of all item_location the character has, including items contained in other items.
-        // only for CONTAINER pocket type; does not look for magazines
-        std::vector<item_location> all_items_loc();
         // Returns list of all the top level item_location the character has. Includes worn items but excludes items held on hand.
         std::vector<item_location> top_items_loc();
         /** Return the item pointer of the item with given invlet, return nullptr if
          * the player does not have such an item with that invlet. Don't use this on npcs.
          * Only use the invlet in the user interface, otherwise always use the item position. */
         item_location invlet_to_item( int invlet ) const;
-
-        // Returns the item with a given inventory position.
-        item &i_at( int position );
-        const item &i_at( int position ) const;
-        /**
-         * Returns the item position (suitable for @ref i_at or similar) of a
-         * specific item. Returns INT_MIN if the item is not found.
-         * Note that this may lose some information, for example the returned position is the
-         * same when the given item points to the container and when it points to the item inside
-         * the container. All items that are part of the same stack have the same item position.
-         */
-        int get_item_position( const item *it ) const;
 
         /**
          * Returns a reference to the item which will be used to make attacks.
@@ -2221,6 +2212,8 @@ class Character : public Creature, public visitable
         bool pour_into( item_location &container, item &liquid, bool ignore_settings, bool silent );
         bool pour_into( const vpart_reference &vp, item &liquid ) const;
         /**@}*/
+        /** A carried watertight container with room for this liquid, other than avoid; empty if none. */
+        item_location carried_container_for( const item &liquid, const item *avoid = nullptr ) const;
 
         /**
          * Remove a specific item from player possession. The item is compared
@@ -2237,6 +2230,7 @@ class Character : public Creature, public visitable
          */
         bool i_add_or_drop( item &it, int qty = 1, const item *avoid = nullptr,
                             const item *original_inventory_item = nullptr );
+
 
         /** Drops items at player location
         *  An optional qty can be provided (and will perform better than separate calls).
@@ -2308,11 +2302,14 @@ class Character : public Creature, public visitable
         hint_rating rate_action_unload( const item &it ) const;
         hint_rating rate_action_insert( const item_location &loc ) const;
         /**
-          * So far only called by unload() from game.cpp
-          * @avoid - do not put @it into @avoid
-         * @original_inventory_item set if the item was already in the characters inventory (wielded, worn, in different pocket) and is being moved.
-          */
+         * add a *new* item to the inventory, drop if can't carry
+         * @param avoid - do not put @it into @avoid
+         * @param original_inventory_item - set if the item was already in the characters inventory (wielded, * worn, in different pocket) and is being moved.
+         */
         bool add_or_drop_with_msg( item &it, bool unloading = false, const item *avoid = nullptr,
+                                   const item *original_inventory_item = nullptr );
+        // for an *existing* item
+        bool add_or_drop_with_msg( item_location &it, bool unloading = false, const item *avoid = nullptr,
                                    const item *original_inventory_item = nullptr );
         /**
          * Unload item.
@@ -2353,6 +2350,7 @@ class Character : public Creature, public visitable
         // weapon + worn (for death, etc)
         std::vector<item *> inv_dump();
         std::vector<const item *> inv_dump() const;
+        std::vector<item_location> inv_dump_loc();
 
         // combined volume of the character's body and inventory
         // TODO: Cache this like weight carried?
@@ -2428,6 +2426,8 @@ class Character : public Creature, public visitable
                                      bool ignore_pkt_settings = true, bool ignore_non_container_pocket = false ) const;
         bool can_pickWeight( const item &it, bool safe = true ) const;
         bool can_pickWeight_partial( const item &it, bool safe = true ) const;
+        // can and *need* to wear tourniquet
+        bool can_wear_tourniquet( const bodypart_id &bp ) const;
 
         /**
           * What is the best pocket to put @it into?
@@ -3147,7 +3147,7 @@ class Character : public Creature, public visitable
                                      const std::function<bool( const item & )> &filter = return_true<item>,
                                      bool in_tools = false );
 
-        item find_firestarter_with_charges( int quantity ) const;
+        item_location find_firestarter_with_charges( int quantity ) const;
         bool has_fire( int quantity ) const;
         void use_fire( int quantity );
         void assign_stashed_activity();
@@ -3162,12 +3162,16 @@ class Character : public Creature, public visitable
         void assign_activity( const player_activity &act );
         /** Assigns activity actor to player, possibly resuming old activity if it's defined resumable. */
         void assign_activity( const activity_actor &actor );
+        /** Any activity or special circumstances that should block rendering. (e.g. sleep) */
+        bool activity_limits_rendering() const;
         /** Check if player currently has a given activity */
         bool has_activity( const activity_id &type ) const;
         /** Check if player currently has any of the given activities */
         bool has_activity( const std::vector<activity_id> &types ) const;
         /** Process activity until activity invalid or character is out of moves */
         void process_activity();
+        /** Process activity until activity invalid; for tests only! */
+        void process_activity_until_invalid();
         /** Check if character has a given sub_bodypart */
         bool has_sub_bodypart( const sub_bodypart_id &sbp ) const;
         void resume_backlog_activity();
@@ -3194,6 +3198,8 @@ class Character : public Creature, public visitable
         float get_bmi_fat() const;
         float get_bmi_lean() const;
         bool has_calorie_deficit() const;
+        // serving stays under the engorged line and the eater is not already full
+        bool can_stomach( const units::volume &serving ) const;
         // returns amount of calories burned in a day given various metabolic factors
         int get_bmr() const;
         // add spent calories to calorie diary (if avatar)
@@ -3550,6 +3556,8 @@ class Character : public Creature, public visitable
          * Asks about them if @param interactive is true, refuses otherwise.
          */
         ret_val<edible_rating> will_eat( const item &food, bool interactive = false ) const;
+        /** Whether this character is hungry or thirsty for this, and may eat or drink it. */
+        bool wants_to_consume_now( const item &food ) const;
         /** Determine character's capability of recharging their CBMs.
         * Returns energy in kJ
         */
@@ -3620,8 +3628,17 @@ class Character : public Creature, public visitable
         /** Returns true if the worn item is visible (based on layering and coverage) */
         bool is_worn_item_visible( std::list<item>::const_iterator ) const;
 
+        // return true if tourniquet is applied either on this bodypart
+        // or at this bodypart parent
+        bool has_tourniquet_applied( const bodypart_str_id &bp ) const;
+
+        // return true if tourniquet is applied on this bodypart
+        bool has_tourniquet_worn( const bodypart_str_id &bp ) const;
+
         /** Returns all worn items visible to an outside observer */
         std::list<item_location> get_visible_worn_items() const;
+
+        item_location get_tourniquet_at_bp( const bodypart_str_id &bp ) const;
 
         /** Swap side on which item is worn; returns false on fail. If interactive is false, don't alert player or drain moves */
         bool change_side( item &it, bool interactive = true );
@@ -4052,6 +4069,8 @@ class Character : public Creature, public visitable
         double vomit_mod();
         /** Checked each turn during "lying_down", returns true if the player falls asleep */
         bool can_sleep();
+        /** How ready to fall asleep here: comfort, sleepiness, stimulants, pills, enchantments. No roll, no throttle. */
+        int sleep_readiness();
         /** Processes human-specific effects of effects before calling Creature::process_effects(). */
         void process_effects() override;
         /** Handles the still hard-coded effects. */
@@ -4281,7 +4300,16 @@ class Character : public Creature, public visitable
         /** Returns the % of your RDA that amount of vitamin represents */
         int vitamin_RDA( const vitamin_id &vitamin, int amount ) const;
 
+        bool has_wound( wound_type_id wd ) const;
+        bool has_wound( wound_type_id wd, const bodypart_str_id &part ) const;
+
+        bool has_bleeding_wound( const bodypart_str_id &part ) const;
+        bool has_fixable_wounds( const bodypart_str_id &part ) const;
+        std::optional<wound_severity> get_bleeding_wound_severity( const bodypart_str_id &part ) const;
+
         bool has_wounds( const bodypart_str_id &part ) const;
+
+        const std::vector<wound> &wounds_on( const bodypart_str_id &part ) const;
 
         pimpl<player_morale> morale;
         /** Processes human-specific effects of an effect. */

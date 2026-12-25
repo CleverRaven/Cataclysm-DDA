@@ -5,6 +5,7 @@
 #include <cmath>
 #include <cstdlib>
 #include <functional>
+#include <limits>
 #include <map>
 #include <memory>
 #include <optional>
@@ -29,6 +30,7 @@
 #include "damage.h"
 #include "debug.h"
 #include "effect.h"
+#include "enum_conversions.h"
 #include "enum_traits.h"
 #include "enums.h"
 #include "event.h"
@@ -147,6 +149,9 @@ static const json_character_flag json_flag_SUPPRESS_INVISIBILITY( "SUPPRESS_INVI
 static const json_character_flag json_flag_TEEPSHIELD( "TEEPSHIELD" );
 static const json_character_flag json_flag_TRUE_SEEING( "TRUE_SEEING" );
 
+static const limb_score_id limb_score_block( "block" );
+static const limb_score_id limb_score_reaction( "reaction" );
+
 static const material_id material_cotton( "cotton" );
 static const material_id material_flesh( "flesh" );
 static const material_id material_iflesh( "iflesh" );
@@ -158,6 +163,8 @@ static const material_id material_stone( "stone" );
 static const material_id material_veggy( "veggy" );
 static const material_id material_wood( "wood" );
 static const material_id material_wool( "wool" );
+
+static const skill_id skill_melee( "melee" );
 
 static const species_id species_ROBOT( "ROBOT" );
 
@@ -330,6 +337,12 @@ void Creature::on_move( const tripoint_abs_ms &old_pos )
     }
 
     if( has_effect( effect_gliding ) || has_flag( mon_flag_FLIES ) ) {
+        return;
+    }
+
+    map &here = get_map();
+    const optional_vpart_position vp_there = here.veh_at( old_pos );
+    if( vp_there ) {
         return;
     }
 
@@ -1040,34 +1053,169 @@ float Creature::get_crit_factor( const bodypart_id &bp ) const
     return crit_mod;
 }
 
-int Creature::deal_melee_attack( Creature *source, int hitroll )
+// Margins that can be tuned to affect how partial dodge works.
+// Below melee_miss_threshold is a total miss,
+// above melee_full_force_threshold is a square hit
+static constexpr int melee_miss_threshold = 25;
+static constexpr int melee_full_force_threshold = 25;
+
+float Creature::melee_damage_mult( int hit_spread )
+{
+    return std::clamp( static_cast<float>( hit_spread + melee_miss_threshold ) /
+                       static_cast<float>( melee_miss_threshold + melee_full_force_threshold ), 0.0f, 1.0f );
+}
+
+static constexpr float melee_glancing_below = 0.4f;
+static constexpr float melee_solid_above = 0.9f;
+
+melee_hit_quality Creature::melee_hit_quality_of( int hit_spread )
+{
+    const float mult = melee_damage_mult( hit_spread );
+    if( mult < melee_glancing_below ) {
+        return melee_hit_quality::glancing;
+    } else if( mult <= melee_solid_above ) {
+        return melee_hit_quality::good;
+    } else {
+        return melee_hit_quality::solid;
+    }
+}
+
+// check and set message def for how hard the hit is
+std::string Creature::hit_quality_label( int hit_spread )
+{
+    switch( Creature::melee_hit_quality_of( hit_spread ) ) {
+        case melee_hit_quality::glancing:
+            return _( "A glancing hit." );
+        case melee_hit_quality::good:
+            return _( "A good hit." );
+        case melee_hit_quality::solid:
+            return _( "A solid hit!" );
+        default:
+            return _( "A good hit." );
+    }
+}
+
+bool Creature::melee_attack_hit( int hit_spread )
+{
+    return melee_damage_mult( hit_spread ) > 0.0f;
+}
+
+int Creature::deal_melee_attack( Creature *source, int hitroll, bool allow_block )
 {
 
     const float dodge = dodge_roll();
     on_try_dodge();
 
-    int hit_spread = hitroll - dodge - size_melee_penalty();
-
-    add_msg_debug( debugmode::DF_CREATURE, "Base hitroll %d",
-                   hitroll );
-    add_msg_debug( debugmode::DF_CREATURE, "Dodge roll %.1f",
-                   dodge );
+    int post_dodge_hit_spread = hitroll - dodge - size_melee_penalty();
+    float block = 0.0f;
 
     if( has_flag( mon_flag_IMMOBILE ) || has_flag( json_flag_CANNOT_MOVE ) ) {
         // Under normal circumstances, even a clumsy person would
         // not miss a turret.  It should, however, be possible to
         // miss a smaller target, especially when wielding a
         // clumsy weapon or when severely encumbered.
-        hit_spread += 40;
+        post_dodge_hit_spread += 40;
     }
 
+    if( allow_block && source != nullptr && melee_attack_hit( post_dodge_hit_spread ) ) {
+        block = block_roll( source );
+    }
+
+    last_dodge = dodge;
+    last_block = block;
+    last_hit_spread = post_dodge_hit_spread;
+
     // If attacker missed call targets on_dodge event
-    if( dodge > 0.0 && hit_spread <= 0 && source != nullptr && !source->is_hallucination() ) {
+    if( dodge > 0.0 && post_dodge_hit_spread <= 0 && source != nullptr &&
+        !source->is_hallucination() ) {
         on_dodge( source, source->get_melee() );
     }
     add_msg_debug( debugmode::DF_CREATURE, "Final hitspread %d",
-                   hit_spread );
-    return hit_spread;
+                   post_dodge_hit_spread );
+    return post_dodge_hit_spread;
+}
+
+// max chance to deflect a head/torso hit
+static constexpr float melee_deflection_cap = 0.9f;
+// fraction of cap that the worst defender in the world can get
+static constexpr float melee_deflection_base = 0.3f;
+// "max" value of a very good dodger i.e. 10 dex/10 dodge (dexterity/2+dodge) from get_dodge_base
+static constexpr float melee_deflection_full_dodge = 15.0f;
+
+// When a hit isn't dodged, and isn't blocked.  Head hits deflect to torso or arm, torso to arm or leg, account for attacker height
+bodypart_id Creature::deflect_hit_part( const bodypart_id &bp, bool can_attack_high ) const
+{
+    const Character *ch = as_character();
+    if( ch == nullptr ) {
+        return bp;
+    }
+
+    // likely needs additional work to accomodate irregular mutant anatomy that can cover vital areas, but should cover most situations
+    std::vector<bp_type> destinations;
+    if( bp->has_type( bp_type::torso ) ) {
+        destinations = { bp_type::arm, bp_type::leg };
+    } else if( bp->has_type( bp_type::head ) || bp->has_type( bp_type::sensor ) ||
+               bp->has_type( bp_type::mouth ) ) {
+        destinations = { bp_type::torso, bp_type::arm };
+    } else {
+        return bp;
+    }
+
+    // Parts that can be used to coverup/deflect to
+    std::vector<std::pair<bodypart_id, float>> candidates;
+    float usable = 0.0f;
+    int eligible = 0;
+    for( const bp_type type : destinations ) {
+        for( const bodypart_id &part : get_all_body_parts_of_type( type,
+                get_body_part_flags::only_main ) ) {
+            if( !can_attack_high && part->has_flag( json_flag_LIMB_UPPER ) ) {
+                continue;
+            }
+            ++eligible;
+            if( get_part_hp_cur( part ) <= 0 ) {
+                continue;
+            }
+            // Torso always eligible as a deflection desitnation
+            float score;
+            if( part->has_type( bp_type::torso ) ) {
+                score = 1.0f;
+            } else {
+                score = std::clamp( get_part( part )->get_limb_score( *this, limb_score_block ), 0.0f, 1.0f );
+            }
+            if( score <= 0.0f ) {
+                continue;
+            }
+            candidates.emplace_back( part, score );
+            usable += score;
+        }
+    }
+    if( candidates.empty() || eligible == 0 ) {
+        return bp;
+    }
+    // Fraction of limbs that can be deflected to/cover with that remains, where 1 is all
+    const float deflection_capability = usable / eligible;
+
+    // Dodge and block readiness.  Dodge is 0 when defender can't dodge.  Block is same as block_hit
+    const float dodge_ready = std::clamp( get_dodge() / melee_deflection_full_dodge, 0.0f, 1.0f );
+    const float block_ready = std::clamp( 0.2f * ch->get_skill_level( skill_melee ) *
+                                          ch->get_limb_score( limb_score_reaction ), 0.0f, 1.0f );
+    const float readiness = 0.5f * ( dodge_ready + block_ready );
+    const float chance = melee_deflection_cap * ( melee_deflection_base +
+                         ( 1.0f - melee_deflection_base ) * readiness ) * deflection_capability;
+
+    if( rng_float( 0.0f, 1.0f ) >= chance ) {
+        return bp;
+    }
+
+    // pick deflection destination, if deflected
+    float roll = rng_float( 0.0f, usable );
+    for( const std::pair<bodypart_id, float> &c : candidates ) {
+        roll -= c.second;
+        if( roll <= 0.0f ) {
+            return c.first;
+        }
+    }
+    return candidates.back().first;
 }
 
 void Creature::deal_melee_hit( Creature *source, int hit_spread, bool critical_hit,
@@ -1096,9 +1244,26 @@ void Creature::deal_melee_hit( Creature *source, int hit_spread, bool critical_h
         }
     }
     damage_instance d = dam; // copy, since we will mutate in block_hit
+    d.mult_damage( melee_damage_mult( hit_spread ), true ); // partial dodge
     bodypart_id bp_hit = bp == nullptr ? select_body_part( -1, -1, source->can_attack_high(),
                          hit_spread ) : *bp;
-    block_hit( source, bp_hit, d );
+    const float pre_block_dmg = d.total_damage();
+    const bool blocked = block_hit( source, bp_hit, d );
+    if( pre_block_dmg > std::numeric_limits<float>::epsilon() &&
+        d.total_damage() <= std::numeric_limits<float>::epsilon() ) {
+        dealt_dam.bp_hit = bp_hit;
+        dealt_dam.fully_blocked = true;
+        return;
+    }
+    if( !blocked ) {
+        const bodypart_id initial_bp = bp_hit;
+        bp_hit = deflect_hit_part( bp_hit, source->can_attack_high() );
+        if( bp_hit != initial_bp ) {
+            add_msg_player_or_npc( m_good, _( "You use your %1$s to shield your %2$s!" ),
+                                   _( "<npcname> uses their %1$s to shield their %2$s!" ), body_part_name( bp_hit ),
+                                   body_part_name( initial_bp ) );
+        }
+    }
 
     weakpoint_attack attack_copy = attack;
     attack_copy.is_crit = critical_hit;
@@ -1199,10 +1364,11 @@ void projectile::apply_effects_damage( Creature &target, Creature *source,
             time_duration duration = rng( 6_turns, 8_turns );
             target.add_effect( effect_source( source ), effect_stunned, duration );
             target.add_effect( effect_source( source ), effect_sensor_stun, duration );
-            add_msg( source->is_avatar() ?
-                     _( "You land a clean shot on the %1$s sensors, stunning it." ) :
-                     _( "The %1$s is stunned!" ),
-                     target.disp_name( true ) );
+            if( source->is_avatar() ) {
+                add_msg( _( "You land a clean shot on %1$s's sensors, stunning it." ), target.disp_name() );
+            } else {
+                add_msg( _( "%1$s is stunned!" ), target.disp_name( true ) );
+            }
         }
     }
 
@@ -1307,7 +1473,7 @@ projectile_attack_results Creature::select_body_part_projectile_attack(
         ret.bp_hit = get_anatomy()->select_body_part_projectile_attack( -0.5, 1.5, hit_value );
         crit_mod = get_crit_factor( ret.bp_hit );
         fatal_hit = ret.max_damage * crit_multiplier > get_hp_max( ret.bp_hit );
-        ret.is_headshot = ret.bp_hit.id() == body_part_head;
+        ret.is_headshot = ret.bp_hit.id()->has_type( bp_type::head );
     }
 
     if( magic ) {
@@ -1362,8 +1528,8 @@ void Creature::messaging_projectile_attack( const Creature *source,
             }
         } else if( total_damage == 0 ) {
             if( hit_selection.wp_hit.empty() ) {
-                //~ 1$ - monster name, 2$ - character's bodypart or monster's skin/armor
-                add_msg( m_bad, _( "The shot reflects off %1$s %2$s!" ), disp_name( true ),
+                //~ 1$ - creature name, 2$ - character's bodypart or monster's skin/armor
+                add_msg( m_bad, _( "The shot reflects off the %2$s of %1$s!" ), disp_name(),
                          is_monster() ?
                          skin_name() :
                          body_part_name_accusative( hit_selection.bp_hit ) );
@@ -1435,9 +1601,10 @@ void Creature::print_proj_avoid_msg( Creature *source, viewer &player_view ) con
     if( source != nullptr && player_view.sees( here, *source ) ) {
         add_msg_player_or_npc(
             m_warning,
-            _( "You avoid %s projectile!" ),
-            get_option<bool>( "LOG_MONSTER_ATTACK_MONSTER" ) ? _( "<npcname> avoids %s projectile." ) : "",
-            source->disp_name( true ) );
+            _( "You avoid the projectile from %s!" ),
+            get_option<bool>( "LOG_MONSTER_ATTACK_MONSTER" ) ? _( "<npcname> avoids the projectile from %s." ) :
+            "",
+            source->disp_name() );
     } else {
         add_msg_player_or_npc(
             m_warning,
@@ -1735,17 +1902,17 @@ void Creature::longpull( const std::string &name, const tripoint_bub_ms &p )
         add_msg_if_player( m_good, _( "You pull %1$s towards you with your %2$s!" ), c->disp_name(),
                            name );
         if( c->is_avatar() ) {
-            add_msg( m_warning, _( "%1$s pulls you in with their %2$s!" ), disp_name( false, true ), name );
+            add_msg( m_warning, _( "%1$s pulls you in with their %2$s!" ), disp_name( true ), name );
         }
         c->move_to( tripoint_abs_ms( line_to( pos_abs().raw(), c->pos_abs().raw(), 0,
                                               0 ).front() ) );
         c->add_effect( effect_stunned, 1_seconds );
         sounds::sound( c->pos_bub( here ), 5, sounds::sound_t::combat, _( "Shhhk!" ) );
     } else {
-        add_msg_if_player( m_bad, _( "%s weight makes it difficult to pull towards you." ),
-                           c->disp_name( true, true ) );
+        add_msg_if_player( m_bad, _( "%s is too heavy to pull towards you." ),
+                           c->disp_name( true ) );
         if( c->is_avatar() ) {
-            add_msg( m_info, _( "%1s tries to pull you in, but you resist!" ), disp_name( false, true ) );
+            add_msg( m_info, _( "%1s tries to pull you in, but you resist!" ), disp_name( true ) );
         }
     }
 }
@@ -1763,8 +1930,8 @@ bool Creature::stumble_invis( const Creature &player, const bool stumblemsg )
     }
     if( stumblemsg ) {
         const bool player_sees = player.sees( here, *this );
-        add_msg( m_bad, _( "%s stumbles into you!" ), player_sees ? this->disp_name( false,
-                 true ) : _( "Something" ) );
+        add_msg( m_bad, _( "%s stumbles into you!" ),
+                 player_sees ? this->disp_name( true ) : _( "Something" ) );
     }
     add_effect( effect_stumbled_into_invisible, 6_seconds );
     // Mark last known location, or extend duration if exists
@@ -1805,7 +1972,7 @@ bool Creature::attack_air( const tripoint_bub_ms &p )
     }
 
     add_msg_if_player_sees( *this, _( "%s attacks, but there is nothing there!" ),
-                            disp_name( false, true ) );
+                            disp_name( true ) );
     return true;
 }
 
@@ -3072,6 +3239,18 @@ std::vector<bodypart_id> Creature::get_all_body_parts_of_type(
     }
 
     return bodyparts;
+}
+
+bodypart_id Creature::get_only_body_part_of_type( bp_type part_type ) const
+{
+    std::vector<bodypart_id> all_parts = get_all_body_parts_of_type( part_type );
+
+    if( all_parts.size() != 1 ) {
+        debugmsg( "get_only_body_part_of_type( %s ) was called, but '%s' has %d bodyparts of this type",
+                  io::enum_to_string( part_type ), get_name(), all_parts.size() );
+    }
+
+    return get_all_body_parts_of_type( part_type ).front();
 }
 
 bodypart_id Creature::get_random_body_part_of_type( bp_type part_type ) const

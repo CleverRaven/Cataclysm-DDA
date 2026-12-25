@@ -13,6 +13,7 @@
 #include "flag.h"
 #include "game.h"
 #include "item.h"
+#include "item_location.h"
 #include "itype.h"
 #include "mapdata.h"
 #include "messages.h"
@@ -469,7 +470,8 @@ bool vehicle_part::can_reload( const item &obj ) const
     return ammo_capacity( obj.ammo_type() ) > 0;
 }
 
-void vehicle_part::process_contents( map &here, const tripoint_bub_ms &pos, const bool e_heater )
+void vehicle_part::process_contents( map &here, const tripoint_bub_ms &pos, const bool e_heater,
+                                     const vehicle_cursor &cur )
 {
     // for now we only care about processing food containers since things like
     // fuel don't care about temperature yet
@@ -484,7 +486,7 @@ void vehicle_part::process_contents( map &here, const tripoint_bub_ms &pos, cons
     } else if( enabled && info().has_flag( VPFLAG_HEATED_TANK ) ) {
         flag = temperature_flag::HEATER;
     }
-    base.process( here, nullptr, pos, 1, flag );
+    base.process( here, nullptr, pos, item_location( cur, &base ), 1, flag );
 }
 
 bool vehicle_part::fill_with( item &liquid, int qty )

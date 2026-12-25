@@ -249,5 +249,10 @@
       { "monster": "mon_zombie_rust", "weight": 110 },
       { "monster": "mon_zombie_tough", "weight": 60 }
     ]
+  },
+  {
+    "id": "GROUP_FERAL_HUMAN_UPGRADE",
+    "type": "monstergroup",
+    "monsters": [ { "group": "GROUP_ZOMBIE_UPGRADE", "weight": 95 }, { "monster": "mon_feral_sapien_spear", "weight": 5 } ]
   }
 ]

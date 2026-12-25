@@ -54,11 +54,16 @@ class vpart_position
         size_t part_index_;
 
     public:
+#pragma GCC diagnostic push
+#if defined(__GNUC__) && !defined(__clang__) && __GNUC__ < 15
+# pragma GCC diagnostic ignored "-Wmaybe-uninitialized"
+#endif
         vpart_position( ::vehicle &v, const size_t part ) : vehicle_( &v ), part_index_( part ) { }
 
         ::vehicle &vehicle() const {
             return *vehicle_;
         }
+#pragma GCC diagnostic pop
         // TODO: remove this, add a vpart_reference class instead
         size_t part_index() const {
             return part_index_;

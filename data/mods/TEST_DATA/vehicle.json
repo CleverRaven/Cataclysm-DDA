@@ -106,6 +106,16 @@
     ]
   },
   {
+    "id": "test_liquid_tank",
+    "type": "vehicle",
+    "name": "Liquid Tank",
+    "blueprint": [ [ "O" ] ],
+    "parts": [
+      { "x": 0, "y": 0, "parts": [ "frame#vertical" ] },
+      { "x": 0, "y": 0, "parts": [ { "part": "tank", "fuel": "water_clean" } ] }
+    ]
+  },
+  {
     "id": "engine_test",
     "type": "vehicle",
     "name": "Engine Test",

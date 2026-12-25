@@ -2641,39 +2641,32 @@
   },
   {
     "type": "speech",
-    "speaker": [ "mon_feral_cop", "mon_mi_go", "mon_mi_go_slaver" ],
+    "speaker": [ "mon_mi_go", "mon_mi_go_slaver" ],
     "sound": "\"STOP RESISTING!!!\"",
     "volume": 25
   },
   {
     "type": "speech",
-    "speaker": [ "mon_feral_cop", "mon_mi_go", "mon_mi_go_slaver" ],
+    "speaker": [ "mon_mi_go", "mon_mi_go_slaver" ],
     "sound": "\"GET ON THE GROUND, NOW!\"",
     "volume": 25
   },
   {
     "type": "speech",
-    "speaker": [ "mon_feral_cop", "mon_mi_go", "mon_mi_go_slaver" ],
+    "speaker": [ "mon_mi_go", "mon_mi_go_slaver" ],
     "sound": "\"HANDS WHERE I CAN SEE THEM!!\"",
     "volume": 25
   },
   {
     "type": "speech",
-    "speaker": [ "mon_feral_cop", "mon_mi_go", "mon_mi_go_slaver" ],
+    "speaker": [ "mon_mi_go", "mon_mi_go_slaver" ],
     "sound": "\"STOP IN THE NAME OF THE LAW!!!\"",
     "volume": 25
   },
   {
     "type": "speech",
-    "speaker": [ "mon_feral_cop", "mon_mi_go", "mon_mi_go_slaver" ],
+    "speaker": [ "mon_mi_go", "mon_mi_go_slaver" ],
     "sound": "\"YOU ARE UNDER ARREST!\"",
-    "volume": 25
-  },
-  {
-    "type": "speech",
-    "//": "This appears twice intentionally, to give it more frequency.",
-    "speaker": [ "mon_feral_cop" ],
-    "sound": "\"STOP RESISTING!!!\"",
     "volume": 25
   },
   {
@@ -4067,5 +4060,47 @@
     ],
     "sound": "exasperated screaming.",
     "volume": 12
+  },
+  {
+    "type": "speech",
+    "speaker": [ "mon_LS_medbot", "mon_LS_fixbot" ],
+    "sound": "\"I can fix it!\"",
+    "volume": 10
+  },
+  {
+    "type": "speech",
+    "speaker": [ "mon_LS_medbot", "mon_LS_fixbot" ],
+    "sound": "\"Please, hold still!\"",
+    "volume": 10
+  },
+  {
+    "type": "speech",
+    "speaker": [ "mon_LS_medbot", "mon_LS_fixbot" ],
+    "sound": "\"Gosh, that's a doozy.  Don't worry!  I can fix it.\"",
+    "volume": 10
+  },
+  {
+    "type": "speech",
+    "speaker": [ "mon_LS_medbot", "mon_LS_fixbot", "mon_LS_spotbot" ],
+    "sound": "\"I'm here to help!\"",
+    "volume": 10
+  },
+  {
+    "type": "speech",
+    "speaker": "mon_LS_spotbot",
+    "sound": "\"Meat!  MEEAAAT!\"",
+    "volume": 10
+  },
+  {
+    "type": "speech",
+    "speaker": "mon_LS_spotbot",
+    "sound": "\"Where are they?\"",
+    "volume": 10
+  },
+  {
+    "type": "speech",
+    "speaker": "mon_LS_spotbot",
+    "sound": "\"I see meat!  Find it!  Fix it!\"",
+    "volume": 10
   }
 ]

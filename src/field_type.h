@@ -73,6 +73,7 @@ struct field_effect {
     bodypart_str_id bp;
     field_immunity_data immunity_data;
     bool is_environmental = true;
+    bool immune_inside  = false;
     bool immune_in_vehicle  = false;
     bool immune_inside_vehicle  = false;
     bool immune_outside_vehicle = false;
@@ -195,8 +196,6 @@ struct field_type {
         std::vector<std::pair<field_type_str_id, mod_id>> src;
         bool was_loaded = false;
 
-        int legacy_enum_id = -1;
-
         std::vector<field_intensity_level> intensity_levels;
 
         time_duration underwater_age_speedup = 0_turns;
@@ -228,7 +227,6 @@ struct field_type {
         bool accelerated_decay = false;
         bool display_items = true;
         bool display_field = false;
-        bool legacy_make_rubble = false;
         bool linear_half_life = false;
         bool indestructible = false;
         field_type_str_id wandering_field;
@@ -286,7 +284,6 @@ void reset();
 void load_immunity( const JsonObject &jid, field_immunity_data &fd );
 
 const std::vector<field_type> &get_all();
-field_type get_field_type_by_legacy_enum( int legacy_enum_id );
 
 } // namespace field_types
 

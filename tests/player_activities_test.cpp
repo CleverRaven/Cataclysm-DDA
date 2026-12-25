@@ -79,6 +79,7 @@ static const item_group_id Item_spawn_data_test_edevices_standard( "test_edevice
 
 static const itype_id itype_book_binder( "book_binder" );
 static const itype_id itype_glass_shard( "glass_shard" );
+static const itype_id itype_meat_cooked( "meat_cooked" );
 static const itype_id itype_memory_card( "memory_card" );
 static const itype_id itype_oxyacetylene( "oxyacetylene" );
 static const itype_id itype_stethoscope( "stethoscope" );
@@ -101,7 +102,6 @@ static const itype_id itype_test_rock( "test_rock" );
 static const itype_id itype_test_shears( "test_shears" );
 static const itype_id itype_test_shears_off( "test_shears_off" );
 static const itype_id itype_test_weldtank( "test_weldtank" );
-static const itype_id itype_water_clean( "water_clean" );
 
 static const json_character_flag json_flag_SAFECRACK_NO_TOOL( "SAFECRACK_NO_TOOL" );
 
@@ -427,7 +427,8 @@ TEST_CASE( "shearing", "[activity][shearing][animals]" )
             const use_function *use = elec_shears.type->get_use( "transform" );
             REQUIRE( use != nullptr );
             const iuse_transform *actor = dynamic_cast<const iuse_transform *>( use->get_actor_ptr() );
-            actor->use( &dummy, elec_shears, &get_map(), dummy.pos_bub() );
+            item_location loc( *dummy.as_character(), &elec_shears );
+            actor->use( &dummy, loc, &get_map(), dummy.pos_bub() );
 
             dummy.i_add( elec_shears );
             REQUIRE( dummy.max_quality( qual_SHEAR ) == 3 );
@@ -475,7 +476,8 @@ TEST_CASE( "shearing", "[activity][shearing][animals]" )
             const use_function *use = elec_shears.type->get_use( "transform" );
             REQUIRE( use != nullptr );
             const iuse_transform *actor = dynamic_cast<const iuse_transform *>( use->get_actor_ptr() );
-            actor->use( &dummy, elec_shears, &get_map(), dummy.pos_bub() );
+            item_location loc( *dummy.as_character(), &elec_shears );
+            actor->use( &dummy, loc, &get_map(), dummy.pos_bub() );
 
             dummy.i_add( elec_shears );
             REQUIRE( dummy.max_quality( qual_SHEAR ) == 3 );
@@ -1954,7 +1956,12 @@ static const std::vector<std::function<player_activity()>> test_activities {
         item_location bookbinder = dummy->i_add( item( itype_book_binder, calendar::turn ) );
         return player_activity( bookbinder_copy_activity_actor( bookbinder, recipe_water_clean ) );
     },
-    [] { return player_activity( consume_activity_actor( item( itype_water_clean ) ) ); },
+    [] {
+        Character *dummy = get_avatar().as_character();
+        dummy->wear_item( item( itype_test_backpack ), false );
+        item_location it = dummy->i_add( item( itype_meat_cooked ) );
+        return player_activity( consume_activity_actor( it ) );
+    },
     //player_activity( craft_activity_actor() ),
     //player_activity( disable_activity_actor() ),
     //player_activity( disassemble_activity_actor( 1 ) ),
@@ -1978,7 +1985,7 @@ static const std::vector<std::function<player_activity()>> test_activities {
     //player_activity( longsalvage_activity_actor() ),
     [] { return player_activity( meditate_activity_actor() ); },
     [] { return player_activity( migration_cancel_activity_actor() ); },
-    [] { return player_activity( milk_activity_actor( 1, 3000, get_avatar().pos_abs(), dest_opt, false ) ); },
+    [] { return player_activity( milk_activity_actor( 1, 30_seconds, get_avatar().pos_abs(), dest_opt, false ) ); },
     [] { return player_activity( mop_activity_actor( 1 ) ); },
     //player_activity( move_furniture_activity_actor( p, false ) ),
     [] { return player_activity( move_items_activity_actor( {}, {}, false, tripoint_rel_ms::north ) ); },
@@ -2147,4 +2154,18 @@ TEST_CASE( "activity_interruption_by_distractions", "[activity][interruption]" )
             CHECK( dists.find( distraction_type::dangerous_field ) != dists.end() );
         }
     }
+}
+
+TEST_CASE( "clear_avatar_ends_a_walk_an_earlier_test_left", "[activities]" )
+{
+    clear_avatar();
+    avatar &u = get_avatar();
+    u.set_destination( { u.pos_bub() + tripoint::east },
+                       player_activity( multi_farm_activity_actor() ) );
+    REQUIRE( u.has_destination() );
+    REQUIRE_FALSE( u.get_destination_activity().is_null() );
+    clear_avatar();
+    CHECK_FALSE( u.has_destination() );
+    CHECK( u.get_destination_activity().is_null() );
+    CHECK_FALSE( u.destination_point );
 }

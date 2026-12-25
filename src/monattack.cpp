@@ -174,6 +174,10 @@ static const material_id material_water( "water" );
 
 static const morale_type morale_support( "morale_support" );
 
+static const mtype_id mon_LS_fixbot( "mon_LS_fixbot" );
+static const mtype_id mon_LS_fixbot_haywire( "mon_LS_fixbot_haywire" );
+static const mtype_id mon_LS_medbot( "mon_LS_medbot" );
+static const mtype_id mon_LS_spotbot( "mon_LS_spotbot" );
 static const mtype_id mon_amalgamation_breather( "mon_amalgamation_breather" );
 static const mtype_id mon_amalgamation_breather_hub( "mon_amalgamation_breather_hub" );
 static const mtype_id mon_biollante( "mon_biollante" );
@@ -797,8 +801,8 @@ bool mattack::acid_barf( monster *z )
                                        body_part_name_accusative( hit ),
                                        dam );
 
-        if( hit == bodypart_id( "eyes" ) ) {
-            target->add_env_effect( effect_blind, bodypart_id( "eyes" ), 3, 1_minutes );
+        if( hit == body_part_eyes ) {
+            target->add_env_effect( effect_blind, body_part_eyes, 3, 1_minutes );
         }
     } else {
         target->add_msg_player_or_npc(
@@ -1249,17 +1253,17 @@ static bodypart_id body_part_hit_by_plant()
 {
     bodypart_id hit;
     if( one_in( 2 ) ) {
-        hit = bodypart_id( "leg_l" );
+        hit = body_part_leg_l;
     } else {
-        hit = bodypart_id( "leg_r" );
+        hit = body_part_leg_r;
     }
     if( one_in( 4 ) ) {
-        hit = bodypart_id( "torso" );
+        hit = body_part_torso;
     } else if( one_in( 2 ) ) {
         if( one_in( 2 ) ) {
-            hit = bodypart_id( "foot_l" );
+            hit = body_part_foot_l;
         } else {
-            hit = bodypart_id( "foot_r" );
+            hit = body_part_foot_r;
         }
     }
     return hit;
@@ -2732,7 +2736,7 @@ void mattack::taze( monster *z, Creature *target )
     /** @EFFECT_DODGE increases chance of dodging a tazer attack */
     const bool tazer_was_dodged = target->dodge_check( z );
     const int tazer_resistance = target->get_armor_type( damage_bash,
-                                 bodypart_id( "torso" ) );
+                                 body_part_torso );
     const bool tazer_was_armored = dice( 15, 10 ) < dice( tazer_resistance, 10 );
 
     if( tazer_was_dodged || target->uncanny_dodge() ) {
@@ -2747,7 +2751,7 @@ void mattack::taze( monster *z, Creature *target )
         return;
     }
 
-    int dam = target->deal_damage( z, bodypart_id( "torso" ), damage_instance( damage_electric,
+    int dam = target->deal_damage( z, body_part_torso, damage_instance( damage_electric,
                                    rng( 1, 5 ) ) ).total_damage();
     if( dam == 0 ) {
         target->add_msg_player_or_npc( _( "The %s unsuccessfully attempts to shock you." ),
@@ -3729,7 +3733,7 @@ bool mattack::evolve_kill_strike( monster *z )
     damage.add( damage_instance( damage_stab, dice( z->type->melee_dice, z->type->melee_sides ),
                                  z->type->melee_dice_ap + rng( 5, 15 ), 1.0, 0.5 ) );
 
-    if( target->dodge_check( z, bodypart_id( "torso" ), damage ) ) {
+    if( target->dodge_check( z, body_part_torso, damage ) ) {
         game_message_type msg_type = target->is_avatar() ? m_warning : m_info;
         target->add_msg_player_or_npc( msg_type, _( "The %s lunges at you, but you dodge!" ),
                                        _( "The %s lunges at <npcname>, but they dodge!" ),
@@ -3744,7 +3748,7 @@ bool mattack::evolve_kill_strike( monster *z )
     tripoint_abs_ms const target_pos = target->pos_abs();
     const std::string target_name = target->disp_name();
 
-    int damage_dealt = target->deal_damage( z, bodypart_id( "torso" ), damage ).total_damage();
+    int damage_dealt = target->deal_damage( z, body_part_torso, damage ).total_damage();
     if( damage_dealt > 0 ) {
         game_message_type msg_type = target->is_avatar() ? m_bad : m_warning;
         target->add_msg_player_or_npc( msg_type,
@@ -3831,6 +3835,73 @@ bool mattack::mon_leech_evolution( monster *z )
             z->poly( mon_leech_blossom );
             z->set_hp( z->get_hp_max() );
             add_msg_if_player_sees( *z, m_warning, _( "The %s blooms into flowers!" ), z->name() );
+        }
+    }
+    return true;
+}
+
+bool mattack::fixbot_spawner( monster *z )
+{
+    const map &here = get_map();
+
+    // count allies
+    const bool u_see = get_player_view().sees( here, *z );
+    int ally_count = 0;
+    for( monster &candidate : g->all_monsters() ) {
+        if( candidate.type->id == mon_LS_fixbot || candidate.type->id == mon_LS_spotbot ||
+            candidate.type->id == mon_LS_medbot ) {
+            ally_count++;
+        }
+    }
+
+    // 10 max allies
+    constexpr int max_allies = 20;
+    if( ally_count >= max_allies ) {
+        return true;
+    }
+
+    // pick the ally
+    static const std::array<mtype_id, 3> robot_types = { mon_LS_fixbot, mon_LS_medbot, mon_LS_spotbot };
+    const mtype_id &monster_type = random_entry( robot_types );
+
+    // spawn one
+    if( monster *const new_mon = g->place_critter_around( monster_type, z->pos_bub( here ), 1 ) ) {
+        // message if you see
+        if( u_see ) {
+            add_msg( m_warning,
+                     _( "A %s crawls out of the printer!" ), new_mon->name() );
+        }
+    }
+    return true;
+}
+
+bool mattack::fixbot_spawner_haywire( monster *z )
+{
+    const map &here = get_map();
+
+    // count allies
+    const bool u_see = get_player_view().sees( here, *z );
+    int ally_count = 0;
+    for( monster &candidate : g->all_monsters() ) {
+        if( candidate.type->id == mon_LS_fixbot || candidate.type->id == mon_LS_spotbot ||
+            candidate.type->id == mon_LS_medbot ) {
+            ally_count++;
+        }
+    }
+
+    // 50 max allies
+    constexpr int max_allies = 50;
+    if( ally_count >= max_allies ) {
+        return true;
+    }
+
+    // spawn one
+    const mtype_id &monster_type = mon_LS_fixbot_haywire;
+    if( monster *const new_mon = g->place_critter_around( monster_type, z->pos_bub( here ), 1 ) ) {
+        // message if you see
+        if( u_see ) {
+            add_msg( m_warning,
+                     _( "A %s is thrown out of the printer!" ), new_mon->name() );
         }
     }
     return true;
@@ -4025,9 +4096,9 @@ bool mattack::bio_op_takedown( monster *z )
         // Handle mons earlier - less to check for
         dam = rng( 6, 18 );
         // Always aim for the torso
-        target->deal_damage( z, bodypart_id( "torso" ), damage_instance( damage_bash, dam ) );
+        target->deal_damage( z, body_part_torso, damage_instance( damage_bash, dam ) );
         // Two hits - "leg" and torso
-        target->deal_damage( z, bodypart_id( "torso" ), damage_instance( damage_bash, dam ) );
+        target->deal_damage( z, body_part_torso, damage_instance( damage_bash, dam ) );
         target->add_effect( effect_downed, 3_turns );
         if( seen ) {
             add_msg( _( "%1$s slams %2$s to the ground!" ), z->name(), target->disp_name() );
@@ -4038,9 +4109,9 @@ bool mattack::bio_op_takedown( monster *z )
     // Yes, it has the CQC bionic.
     bodypart_id hit = bodypart_str_id::NULL_ID();
     if( one_in( 2 ) ) {
-        hit = bodypart_id( "leg_l" );
+        hit = body_part_leg_l;
     } else {
-        hit = bodypart_id( "leg_r" );
+        hit = body_part_leg_r;
     }
     // Weak kick to start with, knocks you off your footing
 
@@ -4073,26 +4144,26 @@ bool mattack::bio_op_takedown( monster *z )
     }
     if( !target->is_immune_effect( effect_downed ) ) {
         if( one_in( 4 ) ) {
-            hit = bodypart_id( "head" );
+            hit = body_part_head;
             // 50% damage buff for the headshot.
             dam = rng( 9, 21 );
             target->add_msg_if_player( m_bad, _( "and slams you, face first, to the ground for %d damage!" ),
                                        dam );
-            foe->deal_damage( z, bodypart_id( "head" ), damage_instance( damage_bash, dam ) );
+            foe->deal_damage( z, body_part_head, damage_instance( damage_bash, dam ) );
         } else {
-            hit = bodypart_id( "torso" );
+            hit = body_part_torso;
             dam = rng( 6, 18 );
             target->add_msg_if_player( m_bad, _( "and slams you to the ground for %d damage!" ), dam );
-            foe->deal_damage( z, bodypart_id( "torso" ), damage_instance( damage_bash, dam ) );
+            foe->deal_damage( z, body_part_torso, damage_instance( damage_bash, dam ) );
         }
         foe->add_effect( effect_downed, 3_turns );
     } else if( !foe->is_armed() ||
                foe->martial_arts_data->selected_has_weapon( foe->get_wielded_item()->typeId() ) ) {
         // Saved by the tentacle-bracing! :)
-        hit = bodypart_id( "torso" );
+        hit = body_part_torso;
         dam = rng( 3, 9 );
         target->add_msg_if_player( m_bad, _( "and slams you for %d damage!" ), dam );
-        foe->deal_damage( z, bodypart_id( "torso" ), damage_instance( damage_bash, dam ) );
+        foe->deal_damage( z, body_part_torso, damage_instance( damage_bash, dam ) );
     }
     target->on_hit( &here, z, hit,  z->type->melee_skill );
     foe->check_dead_state( &here );
@@ -4143,7 +4214,7 @@ bool mattack::bio_op_impale( monster *z )
 
     if( foe == nullptr ) {
         // Handle mons earlier - less to check for
-        target->deal_damage( z, bodypart_id( "torso" ), damage_instance( damage_stab, dam ) );
+        target->deal_damage( z, body_part_torso, damage_instance( damage_stab, dam ) );
         if( do_bleed ) {
             target->add_effect( effect_source( z ), effect_bleed, rng( 3_minutes, 10_minutes ),
                                 target->get_random_body_part_of_type( bp_type::torso ) );
@@ -4307,10 +4378,13 @@ bool mattack::kamikaze( monster *z )
         if( z->get_effect( effect_countdown ).get_duration() == 1_turns ) {
             z->die( &here, nullptr );
             // Timer is out, detonate
-            item i_explodes( act_bomb_type, calendar::turn );
-            i_explodes.active = true;
-            i_explodes.countdown_point = calendar::turn_zero;
-            i_explodes.process( here, nullptr, z->pos_bub() );
+            // TODO: remove if/when process will be more item_location aware
+            item_location i_explodes = here.add_item_or_charges_ret_loc( z->pos_bub(), item( act_bomb_type,
+                                       calendar::turn ) );
+            i_explodes->active = true;
+            i_explodes->countdown_point = calendar::turn_zero;
+            i_explodes->process( here, nullptr, z->pos_bub(), i_explodes );
+            i_explodes.remove_item();
             return false;
         }
         return false;

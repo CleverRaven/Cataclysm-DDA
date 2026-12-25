@@ -254,6 +254,8 @@ using terminating_effect = struct terminating_effect_t {
     bodypart_id bp;
 };
 
+enum class melee_hit_quality { glancing, good, solid };
+
 class Creature : public viewer
 {
     public:
@@ -263,8 +265,8 @@ class Creature : public viewer
 
         // Like disp_name, but without any "the"
         virtual std::string get_name() const = 0;
-        virtual std::string disp_name( bool possessive = false,
-                                       bool capitalize_first = false ) const = 0; // displayname for Creature
+        virtual std::string disp_name( bool capitalize_first = false ) const =
+            0; // displayname for Creature
         virtual std::string skin_name() const = 0; // name of outer layer, e.g. "armor plates"
 
         virtual std::vector<std::string> get_grammatical_genders() const;
@@ -463,9 +465,29 @@ class Creature : public viewer
         float get_crit_factor( const bodypart_id &bp ) const;
 
         int size_melee_penalty() const;
+
+        // defense
+        float last_dodge = 0.0f;
+        float last_block = 0.0f;
+        int last_hit_spread = 0;
+        virtual float block_roll( const Creature * ) {
+            return 0.0f;
+        }
         // begins a melee attack against the creature
-        // returns hit - dodge (>=0 = hit, <0 = miss)
-        virtual int deal_melee_attack( Creature *source, int hitroll );
+        // returns hit - dodge - block
+        int deal_melee_attack( Creature *source, int hitroll, bool allow_block = true );
+
+        // damage multiplier represnting partial dodge (hitroll-dodge).
+        // 0=complete miss, 1=square hit
+        static float melee_damage_mult( int hit_spread );
+        static bool melee_attack_hit( int hit_spread );
+
+        // For messaging after partial dodge
+        static melee_hit_quality melee_hit_quality_of( int hit_spread );
+        static std::string hit_quality_label( int hit_spread );
+
+        // For deflections
+        bodypart_id deflect_hit_part( const bodypart_id &bp, bool can_attack_high ) const;
 
         // Distance == 1 and on the same z-level or with a clear shot up/down.
         // If allow_zlev is false, don't allow attacking up/down at all.
@@ -841,6 +863,10 @@ class Creature : public viewer
         std::vector<bodypart_id> get_all_body_parts_of_type(
             bp_type part_type,
             get_body_part_flags flags = get_body_part_flags::none ) const;
+        // Used when game, at this moment, have only one bodytype of this type on character,
+        // but in the future may have more than one active at once
+        // debugmsg inside should signal that code that uses this needs to be updated
+        bodypart_id get_only_body_part_of_type( bp_type part_type ) const;
         bodypart_id get_random_body_part_of_type( bp_type part_type ) const;
         bodypart_id get_root_body_part() const;
         /* Returns all body parts with the given flag */
@@ -988,7 +1014,10 @@ class Creature : public viewer
         /** Returns a set of points we do not want to path through. */
         virtual std::function<bool( const tripoint_bub_ms & )> get_path_avoid() const = 0;
 
+        // ture if creature is completely submerged in water
         bool underwater;
+        // returns true if creature swims (doesn't cover water walking or underwater walking)
+        bool is_swimming;
         void draw( const catacurses::window &w, const point_bub_ms &origin, bool inverted ) const;
         void draw( const catacurses::window &w, const tripoint_bub_ms &origin, bool inverted ) const;
         /**

@@ -554,9 +554,34 @@ effect talker_character_const::get_effect( const efftype_id &effect_id,
     return me_chr_const->get_effect( effect_id, bp );
 }
 
+const bodypart *talker_character_const::get_bodypart( const bodypart_id &bp ) const
+{
+    return me_chr_const->get_part( bp );
+}
+
+bool talker_character_const::has_wound( const wound_type_id &wound_id ) const
+{
+    return me_chr_const->has_wound( wound_id );
+}
+
+bool talker_character_const::has_wound( const wound_type_id &wound_id, const bodypart_id &bp ) const
+{
+    return me_chr_const->has_wound( wound_id, bp.id() );
+}
+
 float talker_character_const::get_limb_score( const limb_score_id &score, const bp_type &bp ) const
 {
     return me_chr_const->get_limb_score( score, bp );
+}
+
+bool talker_character_const::is_underwater() const
+{
+    return me_chr_const->is_underwater();
+}
+
+bool talker_character_const::is_swimming() const
+{
+    return me_chr_const->is_swimming;
 }
 
 void talker_character::add_effect( const efftype_id &new_effect, const time_duration &dur,
@@ -1486,4 +1511,10 @@ int talker_character_const::climate_control_str_heat() const
 int talker_character_const::climate_control_str_chill() const
 {
     return me_chr_const->climate_control_strength().second;
+}
+
+float talker_character::mod_wounds( const float dt_seconds, const wound_timer_filter &filter,
+                                    const int max_targets, const std::optional<std::vector<bodypart_id>> &bp )
+{
+    return me_chr->mod_wounds( dt_seconds, filter, max_targets, bp );
 }

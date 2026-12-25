@@ -241,5 +241,12 @@
     "subtype": "distribution",
     "//": "Empty store magazines for hunting guns.",
     "entries": [ { "group": "mags_pistol_hunting", "prob": 10 }, { "group": "mags_rifle_hunting", "prob": 100 } ]
+  },
+  {
+    "type": "item_group",
+    "id": "stanag30_loaded",
+    "//": "Loaded stanag30 mag.",
+    "subtype": "collection",
+    "entries": [ { "item": "stanag30", "charges": [ 0, 30 ] } ]
   }
 ]
