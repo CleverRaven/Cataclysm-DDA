@@ -6115,30 +6115,30 @@ void close_tile_activity_actor::start( player_activity &act, Character &who )
 
     if( optional_vpart_position vp = here.veh_at( closep ) ) {
         // There is a vehicle part here; see if it has anything that can be closed
-        vehicle *const veh = &vp->vehicle();
+        vehicle &veh = vp->vehicle();
         const int vpart = vp->part_index();
-        closed_vehicle_part = veh->next_part_to_close( vpart,
-                              veh_pointer_or_null( here.veh_at( who.pos_bub() ) ) != veh );
-        const int inside_closable = veh->next_part_to_close( vpart );
-        const int openable = veh->next_part_to_open( vpart );
+        closed_vehicle_part = veh.next_part_to_close( vpart,
+                              here.veh_at( who.pos_bub() ).vehicle() != veh );
+        const int inside_closable = veh.next_part_to_close( vpart );
+        const int openable = veh.next_part_to_open( vpart );
         if( closed_vehicle_part >= 0 ) {
-            if( !veh->handle_potential_theft( get_avatar() ) ) {
+            if( !veh.handle_potential_theft( get_avatar() ) ) {
                 act.set_to_null();
                 return;
             }
-            if( veh->can_close( closed_vehicle_part, who ) ) {
+            if( veh.can_close( closed_vehicle_part, who ) ) {
                 close_success = close_tile_result::CLOSE_VEHICLE;
                 act.moves_left = act.moves_total;
                 return;
             }
         } else if( inside_closable >= 0 ) {
             who.add_msg_if_player( m_info, _( "That %s can only be closed from the inside." ),
-                                   veh->part( inside_closable ).name() );
+                                   veh.part( inside_closable ).name() );
         } else if( openable >= 0 ) {
             who.add_msg_if_player( m_info, _( "That %s is already closed." ),
-                                   veh->part( openable ).name() );
+                                   veh.part( openable ).name() );
         } else {
-            who.add_msg_if_player( m_info, _( "You cannot close the %s." ), veh->part( vpart ).name() );
+            who.add_msg_if_player( m_info, _( "You cannot close the %s." ), veh.part( vpart ).name() );
         }
         act.set_to_null();
         return;
