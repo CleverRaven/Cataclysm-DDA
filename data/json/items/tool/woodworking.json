@@ -27,7 +27,7 @@
     "copy-from": "ax",
     "type": "ITEM",
     "name": { "str": "splitting maul" },
-    "description": "A very large, heavy splitting maul.  It's extremely heavy for an axe, with one blunt axe head for splitting particurarly large logs, and one sledge hammer head.  It may be seviceable as a melee weapon, but will exhaust you quickly.",
+    "description": "A very large, heavy splitting maul.  It's extremely heavy for an axe, with one blunt axe head for splitting particularly large logs, and one sledge hammer head.  It may be serviceable as a melee weapon, but will exhaust you quickly.",
     "weight": "3855 g",
     "volume": "1600 ml",
     "longest_side": "91 cm",
