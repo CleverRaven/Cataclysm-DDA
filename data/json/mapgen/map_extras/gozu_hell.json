@@ -131,7 +131,8 @@
         "                        "
       ],
       "flags": [ "ALLOW_TERRAIN_UNDER_OTHER_DATA" ],
-      "terrain": { "7": "t_gozu_hell_gold_tree", ".": "t_gozu_hell_grass" }
+      "terrain": { "7": "t_gozu_hell_gold_tree", ".": "t_gozu_hell_grass" },
+      "place_items": [ { "item": "apple_gold", "variant": "apple_gold_bit", "x": 14, "y": 16, "prob": 50 } ]
     }
   },
   {
