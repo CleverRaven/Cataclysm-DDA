@@ -169,7 +169,7 @@ private:
             // Don't bother 'unheapifying', but do shrink allocation.
             // GCC incorrectly tags heap_ as possibly uninitialized in the copy_init path.
 #pragma GCC diagnostic push
-#if defined(__GNUC__) && !defined(__clang__) && __GNUC__ < 15
+#if defined(__GNUC__) && !defined(__clang__) && __GNUC__ < 16
 # pragma GCC diagnostic ignored "-Wmaybe-uninitialized"
 #endif
             heap = static_cast<T *>( std::realloc( heap_, sizeof( T ) * new_capacity ) );
