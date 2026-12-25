@@ -338,8 +338,8 @@ std::function<std::string()> vehicle_under_avatar()
         avatar &a = get_avatar();
         map &m = get_map();
         const optional_vpart_position vp = m.veh_at( a.pos_bub( m ) );
-        vehicle *v = veh_pointer_or_null( vp );
-        if( v == nullptr ) {
+        optional_vehicle v = vp.vehicle();
+        if( !v ) {
             return std::string( "(not in vehicle)" );
         }
         return string_format( "%s vel=%d battery=%d", v->name, v->velocity,

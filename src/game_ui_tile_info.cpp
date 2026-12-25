@@ -85,7 +85,7 @@ void game::print_all_tile_info( const tripoint_bub_ms &lp, const catacurses::win
             print_trap_info( lp, w_look, column, line );
             print_part_con_info( lp, w_look, column, line );
             print_creature_info( creature, w_look, column, line, last_line );
-            print_vehicle_info( veh_pointer_or_null( vp ), vp ? vp->part_index() : -1, w_look, column, line,
+            print_vehicle_info( &vp.vehicle().value(), vp ? vp->part_index() : -1, w_look, column, line,
                                 last_line );
             print_items_info( lp, w_look, column, line, last_line );
             print_graffiti_info( lp, w_look, column, line, last_line );
