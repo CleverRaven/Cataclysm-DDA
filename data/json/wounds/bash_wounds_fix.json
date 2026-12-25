@@ -3,7 +3,7 @@
     "id": "bleed_laceration_medium_fix",
     "copy-from": "bleed_wound_medium",
     "type": "wound_fix",
-    "name": "Staunch the bleeding",
+    "name": "Staunch bleeding torn skin",
     "description": "Use an absorbant material to apply pressure to your torn skin and stop the bleeding.",
     "wounds_removed": [ "bleeding_laceration_medium" ],
     "wounds_added": [ "laceration_medium" ],
@@ -13,7 +13,7 @@
     "id": "bleed_laceration_bad_fix",
     "copy-from": "bleed_wound_bad",
     "type": "wound_fix",
-    "name": "Staunch the bleeding",
+    "name": "Staunch bleeding badly torn skin",
     "description": "Use an absorbant material to apply pressure to your badly torn skin and stop the bleeding.",
     "wounds_removed": [ "bleeding_laceration_bad" ],
     "wounds_added": [ "laceration_bad" ],
@@ -23,8 +23,8 @@
     "id": "clean_laceration_medium_fix",
     "copy-from": "clean_wound_medium",
     "type": "wound_fix",
-    "name": "Clean your torn skin",
-    "description": "Use water to wash the torn skin of dirt, debris, and bacteria.  You should also bandage it to promote healing and stave off infection.",
+    "name": "Clean torn skin (no bandage)",
+    "description": "Clean the area around the torn skin - and the wound itself, if needed.  Skipping a bandage will only temporarily reduce infection risks.  You will have to reclean and bandage it to promote healing and stave off infection.",
     "wounds_applicable": [ "laceration_medium" ],
     "timers_added": [
       {
@@ -33,14 +33,14 @@
         "message": "The torn skin on your %s needs cleaning."
       }
     ],
-    "success_msg": "You wipe down the area, paying extra attention to where the skin has broken."
+    "success_msg": "You clean the torn skin."
   },
   {
     "id": "clean_laceration_bad_fix",
     "copy-from": "clean_wound_bad",
     "type": "wound_fix",
-    "name": "Flush your badly torn skin",
-    "description": "Use water to flush foreign contaminants out of where the skin has ripped apart.  You should also bandage it to promote healing and stave off infection.",
+    "name": "Clean badly torn skin",
+    "description": "Clean the area around the badly torn skin - and the wound itself, if needed.  Skipping a bandage will only temporarily reduce infection risks.  You will have to reclean and bandage it to promote healing and stave off infection.",
     "wounds_applicable": [ "laceration_bad" ],
     "timers_added": [
       {
@@ -49,14 +49,14 @@
         "message": "The badly torn skin on your %s needs cleaning."
       }
     ],
-    "success_msg": "You wipe down the area and thoroughly flush the ripped open skin with water."
+    "success_msg": "You clean the badly torn skin."
   },
   {
     "id": "bandage_laceration_medium_fix",
     "copy-from": "bandage_wound_medium",
     "type": "wound_fix",
-    "name": "Bandage your torn skin",
-    "description": "Clean and apply a bandage to cover your torn skin from contamination.",
+    "name": "Clean and bandage torn skin",
+    "description": "Clean and bandage the torn skin, promoting healing and staving off infection.  The bandage will need to be changed in a day or two.",
     "wounds_applicable": [ "laceration_medium" ],
     "timers_added": [
       {
@@ -66,14 +66,14 @@
         "message": "The torn skin on your %s needs a new bandage."
       }
     ],
-    "success_msg": "You clean and apply a bandage to your torn skin."
+    "success_msg": "You clean and bandage the torn skin."
   },
   {
     "id": "bandage_laceration_bad_fix",
     "copy-from": "bandage_wound_bad",
     "type": "wound_fix",
-    "name": "Bandage your badly torn skin",
-    "description": "Clean and apply a bandage to cover your badly torn skin from contamination.",
+    "name": "Clean and bandage badly torn skin",
+    "description": "Clean and bandage the badly torn skin, promoting healing and staving off infection.  The bandage will need to be changed in a day or two.",
     "wounds_applicable": [ "laceration_bad" ],
     "timers_added": [
       {
@@ -83,13 +83,13 @@
         "message": "The badly torn skin on your %s needs a new bandage."
       }
     ],
-    "success_msg": "You clean and wrap a bandage around your badly torn skin."
+    "success_msg": "You clean and bandage the badly torn skin."
   },
   {
     "id": "set_bone_good_fix",
     "type": "wound_fix",
-    "name": "Set your broken bone",
-    "description": "Realign your broken bone before splinting it so that it can heal normally.",
+    "name": "Set broken bone",
+    "description": "Realign the broken bone, then splint it.  This will help it to heal normally.",
     "time": "10 minutes",
     "skills": [ { "skill": "firstaid", "level": 6 } ],
     "wounds_removed": [ "bone_broken" ],
@@ -101,8 +101,8 @@
   {
     "id": "set_bone_partial_fix",
     "type": "wound_fix",
-    "name": "Poorly set your broken bone",
-    "description": "Attempt to realign your broken bone as best you can before splinting it.  You're no professional, so you're going to have some permanent loss of function.",
+    "name": "Poorly set broken bone",
+    "description": "Attempt to realign your broken bone as best you can, then splint it.  You're no professional, so you're going to have some permanent loss of function.",
     "time": "10 minutes",
     "skills": [ { "skill": "firstaid", "level": 4 } ],
     "wounds_removed": [ "bone_broken" ],
@@ -114,8 +114,8 @@
   {
     "id": "set_bone_bad_fix",
     "type": "wound_fix",
-    "name": "Splint your bone without setting it",
-    "description": "Haphazardly bend your broken bone back into place before splinting it.  While the bone will fuse back together like this, there's going to be significant permanent damage.",
+    "name": "Splint bone without setting it",
+    "description": "Haphazardly snap your broken bone back into place, then splint it.  While the bone will fuse back together like this, there's going to be significant permanent damage.",
     "time": "10 minutes",
     "skills": [ { "skill": "firstaid", "level": 2 } ],
     "wounds_removed": [ "bone_broken" ],
@@ -126,8 +126,8 @@
   {
     "id": "splint_bone_fix",
     "type": "wound_fix",
-    "name": "Splint your fractured bone",
-    "description": "Firmly hold your fractured limb still with a splint so that it has time to heal without being aggravated and damaged further.",
+    "name": "Splint fractured bone",
+    "description": "Firmly hold your fractured limb still with a splint so that it has time to heal properly, without being aggravated or damaged further.",
     "time": "1 minutes",
     "skills": [ { "skill": "firstaid", "level": 2 } ],
     "wounds_removed": [ "bone_fractured" ],

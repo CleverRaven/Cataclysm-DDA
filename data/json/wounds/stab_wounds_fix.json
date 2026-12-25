@@ -3,7 +3,7 @@
     "id": "bleed_stab_small_fix",
     "copy-from": "bleed_wound_medium",
     "type": "wound_fix",
-    "name": "Staunch the bleeding",
+    "name": "Staunch bleeding puncture (bandages and gauze)",
     "description": "Use an absorbent material to apply pressure to the puncture and stop the bleeding.",
     "wounds_removed": [ "bleeding_stab_small" ],
     "wounds_added": [ "stab_small" ],
@@ -13,7 +13,7 @@
     "id": "bleed_stab_medium_fix",
     "copy-from": "bleed_wound_difficult_medium",
     "type": "wound_fix",
-    "name": "Staunch the bleeding",
+    "name": "Staunch bleeding deep puncture (bandages and gauze)",
     "description": "Use an absorbent material to pack the deep puncture and stop the bleeding.",
     "wounds_removed": [ "bleeding_stab_medium" ],
     "wounds_added": [ "stab_medium" ],
@@ -23,7 +23,7 @@
     "id": "bleed_stab_bad_fix",
     "copy-from": "bleed_wound_difficult_bad",
     "type": "wound_fix",
-    "name": "Staunch the bleeding",
+    "name": "Staunch bleeding stab wound (bandages and gauze)",
     "description": "Use an absorbent material to pack the stab wound and stop the bleeding.",
     "wounds_removed": [ "bleeding_stab_bad" ],
     "wounds_added": [ "stab_bad" ],
@@ -33,8 +33,8 @@
     "id": "bleed_stab_terrible_fix",
     "copy-from": "bleed_wound_difficult_terrible",
     "type": "wound_fix",
-    "name": "Staunch the bleeding",
-    "description": "Use an absorbent material to pack your impaled limb, and hope it stops the torrent of blood leaving your body.",
+    "name": "Staunch bleeding impalement (bandages and gauze)",
+    "description": "Use an absorbent material to pack your impaled limb and hope it stops the torrent of blood leaving your body.",
     "wounds_removed": [ "bleeding_stab_terrible" ],
     "wounds_added": [ "stab_terrible" ],
     "success_msg": "You spend a while applying pressure until the profuse bleeding is under control."
@@ -43,7 +43,7 @@
     "id": "bleed_stab_small_alternate_fix",
     "copy-from": "bleed_wound_medium_alternate",
     "type": "wound_fix",
-    "name": "Staunch the bleeding",
+    "name": "Staunch bleeding puncture (fewer bandages, more gauze)",
     "description": "Use an absorbent material to apply pressure to the puncture and stop the bleeding.",
     "wounds_removed": [ "bleeding_stab_small" ],
     "wounds_added": [ "stab_small" ],
@@ -53,7 +53,7 @@
     "id": "bleed_stab_medium_alternate_fix",
     "copy-from": "bleed_wound_difficult_medium_alternate",
     "type": "wound_fix",
-    "name": "Staunch the bleeding",
+    "name": "Staunch bleeding deep puncture (fewer bandages, more gauze)",
     "description": "Use an absorbent material to apply pressure to the deep puncture and stop the bleeding.",
     "wounds_removed": [ "bleeding_stab_medium" ],
     "wounds_added": [ "stab_medium" ],
@@ -63,7 +63,7 @@
     "id": "bleed_stab_bad_alternate_fix",
     "copy-from": "bleed_wound_difficult_bad_alternate",
     "type": "wound_fix",
-    "name": "Staunch the bleeding",
+    "name": "Staunch bleeding stab wound (fewer bandages, more gauze)",
     "description": "Use an absorbent material to apply pressure to the stab wound and stop the bleeding.",
     "wounds_removed": [ "bleeding_stab_bad" ],
     "wounds_added": [ "stab_bad" ],
@@ -73,7 +73,7 @@
     "id": "bleed_stab_terrible_alternate_fix",
     "copy-from": "bleed_wound_difficult_terrible_alternate",
     "type": "wound_fix",
-    "name": "Staunch the bleeding",
+    "name": "Staunch bleeding impalement (fewer bandages, more gauze)",
     "description": "Use an absorbent material to apply pressure to your impaled limb and hope it stops the torrent of blood leaving your body.",
     "wounds_removed": [ "bleeding_stab_terrible" ],
     "wounds_added": [ "stab_terrible" ],
@@ -81,9 +81,9 @@
   },
   {
     "id": "bleed_stab_small_bandages_fix",
-    "copy-from": "bleed_wound_medium_bandages",
+    "copy-from": "bleed_wound_medium_bandages (only bandages)",
     "type": "wound_fix",
-    "name": "Staunch the bleeding with bandages",
+    "name": "Staunch bleeding puncture",
     "description": "Use bandages to apply pressure to the puncture and stop the bleeding.",
     "wounds_removed": [ "bleeding_stab_small" ],
     "wounds_added": [ "stab_small" ],
@@ -93,7 +93,7 @@
     "id": "bleed_stab_medium_bandages_fix",
     "copy-from": "bleed_wound_difficult_medium_bandages",
     "type": "wound_fix",
-    "name": "Staunch the bleeding with bandages",
+    "name": "Staunch bleeding deep puncture (only bandages)",
     "description": "Use bandages to apply pressure to the deep puncture and stop the bleeding.",
     "wounds_removed": [ "bleeding_stab_medium" ],
     "wounds_added": [ "stab_medium" ],
@@ -103,7 +103,7 @@
     "id": "bleed_stab_bad_bandages_fix",
     "copy-from": "bleed_wound_difficult_bad_bandages",
     "type": "wound_fix",
-    "name": "Staunch the bleeding with bandages",
+    "name": "Staunch bleeding stab wound (only bandages)",
     "description": "Use bandages to apply pressure to the stab wound and stop the bleeding.",
     "wounds_removed": [ "bleeding_stab_bad" ],
     "wounds_added": [ "stab_bad" ],
@@ -113,7 +113,7 @@
     "id": "bleed_stab_terrible_bandages_fix",
     "copy-from": "bleed_wound_difficult_terrible_bandages",
     "type": "wound_fix",
-    "name": "Staunch the bleeding with bandages",
+    "name": "Staunch bleeding impalement (only bandages)",
     "description": "Use bandages to apply pressure to your impaled limb and hope it stops the torrent of blood leaving your body.",
     "wounds_removed": [ "bleeding_stab_terrible" ],
     "wounds_added": [ "stab_terrible" ],
@@ -123,7 +123,7 @@
     "id": "bleed_stab_small_pressure_fix",
     "copy-from": "bleed_wound_medium_pressure",
     "type": "wound_fix",
-    "name": "Apply pressure with your hands",
+    "name": "Apply hand pressure to puncture",
     "description": "Apply pressure to the puncture and stop the bleeding.",
     "wounds_removed": [ "bleeding_stab_small" ],
     "wounds_added": [ "stab_small" ],
@@ -133,8 +133,8 @@
     "id": "bleed_stab_medium_pressure_fix",
     "copy-from": "bleed_wound_difficult_medium_pressure",
     "type": "wound_fix",
-    "name": "Apply pressure with your hands",
-    "description": "Apply pressure to the deep puncture and stop the bleeding, you should really be doing this with a bandage.",
+    "name": "Apply hand pressure to deep puncture",
+    "description": "Apply pressure to the deep puncture and try to stop the bleeding.  This would be more effective with absorbent materials, like bandages.",
     "wounds_removed": [ "bleeding_stab_medium" ],
     "wounds_added": [ "stab_medium" ],
     "success_msg": "You apply pressure, and the flow of blood from the deep puncture stops."
@@ -143,8 +143,8 @@
     "id": "bleed_stab_bad_pressure_fix",
     "copy-from": "bleed_wound_difficult_bad_pressure",
     "type": "wound_fix",
-    "name": "Apply pressure with your hands",
-    "description": "Apply pressure to the stab wound and stop the bleeding, you should really be doing this with a bandage.",
+    "name": "Apply hand pressure to stab wound",
+    "description": "Apply pressure to the stab wound and try to stop the bleeding  This would be more effective with absorbent materials, like bandages.",
     "wounds_removed": [ "bleeding_stab_bad" ],
     "wounds_added": [ "stab_bad" ],
     "success_msg": "You apply pressure, and the flow of blood from the stab wound stops."
@@ -153,8 +153,8 @@
     "id": "bleed_stab_terrible_pressure_fix",
     "copy-from": "bleed_wound_difficult_terrible_pressure",
     "type": "wound_fix",
-    "name": "Apply pressure with your hands",
-    "description": "Apply pressure to your impaled limb and hope it stops the torrent of blood leaving your body, you should really be doing this with a bandage.",
+    "name": "Apply hand pressure to impalement",
+    "description": "Apply pressure to your impaled limb and hope it stops the torrent of blood leaving your body.  This would be more effective with absorbent materials, like bandages.",
     "wounds_removed": [ "bleeding_stab_terrible" ],
     "wounds_added": [ "stab_terrible" ],
     "success_msg": "You spend a while applying pressure until the profuse bleeding is under control."
@@ -163,8 +163,8 @@
     "id": "bleed_stab_small_emergency_fix",
     "copy-from": "bleed_wound_emergency",
     "type": "wound_fix",
-    "name": "Apply emergency bandage",
-    "description": "Use an emergency bandage to apply pressure to the puncture and stop the bleeding, useful if you have multiple severe wounds, but this won't stop the bleeding immediately.",
+    "name": "Apply emergency bandage to puncture",
+    "description": "Use an emergency bandage to apply pressure to the puncture and stop the bleeding.  The bleeding will still take time to stop.",
     "wounds_removed": [ "bleeding_stab_small" ],
     "wounds_added": [ "emergency_stab_small" ],
     "success_msg": "You apply the emergency bandage.  The puncture should stop bleeding soon."
@@ -173,8 +173,8 @@
     "id": "bleed_stab_medium_emergency_fix",
     "copy-from": "bleed_wound_emergency",
     "type": "wound_fix",
-    "name": "Apply emergency bandage",
-    "description": "Use an emergency bandage to apply pressure the deep puncture and stop the bleeding, useful if you have multiple severe wounds, but this won't stop the bleeding immediately.",
+    "name": "Apply emergency bandage to deep puncture",
+    "description": "Use an emergency bandage to apply pressure the deep puncture and stop the bleeding.  The bleeding will still take time to stop.",
     "wounds_removed": [ "bleeding_stab_medium" ],
     "wounds_added": [ "emergency_stab_medium" ],
     "success_msg": "You apply the emergency bandage.  The deep puncture should stop bleeding before long."
@@ -183,18 +183,18 @@
     "id": "bleed_stab_bad_emergency_fix",
     "copy-from": "bleed_wound_emergency",
     "type": "wound_fix",
-    "name": "Apply emergency bandage",
-    "description": "Use an emergency bandage to pack apply pressure to stab wound and stop the bleeding, useful if you have multiple severe wounds, but this won't stop the bleeding immediately.",
+    "name": "Apply emergency bandage to stab wound",
+    "description": "Use an emergency bandage to pack apply pressure to the stab wound and stop the bleeding.  The bleeding will still take time to stop.",
     "wounds_removed": [ "bleeding_stab_bad" ],
     "wounds_added": [ "emergency_stab_bad" ],
-    "success_msg": "You apply the emergency bandage.  Your stabbed limb might stop the bleeding before you bleed out."
+    "success_msg": "You apply the emergency bandage.  Your stabbed limb might stop bleeding before you bleed out."
   },
   {
     "id": "bleed_stab_terrible_emergency_fix",
     "copy-from": "bleed_wound_emergency",
     "type": "wound_fix",
-    "name": "Apply emergency bandage",
-    "description": "Use an emergency bandage to apply pressure to your impaled limb, and hope it stops the torrent of blood leaving your body, useful if you have multiple severe wounds, but this won't stop the bleeding immediately.",
+    "name": "Apply emergency bandage to impalement",
+    "description": "Use an emergency bandage to apply pressure to your impaled limb, and hope it stops the torrent of blood leaving your body.  The bleeding will still take time to stop.",
     "wounds_removed": [ "bleeding_stab_terrible" ],
     "wounds_added": [ "emergency_stab_terrible" ],
     "success_msg": "You apply the emergency bandage to your impaled limb and hope it'll be enough."
@@ -203,8 +203,8 @@
     "id": "clean_stab_small_fix",
     "copy-from": "clean_wound_small",
     "type": "wound_fix",
-    "name": "Flush the puncture",
-    "description": "Use water to wash out the puncture.  You should also bandage it to promote healing and stave off infection.",
+    "name": "Clean puncture (no bandage)",
+    "description": "Clean the area around the puncture - and the wound itself, if needed.  Skipping a bandage will only temporarily reduce infection risks.  You will have to reclean and bandage it to promote healing and stave off infection.",
     "wounds_applicable": [ "stab_small" ],
     "timers_added": [
       {
@@ -213,14 +213,14 @@
         "message": "The puncture on your %s needs cleaning."
       }
     ],
-    "success_msg": "You thoroughly flush your puncture with water to remove any foreign contaminants."
+    "success_msg": "You clean the puncture."
   },
   {
     "id": "clean_stab_medium_fix",
     "copy-from": "clean_wound_medium",
     "type": "wound_fix",
-    "name": "Flush the deep puncture",
-    "description": "Wash foreign contaminants from the deep puncture.  You should also bandage it to promote healing and stave off infection.",
+    "name": "Clean deep puncture (no bandage)",
+    "description": "Clean the area around the deep puncture - and the wound itself, if needed.  Skipping a bandage will only temporarily reduce infection risks.  You will have to reclean and bandage it to promote healing and stave off infection.",
     "wounds_applicable": [ "stab_medium" ],
     "timers_added": [
       {
@@ -229,14 +229,14 @@
         "message": "The deep puncture on your %s needs cleaning."
       }
     ],
-    "success_msg": "You thoroughly flush your deep puncture with water to remove any foreign contaminants."
+    "success_msg": "You clean the deep puncture."
   },
   {
     "id": "clean_stab_bad_fix",
     "copy-from": "clean_wound_bad",
     "type": "wound_fix",
-    "name": "Flush the stab wound",
-    "description": "Wash foreign contaminants from the stab wound.  You should also bandage it to promote healing and stave off infection.",
+    "name": "Clean stab wound (no bandage)",
+    "description": "Clean the area around the stab wound - and the wound itself, if needed.  Skipping a bandage will only temporarily reduce infection risks.  You will have to reclean and bandage it to promote healing and stave off infection.",
     "wounds_applicable": [ "stab_bad" ],
     "timers_added": [
       {
@@ -245,26 +245,26 @@
         "message": "The stab wound on your %s needs cleaning."
       }
     ],
-    "success_msg": "You spend some time flushing out the stab wound to remove every last trace of contamination from the stab wound."
+    "success_msg": "You clean the stab wound."
   },
   {
     "id": "clean_stab_terrible_fix",
     "copy-from": "clean_wound_terrible",
     "type": "wound_fix",
-    "name": "Flush your impaled limb",
-    "description": "Flush the wound on your impaled limb.  You should also bandage it to promote healing and stave off infection.",
+    "name": "Clean impaled limb (no bandage)",
+    "description": "Clean the impaled limb - and the wound itself, if needed.  Skipping a bandage will only temporarily reduce infection risks.  You will have to reclean and bandage it to promote healing and stave off infection.",
     "wounds_applicable": [ "stab_terrible" ],
     "timers_added": [
       { "time": [ "11 hours", "13 hours" ], "provides_flags": [ "CLEANED" ], "message": "Your impaled %s needs cleaning." }
     ],
-    "success_msg": "You spend quite a while flushing water through the hole in your limb, knowing that anything less than full flush of all contaminants will kill you from sepsis from a puncture this severe."
+    "success_msg": "You clean the impalement."
   },
   {
     "id": "bandage_stab_small_fix",
     "copy-from": "bandage_wound_small",
     "type": "wound_fix",
-    "name": "Bandage the puncture",
-    "description": "Clean and bandage the puncture.",
+    "name": "Clean and bandage puncture",
+    "description": "Clean and bandage the puncture, promoting healing and staving off infection.  The bandage will need to be changed in a day or two.",
     "wounds_applicable": [ "stab_small" ],
     "timers_added": [
       {
@@ -274,14 +274,14 @@
         "message": "The puncture on your %s needs a new bandage."
       }
     ],
-    "success_msg": "You clean and cover the puncture with a bandage."
+    "success_msg": "You clean and bandage the puncture."
   },
   {
     "id": "bandage_stab_medium_fix",
     "copy-from": "bandage_wound_medium",
     "type": "wound_fix",
-    "name": "Bandage the deep puncture",
-    "description": "Clean and bandage the deep puncture.",
+    "name": "Clean and bandage deep puncture",
+    "description": "Clean and bandage the deep puncture, promoting healing and staving off infection.  The bandage will need to be changed in a day or two.",
     "wounds_applicable": [ "stab_medium" ],
     "timers_added": [
       {
@@ -291,14 +291,14 @@
         "message": "The deep puncture on your %s needs a new bandage."
       }
     ],
-    "success_msg": "You clean and cover the deep puncture with a bandage."
+    "success_msg": "You clean and bandage the deep puncture."
   },
   {
     "id": "bandage_stab_bad_fix",
     "copy-from": "bandage_wound_bad",
     "type": "wound_fix",
-    "name": "Bandage the stab",
-    "description": "Clean and bandage the stab wound.",
+    "name": "Clean and bandage stab wound",
+    "description": "Clean and bandage the stab wound, promoting healing and staving off infection.  The bandage will need to be changed in a day or two.",
     "wounds_applicable": [ "stab_bad" ],
     "timers_added": [
       {
@@ -308,14 +308,14 @@
         "message": "The stab wound on your %s needs a new bandage."
       }
     ],
-    "success_msg": "You clean and wrap a bandage around your stab wound."
+    "success_msg": "You clean and bandage the stab wound."
   },
   {
     "id": "bandage_stab_terrible_fix",
     "copy-from": "bandage_wound_terrible",
     "type": "wound_fix",
-    "name": "Bandage the impalement",
-    "description": "Clean and bandage the gaping hole in your limb.",
+    "name": "Clean and bandage impalement",
+    "description": "Clean and bandage the gaping hole in your limb, promoting healing and staving off infection.  The bandage will need to be changed in a day or two.",
     "wounds_applicable": [ "stab_terrible" ],
     "timers_added": [
       {
@@ -325,6 +325,6 @@
         "message": "Your impaled %s needs a new bandage."
       }
     ],
-    "success_msg": "You spend some time cleaning and wrapping a bandage around the impaled limb, making sure none of the wounded flesh is exposed to foreign contamination."
+    "success_msg": "You clean and bandage the impaled limb."
   }
 ]
