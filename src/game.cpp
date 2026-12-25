@@ -240,7 +240,6 @@
 #endif
 
 static const activity_id ACT_MOVE_LOOT( "ACT_MOVE_LOOT" );
-static const activity_id ACT_TRAVELLING( "ACT_TRAVELLING" );
 
 static const bionic_id bio_jointservo( "bio_jointservo" );
 static const bionic_id bio_probability_travel( "bio_probability_travel" );
@@ -1509,7 +1508,7 @@ bool game::cancel_activity_or_ignore_query( const distraction_type type, const s
         if( cancel_auto_move( u, text ) ) {
             return true;
         } else {
-            u.set_destination( u.get_auto_move_route(), player_activity( ACT_TRAVELLING ) );
+            u.set_destination( u.get_auto_move_route(), player_activity( autotravel_activity_actor() ) );
             return false;
         }
     }
@@ -1564,7 +1563,7 @@ bool game::portal_storm_query( const distraction_type type, const std::string &t
         if( cancel_auto_move( u, text ) ) {
             return true;
         } else {
-            u.set_destination( u.get_auto_move_route(), player_activity( ACT_TRAVELLING ) );
+            u.set_destination( u.get_auto_move_route(), player_activity( autotravel_activity_actor() ) );
             return false;
         }
     }
@@ -1605,7 +1604,7 @@ bool game::cancel_activity_query( const std::string &text )
         if( cancel_auto_move( u, text ) ) {
             return true;
         } else if( u.has_distant_destination() ) {
-            u.set_destination( u.get_auto_move_route(), player_activity( ACT_TRAVELLING ) );
+            u.set_destination( u.get_auto_move_route(), player_activity( autotravel_activity_actor() ) );
             return false;
         }
     }
