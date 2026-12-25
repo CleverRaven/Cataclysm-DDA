@@ -1147,13 +1147,13 @@ optional_vpart_position map::veh_at( const tripoint_abs_ms &p ) const
 optional_vpart_position map::veh_at( const tripoint_bub_ms &p ) const
 {
     if( !inbounds( p ) || !const_cast<map *>( this )->get_cache( p.z() ).get_veh_in_active_range() ) {
-        return optional_vpart_position( std::nullopt );
+        return std::nullopt;
     }
 
     int part_num = 1;
     vehicle *const veh = const_cast<map *>( this )->veh_at_internal( p, part_num );
     if( !veh ) {
-        return optional_vpart_position( std::nullopt );
+        return std::nullopt;
     }
     return optional_vpart_position( vpart_position( *veh, part_num ) );
 }
