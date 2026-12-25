@@ -28,5 +28,57 @@
     "time": "1 m",
     "qualities": [ { "id": "SCREW", "level": 1 } ],
     "components": [ [ [ "delay_fuze", 1 ] ], [ [ "canister_empty", 1 ] ], [ [ "chem_compositionb", 75 ] ] ]
+  },
+  {
+    "type": "uncraft",
+    "activity_level": "LIGHT_EXERCISE",
+    "result": "pipebomb",
+    "skill_used": "fabrication",
+    "difficulty": 1,
+    "time": "4 m",
+    "proficiencies": [ { "proficiency": "prof_handloading" } ],
+    "components": [
+      [ [ "chem_ammonium_nitrate", 464 ] ],
+      [ [ "chem_black_powder", 201 ] ],
+      [ [ "pipe_fittings", 2 ] ],
+      [ [ "scrap", 4 ] ],
+      [ [ "fuse", 1 ] ]
+    ]
+  },
+  {
+    "type": "uncraft",
+    "activity_level": "LIGHT_EXERCISE",
+    "result": "pipebomb_pvc",
+    "skill_used": "fabrication",
+    "difficulty": 1,
+    "time": "4 m",
+    "proficiencies": [ { "proficiency": "prof_handloading" } ],
+    "components": [
+      [ [ "chem_ammonium_nitrate", 464 ] ],
+      [ [ "chem_black_powder", 201 ] ],
+      [ [ "pipe_fittings", 2 ] ],
+      [ [ "plastic_chunk", 1 ] ],
+      [ [ "fuse", 1 ] ]
+    ]
+  },
+  {
+    "type": "uncraft",
+    "activity_level": "LIGHT_EXERCISE",
+    "result": "military_explosive_pipebomb",
+    "skill_used": "fabrication",
+    "difficulty": 1,
+    "time": "4 m",
+    "proficiencies": [ { "proficiency": "prof_handloading" } ],
+    "components": [ [ [ "chem_compositionb", 145 ] ], [ [ "pipe_fittings", 2 ] ], [ [ "scrap", 4 ] ], [ [ "delay_fuze", 1 ] ] ]
+  },
+  {
+    "type": "uncraft",
+    "activity_level": "LIGHT_EXERCISE",
+    "result": "military_explosive_pipebomb_pvc",
+    "skill_used": "fabrication",
+    "difficulty": 1,
+    "time": "4 m",
+    "proficiencies": [ { "proficiency": "prof_handloading" } ],
+    "components": [ [ [ "chem_compositionb", 145 ] ], [ [ "pipe_fittings", 2 ] ], [ [ "plastic_chunk", 1 ] ], [ [ "delay_fuze", 1 ] ] ]
   }
 ]
