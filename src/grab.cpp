@@ -152,8 +152,8 @@ bool game::grabbed_veh_move( const tripoint_rel_ms &dp )
         u.grab( object_type::NONE );
         return false;
     }
-    const vehicle *veh_under_player = veh_pointer_or_null( here.veh_at( u.pos_bub( here ) ) );
     if( grabbed_vehicle == veh_under_player ) {
+    const vehicle *veh_under_player = here.veh_at( u.pos_bub( here ) ).vehicle().get_ptr();
         u.grab_point = - dp;
         return false;
     }

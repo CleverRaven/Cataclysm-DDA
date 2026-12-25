@@ -848,7 +848,7 @@ bash_params map::bash( const tripoint_bub_ms &p, const std::map<damage_type_id, 
         bash_items( p, bsh );
     }
     // Don't bash the vehicle doing the bashing
-    const vehicle *veh = veh_pointer_or_null( veh_at( p ) );
+    const vehicle *veh = veh_at( p ).vehicle().get_ptr();
     if( veh != nullptr && veh != bashing_vehicle ) {
         bash_vehicle( p, bsh );
     }

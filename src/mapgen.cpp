@@ -6697,7 +6697,7 @@ void map::apply_faction_ownership( const point_bub_ms &p1, const point_bub_ms &p
         for( item &elem : items ) {
             elem.set_owner( id );
         }
-        vehicle *source_veh = veh_pointer_or_null( veh_at( p ) );
+        vehicle *source_veh = veh_at( p ).vehicle().get_ptr();
         if( source_veh ) {
             if( !source_veh->has_owner() ) {
                 source_veh->set_owner( id );
@@ -6964,7 +6964,7 @@ std::unique_ptr<vehicle> map::add_vehicle_to_map(
         }
 
         //For other vehicles, simulate collisions with (non-shopping cart) stuff
-        vehicle *const first_veh = veh_pointer_or_null( veh_at( p ) );
+        vehicle *const first_veh = veh_at( p ).vehicle().get_ptr();
         if( first_veh != nullptr && first_veh->type != vehicle_prototype_shopping_cart ) {
             if( !merge_wrecks ) {
                 return nullptr;

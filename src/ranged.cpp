@@ -1198,8 +1198,8 @@ int Character::fire_gun( map &here, const tripoint_bub_ms &target, int shots, it
         }
 
         // If this is a vehicle mounted turret, which vehicle is it mounted on?
-        const vehicle *in_veh = has_effect( effect_on_roof ) ? veh_pointer_or_null( here.veh_at(
-                                    pos_bub( here ) ) ) : nullptr;
+        const vehicle *in_veh = has_effect( effect_on_roof ) ? here.veh_at(
+                                    pos_bub( here ) ).vehicle().get_ptr() : nullptr;
 
         // Add gunshot noise
         make_gun_sound_effect( *this, shots > 1, &gun );

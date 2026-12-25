@@ -115,7 +115,7 @@ std::optional<current_vehicle_ref> current_vehicle_for_avatar()
 {
     map &m = get_map();
     const optional_vpart_position vp = m.veh_at( get_avatar().pos_bub( m ) );
-    vehicle *v = veh_pointer_or_null( vp );
+    vehicle *v = vp.vehicle().get_ptr();
     if( v == nullptr ) {
         return std::nullopt;
     }
