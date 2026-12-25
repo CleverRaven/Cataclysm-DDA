@@ -95,7 +95,7 @@
     "description": "An apple made of solid gold.  It is entirely inedible.",
     "variants": [
       {
-        "id": "golden_apple_bit",
+        "id": "apple_gold_bit",
         "name": { "str": "golden apple" },
         "description": "An apple made of solid gold.  It is, entirely inedible - though, this one has indents in its surface, resembling human teeth.",
         "weight": 0,
