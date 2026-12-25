@@ -2877,7 +2877,7 @@
       {
         "id": "ebon_shrike_shadow_cone",
         "type": "spell",
-        "spell_data": { "id": "ebon_shrike_damage_resistance_spell" },
+        "spell_data": { "id": "ebon_shrike_shadow_cone" },
         "cooldown": 15,
         "monster_message": ""
       },

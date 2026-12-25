@@ -2796,7 +2796,6 @@
     "id": "fd_ebon_shrike_shadow_spines",
     "type": "field_type",
     "intensity_levels": [ { "name": "shadow spines", "sym": "|", "color": "dark_gray", "dangerous": true, "move_cost": 150 } ],
-    "description_affix": "pierced_by",
     "priority": 10,
     "half_life": "30 turns",
     "phase": "solid",
