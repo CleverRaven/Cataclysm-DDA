@@ -1,13 +1,125 @@
 [
   {
+    "id": [ "TALK_ALLY_SOCIAL" ],
+    "type": "talk_topic",
+    "insert_before_standard_exits": true,
+    "//": "I'm writing \"energy\" instead of \"life energy\" or \"life force\"  because it sounds way more bening, which helps when trying to convince others to give some to you.  It also explains why you don't have to explain to them what ruach is.",
+    "responses": [
+      {
+        "text": "Can I talk to you for a moment?  There's something I need to tell you about myself.",
+        "topic": "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE",
+        "condition": {
+          "and": [
+            { "u_has_trait": "LILIN_TRAITS" },
+            { "not": { "npc_has_trait": "LILIN_TRAITS" } },
+            { "not": { "u_has_trait": "TURN_INTO_OWL_TRAITS" } },
+            { "not": { "u_has_trait": "LILIN_WAR_OWL_FORM_TRAITS" } },
+            { "not": { "compare_string": [ "yes", { "npc_val": "xe_lilin_no_second_chances" } ] } },
+            { "not": { "math": [ "has_var(n_xe_lilin_told_follower_about_lilin_nature)" ] } }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": [ "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE" ],
+    "type": "talk_topic",
+    "dynamic_line": "About yourself?  What do you mean?",
+    "responses": [
+      {
+        "text": "There's something I have to tell you… [explain your true nature]",
+        "trial": { "type": "PERSUADE", "difficulty": 40, "mod": [ [ "value", 4 ], [ "trust", 2 ], [ "fear", -10 ] ] },
+        "success": { "topic": "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE_FULLY_SUCCESS" },
+        "failure": { "topic": "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE_FULLY_FAILURE" },
+        "condition": {
+          "and": [
+            { "u_has_trait": "LILIN_TRAITS" },
+            { "not": { "npc_has_trait": "LILIN_TRAITS" } },
+            { "not": { "u_has_trait": "TURN_INTO_OWL_TRAITS" } },
+            { "not": { "u_has_trait": "LILIN_WAR_OWL_FORM_TRAITS" } }
+          ]
+        }
+      },
+      {
+        "text": "There's something I have to tell you… [reveal only the broad strokes]",
+        "trial": { "type": "LIE", "difficulty": 70, "mod": [ [ "value", 2 ], [ "trust", 2 ], [ "fear", -5 ] ] },
+        "success": { "topic": "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE_PARTIALLY_SUCCESS" },
+        "failure": { "topic": "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE_PARTIALLY_FAILURE" },
+        "condition": {
+          "and": [
+            { "u_has_trait": "LILIN_TRAITS" },
+            { "not": { "npc_has_trait": "LILIN_TRAITS" } },
+            { "not": { "u_has_trait": "TURN_INTO_OWL_TRAITS" } },
+            { "not": { "u_has_trait": "LILIN_WAR_OWL_FORM_TRAITS" } }
+          ]
+        }
+      },
+      { "text": "You know…actually, nevermind.  Maybe another time.", "topic": "TALK_FRIEND" }
+    ]
+  },
+  {
+    "id": [ "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE_FULLY_FAILURE" ],
+    "type": "talk_topic",
+    "dynamic_line": {
+      "test_eoc": "EOC_XE_CONDITION_NPC_IS_COWARD",
+      "yes": [ "You're *what?*  Oh my God.  Oh my God.", "*starts hyperventilating." ],
+      "no": {
+        "npc_has_trait": "personality_neg_altruist",
+        "yes": [ "You need to take my fucking energy?  No.  No fucking way.", "What the hell?  You want to take my 'energy'?" ],
+        "no": ""
+      }
+    }
+  },
+  {
+    "id": [ "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE_PARTIALLY_SUCCESS" ],
+    "type": "talk_topic",
+    "dynamic_line": {
+      "test_eoc": "EOC_XE_CONDITION_NPC_IS_COWARD",
+      "yes": [ "You're *what?*  Oh my God.  Oh my God.", "*starts hyperventilating." ],
+      "no": {
+        "npc_has_trait": "personality_neg_altruist",
+        "yes": [ "You're saying you need *my* energy to live?", "What the hell?  You want to take my 'energy'?" ],
+        "no": {
+          "npc_has_trait": "personality_altruist",
+          "yes": [
+            "Oh, you poor thing.  You've had to live like this all your life.  Of course I'll help",
+            "Oh, I understand.  I'll help you."
+          ],
+          "no": ""
+        }
+      }
+    },
+    "responses": [
+      {
+        "text": "It will be okay!  I'm still the person you know.",
+        "topic": "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE_PARTIAL_SUCCESS_COWARD",
+        "effect": [
+          { "npc_add_var": "xe_lilin_no_second_chances", "value": "yes" },
+          { "npc_add_var": "xe_lilin_told_follower_about_lilin_nature", "value": "partial" },
+          { "npc_add_effect": "" }
+        ],
+        "condition": { "test_eoc": "EOC_XE_CONDITION_NPC_IS_COWARD" }
+      },
+      {
+        "text": "Just a little.  It won't hurt you.",
+        "topic": "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE_PARTIAL_SUCCESS_SELFISH",
+        "effect": [
+          { "npc_add_var": "xe_lilin_no_second_chances", "value": "yes" },
+          { "npc_add_var": "xe_lilin_told_follower_about_lilin_nature", "value": "partial" }
+        ],
+        "condition": { "npc_has_trait": "personality_neg_altruist" }
+      }
+    ]
+  },
+  {
     "id": [ "TALK_FRIEND" ],
     "type": "talk_topic",
     "insert_before_standard_exits": true,
-    "//": "I'm writting \"energy\" instead of \"life energy\" or \"life force\"  because it sounds way more bening, which helps when trying to convince others to give some to you.  It also explains why you don't have to explain to them what ruach is.",
+    "//": "I'm writing \"energy\" instead of \"life energy\" or \"life force\"  because it sounds way more bening, which helps when trying to convince others to give some to you.  It also explains why you don't have to explain to them what ruach is.",
     "responses": [
       {
         "text": "Can I take a little bit of your energy?  I really need some of it.",
-        "topic": "TTALK_FRIEND_FOLLOWER_RUACH_DRAIN_YES",
+        "topic": "TALK_FRIEND_FOLLOWER_RUACH_DRAIN_YES",
         "condition": {
           "and": [
             { "u_has_trait": "LILIN_TRAITS" },
@@ -16,7 +128,14 @@
             { "not": { "u_has_trait": "TURN_INTO_OWL_TRAITS" } },
             { "not": { "u_has_trait": "LILIN_WAR_OWL_FORM_TRAITS" } },
             { "math": [ "n_npc_trust()", ">=", "10" ] },
-            { "math": [ "n_npc_value()", ">=", "10" ] }
+            { "math": [ "n_npc_value()", ">=", "10" ] },
+            { "not": { "compare_string": [ "yes", { "npc_val": "xe_lilin_no_second_chances" } ] } },
+            {
+              "or": [
+                { "compare_string": [ "partial", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] },
+                { "compare_string": [ "full", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] }
+              ]
+            }
           ]
         }
       }
@@ -41,7 +160,14 @@
               "not": { "and": [ { "math": [ "n_npc_trust()", ">=", "10" ] }, { "math": [ "n_npc_value()", ">=", "10" ] } ] }
             },
             { "math": [ "n_npc_trust()", ">", "0" ] },
-            { "math": [ "n_npc_value()", ">", "0" ] }
+            { "math": [ "n_npc_value()", ">", "0" ] },
+            { "not": { "compare_string": [ "yes", { "npc_val": "xe_lilin_no_second_chances" } ] } },
+            {
+              "or": [
+                { "compare_string": [ "partial", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] },
+                { "compare_string": [ "full", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] }
+              ]
+            }
           ]
         }
       }
@@ -60,7 +186,13 @@
             { "u_has_trait": "LILIN_TRAITS" },
             { "or": [ { "npc_has_trait": "LILIN_TRAITS" }, { "npc_has_trait": "BLOOD_OF_SAINTS" } ] },
             { "not": { "u_has_trait": "TURN_INTO_OWL_TRAITS" } },
-            { "not": { "u_has_trait": "LILIN_WAR_OWL_FORM_TRAITS" } }
+            { "not": { "u_has_trait": "LILIN_WAR_OWL_FORM_TRAITS" } },
+            {
+              "or": [
+                { "compare_string": [ "partial", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] },
+                { "compare_string": [ "full", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] }
+              ]
+            }
           ]
         }
       }
@@ -81,7 +213,13 @@
             { "not": { "npc_has_trait": "LILIN_TRAITS" } },
             { "not": { "npc_has_trait": "BLOOD_OF_SAINTS" } },
             { "not": { "u_has_trait": "TURN_INTO_OWL_TRAITS" } },
-            { "not": { "u_has_trait": "LILIN_WAR_OWL_FORM_TRAITS" } }
+            { "not": { "u_has_trait": "LILIN_WAR_OWL_FORM_TRAITS" } },
+            {
+              "or": [
+                { "compare_string": [ "partial", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] },
+                { "compare_string": [ "full", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] }
+              ]
+            }
           ]
         }
       }
@@ -106,7 +244,7 @@
   },
   {
     "type": "talk_topic",
-    "id": "TTALK_FRIEND_FOLLOWER_RUACH_DRAIN_YES",
+    "id": "TALK_FRIEND_FOLLOWER_RUACH_DRAIN_YES",
     "//": "As long as you don't drain more than once every three days, NPCs tolerate it better than vampire bites.",
     "//2": "All opinion loss is handled by the EOC.",
     "//3": "Unlike vampires, lilin can drain as much as they want.  This is counterbalanced by the EOC reducing the NPC's opinion the more they do it in a short timespan, until the NPC refuses to let them drain more.",
@@ -186,7 +324,7 @@
     "responses": [
       {
         "text": "There's something I have to tell you… [explain your true nature]",
-        "trial": { "type": "PERSUADE", "difficulty": 10, "mod": [ [ "value", 2 ], [ "trust", 3 ], [ "fear", 1 ] ] },
+        "trial": { "type": "PERSUADE", "difficulty": 33, "mod": [ [ "value", 2 ], [ "trust", 3 ], [ "fear", 1 ] ] },
         "success": { "topic": "XE_LILIN_DRAIN_NPC_CONFRONT_PERSUADE_SUCCESS" },
         "failure": { "topic": "XE_LILIN_DRAIN_NPC_CONFRONT_PERSUADE_FAILURE" }
       },

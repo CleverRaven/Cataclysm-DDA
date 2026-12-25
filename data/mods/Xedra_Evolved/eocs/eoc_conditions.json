@@ -80,6 +80,12 @@
   },
   {
     "type": "effect_on_condition",
+    "id": "EOC_XE_CONDITION_DIALOGUE_NPC_IS_COWARD",
+    "condition": { "or": [ { "npc_has_trait": "personality_neg_bravery" }, { "npc_has_trait": "personality_neg_bravery_plus" } ] },
+    "effect": [  ]
+  },
+  {
+    "type": "effect_on_condition",
     "id": "EOC_DREAMS_AND_NIGHTMARES",
     "eoc_type": "EVENT",
     "required_event": "character_wakes_up",
