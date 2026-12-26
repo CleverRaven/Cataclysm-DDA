@@ -42,6 +42,7 @@
       "displayName": "Windows x64 MSYS2 (MinGW)",
       "description": "Target Windows (64-bit) with the MingGW Win64 development environment.",
       "cacheVariables": {
+        "CMAKE_MAKE_PROGRAM": "ninja.exe"
       }
     },
     {
@@ -70,6 +71,7 @@
       "displayName": "Windows Tiles Sounds x64 MSVC",
       "description": "Target Windows (64-bit) with the Visual Studio development environment.",
       "cacheVariables": {
+        "CMAKE_MAKE_PROGRAM": "ninja.exe",
         "CMAKE_PROJECT_INCLUDE_BEFORE": "${sourceDir}/build-scripts/${presetName}.cmake",
         "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/build-scripts/MSVC.cmake",
         "VCPKG_TARGET_TRIPLET": "x64-windows-static"
