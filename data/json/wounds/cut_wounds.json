@@ -1,6 +1,6 @@
 [
   {
-    "id": "scratch_small",
+    "id": "scratch_1",
     "type": "wound",
     "name": { "str": "scratch", "str_pl": "scratches" },
     "description": "You have been scratched lightly.  The bleeding was superficial.  You should keep it clean and bandaged.",
@@ -10,7 +10,7 @@
     "damage_required": [ 1, 9 ],
     "pain": [ 1, 2 ],
     "progress_timer": [ { "time": [ "2 days", "4 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ] } ],
-    "wound_progression": [ { "id": "scratch_medium", "chance": 50 } ],
+    "wound_progression": [ { "id": "scratch_2", "chance": 50 } ],
     "limb_scores": [
       { "score": "manip", "mod": 0.05 },
       { "score": "block", "mod": 0.05 },
@@ -26,7 +26,7 @@
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
   },
   {
-    "id": "scratch_medium",
+    "id": "scratch_2",
     "type": "wound",
     "name": { "str": "large scratch", "str_pl": "large scratches" },
     "description": "You have a larger scratch, and while blood is oozing out slowly it's of no concern.  You should keep it clean and bandaged.",
@@ -35,8 +35,8 @@
     "damage_types": [ "cut" ],
     "damage_required": [ 10, 14 ],
     "pain": [ 7, 10 ],
-    "progress_timer": [ { "to_wound": "scratch_small", "time": [ "2 days", "5 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
-    "wound_progression": [ { "id": "scratch_bad", "chance": 70 } ],
+    "progress_timer": [ { "to_wound": "scratch_1", "time": [ "2 days", "5 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
+    "wound_progression": [ { "id": "scratch_3", "chance": 70 } ],
     "limb_scores": [
       { "score": "manip", "mod": 0.15 },
       { "score": "block", "mod": 0.15 },
@@ -52,7 +52,7 @@
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
   },
   {
-    "id": "bleeding_scratch_bad",
+    "id": "bleeding_scratch_3",
     "type": "wound",
     "name": { "str": "bleeding gouge" },
     "description": "Whatever scratched you managed to snag and get you deeper than usual, ripping open flesh which is now bleeding.",
@@ -83,7 +83,7 @@
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
   },
   {
-    "id": "bleeding_cut_medium",
+    "id": "bleeding_cut_1",
     "type": "wound",
     "name": { "str": "bleeding cut" },
     "description": "You have been cut, and although it's not critical, blood is steadily flowing out of the wound.",
@@ -93,7 +93,7 @@
     "damage_required": [ 15, 19 ],
     "pain": [ 10, 14 ],
     "severity": "MAJOR",
-    "wound_progression": [ { "id": "bleeding_cut_bad", "chance": 80 } ],
+    "wound_progression": [ { "id": "bleeding_cut_2", "chance": 80 } ],
     "limb_scores": [
       { "score": "manip", "mod": 0.2 },
       { "score": "block", "mod": 0.2 },
@@ -115,7 +115,7 @@
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
   },
   {
-    "id": "bleeding_cut_bad",
+    "id": "bleeding_cut_2",
     "type": "wound",
     "name": { "str": "bleeding gash", "str_pl": "bleeding gashes" },
     "description": "You have a rather nasty open gash in your flesh, and blood is pouring out quickly.",
@@ -125,7 +125,7 @@
     "damage_required": [ 20, 30 ],
     "pain": [ 15, 19 ],
     "severity": "CRITICAL",
-    "wound_progression": [ { "id": "bleeding_cut_terrible", "chance": 80 } ],
+    "wound_progression": [ { "id": "bleeding_cut_3", "chance": 80 } ],
     "limb_scores": [
       { "score": "manip", "mod": 0.3 },
       { "score": "block", "mod": 0.3 },
@@ -147,7 +147,7 @@
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
   },
   {
-    "id": "bleeding_cut_terrible",
+    "id": "bleeding_cut_3",
     "type": "wound",
     "name": { "str": "bleeding life-threatening gash", "str_pl": "bleeding life-threatening gashes" },
     "description": "You have been sliced open, and you are at immediate risk of death from blood loss if you can't get it under control.",
@@ -179,8 +179,8 @@
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
   },
   {
-    "id": "scratch_bad",
-    "copy-from": "bleeding_scratch_bad",
+    "id": "scratch_3",
+    "copy-from": "bleeding_scratch_3",
     "type": "wound",
     "name": { "str": "gouge" },
     "description": "Whatever scratched you managed to snag and get you deeper than usual, ripping open flesh.  You should keep it clean and bandaged.",
@@ -189,17 +189,17 @@
     "periodic_message": {  },
     "progress_timer": [
       {
-        "to_wound": "scratch_medium",
+        "to_wound": "scratch_2",
         "time": [ "3 days", "5 days" ],
         "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
         "message": "Your gouge on your %s looks less serious, though a bandage would still help it heal."
       }
     ],
-    "wound_progression": [ { "id": "bleeding_scratch_bad", "chance": 100 } ]
+    "wound_progression": [ { "id": "bleeding_scratch_3", "chance": 100 } ]
   },
   {
-    "id": "cut_medium",
-    "copy-from": "bleeding_cut_medium",
+    "id": "cut_1",
+    "copy-from": "bleeding_cut_1",
     "type": "wound",
     "name": { "str": "cut" },
     "description": "You have been cut open.  You should keep it clean and bandaged.",
@@ -207,35 +207,35 @@
     "mod_values": [  ],
     "periodic_message": {  },
     "progress_timer": [ { "time": [ "4 days", "8 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ] } ],
-    "wound_progression": [ { "id": "bleeding_cut_medium", "chance": 100 } ]
+    "wound_progression": [ { "id": "bleeding_cut_1", "chance": 100 } ]
   },
   {
-    "id": "cut_bad",
-    "copy-from": "bleeding_cut_bad",
+    "id": "cut_2",
+    "copy-from": "bleeding_cut_2",
     "type": "wound",
     "name": { "str": "gash", "str_pl": "gashes" },
     "description": "Though the bleeding has stopped, you have an open gash in your skin from a sharp object.  You should keep it clean and bandaged.",
     "weight": 0,
     "mod_values": [  ],
-    "progress_timer": [ { "to_wound": "cut_medium", "time": [ "4 days", "6 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
+    "progress_timer": [ { "to_wound": "cut_1", "time": [ "4 days", "6 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
     "periodic_message": {  },
-    "wound_progression": [ { "id": "bleeding_cut_bad", "chance": 100 } ]
+    "wound_progression": [ { "id": "bleeding_cut_3", "chance": 100 } ]
   },
   {
-    "id": "cut_terrible",
-    "copy-from": "bleeding_cut_terrible",
+    "id": "cut_3",
+    "copy-from": "bleeding_cut_3",
     "type": "wound",
     "name": { "str": "life-threatening gash", "str_pl": "life-threatening gashes" },
     "description": "Somehow, you've managed to staunch the flow of blood pouring out of your sliced open limb.  You should keep it clean and bandaged.",
     "weight": 0,
     "mod_values": [  ],
-    "progress_timer": [ { "to_wound": "cut_medium", "time": [ "6 days", "8 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
+    "progress_timer": [ { "to_wound": "cut_2", "time": [ "6 days", "8 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
     "periodic_message": {  },
-    "wound_progression": [ { "id": "bleeding_cut_terrible", "chance": 100 } ]
+    "wound_progression": [ { "id": "bleeding_cut_3", "chance": 100 } ]
   },
   {
-    "id": "emergency_scratch_bad",
-    "copy-from": "bleeding_scratch_bad",
+    "id": "emergency_scratch_3",
+    "copy-from": "bleeding_scratch_3",
     "type": "wound",
     "name": { "str": "gouge" },
     "description": "The emergency bandage is applying pressure, the bleeding should stop soon.",
@@ -247,13 +247,13 @@
     ],
     "periodic_message": { "message": "", "rate": "999 hours" },
     "progress_timer": [
-      { "to_wound": "scratch_bad", "time": [ "2 minutes", "2 minutes" ], "message": "Your gouge on your %s stops bleeding." }
+      { "to_wound": "scratch_3", "time": [ "2 minutes", "2 minutes" ], "message": "Your gouge on your %s stops bleeding." }
     ],
-    "wound_progression": [ { "id": "bleeding_scratch_bad", "chance": 100 } ]
+    "wound_progression": [ { "id": "bleeding_scratch_3", "chance": 100 } ]
   },
   {
-    "id": "emergency_cut_medium",
-    "copy-from": "bleeding_cut_medium",
+    "id": "emergency_cut_1",
+    "copy-from": "bleeding_cut_1",
     "type": "wound",
     "name": { "str": "cut" },
     "description": "The emergency bandage is applying pressure, it should stop bleeding before it becomes too much of a problem.",
@@ -264,12 +264,12 @@
       { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -6 }
     ],
     "periodic_message": { "message": "You can see the bandage over your wound growing a deeper red slowly.", "rate": "1 minutes" },
-    "progress_timer": [ { "to_wound": "cut_medium", "time": [ "2 minutes", "2 minutes" ], "message": "Your cut on your %s stops bleeding." } ],
-    "wound_progression": [ { "id": "bleeding_cut_medium", "chance": 100 } ]
+    "progress_timer": [ { "to_wound": "cut_1", "time": [ "2 minutes", "2 minutes" ], "message": "Your cut on your %s stops bleeding." } ],
+    "wound_progression": [ { "id": "bleeding_cut_1", "chance": 100 } ]
   },
   {
-    "id": "emergency_cut_bad",
-    "copy-from": "bleeding_cut_bad",
+    "id": "emergency_cut_2",
+    "copy-from": "bleeding_cut_2",
     "type": "wound",
     "name": { "str": "gash", "str_pl": "gashes" },
     "description": "The emergency bandage is applying pressure, you'll still lose a significant amount of blood.",
@@ -280,12 +280,12 @@
       { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -11 }
     ],
     "periodic_message": { "message": "You can see the bandage over your wound growing a deeper red quickly.", "rate": "1 minutes" },
-    "progress_timer": [ { "to_wound": "cut_bad", "time": [ "7 minutes", "7 minutes" ], "message": "Your gash on your %s stops bleeding." } ],
-    "wound_progression": [ { "id": "bleeding_cut_bad", "chance": 100 } ]
+    "progress_timer": [ { "to_wound": "cut_2", "time": [ "7 minutes", "7 minutes" ], "message": "Your gash on your %s stops bleeding." } ],
+    "wound_progression": [ { "id": "bleeding_cut_2", "chance": 100 } ]
   },
   {
-    "id": "emergency_cut_terrible",
-    "copy-from": "bleeding_cut_terrible",
+    "id": "emergency_cut_3",
+    "copy-from": "bleeding_cut_3",
     "type": "wound",
     "name": { "str": "life-threatening gash", "str_pl": "life-threatening gashes" },
     "description": "The emergency bandage is applying pressure, you're in danger of bleeding out without a saline infusion.",
@@ -298,11 +298,11 @@
     "periodic_message": { "message": "Blood pours from the gash even under the emergency bandage.", "rate": "1 minutes" },
     "progress_timer": [
       {
-        "to_wound": "cut_terrible",
+        "to_wound": "cut_3",
         "time": [ "13 minutes", "13 minutes" ],
         "message": "Your life-threatening gash on your %s stops bleeding."
       }
     ],
-    "wound_progression": [ { "id": "bleeding_cut_terrible", "chance": 100 } ]
+    "wound_progression": [ { "id": "bleeding_cut_3", "chance": 100 } ]
   }
 ]
