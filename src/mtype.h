@@ -584,6 +584,10 @@ struct mtype {
         // Do we indiscriminately attack characters, or should we wait until one annoys us?
         bool aggro_character = true;
 
+        // Hours, used for reanimation timers
+        int minimum_reanimation_hours;
+        int maximium_reanimation_hours;
+
         mtype();
         /**
          * Check if this type is of the same species as the other one, because

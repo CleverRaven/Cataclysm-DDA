@@ -526,5 +526,19 @@
     "//": "The maximum number of overmaps that an intersection can deviate from its gridded position. Cannot be greater than or equal to row / 2 or column / 2, may cause bugs for > row / 4, column / 4.",
     "stype": "int",
     "value": 2
+  },
+  {
+    "type": "EXTERNAL_OPTION",
+    "name": "MAXIMUM_CORPSE_REANIMATION_HOURS",
+    "//": "Maximum age of an undamaged corpse, in hours, before it is guaranteed to reanimate. When a corpse is older than MINIMUM_CORPSE_REANIMATION_HOURS but younger than MAXIMUM_CORPSE_REANIMATION_HOURS, it has a 1 in (MAXIMUM_CORPSE_REANIMATION_HOURS - age (in hours)) chance to reanimate every second.",
+    "stype": "int",
+    "value": 48
+  },
+  {
+    "type": "EXTERNAL_OPTION",
+    "name": "MINIMUM_CORPSE_REANIMATION_HOURS",
+    "//": "Minimum age of an undamaged corpse, in hours, before it can reanimate.",
+    "stype": "int",
+    "value": 7
   }
 ]
