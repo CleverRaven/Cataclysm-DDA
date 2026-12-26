@@ -508,7 +508,7 @@ void monster::anger_mating_season( const monster_plan &mon_plan )
 
 void monster::anger_cub_threatened( monster_plan &mon_plan )
 {
-    if( mon_plan.angers_cub_threatened < 0 ) {
+    if( mon_plan.angers_cub_threatened <= 0 ) {
         // return early, not angered by cubs being threatened
         return;
     }
