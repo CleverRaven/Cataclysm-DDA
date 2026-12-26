@@ -93,7 +93,7 @@
     "id": "mon_feral_human_slasher",
     "type": "MONSTER",
     "name": { "str": "feral slasher" },
-    "description": "This strangely calm man's hands curl around a large kitchen knife, keen eyes scanning their surroundings. They size you up from a distance, carefully analysing your every move.",
+    "description": "This strangely calm person's hands curl around a large kitchen knife, keen eyes scanning their surroundings. They size you up from a distance, carefully analysing your every move.",
     "default_faction": "zombie",
     "looks_like": "chud",
     "bodytype": "human",
