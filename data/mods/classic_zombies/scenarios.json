@@ -26,5 +26,11 @@
     "id": "prisonbreak",
     "copy-from": "prisonbreak",
     "description": "When the outbreak happened, you were convicted or working in a prison.  Now the inmates and guards alike have turned into ravenous flesheaters and joined forces… you might need to expedite your escape plans."
+  },
+  {
+    "type": "scenario",
+    "id": "hunted_alot_start",
+    "copy-from": "hunted_alot_start",
+    "description": "You survived the initial outbreak and managed to escape from the overrun cities, but it doesn't seem to matter.  No matter where you go, the hordes of walking dead seem to follow you, like they somehow know where you are."
   }
 ]
