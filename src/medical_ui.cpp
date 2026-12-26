@@ -162,8 +162,8 @@ std::string medical_ui::get_limb_wounds( const Character &you, const bodypart_id
                 string_format( "%s - %s\n", colorize( wd.type->get_name(), severity_color ),
                                wd.type->get_description() );
 
-            for( const wound_progress_timer &t : wd.progress_timer ) {
-                for( const wound_timer_flag_id &fl : t.get()->provides_flags ) {
+            for( const prog_timer_instance &t : wd.progress_timer ) {
+                for( const wound_timer_flag_id &fl : t.second.get()->provides_flags ) {
                     // guard against flags that are not defined in json
                     // and, therefore, do not have info
                     if( fl.is_valid() && !fl->info().empty() ) {
@@ -230,7 +230,8 @@ void medical_ui::print_debug_wound_info( const Character &you, const bodypart_id
 
                 if( !wd.progress_timer.empty() ) {
                     tooltip += "progresses:\n";
-                    for( const wound_progress_timer &wpt : wd.progress_timer ) {
+                    for( const prog_timer_instance &wpt_pair : wd.progress_timer ) {
+                        const wound_progress_timer &wpt = wpt_pair.second;
                         tooltip += string_format( "%s: %s/%s (%.2f%%)\n", wpt.id,
                                                   to_string( time_duration::from_seconds( wpt.progress ), true ),
                                                   to_string( wpt.duration, true ),
@@ -734,7 +735,8 @@ static bool timer_allows_the_fix( const wound_fix &wd_fix, const wound &wd )
         // block if an existing timer already provides all provides_flags the fix in question would provide
         // e.g. CLEANED blocks CLEANED, and CLEANED+BANDAGED blocks CLEANED, but CLEANED does not block CLEANED+BANDAGED
         // also allow during grace period
-        for( const wound_progress_timer &wpt : wd.progress_timer ) {
+        for( const prog_timer_instance &wpt_pair : wd.progress_timer ) {
+            const wound_progress_timer &wpt = wpt_pair.second;
             const std::set<flag_id> &current = wpt.get()->provides_flags;
             if( std::includes( current.begin(), current.end(), wtpt_fix.provides_flags.begin(),
                                wtpt_fix.provides_flags.end() ) && ( wtpt_fix.grace_period == 0_seconds ||
