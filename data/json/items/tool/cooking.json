@@ -1128,7 +1128,6 @@
     "material": [ "lc_steel" ],
     "symbol": ";",
     "color": "light_gray",
-    "qualities": [ [ "GRIND", 1 ] ],
     "flags": [ "NO_SALVAGE" ]
   },
   {
@@ -1147,6 +1146,25 @@
     "symbol": ";",
     "color": "light_gray",
     "qualities": [ [ "GRIND", 1 ] ],
+    "flags": [ "NO_SALVAGE" ]
+  },
+  {
+    "id": "whetstone",
+    "type": "ITEM",
+    "ascii_picture": "whetstone",
+    "subtypes": [ "TOOL" ],
+    "name": { "str": "whetstone set" },
+    "description": "A set of whetstones with varying block of grits and accompanying tools for sharpening the blades.",
+    "weight": "2268 g",
+    "volume": "4473 ml",
+    "longest_side": "23 cm",
+    "price": "35 USD",
+    "price_postapoc": "1 USD",
+    "material": [ "stone" ],
+    "symbol": "÷",
+    "color": "light_gray",
+    "qualities": [ [ "GRIND", 2 ] ],
+    "//": "https://www.amazon.com/Complete-Knife-Sharpening-Stone-Set/dp/B08CXQ2SLS",
     "flags": [ "NO_SALVAGE" ]
   }
 ]
