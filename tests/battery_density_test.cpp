@@ -47,6 +47,7 @@ static const std::map<itype_id, std::string> battery_to_chemistry = {
     {itype_id( "battery_car" ), "Lead-acid"},
     {itype_id( "battery_motorbike" ), "Lead-acid"},
     {itype_id( "battery_motorbike_small" ), "Lead-acid"},
+    {itype_id( "battery_12v_rv" ), "Lead-acid"},
 
     // These are in a separate group because the car batteries might
     // end up being switched to something different.
