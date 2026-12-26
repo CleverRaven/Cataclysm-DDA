@@ -1,0 +1,39 @@
+[
+  {
+    "//": "Current coordinate values are half intended until autotravel/highway placement improvements.",
+    "type": "overmap_landmark",
+    "id": "landmark_refugee_center",
+    "overmap_special_id": "evac_center",
+    "allowed_areas": [ { "min": [ -2, -2 ], "max": [ 2, 2 ] } ],
+    "excluded_areas": [ { "min": [ -1, -1 ], "max": [ 1, 1 ] } ],
+    "exclusive_overmap": true,
+    "exclusion_zone": { "radius": 30, "flags": [ "FUNGAL", "MI-GO" ], "specials": [ "triffid_grove" ] }
+  },
+  {
+    "type": "overmap_landmark",
+    "id": "landmark_tacoma",
+    "overmap_special_id": "ranch_camp",
+    "allowed_areas": [ { "min": [ -3, -3 ], "max": [ 0, 0 ] } ],
+    "excluded_areas": [ { "min": [ -2, -2 ], "max": [ 0, 0 ] } ],
+    "exclusive_overmap": true,
+    "region_settings": /////,
+    "exclusion_zone": { "radius": 30, "flags": [ "FUNGAL", "MI-GO" ], "specials": [ "triffid_grove" ] }
+  },
+  {
+    "type": "overmap_landmark",
+    "id": "landmark_hub_01",
+    "overmap_special_id": "hub_01",
+    "allowed_areas": [ { "min": [ 0, 5 ], "max": [ 3, 6 ] } ],
+    "exclusive_overmap": true,
+      "region_settings": /////
+    "exclusion_zone": { "radius": 30, "flags": [ "FUNGAL", "MI-GO" ], "specials": [ "triffid_grove" ] }
+  },
+  {
+    "type": "overmap_landmark",
+    "id": "landmark_exodii",
+    "overmap_special_id": "exodii_base",
+    "allowed_areas": [ { "min": [ 0, -3 ], "max": [ -3, -6 ] } ],
+    "exclusive_overmap": true,
+    "exclusion_zone": { "radius": 30, "flags": [ "FUNGAL", "MI-GO" ], "specials": [ "triffid_grove" ] }
+  }
+]
