@@ -250,15 +250,23 @@
     "tech_effects": [
       {
         "id": "staggered",
-        "chance": 50,
+        "chance": 15,
         "duration": 3,
         "on_damage": true,
         "message": "%s is knocked off balance!",
-        "condition": "npc_is_monster"
+        "condition": { "and": [ "npc_is_monster", { "not": { "npc_has_flag": "STUMBLES" } } ] }
+      },
+      {
+        "id": "staggered",
+        "chance": 45,
+        "duration": 3,
+        "on_damage": true,
+        "message": "%s is knocked off balance!",
+        "condition": { "and": [ "npc_is_monster", { "npc_has_flag": "STUMBLES" } ] }
       },
       {
         "id": "staggered_character",
-        "chance": 50,
+        "chance": 15,
         "duration": 3,
         "on_damage": true,
         "message": "%s is knocked off balance!",
