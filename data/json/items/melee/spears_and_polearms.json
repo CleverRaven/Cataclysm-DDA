@@ -16,7 +16,7 @@
     "qualities": [ [ "COOK", 1 ] ],
     "use_action": [ "HEAT_SOLID_ITEMS" ],
     "flags": [ "SPEAR", "REACH_ATTACK", "NONCONDUCTIVE", "SHEATH_SPEAR" ],
-    "faults": [ { "fault_group": "handle_long", "weight_mult": 2 }, { "fault_group": "spearhead" } ],
+    "faults": [ { "fault_group": "handle_spear", "weight_mult": 2 }, { "fault_group": "spearhead" } ],
     "weapon_category": [ "SPEARS" ],
     "price": "20 USD",
     "price_postapoc": "5 USD",
@@ -134,7 +134,7 @@
     "techniques": [ "WIDE", "BRUTAL" ],
     "qualities": [ [ "CUT", 1 ], [ "BUTCHER", -22 ] ],
     "flags": [ "FRAGILE_MELEE", "NONCONDUCTIVE", "POLEARM", "SHEATH_SPEAR", "REACH_ATTACK", "ALWAYS_TWOHAND" ],
-    "faults": [ { "fault_group": "handle_long", "weight_mult": 2 }, { "fault_group": "spearhead" } ],
+    "faults": [ { "fault_group": "handle_makeshift", "weight_mult": 2 }, { "fault_group": "spearhead" } ],
     "weapon_category": [ "HOOKING_WEAPONRY", "POLEARMS" ],
     "melee_damage": { "bash": 16, "cut": 40 }
   },
@@ -157,7 +157,7 @@
     "techniques": [ "WBLOCK_1" ],
     "qualities": [ [ "CUT", 1 ], [ "BUTCHER", -42 ] ],
     "flags": [ "REACH_ATTACK", "POLEARM", "NONCONDUCTIVE", "SHEATH_SPEAR", "FRAGILE_MELEE" ],
-    "faults": [ { "fault_group": "handle_long", "weight_mult": 2 }, { "fault_group": "blade_general" } ],
+    "faults": [ { "fault_group": "handle_makeshift", "weight_mult": 2 }, { "fault_group": "blade_general" } ],
     "weapon_category": [ "HOOKING_WEAPONRY", "POLEARMS" ],
     "melee_damage": { "bash": 13, "cut": 31 }
   },
@@ -193,7 +193,7 @@
     "qualities": [ [ "COOK", 1 ] ],
     "use_action": [ "HEAT_SOLID_ITEMS" ],
     "flags": [ "SPEAR", "REACH_ATTACK", "NONCONDUCTIVE", "FRAGILE_MELEE", "SHEATH_SPEAR" ],
-    "faults": [ { "fault_group": "handle_long", "weight_mult": 2 }, { "fault_group": "spearhead" } ],
+    "faults": [ { "fault_group": "handle_makeshift", "weight_mult": 2 }, { "fault_group": "spearhead" } ],
     "weapon_category": [ "SPEARS" ],
     "melee_damage": { "bash": 4, "stab": 19 }
   },
@@ -231,7 +231,7 @@
     "qualities": [ [ "CUT", 1 ], [ "COOK", 1 ], [ "BUTCHER", -28 ] ],
     "use_action": [ "HEAT_SOLID_ITEMS" ],
     "flags": [ "SPEAR", "REACH_ATTACK", "NONCONDUCTIVE", "SHEATH_SPEAR" ],
-    "faults": [ { "fault_group": "handle_long", "weight_mult": 2 }, { "fault_group": "blade_general" } ],
+    "faults": [ { "fault_group": "handle_makeshift", "weight_mult": 2 }, { "fault_group": "blade_general" } ],
     "weapon_category": [ "SPEARS" ],
     "melee_damage": { "bash": 4, "stab": 22 }
   },
@@ -251,7 +251,7 @@
     "longest_side": "180 cm",
     "to_hit": { "grip": "weapon", "length": "long", "surface": "point", "balance": "good" },
     "flags": [ "DURABLE_MELEE", "SPEAR", "REACH_ATTACK", "NONCONDUCTIVE", "SHEATH_SPEAR" ],
-    "faults": [ { "fault_group": "handle_long", "weight_mult": 2 }, { "fault_group": "blade_general" } ],
+    "faults": [ { "fault_group": "handle_spear", "weight_mult": 2 }, { "fault_group": "blade_general" } ],
     "weapon_category": [ "SPEARS" ],
     "price": "160 USD",
     "qualities": [ [ "CUT", 1 ], [ "COOK", 1 ], [ "BUTCHER", -28 ] ],
@@ -279,7 +279,7 @@
     "qualities": [ [ "COOK", 1 ] ],
     "use_action": [ "HEAT_SOLID_ITEMS" ],
     "flags": [ "SPEAR", "REACH_ATTACK", "NONCONDUCTIVE", "SHEATH_SPEAR" ],
-    "faults": [ { "fault_group": "handle_long", "weight_mult": 2 }, { "fault_group": "spearhead" } ],
+    "faults": [ { "fault_group": "handle_makeshift", "weight_mult": 2 }, { "fault_group": "spearhead" } ],
     "weapon_category": [ "SPEARS" ],
     "melee_damage": { "bash": 4, "stab": 20 }
   },
@@ -299,7 +299,7 @@
     "longest_side": "180 cm",
     "to_hit": { "grip": "weapon", "length": "long", "surface": "point", "balance": "good" },
     "flags": [ "DURABLE_MELEE", "SPEAR", "REACH_ATTACK", "NONCONDUCTIVE", "SHEATH_SPEAR" ],
-    "faults": [ { "fault_group": "handle_long", "weight_mult": 2 }, { "fault_group": "spearhead" } ],
+    "faults": [ { "fault_group": "handle_spear", "weight_mult": 2 }, { "fault_group": "spearhead" } ],
     "weapon_category": [ "SPEARS" ],
     "price": "160 USD",
     "qualities": [ [ "COOK", 1 ] ],
@@ -315,7 +315,7 @@
     "name": { "str": "crude goedendag" },
     "description": "A stout wooden pole, slightly thicker at the end, with a metal cap and a spike protruding straight up from the top.",
     "weapon_category": [ "GREAT_HAMMERS", "SPEARS" ],
-    "faults": [ { "fault_group": "handle_long" } ]
+    "faults": [ { "fault_group": "staff_long" } ]
   },
   {
     "type": "ITEM",
@@ -332,7 +332,7 @@
     "longest_side": "180 cm",
     "to_hit": { "grip": "weapon", "length": "long", "surface": "point", "balance": "good" },
     "flags": [ "SPEAR", "REACH_ATTACK", "NONCONDUCTIVE", "SHEATH_SPEAR" ],
-    "faults": [ { "fault_group": "handle_long", "weight_mult": 3 }, { "fault_group": "spearhead" } ],
+    "faults": [ { "fault_group": "handle_spear", "weight_mult": 3 }, { "fault_group": "spearhead" } ],
     "weapon_category": [ "SPEARS" ],
     "price": "14 USD",
     "qualities": [ [ "COOK", 1 ] ],
@@ -355,7 +355,7 @@
     "to_hit": { "grip": "weapon", "length": "long", "surface": "point", "balance": "good" },
     "flags": [ "DURABLE_MELEE", "SPEAR", "REACH_ATTACK", "NONCONDUCTIVE", "SHEATH_SPEAR" ],
     "faults": [
-      { "fault_group": "handle_long", "weight_mult": 4 },
+      { "fault_group": "handle_spear", "weight_mult": 4 },
       { "fault_group": "spearhead" },
       { "fault_group": "steel_smithed_craft_failures" }
     ],
@@ -590,7 +590,7 @@
     "to_hit": { "grip": "weapon", "length": "long", "surface": "point", "balance": "neutral" },
     "flags": [ "DURABLE_MELEE", "SPEAR", "REACH_ATTACK", "NONCONDUCTIVE", "SHEATH_SPEAR", "POLEARM" ],
     "faults": [
-      { "fault_group": "handle_long", "weight_mult": 4 },
+      { "fault_group": "handle_spear", "weight_mult": 4 },
       { "fault_group": "spearhead" },
       { "fault_group": "steel_smithed_craft_failures" }
     ],
@@ -618,7 +618,7 @@
     "longest_side": "180 cm",
     "to_hit": { "grip": "weapon", "length": "long", "surface": "line", "balance": "neutral" },
     "faults": [
-      { "fault_group": "handle_long", "weight_mult": 4 },
+      { "fault_group": "handle_spear", "weight_mult": 4 },
       { "fault_group": "blade_general" },
       { "fault_group": "steel_smithed_craft_failures" }
     ],
@@ -661,7 +661,7 @@
     "volume": "2 L",
     "longest_side": "180 cm",
     "to_hit": { "grip": "solid", "length": "long", "surface": "line", "balance": "uneven" },
-    "faults": [ { "fault_group": "handle_long", "weight_mult": 4 }, { "fault_group": "blade_general" } ],
+    "faults": [ { "fault_group": "handle_spear", "weight_mult": 4 }, { "fault_group": "blade_general" } ],
     "price_postapoc": "10 USD",
     "qualities": [ [ "CUT", 1 ], [ "BUTCHER", -70 ], [ "AXE", 2 ] ],
     "category": "weapons",
@@ -685,7 +685,7 @@
     "looks_like": "glaive",
     "qualities": [ [ "AXE", 1 ], [ "CUT", 1 ], [ "BUTCHER", -70 ] ],
     "techniques": [ "WBLOCK_1", "BRUTAL", "WIDE", "SWEEP" ],
-    "faults": [ { "fault_group": "handle_long", "weight_mult": 4 }, { "fault_group": "blade_general" } ],
+    "faults": [ { "fault_group": "handle_spear", "weight_mult": 4 }, { "fault_group": "blade_general" } ],
     "flags": [ "DURABLE_MELEE", "REACH_ATTACK", "NONCONDUCTIVE", "POLEARM", "SHEATH_SPEAR", "ALWAYS_TWOHAND" ],
     "weapon_category": [ "POLEARMS", "HOOKING_WEAPONRY" ],
     "melee_damage": { "bash": 18, "cut": 35 }
@@ -702,7 +702,7 @@
     "qualities": [ [ "CUT", 1 ], [ "BUTCHER", -28 ] ],
     "flags": [ "DURABLE_MELEE", "REACH_ATTACK", "NONCONDUCTIVE", "POLEARM", "SHEATH_SPEAR", "ALWAYS_TWOHAND" ],
     "faults": [
-      { "fault_group": "handle_long", "weight_mult": 4 },
+      { "fault_group": "handle_spear", "weight_mult": 4 },
       { "fault_group": "blade_general" },
       { "fault_group": "steel_smithed_craft_failures" }
     ],
@@ -731,7 +731,7 @@
     "qualities": [ [ "CUT", 1 ], [ "BUTCHER", -24 ] ],
     "flags": [ "DURABLE_MELEE", "REACH_ATTACK", "NONCONDUCTIVE", "POLEARM", "SHEATH_SPEAR", "ALWAYS_TWOHAND" ],
     "faults": [
-      { "fault_group": "handle_long", "weight_mult": 4 },
+      { "fault_group": "handle_spear", "weight_mult": 4 },
       { "fault_group": "blade_general" },
       { "fault_group": "steel_smithed_craft_failures" }
     ],
@@ -783,7 +783,7 @@
     "to_hit": { "grip": "weapon", "length": "long", "surface": "line", "balance": "neutral" },
     "qualities": [ [ "CUT", 1 ], [ "BUTCHER", -24 ] ],
     "flags": [ "DURABLE_MELEE", "REACH_ATTACK", "NONCONDUCTIVE", "POLEARM", "SHEATH_SPEAR", "ALWAYS_TWOHAND" ],
-    "faults": [ { "fault_group": "handle_long", "weight_mult": 4 }, { "fault_group": "blade_general" } ],
+    "faults": [ { "fault_group": "handle_spear", "weight_mult": 4 }, { "fault_group": "blade_general" } ],
     "weapon_category": [ "POLEARMS" ],
     "price": "40 USD",
     "price_postapoc": "25 USD",
@@ -1036,7 +1036,7 @@
     "qualities": [ [ "CUT", 1 ], [ "BUTCHER", -22 ] ],
     "flags": [ "DURABLE_MELEE", "NONCONDUCTIVE", "POLEARM", "SHEATH_SPEAR", "REACH_ATTACK", "ALWAYS_TWOHAND" ],
     "faults": [
-      { "fault_group": "handle_long", "weight_mult": 4 },
+      { "fault_group": "handle_spear", "weight_mult": 4 },
       { "fault_group": "blade_general" },
       { "fault_group": "steel_smithed_craft_failures" }
     ],
@@ -1107,7 +1107,7 @@
     "qualities": [ [ "COOK", 1 ] ],
     "use_action": [ "HEAT_SOLID_ITEMS" ],
     "flags": [ "SPEAR", "REACH_ATTACK", "DURABLE_MELEE", "SHEATH_SPEAR", "NONCONDUCTIVE" ],
-    "faults": [ { "fault_group": "handle_long", "weight_mult": 4 }, { "fault_group": "spearhead" } ],
+    "faults": [ { "fault_group": "handle_spear", "weight_mult": 4 }, { "fault_group": "spearhead" } ],
     "weapon_category": [ "SPEARS" ],
     "melee_damage": { "bash": 5, "stab": 29 }
   },
@@ -1123,7 +1123,7 @@
     "ascii_picture": "halberd",
     "flags": [ "DURABLE_MELEE", "REACH_ATTACK", "NONCONDUCTIVE", "POLEARM", "SHEATH_SPEAR", "ALWAYS_TWOHAND" ],
     "faults": [
-      { "fault_group": "handle_long", "weight_mult": 4 },
+      { "fault_group": "handle_spear", "weight_mult": 4 },
       { "fault_group": "blade_general" },
       { "fault_group": "steel_smithed_craft_failures" }
     ],
@@ -1155,7 +1155,7 @@
     "color": "yellow",
     "techniques": [ "WBLOCK_1", "DEF_DISARM" ],
     "flags": [ "DURABLE_MELEE", "POLEARM", "REACH_ATTACK", "ALWAYS_TWOHAND", "NONCONDUCTIVE", "SHEATH_SPEAR", "SPEAR" ],
-    "faults": [ { "fault_group": "handle_long", "weight_mult": 4 }, { "fault_group": "blade_general" } ],
+    "faults": [ { "fault_group": "handle_spear", "weight_mult": 4 }, { "fault_group": "blade_general" } ],
     "weapon_category": [ "HOOKING_WEAPONRY", "POLEARMS" ],
     "melee_damage": { "bash": 9, "cut": 53 }
   },
@@ -1178,7 +1178,7 @@
     "qualities": [ [ "COOK", 1 ] ],
     "use_action": [ "HEAT_SOLID_ITEMS" ],
     "flags": [ "SPEAR", "REACH_ATTACK", "SHEATH_SPEAR" ],
-    "faults": [ { "fault_group": "handle_long", "weight_mult": 4 }, { "fault_group": "spearhead" } ],
+    "faults": [ { "fault_group": "handle_spear", "weight_mult": 4 }, { "fault_group": "spearhead" } ],
     "weapon_category": [ "SPEARS" ],
     "melee_damage": { "bash": 8, "stab": 20 }
   },
@@ -1202,7 +1202,7 @@
     "qualities": [ [ "COOK", 1 ] ],
     "use_action": [ "HEAT_SOLID_ITEMS" ],
     "flags": [ "SPEAR", "REACH_ATTACK", "SHEATH_SPEAR" ],
-    "faults": [ { "fault_group": "handle_long", "weight_mult": 4 }, { "fault_group": "spearhead" } ],
+    "faults": [ { "fault_group": "handle_makeshift", "weight_mult": 4 }, { "fault_group": "spearhead" } ],
     "weapon_category": [ "SPEARS" ],
     "melee_damage": { "bash": 8, "stab": 20 }
   },
@@ -1220,7 +1220,7 @@
     "material": [ "wood" ],
     "longest_side": "180 cm",
     "flags": [ "NONCONDUCTIVE", "FRAGILE_MELEE", "REACH_ATTACK", "POLEARM", "SHEATH_SPEAR" ],
-    "faults": [ { "fault_group": "handle_long", "weight_mult": 4 }, { "fault_group": "blade_general" } ],
+    "faults": [ { "fault_group": "handle_makeshift", "weight_mult": 4 }, { "fault_group": "blade_general" } ],
     "weapon_category": [ "POLEARMS" ],
     "techniques": [ "WBLOCK_1", "SWEEP" ],
     "to_hit": { "grip": "solid", "length": "long", "surface": "line", "balance": "uneven" },
@@ -1240,7 +1240,7 @@
     "material": [ "wood", "glass" ],
     "longest_side": "180 cm",
     "flags": [ "NONCONDUCTIVE", "FRAGILE_MELEE", "REACH_ATTACK", "POLEARM", "SHEATH_SPEAR" ],
-    "faults": [ { "fault_group": "handle_long", "weight_mult": 4 }, { "fault_group": "blade_general" } ],
+    "faults": [ { "fault_group": "handle_makeshift", "weight_mult": 4 }, { "fault_group": "blade_general" } ],
     "weapon_category": [ "POLEARMS" ],
     "techniques": [ "WBLOCK_1", "SWEEP" ],
     "to_hit": { "grip": "solid", "length": "long", "surface": "line", "balance": "uneven" },
@@ -1260,7 +1260,7 @@
     "material": [ "wood", "stone" ],
     "longest_side": "180 cm",
     "flags": [ "NONCONDUCTIVE", "FRAGILE_MELEE", "REACH_ATTACK", "POLEARM", "SHEATH_SPEAR" ],
-    "faults": [ { "fault_group": "handle_long", "weight_mult": 4 }, { "fault_group": "blade_general" } ],
+    "faults": [ { "fault_group": "handle_makeshift", "weight_mult": 4 }, { "fault_group": "blade_general" } ],
     "weapon_category": [ "POLEARMS" ],
     "techniques": [ "WBLOCK_1", "SWEEP" ],
     "to_hit": { "grip": "solid", "length": "long", "surface": "line", "balance": "uneven" },
@@ -1281,7 +1281,7 @@
     "longest_side": "210 cm",
     "flags": [ "NONCONDUCTIVE", "DURABLE_MELEE", "REACH_ATTACK", "POLEARM", "SHEATH_SPEAR", "SPEAR" ],
     "faults": [
-      { "fault_group": "handle_long", "weight_mult": 4 },
+      { "fault_group": "handle_spear", "weight_mult": 4 },
       { "fault_group": "blade_general" },
       { "fault_group": "steel_smithed_craft_failures" }
     ],
