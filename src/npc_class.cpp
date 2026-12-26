@@ -271,10 +271,7 @@ void npc_class::load( const JsonObject &jo, std::string_view )
     optional( jo, was_loaded, SHOPKEEPER_WHITELIST, shop_whitelist_id,
               shopkeeper_whitelist_id::NULL_ID() );
     optional( jo, was_loaded, "restock_interval", restock_interval, 6_days );
-    if( jo.has_array( "work_hours" ) ) {
-        JsonArray arr = jo.get_array( "work_hours" );
-        work_hours_ = { arr.get_int( 0 ), arr.get_int( 1 ) };
-    }
+    optional( jo, was_loaded, "work_hours", work_hours_, numeric_bound_pair_reader{0, 24}, { 0, 24 } );
     optional( jo, was_loaded, "worn_override", worn_override );
     optional( jo, was_loaded, "carry_override", carry_override );
     optional( jo, was_loaded, "weapon_override", weapon_override );
