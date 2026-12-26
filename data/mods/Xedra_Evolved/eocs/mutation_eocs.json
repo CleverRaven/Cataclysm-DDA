@@ -202,6 +202,7 @@
         "u_run_inv_eocs": "all",
         "search_data": [
           { "material": "steel", "worn_only": true },
+          { "material": "budget_steel", "worn_only": true },
           { "material": "lc_steel", "worn_only": true },
           { "material": "mc_steel", "worn_only": true },
           { "material": "hc_steel", "worn_only": true },
@@ -212,6 +213,7 @@
           { "material": "hc_steel_chain", "worn_only": true },
           { "material": "ch_steel_chain", "worn_only": true },
           { "material": "steel", "wielded_only": true },
+          { "material": "budget_steel", "wielded_only": true },
           { "material": "lc_steel", "wielded_only": true },
           { "material": "mc_steel", "wielded_only": true },
           { "material": "hc_steel", "wielded_only": true },
