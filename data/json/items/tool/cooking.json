@@ -1151,7 +1151,6 @@
   {
     "id": "whetstone",
     "type": "ITEM",
-    "ascii_picture": "whetstone",
     "subtypes": [ "TOOL" ],
     "name": { "str": "whetstone set" },
     "description": "A set of whetstones with blocks of varying grits and accompanying tools for sharpening the blades.",
