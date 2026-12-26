@@ -3521,26 +3521,6 @@ void item::io( Archive &archive )
     }
 }
 
-void item::migrate_content_item( const item &contained )
-{
-    if( contained.is_gunmod() || contained.is_toolmod() ) {
-        put_in( contained, pocket_type::MOD );
-    } else if( typeId() == itype_usb_drive ) {
-        // as of this migration, only usb_drive has any software in it.
-        put_in( contained, pocket_type::E_FILE_STORAGE );
-    } else if( contents.insert_item( contained, pocket_type::MAGAZINE ).success() ||
-               contents.insert_item( contained, pocket_type::MAGAZINE_WELL ).success() ) {
-        // left intentionally blank
-    } else if( is_corpse() ) {
-        put_in( contained, pocket_type::CORPSE );
-    } else if( can_contain( contained ).success() ) {
-        put_in( contained, pocket_type::CONTAINER );
-    } else {
-        // we want this to silently fail - the contents will fall out later
-        put_in( contained, pocket_type::MIGRATION );
-    }
-}
-
 void item::deserialize( const JsonObject &data )
 {
     data.allow_omitted_members();

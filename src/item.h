@@ -3480,9 +3480,6 @@ class item
         bool is_collapsed() const;
 
     private:
-        /** migrates an item into this item. */
-        void migrate_content_item( const item &contained );
-
         bool use_amount_internal( const itype_id &it, int &quantity, std::list<item> &used,
                                   const std::function<bool( const item & )> &filter = return_true<item> );
         const use_function *get_use_internal( const std::string &use_name ) const;
