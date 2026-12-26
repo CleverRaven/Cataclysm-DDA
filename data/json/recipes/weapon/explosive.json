@@ -311,7 +311,7 @@
     "time": "30 m",
     "book_learn": [ [ "manual_launcher", 4 ], [ "textbook_anarch", 5 ] ],
     "proficiencies": [ { "proficiency": "prof_handloading" } ],
-    "using": [ [ "military_explosive", 29 ], [ "explosives_casting_standard", 1 ] ],
+    "using": [ [ "military_explosive", 87 ], [ "explosives_casting_standard", 1 ] ],
     "qualities": [ { "id": "SAW_M", "level": 1 }, { "id": "DRILL", "level": 2 } ],
     "components": [ [ [ "pipe", 1 ] ], [ [ "pipe_fittings", 2 ] ], [ [ "delay_fuze", 1 ] ] ],
     "byproducts": [ [ "scrap", 8 ] ]
@@ -322,7 +322,7 @@
     "type": "recipe",
     "book_learn": [ [ "manual_launcher", 4 ], [ "textbook_anarch", 5 ] ],
     "proficiencies": [ { "proficiency": "prof_handloading" } ],
-    "using": [ [ "military_explosive", 29 ], [ "explosives_casting_standard", 1 ] ],
+    "using": [ [ "military_explosive", 87 ], [ "explosives_casting_standard", 1 ] ],
     "qualities": [ { "id": "CUT", "level": 1 } ],
     "components": [ [ [ "pipe_cpvc", 1 ] ], [ [ "pipe_fittings_cpvc", 2 ] ], [ [ "delay_fuze", 1 ] ] ],
     "byproducts": [ [ "plastic_chunk", 3 ] ]
@@ -444,7 +444,7 @@
     "autolearn": true,
     "proficiencies": [ { "proficiency": "prof_handloading" } ],
     "qualities": [ { "id": "SAW_M", "level": 1 }, { "id": "DRILL", "level": 2 } ],
-    "using": [ [ "stable_explosive", 29 ], [ "volatile_explosive", 1 ] ],
+    "using": [ [ "stable_explosive", 25 ], [ "volatile_explosive", 1 ] ],
     "tools": [ [ [ "pliers", -1 ] ] ],
     "components": [ [ [ "pipe", 1 ] ], [ [ "pipe_fittings", 2 ] ], [ [ "fuse", 1 ] ] ],
     "byproducts": [ [ "scrap", 8 ] ]
@@ -468,7 +468,7 @@
       "the barrel bombs."
     ],
     "qualities": [ { "id": "SAW_M", "level": 1 }, { "id": "DRILL", "level": 2 } ],
-    "using": [ [ "volatile_explosive_potent", 30 ] ],
+    "using": [ [ "volatile_explosive_potent", 26 ] ],
     "tools": [ [ [ "pliers", -1 ] ] ],
     "components": [ [ [ "pipe", 1 ] ], [ [ "pipe_fittings", 2 ] ], [ [ "fuse", 1 ] ] ],
     "byproducts": [ [ "scrap", 8 ] ]
@@ -479,7 +479,7 @@
     "type": "recipe",
     "time": "15 m",
     "qualities": [ { "id": "CUT", "level": 1 } ],
-    "using": [ [ "stable_explosive", 29 ], [ "volatile_explosive", 1 ] ],
+    "using": [ [ "stable_explosive", 25 ], [ "volatile_explosive", 1 ] ],
     "components": [ [ [ "pipe_cpvc", 1 ] ], [ [ "pipe_fittings_cpvc", 2 ] ], [ [ "fuse", 1 ] ] ],
     "tools": [ [ [ "pliers", -1 ] ] ],
     "byproducts": [ [ "plastic_chunk", 3 ] ]
