@@ -761,7 +761,7 @@ units::length item::barrel_length() const
 
 int item::attack_time( const Character &you ) const
 {
-    int ret = 50 + ( length() / 3_cm + weight() / 60_gram ) / count();
+    int ret = 55 + ( length() / 3_cm + weight() / 60_gram ) / count();
     ret = calculate_by_enchantment_wield( you, ret, enchant_vals::mod::ITEM_ATTACK_SPEED,
                                           true );
     ret *= attack_time_modifier_from_faults();
