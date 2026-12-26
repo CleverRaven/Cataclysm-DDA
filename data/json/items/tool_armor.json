@@ -4809,8 +4809,13 @@
     "faults": [ { "fault_group": "electronic_general" } ],
     "armor": [
       { "covers": [ "eyes" ], "coverage": 100, "encumbrance": 30, "rigid_layer_only": true },
-      { "covers": [ "head" ], "encumbrance": 20, "coverage": 80, "specifically_covers": [ "head_forehead" ] },
-      { "covers": [ "head" ], "encumbrance": 5, "coverage": 40, "specifically_covers": [ "head_crown" ] }
+      {
+        "covers": [ "head" ],
+        "coverage": 80,
+        "encumbrance_modifiers": [ "IMBALANCED" ],
+        "specifically_covers": [ "head_forehead" ]
+      },
+      { "covers": [ "head" ], "coverage": 40, "specifically_covers": [ "head_crown" ] }
     ],
     "tool_ammo": "battery"
   },
@@ -4851,8 +4856,13 @@
     ],
     "armor": [
       { "covers": [ "eyes" ], "coverage": 100, "encumbrance": 5, "rigid_layer_only": true },
-      { "covers": [ "head" ], "encumbrance": 20, "coverage": 80, "specifically_covers": [ "head_forehead" ] },
-      { "covers": [ "head" ], "encumbrance": 5, "coverage": 40, "specifically_covers": [ "head_crown" ] }
+      {
+        "covers": [ "head" ],
+        "coverage": 80,
+        "encumbrance_modifiers": [ "IMBALANCED" ],
+        "specifically_covers": [ "head_forehead" ]
+      },
+      { "covers": [ "head" ], "coverage": 40, "specifically_covers": [ "head_crown" ] }
     ],
     "passive_effects": [ { "id": "nvg_great" }, { "id": "THERMAL_VISION_GOOD" }, { "id": "AR_targeting_system" } ]
   }
