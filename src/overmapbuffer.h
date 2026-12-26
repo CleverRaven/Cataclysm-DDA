@@ -190,6 +190,11 @@ struct overmap_global_state {
     highway_intersection_grid highway_intersections;
     // placed regions by overmap
     std::unordered_map<tripoint_abs_om, region_settings_id> placed_regions;
+    // predetermined landmarks
+    std::unordered_map<overmap_landmark_id, planned_landmark> planned_landmarks;
+
+    // tracks whether dimension landmarks have been planned (false on legacy saves)
+    bool landmarks_planned = false;
 
     void clear();
     void reset();
@@ -728,6 +733,13 @@ class overmapbuffer
          * Reads deprecated placed unique specials data, replaced by overmap_global_state.
          */
         void deserialize_placed_unique_specials( const JsonValue &jsin );
+
+        const planned_landmark *get_planned_landmark( const overmap_landmark_id &id ) const;
+
+        std::vector<const planned_landmark *> get_planned_landmarks_at( const point_abs_om &om_pos ) const;
+
+        void set_planned_landmark_status( const overmap_landmark_id &id,
+                                          planned_landmark_status status );
     private:
         /**
          * Go thorough the monster groups of the overmap and move out-of-bounds

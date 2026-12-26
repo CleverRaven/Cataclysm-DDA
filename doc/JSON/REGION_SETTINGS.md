@@ -441,7 +441,9 @@ Basic overmap settings can be found in external options.
 
 **region_settings_city** defines the possible overmap terrains and specials that may be used as
 buildings in a city, their weighted chances of placement, and some attributes that control the
-relative placements of various classes of buildings.
+relative placements of various classes of buildings.  Individual planned landmark overmaps can
+override `city_size`, `city_spacing`, and `is_megacity` on that overmap without changing its
+region (see [OVERMAP.md](OVERMAP.md#overmap-overrides)).
 
 ### Fields
 

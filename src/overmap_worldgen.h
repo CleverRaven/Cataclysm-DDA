@@ -8,13 +8,19 @@
 #include "weighted_list.h"
 
 #include <memory>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 #include <vector>
 
 class JsonObject;
+class JsonOut;
+class dimension_region_layout_generator;
+class overmap_special;
+struct overmap_global_state;
 template <typename T> struct enum_traits;
 
 using Region_map = std::unordered_map<tripoint_abs_om, region_settings_id>;
@@ -25,6 +31,14 @@ enum class regions_generation_mode : int {
     RANDOM = 2, // DYNAMIC; each overmap generated picks a random region from the provided set of regions
     ANGLES = 3, // DYNAMIC; divides world map into equal pie-chart-like sectors
     last = 4
+};
+
+enum class planned_landmark_status : int {
+    PLANNED = 0, // Initial state after planning, before the target overmap has been generated.
+    PLACED = 1, // The landmark's special was placed on its target overmap.
+    FAILED = 2, // Placement on the target overmap failed (no valid site or invalid special).
+    SKIPPED = 3, // Not placed because this landmark's GLOBALLY_UNIQUE special was already placed elsewhere.
+    LAST = 4
 };
 
 template<>
@@ -76,8 +90,25 @@ class dimension_world
         void load( const JsonObject &jo, const std::string_view &src );
         void finalize();
         static void finalize_all();
+        void check() const;
+        static void check_consistency();
         static const std::vector<dimension_world> &get_all();
         static void load_dimensions( const JsonObject &jo, const std::string &src );
+        const std::vector<overmap_landmark_id> &get_landmarks() const {
+            return landmarks;
+        }
+        /**
+         * Deterministically assigns each landmark in this dimension to a candidate overmap
+         * based on allowed/excluded areas, region filters, exclusivity, override compatibility,
+         * and estimated water fraction, storing the planned entries in @p state.
+         */
+        void plan_dimension_landmarks( overmap_global_state &state,
+                                       dimension_region_layout_generator &layout_generator,
+                                       unsigned int world_seed ) const;
+
+    private:
+        std::vector<overmap_landmark_id> landmarks;
+
 };
 
 class dimension_region_layout_generator
@@ -91,7 +122,7 @@ class dimension_region_layout_generator
         virtual region_settings_id get_overmap_region( const tripoint_abs_om &om_point ) = 0;
         virtual bool is_static_generation() const = 0;
         // generate for one overmap, which will generate the entire layout for static layouts
-        void init() {
+        virtual void init() {
             get_overmap_region( tripoint_abs_om( 0, 0, 0 ) );
         }
 };
@@ -131,6 +162,9 @@ class dimension_region_layout_static : public dimension_region_layout_generator
         };
         bool is_static_generation() const override {
             return true;
+        }
+        void init() override {
+            get_overmap_region( generated_bounds.p_min );
         }
 };
 
@@ -194,4 +228,62 @@ class dimension_region_layout
 
         void load( const JsonObject &jo, const std::string_view &src );
         static void load_dimension_regions( const JsonObject &jo, const std::string &src );
+};
+
+template<>
+struct enum_traits<planned_landmark_status> {
+    static constexpr planned_landmark_status last = planned_landmark_status::LAST;
+};
+
+struct landmark_exclusion_zone {
+    int radius = 0; // in OMT, not tile
+    std::unordered_set<std::string> flags;
+    std::unordered_set<overmap_special_id> specials;
+
+    void deserialize( const JsonObject &jo );
+    bool matches( const overmap_special &special ) const;
+};
+
+struct overmap_landmark {
+    overmap_landmark_id id;
+    bool was_loaded = false;
+
+    overmap_special_id special_id;
+    std::unordered_set<region_settings_id> allowed_regions;
+    std::vector<inclusive_rectangle<point_abs_om>> allowed_areas;
+    std::vector<inclusive_rectangle<point_abs_om>> excluded_areas;
+    float max_water_fraction = 0.5f;
+    bool exclusive_overmap = true;
+    int max_placement_attempts = 10;
+    std::optional<std::pair<int, int>> city_size_range;
+    std::optional<int> city_spacing;
+    std::unordered_set<overmap_special_id> special_whitelist;
+    std::optional<landmark_exclusion_zone> exclusion_zone;
+
+    bool has_overmap_overrides() const {
+        return city_size_range.has_value() || city_spacing.has_value() ||
+               !special_whitelist.empty();
+    }
+    bool compatible_overmap_overrides( const overmap_landmark &other ) const {
+        return city_size_range == other.city_size_range &&
+               special_whitelist == other.special_whitelist;
+    }
+
+    void load( const JsonObject &jo, std::string_view );
+    void check() const;
+
+    static void load_landmark( const JsonObject &jo, const std::string & );
+    static void check_consistency();
+    static void reset();
+    static const std::vector<overmap_landmark> &get_all();
+};
+
+struct planned_landmark {
+    overmap_landmark_id id;
+    overmap_special_id special;
+    point_abs_om location;
+    planned_landmark_status status = planned_landmark_status::PLANNED;
+
+    void serialize( JsonOut &json ) const;
+    void deserialize( const JsonObject &json );
 };

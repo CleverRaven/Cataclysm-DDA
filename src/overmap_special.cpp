@@ -76,7 +76,10 @@ void overmap_specials::check_consistency()
                                 static_cast< size_t >( 0 ),
     []( size_t sum, const overmap_special & elem ) {
         size_t min_occur = static_cast<size_t>( std::max( elem.get_constraints().occurrences.min, 0 ) );
-        const bool unique = elem.has_flag( "OVERMAP_UNIQUE" ) || elem.has_flag( "GLOBALLY_UNIQUE" );
+        const bool unique = elem.has_flag( "OVERMAP_UNIQUE" ) ||
+                            elem.has_flag( "GLOBALLY_UNIQUE" ) ||
+                            elem.has_flag( "PLANNED_PLACEMENT" );
+
         //: Don't check EXTRADIMENSIONAL specials, which by definition don't spawn in the main dimension
         const bool extradimensional = elem.has_flag( "EXTRADIMENSIONAL" );
         return sum + ( unique || extradimensional ? 0 : min_occur );
@@ -104,6 +107,11 @@ void overmap_specials::check_consistency()
             static_cast<int>( os.has_flag( "CITY_UNIQUE" ) ) > 1 ) {
             debugmsg( "In special %s, the mutually exclusive flags GLOBALLY_UNIQUE, "
                       "OVERMAP_UNIQUE and CITY_UNIQUE cannot be used together.", os.id.str() );
+        }
+        if( os.has_flag( "PLANNED_PLACEMENT" ) &&
+            ( os.has_flag( "OVERMAP_UNIQUE" ) || os.has_flag( "CITY_UNIQUE" ) ) ) {
+            debugmsg( "In special %s, PLANNED_PLACEMENT cannot be used with "
+                      "OVERMAP_UNIQUE or CITY_UNIQUE.", os.id.str() );
         }
     }
 }

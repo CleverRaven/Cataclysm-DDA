@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <functional>
 #include <memory>
 #include <optional>
@@ -29,6 +30,7 @@
 #include "npc.h"
 #include "omdata.h"
 #include "overmap.h"
+#include "overmap_worldgen.h"
 #include "overmapbuffer.h"
 #include "point.h"
 #include "rng.h"
@@ -155,6 +157,74 @@ static std::optional<tripoint_abs_omt> find_or_create_om_terrain(
         return project_to<coords::omt>( read_var_value( *params.target_var, d ).tripoint() );
     }
 
+    std::optional<overmap_special_id> skipped_landmark_special;
+    if( params.overmap_landmark.has_value() ) {
+        const overmap_landmark_id lm_id( ( *params.overmap_landmark ).evaluate( d ) );
+        const planned_landmark *planned = overmap_buffer.get_planned_landmark( lm_id );
+        const std::string ter_name = params.overmap_terrain.evaluate( d );
+        if( planned != nullptr &&
+            planned->status != planned_landmark_status::FAILED &&
+            planned->status != planned_landmark_status::SKIPPED ) {
+            const point_abs_om planned_loc = planned->location;
+            const overmap_special_id planned_special = planned->special;
+            const int target_z = origin_pos.z();
+
+            if( ter_name.empty() ) {
+                // No specific terrain requested so return the planned overmap's center
+                // without generating the overmap
+                return project_combine( planned_loc, tripoint_om_omt( OMAPX / 2, OMAPY / 2, target_z ) );
+            }
+
+            if( params.must_see && !overmap_buffer.has( planned_loc ) ) {
+                return std::nullopt;
+            }
+
+            // Generate only the planned overmap.
+            overmap &om = overmap_buffer.get( planned_loc );
+            if( planned->status == planned_landmark_status::SKIPPED ) {
+                skipped_landmark_special = planned_special;
+            } else if( planned->status != planned_landmark_status::FAILED ) {
+                std::vector<tripoint_abs_omt> matches;
+                for( int x = 0; x < OMAPX; ++x ) {
+                    for( int y = 0; y < OMAPY; ++y ) {
+                        const tripoint_om_omt local( x, y, target_z );
+                        if( !om.check_ot( ter_name, params.overmap_terrain_match_type, local ) ) {
+                            continue;
+                        }
+                        if( !om.check_overmap_special_type( planned_special, local ) ) {
+                            continue;
+                        }
+                        if( params.must_see && om.seen( local ) == om_vision_level::unseen ) {
+                            continue;
+                        }
+                        if( params.cant_see && om.seen( local ) != om_vision_level::unseen ) {
+                            continue;
+                        }
+                        matches.emplace_back( project_combine( planned_loc, local ) );
+                    }
+                }
+                if( !matches.empty() ) {
+                    if( params.random ) {
+                        return random_entry( matches );
+                    }
+                    return *std::min_element( matches.begin(), matches.end(),
+                    [&origin_pos]( const tripoint_abs_omt & lhs, const tripoint_abs_omt & rhs ) {
+                        return square_dist( lhs, origin_pos ) < square_dist( rhs, origin_pos );
+                    } );
+                }
+                if( planned->status == planned_landmark_status::PLACED ) {
+                    return std::nullopt;
+                }
+            }
+        } else if( planned != nullptr && planned->status == planned_landmark_status::SKIPPED ) {
+            skipped_landmark_special = planned->special;
+        }
+
+        if( ter_name.empty() ) {
+            return std::nullopt;
+        }
+    }
+
     omt_find_params find_params;
     std::vector<std::pair<std::string, ot_match_type>> temp_types;
     std::pair<std::string, ot_match_type> temp_pair;
@@ -168,9 +238,13 @@ static std::optional<tripoint_abs_omt> find_or_create_om_terrain(
     find_params.cant_see = params.cant_see;
     find_params.existing_only = true;
 
-    if( params.overmap_special.has_value() ) {
-        const overmap_special_id special_id = static_cast<overmap_special_id>(
-                ( *params.overmap_special ).evaluate( d ) );
+    const std::optional<overmap_special_id> target_special_id = skipped_landmark_special.has_value()
+            ? skipped_landmark_special
+            : ( params.overmap_special.has_value()
+                ? std::optional<overmap_special_id>( ( *params.overmap_special ).evaluate( d ) )
+                : std::nullopt );
+    if( target_special_id.has_value() ) {
+        const overmap_special_id special_id = *target_special_id;
         find_params.om_special = special_id;
 
         if( overmap_buffer.contains_unique_special( special_id ) ) {
@@ -300,7 +374,7 @@ tripoint_abs_omt mission_util::get_om_terrain_pos( const mission_target_params &
     // use the player or NPC's current position, adjust for the z value if any
     tripoint_abs_omt origin_pos = get_mission_om_origin( params, d );
     tripoint_abs_omt target_pos = origin_pos;
-    if( !params.overmap_terrain.evaluate( d ).empty() ) {
+    if( !params.overmap_terrain.evaluate( d ).empty() || params.overmap_landmark.has_value() ) {
         std::optional<tripoint_abs_omt> temp_pos = find_or_create_om_terrain( origin_pos, params, d );
         if( temp_pos ) {
             target_pos = *temp_pos;
@@ -375,6 +449,15 @@ mission_target_params mission_util::parse_mission_om_target( const JsonObject &j
     }
     optional( jo, false, "om_terrain_replace", p.replaceable_overmap_terrain );
     optional( jo, false, "om_special", p.overmap_special );
+    optional( jo, false, "om_landmark", p.overmap_landmark );
+    if( p.overmap_landmark.has_value() && p.overmap_special.has_value() ) {
+        jo.throw_error_at( "om_landmark",
+                           "om_landmark and om_special cannot both be specified." );
+    }
+    if( p.overmap_special.has_value() && !jo.has_member( "om_terrain" ) ) {
+        jo.throw_error_at( "om_special",
+                           "om_special requires om_terrain to be specified." );
+    }
     optional( jo, false, "reveal_radius", p.reveal_radius );
     if( jo.has_member( "must_see" ) ) {
         p.must_see = jo.get_bool( "must_see" );
@@ -439,6 +522,11 @@ void mission_util::set_assign_om_target( const JsonObject &jo,
         std::vector<std::function<void( mission *miss )>> &funcs )
 {
     mission_target_params p = parse_mission_om_target( jo );
+    if( !jo.has_member( "om_terrain" ) && !p.overmap_landmark.has_value() &&
+        !p.target_var.has_value() ) {
+        jo.throw_error(
+            "assign_mission_target must specify at least one of om_terrain, om_landmark, or var." );
+    }
     auto mission_func = [p = std::move( p )]( mission * miss ) mutable {
         p.mission_pointer = miss;
         dialogue d( get_talker_for( get_avatar() ), nullptr );
