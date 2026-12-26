@@ -36,6 +36,18 @@
   },
   {
     "type": "fault_group",
+    "id": "handle_makeshift",
+    "//": "Mechanical damage of a long makethift shaft (60+ cm)",
+    "group": [
+      { "fault": "fault_handle_makeshift_chipping", "weight": 100 },
+      { "fault": "fault_handle_makeshift_cracked", "weight": 50 },
+      { "fault": "fault_handle_makeshift_broken_half", "weight": 25 },
+      { "fault": "fault_handle_makeshift_broken", "weight": 10 },
+      { "fault": "fault_handle_makeshift_off", "weight": 10 }
+    ]
+  },
+  {
+    "type": "fault_group",
     "id": "steel_pipe_short",
     "//": "Mechanical damage of a short handle made out of steel pipe (120 cm or less)",
     "group": [ { "fault": "fault_steel_pipe_bent", "weight": 100 }, { "fault": "fault_steel_pipe_bent_heavy", "weight": 10 } ]

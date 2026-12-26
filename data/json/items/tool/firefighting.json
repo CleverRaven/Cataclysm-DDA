@@ -69,6 +69,7 @@
     "color": "light_gray",
     "techniques": [ "WBLOCK_1", "BRUTAL", "SWEEP" ],
     "qualities": [ [ "AXE", 3 ], [ "CUT", 1 ], [ "PRY", 3 ], [ "BUTCHER", -30 ] ],
+    "faults": [ { "fault_group": "handle_long", "weight_mult": 8 }, { "fault_group": "blade_general_no_tip" } ],
     "flags": [ "DURABLE_MELEE", "NONCONDUCTIVE", "BELT_CLIP", "SHEATH_AXE" ],
     "weapon_category": [ "GREAT_AXES" ],
     "use_action": [ "CROWBAR" ],

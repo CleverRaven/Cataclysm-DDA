@@ -437,5 +437,86 @@
     "degradation_mod": 40,
     "description": "The %1$s is cracked.",
     "melee_damage_mod": [ { "damage_id": "bash", "multiply": 0.8 } ]
+  },
+  {
+    "type": "fault",
+    "id": "fault_handle_makeshift_chipping",
+    "fault_type": "mechanical_damage",
+    "severity": "minor",
+    "name": { "str": "Chipping handle" },
+    "degradation_mod": 50,
+    "description": "Small pieces of the handle are chipping off."
+  },
+  {
+    "type": "fault",
+    "id": "fault_handle_makeshift_cracked",
+    "fault_type": "mechanical_damage",
+    "severity": "minor",
+    "name": { "str": "Cracked handle" },
+    "degradation_mod": 50,
+    "description": "There is a nasty crack on a handle.  Better fix it before the entire shaft snaps in half!"
+  },
+  {
+    "type": "fault",
+    "id": "fault_handle_makeshift_broken_half",
+    "fault_type": "mechanical_damage",
+    "severity": "major",
+    "name": { "str": "Broken handle" },
+    "description": "The handle is snapped in half.  You can still use it, albeit less effectively.",
+    "block_faults": [
+      "fault_handle_makeshift_chipping",
+      "fault_handle_makeshift_cracked",
+      "fault_handle_makeshift_broken",
+      "fault_handle_makeshift_off"
+    ],
+    "item_suffix": "snapped",
+    "melee_damage_mod": [
+      { "damage_id": "cut", "multiply": 0.7 },
+      { "damage_id": "stab", "multiply": 0.7 },
+      { "damage_id": "bash", "multiply": 0.7 }
+    ],
+    "affected_by_degradation": true
+  },
+  {
+    "type": "fault",
+    "id": "fault_handle_makeshift_broken",
+    "fault_type": "mechanical_damage",
+    "severity": "critical",
+    "name": { "str": "Broken handle" },
+    "description": "The handle is completely broken.",
+    "block_faults": [
+      "fault_handle_makeshift_chipping",
+      "fault_handle_makeshift_cracked",
+      "fault_handle_makeshift_broken_half",
+      "fault_handle_makeshift_off"
+    ],
+    "item_suffix": "no handle",
+    "melee_damage_mod": [
+      { "damage_id": "cut", "multiply": 0.1 },
+      { "damage_id": "stab", "multiply": 0.1 },
+      { "damage_id": "bash", "multiply": 0.3 }
+    ],
+    "affected_by_degradation": true
+  },
+  {
+    "type": "fault",
+    "id": "fault_handle_makeshift_off",
+    "fault_type": "mechanical_damage",
+    "severity": "critical",
+    "name": { "str": "No handle" },
+    "description": "The head of the tool completely separated from the shaft.",
+    "block_faults": [
+      "fault_handle_makeshift_chipping",
+      "fault_handle_makeshift_cracked",
+      "fault_handle_makeshift_broken_half",
+      "fault_handle_makeshift_broken"
+    ],
+    "item_suffix": "no handle",
+    "melee_damage_mod": [
+      { "damage_id": "cut", "multiply": 0.1 },
+      { "damage_id": "stab", "multiply": 0.1 },
+      { "damage_id": "bash", "multiply": 0.3 }
+    ],
+    "affected_by_degradation": true
   }
 ]
