@@ -1676,14 +1676,14 @@ std::optional<int> iuse::extinguisher( Character *p, item_location &it, const tr
 class exosuit_interact
 {
     public:
-        static int run( item *it ) {
+        static int run( const item_location &it ) {
             exosuit_interact menu( it );
             menu.interact_loop();
             return menu.moves;
         }
 
     private:
-        explicit exosuit_interact( item *it ) : suit( it ), ctxt( "", keyboard_mode::keycode ) {
+        explicit exosuit_interact( item_location it ) : suit( it ), ctxt( "", keyboard_mode::keycode ) {
             ctxt.register_navigate_ui_list();
             ctxt.register_leftright();
             ctxt.register_action( "SCROLL_INFOBOX_UP" );
@@ -1711,7 +1711,7 @@ class exosuit_interact
         }
         ~exosuit_interact() = default;
 
-        item *suit;
+        item_location suit;
         weak_ptr_fast<ui_adaptor> ui;
         input_context ctxt;
         catacurses::window w_border;
@@ -1871,7 +1871,7 @@ class exosuit_interact
             }
         }
 
-        int insert_replace_activate_mod( item_pocket *pkt, item *it ) {
+        int insert_replace_activate_mod( item_pocket *pkt, const item_location &it ) {
             Character &c = get_player_character();
             map &here = get_map();
             const pocket_data::FlagsSetType &flags = pkt->get_pocket_data()->get_flag_restrictions();
@@ -1917,10 +1917,7 @@ class exosuit_interact
                     return 0;
                 } else if( ret == 0 ) {
                     // Unload existing module
-                    pkt->remove_items_if( [&c, &here]( const item & i ) {
-                        here.add_item_or_charges( c.pos_bub(), i );
-                        return true;
-                    } );
+                    pkt->spill_contents( c.pos_bub() );
                     return to_moves<int>( 5_seconds );
                 } else if( ret == 2 ) {
                     if( !!loc_it ) {
@@ -1978,13 +1975,10 @@ class exosuit_interact
 
             // Unload existing module
             if( not_empty ) {
-                pkt->remove_items_if( [&c, &here]( const item & i ) {
-                    here.add_item_or_charges( c.pos_bub(), i );
-                    return true;
-                } );
+                pkt->spill_contents( c.pos_bub() );
                 moves += to_moves<int>( 5_seconds );
             }
-            ret_val<item *> rval = pkt->insert_item( *candidates[ret] );
+            ret_val<item *> rval = pkt->insert_item( item( *candidates[ret] ) );
             if( rval.success() ) {
                 candidates[ret].remove_item();
                 moves += to_moves<int>( 5_seconds );
@@ -2054,7 +2048,7 @@ std::optional<int> iuse::manage_exosuit( Character *p, item_location &it, const 
         add_msg( m_warning, _( "Your %s does not have any pockets to contain modules." ), it->tname() );
         return std::nullopt;
     }
-    p->mod_moves( -exosuit_interact::run( &*it ) );
+    p->mod_moves( -exosuit_interact::run( it ) );
     return 0;
 }
 
