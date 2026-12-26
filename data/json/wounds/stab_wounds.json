@@ -160,7 +160,7 @@
     "mod_values": [  ],
     "progress_timer": [
       {
-        "to_wound": "stab_medium",
+        "to_wound": "stab_1",
         "time": [ "2 days", "4 days" ],
         "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
         "message": "The deep puncture on your %s looks less serious."
