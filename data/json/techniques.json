@@ -238,6 +238,63 @@
   },
   {
     "type": "technique",
+    "id": "BUTTSTROKE",
+    "name": "Rifle-butt Strike",
+    "melee_allowed": true,
+    "weighting": 3,
+    "skill_requirements": [ { "name": "melee", "level": 2 }, { "name": "rifle", "level": 3 } ],
+    "messages": [ "You strike %s with the butt of your rifle", "<npcname> strikes %s with the butt of their rifle" ],
+    "condition": { "math": [ "u_val('size') >= n_val('size')" ] },
+    "condition_desc": "* Only works on a target of <info>your size or smaller</info>",
+    "description": "Has a chance to stagger the target.",
+    "tech_effects": [
+      {
+        "id": "staggered",
+        "chance": 50,
+        "duration": 3,
+        "on_damage": true,
+        "message": "%s is knocked off balance!",
+        "condition": "npc_is_monster"
+      },
+      {
+        "id": "staggered_character",
+        "chance": 50,
+        "duration": 3,
+        "on_damage": true,
+        "message": "%s is knocked off balance!",
+        "condition": "npc_is_character"
+      }
+    ],
+    "attack_vectors": [ "vector_null" ]
+  },
+  {
+    "type": "technique",
+    "id": "BUTTSTROKE_KNOCKDOWN",
+    "name": "Rifle-butt Knockdown",
+    "melee_allowed": true,
+    "skill_requirements": [ { "name": "melee", "level": 4 }, { "name": "rifle", "level": 3 } ],
+    "messages": [ "You strike %s with the butt of your rifle", "<npcname> strikes %s with the butt of their rifle" ],
+    "condition": {
+      "and": [
+        { "math": [ "u_val('size') >= n_val('size')" ] },
+        {
+          "or": [
+            { "npc_has_any_effect": [ "staggered", "staggered_character", "bouldering", "zapped" ] },
+            { "npc_has_flag": "STUMBLES" },
+            { "not": { "npc_has_flag": "FLIES" } }
+          ]
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a target of <info>your size or smaller</info> who is <info>off-balance</info> and cannot fly",
+    "description": "Can down a staggered or off-balance enemy.",
+    "knockback_dist": 1,
+    "knockback_spread": 1,
+    "down_dur": 2,
+    "attack_vectors": [ "vector_null" ]
+  },
+  {
+    "type": "technique",
     "id": "WRAP",
     "name": "Wrap Attack",
     "melee_allowed": true,
