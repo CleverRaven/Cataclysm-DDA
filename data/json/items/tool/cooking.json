@@ -1154,7 +1154,7 @@
     "ascii_picture": "whetstone",
     "subtypes": [ "TOOL" ],
     "name": { "str": "whetstone set" },
-    "description": "A set of whetstones with varying block of grits and accompanying tools for sharpening the blades.",
+    "description": "A set of whetstones with blocks of varying grits and accompanying tools for sharpening the blades.",
     "weight": "2268 g",
     "volume": "4473 ml",
     "longest_side": "23 cm",
