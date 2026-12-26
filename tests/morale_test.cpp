@@ -9,8 +9,8 @@
 #include "calendar.h"
 #include "cata_catch.h"
 #include "character.h"
-#include "debug.h"
 #include "coordinates.h"
+#include "debug.h"
 #include "item.h"
 #include "item_location.h"
 #include "map.h"
@@ -462,18 +462,18 @@ TEST_CASE( "player_morale_tough_temperature", "[player_morale]" )
 
     GIVEN( "tough temperature conditions" ) {
         WHEN( "chilly" ) {
-            m.on_effect_int_change( effect_cold, 1, bodypart_id( "torso" ) );
-            m.on_effect_int_change( effect_cold, 1, bodypart_id( "head" ) );
-            m.on_effect_int_change( effect_cold, 1, bodypart_id( "eyes" ) );
-            m.on_effect_int_change( effect_cold, 1, bodypart_id( "mouth" ) );
-            m.on_effect_int_change( effect_cold, 1, bodypart_id( "arm_l" ) );
-            m.on_effect_int_change( effect_cold, 1, bodypart_id( "arm_r" ) );
-            m.on_effect_int_change( effect_cold, 1, bodypart_id( "leg_l" ) );
-            m.on_effect_int_change( effect_cold, 1, bodypart_id( "leg_r" ) );
-            m.on_effect_int_change( effect_cold, 1, bodypart_id( "hand_l" ) );
-            m.on_effect_int_change( effect_cold, 1, bodypart_id( "hand_r" ) );
-            m.on_effect_int_change( effect_cold, 1, bodypart_id( "foot_l" ) );
-            m.on_effect_int_change( effect_cold, 1, bodypart_id( "foot_r" ) );
+            m.on_effect_int_change( effect_cold, 1, body_part_torso );
+            m.on_effect_int_change( effect_cold, 1, body_part_head );
+            m.on_effect_int_change( effect_cold, 1, body_part_eyes );
+            m.on_effect_int_change( effect_cold, 1, body_part_mouth );
+            m.on_effect_int_change( effect_cold, 1, body_part_arm_l );
+            m.on_effect_int_change( effect_cold, 1, body_part_arm_r );
+            m.on_effect_int_change( effect_cold, 1, body_part_leg_l );
+            m.on_effect_int_change( effect_cold, 1, body_part_leg_r );
+            m.on_effect_int_change( effect_cold, 1, body_part_hand_l );
+            m.on_effect_int_change( effect_cold, 1, body_part_hand_r );
+            m.on_effect_int_change( effect_cold, 1, body_part_foot_l );
+            m.on_effect_int_change( effect_cold, 1, body_part_foot_r );
 
             AND_WHEN( "no time has passed" ) {
                 CHECK( m.get_level() == 0 );
@@ -497,18 +497,18 @@ TEST_CASE( "player_morale_tough_temperature", "[player_morale]" )
         }
 
         WHEN( "cold" ) {
-            m.on_effect_int_change( effect_cold, 2, bodypart_id( "torso" ) );
-            m.on_effect_int_change( effect_cold, 2, bodypart_id( "head" ) );
-            m.on_effect_int_change( effect_cold, 2, bodypart_id( "eyes" ) );
-            m.on_effect_int_change( effect_cold, 2, bodypart_id( "mouth" ) );
-            m.on_effect_int_change( effect_cold, 2, bodypart_id( "arm_l" ) );
-            m.on_effect_int_change( effect_cold, 2, bodypart_id( "arm_r" ) );
-            m.on_effect_int_change( effect_cold, 2, bodypart_id( "leg_l" ) );
-            m.on_effect_int_change( effect_cold, 2, bodypart_id( "leg_r" ) );
-            m.on_effect_int_change( effect_cold, 2, bodypart_id( "hand_l" ) );
-            m.on_effect_int_change( effect_cold, 2, bodypart_id( "hand_r" ) );
-            m.on_effect_int_change( effect_cold, 2, bodypart_id( "foot_l" ) );
-            m.on_effect_int_change( effect_cold, 2, bodypart_id( "foot_r" ) );
+            m.on_effect_int_change( effect_cold, 2, body_part_torso );
+            m.on_effect_int_change( effect_cold, 2, body_part_head );
+            m.on_effect_int_change( effect_cold, 2, body_part_eyes );
+            m.on_effect_int_change( effect_cold, 2, body_part_mouth );
+            m.on_effect_int_change( effect_cold, 2, body_part_arm_l );
+            m.on_effect_int_change( effect_cold, 2, body_part_arm_r );
+            m.on_effect_int_change( effect_cold, 2, body_part_leg_l );
+            m.on_effect_int_change( effect_cold, 2, body_part_leg_r );
+            m.on_effect_int_change( effect_cold, 2, body_part_hand_l );
+            m.on_effect_int_change( effect_cold, 2, body_part_hand_r );
+            m.on_effect_int_change( effect_cold, 2, body_part_foot_l );
+            m.on_effect_int_change( effect_cold, 2, body_part_foot_r );
 
             AND_WHEN( "no time has passed" ) {
                 CHECK( m.get_level() == 0 );
@@ -530,18 +530,18 @@ TEST_CASE( "player_morale_tough_temperature", "[player_morale]" )
                 CHECK( m.get_level() == -20 );
             }
             AND_WHEN( "warmed up afterwards" ) {
-                m.on_effect_int_change( effect_cold, 0, bodypart_id( "torso" ) );
-                m.on_effect_int_change( effect_cold, 0, bodypart_id( "head" ) );
-                m.on_effect_int_change( effect_cold, 0, bodypart_id( "eyes" ) );
-                m.on_effect_int_change( effect_cold, 0, bodypart_id( "mouth" ) );
-                m.on_effect_int_change( effect_cold, 0, bodypart_id( "arm_l" ) );
-                m.on_effect_int_change( effect_cold, 0, bodypart_id( "arm_r" ) );
-                m.on_effect_int_change( effect_cold, 0, bodypart_id( "leg_l" ) );
-                m.on_effect_int_change( effect_cold, 0, bodypart_id( "leg_r" ) );
-                m.on_effect_int_change( effect_cold, 0, bodypart_id( "hand_l" ) );
-                m.on_effect_int_change( effect_cold, 0, bodypart_id( "hand_r" ) );
-                m.on_effect_int_change( effect_cold, 0, bodypart_id( "foot_l" ) );
-                m.on_effect_int_change( effect_cold, 0, bodypart_id( "foot_r" ) );
+                m.on_effect_int_change( effect_cold, 0, body_part_torso );
+                m.on_effect_int_change( effect_cold, 0, body_part_head );
+                m.on_effect_int_change( effect_cold, 0, body_part_eyes );
+                m.on_effect_int_change( effect_cold, 0, body_part_mouth );
+                m.on_effect_int_change( effect_cold, 0, body_part_arm_l );
+                m.on_effect_int_change( effect_cold, 0, body_part_arm_r );
+                m.on_effect_int_change( effect_cold, 0, body_part_leg_l );
+                m.on_effect_int_change( effect_cold, 0, body_part_leg_r );
+                m.on_effect_int_change( effect_cold, 0, body_part_hand_l );
+                m.on_effect_int_change( effect_cold, 0, body_part_hand_r );
+                m.on_effect_int_change( effect_cold, 0, body_part_foot_l );
+                m.on_effect_int_change( effect_cold, 0, body_part_foot_r );
 
                 m.decay( 1_minutes );
                 CHECK( m.get_level() == 0 );
@@ -549,18 +549,18 @@ TEST_CASE( "player_morale_tough_temperature", "[player_morale]" )
         }
 
         WHEN( "warm" ) {
-            m.on_effect_int_change( effect_hot, 1, bodypart_id( "torso" ) );
-            m.on_effect_int_change( effect_hot, 1, bodypart_id( "head" ) );
-            m.on_effect_int_change( effect_hot, 1, bodypart_id( "eyes" ) );
-            m.on_effect_int_change( effect_hot, 1, bodypart_id( "mouth" ) );
-            m.on_effect_int_change( effect_hot, 1, bodypart_id( "arm_l" ) );
-            m.on_effect_int_change( effect_hot, 1, bodypart_id( "arm_r" ) );
-            m.on_effect_int_change( effect_hot, 1, bodypart_id( "leg_l" ) );
-            m.on_effect_int_change( effect_hot, 1, bodypart_id( "leg_r" ) );
-            m.on_effect_int_change( effect_hot, 1, bodypart_id( "hand_l" ) );
-            m.on_effect_int_change( effect_hot, 1, bodypart_id( "hand_r" ) );
-            m.on_effect_int_change( effect_hot, 1, bodypart_id( "foot_l" ) );
-            m.on_effect_int_change( effect_hot, 1, bodypart_id( "foot_r" ) );
+            m.on_effect_int_change( effect_hot, 1, body_part_torso );
+            m.on_effect_int_change( effect_hot, 1, body_part_head );
+            m.on_effect_int_change( effect_hot, 1, body_part_eyes );
+            m.on_effect_int_change( effect_hot, 1, body_part_mouth );
+            m.on_effect_int_change( effect_hot, 1, body_part_arm_l );
+            m.on_effect_int_change( effect_hot, 1, body_part_arm_r );
+            m.on_effect_int_change( effect_hot, 1, body_part_leg_l );
+            m.on_effect_int_change( effect_hot, 1, body_part_leg_r );
+            m.on_effect_int_change( effect_hot, 1, body_part_hand_l );
+            m.on_effect_int_change( effect_hot, 1, body_part_hand_r );
+            m.on_effect_int_change( effect_hot, 1, body_part_foot_l );
+            m.on_effect_int_change( effect_hot, 1, body_part_foot_r );
 
             AND_WHEN( "no time has passed" ) {
                 CHECK( m.get_level() == 0 );
@@ -584,18 +584,18 @@ TEST_CASE( "player_morale_tough_temperature", "[player_morale]" )
         }
 
         WHEN( "hot" ) {
-            m.on_effect_int_change( effect_hot, 2, bodypart_id( "torso" ) );
-            m.on_effect_int_change( effect_hot, 2, bodypart_id( "head" ) );
-            m.on_effect_int_change( effect_hot, 2, bodypart_id( "eyes" ) );
-            m.on_effect_int_change( effect_hot, 2, bodypart_id( "mouth" ) );
-            m.on_effect_int_change( effect_hot, 2, bodypart_id( "arm_l" ) );
-            m.on_effect_int_change( effect_hot, 2, bodypart_id( "arm_r" ) );
-            m.on_effect_int_change( effect_hot, 2, bodypart_id( "leg_l" ) );
-            m.on_effect_int_change( effect_hot, 2, bodypart_id( "leg_r" ) );
-            m.on_effect_int_change( effect_hot, 2, bodypart_id( "hand_l" ) );
-            m.on_effect_int_change( effect_hot, 2, bodypart_id( "hand_r" ) );
-            m.on_effect_int_change( effect_hot, 2, bodypart_id( "foot_l" ) );
-            m.on_effect_int_change( effect_hot, 2, bodypart_id( "foot_r" ) );
+            m.on_effect_int_change( effect_hot, 2, body_part_torso );
+            m.on_effect_int_change( effect_hot, 2, body_part_head );
+            m.on_effect_int_change( effect_hot, 2, body_part_eyes );
+            m.on_effect_int_change( effect_hot, 2, body_part_mouth );
+            m.on_effect_int_change( effect_hot, 2, body_part_arm_l );
+            m.on_effect_int_change( effect_hot, 2, body_part_arm_r );
+            m.on_effect_int_change( effect_hot, 2, body_part_leg_l );
+            m.on_effect_int_change( effect_hot, 2, body_part_leg_r );
+            m.on_effect_int_change( effect_hot, 2, body_part_hand_l );
+            m.on_effect_int_change( effect_hot, 2, body_part_hand_r );
+            m.on_effect_int_change( effect_hot, 2, body_part_foot_l );
+            m.on_effect_int_change( effect_hot, 2, body_part_foot_r );
 
             AND_WHEN( "no time has passed" ) {
                 CHECK( m.get_level() == 0 );
@@ -617,18 +617,18 @@ TEST_CASE( "player_morale_tough_temperature", "[player_morale]" )
                 CHECK( m.get_level() == -20 );
             }
             AND_WHEN( "cooled afterwards" ) {
-                m.on_effect_int_change( effect_hot, 0, bodypart_id( "torso" ) );
-                m.on_effect_int_change( effect_hot, 0, bodypart_id( "head" ) );
-                m.on_effect_int_change( effect_hot, 0, bodypart_id( "eyes" ) );
-                m.on_effect_int_change( effect_hot, 0, bodypart_id( "mouth" ) );
-                m.on_effect_int_change( effect_hot, 0, bodypart_id( "arm_l" ) );
-                m.on_effect_int_change( effect_hot, 0, bodypart_id( "arm_r" ) );
-                m.on_effect_int_change( effect_hot, 0, bodypart_id( "leg_l" ) );
-                m.on_effect_int_change( effect_hot, 0, bodypart_id( "leg_r" ) );
-                m.on_effect_int_change( effect_hot, 0, bodypart_id( "hand_l" ) );
-                m.on_effect_int_change( effect_hot, 0, bodypart_id( "hand_r" ) );
-                m.on_effect_int_change( effect_hot, 0, bodypart_id( "foot_l" ) );
-                m.on_effect_int_change( effect_hot, 0, bodypart_id( "foot_r" ) );
+                m.on_effect_int_change( effect_hot, 0, body_part_torso );
+                m.on_effect_int_change( effect_hot, 0, body_part_head );
+                m.on_effect_int_change( effect_hot, 0, body_part_eyes );
+                m.on_effect_int_change( effect_hot, 0, body_part_mouth );
+                m.on_effect_int_change( effect_hot, 0, body_part_arm_l );
+                m.on_effect_int_change( effect_hot, 0, body_part_arm_r );
+                m.on_effect_int_change( effect_hot, 0, body_part_leg_l );
+                m.on_effect_int_change( effect_hot, 0, body_part_leg_r );
+                m.on_effect_int_change( effect_hot, 0, body_part_hand_l );
+                m.on_effect_int_change( effect_hot, 0, body_part_hand_r );
+                m.on_effect_int_change( effect_hot, 0, body_part_foot_l );
+                m.on_effect_int_change( effect_hot, 0, body_part_foot_r );
 
                 m.decay( 1_minutes );
                 CHECK( m.get_level() == 0 );

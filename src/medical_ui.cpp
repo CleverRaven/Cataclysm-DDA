@@ -83,8 +83,8 @@ std::string medical_ui::get_limb_effects( const Character &you, const bodypart_i
 
     const int bleed_intensity = you.get_effect_int( effect_bleed, part );
     const bool bleeding = bleed_intensity > 0;
-    const bool bitten = you.has_effect( effect_bite, part.id() );
-    const bool infected = you.has_effect( effect_infected, part.id() );
+    const bool bitten = you.has_effect( effect_bite, part );
+    const bool infected = you.has_effect( effect_infected, part );
 
     // BLEEDING block
     if( bleeding ) {
@@ -92,7 +92,7 @@ std::string medical_ui::get_limb_effects( const Character &you, const bodypart_i
         const nc_color bleeding_color = colorize_bleeding_intensity( bleed_intensity );
         description += string_format( "[ %s ] - %s\n",
                                       colorize( bleed_effect.get_speed_name(), bleeding_color ),
-                                      string_format( bleed_effect.disp_short_desc(), body_part_name( part.id() ) ) );
+                                      string_format( bleed_effect.disp_short_desc(), body_part_name( part ) ) );
     }
 
     // BITTEN block
@@ -100,7 +100,7 @@ std::string medical_ui::get_limb_effects( const Character &you, const bodypart_i
         const effect bite_effect = you.get_effect( effect_bite, part );
         description += string_format( "[ %s ] - %s\n",
                                       colorize( bite_effect.get_speed_name(), c_yellow ),
-                                      string_format( bite_effect.disp_short_desc(), body_part_name( part.id() ) ) );
+                                      string_format( bite_effect.disp_short_desc(), body_part_name( part ) ) );
     }
 
     // INFECTED block
@@ -108,7 +108,7 @@ std::string medical_ui::get_limb_effects( const Character &you, const bodypart_i
         const effect infected_effect = you.get_effect( effect_infected, part );
         description += string_format( "[ %s ] - %s\n",
                                       colorize( infected_effect.get_speed_name(), c_pink ),
-                                      string_format( infected_effect.disp_short_desc(), body_part_name( part.id() ) ) );
+                                      string_format( infected_effect.disp_short_desc(), body_part_name( part ) ) );
     }
 
     // rest of effects
@@ -117,7 +117,7 @@ std::string medical_ui::get_limb_effects( const Character &you, const bodypart_i
             eff.get_id() != effect_bite &&
             eff.get_id() != effect_infected ) {
             description += string_format( "[ %s ] - %s\n", colorize( eff.get_speed_name(), c_bold ),
-                                          string_format( eff.disp_short_desc(), body_part_name( part.id() ) ) );
+                                          string_format( eff.disp_short_desc(), body_part_name( part ) ) );
         }
     }
 
@@ -398,11 +398,11 @@ std::string medical_ui::get_modified_limb_name( const Character &you,
 
     const int bleed_intensity = you.get_effect_int( effect_bleed, part );
     const bool bleeding = bleed_intensity > 0;
-    const bool bleeding_wound = you.has_bleeding_wound( part.id() );
-    const bool bitten = you.has_effect( effect_bite, part.id() );
-    const bool infected = you.has_effect( effect_infected, part.id() );
-    const bool wounded = you.has_wounds( part.id() );
-    const bool has_tourniquet = you.has_tourniquet_applied( part.id() );
+    const bool bleeding_wound = you.has_bleeding_wound( part );
+    const bool bitten = you.has_effect( effect_bite, part );
+    const bool infected = you.has_effect( effect_infected, part );
+    const bool wounded = you.has_wounds( part );
+    const bool has_tourniquet = you.has_tourniquet_applied( part );
     const bool no_feeling = you.has_flag( json_flag_PAIN_IMMUNE );
     const int maximal_hp = you.get_part_hp_max( part );
     const int current_hp = you.get_part_hp_cur( part );
@@ -441,10 +441,10 @@ std::string medical_ui::get_modified_limb_name( const Character &you,
         detail += string_format( _( "[ %s ]" ), colorize( _( "BLEEDING" ), bleeding_color ) );
     } else if( bleeding_wound ) {
         detail += string_format( _( "[ %s ]" ), colorize( _( "BLEEDING" ),
-                                 colorize_bleeding_wound( you.get_bleeding_wound_severity( part.id() ).value() ) ) );
+                                 colorize_bleeding_wound( you.get_bleeding_wound_severity( part ).value() ) ) );
     } else if( wounded ) {
         detail += string_format( _( "[ %s ]" ), colorize( _( "WOUNDED" ),
-                                 you.has_fixable_wounds( part.id() ) ? c_light_blue : c_cyan ) );
+                                 you.has_fixable_wounds( part ) ? c_light_blue : c_cyan ) );
     }
 
     if( bitten ) {

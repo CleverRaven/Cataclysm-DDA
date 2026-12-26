@@ -7614,7 +7614,7 @@ std::vector<std::string> game::get_dangerous_tile( const tripoint_bub_ms &dest_l
     const bool u_dex_is_78 = u.get_dex() >= magic_number_78;
     // none is a dummy part here, since only monsters can be mounted, and monsters do not have bp
     const bool mount_protects_u = u.is_mounted() &&
-                                  u.mounted_creature->get_armor_type( damage_cut, bodypart_str_id::NULL_ID() ) >= 10;
+                                  u.mounted_creature->get_armor_type( damage_cut, bodypart_id::NULL_ID() ) >= 10;
     const bool u_are_immune_to_damage = std::all_of(
                                             u_all_bps.begin(), u_all_bps.end(), sharp_bp_check );
 
@@ -11395,10 +11395,10 @@ pulp_data game::calculate_character_ability_to_pulp( const Character &you )
     // bash is good, but the rest physical damages can be useful also
     damage_instance di;
     u.roll_damage( damage_cut, false, di, true, pair_bash.second, attack_vector_id::NULL_ID(),
-                   sub_bodypart_str_id::NULL_ID(), 1.f );
+                   sub_bodypart_id::NULL_ID(), 1.f );
 
     u.roll_damage( damage_stab, false, di, true, pair_bash.second, attack_vector_id::NULL_ID(),
-                   sub_bodypart_str_id::NULL_ID(), 1.f );
+                   sub_bodypart_id::NULL_ID(), 1.f );
 
     for( const damage_unit &du : di ) {
         // potentially move it to json, if someone find necrotic mace +3 should pulp faster for some reason

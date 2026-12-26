@@ -10,11 +10,9 @@
 #include <utility>
 #include <vector>
 
-#include "bodypart.h"
 #include "color.h"
 #include "damage.h"
 #include "effect.h"
-#include "subbodypart.h"
 #include "type_id.h"
 
 class Character;

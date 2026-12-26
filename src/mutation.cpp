@@ -14,6 +14,7 @@
 #include "activity_actor_definitions.h"
 #include "avatar_action.h"
 #include "bionics.h"
+#include "bodypart.h"
 #include "cata_utility.h"
 #include "character.h"
 #include "color.h"
@@ -47,7 +48,6 @@
 #include "pimpl.h"
 #include "relic.h"
 #include "rng.h"
-#include "subbodypart.h"
 #include "talker.h"
 #include "text_snippets.h"
 #include "translations.h"
@@ -488,14 +488,14 @@ bool mutation_branch::conflicts_with_item( const item &it ) const
         }
     }
 
-    for( const bodypart_str_id &bp : restricts_gear ) {
-        if( it.covers( bp.id() ) && ( it.is_bp_rigid( bp.id() ) || !allow_soft_gear ) ) {
+    for( const bodypart_id &bp : restricts_gear ) {
+        if( it.covers( bp ) && ( it.is_bp_rigid( bp ) || !allow_soft_gear ) ) {
             return true;
         }
     }
 
-    for( const sub_bodypart_str_id &bp : restricts_gear_subparts ) {
-        if( it.covers( bp.id() ) && ( it.is_bp_rigid( bp.id() ) || !allow_soft_gear ) ) {
+    for( const sub_bodypart_id &bp : restricts_gear_subparts ) {
+        if( it.covers( bp ) && ( it.is_bp_rigid( bp ) || !allow_soft_gear ) ) {
             return true;
         }
     }
@@ -505,14 +505,14 @@ bool mutation_branch::conflicts_with_item( const item &it ) const
 
 bool mutation_branch::conflicts_with_item_rigid( const item &it ) const
 {
-    for( const bodypart_str_id &bp : remove_rigid ) {
-        if( it.covers( bp.id() ) && it.is_bp_rigid( bp.id() ) ) {
+    for( const bodypart_id &bp : remove_rigid ) {
+        if( it.covers( bp ) && it.is_bp_rigid( bp ) ) {
             return true;
         }
     }
 
-    for( const sub_bodypart_str_id &bp : remove_rigid_subparts ) {
-        if( it.covers( bp.id() ) && it.is_bp_rigid( bp.id() ) ) {
+    for( const sub_bodypart_id &bp : remove_rigid_subparts ) {
+        if( it.covers( bp ) && it.is_bp_rigid( bp ) ) {
             return true;
         }
     }
@@ -538,7 +538,7 @@ bool mutation_branch::conflicts_with_item_rigid( const item &it ) const
 
 const resistances &mutation_branch::damage_resistance( const bodypart_id &bp ) const
 {
-    const auto iter = armor.find( bp.id() );
+    const auto iter = armor.find( bp );
     if( iter == armor.end() ) {
         static const resistances nulres;
         return nulres;
@@ -842,7 +842,7 @@ bool Character::can_install_cbm_on_bp( const std::vector<bodypart_id> &bps ) con
     bool can_install = true;
     for( const trait_id &mut : get_functioning_mutations() ) {
         for( const bodypart_id &bp : bps ) {
-            if( mut.obj().no_cbm_on_bp.count( bp.id() ) ) {
+            if( mut.obj().no_cbm_on_bp.count( bp ) ) {
                 can_install = false;
                 break;
             }
@@ -2519,16 +2519,16 @@ void Character::cross_threshold( const mutation_category_id &mutation_category )
 
 static void fail_mutation_wounds( Character &guy, const bionic_id &bio, bool catastrophic )
 {
-    std::map<bodypart_str_id, int> main_bps;
-    for( const std::pair<const bodypart_str_id, size_t> &bp : bio->occupied_bodyparts ) {
+    std::map<bodypart_id, int> main_bps;
+    for( const std::pair<const bodypart_id, size_t> &bp : bio->occupied_bodyparts ) {
         main_bps.emplace( bp.first->main_part, 1 ).first->second += 1;
     }
-    for( const std::pair<const bodypart_str_id, int> bp : main_bps ) {
+    for( const std::pair<const bodypart_id, int> bp : main_bps ) {
         int intensity = catastrophic ? 3 : bp.second > 1 ? 2 : 1;
-        guy.add_effect( effect_mutation_internal_damage, intensity * 7 * 1_hours, bp.first.id(), false,
+        guy.add_effect( effect_mutation_internal_damage, intensity * 7 * 1_hours, bp.first, false,
                         intensity );
         if( catastrophic ) {
-            guy.apply_damage( nullptr, bp.first.id(), rng( 12, 36 ) );
+            guy.apply_damage( nullptr, bp.first, rng( 12, 36 ) );
         }
     }
 }
@@ -2536,8 +2536,8 @@ static void fail_mutation_wounds( Character &guy, const bionic_id &bio, bool cat
 bool Character::handle_bio_mut_conflict( const bionic_id &bio, const trait_id &mut )
 {
     int bio_slots = 0;
-    std::set<bodypart_str_id> bio_parts;
-    for( const std::pair<const bodypart_str_id, size_t> &bp : bio->occupied_bodyparts ) {
+    std::set<bodypart_id> bio_parts;
+    for( const std::pair<const bodypart_id, size_t> &bp : bio->occupied_bodyparts ) {
         bio_slots += bp.second;
         bio_parts.emplace( bp.first->main_part );
     }

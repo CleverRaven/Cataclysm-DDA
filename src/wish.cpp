@@ -493,7 +493,7 @@ void debug_menu::wishbionics( Character *you )
 
 void debug_menu::wisheffect( Creature &p )
 {
-    static bodypart_str_id effectbp = bodypart_str_id::NULL_ID();
+    static bodypart_id effectbp = bodypart_id::NULL_ID();
     std::vector<effect> effects;
     uilist efmenu;
     efmenu.desc_enabled = true;
@@ -539,7 +539,7 @@ void debug_menu::wisheffect( Creature &p )
         return descstr.str();
     };
 
-    auto rebuild_menu = [&]( const bodypart_str_id & bp ) -> void {
+    auto rebuild_menu = [&]( const bodypart_id & bp ) -> void {
         effects.clear();
         efmenu.entries.clear();
         efmenu.title = string_format( _( "Debug Effects Menu: %s" ), bp->id.str() );
@@ -600,7 +600,7 @@ void debug_menu::wisheffect( Creature &p )
         } else if( efmenu.ret == 1 ) {
             uilist bpmenu;
             bpmenu.title = _( "Choose bodypart" );
-            bpmenu.addentry( 0, true, 'a', bodypart_str_id::NULL_ID()->id.str() );
+            bpmenu.addentry( 0, true, 'a', bodypart_id::NULL_ID()->id.str() );
 
             const std::vector<bodypart_id> &bodyparts = p.get_all_body_parts();
             const size_t bodyparts_size = bodyparts.size();
@@ -610,7 +610,7 @@ void debug_menu::wisheffect( Creature &p )
 
             bpmenu.query();
             if( bpmenu.ret == 0 ) {
-                effectbp = bodypart_str_id::NULL_ID();
+                effectbp = bodypart_id::NULL_ID();
             } else if( bpmenu.ret > 0 ) {
                 effectbp = bodyparts[bpmenu.ret - 1]->id;
             }

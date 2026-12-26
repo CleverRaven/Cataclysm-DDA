@@ -263,17 +263,17 @@ class effects_map : public
 class effect
 {
     public:
-        effect() : eff_type( nullptr ), duration( 0_turns ), bp( bodypart_str_id::NULL_ID() ),
+        effect() : eff_type( nullptr ), duration( 0_turns ), bp( bodypart_id::NULL_ID() ),
             permanent( false ), intensity( 1 ), start_time( calendar::turn_zero ),
             source( effect_source::empty() ) {
         }
         explicit effect( const effect_type *peff_type ) : eff_type( peff_type ), duration( 0_turns ),
-            bp( bodypart_str_id::NULL_ID() ),
+            bp( bodypart_id::NULL_ID() ),
             permanent( false ), intensity( 1 ), start_time( calendar::turn_zero ),
             source( effect_source::empty() ) {
         }
         effect( const effect_source &source, const effect_type *peff_type, const time_duration &dur,
-                bodypart_str_id part, bool perm, int nintensity, const time_point &nstart_time ) :
+                bodypart_id part, bool perm, int nintensity, const time_point &nstart_time ) :
             eff_type( peff_type ), duration( dur ), bp( part ),
             permanent( perm ), intensity( nintensity ), start_time( nstart_time ),
             source( source ) {
@@ -332,7 +332,7 @@ class effect
         /** Returns the targeted body_part of the effect. This is bp_null for untargeted effects. */
         bodypart_id get_bp() const;
         /** Sets the targeted body_part of an effect. */
-        void set_bp( const bodypart_str_id &part );
+        void set_bp( const bodypart_id &part );
 
         /** Returns true if an effect is permanent, i.e. it's duration does not decrease over time. */
         bool is_permanent() const;
@@ -459,7 +459,7 @@ class effect
     protected:
         const effect_type *eff_type;
         time_duration duration;
-        bodypart_str_id bp;
+        bodypart_id bp;
         bool permanent;
         int intensity;
         time_point start_time;

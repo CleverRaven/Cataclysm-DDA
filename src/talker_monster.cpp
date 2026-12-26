@@ -79,7 +79,7 @@ void talker_monster::add_effect( const efftype_id &new_effect, const time_durati
                                  const std::string &bp, bool permanent, bool force,
                                  int intensity )
 {
-    me_mon->add_effect( new_effect, dur, bodypart_str_id( bp ), permanent, intensity, force );
+    me_mon->add_effect( new_effect, dur, bodypart_id( bp ), permanent, intensity, force );
 }
 
 void talker_monster::remove_effect( const efftype_id &old_effect, const std::string &bp )
@@ -88,7 +88,7 @@ void talker_monster::remove_effect( const efftype_id &old_effect, const std::str
     if( "RANDOM" == bp ) {
         target_part = get_player_character().random_body_part( true );
     } else {
-        target_part = bodypart_str_id( bp );
+        target_part = bodypart_id( bp );
     }
     me_mon->remove_effect( old_effect, target_part );
 }

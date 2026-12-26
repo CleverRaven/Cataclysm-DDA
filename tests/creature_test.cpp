@@ -43,9 +43,19 @@ static void calculate_bodypart_distribution( const bool can_attack_high,
         const int hit_roll, const std::array<float, 12> &expected )
 {
     INFO( "hit roll = " << hit_roll );
-    std::map<bodypart_id, int> selected_part_histogram = {
-        { bodypart_id( "torso" ), 0 }, { bodypart_id( "head" ), 0 }, { bodypart_id( "eyes" ), 0 }, { bodypart_id( "mouth" ), 0 }, { bodypart_id( "arm_l" ), 0 }, { bodypart_id( "arm_r" ), 0 },
-        { bodypart_id( "hand_l" ), 0 }, { bodypart_id( "hand_r" ), 0 }, { bodypart_id( "leg_l" ), 0 }, { bodypart_id( "leg_r" ), 0 }, { bodypart_id( "foot_l" ), 0 }, { bodypart_id( "foot_r" ), 0 }
+    std::unordered_map<bodypart_id, int> selected_part_histogram = {
+        { body_part_torso, 0 },
+        { body_part_head, 0 },
+        { body_part_eyes, 0 },
+        { body_part_mouth, 0 },
+        { body_part_arm_l, 0 },
+        { body_part_arm_r, 0 },
+        { body_part_hand_l, 0 },
+        { body_part_hand_r, 0 },
+        { body_part_leg_l, 0 },
+        { body_part_leg_r, 0 },
+        { body_part_foot_l, 0 },
+        { body_part_foot_r, 0 }
     };
 
     npc &defender = spawn_npc( point_bub_ms::zero, "thug" );
@@ -66,7 +76,7 @@ static void calculate_bodypart_distribution( const bool can_attack_high,
     }
 
     int j = 0;
-    for( std::pair<const bodypart_id, int> weight : selected_part_histogram ) {
+    for( const std::pair<const bodypart_id, int> &weight : selected_part_histogram ) {
         INFO( body_part_name( weight.first ) );
         const double expected_proportion = expected[j] / total_weight;
         CHECK_THAT( weight.second, IsBinomialObservation( num_tests, expected_proportion ) );
@@ -103,12 +113,12 @@ TEST_CASE( "Check_distribution_of_attacks_to_body_parts_for_attackers_who_can_at
 TEST_CASE( "body_part_sorting_all", "[bodypart]" )
 {
     std::vector<bodypart_id> expected = {
-        bodypart_id( "head" ), bodypart_id( "eyes" ), bodypart_id( "mouth" ),
-        bodypart_id( "torso" ),
-        bodypart_id( "arm_l" ), bodypart_id( "hand_l" ),
-        bodypart_id( "arm_r" ), bodypart_id( "hand_r" ),
-        bodypart_id( "leg_l" ), bodypart_id( "foot_l" ),
-        bodypart_id( "leg_r" ), bodypart_id( "foot_r" )
+        body_part_head, body_part_eyes, body_part_mouth,
+        body_part_torso,
+        body_part_arm_l, body_part_hand_l,
+        body_part_arm_r, body_part_hand_r,
+        body_part_leg_l, body_part_foot_l,
+        body_part_leg_r, body_part_foot_r
     };
     std::vector<bodypart_id> observed =
         get_player_character().get_all_body_parts( get_body_part_flags::sorted );
@@ -118,9 +128,9 @@ TEST_CASE( "body_part_sorting_all", "[bodypart]" )
 TEST_CASE( "body_part_sorting_main", "[bodypart]" )
 {
     std::vector<bodypart_id> expected = {
-        bodypart_id( "head" ), bodypart_id( "torso" ),
-        bodypart_id( "arm_l" ), bodypart_id( "arm_r" ),
-        bodypart_id( "leg_l" ), bodypart_id( "leg_r" )
+        body_part_head, body_part_torso,
+        body_part_arm_l, body_part_arm_r,
+        body_part_leg_l, body_part_leg_r
     };
     std::vector<bodypart_id> observed =
         get_player_character().get_all_body_parts(

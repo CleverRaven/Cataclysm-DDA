@@ -48,8 +48,8 @@ static const damage_type_id damage_bullet( "bullet" );
 static const damage_type_id damage_cut( "cut" );
 static const damage_type_id damage_heat( "heat" );
 
-static const sub_bodypart_str_id sub_body_part_torso_lower( "torso_lower" );
-static const sub_bodypart_str_id sub_body_part_torso_upper( "torso_upper" );
+static const sub_bodypart_id sub_body_part_torso_lower( "torso_lower" );
+static const sub_bodypart_id sub_body_part_torso_upper( "torso_upper" );
 
 bool item::covers( const sub_bodypart_id &bp, bool check_ablative_armor ) const
 {
@@ -76,7 +76,7 @@ bool item::covers( const sub_bodypart_id &bp, bool check_ablative_armor ) const
     bool does_cover = false;
     bool subpart_cover = false;
 
-    iterate_covered_sub_body_parts_internal( get_side(), [&]( const sub_bodypart_str_id & covered ) {
+    iterate_covered_sub_body_parts_internal( get_side(), [&]( const sub_bodypart_id & covered ) {
         does_cover = does_cover || bp == covered;
     }, check_ablative_armor );
 
@@ -87,15 +87,15 @@ bool item::covers( const bodypart_id &bp, bool check_ablative_armor ) const
 {
     if( has_flag( flag_TOURNIQUET ) ) {
 
-        const std::optional<bodypart_str_id> pseudo_cover = get_pseudo_cover_location();
-        if( pseudo_cover.has_value() && pseudo_cover->id() == bp ) {
+        const std::optional<bodypart_id> pseudo_cover = get_pseudo_cover_location();
+        if( pseudo_cover.has_value() && pseudo_cover.value() == bp ) {
             return true;
         }
     }
 
     bool does_cover = false;
     bool subpart_cover = false;
-    iterate_covered_body_parts_internal( get_side(), [&]( const bodypart_str_id & covered ) {
+    iterate_covered_body_parts_internal( get_side(), [&]( const bodypart_id & covered ) {
         does_cover = does_cover || bp == covered;
     }, check_ablative_armor );
 
@@ -107,7 +107,7 @@ bool item::covers( const Character &p, const bp_type &bp_type, bool check_ablati
     bool does_cover = false;
     bool subpart_cover = false;
     for( const bodypart_id &bp : p.get_all_body_parts_of_type( bp_type ) ) {
-        iterate_covered_body_parts_internal( get_side(), [&]( const bodypart_str_id & covered ) {
+        iterate_covered_body_parts_internal( get_side(), [&]( const bodypart_id & covered ) {
             does_cover = does_cover || bp == covered;
         }, check_ablative_armor );
         if( !( does_cover || subpart_cover ) ) {
@@ -172,7 +172,7 @@ body_part_set item::get_covered_body_parts() const
 body_part_set item::get_covered_body_parts( const side s ) const
 {
     body_part_set res;
-    iterate_covered_body_parts_internal( s, [&]( const bodypart_str_id & bp ) {
+    iterate_covered_body_parts_internal( s, [&]( const bodypart_id & bp ) {
         res.set( bp );
     } );
     return res;
@@ -181,9 +181,9 @@ body_part_set item::get_covered_body_parts( const side s ) const
 namespace
 {
 
-const std::array<bodypart_str_id, 4> &left_side_parts()
+const std::array<bodypart_id, 4> &left_side_parts()
 {
-    static const std::array<bodypart_str_id, 4> result{ {
+    static const std::array<bodypart_id, 4> result{ {
             body_part_arm_l,
             body_part_hand_l,
             body_part_leg_l,
@@ -192,9 +192,9 @@ const std::array<bodypart_str_id, 4> &left_side_parts()
     return result;
 }
 
-const std::array<bodypart_str_id, 4> &right_side_parts()
+const std::array<bodypart_id, 4> &right_side_parts()
 {
-    static const std::array<bodypart_str_id, 4> result{ {
+    static const std::array<bodypart_id, 4> result{ {
             body_part_arm_r,
             body_part_hand_r,
             body_part_leg_r,
@@ -206,7 +206,7 @@ const std::array<bodypart_str_id, 4> &right_side_parts()
 } // namespace
 
 static void iterate_helper_sbp( const item *i, const side s,
-                                const std::function<void( const sub_bodypart_str_id & )> &cb )
+                                const std::function<void( const sub_bodypart_id & )> &cb )
 {
     const islot_armor *armor = i->find_armor_data();
     if( armor == nullptr ) {
@@ -216,12 +216,12 @@ static void iterate_helper_sbp( const item *i, const side s,
     for( const armor_portion_data &data : armor->sub_data ) {
         if( !data.sub_coverage.empty() ) {
             if( !armor->sided || s == side::BOTH || s == side::num_sides ) {
-                for( const sub_bodypart_str_id &bpid : data.sub_coverage ) {
+                for( const sub_bodypart_id &bpid : data.sub_coverage ) {
                     cb( bpid );
                 }
                 continue;
             }
-            for( const sub_bodypart_str_id &bpid : data.sub_coverage ) {
+            for( const sub_bodypart_id &bpid : data.sub_coverage ) {
                 if( bpid->part_side == s || bpid->part_side == side::BOTH ) {
                     cb( bpid );
                 }
@@ -231,7 +231,7 @@ static void iterate_helper_sbp( const item *i, const side s,
 }
 
 void item::iterate_covered_sub_body_parts_internal( const side s,
-        const std::function<void( const sub_bodypart_str_id & )> &cb,
+        const std::function<void( const sub_bodypart_id & )> &cb,
         bool check_ablative_armor ) const
 
 {
@@ -251,7 +251,7 @@ void item::iterate_covered_sub_body_parts_internal( const side s,
 }
 
 static void iterate_helper( const item *i, const side s,
-                            const std::function<void( const bodypart_str_id & )> &cb )
+                            const std::function<void( const bodypart_id & )> &cb )
 {
     const islot_armor *armor = i->find_armor_data();
     if( armor == nullptr ) {
@@ -265,12 +265,12 @@ static void iterate_helper( const item *i, const side s,
     for( const armor_portion_data &data : armor->data ) {
         if( data.covers.has_value() ) {
             if( !armor->sided || s == side::BOTH || s == side::num_sides ) {
-                for( const bodypart_str_id &bpid : data.covers.value() ) {
+                for( const bodypart_id &bpid : data.covers.value() ) {
                     cb( bpid );
                 }
                 continue;
             }
-            for( const bodypart_str_id &bpid : data.covers.value() ) {
+            for( const bodypart_id &bpid : data.covers.value() ) {
                 if( std::find( opposite_side_parts.begin(), opposite_side_parts.end(),
                                bpid ) == opposite_side_parts.end() ) {
                     cb( bpid );
@@ -281,7 +281,7 @@ static void iterate_helper( const item *i, const side s,
 }
 
 void item::iterate_covered_body_parts_internal( const side s,
-        const std::function<void( const bodypart_str_id & )> &cb,
+        const std::function<void( const bodypart_id & )> &cb,
         bool check_ablative_armor ) const
 {
     iterate_helper( this, s, cb );
@@ -479,18 +479,18 @@ void item::on_wear( Character &p )
                 continue;
             }
 
-            if( p.has_tourniquet_applied( bp.id() ) ) {
+            if( p.has_tourniquet_applied( bp ) ) {
                 continue;
             }
 
-            const std::optional<wound_severity> severity = p.get_bleeding_wound_severity( bp.id() );
+            const std::optional<wound_severity> severity = p.get_bleeding_wound_severity( bp );
             if( severity.has_value() && *severity >= wound_severity::MINOR ) {
                 tourniquet_candidates.emplace( *severity, bp );
             }
         }
 
         if( !tourniquet_candidates.empty() ) {
-            const std::string str = tourniquet_candidates.rbegin()->second.id().str();
+            const std::string str = tourniquet_candidates.rbegin()->second.str();
             set_var( "location", str );
         }
     }
@@ -547,7 +547,7 @@ int item::get_avg_encumber( const Character &p, encumber_flags flags ) const
 
     for( const armor_portion_data &entry : t->data ) {
         if( entry.covers.has_value() ) {
-            for( const bodypart_str_id &limb : entry.covers.value() ) {
+            for( const bodypart_id &limb : entry.covers.value() ) {
                 if( !p.has_part( limb ) ) {
                     continue;
                 }
@@ -689,7 +689,7 @@ static void get_layer_helper( const item *i, bodypart_id bp, std::set<layer_leve
         if( !data.covers.has_value() ) {
             continue;
         }
-        for( const bodypart_str_id &bpid : data.covers.value() ) {
+        for( const bodypart_id &bpid : data.covers.value() ) {
             if( bp == bpid ) {
                 layers.insert( data.layers.begin(), data.layers.end() );
             }
@@ -731,7 +731,7 @@ std::vector<layer_level> item::get_layer( sub_bodypart_id sbp ) const
     }
 
     for( const armor_portion_data &data : t->sub_data ) {
-        for( const sub_bodypart_str_id &bpid : data.sub_coverage ) {
+        for( const sub_bodypart_id &bpid : data.sub_coverage ) {
             if( sbp == bpid ) {
                 // if the item has additional pockets and is on the torso it should also be strapped
                 if( ( sbp == sub_body_part_torso_upper || sbp == sub_body_part_torso_lower ) &&
@@ -831,7 +831,7 @@ int item::get_avg_coverage( const body_part_set &relevant_parts,
     int avg_ctr = 0;
     for( const armor_portion_data &entry : t->data ) {
         if( entry.covers.has_value() ) {
-            for( const bodypart_str_id &limb : entry.covers.value() ) {
+            for( const bodypart_id &limb : entry.covers.value() ) {
                 if( !relevant_parts.test( limb ) ) {
                     continue;
                 }
@@ -935,7 +935,7 @@ const armor_portion_data *item::portion_for_bodypart( const bodypart_id &bodypar
         return nullptr;
     }
     for( const armor_portion_data &entry : t->data ) {
-        if( entry.covers.has_value() && entry.covers->test( bodypart.id() ) ) {
+        if( entry.covers.has_value() && entry.covers->test( bodypart ) ) {
             return &entry;
         }
     }
@@ -949,7 +949,7 @@ const armor_portion_data *item::portion_for_bodypart( const sub_bodypart_id &bod
         return nullptr;
     }
     for( const armor_portion_data &entry : t->sub_data ) {
-        for( const sub_bodypart_str_id &tmp : entry.sub_coverage ) {
+        for( const sub_bodypart_id &tmp : entry.sub_coverage ) {
             const sub_bodypart_id &subpart = tmp;
             if( subpart == bodypart ) {
                 return &entry;
@@ -983,7 +983,7 @@ float item::get_thickness( const bodypart_id &bp ) const
         if( !data.covers.has_value() ) {
             continue;
         }
-        for( const bodypart_str_id &bpid : data.covers.value() ) {
+        for( const bodypart_id &bpid : data.covers.value() ) {
             if( bp == bpid ) {
                 avg_thickness = data.avg_thickness;
                 break;
@@ -1019,11 +1019,11 @@ float item::get_thickness( const sub_bodypart_id &bp ) const
     return get_thickness( bp->parent );
 }
 
-std::optional<bodypart_str_id> item::get_pseudo_cover_location() const
+std::optional<bodypart_id> item::get_pseudo_cover_location() const
 {
     const std::string location( get_var( "location" ) );
     if( location != "" ) {
-        return bodypart_str_id( location );
+        return bodypart_id( location );
     }
 
     return std::nullopt;
@@ -1059,7 +1059,7 @@ int item::get_warmth( const bodypart_id &bp ) const
         // if it doesn't have sublocations it has 100% covered
         limb_coverage = 100;
     } else {
-        for( const sub_bodypart_str_id &sbp : bp->sub_parts ) {
+        for( const sub_bodypart_id &sbp : bp->sub_parts ) {
             if( !covers( sbp, check_ablative_armor ) ) {
                 continue;
             }
@@ -1095,7 +1095,7 @@ void item::get_warmth_by_bodypart( std::vector<std::pair<bodypart_id, int>> &res
     const int warmth = get_warmth();
 
     body_part_set covered_bodyparts;
-    iterate_covered_body_parts_internal( side, [&]( const bodypart_str_id & bp ) {
+    iterate_covered_body_parts_internal( side, [&]( const bodypart_id & bp ) {
         covered_bodyparts.set( bp );
     }, false );
     result.reserve( covered_bodyparts.count() );
@@ -1106,19 +1106,19 @@ void item::get_warmth_by_bodypart( std::vector<std::pair<bodypart_id, int>> &res
         } );
     };
 
-    for( const bodypart_str_id &bp : covered_bodyparts ) {
-        result.emplace_back( bp.id(), has_sublocations() ? 0 : warmth );
+    for( const bodypart_id &bp : covered_bodyparts ) {
+        result.emplace_back( bp, has_sublocations() ? 0 : warmth );
     }
 
     if( has_sublocations() ) {
         // Dedupe, `iterate_covered_sub_body_parts_internal` can call cb few times for single sub-bp
-        cata::flat_set<sub_bodypart_str_id> covered_sub_bodyparts;
-        iterate_covered_sub_body_parts_internal( side, [&]( const sub_bodypart_str_id & sbp ) {
+        cata::flat_set<sub_bodypart_id> covered_sub_bodyparts;
+        iterate_covered_sub_body_parts_internal( side, [&]( const sub_bodypart_id & sbp ) {
             covered_sub_bodyparts.insert( sbp );
         }, false );
 
-        for( const sub_bodypart_str_id &sbp : covered_sub_bodyparts ) {
-            const bodypart_id bp = sbp->parent.id();
+        for( const sub_bodypart_id &sbp : covered_sub_bodyparts ) {
+            const bodypart_id bp = sbp->parent;
             const auto entry = find_result( bp );
             if( entry != result.end() ) {
                 entry->second += sbp->max_coverage;
@@ -1138,7 +1138,7 @@ void item::get_warmth_by_bodypart( std::vector<std::pair<bodypart_id, int>> &res
             }
             pocket->front().get_warmth_by_bodypart( ablative_warmth );
             for( const auto &[bp, w] : ablative_warmth ) {
-                if( !covered_bodyparts.test( bp.id() ) ) {
+                if( !covered_bodyparts.test( bp ) ) {
                     continue;
                 }
                 const auto entry = find_result( bp );
@@ -1305,7 +1305,7 @@ std::vector<const part_material *> item::armor_made_of( const bodypart_id &bp ) 
         if( !d.covers.has_value() ) {
             continue;
         }
-        for( const bodypart_str_id &bpid : d.covers.value() ) {
+        for( const bodypart_id &bpid : d.covers.value() ) {
             if( bp != bpid ) {
                 continue;
             }
@@ -1351,7 +1351,7 @@ std::vector<const part_material *> item::armor_made_of( const sub_bodypart_id &b
         if( d.sub_coverage.empty() ) {
             continue;
         }
-        for( const sub_bodypart_str_id &bpid : d.sub_coverage ) {
+        for( const sub_bodypart_id &bpid : d.sub_coverage ) {
             if( bp != bpid ) {
                 continue;
             }

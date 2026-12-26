@@ -49,7 +49,7 @@ struct damage_type {
 
     // Applies damage type on-damage effects
     void ondamage_effects( Creature *source, Creature *target,
-                           bodypart_str_id bp, double total_damage = 0.0,
+                           bodypart_id bp, double total_damage = 0.0,
                            double damage_taken = 0.0 ) const;
 
     static void load_damage_types( const JsonObject &jo, const std::string &src );
@@ -165,7 +165,7 @@ struct damage_instance {
 
     // Applies damage type on-damage effects for all damage units
     void ondamage_effects( Creature *source, Creature *target, const damage_instance &premitigated,
-                           bodypart_str_id bp ) const;
+                           bodypart_id bp ) const;
 
     // calculates damage taking barrel length into consideration for the amount
     damage_instance di_considering_length( units::length barrel_length ) const;

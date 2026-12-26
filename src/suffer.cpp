@@ -228,7 +228,7 @@ static float addiction_scaling( float at_min, float at_max, float add_lvl )
 
 void suffer::water_damage( Character &you )
 {
-    for( const std::pair<const bodypart_str_id, bodypart> &elem : you.get_body() ) {
+    for( const std::pair<const bodypart_id, bodypart> &elem : you.get_body() ) {
         const float wetness_percentage = elem.second.get_wetness_percentage();
         float dmg_float = you.enchantment_cache->modify_value( enchant_vals::mod::WEAKNESS_TO_WATER,
                           0 ) * wetness_percentage / 100;
@@ -1592,7 +1592,7 @@ void suffer::from_tourniquet( Character &you )
 
     for( const bodypart_id &bp : you.get_all_body_parts( get_body_part_flags::only_main ) ) {
 
-        if( you.has_tourniquet_worn( bp.id() ) ) {
+        if( you.has_tourniquet_worn( bp ) ) {
             you.mod_pain( 1, bp );
             // todo: reduce limb score of bodypart over time
             you.add_msg_player_or_npc( m_bad, _( "Your tourniquet hurts you." ),
@@ -1976,7 +1976,7 @@ void Character::drench( int saturation, const body_part_set &flags, bool ignore_
     for( const bodypart_id &bp : get_all_body_parts() ) {
         // Different body parts have different size, they can only store so much water
         int bp_wetness_max = 0;
-        if( flags.test( bp.id() ) ) {
+        if( flags.test( bp ) ) {
             bp_wetness_max = get_part_drench_capacity( bp );
         }
 
@@ -2046,7 +2046,7 @@ void Character::apply_wetness_morale( units::temperature temperature )
         }
 
         int bp_morale = 0;
-        const bool is_friendly = wet_friendliness.test( bp.id() );
+        const bool is_friendly = wet_friendliness.test( bp );
         const int effective_drench = part_drench - part_ignored;
         if( is_friendly ) {
             // Using entire bonus from mutations and then some "human" bonus

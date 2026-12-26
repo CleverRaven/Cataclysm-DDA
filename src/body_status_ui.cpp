@@ -5,6 +5,7 @@
 
 #include "avatar_action.h"
 #include "bodygraph.h"
+#include "bodypart.h"
 #include "character.h"
 #include "character_attire.h"
 #include "color.h"
@@ -90,9 +91,9 @@ const bodygraph_part_info &body_status_uistate::get_selected_partlist() const
 
 std::string bodygraph_part_info::get_part() const
 {
-    const sub_bodypart_str_id selected_subpart = sbp_id;
+    const sub_bodypart_id selected_subpart = sbp_id;
     return !sbp_id.is_null() ? selected_subpart->id.str() :
-           bp_id.id().str();
+           bp_id.str();
 }
 
 void body_status_uistate::init()
@@ -109,7 +110,7 @@ void body_status_uistate::init()
 void body_status_uistate::update_sorted_armor()
 {
     sort_armor_categories.clear();
-    sort_armor_categories.emplace_back( bodypart_str_id::NULL_ID() );
+    sort_armor_categories.emplace_back( bodypart_id::NULL_ID() );
     for( bodypart_id bp_id : all_bodyparts ) {
         sort_armor_categories.emplace_back( bp_id );
     }
@@ -126,7 +127,7 @@ void body_status_uistate::prepare_bodyparts_compact()
 
     all_bodyparts_compact.clear();
     for( const bodypart_id &cover : all_bodyparts ) {
-        if( cover == bodypart_str_id::NULL_ID() ) {
+        if( cover == bodypart_id::NULL_ID() ) {
             continue;
         }
         if( !displayed_character.worn.items_cover_opposite_bp( displayed_character, cover ) ||
@@ -273,7 +274,7 @@ void body_status_ui::upon_switching_tab()
             if( !bs_uistate.parent_bodypart.has_value() ) {
                 bs_uistate.displayed_graph_id = bodygraph_full_body;
             } else {
-                const std::string bpid_str = bs_uistate.parent_bodypart->id().str();
+                const std::string bpid_str = bs_uistate.parent_bodypart->str();
                 bodygraph_id nested_bodygraph = bodygraph_id( bpid_str );
                 bs_uistate.displayed_graph_id = nested_bodygraph.is_valid() ? nested_bodygraph :
                                                 bodygraph_full_body;
@@ -883,11 +884,11 @@ void body_status_ui_impl::draw_bodygraph()
                                      bs_uistate.selected_bodypart->id.str();
             break;
         case body_status_tab::BS_TAB_MEDICAL:
-            bodypart_or_subpart_id = bs_uistate.selected_bodypart.id().str();
+            bodypart_or_subpart_id = bs_uistate.selected_bodypart.str();
             break;
         case body_status_tab::BS_TAB_SORT_ARMOR:
             // if a specific limb is selected
-            bodypart_or_subpart_id = bs_uistate.sort_armor_category.id().str();
+            bodypart_or_subpart_id = bs_uistate.sort_armor_category.str();
             break;
         default:
             break;

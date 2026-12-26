@@ -30,25 +30,22 @@ class Creature;
 class JsonObject;
 class JsonOut;
 class time_duration;
-struct body_part_type;
 struct localized_comparator;
 template <typename E> struct enum_traits;
 template <typename T> class generic_factory;
 
-using bodypart_id = int_id<body_part_type>;
-
-extern const bodypart_str_id body_part_head;
-extern const bodypart_str_id body_part_eyes;
-extern const bodypart_str_id body_part_mouth;
-extern const bodypart_str_id body_part_torso;
-extern const bodypart_str_id body_part_arm_l;
-extern const bodypart_str_id body_part_arm_r;
-extern const bodypart_str_id body_part_hand_l;
-extern const bodypart_str_id body_part_hand_r;
-extern const bodypart_str_id body_part_leg_l;
-extern const bodypart_str_id body_part_foot_l;
-extern const bodypart_str_id body_part_leg_r;
-extern const bodypart_str_id body_part_foot_r;
+extern const bodypart_id body_part_head;
+extern const bodypart_id body_part_eyes;
+extern const bodypart_id body_part_mouth;
+extern const bodypart_id body_part_torso;
+extern const bodypart_id body_part_arm_l;
+extern const bodypart_id body_part_arm_r;
+extern const bodypart_id body_part_hand_l;
+extern const bodypart_id body_part_hand_r;
+extern const bodypart_id body_part_leg_l;
+extern const bodypart_id body_part_foot_l;
+extern const bodypart_id body_part_leg_r;
+extern const bodypart_id body_part_foot_r;
 
 // The order is important ; pldata.h has to be in the same order
 enum body_part : int {
@@ -202,11 +199,11 @@ struct body_part_type {
          * this allows for the ability to group limbs or determine a limb of a certain type
          */
 
-        std::vector<std::pair<bodypart_str_id, mod_id>> src;
+        std::vector<std::pair<bodypart_id, mod_id>> src;
 
         /** Sub-location of the body part used for encumbrance, coverage and determining protection
          */
-        std::vector<sub_bodypart_str_id> sub_parts;
+        std::vector<sub_bodypart_id> sub_parts;
 
         std::map<units::mass, int> encumbrance_per_weight;
 
@@ -219,14 +216,14 @@ struct body_part_type {
         damage_instance damage;
 
     public:
-        bodypart_str_id id;
+        bodypart_id id;
         // "Parent" of this part for damage purposes - main parts are their own "parents"
-        bodypart_str_id main_part;
+        bodypart_id main_part;
         // "Parent" of this part for connectedness - should be next part towards head.
         // Head connects to itself.
-        bodypart_str_id connected_to;
+        bodypart_id connected_to;
         // A part that has no opposite is its own opposite (that's pretty Zen)
-        bodypart_str_id opposite_part;
+        bodypart_id opposite_part;
 
         // A weighted list of limb types. The type with the highest weight is the primary type
         std::map<bp_type, float> limbtypes;
@@ -322,7 +319,7 @@ struct body_part_type {
 
         // These limbs should be covered by armor covering this limb (1:1 coverage)
         // TODO: Coverage/Encumbrance multiplier
-        std::optional<bodypart_str_id> similar_bodypart;
+        std::optional<bodypart_id> similar_bodypart;
 
         weighted_int_list<bp_wounds> potential_wounds;
 
@@ -391,7 +388,7 @@ struct body_part_type {
         static std::set<translation, localized_comparator> consolidate( std::vector<bodypart_id>
                 &covered );
 
-        std::vector<bodypart_str_id> get_all_combined_similar_bodyparts() const;
+        std::vector<bodypart_id> get_all_combined_similar_bodyparts() const;
         bool can_bleed() const;
         bool support_using_tourniquet() const;
 };
@@ -428,8 +425,6 @@ struct encumbrance_data {
 
     bool add_sub_location( layer_level level, sub_bodypart_id sbp );
 
-    bool add_sub_location( layer_level level, sub_bodypart_str_id sbp );
-
     void layer( const layer_level level, const int encumbrance, bool conflicts ) {
         layer_penalty_details[static_cast<size_t>( level )].layer( encumbrance, conflicts );
     }
@@ -449,7 +444,7 @@ struct encumbrance_data {
 class bodypart
 {
     private:
-        bodypart_str_id id;
+        bodypart_id id;
 
         int hp_cur = 0;
         int hp_max = 0;
@@ -476,8 +471,8 @@ class bodypart
         // If the limb score is affected by a skill, adjust it by the skill's level (used for swimming)
         float skill_adjusted_limb_value( float val, int skill ) const;
     public:
-        bodypart(): id( bodypart_str_id::NULL_ID() ), mut_drench() {}
-        explicit bodypart( bodypart_str_id id ): id( id ), hp_cur( id->base_hp ), hp_max( id->base_hp ),
+        bodypart(): id( bodypart_id::NULL_ID() ), mut_drench() {}
+        explicit bodypart( bodypart_id id ): id( id ), hp_cur( id->base_hp ), hp_max( id->base_hp ),
             mut_drench() {}
 
         bodypart_id get_id() const;
@@ -587,7 +582,7 @@ class bodypart
 };
 
 /** Returns the new id for old token */
-const bodypart_str_id &convert_bp( body_part bp );
+const bodypart_id &convert_bp( body_part bp );
 
 /** Returns the opposite side. */
 side opposite_side( side s );

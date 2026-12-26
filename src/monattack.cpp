@@ -3480,7 +3480,7 @@ bool mattack::slimespring( monster *z )
             // Yes, your slime microbian(s) handle/don't all Bad Damage at the same time.
             for( const bodypart_id &bp_healed :
                  player_character.get_all_body_parts( get_body_part_flags::only_main ) ) {
-                if( player_character.has_effect( effect_bite, bp_healed.id() ) ) {
+                if( player_character.has_effect( effect_bite, bp_healed ) ) {
                     if( one_in( 3 ) ) {
                         player_character.remove_effect( effect_bite, bp_healed );
                         add_msg( m_good, _( "The slime cleans you out!" ) );
@@ -3488,7 +3488,7 @@ bool mattack::slimespring( monster *z )
                         add_msg( _( "The slime flows over you, but your gouges still ache." ) );
                     }
                 }
-                if( player_character.has_effect( effect_bleed, bp_healed.id() ) ) {
+                if( player_character.has_effect( effect_bleed, bp_healed ) ) {
                     if( one_in( 2 ) ) {
                         effect &e = player_character.get_effect( effect_bleed, bp_healed );
                         e.mod_duration( -e.get_int_dur_factor() * rng( 1, 5 ) );
@@ -4107,7 +4107,7 @@ bool mattack::bio_op_takedown( monster *z )
         return true;
     }
     // Yes, it has the CQC bionic.
-    bodypart_id hit = bodypart_str_id::NULL_ID();
+    bodypart_id hit = bodypart_id::NULL_ID();
     if( one_in( 2 ) ) {
         hit = body_part_leg_l;
     } else {

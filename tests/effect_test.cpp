@@ -29,7 +29,7 @@
 
 class Creature;
 
-static const bodypart_str_id body_part_test_torso( "test_torso" );
+static const bodypart_id body_part_test_torso( "test_torso" );
 
 static const damage_type_id damage_cut( "cut" );
 
@@ -73,13 +73,13 @@ static void check_effect_init( const std::string &eff_name,
 {
     const efftype_id eff_id( eff_name );
     const effect_type &type = eff_id.obj();
-    const bodypart_str_id bp( bp_name );
+    const bodypart_id bp( bp_name );
 
     effect effect_obj( effect_source::empty(), &type, requested_dur, bp, permanent, requested_int,
                        start_time );
 
     CHECK( expected_dur == effect_obj.get_duration() );
-    CHECK( bp.id() == effect_obj.get_bp() );
+    CHECK( bp == effect_obj.get_bp() );
     CHECK( permanent == effect_obj.is_permanent() );
     CHECK( expected_int == effect_obj.get_intensity() );
     CHECK( start_time == effect_obj.get_start_time() );
@@ -115,7 +115,7 @@ TEST_CASE( "effect_duration", "[effect][duration]" )
 {
     // "debugged" and "intensified" effects come from JSON effect data (data/mods/TEST_DATA/effects.json)
     effect eff_debugged( effect_source::empty(), &effect_debugged.obj(), 1_turns,
-                         bodypart_str_id::NULL_ID(),
+                         bodypart_id::NULL_ID(),
                          false, 1, calendar::turn );
 
     // Current duration from effect initialization
@@ -145,7 +145,7 @@ TEST_CASE( "effect_duration", "[effect][duration]" )
     // a duration of 3000 or higher.
     SECTION( "set_duration modifies intensity if effect is duration-based" ) {
         effect eff_intense( effect_source::empty(), &effect_intensified.obj(), 1_turns,
-                            bodypart_str_id::NULL_ID(),
+                            bodypart_id::NULL_ID(),
                             false, 1, calendar::turn );
         REQUIRE( eff_intense.get_int_dur_factor() == 1_minutes );
 
@@ -190,7 +190,7 @@ TEST_CASE( "effect_duration", "[effect][duration]" )
 TEST_CASE( "effect_intensity", "[effect][intensity]" )
 {
     effect eff_debugged( effect_source::empty(), &effect_debugged.obj(), 3_turns,
-                         bodypart_str_id::NULL_ID(),
+                         bodypart_id::NULL_ID(),
                          false, 1, calendar::turn );
 
     REQUIRE( eff_debugged.get_intensity() == 1 );
@@ -217,7 +217,7 @@ TEST_CASE( "effect_intensity", "[effect][intensity]" )
 TEST_CASE( "effect_intensity_removal", "[effect][intensity]" )
 {
     effect eff_test_int_remove( effect_source::empty(), &effect_test_int_remove.obj(), 3_turns,
-                                bodypart_str_id::NULL_ID(),
+                                bodypart_id::NULL_ID(),
                                 false, 1, calendar::turn );
 
     REQUIRE( eff_test_int_remove.get_intensity() == 1 );
@@ -233,7 +233,7 @@ TEST_CASE( "effect_intensity_removal", "[effect][intensity]" )
 TEST_CASE( "max_effective_intensity", "[effect][max][intensity]" )
 {
     effect eff_maxed( effect_source::empty(), &effect_max_effected.obj(), 3_turns,
-                      bodypart_str_id::NULL_ID(),
+                      bodypart_id::NULL_ID(),
                       false, 1, calendar::turn );
 
     REQUIRE( eff_maxed.get_intensity() == 1 );
@@ -278,7 +278,7 @@ TEST_CASE( "effect_decay", "[effect][decay]" )
 
     SECTION( "decay reduces effect duration by 1 turn and triggers intensity decay" ) {
         effect eff_debugged( effect_source::empty(), &effect_debugged.obj(), 2_turns,
-                             bodypart_str_id::NULL_ID(),
+                             bodypart_id::NULL_ID(),
                              false, 5, calendar::turn );
         // Ensure it will last 2 turns, and is not permanent/paused
         REQUIRE( to_turns<int>( eff_debugged.get_duration() ) == 2 );
@@ -306,12 +306,12 @@ TEST_CASE( "effect_decay", "[effect][decay]" )
         CHECK( rem_bps.size() == 1 );
         // Effect ID and body part are pushed to the arrays
         CHECK( rem_ids.front() == eff_debugged.get_id() );
-        CHECK( rem_bps.front() == bodypart_id( "bp_null" ) );
+        CHECK( rem_bps.front() == bodypart_id::NULL_ID() );
     }
 
     SECTION( "decay does not reduce paused/permanent effect duration" ) {
         effect eff_debugged( effect_source::empty(), &effect_debugged.obj(), 2_turns,
-                             bodypart_str_id::NULL_ID(),
+                             bodypart_id::NULL_ID(),
                              true, 1, calendar::turn );
         // Ensure it will last 2 turns, and is permanent/paused
         REQUIRE( to_turns<int>( eff_debugged.get_duration() ) == 2 );
@@ -326,7 +326,7 @@ TEST_CASE( "effect_decay", "[effect][decay]" )
 
     SECTION( "intensity decay triggers on the appropriate turns" ) {
         effect eff_debugged( effect_source::empty(), &effect_debugged.obj(), 1_hours,
-                             bodypart_str_id::NULL_ID(),
+                             bodypart_id::NULL_ID(),
                              false, 10, calendar::turn );
         // Ensure it has a decay tick  of 2 turns and a decay step of -1, and int removal is allwed
         // Also check max duration
@@ -384,13 +384,13 @@ TEST_CASE( "effect_decay", "[effect][decay]" )
         REQUIRE( !rem_ids.empty() );
         CHECK( rem_ids.front() == eff_debugged.get_id() );
         REQUIRE( !rem_ids.empty() );
-        CHECK( rem_bps.front() == bodypart_id( "bp_null" ) );
+        CHECK( rem_bps.front() == bodypart_id::NULL_ID() );
 
     }
 
     SECTION( "int_decay_remove == false protects an effect from removal" ) {
         effect eff_test_int_remove( effect_source::empty(), &effect_test_int_remove.obj(), 3_turns,
-                                    bodypart_str_id::NULL_ID(),
+                                    bodypart_id::NULL_ID(),
                                     false, 3, calendar::turn );
         // Ensure it has the -2 int decay step, is protected from removal and has a decay tick of 1
         REQUIRE( eff_test_int_remove.get_int_decay_step() == -2 );
@@ -438,7 +438,7 @@ TEST_CASE( "effect_decay", "[effect][decay]" )
         REQUIRE( !rem_ids.empty() );
         CHECK( rem_ids.front() == eff_test_int_remove.get_id() );
         REQUIRE( !rem_ids.empty() );
-        CHECK( rem_bps.front() == bodypart_id( "bp_null" ) );
+        CHECK( rem_bps.front() == bodypart_id::NULL_ID() );
 
     }
 }
@@ -485,7 +485,7 @@ TEST_CASE( "effect_display_and_speed_name_may_vary_with_intensity",
         // "name": [ "Whoa", "Wut?", "Wow!" ]
         // "max_intensity": 3
         effect eff_intense( effect_source::empty(), &effect_intensified.obj(), 1_turns,
-                            bodypart_str_id::NULL_ID(), false, 1, calendar::turn );
+                            bodypart_id::NULL_ID(), false, 1, calendar::turn );
         REQUIRE( eff_intense.get_max_intensity() == 3 );
 
         // use_name_ints is true if there are names for each intensity
@@ -518,7 +518,7 @@ TEST_CASE( "effect_display_and_speed_name_may_vary_with_intensity",
         // "name": [ "Debugged" ]
         // "speed_name": "Optimized"
         effect eff_debugged( effect_source::empty(), &effect_debugged.obj(), 1_minutes,
-                             bodypart_str_id::NULL_ID(), false, 1, calendar::turn );
+                             bodypart_id::NULL_ID(), false, 1, calendar::turn );
 
         THEN( "disp_name has the name, and current intensity if > 1" ) {
             eff_debugged.set_intensity( 1 );
@@ -578,15 +578,15 @@ TEST_CASE( "effect_body_part", "[effect][bodypart]" )
     effect eff_grabbed( effect_source::empty(), &effect_grabbed.obj(), 1_turns, body_part_arm_r, false,
                         1,
                         calendar::turn );
-    CHECK( eff_grabbed.get_bp() == body_part_arm_r.id() );
+    CHECK( eff_grabbed.get_bp() == body_part_arm_r );
     // Switch to left arm
     eff_grabbed.set_bp( body_part_arm_l );
-    CHECK( eff_grabbed.get_bp() == body_part_arm_l.id() );
-    CHECK_FALSE( eff_grabbed.get_bp() == body_part_arm_r.id() );
+    CHECK( eff_grabbed.get_bp() == body_part_arm_l );
+    CHECK_FALSE( eff_grabbed.get_bp() == body_part_arm_r );
     // Back to right arm
     eff_grabbed.set_bp( body_part_arm_r );
-    CHECK( eff_grabbed.get_bp() == body_part_arm_r.id() );
-    CHECK_FALSE( eff_grabbed.get_bp() == body_part_arm_l.id() );
+    CHECK( eff_grabbed.get_bp() == body_part_arm_r );
+    CHECK_FALSE( eff_grabbed.get_bp() == body_part_arm_l );
 }
 
 // Effect modifiers
@@ -602,7 +602,7 @@ TEST_CASE( "effect_modifiers", "[effect][modifier]" )
 {
     SECTION( "base_mods apply equally for any intensity" ) {
         effect eff_debugged( effect_source::empty(), &effect_debugged.obj(), 1_minutes,
-                             bodypart_str_id::NULL_ID(),
+                             bodypart_id::NULL_ID(),
                              false, 1, calendar::turn );
 
         CHECK( eff_debugged.get_mod( "STR" ) == 1 );
@@ -617,7 +617,7 @@ TEST_CASE( "effect_modifiers", "[effect][modifier]" )
     // Scaling mods - vary based on intensity
     SECTION( "scaling_mods vary based on intensity" ) {
         effect eff_intense( effect_source::empty(), &effect_intensified.obj(), 1_turns,
-                            bodypart_str_id::NULL_ID(),
+                            bodypart_id::NULL_ID(),
                             false, 1, calendar::turn );
         REQUIRE( eff_intense.get_max_intensity() == 3 );
 
@@ -668,7 +668,7 @@ TEST_CASE( "bleed_effect_attribution", "[effect][bleed][monster]" )
         WHEN( "when player cuts monster" ) {
             REQUIRE( test_monster.get_hp() == test_monster.get_hp_max() );
             THEN( "bleed effect gets attributed to player" ) {
-                test_monster.deal_damage( player.as_character(), bodypart_str_id::NULL_ID(), cut_damage );
+                test_monster.deal_damage( player.as_character(), bodypart_id::NULL_ID(), cut_damage );
                 const effect &bleed = test_monster.get_effect( effect_bleed );
                 CHECK( test_monster.get_hp() < test_monster.get_hp_max() );
                 CHECK( !bleed.is_null() );

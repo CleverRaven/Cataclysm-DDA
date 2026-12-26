@@ -706,7 +706,7 @@ TEST_CASE( "npc-movement" )
                 guy->normalize();
                 guy->randomize();
                 guy->remove_worn_items_with( [&]( const item & armor ) {
-                    return armor.covers( bodypart_id( "foot_r" ) ) || armor.covers( bodypart_id( "foot_l" ) );
+                    return armor.covers( body_part_foot_r ) || armor.covers( body_part_foot_l );
                 } );
                 REQUIRE( !guy->is_immune_field( fd_acid ) );
                 guy->spawn_at_precise( get_map().get_abs( p ) );
@@ -1302,13 +1302,12 @@ TEST_CASE( "npc_bodytemp_updates_during_turn", "[npc][needs]" )
         calendar::turn = calendar::turn_zero + 10_seconds;
         npc &guy = spawn_npc( { 50, 50 }, "test_talker" );
         clear_character( guy, true );
-        const bodypart_id bp_torso( "torso" );
-        guy.set_part_wetness( bp_torso, guy.get_part_drench_capacity( bp_torso ) );
+        guy.set_part_wetness( body_part_torso, guy.get_part_drench_capacity( body_part_torso ) );
 
         guy.npc_update_body();
 
         // update_body_wetness adds effect_wet deterministically when wetness > 0
-        CHECK( guy.has_effect( effect_wet, bp_torso ) );
+        CHECK( guy.has_effect( effect_wet, body_part_torso ) );
     }
 
     SECTION( "on_load catch-up recomputes bodytemp" ) {

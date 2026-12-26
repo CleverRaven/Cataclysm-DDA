@@ -17,7 +17,6 @@
 #include <imgui/imgui.h>
 
 #include "avatar.h"
-#include "bodypart.h"
 #include "calendar.h"
 #include "character.h"
 #include "character_id.h"
@@ -170,7 +169,7 @@ std::function<std::string()> avatar_hp_per_bp()
             if( !out.empty() ) {
                 out += ' ';
             }
-            out += string_format( "%s=%d", bp.id().str(),
+            out += string_format( "%s=%d", bp.str(),
                                   a.get_part_hp_cur( bp ) );
         }
         return out;

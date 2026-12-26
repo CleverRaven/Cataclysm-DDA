@@ -248,12 +248,12 @@ void body_status_uistate::prepare_partlist()
     for( const auto &bgp : displayed_graph_id->parts ) {
         for( const bodypart_id &bid : bgp.second.bodyparts ) {
 
-            partlist.emplace_back( bid, sub_bodypart_str_id::NULL_ID(),
+            partlist.emplace_back( bid, sub_bodypart_id::NULL_ID(),
                                    &bgp.second, displayed_character.has_part( bid, body_part_filter::equivalent ) );
         }
         for( const sub_bodypart_id &sid : bgp.second.sub_bodyparts ) {
-            const bodypart_id bid = sid->parent.id();
-            partlist.emplace_back( bid, sid.id(), &bgp.second,
+            const bodypart_id bid = sid->parent;
+            partlist.emplace_back( bid, sid, &bgp.second,
                                    displayed_character.has_part( bid, body_part_filter::equivalent ) );
         }
     }
@@ -291,13 +291,13 @@ void body_status_uistate::prepare_infolist()
     std::set<sub_bodypart_id> sub_parts;
 
     // this might be null need to test for nullbp as this all continues
-    if( selected_part.sbp_id != sub_bodypart_str_id::NULL_ID() ) {
+    if( selected_part.sbp_id != sub_bodypart_id::NULL_ID() ) {
         sub_parts.emplace( selected_part.sbp_id->id );
     } else {
-        for( const sub_bodypart_str_id &sbp : bp->sub_parts ) {
+        for( const sub_bodypart_id &sbp : bp->sub_parts ) {
             // don't worry about secondary sub parts would just make things confusing
             if( !sbp->secondary ) {
-                sub_parts.emplace( sbp.id() );
+                sub_parts.emplace( sbp );
             }
         }
     }

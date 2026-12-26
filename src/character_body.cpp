@@ -36,7 +36,6 @@
 #include "rng.h"
 #include "stomach.h"
 #include "string_formatter.h"
-#include "subbodypart.h"
 #include "translation.h"
 #include "translations.h"
 #include "type_id.h"
@@ -716,7 +715,7 @@ void Character::update_bodytemp()
         } else if( temp_after > BODYTEMP_SCORCHING && !heat_immune ) {
             add_effect( effect_hot, 1_turns, bp, true, 3 );
             // if a main part and past the additional threshold for heat tolerance
-            if( bp->main_part == bp.id() && temp_after > BODYTEMP_SCORCHING + BODYTEMP_THRESHOLD ) {
+            if( bp->main_part == bp && temp_after > BODYTEMP_SCORCHING + BODYTEMP_THRESHOLD ) {
                 add_effect( effect_hot_speed, 1_turns, bp, true, 3 );
             } else {
                 add_effect( effect_hot_speed, 1_turns, bp, true, 2 );
@@ -724,7 +723,7 @@ void Character::update_bodytemp()
         } else if( temp_after > BODYTEMP_VERY_HOT && !heat_immune ) {
             add_effect( effect_hot, 1_turns, bp, true, 2 );
             // if a main part and past the additional threshold for heat tolerance
-            if( bp->main_part == bp.id() && temp_after > BODYTEMP_VERY_HOT + BODYTEMP_THRESHOLD ) {
+            if( bp->main_part == bp && temp_after > BODYTEMP_VERY_HOT + BODYTEMP_THRESHOLD ) {
                 add_effect( effect_hot_speed, 1_turns, bp, true, 2 );
             } else {
                 add_effect( effect_hot_speed, 1_turns, bp, true, 1 );
@@ -732,7 +731,7 @@ void Character::update_bodytemp()
         } else if( temp_after > BODYTEMP_HOT && !heat_immune ) {
             add_effect( effect_hot, 1_turns, bp, true, 1 );
             // if a main part and past the additional threshold for heat tolerance
-            if( bp->main_part == bp.id() && temp_after > BODYTEMP_HOT + BODYTEMP_THRESHOLD ) {
+            if( bp->main_part == bp && temp_after > BODYTEMP_HOT + BODYTEMP_THRESHOLD ) {
                 add_effect( effect_hot_speed, 1_turns, bp, true, 1 );
             } else {
                 remove_effect( effect_hot_speed, bp );
@@ -862,7 +861,7 @@ void Character::update_frostbite( const bodypart_id &bp, const int FBwindPower,
             if( get_part_frostbite_timer( bp ) < 2000 ) {
                 mod_part_frostbite_timer( bp, 3 );
             }
-            if( one_in( 100 ) && !has_effect( effect_frostbite, bp.id() ) ) {
+            if( one_in( 100 ) && !has_effect( effect_frostbite, bp ) ) {
                 add_msg_if_player( m_warning, _( "Your %s will be frostnipped in the next few hours." ),
                                    body_part_name( bp ) );
             }
@@ -1167,10 +1166,10 @@ bodypart_id Character::body_window( const std::string &menu_header,
 
         std::string msg;
         std::string desc;
-        bool bleeding = has_effect( effect_bleed, bp.id() ) || has_bleeding_wound( bp.id() );
-        bool bitten = has_effect( effect_bite, bp.id() );
-        bool infected = has_effect( effect_infected, bp.id() );
-        bool bandaged = has_effect( effect_bandaged, bp.id() );
+        bool bleeding = has_effect( effect_bleed, bp ) || has_bleeding_wound( bp );
+        bool bitten = has_effect( effect_bite, bp );
+        bool infected = has_effect( effect_infected, bp );
+        bool bandaged = has_effect( effect_bandaged, bp );
         const int b_power = get_effect_int( effect_bandaged, bp );
         const int d_power = get_effect_int( effect_disinfected, bp );
         int new_b_power = static_cast<int>( std::floor( bandage_power ) );
@@ -1228,7 +1227,7 @@ bodypart_id Character::body_window( const std::string &menu_header,
 
         // BLEEDING block
         if( bleeding ) {
-            if( has_effect( effect_bleed, bp.id() ) ) {
+            if( has_effect( effect_bleed, bp ) ) {
                 const int bleeding_intensity = get_effect_int( effect_bleed, bp );
                 desc += string_format( _( "Bleeding: %s" ),
                                        colorize( get_effect( effect_bleed, bp ).get_speed_name(),
@@ -1337,7 +1336,7 @@ bodypart_id Character::body_window( const std::string &menu_header,
         parts[bmenu.ret].allowed ) {
         return parts[bmenu.ret].bp;
     } else {
-        return bodypart_str_id::NULL_ID();
+        return bodypart_id::NULL_ID();
     }
 }
 

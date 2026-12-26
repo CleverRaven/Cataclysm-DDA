@@ -173,14 +173,14 @@ class wound_type
         static const std::vector<wound_type> &get_all();
 
         // conditions that can be checked on loading of wounds
-        bool allowed_on_bodypart( bodypart_str_id bp_id ) const;
+        bool allowed_on_bodypart( bodypart_id bp_id ) const;
         bool assign_bleeding_wound() const;
         bool is_bleeding_wound() const;
 
         std::string get_name() const;
         std::string get_description() const;
         // assigns the pain to the wound. Is modified by effects that work at wound application
-        int evaluate_pain( const Character *who, bodypart_str_id bp ) const;
+        int evaluate_pain( const Character *who, bodypart_id bp ) const;
 
         std::vector<wound_progress_timer> assign_progress_timers() const;
 
@@ -287,9 +287,9 @@ class wound
 {
     public:
         wound() = default;
-        explicit wound( wound_type_id wd, const Character *who, bodypart_str_id bp,
+        explicit wound( wound_type_id wd, const Character *who, bodypart_id bp,
                         dealt_damage_instance &di );
-        explicit wound( wound_type_id wd, const Character *who, bodypart_str_id bp,
+        explicit wound( wound_type_id wd, const Character *who, bodypart_id bp,
                         float hp_damage );
 
         wound_type_id type;
@@ -331,7 +331,7 @@ class wound
         // creates a new wound, inheriting whichever properties new wound has to have to be a proper continuation of passed wound
         // effectively a glorified constructor
         wound handle_wound_transform( wound_type_id new_wd_id, const Character &who,
-                                      bodypart_str_id bp ) const;
+                                      bodypart_id bp ) const;
 
         wound &operator+=( const wound &wd ) {
             pain += wd.pain;

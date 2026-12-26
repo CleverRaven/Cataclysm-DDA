@@ -155,7 +155,7 @@
 
 static const achievement_id achievement_achievement_arcade_mode( "achievement_arcade_mode" );
 
-static const bodypart_str_id body_part_no_a_real_part( "no_a_real_part" );
+static const bodypart_id body_part_no_a_real_part( "no_a_real_part" );
 
 static const effect_on_condition_id
 effect_on_condition_EOC_DEBUG_QUICK_SETUP( "EOC_DEBUG_QUICK_SETUP" );
@@ -2152,24 +2152,24 @@ static void character_edit_hp_menu( Character &you )
     }
     smenu.addentry( pos, true, hotkey, "%s: %d-%d", _( "All" ), you.get_lowest_hp(),
                     you.get_highest_hp() );
-    part_ids.emplace_back( bodypart_str_id::NULL_ID().id() );
+    part_ids.emplace_back( bodypart_id::NULL_ID() );
     smenu.query();
-    bodypart_str_id bp = body_part_no_a_real_part;
+    bodypart_id bp = body_part_no_a_real_part;
     bool all_select = false;
 
     if( smenu.ret > static_cast<int>( part_ids.size() ) || smenu.ret < 0 ) {
         return;
     }
-    bp = part_ids.at( smenu.ret ).id();
-    if( bp == bodypart_str_id::NULL_ID() ) {
+    bp = part_ids.at( smenu.ret );
+    if( bp == bodypart_id::NULL_ID() ) {
         all_select = true;
     }
 
-    if( bp.is_valid() && bp != bodypart_str_id::NULL_ID() ) {
-        int value = you.get_part_hp_cur( bp.id() );
+    if( bp.is_valid() && bp != bodypart_id::NULL_ID() ) {
+        int value = you.get_part_hp_cur( bp );
         if( query_int( value, true, _( "Set the hitpoints to?" ) ) &&
             value >= 0 )  {
-            you.set_part_hp_cur( bp.id(), value );
+            you.set_part_hp_cur( bp, value );
             you.reset_stats();
         }
     } else if( all_select ) {
@@ -3697,7 +3697,7 @@ static void generate_effect_list()
         for( const effect &eff :  get_player_character().get_effects() ) {
             testfile << "|;" << eff.get_id().str() << ";" << to_string( eff.get_duration() ) << ";" <<
                      eff.get_intensity() << ";" << ( eff.is_permanent() ? "true" : "false" ) << ";" <<
-                     eff.get_bp().id().str()
+                     eff.get_bp().str()
                      << std::endl;
         }
 

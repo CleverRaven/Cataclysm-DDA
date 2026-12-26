@@ -14,10 +14,7 @@
 
 class JsonObject;
 struct body_part_type;
-struct sub_body_part_type;
 template <typename T> struct enum_traits;
-
-using sub_bodypart_id = int_id<sub_body_part_type>;
 
 enum class side : int {
     BOTH,
@@ -33,9 +30,9 @@ struct enum_traits<side> {
 
 struct sub_body_part_type {
 
-    sub_bodypart_str_id id;
-    std::vector<std::pair<sub_bodypart_str_id, mod_id>> src;
-    sub_bodypart_str_id opposite;
+    sub_bodypart_id id;
+    std::vector<std::pair<sub_bodypart_id, mod_id>> src;
+    sub_bodypart_id opposite;
 
     bool was_loaded = false;
 
@@ -63,11 +60,11 @@ struct sub_body_part_type {
     // the locations that are under this location
     // used with secondary locations to define what sublocations
     // exist below them for things like discomfort
-    std::vector<sub_bodypart_str_id> locations_under;
+    std::vector<sub_bodypart_id> locations_under;
 
     // These subparts act like this limb for armor coverage
     // TODO: Coverage/Encumbrance multiplier
-    std::optional<sub_bodypart_str_id> similar_bodypart;
+    std::optional<sub_bodypart_id> similar_bodypart;
     // Unarmed damage when this subpart is our contact area
     damage_instance unarmed_damage;
 
@@ -78,7 +75,7 @@ struct sub_body_part_type {
     // combine matching body part strings together for printing
     static std::vector<translation> consolidate( std::vector<sub_bodypart_id> &covered );
 
-    std::vector<sub_bodypart_str_id> get_all_combined_similar_sub_bodyparts() const;
+    std::vector<sub_bodypart_id> get_all_combined_similar_sub_bodyparts() const;
 
     // Clears all bps
     static void reset();

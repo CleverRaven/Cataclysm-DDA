@@ -2930,7 +2930,7 @@ void tab_creatures_view::draw_body( debug_console &host )
                 ImGui::TableNextColumn();
                 ImGui::Text( "%d", e.get_intensity() );
                 ImGui::TableNextColumn();
-                ImGui::TextUnformatted( e.get_bp().id().str().c_str() );
+                ImGui::TextUnformatted( e.get_bp().c_str() );
             }
             ImGui::EndTable();
         }

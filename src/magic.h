@@ -14,7 +14,6 @@
 #include <vector>
 
 #include "body_part_set.h"
-#include "bodypart.h"
 #include "color.h"
 #include "coordinates.h"
 #include "damage.h"

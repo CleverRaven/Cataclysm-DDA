@@ -2,7 +2,6 @@
 
 #include <vector>
 
-#include "bodypart.h"
 #include "calendar.h"
 #include "cata_utility.h"
 #include "character.h"

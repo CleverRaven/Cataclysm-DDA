@@ -708,7 +708,7 @@ void talk_function::lesser_give_aid( npc &p )
     for( const bodypart_id &bp :
          player_character.get_all_body_parts( get_body_part_flags::only_main ) ) {
         player_character.heal( bp, rng( 5, 15 ) );
-        if( player_character.has_effect( effect_bleed, bp.id() ) ) {
+        if( player_character.has_effect( effect_bleed, bp ) ) {
             player_character.remove_effect( effect_bleed, bp );
         }
     }
@@ -727,7 +727,7 @@ void talk_function::lesser_give_all_aid( npc &p )
             for( const bodypart_id &bp :
                  guy.get_all_body_parts( get_body_part_flags::only_main ) ) {
                 guy.heal( bp, rng( 5, 15 ) );
-                if( guy.has_effect( effect_bleed, bp.id() ) ) {
+                if( guy.has_effect( effect_bleed, bp ) ) {
                     guy.remove_effect( effect_bleed, bp );
                 }
             }
@@ -743,13 +743,13 @@ void talk_function::give_aid( npc &p )
     for( const bodypart_id &bp :
          player_character.get_all_body_parts( get_body_part_flags::only_main ) ) {
         player_character.heal( bp, 5 * rng( 2, 5 ) );
-        if( player_character.has_effect( effect_bite, bp.id() ) ) {
+        if( player_character.has_effect( effect_bite, bp ) ) {
             player_character.remove_effect( effect_bite, bp );
         }
-        if( player_character.has_effect( effect_bleed, bp.id() ) ) {
+        if( player_character.has_effect( effect_bleed, bp ) ) {
             player_character.remove_effect( effect_bleed, bp );
         }
-        if( player_character.has_effect( effect_infected, bp.id() ) ) {
+        if( player_character.has_effect( effect_infected, bp ) ) {
             player_character.remove_effect( effect_infected, bp );
         }
     }
@@ -767,13 +767,13 @@ void talk_function::give_all_aid( npc &p )
             for( const bodypart_id &bp :
                  guy.get_all_body_parts( get_body_part_flags::only_main ) ) {
                 guy.heal( bp, 5 * rng( 2, 5 ) );
-                if( guy.has_effect( effect_bite, bp.id() ) ) {
+                if( guy.has_effect( effect_bite, bp ) ) {
                     guy.remove_effect( effect_bite, bp );
                 }
-                if( guy.has_effect( effect_bleed, bp.id() ) ) {
+                if( guy.has_effect( effect_bleed, bp ) ) {
                     guy.remove_effect( effect_bleed, bp );
                 }
-                if( guy.has_effect( effect_infected, bp.id() ) ) {
+                if( guy.has_effect( effect_infected, bp ) ) {
                     guy.remove_effect( effect_infected, bp );
                 }
             }
@@ -808,10 +808,10 @@ void talk_function::repair_bionic_limbs( npc &p )
         if( bp->has_flag( json_flag_BIONIC_LIMB ) || bp->has_flag( json_flag_PARTIAL_BIONIC_LIMB ) ) {
             player_character.heal( bp, player_character.get_part_hp_max( bp ) -
                                    player_character.get_part_hp_cur( bp ) );
-            if( player_character.has_effect( effect_bite, bp.id() ) ) {
+            if( player_character.has_effect( effect_bite, bp ) ) {
                 player_character.remove_effect( effect_bite, bp );
             }
-            if( player_character.has_effect( effect_bleed, bp.id() ) ) {
+            if( player_character.has_effect( effect_bleed, bp ) ) {
                 player_character.remove_effect( effect_bleed, bp );
             }
             player_character.get_part( bp )->get_wounds().clear();

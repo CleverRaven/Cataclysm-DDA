@@ -22,7 +22,6 @@
 
 #include "activity_tracker.h"
 #include "body_part_set.h"
-#include "bodypart.h"
 #include "calendar.h"
 #include "cata_utility.h"
 #include "character_attire.h"
@@ -69,6 +68,7 @@ class activity_actor;
 class addiction;
 class basecamp;
 class bionic_collection;
+class bodypart;
 class character_martial_arts;
 class dispersion_sources;
 class effect;
@@ -107,6 +107,7 @@ struct bionic;
 struct construction;
 struct crafting_cost_context;
 struct dealt_projectile_attack;
+struct encumbrance_data;
 /// @brief Item slot used to apply modifications from food and meds
 struct islot_comestible;
 struct item_comp;
@@ -518,7 +519,7 @@ struct intrinsic_quality_source {
     owner_kind owner = owner_kind::last;
     bionic_uid bio_uid = 0;
     trait_id mut;
-    bodypart_str_id bp;
+    bodypart_id bp;
 
     slot_kind slot = slot_kind::last;
     int slot_index = -1;
@@ -1193,12 +1194,12 @@ class Character : public Creature, public visitable
         /** Calculates melee weapon wear-and-tear through use, returns true if item is destroyed. */
         bool handle_melee_wear( item_location shield, float wear_multiplier = 1.0f );
         /** Returns a random technique/vector/contact area set from the  possible techs */
-        std::tuple<matec_id, attack_vector_id, sub_bodypart_str_id> pick_technique(
+        std::tuple<matec_id, attack_vector_id, sub_bodypart_id> pick_technique(
             Creature const &t, const item_location &weap,
             bool crit, bool dodge_counter, bool block_counter, const std::vector<matec_id> &blacklist = {} )
         const;
         // Filter techniques per tech, return a tech/vector/sublimb set
-        std::optional<std::tuple<matec_id, attack_vector_id, sub_bodypart_str_id>>
+        std::optional<std::tuple<matec_id, attack_vector_id, sub_bodypart_id>>
                 evaluate_technique( const matec_id &tec_id, Creature const &t, const item_location &weap,
                                     bool crit = false, bool dodge_counter = false, bool block_counter = false ) const;
         void perform_technique( const ma_technique &technique, Creature &t, damage_instance &di,
@@ -1269,10 +1270,10 @@ class Character : public Creature, public visitable
         // If average == true, adds expected values of random rolls instead of rolling.
         /** Adds all 3 types of physical damage to instance */
         void roll_all_damage( bool crit, damage_instance &di, bool average, const item &weap,
-                              const attack_vector_id &attack_vector, const sub_bodypart_str_id &contact,
+                              const attack_vector_id &attack_vector, const sub_bodypart_id &contact,
                               const Creature *target, const bodypart_id &bp ) const;
         void roll_damage( const damage_type_id &dt, bool crit, damage_instance &di, bool average,
-                          const item &weap, const attack_vector_id &attack_vector, const sub_bodypart_str_id &contact,
+                          const item &weap, const attack_vector_id &attack_vector, const sub_bodypart_id &contact,
                           float crit_mod ) const;
 
         /** Returns true if the player should be dead */
@@ -1562,7 +1563,7 @@ class Character : public Creature, public visitable
         float get_limb_score( const limb_score_id &score,
                               const bp_type &bp = bp_type::num_types,
                               int override_encumb = -1, int override_wounds = -1 ) const;
-        float manipulator_score( const std::map<bodypart_str_id, bodypart> &body,
+        float manipulator_score( const std::map<bodypart_id, bodypart> &body,
                                  bp_type type, int override_encumb, int override_wounds ) const;
 
         bool has_min_manipulators() const;
@@ -2759,7 +2760,7 @@ class Character : public Creature, public visitable
         /** Modifies a pain value by wounds before passing it to Creature::mod_pain() */
         int get_pain() const override;
         /** Modifies a pain value by player traits before passing it to Creature::mod_pain() */
-        int mod_pain( int npain, bodypart_id bp = bodypart_id() ) override;
+        int mod_pain( int npain, bodypart_id bp = bodypart_id::NULL_ID() ) override;
         /** Sets new intensity of pain an reacts to it */
         void set_pain( int npain ) override;
         /** Returns perceived pain (reduced with painkillers)*/
@@ -3360,7 +3361,7 @@ class Character : public Creature, public visitable
         void on_item_acquire( const item_location &it );
         /** Called when effect intensity has been changed */
         void on_effect_int_change( const efftype_id &eid, int intensity,
-                                   const bodypart_id &bp = bodypart_str_id::NULL_ID() ) override;
+                                   const bodypart_id &bp = bodypart_id::NULL_ID() ) override;
         /** Called when a mutation is gained */
         void on_mutation_gain( const trait_id &mid );
         /** Called when a mutation is lost */
@@ -3630,15 +3631,15 @@ class Character : public Creature, public visitable
 
         // return true if tourniquet is applied either on this bodypart
         // or at this bodypart parent
-        bool has_tourniquet_applied( const bodypart_str_id &bp ) const;
+        bool has_tourniquet_applied( const bodypart_id &bp ) const;
 
         // return true if tourniquet is applied on this bodypart
-        bool has_tourniquet_worn( const bodypart_str_id &bp ) const;
+        bool has_tourniquet_worn( const bodypart_id &bp ) const;
 
         /** Returns all worn items visible to an outside observer */
         std::list<item_location> get_visible_worn_items() const;
 
-        item_location get_tourniquet_at_bp( const bodypart_str_id &bp ) const;
+        item_location get_tourniquet_at_bp( const bodypart_id &bp ) const;
 
         /** Swap side on which item is worn; returns false on fail. If interactive is false, don't alert player or drain moves */
         bool change_side( item &it, bool interactive = true );
@@ -4301,15 +4302,15 @@ class Character : public Creature, public visitable
         int vitamin_RDA( const vitamin_id &vitamin, int amount ) const;
 
         bool has_wound( wound_type_id wd ) const;
-        bool has_wound( wound_type_id wd, const bodypart_str_id &part ) const;
+        bool has_wound( wound_type_id wd, const bodypart_id &part ) const;
 
-        bool has_bleeding_wound( const bodypart_str_id &part ) const;
-        bool has_fixable_wounds( const bodypart_str_id &part ) const;
-        std::optional<wound_severity> get_bleeding_wound_severity( const bodypart_str_id &part ) const;
+        bool has_bleeding_wound( const bodypart_id &part ) const;
+        bool has_fixable_wounds( const bodypart_id &part ) const;
+        std::optional<wound_severity> get_bleeding_wound_severity( const bodypart_id &part ) const;
 
-        bool has_wounds( const bodypart_str_id &part ) const;
+        bool has_wounds( const bodypart_id &part ) const;
 
-        const std::vector<wound> &wounds_on( const bodypart_str_id &part ) const;
+        const std::vector<wound> &wounds_on( const bodypart_id &part ) const;
 
         pimpl<player_morale> morale;
         /** Processes human-specific effects of an effect. */

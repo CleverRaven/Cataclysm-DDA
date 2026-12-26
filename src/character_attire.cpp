@@ -11,6 +11,7 @@
 #include "avatar.h"
 #include "avatar_action.h"
 #include "bodygraph.h"
+#include "bodypart.h"
 #include "calendar.h"
 #include "cata_utility.h"
 #include "character.h"
@@ -72,8 +73,8 @@ static const material_id material_gutskin( "gutskin" );
 static const material_id material_leather( "leather" );
 static const material_id material_wool( "wool" );
 
-static const sub_bodypart_str_id sub_body_part_foot_sole_l( "foot_sole_l" );
-static const sub_bodypart_str_id sub_body_part_foot_sole_r( "foot_sole_r" );
+static const sub_bodypart_id sub_body_part_foot_sole_l( "foot_sole_l" );
+static const sub_bodypart_id sub_body_part_foot_sole_r( "foot_sole_r" );
 
 static const trait_id trait_ANTENNAE( "ANTENNAE" );
 static const trait_id trait_ANTLERS( "ANTLERS" );
@@ -112,7 +113,7 @@ units::mass get_selected_stack_weight( const item *i, const std::map<const item 
 bool Character::can_wear_tourniquet( const bodypart_id &bp )const
 {
     // already have tourniquet worn there
-    if( has_tourniquet_applied( bp.id() ) ) {
+    if( has_tourniquet_applied( bp ) ) {
         return false;
     }
 
@@ -120,7 +121,7 @@ bool Character::can_wear_tourniquet( const bodypart_id &bp )const
         return false;
     }
 
-    if( !has_bleeding_wound( bp.id() ) ) {
+    if( !has_bleeding_wound( bp ) ) {
         return false;
     }
 
@@ -749,7 +750,7 @@ std::list<item_location> Character::get_visible_worn_items() const
     return const_cast<outfit &>( worn ).get_visible_worn_items( *this );
 }
 
-item_location Character::get_tourniquet_at_bp( const bodypart_str_id &bp ) const
+item_location Character::get_tourniquet_at_bp( const bodypart_id &bp ) const
 {
     item_location ret;
 
@@ -763,7 +764,7 @@ item_location Character::get_tourniquet_at_bp( const bodypart_str_id &bp ) const
             return VisitResponse::NEXT;
         }
 
-        std::optional<bodypart_str_id> cover_loc = node->get_pseudo_cover_location();
+        std::optional<bodypart_id> cover_loc = node->get_pseudo_cover_location();
         if( cover_loc.has_value() && *cover_loc == bp ) {
             ret = node;
             return VisitResponse::ABORT;
@@ -775,17 +776,17 @@ item_location Character::get_tourniquet_at_bp( const bodypart_str_id &bp ) const
     return ret;
 }
 
-bool Character::has_tourniquet_applied( const bodypart_str_id &bp ) const
+bool Character::has_tourniquet_applied( const bodypart_id &bp ) const
 {
     return has_tourniquet_worn( bp ) || has_tourniquet_worn( bp->main_part );
 }
 
-bool Character::has_tourniquet_worn( const bodypart_str_id &bp ) const
+bool Character::has_tourniquet_worn( const bodypart_id &bp ) const
 {
     return worn.wears_tourniquet_at_bp( bp );
 }
 
-bool outfit::wears_tourniquet_at_bp( const bodypart_str_id &bp ) const
+bool outfit::wears_tourniquet_at_bp( const bodypart_id &bp ) const
 {
     for( const item &it : worn ) {
 
@@ -793,9 +794,9 @@ bool outfit::wears_tourniquet_at_bp( const bodypart_str_id &bp ) const
             continue;
         }
 
-        const std::optional<bodypart_str_id> pseudo_cover = it.get_pseudo_cover_location();
+        const std::optional<bodypart_id> pseudo_cover = it.get_pseudo_cover_location();
 
-        if( pseudo_cover.has_value() && pseudo_cover->id() == bp ) {
+        if( pseudo_cover.has_value() && pseudo_cover.value() == bp ) {
             return true;
         }
     }
@@ -941,12 +942,12 @@ static void layer_item( std::map<bodypart_id, encumbrance_data> &vals, const ite
 {
     body_part_set covered_parts = it.get_covered_body_parts();
     for( const bodypart_id &bp : c.get_all_body_parts() ) {
-        if( !covered_parts.test( bp.id() ) ) {
+        if( !covered_parts.test( bp ) ) {
             continue;
         }
 
         const std::vector<layer_level> item_layers = it.get_layer( bp );
-        int encumber_val = it.get_encumber( c, bp.id() );
+        int encumber_val = it.get_encumber( c, bp );
         int layering_encumbrance = clamp( encumber_val, 2, 10 );
 
         /*
@@ -972,9 +973,9 @@ static void layer_item( std::map<bodypart_id, encumbrance_data> &vals, const ite
             // add the sublocations to the overall body part layer and update if we are conflicting
             for( sub_bodypart_id &sbp : it.get_covered_sub_body_parts() ) {
                 if( std::count_if( bp->sub_parts.begin(),
-                bp->sub_parts.end(), [sbp]( const sub_bodypart_str_id & bpid ) {
-                return sbp.id() == bpid;
-                } ) == 0 ) {
+                bp->sub_parts.end(), [sbp]( const sub_bodypart_id & bpid ) {
+                return sbp == bpid;
+            } ) == 0 ) {
                     // the sub part isn't part of the bodypart we are checking
                     continue;
                 }
@@ -1124,7 +1125,7 @@ bool outfit::is_wearing_on_bp( const itype_id &clothing, const bodypart_id &bp )
 bool outfit::worn_with_flag( const flag_id &f, const bodypart_id &bp ) const
 {
     return std::any_of( worn.begin(), worn.end(), [&f, bp]( const item & it ) {
-        return it.has_flag( f ) && ( bp == bodypart_str_id::NULL_ID() || it.covers( bp ) );
+        return it.has_flag( f ) && ( bp == bodypart_id::NULL_ID() || it.covers( bp ) );
     } );
 }
 
@@ -1139,7 +1140,7 @@ bool outfit::is_worn_item_visible( std::list<item>::const_iterator worn_item,
                                    const body_part_set &worn_item_body_parts ) const
 {
     return std::any_of( worn_item_body_parts.begin(), worn_item_body_parts.end(),
-    [this, &worn_item]( const bodypart_str_id & bp ) {
+    [this, &worn_item]( const bodypart_id & bp ) {
         // no need to check items that are worn under worn_item in the armor sort order
         for( auto i = std::next( worn_item ), end = worn.end(); i != end; ++i ) {
             if( i->covers( bp ) && !i->has_layer( { layer_level::BELTED, layer_level::WAIST } ) &&
@@ -1155,7 +1156,7 @@ item outfit::item_worn_with_flag( const flag_id &f, const bodypart_id &bp ) cons
 {
     item it_with_flag;
     for( const item &it : worn ) {
-        if( it.has_flag( f ) && ( bp == bodypart_str_id::NULL_ID() || it.covers( bp ) ) ) {
+        if( it.has_flag( f ) && ( bp == bodypart_id::NULL_ID() || it.covers( bp ) ) ) {
             it_with_flag = it;
             break;
         }
@@ -2110,7 +2111,7 @@ std::map<bodypart_id, int> outfit::wind_resistance( const Character &guy ) const
         const int penalty = 100 - clothing.wind_resist();
         for( std::size_t i = 0; i < bodyparts.size(); ++i ) {
             const bodypart_id &bp = bodyparts[i];
-            if( !covered_bodyparts.test( bp.id() ) ) {
+            if( !covered_bodyparts.test( bp ) ) {
                 continue;
             }
             const int coverage = std::max( 0, clothing.get_coverage( bp ) - penalty );
@@ -2143,7 +2144,7 @@ std::unordered_set<bodypart_id> outfit::where_discomfort( const Character &guy )
                 i.weight() > units::from_gram( 250 ) ) {
 
                 // need to go through each locations under location to check if it's covered, since secondary locations can cover multiple underlying locations
-                for( const sub_bodypart_str_id &under_sbp : sbp->locations_under ) {
+                for( const sub_bodypart_id &under_sbp : sbp->locations_under ) {
                     if( covered_sbps.count( under_sbp ) != 1 && guy.has_sub_bodypart( sbp ) ) {
                         guy.add_msg_if_player(
                             string_format( _( "<color_c_red>The %s rubs uncomfortably against your unpadded %s.</color>" ),
@@ -2311,7 +2312,7 @@ item *outfit::best_shield()
     return ret;
 }
 
-item *outfit::current_unarmed_weapon( const sub_bodypart_str_id &contact_area )
+item *outfit::current_unarmed_weapon( const sub_bodypart_id &contact_area )
 {
     item *cur_weapon = &null_item_reference();
     for( item &worn_item : worn ) {
@@ -2339,7 +2340,7 @@ void outfit::prepare_bodymap_info( bodygraph_info &info, const bodypart_id &bp,
     info.avg_env_protection = person.get_env_resist( bp );
     info.wetness = person.get_part_wetness_percentage( bp );
     info.temperature = { units::to_legacy_bodypart_temp( person.get_part_temp_conv( bp ) ), display::bodytemp_color( person, bp ) };
-    std::pair<std::string, nc_color> tmp_approx = display::temp_text_color( person, bp.id() );
+    std::pair<std::string, nc_color> tmp_approx = display::temp_text_color( person, bp );
     info.temp_approx = colorize( tmp_approx.first, tmp_approx.second );
     info.parent_bp_name = uppercase_first_letter( bp->name.translated() );
 
@@ -2451,7 +2452,7 @@ void outfit::bodypart_exposure( std::map<bodypart_id, float> &bp_exposure,
         // What body parts does this item cover?
         body_part_set covered = it.get_covered_body_parts();
         for( const bodypart_id &bp : all_body_parts ) {
-            if( !covered.test( bp.id() ) ) {
+            if( !covered.test( bp ) ) {
                 continue;
             }
             float part_exposure = ( 100 - it.get_coverage( bp ) ) / 100.0f;

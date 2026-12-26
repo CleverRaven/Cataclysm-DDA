@@ -22,6 +22,7 @@
 #include "avatar.h"
 #include "avatar_action.h"
 #include "bionics.h"
+#include "bodypart.h"
 #include "bonuses.h"
 #include "cached_options.h"
 #include "calendar.h"
@@ -3010,7 +3011,7 @@ void Character::normalize()
 
 std::pair<bodypart_id, int> Character::best_part_to_smash() const
 {
-    std::pair<bodypart_id, int> best_part_to_smash = {bodypart_str_id::NULL_ID().id(), 0};
+    std::pair<bodypart_id, int> best_part_to_smash = {bodypart_id::NULL_ID(), 0};
     int tmp_bash_armor = 0;
     for( const bodypart_id &bp : get_all_body_parts() ) {
         tmp_bash_armor += worn.damage_resist( damage_bash, bp );
@@ -3157,17 +3158,17 @@ int Character::encumb( const bodypart_id &bp ) const
 void Character::apply_mut_encumbrance( std::map<bodypart_id, encumbrance_data> &vals ) const
 {
     const std::vector<trait_id> all_muts = get_functioning_mutations();
-    std::map<bodypart_str_id, float> total_enc;
+    std::map<bodypart_id, float> total_enc;
 
     // Lower penalty for bps covered only by XL or unrestricted armor
     // Initialized on demand for performance reasons:
     // (calculation is costly, most of players and npcs are don't have encumbering mutations)
 
     for( const trait_id &mut : all_muts ) {
-        for( const std::pair<const bodypart_str_id, int> &enc : mut->encumbrance_always ) {
+        for( const std::pair<const bodypart_id, int> &enc : mut->encumbrance_always ) {
             total_enc[enc.first] += enc.second;
         }
-        for( const std::pair<const bodypart_str_id, int> &enc : mut->encumbrance_covered ) {
+        for( const std::pair<const bodypart_id, int> &enc : mut->encumbrance_covered ) {
             if( wearing_fitting_on( enc.first ) ) {
                 total_enc[enc.first] += enc.second;
             }
@@ -3175,23 +3176,23 @@ void Character::apply_mut_encumbrance( std::map<bodypart_id, encumbrance_data> &
     }
 
     for( const trait_id &mut : all_muts ) {
-        for( const std::pair<const bodypart_str_id, float> &enc : mut->encumbrance_multiplier_always ) {
+        for( const std::pair<const bodypart_id, float> &enc : mut->encumbrance_multiplier_always ) {
             if( total_enc[enc.first] > 0 ) {
                 total_enc[enc.first] *= enc.second;
             }
         }
     }
 
-    for( const std::pair<const bodypart_str_id, float> &enc : total_enc ) {
-        vals[enc.first.id()].encumbrance += enc.second;
+    for( const std::pair<const bodypart_id, float> &enc : total_enc ) {
+        vals[enc.first].encumbrance += enc.second;
     }
 }
 
 void Character::mut_cbm_encumb( std::map<bodypart_id, encumbrance_data> &vals ) const
 {
     for( const bionic_id &bid : get_bionics() ) {
-        for( const std::pair<const bodypart_str_id, int> &element : bid->encumbrance ) {
-            vals[element.first.id()].encumbrance += element.second;
+        for( const std::pair<const bodypart_id, int> &element : bid->encumbrance ) {
+            vals[element.first].encumbrance += element.second;
         }
     }
 
@@ -3210,13 +3211,13 @@ void Character::mut_cbm_encumb( std::map<bodypart_id, encumbrance_data> &vals ) 
 
 void Character::calc_bmi_encumb( std::map<bodypart_id, encumbrance_data> &vals ) const
 {
-    for( const std::pair<const bodypart_str_id, bodypart> &elem : get_body() ) {
+    for( const std::pair<const bodypart_id, bodypart> &elem : get_body() ) {
         int penalty = std::floor( elem.second.get_bmi_encumbrance_scalar() * std::max( 0.0f,
                                   get_bmi_fat() - static_cast<float>( elem.second.get_bmi_encumbrance_threshold() ) ) );
         if( !needs_food() ) {
             penalty = 0;
         }
-        vals[elem.first.id()].encumbrance += penalty;
+        vals[elem.first].encumbrance += penalty;
     }
 }
 
@@ -3804,8 +3805,8 @@ float Character::active_light() const
     float mut_lum = 0.0f;
     for( const trait_id &mut : get_functioning_mutations() ) {
         float curr_lum = 0.0f;
-        for( const std::pair<const bodypart_str_id, float> &elem : mut->lumination ) {
-            const float lum_coverage = worn.coverage_with_flags_exclude( elem.first.id(),
+        for( const std::pair<const bodypart_id, float> &elem : mut->lumination ) {
+            const float lum_coverage = worn.coverage_with_flags_exclude( elem.first,
             { flag_ALLOWS_NATURAL_ATTACKS, flag_SEMITANGIBLE, flag_PERSONAL } ) / 100.0f;
             curr_lum += elem.second * ( 1 - lum_coverage );
         }
@@ -4853,7 +4854,7 @@ void Character::drench_mut_calc()
 
         for( const trait_id &iter : get_functioning_mutations() ) {
             const mutation_branch &mdata = iter.obj();
-            const auto wp_iter = mdata.protection.find( bp.id() );
+            const auto wp_iter = mdata.protection.find( bp );
             if( wp_iter != mdata.protection.end() ) {
                 ignored += wp_iter->second.x;
                 neutral += wp_iter->second.y;
@@ -4870,7 +4871,7 @@ void Character::recalculate_bodyparts()
 {
     body_part_set body_set;
     for( const bodypart_id &bp : creature_anatomy->get_bodyparts() ) {
-        body_set.set( bp.id() );
+        body_set.set( bp );
     }
     body_set = enchantment_cache->modify_bodyparts( body_set );
     // first come up with the bodyparts that need to be removed from body
@@ -4882,7 +4883,7 @@ void Character::recalculate_bodyparts()
         }
     }
     // then add the parts in bodyset that are missing from body
-    for( const bodypart_str_id &bp : body_set ) {
+    for( const bodypart_id &bp : body_set ) {
         if( body.find( bp ) == body.end() ) {
             body[bp] = bodypart( bp );
         }
@@ -5691,7 +5692,7 @@ const
                   dmg_type]( const item_location & it ) {
         damage_instance di;
         roll_damage( dmg_type, false, di, true, *it, attack_vector_id::NULL_ID(),
-                     sub_bodypart_str_id::NULL_ID(), 1.f );
+                     sub_bodypart_id::NULL_ID(), 1.f );
         for( damage_unit &du : di.damage_units ) {
             if( du.type == dmg_type && best_weapon.first < du.amount ) {
                 best_weapon = std::make_pair( du.amount, *it );
@@ -6844,7 +6845,7 @@ void Character::process_one_effect( effect &it, bool is_new )
             }
         }
         if( is_new || it.activated( calendar::turn, "HURT", val, reduced, mod ) ) {
-            if( bp == bodypart_str_id::NULL_ID() ) {
+            if( bp == bodypart_id::NULL_ID() ) {
                 if( val > 5 ) {
                     add_msg_if_player( m_bad, _( "Your %s HURTS!" ), body_part_name( body_part_torso ) );
                 } else if( val > 0 ) {
@@ -7491,7 +7492,7 @@ int Character::count_bionic_with_flag( const json_character_flag &flag ) const
 
 bool Character::has_bodypart_with_flag( const json_character_flag &flag ) const
 {
-    for( const std::pair<const bodypart_str_id, bodypart> &elem : get_body() ) {
+    for( const std::pair<const bodypart_id, bodypart> &elem : get_body() ) {
         if( elem.first->has_flag( flag ) ) {
             return true;
         }
@@ -8250,7 +8251,7 @@ bodypart_id Character::most_staunchable_bp( int &max_staunch )
 
     int most = 0;
     int intensity = 0;
-    bodypart_id bp_id = bodypart_str_id::NULL_ID();
+    bodypart_id bp_id = bodypart_id::NULL_ID();
     for( const bodypart_id &bp : get_all_body_parts() ) {
         intensity = get_effect_int( effect_bleed, bp );
         // Staunching a bleeding on one of your arms is hard (handle multiple arms)
@@ -8343,7 +8344,7 @@ void Character::pause()
                                    _( "<npcname>'s hands are too encumbered to effectively put pressure on a bleeding wound!" ) );
         }
 
-        if( bp_id == bodypart_str_id::NULL_ID() ) {
+        if( bp_id == bodypart_id::NULL_ID() ) {
             // We're bleeding, but couldn't find any bp we can staunch
             add_msg_player_or_npc( m_warning,
                                    _( "Your bleeding is beyond staunching barehanded!  Bandaging it or using a tourniquet might help." ),

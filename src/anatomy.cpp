@@ -6,6 +6,7 @@
 #include <unordered_set>
 
 #include "ballistics.h"
+#include "bodypart.h"
 #include "character.h"
 #include "creature.h"
 #include "debug.h"
@@ -73,7 +74,7 @@ void anatomy::finalize()
     size_sum = 0.0f;
 
     cached_bps.clear();
-    for( const bodypart_str_id &id : unloaded_bps ) {
+    for( const bodypart_id &id : unloaded_bps ) {
         if( id.is_valid() ) {
             add_body_part( id );
         } else {
@@ -96,10 +97,10 @@ void anatomy::check() const
         debugmsg( "Invalid size_sum calculation for anatomy %s", id.c_str() );
     }
 
-    std::unordered_set<bodypart_str_id> all_parts( unloaded_bps.begin(), unloaded_bps.end() );
-    std::unordered_set<bodypart_str_id> root_parts;
+    std::unordered_set<bodypart_id> all_parts( unloaded_bps.begin(), unloaded_bps.end() );
+    std::unordered_set<bodypart_id> root_parts;
 
-    for( const bodypart_str_id &bp : unloaded_bps ) {
+    for( const bodypart_id &bp : unloaded_bps ) {
         if( !id.is_valid() ) {
             // Error already reported in finalize
             continue;
@@ -119,7 +120,7 @@ void anatomy::check() const
 
     if( root_parts.size() > 1 ) {
         debugmsg( "Anatomy %s has multiple root parts: %s", id.str(),
-        enumerate_as_string( root_parts.begin(), root_parts.end(), []( const bodypart_str_id & p ) {
+        enumerate_as_string( root_parts.begin(), root_parts.end(), []( const bodypart_id & p ) {
             return p.str();
         } ) );
     }
@@ -172,34 +173,34 @@ float anatomy::get_base_hit_size_sum( const anatomy_id &base ) const
 anatomy::anatomy( const std::vector<bodypart_id> &parts )
 {
     for( const bodypart_id &part : parts ) {
-        add_body_part( part.id() );
-        unloaded_bps.push_back( part.id() );
+        add_body_part( part );
+        unloaded_bps.push_back( part );
     }
 }
 
-void anatomy::add_body_part( const bodypart_str_id &new_bp )
+void anatomy::add_body_part( const bodypart_id &new_bp )
 {
-    cached_bps.emplace_back( new_bp.id() );
+    cached_bps.emplace_back( new_bp );
     const body_part_type &bp_struct = new_bp.obj();
     size_sum += bp_struct.hit_size;
 }
 
 // TODO: get_function_with_better_name
-bodypart_str_id anatomy::get_part_with_cumulative_hit_size( float size ) const
+bodypart_id anatomy::get_part_with_cumulative_hit_size( float size ) const
 {
     for( const bodypart_id &part : cached_bps ) {
         size -= part->hit_size;
         if( size <= 0.0f ) {
-            return part.id();
+            return part;
         }
     }
 
-    return bodypart_str_id::NULL_ID();
+    return bodypart_id::NULL_ID();
 }
 
 bodypart_id anatomy::random_body_part() const
 {
-    return get_part_with_cumulative_hit_size( rng_float( 0.0f, size_sum ) ).id();
+    return get_part_with_cumulative_hit_size( rng_float( 0.0f, size_sum ) );
 }
 
 bodypart_id anatomy::select_body_part( int min_hit, int max_hit, bool can_attack_high,
@@ -245,10 +246,10 @@ bodypart_id anatomy::select_body_part( int min_hit, int max_hit, bool can_attack
     const bodypart_id *ret = hit_weights.pick();
     if( ret == nullptr ) {
         debugmsg( "Attempted to select body part from empty anatomy %s", id.c_str() );
-        return bodypart_str_id::NULL_ID().id();
+        return bodypart_id::NULL_ID();
     }
 
-    add_msg_debug( debugmode::DF_ANATOMY_BP, "selected part: %s", ret->id().obj().name );
+    add_msg_debug( debugmode::DF_ANATOMY_BP, "selected part: %s", ret->obj().name );
     return *ret;
 }
 
@@ -311,10 +312,10 @@ bodypart_id anatomy::select_blocking_part( const Creature *blocker, bool arm, bo
     const bodypart_id *ret = block_scores.pick();
     if( ret == nullptr ) {
         debugmsg( "Attempted to select body part from empty anatomy %s", id.c_str() );
-        return bodypart_str_id::NULL_ID().id();
+        return bodypart_id::NULL_ID();
     }
 
-    add_msg_debug( debugmode::DF_MELEE, "selected part: %s", ret->id().obj().name );
+    add_msg_debug( debugmode::DF_MELEE, "selected part: %s", ret->obj().name );
     return *ret;
 }
 
@@ -348,7 +349,7 @@ bodypart_id anatomy::select_body_part_projectile_attack( const double range_min,
     // A little wrapper telling the targeting graph how to connect and weight bodypart_ids
     struct bp_wrapper {
         static bodypart_id connection( const bodypart_id &id ) {
-            return id->connected_to.id();
+            return id->connected_to;
         }
         static double weight( const bodypart_id &id ) {
             return id->hit_size;

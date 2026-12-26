@@ -27,7 +27,6 @@
 #include "projectile.h"
 #include "ret_val.h"
 #include "string_formatter.h"
-#include "subbodypart.h"
 #include "type_id.h"
 #include "weakpoint.h"
 
@@ -58,7 +57,8 @@ static const itype_id itype_test_zentai_nomelee( "test_zentai_nomelee" );
 
 static const mtype_id mon_manhack( "mon_manhack" );
 
-static const sub_bodypart_str_id sub_body_part_eyes_right( "eyes_right" );
+static const sub_bodypart_id sub_body_part_eyes_right( "eyes_right" );
+static const sub_bodypart_id sub_body_part_torso_upper( "torso_upper" );
 
 static const int num_iters = 10000;
 static constexpr tripoint_bub_ms dude_pos( HALF_MAPSIZE_X + 4, HALF_MAPSIZE_Y, 0 );
@@ -249,8 +249,8 @@ TEST_CASE( "Ghost_ablative_vest", "[coverage]" )
         item empty = item( itype_test_ghost_vest );
 
         // make sure vest only covers torso_upper when it has armor in it
-        REQUIRE( full.covers( sub_bodypart_id( "torso_upper" ) ) );
-        REQUIRE( !empty.covers( sub_bodypart_id( "torso_upper" ) ) );
+        REQUIRE( full.covers( sub_body_part_torso_upper ) );
+        REQUIRE( !empty.covers( sub_body_part_torso_upper ) );
         const float dmg_full = get_avg_melee_dmg( full );
         const float dmg_empty = get_avg_melee_dmg( empty );
         // make sure the armor is counting even if the base vest doesn't do anything
@@ -306,7 +306,7 @@ TEST_CASE( "Off_Limb_Ghost_ablative_vest", "[coverage]" )
         standard_npc dude( "TestCharacter", dude_pos, {}, 0, 8, 8, 8, 8 );
         dude.wear_item( full, false );
         damage_instance du_full = damage_instance( damage_bullet, 100.0f );
-        dude.absorb_hit( weakpoint_attack(), bodypart_id( "leg_l" ), du_full );
+        dude.absorb_hit( weakpoint_attack(), body_part_leg_l, du_full );
         check_near( "Bullet Damage Protected", du_full.type_damage( damage_bullet ), 0.0f, 0.1f );
     }
 }

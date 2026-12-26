@@ -7,7 +7,6 @@
 #include <vector>
 
 #include "bodygraph.h"
-#include "bodypart.h"
 #include "cata_imgui.h"
 #include "display.h"
 #include "flat_set.h"
@@ -73,7 +72,7 @@ class body_status_callback : public uilist_callback
 
 struct bodygraph_part_info {
     bodypart_id bp_id;
-    sub_bodypart_str_id sbp_id;
+    sub_bodypart_id sbp_id;
     const bodygraph_part *bg_part;
     bool present_on_character;
 
@@ -88,7 +87,7 @@ struct bodygraph_part_info {
     }
     // returns sub-bodypart ID string if present or bodypart ID string otherwise
     std::string get_part() const;
-    bodygraph_part_info( bodypart_id bp_id, sub_bodypart_str_id sbp_id,
+    bodygraph_part_info( bodypart_id bp_id, sub_bodypart_id sbp_id,
                          const bodygraph_part *bg_part, bool present_on_character ) :
         bp_id( bp_id ), sbp_id( sbp_id ), bg_part( bg_part ),
         present_on_character( present_on_character ) {};
@@ -120,7 +119,7 @@ struct body_status_uistate {
     std::vector<bodypart_id> all_bodyparts;
     int selected_index = 0;
     int selected_index_set = -1;
-    bodypart_id selected_bodypart = bodypart_str_id::NULL_ID();
+    bodypart_id selected_bodypart = bodypart_id::NULL_ID();
     item_location selected_armor = item_location::nowhere;
     // if present, a bodypart was selected in the SUMMARY menu and subparts are being displayed
     std::optional<bodypart_id> parent_bodypart = std::nullopt;
@@ -140,7 +139,7 @@ struct body_status_uistate {
     std::vector<armor_text_entry> worn_items_by_limb_txt;
     // currently selected limb category;
     // only add clothing to list if it covers the given bodypart; if NULL, ignore
-    bodypart_id sort_armor_category = bodypart_str_id::NULL_ID();
+    bodypart_id sort_armor_category = bodypart_id::NULL_ID();
     int sort_armor_category_index = 0;
     // copy of `outfit::worn` filtered by coverage of `sort_armor_category`
     std::vector<std::list<item>::iterator> worn_subset;

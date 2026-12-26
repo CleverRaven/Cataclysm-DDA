@@ -11,7 +11,6 @@
 #include <utility>
 #include <vector>
 
-#include "bodypart.h"
 #include "calendar.h"
 #include "damage.h"
 #include "enums.h"
@@ -103,23 +102,23 @@ struct bionic_data {
     cata::flat_set<json_character_flag> active_flags;
     cata::flat_set<json_character_flag> inactive_flags;
     /**Amount of environmental protection offered by this bionic*/
-    std::map<bodypart_str_id, size_t> env_protec;
+    std::map<bodypart_id, size_t> env_protec;
     /**Amount of damage protection offered by this bionic*/
-    std::map<bodypart_str_id, resistances> protec;
+    std::map<bodypart_id, resistances> protec;
     /**
      * Body part slots used to install this bionic, mapped to the amount of space required.
      */
-    std::map<bodypart_str_id, size_t> occupied_bodyparts;
+    std::map<bodypart_id, size_t> occupied_bodyparts;
     /**
      * Body part encumbered by this bionic, mapped to the amount of encumbrance caused.
      */
-    std::map<bodypart_str_id, int> encumbrance;
+    std::map<bodypart_id, int> encumbrance;
     std::set<json_character_flag> installable_weapon_flags;
 
     /**
      * Body parts that are completely replaced by this CBM
      */
-    std::set<bodypart_str_id> replaced_bodyparts;
+    std::set<bodypart_id> replaced_bodyparts;
     /**
      * Mutations/traits that prevent installing this CBM
      */
