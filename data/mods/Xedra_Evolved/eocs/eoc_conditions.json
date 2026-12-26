@@ -81,7 +81,14 @@
   {
     "type": "effect_on_condition",
     "id": "EOC_XE_CONDITION_DIALOGUE_NPC_IS_COWARD",
-    "condition": { "or": [ { "npc_has_trait": "personality_neg_bravery" }, { "npc_has_trait": "personality_neg_bravery_plus" } ] },
+    "condition": {
+      "or": [
+        { "npc_has_trait": "personality_neg_bravery" },
+        { "npc_has_trait": "personality_neg_bravery_plus" },
+        { "and": [ { "not": { "npc_has_trait": "personality_brave_plus" } }, { "math": [ "n_npc_fear() >= 20" ] } ] },
+        { "and": [ { "not": { "npc_has_trait": "personality_brave" } }, { "math": [ "n_npc_fear() >= 12" ] } ] }
+      ]
+    },
     "effect": [  ]
   },
   {

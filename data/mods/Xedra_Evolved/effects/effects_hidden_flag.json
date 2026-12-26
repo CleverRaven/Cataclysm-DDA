@@ -134,5 +134,16 @@
     "//": "Hidden effect, used for gradually becoming aware of lilit draining you",
     "name": [ "" ],
     "desc": [ "" ]
+  },
+  {
+    "type": "effect_type",
+    "id": "effect_xe_supernatural_npc_tempted_to_leave",
+    "//": "Hidden effect, used for for NPCs to check if they leave after you reveal your true nature to them",
+    "name": [ "" ],
+    "desc": [ "" ],
+    "max_intensity": 20,
+    "int_decay_step": -1,
+    "int_decay_tick": 86400,
+    "int_decay_remove": true
   }
 ]

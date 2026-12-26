@@ -58,24 +58,280 @@
     ]
   },
   {
+    "id": [ "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE_FULLY_SUCCESS" ],
+    "type": "talk_topic",
+    "dynamic_line": {
+      "test_eoc": "EOC_XE_CONDITION_NPC_IS_COWARD",
+      "yes": {
+        "npc_has_trait": "SPIRITUAL",
+        "yes": [ "A demon.  An actual demon!", "Oh no.  No.  No." ],
+        "no": [ "You're what??  And I'm here with you?", "* turns pale. \"I- You- And I'm-.\"" ]
+      },
+      "no": {
+        "npc_has_any_trait": [ "personality_brave_plus", "personality_brave" ],
+        "yes": {
+          "npc_has_trait": "SPIRITUAL",
+          "yes": [ "A monster.  You're as bad as the zombies!", "Another predator.  Not here, not now." ],
+          "no": [ "Well.  I guess you're just what we need when the world is ending.", "Oh, so we're fighting fire with fire, huh?" ]
+        },
+        "no": {
+          "npc_has_trait": "SPIRITUAL",
+          "yes": [
+            "Well.  You say you're on our side but I can't trust you.  I'll be going now.",
+            "There's no way I'm staying with…whatever you are."
+          ],
+          "no": {
+            "npc_has_trait": "personality_neg_altruist",
+            "yes": [ "So, you're on my side, huh?  We'll see." ],
+            "no": [ "You're…what?" ]
+          }
+        }
+      }
+    },
+    "responses": [
+      {
+        "text": "No, wait!",
+        "condition": { "and": [ { "npc_has_trait": "SPIRITUAL" }, { "test_eoc": "EOC_XE_CONDITION_NPC_IS_COWARD" } ] },
+        "effect": [ "leave", "flee" ],
+        "topic": "TALK_DONE"
+      },
+      {
+        "text": "So be it.",
+        "condition": {
+          "and": [ { "npc_has_trait": "SPIRITUAL" }, { "npc_has_any_trait": [ "personality_brave_plus", "personality_brave" ] } ]
+        },
+        "effect": [ "leave", "hostile" ],
+        "topic": "TALK_DONE"
+      },
+      {
+        "text": "I understand.  Good luck out there.",
+        "condition": {
+          "and": [
+            { "npc_has_trait": "SPIRITUAL" },
+            {
+              "not": {
+                "npc_has_any_trait": [ "personality_neg_bravery", "personality_neg_bravery_plus", "personality_brave_plus", "personality_brave" ]
+              }
+            }
+          ]
+        },
+        "effect": [ { "math": [ "n_npc_trust()", "=", "-5" ] }, { "math": [ "n_npc_value()", "=", "-5" ] }, "leave" ],
+        "topic": "TALK_DONE"
+      },
+      {
+        "text": "You understand that I can't let you leave.",
+        "condition": {
+          "and": [
+            { "npc_has_trait": "SPIRITUAL" },
+            {
+              "not": {
+                "npc_has_any_trait": [ "personality_neg_bravery", "personality_neg_bravery_plus", "personality_brave_plus", "personality_brave" ]
+              }
+            }
+          ]
+        },
+        "effect": [ "leave", "hostile" ],
+        "topic": "TALK_DONE"
+      },
+      {
+        "text": "Don't worry.  I'm still on your side.",
+        "condition": { "and": [ { "not": { "npc_has_trait": "SPIRITUAL" } }, { "test_eoc": "EOC_XE_CONDITION_NPC_IS_COWARD" } ] },
+        "effect": [
+          { "npc_add_var": "xe_lilin_no_second_chances", "value": "yes" },
+          { "npc_add_var": "xe_lilin_told_follower_about_lilin_nature", "value": "full" },
+          {
+            "if": { "npc_has_trait": "personality_neg_bravery_plus" },
+            "then": { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "10 days", "intensity": 10 },
+            "else": { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "6 days", "intensity": 6 }
+          }
+        ],
+        "topic": "TALK_DONE"
+      },
+      {
+        "text": "That's the shape of it.  We'll take out as many of those bastards as we can.",
+        "condition": {
+          "and": [
+            { "not": { "npc_has_trait": "SPIRITUAL" } },
+            { "npc_has_any_trait": [ "personality_brave_plus", "personality_brave" ] }
+          ]
+        },
+        "effect": [
+          { "npc_add_var": "xe_lilin_no_second_chances", "value": "yes" },
+          { "npc_add_var": "xe_lilin_told_follower_about_lilin_nature", "value": "full" }
+        ],
+        "topic": "TALK_FRIEND"
+      },
+      {
+        "text": "Yeah, I am.  We're in this together.",
+        "condition": { "and": [ { "not": { "npc_has_trait": "SPIRITUAL" } }, { "npc_has_any_trait": [ "personality_neg_altruist" ] } ] },
+        "effect": [
+          { "npc_add_var": "xe_lilin_told_follower_about_lilin_nature", "value": "full" },
+          { "npc_add_var": "xe_lilin_no_second_chances", "value": "yes" },
+          { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "3 days", "intensity": 3 }
+        ],
+        "topic": "TALK_FRIEND"
+      },
+      {
+        "text": "I know it's unbelievable, but it's true.  I'm still the person you knew, and I still have your back.",
+        "condition": {
+          "not": {
+            "npc_has_any_trait": [
+              "SPIRITUAL",
+              "personality_neg_altruist",
+              "personality_neg_bravery",
+              "personality_neg_bravery_plus",
+              "personality_brave_plus",
+              "personality_brave"
+            ]
+          }
+        },
+        "effect": [
+          { "npc_add_var": "xe_lilin_no_second_chances", "value": "yes" },
+          { "npc_add_var": "xe_lilin_told_follower_about_lilin_nature", "value": "full" }
+        ],
+        "topic": "TALK_FRIEND"
+      },
+      {
+        "text": "Yeah, turns out it's not just the zombies that are out there.  I'm the one that goes bump in the night.",
+        "condition": {
+          "not": {
+            "npc_has_any_trait": [
+              "SPIRITUAL",
+              "personality_neg_altruist",
+              "personality_neg_bravery",
+              "personality_neg_bravery_plus",
+              "personality_brave_plus",
+              "personality_brave"
+            ]
+          }
+        },
+        "effect": [
+          { "npc_add_var": "xe_lilin_no_second_chances", "value": "yes" },
+          { "npc_add_var": "xe_lilin_told_follower_about_lilin_nature", "value": "full" },
+          { "math": [ "n_npc_trust() -= 1" ] }
+        ],
+        "topic": "TALK_FRIEND"
+      },
+      {
+        "text": "You heard me.  You better get used to it.",
+        "condition": {
+          "not": {
+            "npc_has_any_trait": [
+              "SPIRITUAL",
+              "personality_neg_altruist",
+              "personality_neg_bravery",
+              "personality_neg_bravery_plus",
+              "personality_brave_plus",
+              "personality_brave"
+            ]
+          }
+        },
+        "effect": [
+          { "npc_add_var": "xe_lilin_no_second_chances", "value": "yes" },
+          { "npc_add_var": "xe_lilin_told_follower_about_lilin_nature", "value": "full" },
+          { "math": [ "n_npc_trust() -= 1" ] },
+          { "math": [ "n_npc_value() -= 1" ] },
+          { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "2 days", "intensity": 2 }
+        ],
+        "topic": "TALK_FRIEND"
+      }
+    ]
+  },
+  {
     "id": [ "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE_FULLY_FAILURE" ],
     "type": "talk_topic",
+    "//": "Failure always leads to the NPC leaving, they just sometimes wait until you're asleep to do it.",
     "dynamic_line": {
       "test_eoc": "EOC_XE_CONDITION_NPC_IS_COWARD",
       "yes": [ "You're *what?*  Oh my God.  Oh my God.", "*starts hyperventilating." ],
       "no": {
         "npc_has_trait": "personality_neg_altruist",
-        "yes": [ "You need to take my fucking energy?  No.  No fucking way.", "What the hell?  You want to take my 'energy'?" ],
-        "no": ""
+        "yes": [
+          "You need to take my fucking life force?  No.  No fucking way.  I'm out of here.",
+          "What the hell?  You want to take my 'ruach'?  No!",
+          "I'm not working with any goddamn vampire."
+        ],
+        "no": {
+          "npc_has_any_trait": [ "personality_brave_plus", "personality_brave" ],
+          "yes": [ "A monster.  You're as bad as the zombies!", "Another predator.  Not here, not now.  No." ],
+          "no": [
+            "Sorry, I'm not sticking around for that.",
+            "Thanks for telling me, but no thanks.  Take your 'ruach' from someone else.",
+            "I get that you need this 'ruach' to live, but you can get it from someone else, not me."
+          ]
+        }
       }
-    }
+    },
+    "responses": [
+      {
+        "text": "You can trust me.  You can-",
+        "condition": { "test_eoc": "EOC_XE_CONDITION_NPC_IS_COWARD" },
+        "effect": [ "leave", "flee" ],
+        "topic": "TALK_DONE"
+      },
+      {
+        "text": "If that's how it is, goodbye.",
+        "condition": { "npc_has_trait": "personality_neg_altruist" },
+        "effect": [ "leave", "flee" ],
+        "topic": "TALK_DONE"
+      },
+      {
+        "text": "So be it.",
+        "condition": { "npc_has_any_trait": [ "personality_brave_plus", "personality_brave" ] },
+        "effect": [ "leave", "hostile" ],
+        "topic": "TALK_DONE"
+      },
+      {
+        "text": "No, wait!",
+        "condition": { "npc_has_any_trait": [ "personality_brave_plus", "personality_brave" ] },
+        "effect": [ "leave", "hostile" ],
+        "topic": "TALK_DONE"
+      },
+      {
+        "text": "Alright, I understand.",
+        "condition": {
+          "not": {
+            "npc_has_any_trait": [
+              "personality_neg_altruist",
+              "personality_neg_bravery",
+              "personality_neg_bravery_plus",
+              "personality_brave_plus",
+              "personality_brave"
+            ]
+          }
+        },
+        "effect": [
+          { "npc_add_var": "xe_lilin_no_second_chances", "value": "yes" },
+          { "math": [ "n_npc_trust() -= 8" ] },
+          { "math": [ "n_npc_value() -= 8" ] },
+          { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "19 days", "intensity": 19 }
+        ],
+        "topic": "TALK_FRIEND"
+      },
+      {
+        "text": "You'll be giving it to me whether you want to or not.",
+        "condition": {
+          "not": {
+            "npc_has_any_trait": [
+              "personality_neg_altruist",
+              "personality_neg_bravery",
+              "personality_neg_bravery_plus",
+              "personality_brave_plus",
+              "personality_brave"
+            ]
+          }
+        },
+        "effect": [ "leave", "hostile" ],
+        "topic": "TALK_DONE"
+      }
+    ]
   },
   {
     "id": [ "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE_PARTIALLY_SUCCESS" ],
     "type": "talk_topic",
     "dynamic_line": {
       "test_eoc": "EOC_XE_CONDITION_NPC_IS_COWARD",
-      "yes": [ "You're *what?*  Oh my God.  Oh my God.", "*starts hyperventilating." ],
+      "yes": [ "A psychic *what*?", "You need my energy to live?!" ],
       "no": {
         "npc_has_trait": "personality_neg_altruist",
         "yes": [ "You're saying you need *my* energy to live?", "What the hell?  You want to take my 'energy'?" ],
@@ -105,7 +361,8 @@
         "topic": "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE_PARTIAL_SUCCESS_SELFISH",
         "effect": [
           { "npc_add_var": "xe_lilin_no_second_chances", "value": "yes" },
-          { "npc_add_var": "xe_lilin_told_follower_about_lilin_nature", "value": "partial" }
+          { "npc_add_var": "xe_lilin_told_follower_about_lilin_nature", "value": "partial" },
+          { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "2 days", "intensity": 2 }
         ],
         "condition": { "npc_has_trait": "personality_neg_altruist" }
       }
