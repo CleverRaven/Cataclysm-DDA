@@ -31,6 +31,7 @@
     "id": "feral_humans_death_drops_slasher",
     "entries": [
       { "item": "knife_large", "prob": 100, "damage": [ 0, 2 ] },
+      { "group": "survivor_stabbing", "prob": 100, "damage": [ 0, 3 ] },
       { "group": "underwear", "damage": [ 0, 3 ] },
       { "group": "survivor_basic_pants", "damage": [ 0, 3 ] },
       { "group": "survivor_basic_shirt", "damage": [ 0, 3 ] },
