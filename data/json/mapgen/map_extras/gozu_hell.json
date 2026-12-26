@@ -102,6 +102,41 @@
   },
   {
     "type": "mapgen",
+    "update_mapgen_id": "mx_gozu_hell_gold_tree",
+    "object": {
+      "rows": [
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "             ....       ",
+        "            ....        ",
+        "          ........      ",
+        "            ..7....     ",
+        "           .... ..      ",
+        "            ......      ",
+        "             ...        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "flags": [ "ALLOW_TERRAIN_UNDER_OTHER_DATA" ],
+      "terrain": { "7": "t_gozu_hell_gold_tree", ".": "t_gozu_hell_grass" },
+      "place_item": [ { "item": "apple_gold", "variant": "apple_gold_bit", "x": 14, "y": 16, "chance": 50 } ]
+    }
+  },
+  {
+    "type": "mapgen",
     "update_mapgen_id": "mx_gozu_hell_floating_sand",
     "object": {
       "rows": [

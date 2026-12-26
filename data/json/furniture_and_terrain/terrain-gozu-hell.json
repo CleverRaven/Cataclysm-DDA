@@ -71,6 +71,57 @@
   },
   {
     "type": "terrain",
+    "id": "t_gozu_hell_gold_tree",
+    "name": "golden apple tree",
+    "description": "This tree looks strangely picturesque, despite the environment around it.  It doesn't match any tree on earth, but it has features of both the yew and palm families, and carries shiny, golden fruits on its branches.  The leaves are completely still, and the tree itself casts no shade.",
+    "symbol": "7",
+    "color": "green",
+    "copy-from": "t_tree_dead",
+    "looks_like": "t_tree_apple",
+    "move_cost": 0,
+    "coverage": 80,
+    "flags": [ "FLAMMABLE_ASH", "NOITEM", "SUPPORTS_ROOF", "TREE", "REDUCE_SCENT", "CLIMB_ADJACENT" ],
+    "examine_action": "harvest_ter",
+    "harvest_by_season": [ { "seasons": [ "spring", "summer", "autumn", "winter" ], "id": "gold_harv" } ],
+    "transforms_into": "t_gozu_hell_gold_tree_harvested",
+    "roof": "t_treetop",
+    "bash": {
+      "str_min": 80,
+      "str_max": 180,
+      "sound": "crunch!",
+      "sound_fail": "whack!",
+      "ter_set": "t_dirt",
+      "items": [
+        { "item": "stick_long", "count": [ 3, 10 ] },
+        { "item": "splinter", "count": [ 10, 25 ] },
+        { "item": "leaves", "count": [ 50, 150 ] }
+      ],
+      "hit_field": [ "fd_dust", 2 ],
+      "destroyed_field": [ "fd_splinters", 1 ]
+    }
+  },
+  {
+    "type": "terrain",
+    "id": "t_gozu_hell_gold_tree_harvested",
+    "name": "golden apple tree",
+    "description": "This tree looks strangely picturesque, despite the environment around it.  It doesn't match any tree on earth, but it has features of both the yew and palm families, and carries shiny, golden fruits on its branches.  The leaves are completely still, and the tree itself casts no shade.",
+    "copy-from": "t_gozu_hell_gold_tree",
+    "flags": [ "FLAMMABLE_ASH", "NOITEM", "SUPPORTS_ROOF", "TREE", "REDUCE_SCENT", "HARVESTED", "CLIMB_ADJACENT" ]
+  },
+  {
+    "type": "terrain",
+    "id": "t_gozu_hell_grass",
+    "name": "false grass",
+    "description": "Upon closer look at this perfectly cut grass, it is revealed to not be grass at all.  Almost like something you would see in a minigolf course, although it isn't made of plastic.",
+    "looks_like": "t_grass",
+    "symbol": ".",
+    "color": "light_green",
+    "move_cost": 2,
+    "flags": [ "TRANSPARENT", "FLAT" ],
+    "bash": { "ter_set": "t_null", "str_min": 50, "str_max": 400, "str_min_supported": 100, "bash_below": true }
+  },
+  {
+    "type": "terrain",
     "id": "t_wall_gozu_hell_spire",
     "name": "darkness",
     "description": "A shadow so thick as to be impassible.",

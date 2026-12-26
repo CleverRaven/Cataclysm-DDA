@@ -68,5 +68,17 @@
     "min_max_zlevel": [ 0, 0 ],
     "autonote_visibility": "details",
     "flags": [ "GOZU_HELL" ]
+  },
+  {
+    "id": "mx_gozu_hell_gold_tree",
+    "type": "map_extra",
+    "name": { "str": "a single tree" },
+    "description": "There is a strange tree here.",
+    "generator": { "generator_method": "update_mapgen", "generator_id": "mx_gozu_hell_gold_tree" },
+    "sym": "F",
+    "color": "green",
+    "min_max_zlevel": [ 0, 0 ],
+    "autonote_visibility": "details",
+    "flags": [ "GOZU_HELL" ]
   }
 ]

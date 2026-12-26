@@ -86,5 +86,27 @@
     "material": [ "stone" ],
     "extend": { "flags": [ "SPAWN_ACTIVE" ] },
     "tick_action": { "type": "effect_on_conditions", "effect_on_conditions": [ "EOC_ELECTRIC_ROCK" ] }
+  },
+  {
+    "type": "ITEM",
+    "category": "other",
+    "id": "apple_gold",
+    "name": { "str": "golden apple" },
+    "description": "An apple made of solid gold.  It is entirely inedible.",
+    "variants": [
+      {
+        "id": "apple_gold_bit",
+        "name": { "str": "golden apple" },
+        "description": "An apple made of solid gold.  It is, entirely inedible - though, this one has indents in its surface, resembling human teeth.",
+        "weight": 0,
+        "append": false
+      }
+    ],
+    "color": "yellow",
+    "symbol": "%",
+    "volume": "232 ml",
+    "weight": "4482 g",
+    "price": "465 kUSD",
+    "price_postapoc": "0 USD"
   }
 ]
