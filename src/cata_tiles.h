@@ -913,9 +913,11 @@ class cata_tiles
         bool draw_field_or_item( const tripoint_bub_ms &p, lit_level ll, int &height_3d,
                                  const std::array<bool, 5> &invisible, bool memorize_only );
         bool draw_vpart( const tripoint_bub_ms &p, lit_level ll, int &height_3d,
-                         const std::array<bool, 5> &invisible, bool roof, bool memorize_only );
+                         const std::array<bool, 5> &invisible, bool roof, bool secondary, bool memorize_only );
         bool draw_vpart_no_roof( const tripoint_bub_ms &p, lit_level ll, int &height_3d,
                                  const std::array<bool, 5> &invisible, bool memorize_only );
+        bool draw_vpart_secondary( const tripoint_bub_ms &p, lit_level ll, int &height_3d,
+                                   const std::array<bool, 5> &invisible, bool memorize_only );
         bool draw_vpart_roof( const tripoint_bub_ms &p, lit_level ll, int &height_3d,
                               const std::array<bool, 5> &invisible, bool memorize_only );
         bool draw_critter_at( const tripoint_bub_ms &p, lit_level ll, int &height_3d,
