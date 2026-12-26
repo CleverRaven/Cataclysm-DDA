@@ -21,6 +21,7 @@
 #include "map.h"
 #include "map_helpers.h"
 #include "map_selector.h"
+#include "mapbuffer.h"
 #include "player_helpers.h"
 #include "pocket_type.h"
 #include "units.h"
@@ -614,7 +615,8 @@ TEST_CASE( "item_location_in_container_deserialize_without_uid_falls_back_to_ind
 {
     clear_map_without_vision();
     map &m = get_map();
-    tripoint_bub_ms pos( 60, 60, 0 );
+    tripoint_bub_ms pos = tripoint_bub_ms::zero;
+    tripoint_abs_sm pos_sm = tripoint_abs_sm::zero;
     m.i_clear( pos );
 
     // Place a backpack with items inside
@@ -654,4 +656,66 @@ TEST_CASE( "item_location_in_container_deserialize_without_uid_falls_back_to_ind
     item_location loaded = deserialize_item_location( json_str );
     REQUIRE( loaded );
     CHECK( loaded->typeId() == itype_tshirt );
+
+}
+
+TEST_CASE( "item_location_in_container_preserves_uid_after_save_load",
+           "[item][item_location][item_uid]" )
+{
+    clear_map_without_vision();
+    map &m = get_map();
+    tripoint_abs_ms pos = tripoint_abs_ms::zero;
+    tripoint_bub_ms pos_bub = m.get_bub( pos );
+    tripoint_abs_sm pos_sm = tripoint_abs_sm::zero;
+
+    get_player_character().set_pos_abs_only( pos );
+    REQUIRE( m.get_abs( pos_bub ) == pos );
+    m.i_clear( pos_bub );
+
+    // Place a backpack with items inside
+    item backpack_item( itype_backpack );
+    backpack_item.put_in( item( itype_jeans ), pocket_type::CONTAINER );
+
+    m.add_item( pos_bub, backpack_item );
+    item &placed_backpack = m.i_at( pos_bub ).only_item();
+
+    item_location backpack_loc( map_cursor( pos ), &placed_backpack );
+    item_location jeans_loc = item_location( backpack_loc, &backpack_loc->only_item() );
+
+    REQUIRE( jeans_loc.valid() );
+    REQUIRE( backpack_loc.valid() );
+
+    // get raw values because const& item_uid doesn't persist across save/load
+    const int64_t jeans_uid = jeans_loc->uid().get_value();
+    const int64_t backpack_uid = backpack_loc->uid().get_value();
+
+    // save/load map to reload items
+    const tripoint_abs_sm saved_origin = m.get_abs_sub();
+    m.save();
+    MAPBUFFER.save( true );
+    m = map();
+
+    // items removed; item_locations invalidated
+    REQUIRE( !jeans_loc.valid() );
+    REQUIRE( !backpack_loc.valid() );
+
+    m.load( saved_origin, false, false );
+
+    pos_bub = m.get_bub( pos );
+    REQUIRE( MAPBUFFER.lookup_submap( pos_sm ) != nullptr );
+
+    // need to verify that avatar is in the same location they were pre-save/load
+    REQUIRE( m.get_abs( pos_bub ) == pos );
+    REQUIRE( get_player_character().pos_abs() == pos );
+    REQUIRE( m.i_at( pos_bub ).size() == 1 );
+
+    // reconstruct item_locations
+    backpack_loc = item_location( map_cursor( pos ), &m.i_at( pos_bub ).only_item() );
+    jeans_loc = item_location( backpack_loc, &backpack_loc->only_item() );
+
+    REQUIRE( jeans_loc.valid() );
+    REQUIRE( backpack_loc.valid() );
+
+    CHECK( jeans_uid == jeans_loc->uid().get_value() );
+    CHECK( backpack_uid == backpack_loc->uid().get_value() );
 }
