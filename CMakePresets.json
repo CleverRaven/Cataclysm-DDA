@@ -38,46 +38,35 @@
     {
       "name": "windows-x64",
       "inherits": ["common", "curses"],
-      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "binaryDir": "out/build/${presetName}",
       "displayName": "Windows x64 MSYS2 (MinGW)",
       "description": "Target Windows (64-bit) with the MingGW Win64 development environment.",
       "cacheVariables": {
-        "DYNAMIC_LINKING": "False",
-        "CURSES": "True", "LOCALIZE": "True", "TILES": "False", "SOUND": "False", "TESTS": "True",
-        "CMAKE_INSTALL_MESSAGE": "NEVER"
       }
     },
     {
       "name": "windows-x64-msvc",
       "inherits": ["windows-x64"],
-      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "binaryDir": "out/build/${presetName}",
       "displayName": "Windows x64 MSVC",
       "description": "Target Windows (64-bit) with the Visual Studio development environment.",
       "cacheVariables": {
-        "DYNAMIC_LINKING": "False",
-        "CURSES": "True", "LOCALIZE": "True", "TILES": "False", "SOUND": "False", "TESTS": "True",
         "CMAKE_PROJECT_INCLUDE_BEFORE": "${sourceDir}/build-scripts/windows-tiles-sounds-x64-msvc.cmake",
         "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/build-scripts/MSVC.cmake",
-        "VCPKG_TARGET_TRIPLET": "x64-windows-static",
-        "CMAKE_INSTALL_MESSAGE": "NEVER"
+        "VCPKG_TARGET_TRIPLET": "x64-windows-static"
       }
     },
     {
       "name": "windows-tiles-sounds-x64",
       "inherits": ["tiles", "windows-x64"],
-      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "binaryDir": "out/build/${presetName}",
       "displayName": "Windows Tiles Sounds x64 MSYS2 (MinGW)",
-      "description": "Target Windows (64-bit) with the MingGW Win64 development environment.",
-      "cacheVariables": {
-        "DYNAMIC_LINKING": "False",
-        "CURSES": "False", "LOCALIZE": "True", "TILES": "True", "SOUND": "True", "TESTS": "True",
-        "CMAKE_INSTALL_MESSAGE": "NEVER"
-      }
+      "description": "Target Windows (64-bit) with the MingGW Win64 development environment."
     },
     {
       "name": "windows-tiles-sounds-x64-msvc",
       "inherits": ["common", "tiles"],
-      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "binaryDir": "out/build/${presetName}",
       "displayName": "Windows Tiles Sounds x64 MSVC",
       "description": "Target Windows (64-bit) with the Visual Studio development environment.",
       "cacheVariables": {
@@ -106,26 +95,16 @@
     {
       "name": "linux-x64",
       "inherits": ["common", "curses"],
-      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "binaryDir": "out/build/${presetName}",
       "displayName": "Linux x64",
-      "description": "Target Linux (64-bit) with the GCC development environment.",
-      "cacheVariables": {
-        "DYNAMIC_LINKING": "True",
-        "CURSES": "True", "LOCALIZE": "True", "TILES": "False", "SOUND": "False", "TESTS": "True",
-        "CMAKE_INSTALL_MESSAGE": "NEVER"
-      }
+      "description": "Target Linux (64-bit) with the GCC development environment."
     },
     {
       "name": "linux-tiles-sounds-x64",
       "inherits": ["tiles", "linux-x64"],
-      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "binaryDir": "out/build/${presetName}",
       "displayName": "Linux Tiles Sounds x64",
-      "description": "Target Linux (64-bit) with the GCC development environment.",
-      "cacheVariables": {
-        "DYNAMIC_LINKING": "True",
-        "CURSES": "False", "LOCALIZE": "True", "TILES": "True", "SOUND": "True", "TESTS": "True",
-        "CMAKE_INSTALL_MESSAGE": "NEVER"
-      }
+      "description": "Target Linux (64-bit) with the GCC development environment."
     },
     {
       "name": "linux-tiles-sounds-x64-vcpkg",
