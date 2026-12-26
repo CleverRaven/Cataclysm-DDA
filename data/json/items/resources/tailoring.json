@@ -393,6 +393,34 @@
     "price_postapoc": "20 cent"
   },
   {
+    "id": "sheet_cotton_thick",
+    "copy-from": "sheet_cotton",
+    "type": "ITEM",
+    "category": "spare_parts",
+    "name": { "str": "thick cotton sheet" },
+    "description": "A 12-inch by 24-inch sheet of thick cotton fabric, suitable for making warm clothing or blankets.  You can use it to stop bleeding, but it is very wasteful.",
+    "weight": "46 g",
+    "volume": "94 ml",
+    "//": "Twice as thick as regular cotton sheet"
+  },
+  {
+    "id": "sheet_cotton_patchwork_thick",
+    "copy-from": "sheet_cotton_thick",
+    "type": "ITEM",
+    "name": { "str": "thick patchwork cotton sheet" },
+    "description": "A 12-inch by 24-inch sheet of thick cotton sewn together from patches of various clothing parts.  Suitable for making warm clothing if you lack proper material sheets."
+  },
+  {
+    "id": "cotton_patchwork_thick",
+    "type": "ITEM",
+    "copy-from": "cotton_patchwork",
+    "name": { "str": "thick cotton patch", "str_pl": "thick cotton patches" },
+    "description": "A 6-inch square thick cotton patch, suitable for repairing and tailoring clothing.",
+    "weight": "6 g",
+    "volume": "12 ml",
+    "//": "This is calculated from double of cotton patch"
+  },
+  {
     "id": "sheet_faux_fur",
     "type": "ITEM",
     "category": "spare_parts",
