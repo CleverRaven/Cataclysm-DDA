@@ -44,6 +44,7 @@
 #include "item_stack.h"
 #include "item_stack_use_charges.h"
 #include "item_transformation.h"
+#include "item_uid.h"
 #include "item_wakeup.h"
 #include "itype.h"
 #include "iuse.h"
