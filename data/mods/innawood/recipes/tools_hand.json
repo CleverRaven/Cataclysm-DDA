@@ -134,7 +134,7 @@
     "tools": [ [ [ "casting_mold_large", -1 ], [ "casting_mold_long", -1 ] ] ],
     "components": [ [ [ "nails", 1, "LIST" ], [ "nuts_bolts", 1 ] ] ]
   },
-    {
+  {
     "type": "recipe",
     "activity_level": "BRISK_EXERCISE",
     "result": "hammer_bronze",
