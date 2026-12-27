@@ -2177,7 +2177,7 @@ const pocket_data *item_pocket::get_pocket_data() const
 template<typename ItemRef>
 void item_pocket::add_impl( ItemRef &&it, item **ret )
 {
-    const units::volume delta_vol = bulk_fill_volume ? it.volume() : 0_ml;
+    const units::volume delta_vol = bulk_fill_volume ? it.volume() : units::volume();
     const units::mass delta_wt = bulk_fill_volume ? it.weight() : 0_gram;
     contents.push_back( std::forward<ItemRef>( it ) );
     item *stacked = restack_inserted( std::prev( contents.end() ) );
@@ -2284,7 +2284,7 @@ ret_val<item *> item_pocket::insert_item_impl( ItemRef &&it,
         return ret_val<item *>::make_failure( nullptr, containable.str() );
     }
 
-    const units::volume delta_vol = bulk_fill_volume ? it.volume() : 0_ml;
+    const units::volume delta_vol = bulk_fill_volume ? it.volume() : units::volume();
     const units::mass delta_wt = bulk_fill_volume ? it.weight() : 0_gram;
 
     std::list<item>::iterator inserted_iter;
@@ -2331,7 +2331,7 @@ ret_val<item *> item_pocket::splice_item( std::list<item> &src,
         return ret_val<item *>::make_failure( nullptr, containable.str() );
     }
 
-    const units::volume delta_vol = bulk_fill_volume ? src_iter->volume() : 0_ml;
+    const units::volume delta_vol = bulk_fill_volume ? src_iter->volume() : units::volume();
     const units::mass delta_wt = bulk_fill_volume ? src_iter->weight() : 0_gram;
 
     if( !into_bottom ) {

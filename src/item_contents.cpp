@@ -849,11 +849,15 @@ void item_contents::combine_impl( ContentsRef &&read_input, const bool convert,
                                             pocket->saved_type();
         if constexpr( is_move ) {
             for( item &it : pocket->edit_contents() ) {
+                const itype_id item_id = it.typeId();
                 const ret_val<item *> inserted =
                     insert_item( std::move( it ), mismatched_type, ignore_contents );
                 if( !inserted.success() ) {
                     debugmsg( "error: item %s cannot fit into any pocket while loading: %s",
-                              it.typeId().str(), inserted.str() );
+                              item_id.str(), inserted.str() );
+                    // insert_item( item && ) leaves `it` untouched when insertion fails 
+                    // but tidy really doesn't like that soo
+                    // NOLINTNEXTLINE(bugprone-use-after-move)
                     uninserted_items.push_back( std::move( it ) );
                 }
             }

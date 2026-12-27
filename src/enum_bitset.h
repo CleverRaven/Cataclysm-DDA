@@ -30,7 +30,7 @@ class enum_bitset
             unsigned long long mask = 0;
             for( const E e : vals ) {
                 const size_t pos = get_pos( e );
-                if( pos < bit_count && pos < 64 ) {
+                if( pos < bit_count ) {
                     mask |= 1ULL << pos;
                 }
             }
