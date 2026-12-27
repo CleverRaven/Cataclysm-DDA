@@ -11,8 +11,6 @@ Scratches should bleed less than cuts, lacerations caused by bash damage should 
 
 Bruises should hinder you less than other types of wounds.
 
-Align bleed values to the ones in body_parts.json unless being instructed otherwise by a dev with medical experience.
-
 ### wound
 
 ```jsonc
@@ -131,6 +129,7 @@ While not inherently its own type, wound timers are used in multiple areas and s
       "CLEANED",     // flags that will be applied to a whole wound if this timer is ticking.
       "BANDAGED"     // similarly, details are below
     ],
+    "eocs": [ "DO_X", "DO_Y" ], // array of eocs that will be fired when this timer will end.
     "grace_period": "12 hours", // if timer was provided by wound fix, and this wound fix provides specific flag, character would have this much time to reapply the fix without losing it's effects
     "message": "The bruising on your %s is faint now, and will soon disappear.", // message that will be printed when this timer expires; argument %s is body part name.
     "chance": 20 // 0% to 100% chance to apply this specific would; if failed, the duration will be rerolled, and wound will tick once again
@@ -166,6 +165,7 @@ progress_timer uses next flags:
 |---|---|
 | `DELETE_WOUND` | Used if timer, after it's expiration, should remove the wound (like when healing). Same as `MAIN_TIMER`, if a wound has only one `progress_timer` and it has `NATURAL_HEALING`, it will get `DELETE_WOUND` autoassigned |
 | `INFECTIOUS` | This wound can potentially get worse and get infected |
+| `KILL_CHARACTER` | If used, after expiring, character that has this wound will be killed |
 | `MAIN_TIMER` | Used by the game to declare this specific timer as a main one, so the game knows how to scale the pain and HP penalty as healing goes. If a wound has only one `progress_timer` and it has `NATURAL_HEALING`, it will get `MAIN_TIMER` autoassigned |
 | `NATURAL_HEALING` | This wound is organic, and its healing, if present, is affected by character lifestyle and REGEN_WOUND enchantment |
 | `NO_PASSIVE_PROGRESS` | Prevents the timer from advancing during passive time progression, while allowing it to be explicitly advanced or rewound via `u_mod_wounds` / `npc_mod_wounds`. *Bionics should have this* unless subject to `NATURAL_HEALING`. |

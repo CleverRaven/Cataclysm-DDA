@@ -12,19 +12,25 @@
 #include "body_part_set.h"
 #include "calendar.h"
 #include "character.h"
+#include "condition.h"
 #include "creature.h"
 #include "debug.h"
+#include "dialogue.h"
+#include "dialogue_helpers.h"
+#include "effect_on_condition.h"
 #include "enum_conversions.h"
 #include "flexbuffer_json.h"
 #include "generic_factory.h"
 #include "json.h"
 #include "localized_comparator.h"
 #include "magic_enchantment.h"
+#include "map.h"
 #include "messages.h"
 #include "pimpl.h"
 #include "rng.h"
 #include "string_formatter.h"
 #include "subbodypart.h"
+#include "talker.h"
 #include "translations.h"
 #include "type_id.h"
 #include "wound.h"
@@ -41,6 +47,9 @@ const bodypart_str_id body_part_leg_l( "leg_l" );
 const bodypart_str_id body_part_leg_r( "leg_r" );
 const bodypart_str_id body_part_mouth( "mouth" );
 const bodypart_str_id body_part_torso( "torso" );
+
+static const wound_flag_id json_flag_DELETE_WOUND( "DELETE_WOUND" );
+static const wound_flag_id json_flag_KILL_CHARACTER( "KILL_CHARACTER" );
 
 side opposite_side( side s )
 {
@@ -1298,13 +1307,13 @@ void bodypart::remove_all_wounds_of_type( const wound_type_id wd )
     } ), wounds.end() );
 }
 
-void bodypart::update_wounds( const Character &who, time_duration time_passed )
+void bodypart::update_wounds( Character &who, time_duration time_passed )
 {
     advance_wounds( who, to_seconds<float>( time_passed ),
                     wound_timer_filter{}, std::nullopt, /*is_passive=*/true );
 }
 
-float bodypart::advance_wounds( const Character &who, const float dt_seconds,
+float bodypart::advance_wounds( Character &who, const float dt_seconds,
                                 const wound_timer_filter &filter,
                                 const std::optional<size_t> wound_idx,
                                 const bool is_passive )
@@ -1328,14 +1337,32 @@ float bodypart::advance_wounds( const Character &who, const float dt_seconds,
         const wound_advance_result res = current_wd.advance_timers( &who, dt_seconds, filter, is_passive );
         total_used += res.seconds_used;
 
-        if( res.update.progress_to_wound.has_value() ) {
-            to_add.emplace_back( current_wd.handle_wound_transform( *res.update.progress_to_wound, who, id ) );
-        }
-        if( !res.update.message.empty() ) {
-            who.add_msg_if_player( string_format( res.update.message, body_part_name( id ) ) );
-        }
-        if( res.update.delete_wound ) {
-            wounds.erase( wounds.begin() + i );
+        if( res.update.selected_progress.has_value() ) {
+
+            const wound_type_progress_timer &timer = *get_progress_timer( *res.update.selected_progress );
+
+            if( timer.to_wound.has_value() ) {
+                to_add.emplace_back( current_wd.handle_wound_transform( timer, who, id ) );
+            }
+
+            who.add_msg_if_player( string_format( timer.get_message(), body_part_name( id ) ) );
+
+            if( timer.has_flag( json_flag_DELETE_WOUND ) ) {
+                wounds.erase( wounds.begin() + i );
+            }
+
+            for( const effect_on_condition_id &eoc : timer.eocs ) {
+                dialogue d( get_talker_for( who ), nullptr );
+                write_var_value( var_type::context, "wound_id", &d, current_wd.type.str() );
+                write_var_value( var_type::context, "bp_id", &d, id.str() );
+                d.amend_callstack( string_format( "Wound: %s, bodypart: %s, Character: %s", current_wd.type.str(),
+                                                  id.str(), who.disp_name() ) );
+                eoc->activate_activation_only( d, "a wound timer" );
+            }
+
+            if( timer.has_flag( json_flag_KILL_CHARACTER ) ) {
+                who.die( &get_map(), nullptr );
+            }
         }
     }
 
