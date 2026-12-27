@@ -98,6 +98,7 @@
       "and": [
         { "math": [ "u_val('size') + 1 >= n_val('size')" ] },
         { "math": [ "n_val('size') != 1" ] },
+        { "not": { "and": [ { "npc_has_flag": "GRAB_FILTER" }, { "u_has_flag": "GRAB" } ] } },
         { "not": { "npc_has_effect": "downed" } },
         { "or": [ { "npc_bodytype": "human" }, { "npc_bodytype": "angel" } ] },
         { "not": { "u_has_worn_with_flag": "RESTRICT_HANDS" } },
