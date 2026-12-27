@@ -165,7 +165,7 @@
     "price": "50 cent",
     "price_postapoc": "1 cent",
     "range": 10,
-    "count": 1,
+    "projectile_count": 1,
     "shot_damage": { "damage_type": "bash", "amount": 35 },
     "damage": { "damage_type": "bash", "amount": 40 },
     "recoil": 1000,
