@@ -262,7 +262,15 @@
         "duration": 3,
         "on_damage": true,
         "message": "%s is knocked off balance!",
-        "condition": { "and": [ "npc_is_monster", { "npc_has_flag": "STUMBLES" } ] }
+        "condition": { "and": [ "npc_is_monster", { "npc_has_flag": "STUMBLES" }, { "not": { "npc_has_flag": "CLUMSY_ATTACKS" } } ] }
+      },
+      {
+        "id": "staggered",
+        "chance": 65,
+        "duration": 3,
+        "on_damage": true,
+        "message": "%s is knocked off balance!",
+        "condition": { "and": [ "npc_is_monster", { "npc_has_flag": "STUMBLES" }, { "npc_has_flag": "CLUMSY_ATTACKS" } ] }
       },
       {
         "id": "staggered_character",
