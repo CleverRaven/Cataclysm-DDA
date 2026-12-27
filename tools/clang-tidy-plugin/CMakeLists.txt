@@ -77,6 +77,10 @@ else ()
     if ("${CMAKE_SYSTEM_NAME}" MATCHES "Darwin")
         target_link_options(${CataAnalyzerName} PRIVATE -undefined dynamic_lookup)
     endif ()
+    add_test(NAME plugin COMMAND ${CATA_CLANG_TIDY} --version)
+    set_tests_properties(plugin PROPERTIES
+        FAIL_REGULAR_EXPRESSION "ERROR:"
+    )
 endif ()
 
 install(TARGETS ${CataAnalyzerName} DESTINATION build/tools/clang-tidy-plugin

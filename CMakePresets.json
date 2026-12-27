@@ -114,6 +114,7 @@
       "generator": "Ninja",
       "cacheVariables": {
         "DYNAMIC_LINKING": "True", "LOCALIZE": "False", "BACKTRACE": "False", "CURSES": "False",
+        "CATA_CLANG_TIDY": "clang-tidy",
         "CATA_CLANG_TIDY_PLUGIN": "ON",
         "CATA_CLANG_TIDY_EXECUTABLE": "OFF"
       }
@@ -192,6 +193,19 @@
       "name": "linux-tiles-sounds-x64",
       "configurePreset": "linux-tiles-sounds-x64",
       "configuration": "RelWithDebInfo"
+    },
+    {
+      "name": "CataAnalyzer",
+      "configurePreset": "CataAnalyzer",
+      "configuration": "MinSizeRel",
+      "environment": {
+        "LD_PRELOAD": "${sourceDir}/build/tools/clang-tidy-plugin/libCataAnalyzerPlugin.so"
+      },
+      "filter": {
+        "include": {
+          "name": "^plugin$"
+        }
+      }
     }
   ]
 }
