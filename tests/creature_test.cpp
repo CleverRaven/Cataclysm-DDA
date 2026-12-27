@@ -1,4 +1,3 @@
-#include <array>
 #include <string>
 #include <unordered_map>
 #include <utility>
@@ -24,6 +23,8 @@ static const mtype_id mon_fish_rainbow_trout( "mon_fish_rainbow_trout" );
 static const mtype_id mon_zombie( "mon_zombie" );
 static const mtype_id mon_zombie_cop( "mon_zombie_cop" );
 
+namespace
+{
 struct hit_weights {
     // expected weight when only lower body parts are attacked
     float weight_lower;
@@ -36,8 +37,9 @@ struct hit_weights {
     // how many times this body part was actually hit in testing
     int actual_hits;
 
-    float get_expected_weight( const bool can_attack_high, const bool max ) const;
+    float get_expected_weight( bool can_attack_high, bool max ) const;
 };
+} // namespace
 
 float hit_weights::get_expected_weight( const bool can_attack_high, const bool max ) const
 {
@@ -92,13 +94,11 @@ static void calculate_bodypart_distribution( const bool can_attack_high,
         total_weight += pair.second.get_expected_weight( can_attack_high, max );
     }
 
-    int j = 0;
     for( const std::pair<const bodypart_id, hit_weights> &weight : expected_weights ) {
         INFO( body_part_name( weight.first ) );
         const float expected_weight = weight.second.get_expected_weight( can_attack_high, max );
         const double expected_proportion = expected_weight / total_weight;
         CHECK_THAT( weight.second.actual_hits, IsBinomialObservation( num_tests, expected_proportion ) );
-        j++;
     }
 }
 
