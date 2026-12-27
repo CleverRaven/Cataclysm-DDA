@@ -75,12 +75,44 @@
     "delete": { "flags": [ "IRREPLACEABLE_CONSUMABLE" ] }
   },
   {
+    "id": "bp_shot_bird",
+    "copy-from": "shot_bird",
+    "type": "ITEM",
+    "subtypes": [ "AMMO" ],
+    "name": { "str_sp": "12 gauge birdshot, black powder" },
+    "proportional": {
+      "price": 0.6,
+      "price_postapoc": 0.6,
+      "damage": { "damage_type": "bullet", "amount": 0.8 },
+      "shot_damage": { "damage_type": "bullet", "amount": 0.8 },
+      "dispersion": 1.2
+    },
+    "extend": { "effects": [ "RECYCLED", "MUZZLE_SMOKE", "BLACKPOWDER" ] },
+    "delete": { "flags": [ "IRREPLACEABLE_CONSUMABLE" ] }
+  },
+  {
     "id": "bp_shot_dragon",
     "copy-from": "shot_dragon",
     "type": "ITEM",
     "subtypes": [ "AMMO" ],
     "name": { "str_sp": "12 gauge dragon's breath, black powder" },
     "description": "A shotgun shell filled with magnesium pellets or shards, used mostly as a distress flare or pyrotechnics tool.  When the round is fired, high-temperature sparks and flames shoot out of the barrel.  While looking very impressive, they present more of a fire hazard than an effective tool for lighting up hostiles.  This one was made in somebody's garage.  Are you sure you want to shoot this?",
+    "proportional": {
+      "price": 0.6,
+      "price_postapoc": 0.6,
+      "damage": { "damage_type": "bullet", "amount": 0.8 },
+      "shot_damage": { "damage_type": "bullet", "amount": 0.8 },
+      "dispersion": 1.2
+    },
+    "extend": { "effects": [ "RECYCLED", "MUZZLE_SMOKE", "BLACKPOWDER" ] },
+    "delete": { "flags": [ "IRREPLACEABLE_CONSUMABLE" ] }
+  },
+  {
+    "id": "bp_shot_00",
+    "copy-from": "shot_00",
+    "type": "ITEM",
+    "subtypes": [ "AMMO" ],
+    "name": { "str_sp": "12 gauge buckshot, black powder" },
     "proportional": {
       "price": 0.6,
       "price_postapoc": 0.6,
@@ -155,7 +187,7 @@
   },
   {
     "id": "shot_beanbag",
-    "copy-from": "shotshell_abstract",
+    "copy-from": "shot_slug",
     "type": "ITEM",
     "subtypes": [ "AMMO" ],
     "name": { "str": "12 gauge beanbag" },
@@ -165,9 +197,7 @@
     "price": "50 cent",
     "price_postapoc": "1 cent",
     "range": 10,
-    "projectile_count": 1,
-    "shot_damage": { "damage_type": "bash", "amount": 35 },
-    "damage": { "damage_type": "bash", "amount": 40 },
+    "proportional": { "damage": { "damage_type": "bash", "amount": 0.8 }, "armor_penetration": 0 },
     "recoil": 1000,
     "loudness": 100,
     "effects": [ "BEANBAG", "COOKOFF", "NOGIB" ]
