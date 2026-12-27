@@ -1,0 +1,154 @@
+[
+  {
+    "type": "overmap_terrain",
+    "id": [ "container_yard_inland_base_1_reverberation" ],
+    "name": "containers",
+    "sym": "I",
+    "color": "light_gray",
+    "see_cost": "spaced_high"
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": [ [ "container_yard_inland_base_1_reverberation" ] ],
+    "object": {
+      "fill_ter": "t_dirt",
+      "rows": [
+        "1   1   1  11           ",
+        "                        ",
+        "       1                ",
+        "                        ",
+        "1           1           ",
+        "     1                  ",
+        "                        ",
+        "            1           ",
+        "                        ",
+        "   1   1                ",
+        "1   1   1   1           ",
+        "1                       ",
+        "1   1    1  1           ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "nested": {
+        "1": {
+          "chunks": [ [ "shipping_container_reverberation", 20 ], [ "shipping_container_reverberation_rotate", 20 ], [ "null", 80 ] ]
+        }
+      },
+      "flags": [ "ALLOW_TERRAIN_UNDER_OTHER_DATA" ],
+      "terrain": { " ": [ [ "t_dirt", 60 ], [ "t_metal_floor", 40 ], [ "t_open_air_glowing", 1 ] ] }
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "shipping_container_reverberation",
+    "object": {
+      "mapgensize": [ 10, 10 ],
+      "rows": [
+        "####      ",
+        "#..#      ",
+        "#..#      ",
+        "#..#      ",
+        "#..#      ",
+        "#..#      ",
+        "#..#      ",
+        "#..#      ",
+        "#..#      ",
+        "#++#      "
+      ],
+      "palettes": [ "shipping_container_nest_reverberation_palette" ],
+      "flags": [ "ALLOW_TERRAIN_UNDER_OTHER_DATA" ],
+      "place_nested": [ { "chunks": [ "containers_roof" ], "x": 0, "y": 0, "z": 1, "neighbors": { "above": "open_air" } } ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "containers_roof_rotate",
+    "object": {
+      "mapgensize": [ 10, 10 ],
+      "rows": [
+        "          ",
+        "          ",
+        "          ",
+        "          ",
+        "          ",
+        "          ",
+        "__________",
+        "__________",
+        "__________",
+        "__________"
+      ],
+      "palettes": [ "shipping_container_nest_palette" ],
+      "flags": [ "ALLOW_TERRAIN_UNDER_OTHER_DATA" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "shipping_container_reverberation_rotate",
+    "object": {
+      "mapgensize": [ 10, 10 ],
+      "rows": [
+        "          ",
+        "          ",
+        "          ",
+        "          ",
+        "          ",
+        "          ",
+        "##########",
+        "#........+",
+        "#........+",
+        "##########"
+      ],
+      "palettes": [ "shipping_container_nest_reverberation_palette" ],
+      "flags": [ "ALLOW_TERRAIN_UNDER_OTHER_DATA" ],
+      "place_nested": [ { "chunks": [ "containers_roof_rotate" ], "x": 0, "y": 0, "z": 1, "neighbors": { "above": "open_air" } } ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "shipping_container_nest_reverberation_palette",
+    "parameters": {
+      "exterior_wall_type": {
+        "type": "ter_str_id",
+        "scope": "nest",
+        "default": {
+          "distribution": [
+            [ "t_wall_metal_shipping_container_black", 1 ],
+            [ "t_wall_metal_shipping_container_white", 1 ],
+            [ "t_wall_metal_shipping_container_red", 4 ],
+            [ "t_wall_metal_shipping_container_light_red", 4 ],
+            [ "t_wall_metal_shipping_container_green", 4 ],
+            [ "t_wall_metal_shipping_container_light_green", 4 ],
+            [ "t_wall_metal_shipping_container_blue", 4 ],
+            [ "t_wall_metal_shipping_container_light_blue", 4 ],
+            [ "t_wall_metal_shipping_container_cyan", 2 ],
+            [ "t_wall_metal_shipping_container_light_cyan", 2 ],
+            [ "t_wall_metal_shipping_container_magenta", 2 ],
+            [ "t_wall_metal_shipping_container_brown", 4 ],
+            [ "t_wall_metal_shipping_container_pink", 1 ],
+            [ "t_wall_metal_shipping_container_yellow", 4 ]
+          ]
+        }
+      },
+      "exterior_door_type": {
+        "type": "ter_str_id",
+        "scope": "nest",
+        "default": { "distribution": [ [ "t_door_metal_c", 4 ], [ "t_door_metal_locked", 1 ] ] }
+      }
+    },
+    "terrain": {
+      ".": "t_metal_floor",
+      "_": "t_metal_floor",
+      "#": { "param": "exterior_wall_type", "fallback": "t_wall_metal_shipping_container" },
+      "+": { "param": "exterior_door_type", "fallback": "t_door_metal_c" }
+    }
+  }
+]

@@ -135,5 +135,29 @@
       "ter_set": "t_grate",
       "items": [ { "item": "cable", "prob": 100, "count": [ 100, 200 ] }, { "item": "pipe", "count": [ 10, 30 ] } ]
     }
+  },
+  {
+    "type": "terrain",
+    "id": "t_open_air_glowing",
+    "name": "open air",
+    "description": "An area of open air.",
+    "symbol": " ",
+    "color": "i_cyan",
+    "move_cost": 2,
+    "light_emitted": 50,
+    "flags": [ "TRANSPARENT", "NO_FLOOR", "EMPTY_SPACE", "FREE_TO_EXAMINE" ],
+    "examine_action": "ledge"
+  },
+  {
+    "type": "terrain",
+    "id": "t_open_air_glowing_super",
+    "name": "open air",
+    "description": "An area of open air.",
+    "symbol": " ",
+    "color": "i_cyan",
+    "move_cost": 2,
+    "light_emitted": 500,
+    "flags": [ "TRANSPARENT", "NO_FLOOR", "EMPTY_SPACE", "FREE_TO_EXAMINE" ],
+    "examine_action": "ledge"
   }
 ]

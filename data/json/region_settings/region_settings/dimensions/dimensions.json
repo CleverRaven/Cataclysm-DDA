@@ -51,6 +51,11 @@
   },
   {
     "type": "dimension",
+    "id": "containers",
+    "region_layout": "containers"
+  },
+  {
+    "type": "dimension",
     "id": "spider_dimension",
     "region_layout": "spider_dimension"
   },
