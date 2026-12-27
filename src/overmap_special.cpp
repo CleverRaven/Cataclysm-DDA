@@ -349,11 +349,11 @@ void overmap_special::load( const JsonObject &jo, const std::string_view src )
     optional( jo, was_loaded, "spawns", monster_spawns_ );
     optional( jo, was_loaded, "spawns", monster_spawns_ );
 
-        if( jo.has_array( "unique_extras" ) ) {
-            for( JsonObject ue_jo : jo.get_array( "unique_extras" ) ) {
-        overmap_special_unique_extra ue;
-        ue.deserialize( ue_jo );
-        unique_extras_.push_back( std::move( ue ) );
+    if( jo.has_array( "unique_extras" ) ) {
+        for( JsonObject ue_jo : jo.get_array( "unique_extras" ) ) {
+            overmap_special_unique_extra ue;
+            ue.deserialize( ue_jo );
+            unique_extras_.push_back( std::move( ue ) );
         }
     }
 
