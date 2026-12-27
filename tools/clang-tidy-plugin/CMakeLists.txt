@@ -3,7 +3,7 @@ include(ExternalProject)
 include(CheckCXXCompilerFlag)
 
 if (CMAKE_CXX_COMPILER_ID STREQUAL Clang)
-    find_package(LLVM ${CMAKE_C_COMPILER_VERSION} REQUIRED CONFIG)
+    find_package(LLVM ${CMAKE_CXX_COMPILER_VERSION} REQUIRED CONFIG)
     find_package(Clang ${CMAKE_CXX_COMPILER_VERSION} REQUIRED CONFIG)
 else()
     find_package(LLVM REQUIRED CONFIG)
