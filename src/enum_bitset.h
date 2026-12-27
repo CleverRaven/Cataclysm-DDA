@@ -3,6 +3,7 @@
 #define CATA_SRC_ENUM_BITSET_H
 
 #include <bitset>
+#include <initializer_list>
 #include <type_traits>
 
 #include "enum_traits.h"
@@ -17,11 +18,46 @@ class enum_bitset
                        "The `last` constant must be of the same type as the enum itself."
                      );
 
+        static constexpr size_t bit_count =
+            static_cast<size_t>( static_cast<std::underlying_type_t<E>>( enum_traits<E>::last ) );
+
+        static constexpr size_t get_pos( E e ) noexcept {
+            return static_cast<size_t>( static_cast<std::underlying_type_t<E>>( e ) );
+        }
+
+        static constexpr unsigned long long mask_from_list(
+            std::initializer_list<E> vals ) noexcept {
+            unsigned long long mask = 0;
+            for( const E e : vals ) {
+                const size_t pos = get_pos( e );
+                if( pos < bit_count && pos < 64 ) {
+                    mask |= 1ULL << pos;
+                }
+            }
+            return mask;
+        }
+
     public:
+        static constexpr size_t size() noexcept {
+            return bit_count;
+        }
+
         enum_bitset() = default;
         enum_bitset( const enum_bitset & ) = default;
         enum_bitset &operator=( const enum_bitset & ) = default;
         explicit constexpr enum_bitset( unsigned long long val ) noexcept : bits( val ) {}
+        template < size_t N = bit_count, std::enable_if_t<N <= 64, int> = 0>
+                   constexpr enum_bitset( std::initializer_list<E> vals ) noexcept
+                       : bits( mask_from_list( vals ) ) {}
+        template < size_t N = bit_count, std::enable_if_t < !( N <= 64 ), int > = 0 >
+        enum_bitset( std::initializer_list<E> vals ) {
+            for( const E e : vals ) {
+                const size_t pos = get_pos( e );
+                if( pos < bit_count ) {
+                    bits.set( pos );
+                }
+            }
+        }
 
         bool operator==( const enum_bitset &rhs ) const noexcept {
             return bits == rhs.bits;
@@ -81,10 +117,6 @@ class enum_bitset
             return bits.none();
         }
 
-        static constexpr size_t size() noexcept {
-            return get_pos( enum_traits<E>::last );
-        }
-
         void serialize( JsonOut &json ) const {
             json.start_array();
 
@@ -98,10 +130,6 @@ class enum_bitset
             json.end_array();
         }
     private:
-        static constexpr size_t get_pos( E e ) noexcept {
-            return static_cast<size_t>( static_cast<std::underlying_type_t<E>>( e ) );
-        }
-
         std::bitset<enum_bitset<E>::size()> bits;
 };
 

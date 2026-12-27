@@ -3565,7 +3565,7 @@ void item::deserialize( const JsonObject &data )
         data.read( "contents", read_contents );
         contents.read_mods( read_contents );
         update_modified_pockets();
-        contents.combine( read_contents, false, true, false, true );
+        contents.combine( std::move( read_contents ), false, true, false, true );
 
         //migrate SOFTWARE pocket
         auto pockets_e_legacy = []( item_pocket const & pocket ) {
@@ -3594,10 +3594,12 @@ void item::deserialize( const JsonObject &data )
         contents = item_contents( type->pockets );
     }
 
-    std::set<itype_id> migrated_edevice_itypes = { itype_camera, itype_camera_pro,
-                                                   itype_laptop, itype_eink_tablet_pc, itype_smart_phone, itype_memory_card, itype_usb_drive
-                                                 };
-    if( migrated_edevice_itypes.find( typeId() ) != migrated_edevice_itypes.end() ) {
+    static const std::array<itype_id, 7> migrated_edevice_itypes = {
+        itype_camera, itype_camera_pro, itype_laptop, itype_eink_tablet_pc,
+        itype_smart_phone, itype_memory_card, itype_usb_drive
+    };
+    if( std::find( migrated_edevice_itypes.begin(), migrated_edevice_itypes.end(),
+                   typeId() ) != migrated_edevice_itypes.end() ) {
         //move recipes to E_FILE_STORAGE
         item *recipe_catalog = get_recipe_catalog();
         std::set<recipe_id> recipes = get_saved_recipes();

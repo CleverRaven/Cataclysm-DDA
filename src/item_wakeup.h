@@ -100,6 +100,11 @@ class item_wakeup_manager
         void serialize( JsonOut &jsout ) const;
         void deserialize( const JsonObject &jo );
 
+        bool empty() const {
+            return by_key_.empty();
+        }
+        bool has_any_for( int64_t uid ) const;
+
     private:
         struct entry {
             int64_t uid = 0;
@@ -149,6 +154,9 @@ using item_wakeup_test_enumerator =
 void register_test_enumerate_handler( const itype_id &id,
                                       item_wakeup_test_enumerator fn );
 void clear_test_enumerate_handlers();
+
+bool has_test_enumerate_handlers();
+bool may_have_scheduled_wakeups( const item &it );
 
 // Dispatch entry called from item::enumerate_scheduled_wakeups.
 std::vector<desired_wakeup> enumerate_scheduled_dispatch( const item &it,

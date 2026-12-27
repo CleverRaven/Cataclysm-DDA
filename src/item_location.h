@@ -9,11 +9,11 @@
 #include <list>
 #include <memory>
 #include <optional>
-#include <set>
 #include <string>
 #include <utility>
 
 #include "coords_fwd.h"
+#include "enum_bitset.h"
 #include "pocket_type.h"
 #include "units_fwd.h"
 #include "visitable.h"
@@ -225,8 +225,9 @@ class item_location : public visitable
         // LEGACY, do not use it if proper means to construct/pass item location are available
         static item_location form_loc_recursive( T &loc, item &it );
 
-        VisitResponse visit_contents( const std::function<VisitResponse( const item_location & )> &func,
-                                      const std::set<pocket_type> &allowed_pockets = {pocket_type::CONTAINER} ) const;
+        VisitResponse visit_contents(
+            const std::function<VisitResponse( const item_location & )> &func,
+            enum_bitset<pocket_type> allowed_pockets = { pocket_type::CONTAINER } ) const;
         VisitResponse visit_items( const std::function<VisitResponse( const item_location & )> &func ) const
         override;
         std::list<item> remove_items_with( const std::function<bool( const item &e )> &filter,

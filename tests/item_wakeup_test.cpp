@@ -1138,13 +1138,18 @@ TEST_CASE( "item_wakeup_shift_reconciles_dropped_entries",
     map &here = get_map();
     const tripoint_bub_ms origin( 60, 60, 0 );
     u.setpos( here, origin );
-    item &on_map = here.add_item( origin, item( itype_test_wakeup_dummy, calendar::turn ) );
+    // Place the item on the westernmost submap so shifting east scrolls it out of the
+    // bubble and shifting west brings that submap back in via loaded_grids.
+    const tripoint_bub_ms west_edge( 2, 60, 0 );
+    item &on_map = here.add_item( west_edge, item( itype_test_wakeup_dummy, calendar::turn ) );
     const int64_t uid = on_map.uid().get_value();
+
+    here.shift( point_rel_sm::east );
 
     mgr.clear();
     REQUIRE_FALSE( mgr.is_scheduled( uid, item_wakeup_kind::ready_check ) );
 
-    here.shift( point_rel_sm::east );
+    here.shift( point_rel_sm::west );
 
     CHECK( mgr.is_scheduled( uid, item_wakeup_kind::ready_check ) );
 

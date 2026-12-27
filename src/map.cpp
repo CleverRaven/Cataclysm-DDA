@@ -1035,9 +1035,9 @@ void map::shift( const point_rel_sm &sp )
         actualize( loaded_grid );
     }
     if( !loaded_grids.empty() ) {
-        // A shift walks the bubble it now has, so the crafts it scrolled away from are
-        // not seen and must keep the claims their leases still cover.
-        reconcile_loaded_items( reconcile_scope::additive );
+        // Only the newly loaded submaps can introduce unindexed crafts or wakeups.
+        // Submaps that stayed in the bubble keep their absolute coordinates and claims.
+        reconcile_loaded_items( loaded_grids );
     }
 }
 

@@ -6,6 +6,7 @@
 #include <set>
 #include <string>
 #include <unordered_map>
+#include <utility>
 
 #include "calendar.h"
 #include "cata_assert.h"
@@ -143,13 +144,14 @@ static void put_into_container(
     ctr.begin_bulk_fill();
     for( auto it = items.end() - num_items; it != items.end(); ++it ) {
         // quiet=true: caller handles failure via the overflow path below.
+        // put_in( item && ) leaves *it untouched when insertion fails.
         const pocket_type pk_type = guess_pocket_for( ctr, *it );
-        ret_val<void> ret = ctr.put_in( *it, pk_type, false, nullptr, /*quiet=*/true );
+        ret_val<void> ret = ctr.put_in( std::move( *it ), pk_type, false, nullptr, /*quiet=*/true );
         if( ret.success() ) {
             continue;
         }
         if( ctr.is_corpse() ) {
-            ctr.force_insert_item( *it, pk_type );
+            ctr.force_insert_item( std::move( *it ), pk_type );
             continue;
         }
         switch( on_overflow ) {
@@ -161,7 +163,7 @@ static void put_into_container(
                           it->typeId().str(), container_type->str(), context, ret.str() );
                 break;
             case Item_spawn_data::overflow_behaviour::spill:
-                excess.push_back( *it );
+                excess.push_back( std::move( *it ) );
                 break;
             case Item_spawn_data::overflow_behaviour::discard:
                 break;
@@ -170,11 +172,11 @@ static void put_into_container(
                 break;
         }
     }
-    ctr.end_bulk_fill();
     ctr.add_automatic_whitelist();
     if( sealed ) {
         ctr.seal();
     }
+    ctr.end_bulk_fill();
 
     items.erase( items.end() - num_items, items.end() );
     items.reserve( items.size() + excess.size() + 1 );

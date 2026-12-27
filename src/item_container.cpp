@@ -90,12 +90,7 @@ item item::in_container( const itype_id &cont, int qty, bool sealed,
 
 void item::add_automatic_whitelist()
 {
-    std::vector<item_pocket *> pkts = get_container_pockets();
-    if( pkts.size() == 1 && contents_only_one_type() ) {
-        pkts.front()->settings.whitelist_item( contents.first_item().typeId() );
-        pkts.front()->settings.set_priority( 100 );
-        pkts.front()->settings.set_collapse( true );
-    }
+    contents.add_automatic_whitelist();
 }
 
 void item::clear_automatic_whitelist()
@@ -264,14 +259,18 @@ int item::insert_cost( const item &it ) const
     return contents.insert_cost( it );
 }
 
-ret_val<void> item::put_in( const item &payload, pocket_type pk_type,
-                            const bool unseal_pockets, Character *carrier, const bool quiet )
+template<typename ItemRef>
+ret_val<void> item::put_in_impl( ItemRef &&payload, pocket_type pk_type,
+                                 const bool unseal_pockets, Character *carrier, const bool quiet )
 {
-    ret_val<item *> result = contents.insert_item( payload, pk_type, false, unseal_pockets );
+    const itype_id payload_type = quiet ? itype_id::NULL_ID() : payload.typeId();
+    const int payload_count = quiet ? 0 : payload.count();
+    ret_val<item *> result =
+        contents.insert_item( std::forward<ItemRef>( payload ), pk_type, false, unseal_pockets );
     if( !result.success() ) {
         if( !quiet ) {
             debugmsg( "tried to put an item (%s) count (%d) in a container (%s) that cannot contain it: %s",
-                      payload.typeId().str(), payload.count(), typeId().str(), result.str() );
+                      payload_type.str(), payload_count, typeId().str(), result.str() );
         }
         return ret_val<void>::make_failure( result.str() );
     }
@@ -285,14 +284,35 @@ ret_val<void> item::put_in( const item &payload, pocket_type pk_type,
     return ret_val<void>::make_success( result.str() );
 }
 
+ret_val<void> item::put_in( const item &payload, pocket_type pk_type,
+                            const bool unseal_pockets, Character *carrier, const bool quiet )
+{
+    return put_in_impl( payload, pk_type, unseal_pockets, carrier, quiet );
+}
+
+ret_val<void> item::put_in( item &&payload, pocket_type pk_type,
+                            const bool unseal_pockets, Character *carrier, const bool quiet )
+{
+    return put_in_impl( std::move( payload ), pk_type, unseal_pockets, carrier, quiet );
+}
+
 void item::force_insert_item( const item &it, pocket_type pk_type )
 {
     contents.force_insert_item( it, pk_type );
     on_contents_changed();
 }
 
+void item::force_insert_item( item &&it, pocket_type pk_type )
+{
+    contents.force_insert_item( std::move( it ), pk_type );
+    on_contents_changed();
+}
+
 void item::on_contents_changed()
 {
+    if( contents.is_bulk_filling() ) {
+        return;
+    }
     contents.update_open_pockets();
     cached_relative_encumbrance.reset();
     encumbrance_update_ = true;
@@ -429,7 +449,11 @@ void item::begin_bulk_fill()
 
 void item::end_bulk_fill()
 {
+    const bool was_bulk = contents.is_bulk_filling();
     contents.end_bulk_fill();
+    if( was_bulk ) {
+        on_contents_changed();
+    }
 }
 
 item_pocket *item::contained_where( const item &contained )
@@ -976,14 +1000,7 @@ item const *item::this_or_single_content() const
 
 bool item::contents_only_one_type() const
 {
-    std::list<const item *> const items = contents.all_items_top( []( item_pocket const & pkt ) {
-        return pkt.is_type( pocket_type::CONTAINER );
-    } );
-    return items.size() == 1 ||
-           ( items.size() > 1 &&
-    std::all_of( ++items.begin(), items.end(), [&items]( item const * e ) {
-        return e->stacks_with( *items.front() );
-    } ) );
+    return contents.contents_only_one_type();
 }
 
 namespace

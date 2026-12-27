@@ -104,6 +104,12 @@ struct item_category_spawn_rates {
         }
         void set_spawn_rate( const item_category_id &id, const float &rate );
         float get_spawn_rate( const item_category_id &id );
+        bool has_non_default_rates() const {
+            return !spawn_rates.empty();
+        }
+        void reset() {
+            spawn_rates.clear();
+        }
     private:
         std::map<item_category_id, float> spawn_rates;
         item_category_spawn_rates() { }
