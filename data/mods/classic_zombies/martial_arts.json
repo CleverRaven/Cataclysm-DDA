@@ -46,6 +46,7 @@
     "melee_allowed": false,
     "condition": {
       "and": [
+        { "not": { "and": [ { "npc_has_flag": "GRAB_FILTER" }, { "u_has_flag": "GRAB" } ] } },
         { "math": [ "u_val('size') + 1 >= n_val('size')" ] },
         { "math": [ "u_val('size') - 1 <= n_val('size')" ] },
         { "or": [ { "npc_bodytype": "angel" }, { "npc_bodytype": "human" } ] },
