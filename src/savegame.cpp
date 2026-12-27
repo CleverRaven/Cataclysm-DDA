@@ -2038,6 +2038,8 @@ void overmap_global_state::serialize( JsonOut &json ) const
     json.member( "major_river_count", major_river_count );
     json.member( "unique_special_decks", unique_special_decks );
     json.member( "placed_regions", placed_regions );
+    json.member( "planned_landmarks", planned_landmarks );
+    json.member( "landmarks_planned", landmarks_planned );
 
     json.end_object();
 }
@@ -2070,6 +2072,12 @@ void overmap_global_state::deserialize( const JsonObject &json )
     unique_special_decks.clear();
     json.read( "unique_special_decks", unique_special_decks );
     json.read( "placed_regions", placed_regions );
+    planned_landmarks.clear();
+    if( json.has_member( "planned_landmarks" ) ) {
+        json.read( "planned_landmarks", planned_landmarks );
+    }
+    landmarks_planned = false;
+    json.read( "landmarks_planned", landmarks_planned );
 }
 
 void overmapbuffer::deserialize_placed_unique_specials( const JsonValue &jsin )
