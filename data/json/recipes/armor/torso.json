@@ -1441,56 +1441,48 @@
     "type": "recipe",
     "copy-from": "hoodie_shark",
     "variant": "bear",
-    "using": [ [ "tailoring_cotton_patchwork", 10 ] ],
     "components": [ [ [ "faux_fur", 6 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_shark",
     "variant": "cat",
-    "using": [ [ "tailoring_cotton_patchwork", 10 ] ],
     "components": [ [ [ "faux_fur", 6 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_shark",
     "variant": "bunny",
-    "using": [ [ "tailoring_cotton_patchwork", 10 ] ],
     "components": [ [ [ "faux_fur", 6 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_shark",
     "variant": "wolf",
-    "using": [ [ "tailoring_cotton_patchwork", 10 ] ],
     "components": [ [ [ "faux_fur", 6 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_shark",
     "variant": "lizard",
-    "using": [ [ "tailoring_cotton_patchwork", 10 ] ],
     "components": [ [ [ "faux_fur", 6 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_shark",
     "variant": "dog",
-    "using": [ [ "tailoring_cotton_patchwork", 10 ] ],
     "components": [ [ [ "faux_fur", 6 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_shark",
     "variant": "panda",
-    "using": [ [ "tailoring_cotton_patchwork", 10 ] ],
     "components": [ [ [ "faux_fur", 6 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_shark",
     "variant": "frog",
-    "using": [ [ "tailoring_cotton_patchwork", 10 ] ],
     "components": [ [ [ "faux_fur", 6 ] ] ]
   },
   {
