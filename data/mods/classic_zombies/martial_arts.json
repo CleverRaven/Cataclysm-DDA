@@ -1,0 +1,66 @@
+[
+  {
+    "type": "martial_art",
+    "id": "style_brawling_evasion",
+    "name": { "str": "Evasive Brawling" },
+    "description": "You're used to hand-to-creature fighting and getting away from it as fast as possible.  You know how to maximize your chances of getting away from a conflict that you're forced into.",
+    "initiate": [ "You clench your fists and get ready to run.", "%s gets ready to run." ],
+    "priority": 1,
+    "autolearn": [ [ "melee", 1 ] ],
+    "arm_block": 1,
+    "nonstandard_block": 5,
+    "allow_all_weapons": true,
+    "static_buffs": [
+      {
+        "id": "buff_brawling_block",
+        "name": "Enhanced Blocking",
+        "description": "Combat experience has led to you being able to block multiple attacks at a time.\n\n+1 block attempt.",
+        "unarmed_allowed": true,
+        "melee_allowed": true,
+        "skill_requirements": [ { "name": "melee", "level": 5 } ],
+        "bonus_blocks": 1
+      }
+    ],
+    "onpause_buffs": [
+      {
+        "id": "buff_brawling_evasion_onpause",
+        "name": "Evasion",
+        "description": "You take a moment to prepare your stance before the enemy, getting ready to avoid their attacks.\n\n-1 accuracy, +1 dodge.  Lasts 2 turns.  Stacks 2 times.",
+        "unarmed_allowed": true,
+        "melee_allowed": true,
+        "skill_requirements": [ { "name": "melee", "level": 1 } ],
+        "max_stacks": 2,
+        "buff_duration": 2,
+        "flat_bonuses": [ { "stat": "hit", "scale": -1.0 }, { "stat": "dodge", "scale": 1.0 } ]
+      }
+    ],
+    "techniques": [ "tec_brawl_break_unarmed", "tec_brawl_trip", "tec_brawl_break_melee", "tec_brawl_evasive_shove" ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_brawl_evasive_shove",
+    "name": "Shove",
+    "messages": [ "You shoves %s", "<npcname> shoves %s" ],
+    "skill_requirements": [ { "name": "unarmed", "level": 1 } ],
+    "unarmed_allowed": true,
+    "melee_allowed": false,
+    "condition": {
+      "and": [
+        { "math": [ "u_val('size') + 1 >= n_val('size')" ] },
+        { "math": [ "u_val('size') - 1 <= n_val('size')" ] },
+        { "or": [ { "npc_bodytype": "angel" }, { "npc_bodytype": "human" } ] },
+        { "not": { "npc_has_effect": "downed" } },
+        { "or": [ { "not": { "npc_has_flag": "FLIES" } }, { "npc_has_flag": "DISABLE_FLIGHT" } ] }
+      ]
+    },
+    "condition_desc": "* Only works on a <info>non-downed humanoid</info> target of <info>similar</info> size incapable of flight",
+    "knockback_dist": 1,
+    "knockback_spread": 1,
+    "mult_bonuses": [
+      { "stat": "damage", "type": "bash", "scale": 0.1 },
+      { "stat": "damage", "type": "cut", "scale": 0.1 },
+      { "stat": "damage", "type": "stab", "scale": 0.1 }
+    ],
+    "attack_vectors": [ "vector_shin" ]
+  }
+]
