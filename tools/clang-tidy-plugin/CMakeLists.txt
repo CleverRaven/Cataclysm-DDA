@@ -2,8 +2,13 @@ cmake_minimum_required(VERSION 3.20)
 include(ExternalProject)
 include(CheckCXXCompilerFlag)
 
-find_package(LLVM REQUIRED CONFIG)
-find_package(Clang REQUIRED CONFIG)
+if (CMAKE_CXX_COMPILER_ID STREQUAL Clang)
+    find_package(LLVM ${CMAKE_C_COMPILER_VERSION} REQUIRED CONFIG)
+    find_package(Clang ${CMAKE_CXX_COMPILER_VERSION} REQUIRED CONFIG)
+else()
+    find_package(LLVM REQUIRED CONFIG)
+    find_package(Clang REQUIRED CONFIG)
+endif()
 
 set(CMAKE_CXX_STANDARD 17)
 
