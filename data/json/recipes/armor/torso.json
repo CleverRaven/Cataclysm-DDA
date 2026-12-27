@@ -1414,6 +1414,87 @@
   },
   {
     "type": "recipe",
+    "copy-from": "hoodie",
+    "result": "hoodie",
+    "variant": "shark",
+    "using": [ [ "tailoring_cotton_patchwork", 10 ] ],
+    "components": [ [ [ "faux_fur", 6 ] ] ],
+    "steps": [
+      {
+        "name": "Cut the fabric",
+        "time": "1 h",
+        "activity_level": "LIGHT_EXERCISE",
+        "qualities": [ { "id": "FABRIC_CUT", "level": 1 } ],
+        "proficiencies": [ { "proficiency": "prof_furriery", "time_multiplier": 1 } ]
+      },
+      {
+        "name": "Sew the pieces",
+        "time": "2 h",
+        "activity_level": "LIGHT_EXERCISE",
+        "using": [ [ "sewing_tool", 120 ] ],
+        "proficiencies": [ { "proficiency": "prof_furriery", "time_multiplier": 1.2 } ]
+      }
+    ],
+    "byproducts": [ [ "scrap_faux_fur", 12 ] ]
+  },
+  {
+    "type": "recipe",
+    "copy-from": "hoodie_shark",
+    "variant": "bear",
+    "using": [ [ "tailoring_cotton_patchwork", 10 ] ],
+    "components": [ [ [ "faux_fur", 6 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "copy-from": "hoodie_shark",
+    "variant": "cat",
+    "using": [ [ "tailoring_cotton_patchwork", 10 ] ],
+    "components": [ [ [ "faux_fur", 6 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "copy-from": "hoodie_shark",
+    "variant": "bunny",
+    "using": [ [ "tailoring_cotton_patchwork", 10 ] ],
+    "components": [ [ [ "faux_fur", 6 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "copy-from": "hoodie_shark",
+    "variant": "wolf",
+    "using": [ [ "tailoring_cotton_patchwork", 10 ] ],
+    "components": [ [ [ "faux_fur", 6 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "copy-from": "hoodie_shark",
+    "variant": "lizard",
+    "using": [ [ "tailoring_cotton_patchwork", 10 ] ],
+    "components": [ [ [ "faux_fur", 6 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "copy-from": "hoodie_shark",
+    "variant": "dog",
+    "using": [ [ "tailoring_cotton_patchwork", 10 ] ],
+    "components": [ [ [ "faux_fur", 6 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "copy-from": "hoodie_shark",
+    "variant": "panda",
+    "using": [ [ "tailoring_cotton_patchwork", 10 ] ],
+    "components": [ [ [ "faux_fur", 6 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "copy-from": "hoodie_shark",
+    "variant": "frog",
+    "using": [ [ "tailoring_cotton_patchwork", 10 ] ],
+    "components": [ [ [ "faux_fur", 6 ] ] ]
+  },
+  {
+    "type": "recipe",
     "result": "hoodie_thick",
     "category": "CC_*",
     "subcategory": "CSC_*_NESTED",
@@ -1438,66 +1519,9 @@
   },
   {
     "type": "recipe",
-    "copy-from": "hoodie_shark",
-    "variant": "bear",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
-    "components": [ [ [ "faux_fur", 6 ] ] ]
-  },
-  {
-    "type": "recipe",
-    "copy-from": "hoodie_shark",
-    "variant": "cat",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
-    "components": [ [ [ "faux_fur", 6 ] ] ]
-  },
-  {
-    "type": "recipe",
-    "copy-from": "hoodie_shark",
-    "variant": "bunny",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
-    "components": [ [ [ "faux_fur", 6 ] ] ]
-  },
-  {
-    "type": "recipe",
-    "copy-from": "hoodie_shark",
-    "variant": "wolf",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
-    "components": [ [ [ "faux_fur", 6 ] ] ]
-  },
-  {
-    "type": "recipe",
-    "copy-from": "hoodie_shark",
-    "variant": "lizard",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
-    "components": [ [ [ "faux_fur", 6 ] ] ]
-  },
-  {
-    "type": "recipe",
-    "copy-from": "hoodie_shark",
-    "variant": "dog",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
-    "components": [ [ [ "faux_fur", 6 ] ] ]
-  },
-  {
-    "type": "recipe",
-    "copy-from": "hoodie_shark",
-    "variant": "panda",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
-    "components": [ [ [ "faux_fur", 6 ] ] ]
-  },
-  {
-    "type": "recipe",
-    "copy-from": "hoodie_shark",
-    "variant": "frog",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
-    "components": [ [ [ "faux_fur", 6 ] ] ]
-  },
-  {
-    "type": "recipe",
     "copy-from": "hoodie_thick",
     "result": "hoodie_thick",
     "variant": "shark",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
     "components": [ [ [ "faux_fur", 6 ] ] ],
     "steps": [
       {
@@ -1521,56 +1545,48 @@
     "type": "recipe",
     "copy-from": "hoodie_thick_shark",
     "variant": "bear",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
     "components": [ [ [ "faux_fur", 6 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_thick_shark",
     "variant": "cat",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
     "components": [ [ [ "faux_fur", 6 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_thick_shark",
     "variant": "bunny",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
     "components": [ [ [ "faux_fur", 6 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_thick_shark",
     "variant": "wolf",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
     "components": [ [ [ "faux_fur", 6 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_thick_shark",
     "variant": "lizard",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
     "components": [ [ [ "faux_fur", 6 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_thick_shark",
     "variant": "dog",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
     "components": [ [ [ "faux_fur", 6 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_thick_shark",
     "variant": "panda",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
     "components": [ [ [ "faux_fur", 6 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_thick_shark",
     "variant": "frog",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
     "components": [ [ [ "faux_fur", 6 ] ] ]
   },
   {
@@ -1616,7 +1632,7 @@
     "copy-from": "hoodie_cropped",
     "result": "hoodie_cropped",
     "variant": "shark",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
+    "using": [ [ "tailoring_cotton_patchwork", 7 ] ],
     "components": [ [ [ "faux_fur", 4 ] ] ],
     "steps": [
       {
@@ -1640,56 +1656,48 @@
     "type": "recipe",
     "copy-from": "hoodie_cropped_shark",
     "variant": "bear",
-    "using": [ [ "tailoring_cotton_patchwork", 7 ] ],
     "components": [ [ [ "faux_fur", 4 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_cropped_shark",
     "variant": "cat",
-    "using": [ [ "tailoring_cotton_patchwork", 7 ] ],
     "components": [ [ [ "faux_fur", 4 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_cropped_shark",
     "variant": "bunny",
-    "using": [ [ "tailoring_cotton_patchwork", 7 ] ],
     "components": [ [ [ "faux_fur", 4 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_cropped_shark",
     "variant": "wolf",
-    "using": [ [ "tailoring_cotton_patchwork", 7 ] ],
     "components": [ [ [ "faux_fur", 4 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_cropped_shark",
     "variant": "lizard",
-    "using": [ [ "tailoring_cotton_patchwork", 7 ] ],
     "components": [ [ [ "faux_fur", 4 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_cropped_shark",
     "variant": "dog",
-    "using": [ [ "tailoring_cotton_patchwork", 7 ] ],
     "components": [ [ [ "faux_fur", 4 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_cropped_shark",
     "variant": "panda",
-    "using": [ [ "tailoring_cotton_patchwork", 7 ] ],
     "components": [ [ [ "faux_fur", 4 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_cropped_shark",
     "variant": "frog",
-    "using": [ [ "tailoring_cotton_patchwork", 7 ] ],
     "components": [ [ [ "faux_fur", 4 ] ] ]
   },
   {
@@ -1732,10 +1740,9 @@
   },
   {
     "type": "recipe",
-    "copy-from": "hoodie_thick_cropped",
-    "result": "hoodie_thick_cropped",
+    "copy-from": "hoodie_cropped_thick",
+    "result": "hoodie_cropped_thick",
     "variant": "shark",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
     "components": [ [ [ "faux_fur", 4 ] ] ],
     "steps": [
       {
@@ -1757,58 +1764,50 @@
   },
   {
     "type": "recipe",
-    "copy-from": "hoodie_thick_cropped_shark",
+    "copy-from": "hoodie_cropped_thick_shark",
     "variant": "bear",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
     "components": [ [ [ "faux_fur", 4 ] ] ]
   },
   {
     "type": "recipe",
-    "copy-from": "hoodie_thick_cropped_shark",
+    "copy-from": "hoodie_cropped_thick_shark",
     "variant": "cat",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
     "components": [ [ [ "faux_fur", 4 ] ] ]
   },
   {
     "type": "recipe",
-    "copy-from": "hoodie_thick_cropped_shark",
+    "copy-from": "hoodie_cropped_thick_shark",
     "variant": "bunny",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
     "components": [ [ [ "faux_fur", 4 ] ] ]
   },
   {
     "type": "recipe",
-    "copy-from": "hoodie_thick_cropped_shark",
+    "copy-from": "hoodie_cropped_thick_shark",
     "variant": "wolf",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
     "components": [ [ [ "faux_fur", 4 ] ] ]
   },
   {
     "type": "recipe",
-    "copy-from": "hoodie_thick_cropped_shark",
+    "copy-from": "hoodie_cropped_thick_shark",
     "variant": "lizard",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
     "components": [ [ [ "faux_fur", 4 ] ] ]
   },
   {
     "type": "recipe",
-    "copy-from": "hoodie_thick_cropped_shark",
+    "copy-from": "hoodie_cropped_thick_shark",
     "variant": "dog",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
     "components": [ [ [ "faux_fur", 4 ] ] ]
   },
   {
     "type": "recipe",
-    "copy-from": "hoodie_thick_cropped_shark",
+    "copy-from": "hoodie_cropped_thick_shark",
     "variant": "panda",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
     "components": [ [ [ "faux_fur", 4 ] ] ]
   },
   {
     "type": "recipe",
-    "copy-from": "hoodie_thick_cropped_shark",
+    "copy-from": "hoodie_cropped_thick_shark",
     "variant": "frog",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
     "components": [ [ [ "faux_fur", 4 ] ] ]
   },
   {
