@@ -855,7 +855,7 @@ void item_contents::combine_impl( ContentsRef &&read_input, const bool convert,
                 if( !inserted.success() ) {
                     debugmsg( "error: item %s cannot fit into any pocket while loading: %s",
                               item_id.str(), inserted.str() );
-                    // insert_item( item && ) leaves `it` untouched when insertion fails 
+                    // insert_item( item && ) leaves `it` untouched when insertion fails
                     // but tidy really doesn't like that soo
                     // NOLINTNEXTLINE(bugprone-use-after-move)
                     uninserted_items.push_back( std::move( it ) );
