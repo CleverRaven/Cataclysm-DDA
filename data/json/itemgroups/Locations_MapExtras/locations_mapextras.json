@@ -44,6 +44,7 @@
       [ "pants_cargo", 70 ],
       [ "shorts_cargo", 50 ],
       [ "hoodie", 65 ],
+      [ "hoodie_thick", 65 ],
       [ "sleeveless_trenchcoat", 5 ],
       [ "sleeveless_duster", 5 ],
       [ "gloves_fingerless", 20 ],
