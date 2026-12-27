@@ -1,7 +1,6 @@
 #include "map.h" // IWYU pragma: associated
 
 #include <algorithm>
-#include <climits>
 #include <cmath>
 #include <cstdint>
 #include <cstdlib>
