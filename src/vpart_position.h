@@ -143,7 +143,7 @@ class optional_vehicle
 {
         vehicle *vehicle_ = nullptr;
     public:
-        optional_vehicle( std::nullopt_t ) noexcept {}
+        explicit optional_vehicle( std::nullopt_t ) noexcept {}
         optional_vehicle( vehicle &v ) noexcept : vehicle_( &v ) {}
         bool has_value() const noexcept {
             return vehicle_ != nullptr;
@@ -152,8 +152,9 @@ class optional_vehicle
             return has_value();
         }
         vehicle &value() const {
-            if( !vehicle_ )
+            if( !vehicle_ ) {
                 throw std::bad_optional_access{};
+            }
             return *vehicle_;
         }
         vehicle *get_ptr() const noexcept {
@@ -190,8 +191,6 @@ class optional_vehicle
 class optional_vpart_position : public std::optional<vpart_position>
 {
     public:
-        optional_vpart_position( std::nullopt_t ) :
-            std::optional<vpart_position>() { }
         explicit optional_vpart_position( std::optional<vpart_position> p ) :
             std::optional<vpart_position>( p ) { }
 
