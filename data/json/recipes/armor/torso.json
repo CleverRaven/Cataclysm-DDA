@@ -1438,31 +1438,6 @@
   },
   {
     "type": "recipe",
-    "copy-from": "hoodie_thick",
-    "result": "hoodie_thick",
-    "variant": "shark",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
-    "components": [ [ [ "faux_fur", 6 ] ] ],
-    "steps": [
-      {
-        "name": "Cut the fabric",
-        "time": "1 h 20 m",
-        "activity_level": "LIGHT_EXERCISE",
-        "qualities": [ { "id": "FABRIC_CUT", "level": 1 } ],
-        "proficiencies": [ { "proficiency": "prof_furriery", "time_multiplier": 1 } ]
-      },
-      {
-        "name": "Sew the pieces",
-        "time": "2 h 20 m",
-        "activity_level": "LIGHT_EXERCISE",
-        "using": [ [ "sewing_tool", 120 ] ],
-        "proficiencies": [ { "proficiency": "prof_furriery", "time_multiplier": 1.2 } ]
-      }
-    ],
-    "byproducts": [ [ "scrap_faux_fur", 12 ] ]
-  },
-  {
-    "type": "recipe",
     "copy-from": "hoodie_shark",
     "variant": "bear",
     "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
@@ -1519,6 +1494,87 @@
   },
   {
     "type": "recipe",
+    "copy-from": "hoodie_thick",
+    "result": "hoodie_thick",
+    "variant": "shark",
+    "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
+    "components": [ [ [ "faux_fur", 6 ] ] ],
+    "steps": [
+      {
+        "name": "Cut the fabric",
+        "time": "1 h 20 m",
+        "activity_level": "LIGHT_EXERCISE",
+        "qualities": [ { "id": "FABRIC_CUT", "level": 1 } ],
+        "proficiencies": [ { "proficiency": "prof_furriery", "time_multiplier": 1 } ]
+      },
+      {
+        "name": "Sew the pieces",
+        "time": "2 h 20 m",
+        "activity_level": "LIGHT_EXERCISE",
+        "using": [ [ "sewing_tool", 120 ] ],
+        "proficiencies": [ { "proficiency": "prof_furriery", "time_multiplier": 1.2 } ]
+      }
+    ],
+    "byproducts": [ [ "scrap_faux_fur", 12 ] ]
+  },
+  {
+    "type": "recipe",
+    "copy-from": "hoodie_thick_shark",
+    "variant": "bear",
+    "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
+    "components": [ [ [ "faux_fur", 6 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "copy-from": "hoodie_thick_shark",
+    "variant": "cat",
+    "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
+    "components": [ [ [ "faux_fur", 6 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "copy-from": "hoodie_thick_shark",
+    "variant": "bunny",
+    "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
+    "components": [ [ [ "faux_fur", 6 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "copy-from": "hoodie_thick_shark",
+    "variant": "wolf",
+    "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
+    "components": [ [ [ "faux_fur", 6 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "copy-from": "hoodie_thick_shark",
+    "variant": "lizard",
+    "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
+    "components": [ [ [ "faux_fur", 6 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "copy-from": "hoodie_thick_shark",
+    "variant": "dog",
+    "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
+    "components": [ [ [ "faux_fur", 6 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "copy-from": "hoodie_thick_shark",
+    "variant": "panda",
+    "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
+    "components": [ [ [ "faux_fur", 6 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "copy-from": "hoodie_thick_shark",
+    "variant": "frog",
+    "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
+    "components": [ [ [ "faux_fur", 6 ] ] ]
+  },
+  {
+    "type": "recipe",
     "result": "hoodie_cropped",
     "category": "CC_*",
     "subcategory": "CSC_*_NESTED",
@@ -1542,30 +1598,6 @@
     ]
   },
   {
-    "type": "recipe",
-    "result": "hoodie_cropped_thick",
-    "category": "CC_*",
-    "subcategory": "CSC_*_NESTED",
-    "skill_used": "tailor",
-    "difficulty": 3,
-    "autolearn": true,
-    "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
-    "steps": [
-      {
-        "name": "Cut the fabric",
-        "time": "1 h 20 m",
-        "activity_level": "LIGHT_EXERCISE",
-        "qualities": [ { "id": "FABRIC_CUT", "level": 1 } ]
-      },
-      {
-        "name": "Sew the pieces",
-        "time": "2 h",
-        "activity_level": "LIGHT_EXERCISE",
-        "using": [ [ "sewing_tool", 105 ] ]
-      }
-    ]
-  },
-  {
     "result": "hoodie_cropped",
     "id_suffix": "cutting",
     "type": "recipe",
@@ -1577,20 +1609,6 @@
     "time": "10 m",
     "autolearn": true,
     "components": [ [ [ "hoodie", 1 ] ] ],
-    "qualities": [ { "id": "FABRIC_CUT", "level": 1 } ]
-  },
-  {
-    "result": "hoodie_cropped_thick",
-    "id_suffix": "cutting",
-    "type": "recipe",
-    "activity_level": "NO_EXERCISE",
-    "category": "CC_*",
-    "subcategory": "CSC_*_NESTED",
-    "skill_used": "tailor",
-    "difficulty": 1,
-    "time": "10 m",
-    "autolearn": true,
-    "components": [ [ [ "hoodie_thick", 1 ] ] ],
     "qualities": [ { "id": "FABRIC_CUT", "level": 1 } ]
   },
   {
@@ -1622,54 +1640,173 @@
     "type": "recipe",
     "copy-from": "hoodie_cropped_shark",
     "variant": "bear",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
+    "using": [ [ "tailoring_cotton_patchwork", 7 ] ],
     "components": [ [ [ "faux_fur", 4 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_cropped_shark",
     "variant": "cat",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
+    "using": [ [ "tailoring_cotton_patchwork", 7 ] ],
     "components": [ [ [ "faux_fur", 4 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_cropped_shark",
     "variant": "bunny",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
+    "using": [ [ "tailoring_cotton_patchwork", 7 ] ],
     "components": [ [ [ "faux_fur", 4 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_cropped_shark",
     "variant": "wolf",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
+    "using": [ [ "tailoring_cotton_patchwork", 7 ] ],
     "components": [ [ [ "faux_fur", 4 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_cropped_shark",
     "variant": "lizard",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
+    "using": [ [ "tailoring_cotton_patchwork", 7 ] ],
     "components": [ [ [ "faux_fur", 4 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_cropped_shark",
     "variant": "dog",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
+    "using": [ [ "tailoring_cotton_patchwork", 7 ] ],
     "components": [ [ [ "faux_fur", 4 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_cropped_shark",
     "variant": "panda",
-    "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
+    "using": [ [ "tailoring_cotton_patchwork", 7 ] ],
     "components": [ [ [ "faux_fur", 4 ] ] ]
   },
   {
     "type": "recipe",
     "copy-from": "hoodie_cropped_shark",
+    "variant": "frog",
+    "using": [ [ "tailoring_cotton_patchwork", 7 ] ],
+    "components": [ [ [ "faux_fur", 4 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "result": "hoodie_cropped_thick",
+    "category": "CC_*",
+    "subcategory": "CSC_*_NESTED",
+    "skill_used": "tailor",
+    "difficulty": 3,
+    "autolearn": true,
+    "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
+    "steps": [
+      {
+        "name": "Cut the fabric",
+        "time": "1 h 20 m",
+        "activity_level": "LIGHT_EXERCISE",
+        "qualities": [ { "id": "FABRIC_CUT", "level": 1 } ]
+      },
+      {
+        "name": "Sew the pieces",
+        "time": "2 h",
+        "activity_level": "LIGHT_EXERCISE",
+        "using": [ [ "sewing_tool", 105 ] ]
+      }
+    ]
+  },
+  {
+    "result": "hoodie_cropped_thick",
+    "id_suffix": "cutting",
+    "type": "recipe",
+    "activity_level": "NO_EXERCISE",
+    "category": "CC_*",
+    "subcategory": "CSC_*_NESTED",
+    "skill_used": "tailor",
+    "difficulty": 1,
+    "time": "10 m",
+    "autolearn": true,
+    "components": [ [ [ "hoodie_thick", 1 ] ] ],
+    "qualities": [ { "id": "FABRIC_CUT", "level": 1 } ]
+  },
+  {
+    "type": "recipe",
+    "copy-from": "hoodie_thick_cropped",
+    "result": "hoodie_thick_cropped",
+    "variant": "shark",
+    "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
+    "components": [ [ [ "faux_fur", 4 ] ] ],
+    "steps": [
+      {
+        "name": "Cut the fabric",
+        "time": "1 h",
+        "activity_level": "LIGHT_EXERCISE",
+        "qualities": [ { "id": "FABRIC_CUT", "level": 1 } ],
+        "proficiencies": [ { "proficiency": "prof_furriery", "time_multiplier": 1 } ]
+      },
+      {
+        "name": "Sew the pieces",
+        "time": "1 h 45 m",
+        "activity_level": "LIGHT_EXERCISE",
+        "using": [ [ "sewing_tool", 105 ] ],
+        "proficiencies": [ { "proficiency": "prof_furriery", "time_multiplier": 1.2 } ]
+      }
+    ],
+    "byproducts": [ [ "scrap_faux_fur", 8 ] ]
+  },
+  {
+    "type": "recipe",
+    "copy-from": "hoodie_thick_cropped_shark",
+    "variant": "bear",
+    "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
+    "components": [ [ [ "faux_fur", 4 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "copy-from": "hoodie_thick_cropped_shark",
+    "variant": "cat",
+    "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
+    "components": [ [ [ "faux_fur", 4 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "copy-from": "hoodie_thick_cropped_shark",
+    "variant": "bunny",
+    "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
+    "components": [ [ [ "faux_fur", 4 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "copy-from": "hoodie_thick_cropped_shark",
+    "variant": "wolf",
+    "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
+    "components": [ [ [ "faux_fur", 4 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "copy-from": "hoodie_thick_cropped_shark",
+    "variant": "lizard",
+    "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
+    "components": [ [ [ "faux_fur", 4 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "copy-from": "hoodie_thick_cropped_shark",
+    "variant": "dog",
+    "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
+    "components": [ [ [ "faux_fur", 4 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "copy-from": "hoodie_thick_cropped_shark",
+    "variant": "panda",
+    "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
+    "components": [ [ [ "faux_fur", 4 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "copy-from": "hoodie_thick_cropped_shark",
     "variant": "frog",
     "using": [ [ "tailoring_cotton_patchwork_thick", 7 ] ],
     "components": [ [ [ "faux_fur", 4 ] ] ]
@@ -1695,7 +1832,7 @@
     "subcategory": "CSC_ARMOR_TORSO",
     "skill_used": "tailor",
     "difficulty": 3,
-    "time": "3 h",
+    "time": "2 h 40 m",
     "autolearn": true,
     "reversible": { "time": "25 m" },
     "using": [ [ "tailoring_cotton_patchwork", 6 ] ]
