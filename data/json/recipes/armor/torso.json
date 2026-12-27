@@ -1468,6 +1468,7 @@
   {
     "type": "recipe",
     "copy-from": "hoodie_shark",
+    "variant": "lizard",
     "using": [ [ "tailoring_cotton_patchwork_thick", 10 ] ],
     "components": [ [ [ "faux_fur", 6 ] ] ]
   },
