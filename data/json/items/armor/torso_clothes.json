@@ -1851,7 +1851,7 @@
     "type": "ITEM",
     "subtypes": [ "ARMOR" ],
     "name": { "str": "cropped thick hoodie" },
-    "description": "A thick sweatshirt with a hood, cropped to expose the stomach. The cold won't stop you from being fashionable.",
+    "description": "A thick sweatshirt with a hood, cropped to expose the stomach.  The cold won't stop you from being fashionable.",
     "proportional": { "weight": 2, "volume": 1.8, "warmth": 2 },
     "armor": [
       { "covers": [ "torso" ], "specifically_covers": [ "torso_upper" ], "coverage": 95, "encumbrance": 6 },
