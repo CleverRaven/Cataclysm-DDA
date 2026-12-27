@@ -1,7 +1,7 @@
 [
   {
     "id": "bleed_gunshot_glancing_fix",
-    "copy-from": "bleed_wound_medium",
+    "copy-from": "bleed_wound_2",
     "type": "wound_fix",
     "name": "Staunch the bleeding with bandages",
     "description": "Use an absorbent material and pressure to stop the bleeding.",
@@ -11,7 +11,7 @@
   },
   {
     "id": "bleed_gunshot_glancing_fix_bandages",
-    "copy-from": "bleed_wound_medium_bandages",
+    "copy-from": "bleed_wound_2_bandages",
     "type": "wound_fix",
     "name": "Staunch the bleeding with bandages",
     "description": "Use an absorbent material and pressure to stop the bleeding.",
@@ -21,7 +21,7 @@
   },
   {
     "id": "bleed_gunshot_glancing_fix_alternate",
-    "copy-from": "bleed_wound_medium_alternate",
+    "copy-from": "bleed_wound_2_alternate",
     "type": "wound_fix",
     "name": "Staunch the bleeding with bandages",
     "description": "Use an absorbent material and pressure to stop the bleeding.",
@@ -31,7 +31,7 @@
   },
   {
     "id": "bleed_gunshot_glancing_fix_pressure",
-    "copy-from": "bleed_wound_medium_pressure",
+    "copy-from": "bleed_wound_2_pressure",
     "type": "wound_fix",
     "name": "Apply pressure with your hands",
     "description": "Use your hands to apply pressure to the glancing gunshot wound and stop the bleeding.",
@@ -51,7 +51,7 @@
   },
   {
     "id": "bleed_gunshot_soft_tissue_fix",
-    "copy-from": "bleed_wound_difficult_medium",
+    "copy-from": "bleed_wound_difficult_2",
     "type": "wound_fix",
     "name": "Staunch the bleeding with bandages",
     "description": "Use an absorbent packing material and pressure to stop the bleeding.",
@@ -71,7 +71,7 @@
   },
   {
     "id": "bleed_gunshot_soft_tissue_torso_fix",
-    "copy-from": "bleed_wound_difficult_medium",
+    "copy-from": "bleed_wound_difficult_2",
     "type": "wound_fix",
     "name": "Staunch the bleeding with bandages",
     "description": "Use an absorbent packing material and pressure to stop the bleeding.",
@@ -91,7 +91,7 @@
   },
   {
     "id": "bleed_gunshot_arteriovenous_fix",
-    "copy-from": "bleed_wound_difficult_bad",
+    "copy-from": "bleed_wound_difficult_3",
     "type": "wound_fix",
     "name": "Staunch the bleeding with bandages",
     "description": "Use an absorbent packing material and pressure to stop the bleeding.",
@@ -111,7 +111,7 @@
   },
   {
     "id": "bleed_gunshot_soft_tissue_head_fix",
-    "copy-from": "bleed_wound_difficult_bad",
+    "copy-from": "bleed_wound_difficult_3",
     "type": "wound_fix",
     "name": "Staunch the bleeding with bandages",
     "description": "Use an absorbent packing material and pressure to stop the bleeding.",
@@ -121,7 +121,7 @@
   },
   {
     "id": "bleed_gunshot_large_fix",
-    "copy-from": "bleed_wound_difficult_terrible",
+    "copy-from": "bleed_wound_difficult_4",
     "type": "wound_fix",
     "name": "Staunch the bleeding with bandages",
     "description": "Use an absorbent packing material and pressure to stop the bleeding.",
@@ -141,7 +141,7 @@
   },
   {
     "id": "bleed_gunshot_arteriovenous_head_fix",
-    "copy-from": "bleed_wound_difficult_terrible",
+    "copy-from": "bleed_wound_difficult_4",
     "type": "wound_fix",
     "name": "Staunch the bleeding with bandages",
     "description": "Use an absorbent packing material and pressure to stop the bleeding.",
@@ -151,7 +151,7 @@
   },
   {
     "id": "bleed_gunshot_arteriovenous_torso_fix",
-    "copy-from": "bleed_wound_difficult_terrible",
+    "copy-from": "bleed_wound_difficult_4",
     "type": "wound_fix",
     "name": "Staunch the bleeding with bandages",
     "description": "Use an absorbent packing material and pressure to stop the bleeding.",
@@ -171,7 +171,7 @@
   },
   {
     "id": "clean_gunshot_glancing_fix",
-    "copy-from": "clean_wound_small",
+    "copy-from": "clean_wound_1",
     "type": "wound_fix",
     "name": "Clean the glancing gunshot wound",
     "description": "Clean the area around the glancing gunshot wound - and the wound itself, if needed.  You should also bandage it to promote healing and stave off infection.",
@@ -187,7 +187,7 @@
   },
   {
     "id": "clean_gunshot_generic_fix",
-    "copy-from": "clean_wound_medium",
+    "copy-from": "clean_wound_2",
     "type": "wound_fix",
     "name": "Clean the gunshot wound",
     "description": "Clean the area around the gunshot wound - and the wound itself, if needed.  You should also bandage it to promote healing and stave off infection.",
@@ -203,7 +203,7 @@
   },
   {
     "id": "clean_gunshot_large_fix",
-    "copy-from": "clean_wound_bad",
+    "copy-from": "clean_wound_3",
     "type": "wound_fix",
     "name": "Clean the large gunshot wound.",
     "description": "Clean the area around the large gunshot wound - and the wound itself, if needed.  You should also bandage it to promote healing and stave off infection.",
@@ -219,7 +219,7 @@
   },
   {
     "id": "bandage_gunshot_glancing_fix",
-    "copy-from": "bandage_wound_small",
+    "copy-from": "bandage_wound_1",
     "type": "wound_fix",
     "name": "Bandage the glancing gunshot wound",
     "description": "Clean and bandage the glancing gunshot wound.",
@@ -236,7 +236,7 @@
   },
   {
     "id": "bandage_gunshot_generic_fix",
-    "copy-from": "bandage_wound_medium",
+    "copy-from": "bandage_wound_2",
     "type": "wound_fix",
     "name": "Bandage the gunshot wound",
     "description": "Clean and bandage the gunshot wound.",
@@ -253,7 +253,7 @@
   },
   {
     "id": "bandage_gunshot_large_fix",
-    "copy-from": "bandage_wound_bad",
+    "copy-from": "bandage_wound_3",
     "type": "wound_fix",
     "name": "Bandage the large gunshot wound",
     "description": "Clean and bandage the large gunshot wound.",
