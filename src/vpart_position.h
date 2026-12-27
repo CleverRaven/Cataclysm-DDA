@@ -196,7 +196,7 @@ class optional_vpart_position : public std::optional<vpart_position>
 
         optional_vehicle vehicle() const {
             if( !has_value() ) {
-                return std::nullopt;
+                return optional_vehicle{ std::nullopt };
             }
             return value().vehicle();
         }
