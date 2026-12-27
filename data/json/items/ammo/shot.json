@@ -297,7 +297,7 @@
     "description": "A shotgun shell filled with magnesium pellets or shards, used mostly as a distress flare or pyrotechnics tool.  When the round is fired, high-temperature sparks and flames shoot out of the barrel.  While looking very impressive, they present more of a fire hazard than an effective tool for lighting up hostiles.",
     "ascii_picture": "shot_dragon",
     "price": "50 cent",
-    "projectile_count": 1,
+    "projectile_count": 5,
     "shot_damage": { "damage_type": "bullet", "amount": 0 },
     "damage": { "damage_type": "bullet", "amount": 10 },
     "price_postapoc": "5 cent",
