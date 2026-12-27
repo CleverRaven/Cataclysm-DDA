@@ -43,5 +43,15 @@
     "type": "MIGRATION",
     "id": "tourniquet_lower_XS",
     "replace": "tourniquet"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "bp_shot_bird",
+    "replace": "shot_bird"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "bp_shot_00",
+    "replace": "shot_00"
   }
 ]
