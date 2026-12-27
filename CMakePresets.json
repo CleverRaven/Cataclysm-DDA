@@ -9,11 +9,9 @@
     {
       "name": "common",
       "hidden": true,
-      "environment": {
-        "CMAKE_EXPORT_COMPILE_COMMANDS": "True"
-      },
       "generator": "Ninja Multi-Config",
       "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "True",
         "CMAKE_INSTALL_MESSAGE": "NEVER",
         "LOCALIZE": "True", "TESTS": "True",
         "DYNAMIC_LINKING": "False"
