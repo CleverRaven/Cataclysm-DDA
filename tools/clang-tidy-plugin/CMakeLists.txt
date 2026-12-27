@@ -79,6 +79,10 @@ else ()
     endif ()
 endif ()
 
+install(TARGETS ${CataAnalyzerName} DESTINATION build/tools/clang-tidy-plugin
+    COMPONENT CataAnalyzer)
+# cmake --install build/tools/clang-tidy-plugin --prefix . --component CataAnalyzer
+
 target_include_directories(${CataAnalyzerName} SYSTEM PRIVATE
         ${LLVM_INCLUDE_DIRS} ${CLANG_INCLUDE_DIRS})
 
