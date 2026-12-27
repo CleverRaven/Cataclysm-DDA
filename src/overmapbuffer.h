@@ -182,7 +182,6 @@ struct overmap_global_state {
     // Deck states for unique special spawn frequency control.
     // Keyed by special ID. Lazily initialized on first access.
     std::unordered_set<map_extra_id> placed_unique_extras;
-    
     std::unordered_map<overmap_special_id, unique_special_deck_state> unique_special_decks;
     // Global count of number of overmaps generated for this world.
     int overmap_count = 0;
