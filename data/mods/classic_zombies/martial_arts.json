@@ -43,7 +43,7 @@
         "unarmed_allowed": true,
         "melee_allowed": true,
         "buff_duration": 2,
-        "flat_bonuses": [ { "stat": "movecost", "scale": -10.0 } ]
+        "flat_bonuses": [ { "stat": "speed", "scale": 10.0 } ]
       }
     ],
     "techniques": [
