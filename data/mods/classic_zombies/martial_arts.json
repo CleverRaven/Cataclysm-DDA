@@ -34,6 +34,18 @@
         "flat_bonuses": [ { "stat": "hit", "scale": -1.0 }, { "stat": "dodge", "scale": 1.0 } ]
       }
     ],
+    "ondodge_buffs": [
+      {
+        "id": "buff_brawling_evasion_ondodge",
+        "name": "Escape",
+        "description": "You dodged that attack, it's time to get out of here.\n\n-10 move cost.",
+        "skill_requirements": [ { "name": "dodge", "level": 3 } ],
+        "unarmed_allowed": true,
+        "melee_allowed": true,
+        "buff_duration": 2,
+        "flat_bonuses": [ { "stat": "movecost", "scale": -10.0 } ]
+      }
+    ],
     "techniques": [ "tec_brawl_break_unarmed", "tec_brawl_trip", "tec_brawl_break_melee", "tec_brawl_evasive_shove" ]
   },
   {
@@ -54,7 +66,7 @@
         { "or": [ { "not": { "npc_has_flag": "FLIES" } }, { "npc_has_flag": "DISABLE_FLIGHT" } ] }
       ]
     },
-    "condition_desc": "* Only works on a <info>non-downed humanoid</info> target of <info>similar</info> size incapable of flight",
+    "condition_desc": "* Only works on a <info>non-downed humanoid</info> target of <info>similar</info> size incapable of flight who are <info>not grabbing you</info>",
     "knockback_dist": 1,
     "knockback_spread": 1,
     "mult_bonuses": [
