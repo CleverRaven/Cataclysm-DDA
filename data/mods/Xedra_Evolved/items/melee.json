@@ -643,7 +643,7 @@
   },
   {
     "type": "ITEM",
-    "id": "mt_scythe_war",
+    "id": "mt_scythe_war_autu",
     "name": { "str": "autu war scythe" },
     "description": "The scythe is a tool of the harvest.  This is a weapon of harvesting.  A fullered damascened blade sits atop this pole with multiple handles allowing for a variety of grips.  The Damascening shows fields of strange grains across the curve of the blade.  Past where the top grip would be on a normal scythe, this weapon boasts a spike and extra handles that allow it to be impaled into a downed foe.",
     "weight": "3013 g",
