@@ -98,37 +98,6 @@
     "effects": [ "COOKOFF", "SHOT" ]
   },
   {
-    "id": "reloaded_410shot_000",
-    "copy-from": "410shot_000",
-    "type": "ITEM",
-    "subtypes": [ "AMMO" ],
-    "name": { "str_sp": ".410 buckshot, reloaded" },
-    "proportional": {
-      "price": 0.7,
-      "price_postapoc": 0.7,
-      "damage": { "damage_type": "bullet", "amount": 0.9 },
-      "shot_damage": { "damage_type": "bullet", "amount": 0.9 },
-      "dispersion": 1.1
-    },
-    "extend": { "effects": [ "RECYCLED" ] },
-    "delete": { "flags": [ "IRREPLACEABLE_CONSUMABLE" ] }
-  },
-  {
-    "id": "bp_410shot_000",
-    "copy-from": "reloaded_410shot_000",
-    "type": "ITEM",
-    "subtypes": [ "AMMO" ],
-    "name": { "str_sp": ".410 buckshot, black powder" },
-    "proportional": {
-      "price": 0.6,
-      "price_postapoc": 0.6,
-      "damage": { "damage_type": "bullet", "amount": 0.8 },
-      "shot_damage": { "damage_type": "bullet", "amount": 0.8 },
-      "dispersion": 1.2
-    },
-    "extend": { "effects": [ "RECYCLED", "MUZZLE_SMOKE", "BLACKPOWDER" ] }
-  },
-  {
     "id": "410shot_bird",
     "copy-from": "410shot_slug",
     "type": "ITEM",
@@ -143,37 +112,6 @@
     "material": [ "brass", "plastic", "powder", "steel" ],
     "relative": { "damage": { "damage_type": "bullet", "amount": -1, "armor_penetration": -4 } },
     "effects": [ "COOKOFF", "SHOT", "NOGIB" ]
-  },
-  {
-    "id": "reloaded_410shot_bird",
-    "copy-from": "410shot_bird",
-    "type": "ITEM",
-    "subtypes": [ "AMMO" ],
-    "name": { "str_sp": ".410 birdshot, reloaded" },
-    "proportional": {
-      "price": 0.7,
-      "price_postapoc": 0.7,
-      "damage": { "damage_type": "bullet", "amount": 0.9 },
-      "shot_damage": { "damage_type": "bullet", "amount": 0.9 },
-      "dispersion": 1.1
-    },
-    "extend": { "effects": [ "RECYCLED" ] },
-    "delete": { "flags": [ "IRREPLACEABLE_CONSUMABLE" ] }
-  },
-  {
-    "id": "bp_410shot_bird",
-    "copy-from": "reloaded_410shot_bird",
-    "type": "ITEM",
-    "subtypes": [ "AMMO" ],
-    "name": { "str_sp": ".410 birdshot, black powder" },
-    "proportional": {
-      "price": 0.6,
-      "price_postapoc": 0.6,
-      "damage": { "damage_type": "bullet", "amount": 0.8 },
-      "shot_damage": { "damage_type": "bullet", "amount": 0.8 },
-      "dispersion": 1.2
-    },
-    "extend": { "effects": [ "RECYCLED", "MUZZLE_SMOKE", "BLACKPOWDER" ] }
   },
   {
     "id": "410shot_scrap",

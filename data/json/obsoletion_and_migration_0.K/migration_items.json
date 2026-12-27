@@ -53,5 +53,25 @@
     "type": "MIGRATION",
     "id": "bp_shot_00",
     "replace": "shot_00"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "bp_410shot_000",
+    "replace": "410shot_000"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "bp_410shot_bird",
+    "replace": "410shot_bird"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "reloaded_410shot_000",
+    "replace": "410shot_000"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "reloaded_410shot_bird",
+    "replace": "410shot_bird"
   }
 ]

@@ -6837,16 +6837,10 @@
     "name": ".410 bore ammo",
     "description": "Recipes related to reloading .410 bore ammo.",
     "nested_category_data": [
-      "reloaded_410shot_000",
-      "reloaded_410shot_bird",
       "reloaded_410shot_slug",
       "410shot_scrap",
-      "bp_410shot_000",
-      "bp_410shot_bird",
       "bp_410shot_slug",
       "bp_410shot_scrap",
-      "bp_410shot_000_with_dowel",
-      "bp_410shot_bird_with_dowel",
       "bp_410shot_slug_with_dowel",
       "bp_410shot_scrap_with_dowel"
     ]
