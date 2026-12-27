@@ -2637,7 +2637,7 @@
     "subtypes": [ "ARMOR" ],
     "name": { "str": "thin sweatshirt" },
     "description": "A not so thick cotton shirt.",
-    "weight": "122 g",
+    "weight": "138 g",
     "volume": "1800 ml",
     "warmth": 15,
     "material_thickness": 0.5,
