@@ -6008,7 +6008,18 @@
     "subcategory": "CSC_ARMOR_TORSO",
     "name": "hoodies",
     "description": "Recipes related to the production of hoodies.",
-    "nested_category_data": [ "hoodie", "hoodie_cropped", "hoodie_cropped_cutting", "nested_hoodies_animal", "nested_hoodies_cropped_animal" ]
+    "nested_category_data": [
+      "hoodie",
+      "hoodie_cropped",
+      "hoodie_cropped_cutting",
+      "hoodie_thick",
+      "hoodie_cropped_thick",
+      "hoodie_cropped_thick_cutting",
+      "nested_hoodies_animal",
+      "nested_hoodies_cropped_animal",
+      "nested_hoodies_thick_animal",
+      "nested_hoodies_cropped_thick_animal"
+    ]
   },
   {
     "id": "nested_hoodies_animal",
@@ -6048,6 +6059,46 @@
       "hoodie_cropped_dog",
       "hoodie_cropped_panda",
       "hoodie_cropped_frog"
+    ]
+  },
+  {
+    "id": "nested_hoodies_thick_animal",
+    "type": "nested_category",
+    "activity_level": "NO_EXERCISE",
+    "category": "CC_*",
+    "subcategory": "CSC_*_NESTED",
+    "name": "thick animal hoodies",
+    "description": "Recipes related to the production of thick animal hoodies.",
+    "nested_category_data": [
+      "hoodie_thick_shark",
+      "hoodie_thick_bear",
+      "hoodie_thick_cat",
+      "hoodie_thick_bunny",
+      "hoodie_thick_wolf",
+      "hoodie_thick_lizard",
+      "hoodie_thick_dog",
+      "hoodie_thick_panda",
+      "hoodie_thick_frog"
+    ]
+  },
+  {
+    "id": "nested_hoodies_cropped_thick_animal",
+    "type": "nested_category",
+    "activity_level": "NO_EXERCISE",
+    "category": "CC_*",
+    "subcategory": "CSC_*_NESTED",
+    "name": "thick cropped animal hoodies",
+    "description": "Recipes related to the production of thick cropped animal hoodies.",
+    "nested_category_data": [
+      "hoodie_cropped_thick_shark",
+      "hoodie_cropped_thick_bear",
+      "hoodie_cropped_thick_cat",
+      "hoodie_cropped_thick_bunny",
+      "hoodie_cropped_thick_wolf",
+      "hoodie_cropped_thick_lizard",
+      "hoodie_cropped_thick_dog",
+      "hoodie_cropped_thick_panda",
+      "hoodie_cropped_thick_frog"
     ]
   },
   {
