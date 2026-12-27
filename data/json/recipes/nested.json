@@ -3090,6 +3090,7 @@
     "description": "Recipes related to sewing together patchwork fabrics.",
     "nested_category_data": [
       "sheet_cotton_patchwork",
+      "sheet_cotton_patchwork_thick",
       "sheet_faux_fur_patchwork",
       "sheet_fur_patchwork",
       "sheet_leather_patchwork",
