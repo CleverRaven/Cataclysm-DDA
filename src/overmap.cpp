@@ -3147,28 +3147,20 @@ std::vector<tripoint_om_omt> overmap::place_special(
         }
 
         for( int attempt = 0; attempt < 20; attempt++ ) {
-            const int dx = rng( -ue.radius_max, ue.radius_max );
-            const int dy = rng( -ue.radius_max, ue.radius_max );
-            if( std::max( std::abs( dx ), std::abs( dy ) ) < ue.radius_min ) {
-                continue;
-            }
-            const tripoint_om_omt where( p.x() + dx, p.y() + dy, p.z() );
-            if( !inbounds( where ) ) {
-                continue;
-            }
-            // Don't put it on top of the special itself (any z level)
-            bool inside_special = false;
+            const point offset( rng( -ue.radius_max, ue.radius_max ),
+                        rng( -ue.radius_max, ue.radius_max ) );
+        if( std::max( std::abs( offset.x ), std::abs( offset.y ) ) < ue.radius_min ) {
+            continue;
+        }
+            const tripoint_om_omt where( p.x() + offset.x, p.y() + offset.y, p.z() );
+        if( !inbounds( where ) ) {
+            continue;
+        }
+        // Don't put it on top of the special itself (any z level)
+        bool inside_special = false;
             for( const tripoint_om_omt &used : result.omts_used ) {
-                if( used.xy() == where.xy() ) {
-                    inside_special = true;
-                    break;
-                }
-            }
-            if( inside_special ) {
-                continue;
-            }
-            add_extra( where, *pick );
-            overmap_buffer.add_unique_extra( *pick );
+        if( used.xy() == where.xy() ) {
+            inside_special = true;
             break;
         }
     }

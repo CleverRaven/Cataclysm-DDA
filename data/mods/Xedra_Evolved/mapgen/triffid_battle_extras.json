@@ -75,13 +75,6 @@
   {
     "type": "item_group",
     "subtype": "collection",
-    "id": "map_extra_science",
-    "//": "Nested group to damage the container-item",
-    "entries": [ { "group": "map_extra_triffid_battle", "prob": 100, "damage": [ 3, 4 ] } ]
-  },
-  {
-    "type": "item_group",
-    "subtype": "collection",
     "id": "map_extra_triffid_duel",
     "entries": [
       { "group": "changeling_lord_death_drops", "prob": 100 },
