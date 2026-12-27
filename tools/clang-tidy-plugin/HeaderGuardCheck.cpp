@@ -37,6 +37,9 @@ static bool pathExists( const std::string &path )
 
 static bool isHeaderFileName( StringRef FileName )
 {
+    if( FileName.contains( "cmake_pch.hxx" ) ) {
+        return false;
+    }
     return FileName.contains( ".h" );
 }
 

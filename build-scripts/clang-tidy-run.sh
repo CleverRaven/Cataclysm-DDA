@@ -30,6 +30,8 @@ cmake \
     -DTILES="${TILES}" \
     -DSOUND="${SOUND}" \
     "$repo_root"
+make -f src/Makefile cmake_pch.hxx.pch || true
+make -f tests/Makefile cmake_pch.hxx.pch || true
 cd "$repo_root"
 ln --force --symbolic "${build_dir}/compile_commands.json" .
 
