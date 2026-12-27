@@ -12,7 +12,7 @@
     "allow_all_weapons": true,
     "static_buffs": [
       {
-        "id": "buff_brawling_block",
+        "id": "buff_brawling_evasion_block",
         "name": "Enhanced Blocking",
         "description": "Combat experience has led to you being able to block multiple attacks at a time.\n\n+1 block attempt.",
         "unarmed_allowed": true,
@@ -58,7 +58,7 @@
     "type": "technique",
     "id": "tec_brawl_evasive_shove",
     "name": "Shove",
-    "messages": [ "You shoves %s", "<npcname> shoves %s" ],
+    "messages": [ "You shove %s", "<npcname> shoves %s" ],
     "skill_requirements": [ { "name": "unarmed", "level": 1 } ],
     "unarmed_allowed": true,
     "melee_allowed": false,
@@ -75,6 +75,7 @@
     "condition_desc": "* Only works on a <info>non-downed humanoid</info> target of <info>similar</info> size incapable of flight who are <info>not grabbing you</info>",
     "knockback_dist": 1,
     "knockback_spread": 1,
+    "tech_effects": [ { "id": "staggered", "chance": 100, "duration": 2, "message": "" } ],
     "mult_bonuses": [
       { "stat": "damage", "type": "bash", "scale": 0.1 },
       { "stat": "damage", "type": "cut", "scale": 0.1 },
