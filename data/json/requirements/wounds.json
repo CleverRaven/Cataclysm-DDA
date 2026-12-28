@@ -6,6 +6,24 @@
     "tools": [ [ [ "soapy_water", 1 ], [ "saline", 5 ], [ "water_clean", 1 ] ] ]
   },
   {
+    "id": "wound_flush_tools",
+    "type": "requirement",
+    "//": "For flushing wounds - could hypothetically add requirements for disinfecting, first",
+    "tools": [ [ [ "syringe", -1 ] ] ]
+  },
+  {
+    "id": "wound_flush",
+    "type": "requirement",
+    "//": "For flushing wounds",
+    "tools": [ [ [ "saline", 5 ], [ "water_clean", 1 ] ] ]
+  },
+  {
+    "id": "wound_wash_hands",
+    "type": "requirement",
+    "//": "Washing your hands - soapy water is best, but can use disinfectant",
+    "tools": [ [ [ "soapy_water", 4 ], [ "disinfectant", 1 ], [ "disinfectant_makeshift", 1 ] ] ]
+  },
+  {
     "id": "wound_bandage_small",
     "type": "requirement",
     "//": "For bandaging small wounds",

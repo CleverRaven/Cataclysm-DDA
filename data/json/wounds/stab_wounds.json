@@ -107,7 +107,7 @@
     "weight": 40,
     "limit": 8,
     "damage_types": [ "stab" ],
-    "damage_required": [ 30, 80 ],
+    "damage_required": [ 30, 9999 ],
     "pain": [ 26, 36 ],
     "severity": "CRITICAL",
     "limb_scores": [
@@ -174,7 +174,7 @@
     "copy-from": "bleeding_stab_3",
     "type": "wound",
     "name": { "str": "stab" },
-    "description": "You have been stabbed by a significantly sized sharp object, but it's no longer bleeding.  You should keep it clean and bandaged.",
+    "description": "You have been stabbed, but the bleeding has stopped.  The wound is healing open.  You should keep it clean and bandaged.",
     "weight": 0,
     "mod_values": [  ],
     "progress_timer": [
@@ -189,11 +189,32 @@
     "wound_progression": [ { "id": "bleeding_stab_3", "chance": 100 } ]
   },
   {
+    "id": "stab_3_infectious",
+    "//": "when infections arrive, give greater/frequent infection chance",
+    "copy-from": "stab_3",
+    "type": "wound",
+    "name": { "str": "stab" },
+    "description": "You have been seriously stabbed, but the bleeding has stopped.  The wound is open.  Without proper treatment, it will heal very slowly and is almost guaranteed to get infected.",
+    "weight": 0,
+    "mod_values": [  ],
+    "progress_timer": [
+      {
+        "to_wound": "stab_2",
+        "time": [ "8 days", "12 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "provides_flags": [ "NEEDS_SPECIAL_TREATMENT" ],
+        "message": "Despite suboptimal care, the stab on your %s feels better today."
+      }
+    ],
+    "periodic_message": {  },
+    "wound_progression": [ { "id": "bleeding_stab_3", "chance": 100 } ]
+  },
+  {
     "id": "stab_4",
     "copy-from": "bleeding_stab_4",
     "type": "wound",
     "name": { "str": "horrible stab" },
-    "description": "You have been impaled by a large object.  While you're no longer losing blood, sepsis will kill you if it's not kept clean and bandaged.",
+    "description": "You have been impaled by some large object, leaving a large, deep stab wound.  The wound is healing open.  While you're no longer losing blood, sepsis could still kill you if it's not kept clean and bandaged.",
     "weight": 0,
     "mod_values": [  ],
     "progress_timer": [
@@ -201,7 +222,28 @@
         "to_wound": "stab_3",
         "time": [ "6 days", "8 days" ],
         "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
-        "message": "Your impaled %s has begun to close."
+        "message": "Your impaled %s has begun to close up."
+      }
+    ],
+    "periodic_message": {  },
+    "wound_progression": [ { "id": "bleeding_stab_4", "chance": 100 } ]
+  },
+  {
+    "id": "stab_4_infectious",
+    "//": "when infections arrive, give greater/frequent infection chance",
+    "copy-from": "stab_4",
+    "type": "wound",
+    "name": { "str": "horrible stab" },
+    "description": "You have been impaled by some large object, leaving a large, deep stab wound.  The wound is open, but you're no longer losing blood.  Without proper treatment, it will heal very slowly and is almost guaranteed to get infected.",
+    "weight": 0,
+    "mod_values": [  ],
+    "progress_timer": [
+      {
+        "to_wound": "stab_3",
+        "time": [ "12 days", "16 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "provides_flags": [ "NEEDS_SPECIAL_TREATMENT" ],
+        "message": "Despite suboptimal care, your impaled %s has begun to close up."
       }
     ],
     "periodic_message": {  },
@@ -260,7 +302,13 @@
       { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -14 }
     ],
     "periodic_message": { "message": "Blood pours from the gash even under the emergency bandage.", "rate": "1 minutes" },
-    "progress_timer": [ { "to_wound": "stab_3", "time": [ "6 minutes", "6 minutes" ], "message": "Your stab on your %s stops bleeding." } ],
+    "progress_timer": [
+      {
+        "to_wound": "stab_3_infectious",
+        "time": [ "6 minutes", "6 minutes" ],
+        "message": "Your stab on your %s stops bleeding."
+      }
+    ],
     "wound_progression": [ { "id": "bleeding_stab_3", "chance": 100 } ]
   },
   {
@@ -276,7 +324,9 @@
       { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -20 }
     ],
     "periodic_message": { "message": "Blood flows like a river from your impaled limb even under the emergency bandage", "rate": "30 seconds" },
-    "progress_timer": [ { "to_wound": "stab_4", "time": [ "9 minutes", "9 minutes" ], "message": "Your impaled %s stops bleeding." } ],
+    "progress_timer": [
+      { "to_wound": "stab_4_infectious", "time": [ "9 minutes", "9 minutes" ], "message": "Your impaled %s stops bleeding." }
+    ],
     "wound_progression": [ { "id": "bleeding_stab_4", "chance": 100 } ]
   }
 ]
