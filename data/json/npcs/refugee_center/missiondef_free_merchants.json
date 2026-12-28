@@ -8,7 +8,9 @@
     "value": 0,
     "start": "reveal_refugee_center",
     "origins": [ "ORIGIN_COMPUTER" ],
-    "destination": "evac_center_18",
+    "destination": {
+      "assign_mission_target": { "om_landmark": "landmark_refugee_center", "om_terrain": "evac_center_18", "reveal_radius": 0 }
+    },
     "end": { "effect": [ { "u_add_var": "found_refugee_center", "value": "yes" } ] }
   }
 ]
