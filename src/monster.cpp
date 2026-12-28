@@ -2161,9 +2161,9 @@ void monster::make_bleed( const effect_source &source, time_duration duration, i
 
     duration = ( duration * type->bleed_rate ) / 100;
     if( type->in_species( species_ROBOT ) ) {
-        add_effect( source, effect_dripping_mechanical_fluid, duration, bodypart_str_id::NULL_ID() );
+        add_effect( source, effect_dripping_mechanical_fluid, duration, bodypart_id::NULL_ID() );
     } else {
-        add_effect( source, effect_bleed, duration, bodypart_str_id::NULL_ID(), permanent, intensity, force,
+        add_effect( source, effect_bleed, duration, bodypart_id::NULL_ID(), permanent, intensity, force,
                     defferred );
     }
 }
@@ -2463,7 +2463,7 @@ bool monster::melee_attack( Creature &target, float accuracy )
     // Add any on damage effects
     for( const mon_effect_data &eff : type->atk_effs ) {
         if( x_in_y( eff.chance, 100 ) ) {
-            const bodypart_id affected_bp = eff.affect_hit_bp ? dealt_dam.bp_hit :  eff.bp.id();
+            const bodypart_id affected_bp = eff.affect_hit_bp ? dealt_dam.bp_hit :  eff.bp;
             target.add_effect( eff.id, time_duration::from_turns( rng( eff.duration.first,
                                eff.duration.second ) ), affected_bp, eff.permanent, rng( eff.intensity.first,
                                        eff.intensity.second ) );
@@ -2916,13 +2916,13 @@ int monster::get_grab_strength() const
     return type->grab_strength;
 }
 
-void monster::add_grab( bodypart_str_id bp )
+void monster::add_grab( bodypart_id bp )
 {
     add_effect( effect_grabbing, 1_days, true, 1 );
     grabbed_limbs.insert( bp );
 }
 
-void monster::remove_grab( bodypart_str_id bp )
+void monster::remove_grab( bodypart_id bp )
 {
     grabbed_limbs.erase( bp );
     if( grabbed_limbs.empty() ) {
@@ -2930,7 +2930,7 @@ void monster::remove_grab( bodypart_str_id bp )
     }
 }
 
-bool monster::is_grabbing( bodypart_str_id bp )
+bool monster::is_grabbing( bodypart_id bp )
 {
     return has_effect( effect_grabbing ) && grabbed_limbs.find( bp ) != grabbed_limbs.end();
 }
@@ -3217,7 +3217,7 @@ void monster::die( map *here, Creature *nkiller )
             }
             // Iterate through all your grabs to figure out which one this critter held
             for( const effect &grab : you->get_effects_with_flag( json_flag_GRAB ) ) {
-                if( is_grabbing( grab.get_bp().id() ) ) {
+                if( is_grabbing( grab.get_bp() ) ) {
                     const effect_type effid = *grab.get_effect_type();
                     you->remove_effect( effid.id, grab.get_bp() );
                 }

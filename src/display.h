@@ -9,7 +9,6 @@
 #include <string_view>
 #include <utility>
 
-#include "bodypart.h"
 #include "color.h"
 #include "coordinates.h"
 #include "point.h"
@@ -183,7 +182,7 @@ std::pair<std::string, nc_color> move_count_and_mode_text_color( const avatar &u
 std::pair<std::string, nc_color> carry_weight_text_color( const avatar &u );
 
 std::pair<std::string, nc_color> temp_text_color( const Character &u,
-        const bodypart_str_id &bp = bodypart_str_id::NULL_ID() );
+        const bodypart_id &bp = bodypart_id::NULL_ID() );
 std::pair<std::string, nc_color> power_text_color( const Character &u );
 std::pair<std::string, nc_color> power_balance_text_color( const avatar &u );
 

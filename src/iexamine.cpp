@@ -6042,7 +6042,7 @@ void iexamine::autodoc( Character &you, const tripoint_bub_ms &examp )
 
             for( const bodypart_id &bp_healed :
                  patient.get_all_body_parts( get_body_part_flags::only_main ) ) {
-                if( patient.has_effect( effect_bleed, bp_healed.id() ) ) {
+                if( patient.has_effect( effect_bleed, bp_healed ) ) {
                     patient.remove_effect( effect_bleed, bp_healed );
                     patient.add_msg_player_or_npc( m_good,
                                                    _( "The Autodoc detected ongoing blood loss from your %s and administered you hemostatic drugs to stop it." ),
@@ -6050,7 +6050,7 @@ void iexamine::autodoc( Character &you, const tripoint_bub_ms &examp )
                                                    body_part_name( bp_healed ) );
                 }
 
-                if( patient.has_effect( effect_bite, bp_healed.id() ) ) {
+                if( patient.has_effect( effect_bite, bp_healed ) ) {
                     patient.remove_effect( effect_bite, bp_healed );
                     patient.add_msg_player_or_npc( m_good,
                                                    _( "The Autodoc detected an open wound on your %s and applied disinfectant to sterilize it." ),

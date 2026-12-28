@@ -1428,7 +1428,7 @@ struct projectile_attack_results {
     std::string message;
     game_message_type gmtSCTcolor = m_neutral;
     double damage_mult = 1.0;
-    bodypart_id bp_hit;
+    bodypart_id bp_hit = bodypart_id::NULL_ID();
     std::string wp_hit;
     bool is_crit = false;
     bool is_headshot = false;
@@ -1473,7 +1473,7 @@ projectile_attack_results Creature::select_body_part_projectile_attack(
         ret.bp_hit = get_anatomy()->select_body_part_projectile_attack( -0.5, 1.5, hit_value );
         crit_mod = get_crit_factor( ret.bp_hit );
         fatal_hit = ret.max_damage * crit_multiplier > get_hp_max( ret.bp_hit );
-        ret.is_headshot = ret.bp_hit.id()->has_type( bp_type::head );
+        ret.is_headshot = ret.bp_hit->has_type( bp_type::head );
     }
 
     if( magic ) {
@@ -1779,7 +1779,7 @@ dealt_damage_instance Creature::deal_damage( Creature *source, bodypart_id bp,
         }
     }
     // get eocs for all damage effects
-    d.ondamage_effects( source, this, dam, bp.id() );
+    d.ondamage_effects( source, this, dam, bp );
 
     if( total_base_damage < total_damage ) {
         // Only deal more HP than remains if damage not including crit multipliers is higher.
@@ -2138,7 +2138,7 @@ void Creature::add_effect( const effect_source &source, const efftype_id &eff_id
 
                 if( Character *ch = as_character() ) {
                     get_event_bus().send<event_type::character_effect_intensity_changed>(
-                        ch->getID(), bp.id(), eff_id, e.get_intensity()
+                        ch->getID(), bp, eff_id, e.get_intensity()
                     );
                 }
             }
@@ -2150,11 +2150,11 @@ void Creature::add_effect( const effect_source &source, const efftype_id &eff_id
         // Now we can make the new effect for application
 
         time_duration duration = permanent ? std::max( dur, 1_seconds ) : dur;
-        effect e( effect_source( source ), &type, duration, bp.id(), permanent, intensity, calendar::turn );
+        effect e( effect_source( source ), &type, duration, bp, permanent, intensity, calendar::turn );
 
         ( *effects )[eff_id][bp] = e;
         if( Character *ch = as_character() ) {
-            get_event_bus().send<event_type::character_gains_effect>( ch->getID(), bp.id(), eff_id, intensity );
+            get_event_bus().send<event_type::character_gains_effect>( ch->getID(), bp, eff_id, intensity );
             if( is_avatar() ) {
                 eff_id->add_apply_msg( e.get_intensity() );
             }
@@ -2170,7 +2170,7 @@ void Creature::add_effect( const effect_source &source, const efftype_id &eff_id
 void Creature::add_effect( const effect_source &source, const efftype_id &eff_id,
                            const time_duration &dur, bool permanent, int intensity, bool force, bool deferred )
 {
-    add_effect( source, eff_id, dur, bodypart_str_id::NULL_ID(), permanent, intensity, force,
+    add_effect( source, eff_id, dur, bodypart_id::NULL_ID(), permanent, intensity, force,
                 deferred );
 }
 
@@ -2191,7 +2191,7 @@ void Creature::schedule_effect( const efftype_id &eff_id,
                                 const time_duration &dur, bool permanent, int intensity, bool force,
                                 bool deferred )
 {
-    scheduled_effects.push( scheduled_effect{eff_id, dur, bodypart_str_id::NULL_ID(),
+    scheduled_effects.push( scheduled_effect{eff_id, dur, bodypart_id::NULL_ID(),
                             permanent, intensity, force, deferred} );
 }
 
@@ -2214,7 +2214,7 @@ bool Creature::add_env_effect( const efftype_id &eff_id, const bodypart_id &vect
 bool Creature::add_env_effect( const efftype_id &eff_id, const bodypart_id &vector, int strength,
                                const time_duration &dur, bool permanent, int intensity, bool force )
 {
-    return add_env_effect( eff_id, vector, strength, dur, bodypart_str_id::NULL_ID(), permanent,
+    return add_env_effect( eff_id, vector, strength, dur, bodypart_id::NULL_ID(), permanent,
                            intensity, force );
 }
 
@@ -2230,7 +2230,7 @@ void Creature::clear_effects()
 }
 bool Creature::remove_effect( const efftype_id &eff_id, const bodypart_id &bp )
 {
-    if( !has_effect( eff_id, bp.id() ) ) {
+    if( !has_effect( eff_id, bp ) ) {
         //Effect doesn't exist, so do nothing
         return false;
     }
@@ -2239,21 +2239,21 @@ bool Creature::remove_effect( const efftype_id &eff_id, const bodypart_id &bp )
     if( Character *ch = as_character() ) {
         if( is_avatar() ) {
             if( !type.get_remove_message().empty() ) {
-                add_msg( type.lose_game_message_type( get_effect( eff_id, bp.id() ).get_intensity() ),
+                add_msg( type.lose_game_message_type( get_effect( eff_id, bp ).get_intensity() ),
                          type.get_remove_message() );
             }
         }
-        get_event_bus().send<event_type::character_loses_effect>( ch->getID(), bp.id(), eff_id );
+        get_event_bus().send<event_type::character_loses_effect>( ch->getID(), bp, eff_id );
     }
 
     // bp_null means remove all of a given effect id
-    if( bp == bodypart_str_id::NULL_ID() ) {
+    if( bp == bodypart_id::NULL_ID() ) {
         for( auto &it : ( *effects )[eff_id] ) {
             on_effect_int_change( eff_id, 0, it.first );
         }
         effects->erase( eff_id );
     } else {
-        ( *effects )[eff_id].erase( bp.id() );
+        ( *effects )[eff_id].erase( bp );
         on_effect_int_change( eff_id, 0, bp );
         // If there are no more effects of a given type remove the type map
         if( ( *effects )[eff_id].empty() ) {
@@ -2265,7 +2265,7 @@ bool Creature::remove_effect( const efftype_id &eff_id, const bodypart_id &bp )
 }
 bool Creature::remove_effect( const efftype_id &eff_id )
 {
-    return remove_effect( eff_id, bodypart_str_id::NULL_ID() );
+    return remove_effect( eff_id, bodypart_id::NULL_ID() );
 }
 
 void Creature::schedule_effect_removal( const efftype_id &eff_id, const bodypart_id &bp )
@@ -2274,18 +2274,18 @@ void Creature::schedule_effect_removal( const efftype_id &eff_id, const bodypart
 }
 void Creature::schedule_effect_removal( const efftype_id &eff_id )
 {
-    schedule_effect_removal( eff_id, bodypart_str_id::NULL_ID() );
+    schedule_effect_removal( eff_id, bodypart_id::NULL_ID() );
 }
 
 bool Creature::has_effect( const efftype_id &eff_id, const bodypart_id &bp ) const
 {
     // bp_null means anything targeted or not
-    if( bp.id() == bodypart_str_id::NULL_ID() ) {
+    if( bp == bodypart_id::NULL_ID() ) {
         return effects->count( eff_id );
     } else {
         auto got_outer = effects->find( eff_id );
         if( got_outer != effects->end() ) {
-            auto got_inner = got_outer->second.find( bp.id() );
+            auto got_inner = got_outer->second.find( bp );
             if( got_inner != got_outer->second.end() ) {
                 return true;
             }
@@ -2296,7 +2296,7 @@ bool Creature::has_effect( const efftype_id &eff_id, const bodypart_id &bp ) con
 
 bool Creature::has_effect( const efftype_id &eff_id ) const
 {
-    return has_effect( eff_id, bodypart_str_id::NULL_ID() );
+    return has_effect( eff_id, bodypart_id::NULL_ID() );
 }
 
 bool Creature::has_effect_with_flag( const flag_id &flag, const bodypart_id &bp ) const
@@ -2409,7 +2409,7 @@ void Creature::process_effects()
             // Add any effects that others remove to the removal list
             for( const auto &removed_effect : _it.second.get_removes_effects() ) {
                 rem_ids.push_back( removed_effect );
-                rem_bps.emplace_back( bodypart_str_id::NULL_ID() );
+                rem_bps.emplace_back( bodypart_id::NULL_ID() );
             }
             effect &e = _it.second;
             const int prev_int = e.get_intensity();
@@ -2695,7 +2695,7 @@ void Creature::set_anatomy( const anatomy_id &anat )
     creature_anatomy = anat;
 }
 
-const std::map<bodypart_str_id, bodypart> &Creature::get_body() const
+const std::map<bodypart_id, bodypart> &Creature::get_body() const
 {
     return body;
 }
@@ -2704,20 +2704,20 @@ void Creature::set_body()
 {
     body.clear();
     for( const bodypart_id &bp : get_anatomy()->get_bodyparts() ) {
-        body.emplace( bp.id(), bodypart( bp.id() ) );
+        body.emplace( bp, bodypart( bp ) );
     }
 }
 
 bool Creature::has_part( const bodypart_id &id, body_part_filter filter ) const
 {
-    return get_part_id( id, filter, true ) != bodypart_str_id::NULL_ID();
+    return get_part_id( id, filter, true ) != bodypart_id::NULL_ID();
 }
 
 bodypart *Creature::get_part( const bodypart_id &id )
 {
-    auto found = body.find( get_part_id( id ).id() );
+    auto found = body.find( get_part_id( id ) );
     if( found == body.end() ) {
-        debugmsg( "Could not find bodypart %s in %s's body", id.id().c_str(), get_name() );
+        debugmsg( "Could not find bodypart %s in %s's body", id.c_str(), get_name() );
         return nullptr;
     }
     return &found->second;
@@ -2725,9 +2725,9 @@ bodypart *Creature::get_part( const bodypart_id &id )
 
 const bodypart *Creature::get_part( const bodypart_id &id ) const
 {
-    auto found = body.find( get_part_id( id ).id() );
+    auto found = body.find( get_part_id( id ) );
     if( found == body.end() ) {
-        debugmsg( "Could not find bodypart %s in %s's body", id.id().c_str(), get_name() );
+        debugmsg( "Could not find bodypart %s in %s's body", id.c_str(), get_name() );
         return nullptr;
     }
     return &found->second;
@@ -2771,13 +2771,13 @@ static void set_part_helper( Creature &c, const bodypart_id &id,
 bodypart_id Creature::get_part_id( const bodypart_id &id,
                                    body_part_filter filter, bool suppress_debugmsg ) const
 {
-    auto found = body.find( id.id() );
+    auto found = body.find( id );
     if( found != body.end() ) {
         return found->first;
     }
     // try to find an equivalent part in the body map
     if( filter >= body_part_filter::equivalent ) {
-        for( const std::pair<const bodypart_str_id, bodypart> &bp : body ) {
+        for( const std::pair<const bodypart_id, bodypart> &bp : body ) {
             if( id->part_side == bp.first->part_side &&
                 id->primary_limb_type() == bp.first->primary_limb_type() ) {
                 return bp.first;
@@ -2785,9 +2785,9 @@ bodypart_id Creature::get_part_id( const bodypart_id &id,
         }
     }
     // try to find the next best thing
-    std::pair<bodypart_id, float> best = { bodypart_str_id::NULL_ID().id(), 0.0f };
+    std::pair<bodypart_id, float> best = { bodypart_id::NULL_ID(), 0.0f };
     if( filter >= body_part_filter::next_best ) {
-        for( const std::pair<const bodypart_str_id, bodypart> &bp : body ) {
+        for( const std::pair<const bodypart_id, bodypart> &bp : body ) {
             for( const std::pair<const bp_type, float> &mp : bp.first->limbtypes ) {
                 // if the secondary limb type matches and is better than the current
                 if( mp.first == id->primary_limb_type() && mp.second > best.second ) {
@@ -2798,8 +2798,8 @@ bodypart_id Creature::get_part_id( const bodypart_id &id,
             }
         }
     }
-    if( best.first == bodypart_str_id::NULL_ID() && !suppress_debugmsg ) {
-        debugmsg( "Could not find equivalent bodypart id %s in %s's body", id.id().c_str(), get_name() );
+    if( best.first == bodypart_id::NULL_ID() && !suppress_debugmsg ) {
+        debugmsg( "Could not find equivalent bodypart id %s in %s's body", id.c_str(), get_name() );
     }
 
     return best.first;
@@ -3007,7 +3007,7 @@ void Creature::mod_part_frostbite_timer( const bodypart_id &id, int mod )
 
 void Creature::set_all_parts_temp_cur( units::temperature set )
 {
-    for( std::pair<const bodypart_str_id, bodypart> &elem : body ) {
+    for( std::pair<const bodypart_id, bodypart> &elem : body ) {
         if( elem.first->has_flag( json_flag_IGNORE_TEMP ) ) {
             continue;
         }
@@ -3017,7 +3017,7 @@ void Creature::set_all_parts_temp_cur( units::temperature set )
 
 void Creature::set_all_parts_temp_conv( units::temperature set )
 {
-    for( std::pair<const bodypart_str_id, bodypart> &elem : body ) {
+    for( std::pair<const bodypart_id, bodypart> &elem : body ) {
         if( elem.first->has_flag( json_flag_IGNORE_TEMP ) ) {
             continue;
         }
@@ -3027,28 +3027,28 @@ void Creature::set_all_parts_temp_conv( units::temperature set )
 
 void Creature::set_all_parts_wetness( int set )
 {
-    for( std::pair<const bodypart_str_id, bodypart> &elem : body ) {
+    for( std::pair<const bodypart_id, bodypart> &elem : body ) {
         elem.second.set_wetness( set );
     }
 }
 
 void Creature::set_all_parts_hp_cur( const int set )
 {
-    for( std::pair<const bodypart_str_id, bodypart> &elem : body ) {
+    for( std::pair<const bodypart_id, bodypart> &elem : body ) {
         elem.second.set_hp_cur( set );
     }
 }
 
 void Creature::set_all_parts_hp_to_max()
 {
-    for( std::pair<const bodypart_str_id, bodypart> &elem : body ) {
+    for( std::pair<const bodypart_id, bodypart> &elem : body ) {
         elem.second.set_hp_to_max();
     }
 }
 
 bool Creature::has_atleast_one_wet_part() const
 {
-    for( const std::pair<const bodypart_str_id, bodypart> &elem : body ) {
+    for( const std::pair<const bodypart_id, bodypart> &elem : body ) {
         if( elem.second.get_wetness() > 0 ) {
             return true;
         }
@@ -3065,7 +3065,7 @@ bodypart_id Creature::get_random_body_part( bool main ) const
 {
     // TODO: Refuse broken limbs, adjust for mutations
     const bodypart_id &part = get_anatomy()->random_body_part();
-    return main ? part->main_part.id() : part;
+    return main ? part->main_part : part;
 }
 
 static void sort_body_parts( std::vector<bodypart_id> &bps, const Creature *c )
@@ -3188,7 +3188,7 @@ std::vector<bodypart_id> Creature::get_all_body_parts( get_body_part_flags flags
     bool only_minor( flags & get_body_part_flags::only_minor );
     std::vector<bodypart_id> all_bps;
     all_bps.reserve( body.size() );
-    for( const std::pair<const bodypart_str_id, bodypart> &elem : body ) {
+    for( const std::pair<const bodypart_id, bodypart> &elem : body ) {
         if( ( only_main && elem.first->main_part != elem.first ) || ( only_minor &&
                 elem.first->main_part == elem.first ) ) {
             continue;
@@ -3221,7 +3221,7 @@ std::vector<bodypart_id> Creature::get_all_body_parts_of_type(
     const bool primary( flags & get_body_part_flags::primary_type );
 
     std::vector<bodypart_id> bodyparts;
-    for( const std::pair<const bodypart_str_id, bodypart> &elem : body ) {
+    for( const std::pair<const bodypart_id, bodypart> &elem : body ) {
         if( only_main && elem.first->main_part != elem.first ) {
             continue;
         }
@@ -3263,7 +3263,7 @@ const
 {
     std::vector<bodypart_id> bodyparts;
 
-    for( const std::pair<const bodypart_str_id, bodypart> &elem : body ) {
+    for( const std::pair<const bodypart_id, bodypart> &elem : body ) {
         if( elem.first->has_flag( flag ) ) {
             bodyparts.emplace_back( elem.first );
         }
@@ -3373,11 +3373,11 @@ int Creature::get_num_broken_body_parts_of_type( bp_type part_type ) const
 
 int Creature::get_hp( const bodypart_id &bp ) const
 {
-    if( bp != bodypart_str_id::NULL_ID() ) {
+    if( bp != bodypart_id::NULL_ID() ) {
         return get_part_hp_cur( bp );
     }
     int hp_total = 0;
-    for( const std::pair<const bodypart_str_id, bodypart> &elem : get_body() ) {
+    for( const std::pair<const bodypart_id, bodypart> &elem : get_body() ) {
         hp_total += elem.second.get_hp_cur();
     }
     return hp_total;
@@ -3385,16 +3385,16 @@ int Creature::get_hp( const bodypart_id &bp ) const
 
 int Creature::get_hp() const
 {
-    return get_hp( bodypart_str_id::NULL_ID() );
+    return get_hp( bodypart_id::NULL_ID() );
 }
 
 int Creature::get_hp_max( const bodypart_id &bp ) const
 {
-    if( bp != bodypart_str_id::NULL_ID() ) {
+    if( bp != bodypart_id::NULL_ID() ) {
         return get_part_hp_max( bp );
     }
     int hp_total = 0;
-    for( const std::pair<const bodypart_str_id, bodypart> &elem : get_body() ) {
+    for( const std::pair<const bodypart_id, bodypart> &elem : get_body() ) {
         hp_total += elem.second.get_hp_max();
     }
     return hp_total;
@@ -3402,7 +3402,7 @@ int Creature::get_hp_max( const bodypart_id &bp ) const
 
 int Creature::get_hp_max() const
 {
-    return get_hp_max( bodypart_str_id::NULL_ID() );
+    return get_hp_max( bodypart_id::NULL_ID() );
 }
 
 int Creature::get_speed_base() const
@@ -3681,9 +3681,9 @@ void Creature::process_damage_over_time()
             for( const bodypart_id &bp : DoT->bps ) {
                 const double dmg_amount = DoT->amount;
                 if( dmg_amount < 0.0 ) {
-                    heal_bp( bp.id(), roll_remainder( -dmg_amount ) );
+                    heal_bp( bp, roll_remainder( -dmg_amount ) );
                 } else if( dmg_amount > 0.0 ) {
-                    deal_damage( nullptr, bp.id(), damage_instance( DoT->type, roll_remainder( dmg_amount ) ) );
+                    deal_damage( nullptr, bp, damage_instance( DoT->type, roll_remainder( dmg_amount ) ) );
                 }
             }
             DoT->duration -= 1_turns;
@@ -3924,7 +3924,7 @@ void Creature::migrate_effects()
                 // if new id is presented, make new bp_effect_map, nuke old one, insert new one
                 std::map<bodypart_id, effect> new_bp_effect_map;
                 for( const auto &[bp_id, eff] : bp_effect_map ) {
-                    effect new_effect( eff.get_source(), &em->id_new.value().obj(), eff.get_duration(), bp_id.id(),
+                    effect new_effect( eff.get_source(), &em->id_new.value().obj(), eff.get_duration(), bp_id,
                                        eff.is_permanent(), eff.get_intensity(), eff.get_start_time() );
                     new_bp_effect_map.emplace( bp_id, new_effect );
                 }

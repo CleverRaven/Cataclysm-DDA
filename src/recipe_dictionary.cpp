@@ -455,12 +455,12 @@ std::vector<const recipe *> recipe_subset::search(
             filtered_bodyparts.clear();
             filtered_sub_bodyparts.clear();
             for( const body_part &bp : all_body_parts ) {
-                const bodypart_str_id &bp_str_id = convert_bp( bp );
+                const bodypart_id &bp_str_id = convert_bp( bp );
                 if( lcmatch( body_part_name( bp_str_id, 1 ), txt )
                     || lcmatch( body_part_name( bp_str_id, 2 ), txt ) ) {
                     filtered_bodyparts.insert( bp_str_id->id );
                 }
-                for( const sub_bodypart_str_id &sbp : bp_str_id->sub_parts ) {
+                for( const sub_bodypart_id &sbp : bp_str_id->sub_parts ) {
                     if( lcmatch( sbp->name.translated(), txt )
                         || lcmatch( sbp->name_multiple.translated(), txt ) ) {
                         filtered_sub_bodyparts.insert( sbp->id );

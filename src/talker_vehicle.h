@@ -5,7 +5,6 @@
 #include <memory>
 #include <string>
 
-#include "bodypart.h"
 #include "coords_fwd.h"
 #include "talker.h"
 #include "type_id.h"

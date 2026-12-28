@@ -500,7 +500,7 @@ TEST_CASE( "stamina_regen_with_mouth_encumbrance", "[stamina][update][regen][enc
     REQUIRE( normal_breathing_mod == Approx( 1.0 ) );
 
     GIVEN( "character has no mouth encumbrance" ) {
-        REQUIRE( dummy.encumb( bodypart_id( "mouth" ) ) == 0 );
+        REQUIRE( dummy.encumb( body_part_mouth ) == 0 );
         THEN( "stamina regen is normal" ) {
             CHECK( actual_regen_rate( dummy, turn_moves ) == Approx( 2000.0 ).margin( 5.0 ) );
         }
@@ -508,7 +508,7 @@ TEST_CASE( "stamina_regen_with_mouth_encumbrance", "[stamina][update][regen][enc
 
     GIVEN( "character has mouth encumbrance" ) {
         dummy.wear_item( item( itype_scarf_fur ) );
-        REQUIRE( dummy.encumb( bodypart_id( "mouth" ) ) == 10 );
+        REQUIRE( dummy.encumb( body_part_mouth ) == 10 );
 
         THEN( "stamina regen is reduced" ) {
             CHECK( dummy.get_modifier( character_modifier_stamina_recovery_breathing_mod ) == Approx(
@@ -519,7 +519,7 @@ TEST_CASE( "stamina_regen_with_mouth_encumbrance", "[stamina][update][regen][enc
         WHEN( "they have even more mouth encumbrance" ) {
             // Layering two scarves triples the encumbrance
             dummy.wear_item( item( itype_scarf_fur ) );
-            REQUIRE( dummy.encumb( bodypart_id( "mouth" ) ) == 30 );
+            REQUIRE( dummy.encumb( body_part_mouth ) == 30 );
 
             THEN( "stamina regen is reduced further" ) {
                 CHECK( dummy.get_modifier( character_modifier_stamina_recovery_breathing_mod ) == Approx(

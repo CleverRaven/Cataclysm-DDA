@@ -7,7 +7,6 @@
 #include <utility>
 #include <vector>
 
-#include "bodypart.h"
 #include "type_id.h"
 
 class Creature;
@@ -20,13 +19,13 @@ class JsonObject;
 class anatomy
 {
     private:
-        std::vector<bodypart_str_id> unloaded_bps;
+        std::vector<bodypart_id> unloaded_bps;
         std::vector<bodypart_id> cached_bps;
         /** Sum of chances to hit a body part randomly, without aiming. */
         float size_sum = 0.0f;
 
         // TODO: get_better_name_for_function
-        bodypart_str_id get_part_with_cumulative_hit_size( float size ) const;
+        bodypart_id get_part_with_cumulative_hit_size( float size ) const;
 
     public:
         anatomy_id id;
@@ -58,7 +57,7 @@ class anatomy
         float get_hit_size_sum() const;
         float get_organic_size_sum() const;
         float get_base_hit_size_sum( const anatomy_id &base ) const;
-        void add_body_part( const bodypart_str_id &new_bp );
+        void add_body_part( const bodypart_id &new_bp );
         // TODO: remove_body_part
 
         void load( const JsonObject &jo, std::string_view src );

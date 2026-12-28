@@ -2387,7 +2387,7 @@ class item
         /**
         * Used by items that do not have actual coverage, but has to cover some location still (like tourniquets)
         */
-        std::optional<bodypart_str_id> get_pseudo_cover_location() const;
+        std::optional<bodypart_id> get_pseudo_cover_location() const;
         /**
          * Returns clothing layer for item.
          */
@@ -3493,10 +3493,10 @@ class item
                                const item_location &loc, float insulation,
                                temperature_flag flag, float spoil_modifier, bool watertight_container );
         void iterate_covered_body_parts_internal( side s,
-                const std::function<void( const bodypart_str_id & )> &cb,
+                const std::function<void( const bodypart_id & )> &cb,
                 bool check_ablative_armor = true ) const;
         void iterate_covered_sub_body_parts_internal( side s,
-                const std::function<void( const sub_bodypart_str_id & )> &cb,
+                const std::function<void( const sub_bodypart_id & )> &cb,
                 bool check_ablative_armor = true ) const;
         /**
          * Calculate the thermal energy and temperature change of the item

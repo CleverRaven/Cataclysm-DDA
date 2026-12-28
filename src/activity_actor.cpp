@@ -1674,7 +1674,7 @@ void bionic_operation_activity_actor::do_turn( player_activity &act, Character &
                     }
                 }
             } else {
-                who.add_effect( effect_bleed, 1_minutes * difficulty, bodypart_str_id::NULL_ID(), true, 1 );
+                who.add_effect( effect_bleed, 1_minutes * difficulty, bodypart_id::NULL_ID(), true, 1 );
                 who.apply_damage( nullptr, body_part_torso, 20 * difficulty );
             }
         }
@@ -11657,23 +11657,23 @@ void fix_wound_activity_actor::finish( player_activity &act, Character &who )
 
     add_msg( m_good, fix.success_msg.translated() );
 
-    const bool has_tourniquet_at_bp = who.has_tourniquet_worn( bp->get_id().id() );
-    const bool has_tourniquet_at_above_bp = who.has_tourniquet_worn( bp->get_id().id()->main_part );
-    const bool bp_stopped_bleeding = !who.has_bleeding_wound( bp->get_id().id() );
+    const bool has_tourniquet_at_bp = who.has_tourniquet_worn( bp->get_id() );
+    const bool has_tourniquet_at_above_bp = who.has_tourniquet_worn( bp->get_id()->main_part );
+    const bool bp_stopped_bleeding = !who.has_bleeding_wound( bp->get_id() );
 
     if( ( has_tourniquet_at_bp || has_tourniquet_at_above_bp ) && bp_stopped_bleeding ) {
 
         add_msg( m_info, _( "Your bleeding at %s is stopped, so you take off your tourniquet." ),
                  healed_bp->name.translated() );
         const item_location t_loc = has_tourniquet_at_above_bp ? who.get_tourniquet_at_bp(
-                                        bp->get_id().id()->main_part ) : who.get_tourniquet_at_bp( bp->get_id().id() );
+                                        bp->get_id()->main_part ) : who.get_tourniquet_at_bp( bp->get_id() );
 
         // i was told that tourniquets are, effectively, a single use tool
         // maybe delete after using? or equivalent?
         who.takeoff( t_loc );
     }
 
-    if( who.has_fixable_wounds( healed_bp.id() ) ) {
+    if( who.has_fixable_wounds( healed_bp ) ) {
         who.pick_wound_fix( healed_bp );
     }
 }

@@ -217,8 +217,8 @@ void spell_effect::pain_split( const spell &sp, Creature &caster, const tripoint
     int num_limbs = 0; // number of limbs effected (broken don't count)
     int total_hp = 0; // total hp among limbs
 
-    for( const std::pair<const bodypart_str_id, bodypart> &elem : you->get_body() ) {
-        if( elem.first == bodypart_str_id::NULL_ID() ) {
+    for( const std::pair<const bodypart_id, bodypart> &elem : you->get_body() ) {
+        if( elem.first == bodypart_id::NULL_ID() ) {
             continue;
         }
         num_limbs++;
@@ -618,7 +618,7 @@ static void damage_targets( const spell &sp, Creature &caster,
 
                 if( sp.bps_affected() > 0 ) {
                     for( auto it = target_bdpts.begin(); it != target_bdpts.end(); ) {
-                        if( !sp.bp_is_affected( it->id() ) ) {
+                        if( !sp.bp_is_affected( *it ) ) {
                             it = target_bdpts.erase( it );
                         } else {
                             ++it;
@@ -681,7 +681,7 @@ static void damage_targets( const spell &sp, Creature &caster,
 
             if( sp.bps_affected() > 0 ) {
                 for( auto it = target_bdpts.begin(); it != target_bdpts.end(); ) {
-                    if( !sp.bp_is_affected( it->id() ) ) {
+                    if( !sp.bp_is_affected( *it ) ) {
                         it = target_bdpts.erase( it );
                     } else {
                         ++it;
@@ -705,7 +705,7 @@ static void damage_targets( const spell &sp, Creature &caster,
                 cr->add_damage_over_time( sp.damage_over_time( { cr->get_random_body_part() }, caster ) );
             }
         } else {
-            cr->add_damage_over_time( sp.damage_over_time( { bodypart_str_id::NULL_ID().id() }, caster ) );
+            cr->add_damage_over_time( sp.damage_over_time( { bodypart_id::NULL_ID() }, caster ) );
         }
 
         if( cr && cr->is_npc() ) {
