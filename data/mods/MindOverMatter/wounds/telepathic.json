@@ -9,7 +9,13 @@
     "damage_types": [ "psi_telepathic_damage" ],
     "damage_required": [ 1, 7 ],
     "pain": [ 2, 5 ],
-    "progress_timer": [ { "//": "removes wound", "time": [ "10 minutes", "60 minutes" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "10 minutes", "60 minutes" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ]
+      }
+    ],
     "mod_values": [ { "type": "PAIN", "rate": "4 minutes", "amount": 1, "cap_min": 5, "cap_max": 10 } ],
     "wound_progression": [ { "id": "headache", "chance": 33 } ],
     "limb_scores": [ { "score": "balance", "mod": 0.1 }, { "score": "vision", "mod": 0.1 }, { "score": "reaction", "mod": 0.12 } ],
@@ -31,7 +37,7 @@
         "to_wound": "headache_small",
         "time": [ "30 minutes", "90 minutes" ],
         "message": "Your headache isn't quite as bad anymore.",
-        "flags": [ "NATURAL_HEALING" ]
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
       }
     ],
     "wound_progression": [ { "id": "headache_severe", "chance": 15 } ],
@@ -54,7 +60,7 @@
         "to_wound": "headache",
         "time": [ "15 minutes", "45 minutes" ],
         "message": "Your headache isn't so awful now.",
-        "flags": [ "NATURAL_HEALING" ]
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
       }
     ],
     "wound_progression": [ { "id": "headache_extreme", "chance": 10 } ],
@@ -77,7 +83,7 @@
         "to_wound": "headache_severe",
         "time": [ "5 minutes", "30 minutes" ],
         "message": "Your headache isn't so awful now.",
-        "flags": [ "NATURAL_HEALING" ]
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ]
       }
     ],
     "limb_scores": [ { "score": "balance", "mod": 0.6 }, { "score": "vision", "mod": 0.5 }, { "score": "reaction", "mod": 0.7 } ],
