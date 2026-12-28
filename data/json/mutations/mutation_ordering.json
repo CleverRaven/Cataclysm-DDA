@@ -5,9 +5,6 @@
       { "id": [ "eye_color" ], "order": 250 },
       {
         "id": [
-          "THRESH_CATTLE",
-          "THRESH_CEPHALOPOD",
-          "THRESH_SLIME",
           "WEB_RAPPEL",
           "WEB_ROPE",
           "WEB_SPINNER",
