@@ -1112,7 +1112,7 @@
     "type": "effect_on_condition",
     "id": "EOC_VITA_SUPER_HEAL_DRAIN",
     "effect": [
-      { "math": [ "u_calories('dont_affect_weariness': true) -= rng( 150,650 )" ] },
+      { "math": [ "u_calories('dont_affect_weariness': true) -= rng( 250,950 ) * psionic_power_modifiers()" ] },
       { "math": [ "u_vitamin('iron') -= rng( 50,200 )" ] },
       { "math": [ "u_vitamin('calcium') -= rng( 100,200 )" ] },
       { "math": [ "u_vitamin('vitC') -= rng( 20,60 )" ] },
