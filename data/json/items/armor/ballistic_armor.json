@@ -1109,13 +1109,13 @@
     "subtypes": [ "ARMOR" ],
     "copy-from": "ballistic_vest_esapi",
     "//": "based on https://www.ar500armor.com/products/concealment-plate-carrier/",
-    "name": { "str": "light plate carrier", "str_pl": "light plate carriers" },
+    "name": { "str": "light plate carrier" },
     "description": "A simple plate carrier covering the thorax, with front and back pockets for armor plates.  Designed to hold ballistic plates and is not protective on its own.",
     "variant_type": "generic",
     "variants": [
       {
         "id": "ballistic_vest_light_olive",
-        "name": { "str": "olive light plate carrier", "str_pl": "olive light plate carriers" },
+        "name": { "str": "olive light plate carrier" },
         "description": "It's styled in a dark olive color.",
         "color": "light_green",
         "weight": 4,
@@ -1123,7 +1123,7 @@
       },
       {
         "id": "ballistic_vest_light_tan",
-        "name": { "str": "tan light plate carrier", "str_pl": "tan light plate carriers" },
+        "name": { "str": "tan light plate carrier" },
         "description": "It's styled in a tan color.",
         "color": "brown",
         "weight": 4,
@@ -1131,7 +1131,7 @@
       },
       {
         "id": "ballistic_vest_light_black",
-        "name": { "str": "black light plate carrier", "str_pl": "black light plate carriers" },
+        "name": { "str": "black light plate carrier" },
         "description": "It's colored dark gray, like something a contractor might wear.",
         "color": "dark_gray",
         "weight": 4,
@@ -1139,14 +1139,14 @@
       },
       {
         "id": "ballistic_vest_light_future",
-        "name": { "str": "hexagonal light plate carrier", "str_pl": "hexagonal light plate carriers" },
+        "name": { "str": "hexagonal light plate carrier" },
         "description": "It's decorated in a pattern of spiraling hexagons that screams style over substance.",
         "symbol": "O",
         "append": true
       },
       {
         "id": "ballistic_vest_light_punisher",
-        "name": { "str": "skull light plate carrier", "str_pl": "skull light plate carriers" },
+        "name": { "str": "skull light plate carrier" },
         "description": "Someone has spray-painted a large white skull on the front.",
         "symbol": "S",
         "color": "white",
@@ -1154,7 +1154,7 @@
       },
       {
         "id": "ballistic_vest_light_meme",
-        "name": { "str": "gaudy light plate carrier", "str_pl": "gaudy light plate carriers" },
+        "name": { "str": "gaudy light plate carrier" },
         "description": "The original owner has decorated this thing with an excessive number of patches; inane slogans, political punch lines, and cartoon characters making bedroom eyes are plastered all over the front.",
         "symbol": "#",
         "color": "light_red",
