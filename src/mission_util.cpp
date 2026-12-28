@@ -235,7 +235,8 @@ static landmark_resolve_result resolve_planned_landmark(
         return {
             landmark_resolve_status::found,
             *std::min_element( matches.begin(), matches.end(),
-            [&origin_pos]( const tripoint_abs_omt & lhs, const tripoint_abs_omt & rhs ) {
+                               [&origin_pos]( const tripoint_abs_omt & lhs, const tripoint_abs_omt & rhs )
+            {
                 return square_dist( lhs, origin_pos ) < square_dist( rhs, origin_pos );
             } ),
             planned_special
