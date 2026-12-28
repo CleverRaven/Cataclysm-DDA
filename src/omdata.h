@@ -768,10 +768,11 @@ struct special_placement_result;
 
 struct overmap_special_unique_extra {
     weighted_int_list<map_extra_id> extras;
-    std::vector<map_extra_id> extra_ids;
+    cata::flat_set<overmap_location_id> locations;
+
     int radius_min = 0;
     int radius_max = 0;
-    int chance = 0; // percent per special placed
+    int chance = 100;
 
     void deserialize( const JsonObject &jo );
 };

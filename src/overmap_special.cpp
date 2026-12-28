@@ -347,7 +347,6 @@ void overmap_special::load( const JsonObject &jo, const std::string_view src )
     }
 
     optional( jo, was_loaded, "spawns", monster_spawns_ );
-    optional( jo, was_loaded, "spawns", monster_spawns_ );
 
     if( jo.has_array( "unique_extras" ) ) {
         for( JsonObject ue_jo : jo.get_array( "unique_extras" ) ) {
@@ -383,12 +382,22 @@ void overmap_special::check() const
         if( ue.chance < 0 || ue.chance > 100 ) {
             debugmsg( "overmap special %s: unique_extras chance must be 0-100", id.str() );
         }
+
         if( ue.radius_min < 0 || ue.radius_max < ue.radius_min ) {
             debugmsg( "overmap special %s: invalid unique_extras radius", id.str() );
         }
-        for( const map_extra_id &mx : ue.extra_ids ) {
-            if( !mx.is_valid() ) {
-                debugmsg( "overmap special %s: unknown map extra %s", id.str(), mx.str() );
+
+        for( const auto &entry : ue.extras ) {
+            if( !entry.first.is_valid() ) {
+                debugmsg( "overmap special %s: unknown map extra %s",
+                          id.str(), entry.first.str() );
+            }
+        }
+
+        for( const overmap_location_id &location : ue.locations ) {
+            if( !location.is_valid() ) {
+                debugmsg( "overmap special %s: invalid unique_extras location %s",
+                          id.str(), location.str() );
             }
         }
     }
@@ -399,8 +408,15 @@ void overmap_special_unique_extra::deserialize( const JsonObject &jo )
     for( JsonArray pair : jo.get_array( "map_group" ) ) {
         const map_extra_id mx( pair.get_string( 0 ) );
         extras.add( mx, pair.get_int( 1 ) );
-        extra_ids.push_back( mx );
     }
+
+    if( jo.has_array( "locations" ) ) {
+        JsonArray locs = jo.get_array( "locations" );
+        for( size_t i = 0; i < locs.size(); i++ ) {
+            locations.insert( overmap_location_id( locs.get_string( i ) ) );
+        }
+    }
+
     JsonArray rad = jo.get_array( "radius" );
     radius_min = rad.get_int( 0 );
     radius_max = rad.size() > 1 ? rad.get_int( 1 ) : radius_min;

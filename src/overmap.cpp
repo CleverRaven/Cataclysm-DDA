@@ -3133,9 +3133,9 @@ std::vector<tripoint_om_omt> overmap::place_special(
         }
         // Pool of extras not yet used in this world
         weighted_int_list<map_extra_id> pool;
-        for( const map_extra_id &mx : ue.extra_ids ) {
-            if( !overmap_buffer.contains_unique_extra( mx ) ) {
-                pool.add( mx, 1 );
+        for( const auto &[mx, weight] : ue.extras ) {
+            if( weight > 0 && !overmap_buffer.contains_unique_extra( mx ) ) {
+                pool.add( mx, weight );
             }
         }
         if( pool.empty() ) {
@@ -3146,17 +3146,26 @@ std::vector<tripoint_om_omt> overmap::place_special(
             continue;
         }
 
-        for( int attempt = 0; attempt < 20; attempt++ ) {
+                for( int attempt = 0; attempt < 20; attempt++ ) {
             const point offset{ rng( -ue.radius_max, ue.radius_max ),
                                 rng( -ue.radius_max, ue.radius_max ) };
+
             if( std::max( std::abs( offset.x ), std::abs( offset.y ) ) < ue.radius_min ) {
                 continue;
             }
+
             const tripoint_om_omt where( p.x() + offset.x, p.y() + offset.y, p.z() );
-            if( !inbounds( where ) ) {
+
+            if( !inbounds( where ) || has_extra( where ) ||
+                is_omt_generated( where ) ) {
                 continue;
             }
-            // Don't put it on top of the special itself (any z level)
+
+            if( !ue.locations.empty() &&
+                !is_amongst_locations( ter( where ), ue.locations ) ) {
+                continue;
+            }
+
             bool inside_special = false;
             for( const tripoint_om_omt &used : result.omts_used ) {
                 if( used.xy() == where.xy() ) {
@@ -3164,9 +3173,11 @@ std::vector<tripoint_om_omt> overmap::place_special(
                     break;
                 }
             }
+
             if( inside_special ) {
                 continue;
             }
+
             add_extra( where, *pick );
             overmap_buffer.add_unique_extra( *pick );
             break;
