@@ -106,7 +106,7 @@
       },
       { "values": [ { "value": "BLEEDING_RATE", "multiply": -0.8 } ] }
     ],
-    "flags": [ "PAUSE_INFECTIONS" ]
+    "flags": [ "PAUSE_INFECTIONS", "ARMUS_GUNSHOT_PROTECTION" ]
   },
   {
     "type": "effect_type",
