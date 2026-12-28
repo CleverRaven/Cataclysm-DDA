@@ -153,7 +153,7 @@
     "description": "A simple fabric seat, suspended from the frame itself.",
     "item": "sheet",
     "folded_volume": "1000 ml",
-    "location": "on_frame",
+    "location": "center",
     "requirements": { "repair": { "skills": [ [ "tailor", 2 ] ], "time": "200 s", "using": [ [ "sewing_standard", 4 ] ] } },
     "breaks_into": [ { "item": "cotton_patchwork", "count": [ 1, 6 ] } ],
     "extend": { "flags": [ "BELTABLE" ] },

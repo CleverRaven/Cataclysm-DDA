@@ -11,7 +11,13 @@
       "effect": [ { "u_spawn_item": "fema_data", "count": 1 } ],
       "assign_mission_target": { "om_terrain": "robofachq_surface_entrance", "om_special": "hub_01", "reveal_radius": 1 }
     },
-    "end": { "effect": { "math": [ "free_merchants_hub_trade_route = 1" ] } },
+    "end": {
+      "effect": [
+        { "math": [ "free_merchants_hub_trade_route = 1" ] },
+        { "u_spawn_item": "FMCNote", "count": 10 },
+        { "math": [ "u_counter_refugee_center_refugee_happiness += 1" ] }
+      ]
+    },
     "goal_condition": { "compare_string": [ "yes", { "u_val": "dialogue_intercom_completed_free_merchants_hub_delivery_1" } ] },
     "value": 5000,
     "origins": [ "ORIGIN_SECONDARY" ],
@@ -23,7 +29,7 @@
       "rejected": "…",
       "advice": "…",
       "inquire": "Got the hard drive delivered?",
-      "success": "Oh, good.  I'm glad you're alright; I had no idea what to make of them.  Well, one less thing to worry about.",
+      "success": "Oh, good.  I'm glad you're alright; I had no idea what to make of them.  Well, one less thing to worry about.  Here's some of our local certified notes - feel free to exchange them here, or with some else in the center, for something you actually want.",
       "success_lie": "What good does this do us?",
       "failure": "At least you came back alive.  Don't sweat it too much - it's no skin off my back.  If they want it that bad, they can come get another copy themselves."
     }

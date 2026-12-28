@@ -1637,7 +1637,7 @@ void vehicle::use_nl_boiler( map &here, int p )
         charge_battery( here, total_weight / 10_gram, false );
 
         add_msg( m_good,
-                 _( "You turn the crank and the combustion chamber flashes, leaving behind not but an acrid smell." ) );
+                 _( "You turn the crank and the combustion chamber flashes, leaving behind naught but an acrid smell." ) );
     } else {
         add_msg( m_bad,
                  _( "You turn the crank and nothing happens." ) );

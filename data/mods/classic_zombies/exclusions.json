@@ -12,17 +12,23 @@
       "fungal_start",
       "hunted_start",
       "lab_cargo_staff_1",
+      "lab_cargo_mutant",
       "medieval",
       "migo_prisoner",
       "Mine_bottom",
       "mutant",
+      "alcatraz",
       "portal_dependent",
       "quick_portal_storm_base",
       "strong_portal_storm_base",
       "strong_portal_storm",
       "aircraft_carrier_start",
       "overrun",
-      "infested_shelter_start"
+      "infested_shelter_start",
+      "shattered_sky_start",
+      "beach_day",
+      "exodiicastle",
+      "refugeecenter"
     ]
   },
   {
