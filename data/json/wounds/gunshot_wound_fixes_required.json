@@ -1,0 +1,104 @@
+[
+  {
+    "id": "gunshot_generic_infectious_fix_required",
+    "//": "Assume required knowledge of a paramedic.  Lots of liquid and a syringe.  Assume angiocath is abstracted away.  Might also add gravity lavage later.  Should perhaps seperate out torso wounds to require someone else.",
+    "name": { "str": "Flush the gunshot wound of debris and bacteria" },
+    "type": "wound_fix",
+    "description": "Thoroughly clean the wound with a large volume of clean saline or water.  You'll need clean hands, a syringe to flush with, and the appropriate skill so as to not push debris or infectious agents deeper into the wound.",
+    "time": "10 minutes",
+    "skills": [ { "skill": "firstaid", "level": 6, "time_save": 0.3, "is_mandatory": true } ],
+    "wounds_applicable": [ "gunshot_generic_infectious" ],
+    "requirements": [ [ "wound_flush", 20 ], [ "wound_flush_tools", 1 ], [ "wound_wash_hands", 1 ] ],
+    "proficiencies": [
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
+    ],
+    "wounds_removed": [ "gunshot_generic_infectious" ],
+    "wounds_added": [ "gunshot_generic" ],
+    "success_msg": "You skillfully flush out the gunshot wound."
+  },
+  {
+    "id": "gunshot_large_infectious_fix_required",
+    "//": "Assume required knowledge of a paramedic.  Lots of liquid and a syringe.  Assume angiocath is abstracted away.  Might also add gravity lavage later.  Should perhaps seperate out torso wounds to require someone else.",
+    "name": { "str": "Flush the large gunshot wound of debris and bacteria" },
+    "type": "wound_fix",
+    "description": "Thoroughly clean the wound with a large volume of clean saline or water.  You'll need clean hands, a syringe to flush with, and the appropriate skill so as to not push debris or infectious agents deeper into the wound.",
+    "time": "15 minutes",
+    "skills": [ { "skill": "firstaid", "level": 6, "time_save": 0.3, "is_mandatory": true } ],
+    "wounds_applicable": [ "gunshot_large_infectious" ],
+    "requirements": [ [ "wound_flush", 40 ], [ "wound_flush_tools", 1 ], [ "wound_wash_hands", 1 ] ],
+    "proficiencies": [
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
+    ],
+    "wounds_removed": [ "gunshot_large_infectious" ],
+    "wounds_added": [ "gunshot_large" ],
+    "success_msg": "You skillfully flush out the large gunshot wound."
+  },
+  {
+    "id": "clean_gunshot_generic_infectious_fix",
+    "copy-from": "clean_wound_3",
+    "type": "wound_fix",
+    "name": "Rinse gunshot wound (no bandage)",
+    "description": "Rinse the gunshot wound from the surface.  While this might hold you over until you can get proper treatment, the wound is still an infection risk and will heal very slowly.  The wound should be properly treated.",
+    "wounds_applicable": [ "gunshot_generic_infectious" ],
+    "timers_added": [
+      {
+        "time": [ "11 hours", "13 hours" ],
+        "provides_flags": [ "CLEANED" ],
+        "message": "The gunshot wound on your %s needs cleaning."
+      }
+    ],
+    "success_msg": "You rinse the gunshot wound."
+  },
+  {
+    "id": "clean_gunshot_large_infectious_fix",
+    "copy-from": "clean_wound_4",
+    "type": "wound_fix",
+    "name": "Rinse large gunshot wound (no bandage)",
+    "description": "Rinse the large gunshot wound from the surface.  While this might hold you over until you can get proper treatment, the wound is still an infection risk and will heal very slowly.  The wound should be properly treated.",
+    "wounds_applicable": [ "gunshot_large_infectious" ],
+    "timers_added": [
+      {
+        "time": [ "11 hours", "13 hours" ],
+        "provides_flags": [ "CLEANED" ],
+        "message": "The large gunshot wound on your %s needs cleaning."
+      }
+    ],
+    "success_msg": "You rinse the gunshot wound."
+  },
+  {
+    "id": "bandage_gunshot_generic_infectious_fix",
+    "copy-from": "bandage_wound_3",
+    "type": "wound_fix",
+    "name": "Rinse and bandage gunshot wound",
+    "description": "Rinse and bandage the surface of the gunshot wound.  While this might hold you over until you can get proper treatment, the wound is still an infection risk and will heal very slowly.  The wound should be properly treated.",
+    "wounds_applicable": [ "gunshot_generic_infectious" ],
+    "timers_added": [
+      {
+        "time": [ "1 days", "2 days" ],
+        "grace_period": "6 hours",
+        "provides_flags": [ "CLEANED", "BANDAGED" ],
+        "message": "The gunshot wound on your %s needs a new bandage."
+      }
+    ],
+    "success_msg": "You quickly rinse and bandage the gunshot wound."
+  },
+  {
+    "id": "bandage_gunshot_large_infectious_fix",
+    "copy-from": "bandage_wound_4",
+    "type": "wound_fix",
+    "name": "Rinse and bandage large gunshot wound",
+    "description": "Rinse and bandage the surface of the large gunshot wound.  While this might hold you over until you can get proper treatment, the wound is still an infection risk and will heal very slowly.  The wound should be properly treated.",
+    "wounds_applicable": [ "gunshot_large_infectious" ],
+    "timers_added": [
+      {
+        "time": [ "1 days", "2 days" ],
+        "grace_period": "6 hours",
+        "provides_flags": [ "CLEANED", "BANDAGED" ],
+        "message": "The large gunshot wound on your %s needs a new bandage."
+      }
+    ],
+    "success_msg": "You quickly rinse and bandage the large gunshot wound."
+  }
+]

@@ -1,0 +1,104 @@
+[
+  {
+    "id": "stab_3_infectious_fix_required",
+    "//": "Assume required knowledge of a paramedic.  Lots of liquid and a syringe.",
+    "name": { "str": "Flush the stab of debris and bacteria" },
+    "type": "wound_fix",
+    "description": "Thoroughly clean the wound with a large volume of clean saline or water.  You'll need clean hands, a syringe to flush with, and the appropriate skill so as to not push debris or infectious agents deeper into the wound.",
+    "time": "10 minutes",
+    "skills": [ { "skill": "firstaid", "level": 6, "time_save": 0.3, "is_mandatory": true } ],
+    "wounds_applicable": [ "stab_3_infectious" ],
+    "requirements": [ [ "wound_flush", 20 ], [ "wound_flush_tools", 1 ], [ "wound_wash_hands", 1 ] ],
+    "proficiencies": [
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
+    ],
+    "wounds_removed": [ "stab_3_infectious" ],
+    "wounds_added": [ "stab_3" ],
+    "success_msg": "You skillfully flush out the horrible stab wound."
+  },
+  {
+    "id": "stab_4_infectious_fix_required",
+    "//": "Assume required knowledge of a paramedic.  Lots of liquid and a syringe.",
+    "name": { "str": "Flush the horrible stab of debris and bacteria" },
+    "type": "wound_fix",
+    "description": "Thoroughly clean the wound with a large volume of clean saline or water.  You'll need clean hands, a syringe to flush with, and the appropriate skill so as to not push debris or infectious agents deeper into the wound.",
+    "time": "15 minutes",
+    "skills": [ { "skill": "firstaid", "level": 6, "time_save": 0.3, "is_mandatory": true } ],
+    "wounds_applicable": [ "stab_4_infectious" ],
+    "requirements": [ [ "wound_flush", 40 ], [ "wound_flush_tools", 1 ], [ "wound_wash_hands", 1 ] ],
+    "proficiencies": [
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
+    ],
+    "wounds_removed": [ "stab_4_infectious" ],
+    "wounds_added": [ "stab_4" ],
+    "success_msg": "You skillfully flush out the horrible stab wound."
+  },
+  {
+    "id": "clean_stab_3_infectious_fix",
+    "copy-from": "clean_wound_3",
+    "type": "wound_fix",
+    "name": "Rinse stab (no bandage)",
+    "description": "Rinse the wound from the surface.  While this might hold you over until you can get proper treatment, the wound is still an infection risk and will heal very slowly.  The wound should be properly treated.",
+    "wounds_applicable": [ "stab_3_infectious" ],
+    "timers_added": [
+      {
+        "time": [ "11 hours", "13 hours" ],
+        "provides_flags": [ "CLEANED" ],
+        "message": "The stab wound on your %s needs cleaning."
+      }
+    ],
+    "success_msg": "You rinse the gunshot wound."
+  },
+  {
+    "id": "clean_stab_4_infectious_fix",
+    "copy-from": "clean_wound_4",
+    "type": "wound_fix",
+    "name": "Rinse horrible stab (no bandage)",
+    "description": "Rinse the wound from the surface.  While this might hold you over until you can get proper treatment, the wound is still an infection risk and will heal very slowly.  The wound should be properly treated.",
+    "wounds_applicable": [ "stab_4_infectious" ],
+    "timers_added": [
+      {
+        "time": [ "11 hours", "13 hours" ],
+        "provides_flags": [ "CLEANED" ],
+        "message": "The horrible stab wound on your %s needs cleaning."
+      }
+    ],
+    "success_msg": "You rinse the stab wound."
+  },
+  {
+    "id": "bandage_stab_3_infectious_fix",
+    "copy-from": "bandage_wound_3",
+    "type": "wound_fix",
+    "name": "Rinse and bandage stab",
+    "description": "Rinse and bandage the surface of the wound.  While this might hold you over until you can get proper treatment, the wound is still an infection risk and will heal very slowly.  The wound should be properly treated.",
+    "wounds_applicable": [ "stab_3_infectious" ],
+    "timers_added": [
+      {
+        "time": [ "1 days", "2 days" ],
+        "grace_period": "6 hours",
+        "provides_flags": [ "CLEANED", "BANDAGED" ],
+        "message": "The stab wound on your %s needs a new bandage."
+      }
+    ],
+    "success_msg": "You quickly rinse and bandage the stab wound."
+  },
+  {
+    "id": "bandage_stab_4_infectious_fix",
+    "copy-from": "bandage_wound_4",
+    "type": "wound_fix",
+    "name": "Rinse and bandage horrible stab",
+    "description": "Rinse and bandage the surface of the wound.  While this might hold you over until you can get proper treatment, the wound is still an infection risk and will heal very slowly.  The wound should be properly treated.",
+    "wounds_applicable": [ "stab_4_infectious" ],
+    "timers_added": [
+      {
+        "time": [ "1 days", "2 days" ],
+        "grace_period": "6 hours",
+        "provides_flags": [ "CLEANED", "BANDAGED" ],
+        "message": "The stab wound on your %s needs a new bandage."
+      }
+    ],
+    "success_msg": "You quickly rinse and bandage the horrible stab wound."
+  }
+]

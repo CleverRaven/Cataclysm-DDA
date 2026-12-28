@@ -154,7 +154,7 @@
     "weight": 40,
     "limit": 8,
     "damage_types": [ "cut" ],
-    "damage_required": [ 31, 60 ],
+    "damage_required": [ 31, 9999 ],
     "//0": "change the max damage required after more wounds are added that have a higher min damage",
     "pain": [ 15, 19 ],
     "severity": "CRITICAL",
@@ -214,7 +214,7 @@
     "copy-from": "bleeding_cut_2",
     "type": "wound",
     "name": { "str": "gash", "str_pl": "gashes" },
-    "description": "Though the bleeding has stopped, you have an open gash in your skin from a sharp object.  You should keep it clean and bandaged.",
+    "description": "Though the bleeding has stopped, your skin bares a deep gash.  The wound is healing open.  You should keep it clean and bandaged.",
     "weight": 0,
     "mod_values": [  ],
     "progress_timer": [ { "to_wound": "cut_1", "time": [ "4 days", "6 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
@@ -226,10 +226,31 @@
     "copy-from": "bleeding_cut_3",
     "type": "wound",
     "name": { "str": "life-threatening gash", "str_pl": "life-threatening gashes" },
-    "description": "Somehow, you've managed to staunch the flow of blood pouring out of your sliced open limb.  You should keep it clean and bandaged.",
+    "description": "Somehow, you've managed to staunch the flow of blood pouring out of your sliced-open limb.  The wound is healing open.  You should keep it clean and bandaged.",
     "weight": 0,
     "mod_values": [  ],
     "progress_timer": [ { "to_wound": "cut_2", "time": [ "6 days", "8 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
+    "periodic_message": {  },
+    "wound_progression": [ { "id": "bleeding_cut_3", "chance": 100 } ]
+  },
+  {
+    "id": "cut_3_infectious",
+    "//": "when infections arrive, give greater/frequent infection chance",
+    "copy-from": "cut_3",
+    "type": "wound",
+    "name": { "str": "life-threatening gash", "str_pl": "life-threatening gashes" },
+    "description": "Somehow, you've managed to staunch the flow of blood pouring out of your sliced-open limb.  The wound is open.  Without proper treatment, it will heal very slowly and is almost guaranteed to get infected.",
+    "weight": 0,
+    "mod_values": [  ],
+    "progress_timer": [
+      {
+        "to_wound": "cut_2",
+        "time": [ "12 days", "16 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "provides_flags": [ "NEEDS_SPECIAL_TREATMENT" ],
+        "message": "Despite suboptimal care, the life-threatening gash on your %s feels better today."
+      }
+    ],
     "periodic_message": {  },
     "wound_progression": [ { "id": "bleeding_cut_3", "chance": 100 } ]
   },
@@ -238,7 +259,7 @@
     "copy-from": "bleeding_scratch_3",
     "type": "wound",
     "name": { "str": "gouge" },
-    "description": "The emergency bandage is applying pressure, the bleeding should stop soon.",
+    "description": "The emergency bandage is applying pressure.  The bleeding should stop soon.",
     "weight": 0,
     "mod_values": [
       { "type": "BLEED", "rate": "7 seconds" },
@@ -256,7 +277,7 @@
     "copy-from": "bleeding_cut_1",
     "type": "wound",
     "name": { "str": "cut" },
-    "description": "The emergency bandage is applying pressure, it should stop bleeding before it becomes too much of a problem.",
+    "description": "The emergency bandage is applying pressure.  It should stop bleeding before it becomes too much of a problem.",
     "weight": 0,
     "mod_values": [
       { "type": "BLEED", "rate": "6 seconds" },
@@ -272,7 +293,7 @@
     "copy-from": "bleeding_cut_2",
     "type": "wound",
     "name": { "str": "gash", "str_pl": "gashes" },
-    "description": "The emergency bandage is applying pressure, you'll still lose a significant amount of blood.",
+    "description": "The emergency bandage is applying pressure.  You'll still lose a significant amount of blood.",
     "weight": 0,
     "mod_values": [
       { "type": "BLEED", "rate": "3 seconds" },
@@ -288,7 +309,7 @@
     "copy-from": "bleeding_cut_3",
     "type": "wound",
     "name": { "str": "life-threatening gash", "str_pl": "life-threatening gashes" },
-    "description": "The emergency bandage is applying pressure, you're in danger of bleeding out without a saline infusion.",
+    "description": "The emergency bandage is applying pressure.  You're still in danger of bleeding out.",
     "weight": 0,
     "mod_values": [
       { "type": "BLEED", "rate": "1 seconds" },
@@ -298,7 +319,7 @@
     "periodic_message": { "message": "Blood pours from the gash even under the emergency bandage.", "rate": "1 minutes" },
     "progress_timer": [
       {
-        "to_wound": "cut_3",
+        "to_wound": "cut_3_infectious",
         "time": [ "13 minutes", "13 minutes" ],
         "message": "Your life-threatening gash on your %s stops bleeding."
       }

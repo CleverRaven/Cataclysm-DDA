@@ -985,7 +985,7 @@
     "subtypes": [ "COMESTIBLE" ],
     "comestible_type": "MED",
     "name": { "str_sp": "antiseptic" },
-    "description": "70% isopropyl alcohol solution.  Contrary to popular belief, it's more effective as a household cleaner than an actual disinfectant.",
+    "description": "70% isopropyl alcohol solution.  Contrary to popular belief, it's not a good idea to use this to disinfect wounds.  However, you could use it to effectively disinfect your hands, if needed.",
     "display_type": "BY_VOLUME",
     "weight": "27 g",
     "volume": "250 ml",
@@ -1008,7 +1008,7 @@
     "name": { "str_sp": "makeshift antiseptic" },
     "price_postapoc": "2 USD 50 cent",
     "copy-from": "disinfectant",
-    "description": "Makeshift antiseptic made from ethanol.  Can be used to disinfect wounds.",
+    "description": "A solution of 70% ethanol in water.  Contrary to popular belief, it's not a good idea to use this to disinfect wounds.  However, you could use it to effectively disinfect your hands, if needed.",
     "display_type": "BY_VOLUME",
     "flags": [ "NO_INGEST", "WATER_DISSOLVE" ],
     "use_action": { "type": "heal", "disinfectant_power": 3, "bite": 0.95, "move_cost": 3000 }

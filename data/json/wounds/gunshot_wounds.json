@@ -101,7 +101,7 @@
     "progress_timer": [
       {
         "//": "for EoC healing",
-        "to_wound": "gunshot_generic",
+        "to_wound": "gunshot_generic_infectious",
         "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
         "time": [ "4 minutes", "4 minutes" ],
         "message": "The gunshot wound on your %s stops bleeding."
@@ -128,7 +128,7 @@
     "periodic_message": { "message": "The emergency bandage maintains pressure on your bleeding gunshot wound.", "rate": "1 minutes" },
     "progress_timer": [
       {
-        "to_wound": "gunshot_generic",
+        "to_wound": "gunshot_generic_infectious",
         "time": [ "4 minutes", "4 minutes" ],
         "message": "The gunshot wound on your %s stops bleeding."
       }
@@ -164,7 +164,7 @@
     "progress_timer": [
       {
         "//": "for EoC healing",
-        "to_wound": "gunshot_generic",
+        "to_wound": "gunshot_generic_infectious",
         "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
         "time": [ "7 minutes", "7 minutes" ],
         "message": "The gunshot wound on your %s stops bleeding."
@@ -188,7 +188,7 @@
     "periodic_message": { "message": "Your wound is still bleeding under the emergency bandage.", "rate": "1 minutes" },
     "progress_timer": [
       {
-        "to_wound": "gunshot_generic",
+        "to_wound": "gunshot_generic_infectious",
         "time": [ "7 minutes", "7 minutes" ],
         "message": "Your gunshot wound on your %s stops bleeding."
       }
@@ -224,7 +224,7 @@
     "progress_timer": [
       {
         "//": "for EoC healing",
-        "to_wound": "gunshot_generic",
+        "to_wound": "gunshot_generic_infectious",
         "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
         "time": [ "13 minutes", "13 minutes" ],
         "message": "The large gunshot wound on your %s stops bleeding."
@@ -293,7 +293,7 @@
     "periodic_message": { "message": "The emergency bandage keeps pressure on your gunshot wound, slowing the bleeding.", "rate": "30 seconds" },
     "progress_timer": [
       {
-        "to_wound": "gunshot_large",
+        "to_wound": "gunshot_large_infectious",
         "time": [ "13 minutes", "13 minutes" ],
         "message": "The gunshot wound on your %s stops bleeding."
       }
@@ -336,7 +336,7 @@
     "progress_timer": [
       {
         "//": "for EoC healing",
-        "to_wound": "gunshot_generic",
+        "to_wound": "gunshot_generic_infectious",
         "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
         "time": [ "13 minutes", "13 minutes" ],
         "message": "The gunshot wound on your %s stops bleeding."
@@ -381,7 +381,7 @@
     "progress_timer": [
       {
         "//": "for EoC healing",
-        "to_wound": "gunshot_generic",
+        "to_wound": "gunshot_generic_infectious",
         "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
         "time": [ "26 minutes", "26 minutes" ],
         "message": "The gunshot wound on your %s stops bleeding."
@@ -427,7 +427,7 @@
     "progress_timer": [
       {
         "//": "for EoC healing",
-        "to_wound": "gunshot_large",
+        "to_wound": "gunshot_large_infectious",
         "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
         "time": [ "52 minutes", "52 minutes" ],
         "message": "The catastrophic gunshot wound on your %s stops bleeding?!  Phew!"
@@ -471,7 +471,7 @@
     "progress_timer": [
       {
         "//": "for EoC healing",
-        "to_wound": "gunshot_generic",
+        "to_wound": "gunshot_generic_infectious",
         "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
         "time": [ "5 minutes", "5 minutes" ],
         "message": "The gunshot wound on your %s stops bleeding."
@@ -498,7 +498,7 @@
     "periodic_message": { "message": "The emergency bandage maintains pressure on your bleeding gunshot wound.", "rate": "1 minutes" },
     "progress_timer": [
       {
-        "to_wound": "gunshot_generic",
+        "to_wound": "gunshot_generic_infectious",
         "time": [ "5 minutes", "5 minutes" ],
         "message": "The gunshot wound on your %s stops bleeding."
       }
@@ -538,7 +538,7 @@
     "progress_timer": [
       {
         "//": "for EoC healing",
-        "to_wound": "gunshot_generic",
+        "to_wound": "gunshot_generic_infectious",
         "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
         "time": [ "7 minutes", "7 minutes" ],
         "message": "The gunshot wound on your %s stops bleeding."
@@ -562,7 +562,7 @@
     "periodic_message": { "message": "Your wound is still bleeding under the emergency bandage.", "rate": "1 minutes" },
     "progress_timer": [
       {
-        "to_wound": "gunshot_generic",
+        "to_wound": "gunshot_generic_infectious",
         "time": [ "7 minutes", "7 minutes" ],
         "message": "Your gunshot wound on your %s stops bleeding."
       }
@@ -603,7 +603,7 @@
     "progress_timer": [
       {
         "//": "for EoC healing",
-        "to_wound": "gunshot_large",
+        "to_wound": "gunshot_large_infectious",
         "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
         "time": [ "52 minutes", "52 minutes" ],
         "message": "The catastrophic gunshot wound on your %s stops bleeding?!  Phew!"
@@ -654,6 +654,46 @@
         "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ],
         "time": [ "7 days", "14 days" ],
         "message": "The gunshot wound on your %s has completely healed."
+      }
+    ]
+  },
+  {
+    "id": "gunshot_large_infectious",
+    "copy-from": "gunshot_large",
+    "//": "when infections arrive, give greater/frequent infection chance",
+    "type": "wound",
+    "name": { "str": "large gunshot wound" },
+    "description": "You've been shot!  The bleeding has stopped.  The wound is open.  Without proper treatment, it will heal very slowly and is almost guaranteed to get infected.",
+    "weight": 0,
+    "mod_values": [  ],
+    "periodic_message": {  },
+    "progress_timer": [
+      {
+        "to_wound": "gunshot_large_healing",
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "provides_flags": [ "NEEDS_SPECIAL_TREATMENT" ],
+        "time": [ "28 days", "41 days" ],
+        "message": "Despite suboptimal care, the large gunshot wound on your %s feels better today."
+      }
+    ]
+  },
+  {
+    "id": "gunshot_generic_infectious",
+    "copy-from": "gunshot_generic",
+    "//": "when infections arrive, give greater/frequent infection chance",
+    "type": "wound",
+    "name": { "str": "gunshot wound" },
+    "description": "You've been shot!  The bleeding has stopped.  The wound is open.  Without proper treatment, it will heal very slowly and is almost guaranteed to get infected.",
+    "weight": 0,
+    "mod_values": [  ],
+    "periodic_message": {  },
+    "progress_timer": [
+      {
+        "to_wound": "gunshot_generic_healing",
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "provides_flags": [ "NEEDS_SPECIAL_TREATMENT" ],
+        "time": [ "14 days", "28 days" ],
+        "message": "Despite suboptimal care, the gunshot wound on your %s feels better today."
       }
     ]
   }

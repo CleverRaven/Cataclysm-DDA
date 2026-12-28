@@ -8,5 +8,10 @@
     "id": "CLEANED",
     "type": "json_flag",
     "info": "This wound has been <good>washed</good>."
+  },
+  {
+    "id": "NEEDS_SPECIAL_TREATMENT",
+    "type": "json_flag",
+    "info": "This wound needs <bad>serious medical attention</bad> to heal properly."
   }
 ]

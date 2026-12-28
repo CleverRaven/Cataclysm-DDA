@@ -56,7 +56,7 @@
     "name": "Staunch bleeding gunshot wound (soft tissue)",
     "description": "Use an absorbent packing material and pressure to stop the bleeding.",
     "wounds_removed": [ "bleeding_gunshot_soft_tissue" ],
-    "wounds_added": [ "gunshot_generic" ],
+    "wounds_added": [ "gunshot_generic_infectious" ],
     "success_msg": "You apply pressure and stop the bleeding."
   },
   {
@@ -76,7 +76,7 @@
     "name": "Staunch bleeding gunshot wound (soft tissue)",
     "description": "Use an absorbent packing material and pressure to stop the bleeding.",
     "wounds_removed": [ "bleeding_gunshot_soft_tissue_torso" ],
-    "wounds_added": [ "gunshot_generic" ],
+    "wounds_added": [ "gunshot_generic_infectious" ],
     "success_msg": "You apply pressure and stop the bleeding."
   },
   {
@@ -96,7 +96,7 @@
     "name": "Staunch bleeding gunshot wound",
     "description": "Use an absorbent packing material and pressure to stop the bleeding.",
     "wounds_removed": [ "bleeding_gunshot_arteriovenous" ],
-    "wounds_added": [ "gunshot_generic" ],
+    "wounds_added": [ "gunshot_generic_infectious" ],
     "success_msg": "You apply pressure and stop the bleeding."
   },
   {
@@ -116,7 +116,7 @@
     "name": "Staunch bleeding gunshot wound (soft tissue)",
     "description": "Use an absorbent packing material and pressure to stop the bleeding.",
     "wounds_removed": [ "bleeding_gunshot_soft_tissue_head" ],
-    "wounds_added": [ "gunshot_generic" ],
+    "wounds_added": [ "gunshot_generic_infectious" ],
     "success_msg": "You apply pressure and stop the bleeding."
   },
   {
@@ -126,7 +126,7 @@
     "name": "Staunch bleeding large gunshot wound",
     "description": "Use an absorbent packing material and pressure to stop the bleeding.",
     "wounds_removed": [ "bleeding_gunshot_large" ],
-    "wounds_added": [ "gunshot_large" ],
+    "wounds_added": [ "gunshot_large_infectious" ],
     "success_msg": "You apply pressure and stop the bleeding."
   },
   {
@@ -146,7 +146,7 @@
     "name": "Staunch bleeding gunshot wound",
     "description": "Use an absorbent packing material and pressure to stop the bleeding.",
     "wounds_removed": [ "bleeding_gunshot_arteriovenous_head" ],
-    "wounds_added": [ "gunshot_generic" ],
+    "wounds_added": [ "gunshot_generic_infectious" ],
     "success_msg": "You apply pressure and stop the bleeding."
   },
   {
@@ -156,7 +156,7 @@
     "name": "Staunch bleeding gunshot wound",
     "description": "Use an absorbent packing material and pressure to stop the bleeding.",
     "wounds_removed": [ "bleeding_gunshot_arteriovenous_torso" ],
-    "wounds_added": [ "gunshot_generic" ],
+    "wounds_added": [ "gunshot_generic_infectious" ],
     "success_msg": "You apply pressure and stop the bleeding."
   },
   {
@@ -236,7 +236,7 @@
   },
   {
     "id": "bandage_gunshot_generic_fix",
-    "copy-from": "bandage_wound_2",
+    "copy-from": "bandage_wound_3",
     "type": "wound_fix",
     "name": "Clean and bandage gunshot wound",
     "description": "Clean and bandage the gunshot wound, promoting healing and staving off infection.  The bandage will need to be changed in a day or two.",
@@ -253,7 +253,7 @@
   },
   {
     "id": "bandage_gunshot_large_fix",
-    "copy-from": "bandage_wound_3",
+    "copy-from": "bandage_wound_4",
     "type": "wound_fix",
     "name": "Clean and bandage large gunshot wound",
     "description": "Clean and bandage the large gunshot wound, promoting healing and staving off infection.  The bandage will need to be changed in a day or two.",
