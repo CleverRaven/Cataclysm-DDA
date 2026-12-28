@@ -1343,6 +1343,22 @@ std::vector<const planned_landmark *> overmapbuffer::get_planned_landmarks_at(
     return result;
 }
 
+std::vector<const planned_landmark *> overmapbuffer::get_planned_landmarks_for_special(
+    const overmap_special_id &special_id ) const
+{
+    std::vector<const planned_landmark *> result;
+    for( const auto &entry : global_state.planned_landmarks ) {
+        if( entry.second.special == special_id ) {
+            result.push_back( &entry.second );
+        }
+    }
+    std::sort( result.begin(), result.end(),
+    []( const planned_landmark * lhs, const planned_landmark * rhs ) {
+        return lhs->id < rhs->id;
+    } );
+    return result;
+}
+
 void overmapbuffer::set_planned_landmark_status( const overmap_landmark_id &id,
         planned_landmark_status status )
 {
@@ -2393,6 +2409,12 @@ bool overmapbuffer::place_special( const overmap_special_id &special_id,
         }
     }
     if( !found ) {
+        return false;
+    }
+
+    // Planned-placement specials are placed exclusively via planned landmarks on their
+    // designated overmaps, never force-stamped onto arbitrary nearby overmaps.
+    if( special.has_flag( "PLANNED_PLACEMENT" ) ) {
         return false;
     }
 

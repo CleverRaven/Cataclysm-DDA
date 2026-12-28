@@ -738,6 +738,9 @@ class overmapbuffer
 
         std::vector<const planned_landmark *> get_planned_landmarks_at( const point_abs_om &om_pos ) const;
 
+        std::vector<const planned_landmark *> get_planned_landmarks_for_special(
+            const overmap_special_id &special_id ) const;
+
         void set_planned_landmark_status( const overmap_landmark_id &id,
                                           planned_landmark_status status );
     private:

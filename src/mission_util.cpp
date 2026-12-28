@@ -4,6 +4,7 @@
 #include <optional>
 #include <string>
 #include <string_view>
+#include <tuple>
 #include <type_traits>
 #include <utility>
 #include <vector>
@@ -148,6 +149,101 @@ tripoint_abs_omt mission_util::random_house_in_closest_city()
     return random_house_in_city( cref );
 }
 
+enum class landmark_resolve_status {
+    found,
+    placed_no_match,
+    must_see_unloaded,
+    skipped,
+    failed
+};
+
+struct landmark_resolve_result {
+    landmark_resolve_status status = landmark_resolve_status::failed;
+    std::optional<tripoint_abs_omt> pos;
+    overmap_special_id special;
+};
+
+static landmark_resolve_result resolve_planned_landmark(
+    const planned_landmark &planned, const tripoint_abs_omt &origin_pos,
+    const mission_target_params &params, const std::string &ter_name, const int min_dist )
+{
+    if( planned.status == planned_landmark_status::FAILED ) {
+        return { landmark_resolve_status::failed, std::nullopt, planned.special };
+    }
+    if( planned.status == planned_landmark_status::SKIPPED ) {
+        return { landmark_resolve_status::skipped, std::nullopt, planned.special };
+    }
+
+    const point_abs_om planned_loc = planned.location;
+    const overmap_special_id planned_special = planned.special;
+    const int target_z = origin_pos.z();
+
+    if( ter_name.empty() ) {
+        // No specific terrain requested so return the planned overmap's center
+        // without generating the overmap
+        return {
+            landmark_resolve_status::found,
+            project_combine( planned_loc, tripoint_om_omt( OMAPX / 2, OMAPY / 2, target_z ) ),
+            planned_special
+        };
+    }
+
+    if( params.must_see && !overmap_buffer.has( planned_loc ) ) {
+        return { landmark_resolve_status::must_see_unloaded, std::nullopt, planned_special };
+    }
+
+    // Generate only the planned overmap.
+    overmap &om = overmap_buffer.get( planned_loc );
+    if( planned.status == planned_landmark_status::SKIPPED ) {
+        return { landmark_resolve_status::skipped, std::nullopt, planned_special };
+    }
+    if( planned.status == planned_landmark_status::FAILED ) {
+        return { landmark_resolve_status::failed, std::nullopt, planned_special };
+    }
+
+    std::vector<tripoint_abs_omt> matches;
+    for( const auto &[local, placed_id] : om.get_overmap_special_placements() ) {
+        if( placed_id != planned_special ) {
+            continue;
+        }
+        if( params.z.has_value() && local.z() != target_z ) {
+            continue;
+        }
+        if( !om.check_ot( ter_name, params.overmap_terrain_match_type, local ) ) {
+            continue;
+        }
+        if( params.must_see && om.seen( local ) == om_vision_level::unseen ) {
+            continue;
+        }
+        if( params.cant_see && om.seen( local ) != om_vision_level::unseen ) {
+            continue;
+        }
+        const tripoint_abs_omt abs_pos = project_combine( planned_loc, local );
+        if( min_dist > 0 && square_dist( origin_pos.xy(), abs_pos.xy() ) < min_dist ) {
+            continue;
+        }
+        matches.push_back( abs_pos );
+    }
+    if( !matches.empty() ) {
+        std::sort( matches.begin(), matches.end() );
+        if( params.random ) {
+            return { landmark_resolve_status::found, random_entry( matches ), planned_special };
+        }
+        return {
+            landmark_resolve_status::found,
+            *std::min_element( matches.begin(), matches.end(),
+            [&origin_pos]( const tripoint_abs_omt & lhs, const tripoint_abs_omt & rhs ) {
+                return square_dist( lhs, origin_pos ) < square_dist( rhs, origin_pos );
+            } ),
+            planned_special
+        };
+    }
+    if( planned.status == planned_landmark_status::PLACED ) {
+        return { landmark_resolve_status::placed_no_match, std::nullopt, planned_special };
+    }
+    return { landmark_resolve_status::failed, std::nullopt, planned_special };
+}
+
 static std::optional<tripoint_abs_omt> find_or_create_om_terrain(
     const tripoint_abs_omt &origin_pos, const mission_target_params &params, dialogue &d )
 {
@@ -157,83 +253,103 @@ static std::optional<tripoint_abs_omt> find_or_create_om_terrain(
         return project_to<coords::omt>( read_var_value( *params.target_var, d ).tripoint() );
     }
 
+    const std::string ter_name = params.overmap_terrain.evaluate( d );
+    const int min_dist = params.min_distance.evaluate( d );
+
     std::optional<overmap_special_id> skipped_landmark_special;
     if( params.overmap_landmark.has_value() ) {
         const overmap_landmark_id lm_id( ( *params.overmap_landmark ).evaluate( d ) );
         const planned_landmark *planned = overmap_buffer.get_planned_landmark( lm_id );
-        const std::string ter_name = params.overmap_terrain.evaluate( d );
-        if( planned != nullptr &&
-            planned->status != planned_landmark_status::FAILED &&
-            planned->status != planned_landmark_status::SKIPPED ) {
-            const point_abs_om planned_loc = planned->location;
-            const overmap_special_id planned_special = planned->special;
-            const int target_z = origin_pos.z();
-
-            if( ter_name.empty() ) {
-                // No specific terrain requested so return the planned overmap's center
-                // without generating the overmap
-                return project_combine( planned_loc, tripoint_om_omt( OMAPX / 2, OMAPY / 2, target_z ) );
-            }
-
-            if( params.must_see && !overmap_buffer.has( planned_loc ) ) {
-                return std::nullopt;
-            }
-
-            // Generate only the planned overmap.
-            overmap &om = overmap_buffer.get( planned_loc );
-            if( planned->status == planned_landmark_status::SKIPPED ) {
-                skipped_landmark_special = planned_special;
-            } else if( planned->status != planned_landmark_status::FAILED ) {
-                std::vector<tripoint_abs_omt> matches;
-                for( int x = 0; x < OMAPX; ++x ) {
-                    for( int y = 0; y < OMAPY; ++y ) {
-                        const tripoint_om_omt local( x, y, target_z );
-                        if( !om.check_ot( ter_name, params.overmap_terrain_match_type, local ) ) {
-                            continue;
-                        }
-                        if( !om.check_overmap_special_type( planned_special, local ) ) {
-                            continue;
-                        }
-                        if( params.must_see && om.seen( local ) == om_vision_level::unseen ) {
-                            continue;
-                        }
-                        if( params.cant_see && om.seen( local ) != om_vision_level::unseen ) {
-                            continue;
-                        }
-                        matches.emplace_back( project_combine( planned_loc, local ) );
-                    }
-                }
-                if( !matches.empty() ) {
-                    if( params.random ) {
-                        return random_entry( matches );
-                    }
-                    return *std::min_element( matches.begin(), matches.end(),
-                    [&origin_pos]( const tripoint_abs_omt & lhs, const tripoint_abs_omt & rhs ) {
-                        return square_dist( lhs, origin_pos ) < square_dist( rhs, origin_pos );
-                    } );
-                }
-                if( planned->status == planned_landmark_status::PLACED ) {
+        if( planned != nullptr ) {
+            const landmark_resolve_result res =
+                resolve_planned_landmark( *planned, origin_pos, params, ter_name, min_dist );
+            switch( res.status ) {
+                case landmark_resolve_status::found:
+                    return res.pos;
+                case landmark_resolve_status::placed_no_match:
+                case landmark_resolve_status::must_see_unloaded:
                     return std::nullopt;
-                }
+                case landmark_resolve_status::skipped:
+                    skipped_landmark_special = res.special;
+                    break;
+                case landmark_resolve_status::failed:
+                    break;
             }
-        } else if( planned != nullptr && planned->status == planned_landmark_status::SKIPPED ) {
-            skipped_landmark_special = planned->special;
         }
 
         if( ter_name.empty() ) {
             return std::nullopt;
+        }
+    } else if( params.overmap_special.has_value() ) {
+        const overmap_special_id special_id( ( *params.overmap_special ).evaluate( d ) );
+        const std::vector<const planned_landmark *> planned_list =
+            overmap_buffer.get_planned_landmarks_for_special( special_id );
+        if( !planned_list.empty() ) {
+            std::vector<const planned_landmark *> active;
+            bool any_skipped = false;
+            for( const planned_landmark *lm : planned_list ) {
+                if( lm->status == planned_landmark_status::SKIPPED ) {
+                    any_skipped = true;
+                } else if( lm->status != planned_landmark_status::FAILED ) {
+                    active.push_back( lm );
+                }
+            }
+            if( params.random ) {
+                std::shuffle( active.begin(), active.end(), rng_get_engine() );
+            } else {
+                const point_abs_om origin_om = project_to<coords::om>( origin_pos.xy() );
+                std::sort( active.begin(), active.end(),
+                [&origin_om]( const planned_landmark * lhs, const planned_landmark * rhs ) {
+                    return std::make_tuple( square_dist( origin_om, lhs->location ), lhs->id ) <
+                           std::make_tuple( square_dist( origin_om, rhs->location ), rhs->id );
+                } );
+            }
+
+            bool any_placed_no_match = false;
+            bool any_must_see_unloaded = false;
+            for( const planned_landmark *lm : active ) {
+                const landmark_resolve_result res =
+                    resolve_planned_landmark( *lm, origin_pos, params, ter_name, min_dist );
+                switch( res.status ) {
+                    case landmark_resolve_status::found:
+                        return res.pos;
+                    case landmark_resolve_status::skipped:
+                        skipped_landmark_special = res.special;
+                        break;
+                    case landmark_resolve_status::placed_no_match:
+                        any_placed_no_match = true;
+                        break;
+                    case landmark_resolve_status::must_see_unloaded:
+                        any_must_see_unloaded = true;
+                        break;
+                    case landmark_resolve_status::failed:
+                        break;
+                }
+                if( skipped_landmark_special.has_value() ) {
+                    break;
+                }
+            }
+
+            if( !skipped_landmark_special.has_value() ) {
+                if( any_placed_no_match || any_must_see_unloaded ) {
+                    return std::nullopt;
+                }
+                if( any_skipped ) {
+                    skipped_landmark_special = special_id;
+                }
+            }
         }
     }
 
     omt_find_params find_params;
     std::vector<std::pair<std::string, ot_match_type>> temp_types;
     std::pair<std::string, ot_match_type> temp_pair;
-    temp_pair.first = params.overmap_terrain.evaluate( d );
+    temp_pair.first = ter_name;
     temp_pair.second = params.overmap_terrain_match_type;
     temp_types.push_back( temp_pair );
     find_params.types = temp_types;
     find_params.search_range = params.search_range.evaluate( d );
-    find_params.min_distance = params.min_distance.evaluate( d );
+    find_params.min_distance = min_dist;
     find_params.must_see = params.must_see;
     find_params.cant_see = params.cant_see;
     find_params.existing_only = true;
@@ -271,14 +387,16 @@ static std::optional<tripoint_abs_omt> find_or_create_om_terrain(
             // If this terrain is part of an overmap special...
             if( params.overmap_special ) {
                 // ...then attempt to place the whole special.
-                const bool placed = overmap_buffer.place_special( static_cast<overmap_special_id >(
-                                        ( *params.overmap_special ).evaluate( d ) ), origin_pos,
-                                    params.search_range.evaluate( d ) );
-                // If we succeeded in placing the special, then try and find the particular location
-                // we're interested in.
-                if( placed ) {
-                    find_params.must_see = false;
-                    target_pos = overmap_buffer.find_closest( origin_pos, find_params );
+                const overmap_special_id special_id( ( *params.overmap_special ).evaluate( d ) );
+                if( !special_id.is_valid() || !special_id->has_flag( "PLANNED_PLACEMENT" ) ) {
+                    const bool placed = overmap_buffer.place_special( special_id, origin_pos,
+                                        params.search_range.evaluate( d ) );
+                    // If we succeeded in placing the special, then try and find the particular location
+                    // we're interested in.
+                    if( placed ) {
+                        find_params.must_see = false;
+                        target_pos = overmap_buffer.find_closest( origin_pos, find_params );
+                    }
                 }
             } else if( params.replaceable_overmap_terrain ) {
                 // This terrain wasn't part of an overmap special, but we do have a replacement
