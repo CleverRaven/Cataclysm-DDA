@@ -149,6 +149,8 @@ tripoint_abs_omt mission_util::random_house_in_closest_city()
     return random_house_in_city( cref );
 }
 
+namespace
+{
 enum class landmark_resolve_status {
     found,
     placed_no_match,
@@ -162,6 +164,7 @@ struct landmark_resolve_result {
     std::optional<tripoint_abs_omt> pos;
     overmap_special_id special;
 };
+} // namespace
 
 static landmark_resolve_result resolve_planned_landmark(
     const planned_landmark &planned, const tripoint_abs_omt &origin_pos,

@@ -1171,13 +1171,13 @@ bool overmapbuffer::reveal_route( const tripoint_abs_omt &source, const tripoint
     const point_abs_om source_om = project_to<coords::om>( source.xy() );
     const point_abs_om dest_om = project_to<coords::om>( dest.xy() );
     // So detours around rivers/cities can still route without generating overmaps behind dest.
-    const int om_pad_x = source_om.x() == dest_om.x() ? 1 : 0;
-    const int om_pad_y = source_om.y() == dest_om.y() ? 1 : 0;
+    const point_rel_om om_pad( source_om.x() == dest_om.x() ? 1 : 0,
+                               source_om.y() == dest_om.y() ? 1 : 0 );
     const inclusive_rectangle<point_abs_om> allowed_gen_oms(
-        point_abs_om( std::min( source_om.x(), dest_om.x() ) - om_pad_x,
-                      std::min( source_om.y(), dest_om.y() ) - om_pad_y ),
-        point_abs_om( std::max( source_om.x(), dest_om.x() ) + om_pad_x,
-                      std::max( source_om.y(), dest_om.y() ) + om_pad_y ) );
+        point_abs_om( std::min( source_om.x(), dest_om.x() ),
+                      std::min( source_om.y(), dest_om.y() ) ) - om_pad,
+        point_abs_om( std::max( source_om.x(), dest_om.x() ),
+                      std::max( source_om.y(), dest_om.y() ) ) + om_pad );
     int newly_generated_oms = 0;
 
     const oter_id start_oter = ter( source );
