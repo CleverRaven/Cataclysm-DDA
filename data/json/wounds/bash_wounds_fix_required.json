@@ -34,7 +34,7 @@
     "skills": [ { "skill": "firstaid", "level": 2 } ],
     "wounds_removed": [ "bone_broken" ],
     "wounds_added": [ "bone_broken_healing_bad" ],
-    "success_msg": "You hear a crack and an jolt of pain shoots through your entire limb that's almost worse than the initial break, before managing to fight through the pain and force it into the splint.",
+    "success_msg": "You hear a crack, and a jolt of pain shoots through your entire limb.  It's almost worse than the initial break.  You manage to fight through the pain and force it into the splint.",
     "requirements": [ [ "wound_bone", 1 ] ]
   },
   {

@@ -15,7 +15,7 @@
     ],
     "wounds_removed": [ "stab_3_infectious" ],
     "wounds_added": [ "stab_3" ],
-    "success_msg": "You skillfully flush out the horrible stab wound."
+    "success_msg": "You skillfully flush out the stab wound."
   },
   {
     "id": "stab_4_infectious_fix_required",
@@ -49,7 +49,7 @@
         "message": "The stab wound on your %s needs cleaning."
       }
     ],
-    "success_msg": "You rinse the gunshot wound."
+    "success_msg": "You rinse the stab wound."
   },
   {
     "id": "clean_stab_4_infectious_fix",

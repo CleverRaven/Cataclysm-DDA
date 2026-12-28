@@ -65,7 +65,7 @@
         "message": "The large gunshot wound on your %s needs cleaning."
       }
     ],
-    "success_msg": "You rinse the gunshot wound."
+    "success_msg": "You rinse the large gunshot wound."
   },
   {
     "id": "bandage_gunshot_generic_infectious_fix",

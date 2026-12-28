@@ -224,7 +224,7 @@
     "progress_timer": [
       {
         "//": "for EoC healing",
-        "to_wound": "gunshot_generic_infectious",
+        "to_wound": "gunshot_large_infectious",
         "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
         "time": [ "13 minutes", "13 minutes" ],
         "message": "The large gunshot wound on your %s stops bleeding."

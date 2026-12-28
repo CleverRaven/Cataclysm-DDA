@@ -214,7 +214,7 @@
     "copy-from": "bleeding_cut_2",
     "type": "wound",
     "name": { "str": "gash", "str_pl": "gashes" },
-    "description": "Though the bleeding has stopped, your skin bares a deep gash.  The wound is healing open.  You should keep it clean and bandaged.",
+    "description": "Though the bleeding has stopped, your skin bears a deep gash.  The wound is healing open.  You should keep it clean and bandaged.",
     "weight": 0,
     "mod_values": [  ],
     "progress_timer": [ { "to_wound": "cut_1", "time": [ "4 days", "6 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
