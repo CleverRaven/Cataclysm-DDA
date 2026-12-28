@@ -134,6 +134,8 @@ Added EOC to selectively advance or rewind wound timers so bionics and active tr
 ASCII dialogue portraits
 Android: store saves and mods in Android/media
 Behind Armor Blunt Trauma for characters
+Cut/stab/bash wounds use flags/timers for cleaning and bandaging
+Add more cohesion to the world map
 
 
 ## Content:
@@ -245,6 +247,22 @@ New nether monster, the Crowned Ones.
 Critical bionic wounds
 Physical & environmental bionic wounds
 ASCII portraits for AltarOS and related terminals
+Nanobots can actually repair bionic wounds
+Add ASCII art for the adhesive bandage item
+Add ASCII art for the paper item
+electric forest mutable
+Add ASCII art for the whistle item
+Add ASCII art for the water_murky item.
+Add ASCII art for the water item
+Exodii pay more for .308 and a lot more for .50 cal
+Add ASCII art for the laptop and smartphone items
+Gunshot wounds and first pass wound fixes
+More axes
+A tree of golden apples in Gozu Hell
+Add a new Nether monster: `ebon shrike`
+Perfect Alpha trait morale effect 
+Add rifle-butt technique to knock target off-balance/down
+Containers Reverberation
 
 ## Interface:
 Always show clean water on top of consume menu
@@ -419,6 +437,10 @@ Aftershock: Give UICA a military Aerodyne (potentially very stealable?)
 Aftershock: Pirate faction & Integrate them with  Smuggler scenario
 [Xedra Evolved] Rework elemental fae passive spell XP gain
 [Xedra Evolved] NPCs react to shapeshifting and draining ruach
+[Xedra Evolved] Turn Anathema EoCs off for non-tier-5-vampires
+[Xedra Evolved] Turn Anathema EoCs off for non-tier-5-vampires
+[MoM] Adjust teleportation sickness EoCs
+[Xedra Evolved] Balthazar never loses power in XE
 
 ## Balance:
 Fitness bands and smart watches are more common, while pocket watches and game watches are rarer.
@@ -492,6 +514,8 @@ Bruises stage down when healing
 Add actual weariness to life-or-death combat
 Bypassing faction security is shoot on sight
 Rather than all dying, some ferals become cunning
+price changes for reselling hub armour
+Different penalties when lacking metalworking proficiencies
 
 ## Bugfixes:
 Fix forced traits being applied to NPCs
@@ -713,6 +737,19 @@ Can't install two seats in the same vehicle tile
 Maps that include roads should also include highways
 [Xedra Evolved] Prevent changeling advancement counter from falling below 0
 More guns spawn with appropriate 10 round magazines
+Make auto-travel work on foot again
+[DDotD] Remove fungus
+Liquid handling fixes (from #89934)
+Feral cops don't use full sentences
+Lab books spawn in houses
+Fix towel always dry even after use
+Give the marloss evangelists hair.
+Fix segfaults caused by form_loc
+Exodii faction doesn't get mad when using labyrinth entrance terminal
+Fixes segfault when drawing weapon from fire menu.
+Fix Gozu Hell/Portal Dungeon interactions
+[DDotD] More scenario exclusions
+[DDotD] More scenario exclusions
 
 ## Performance:
 can_contain: calculate pocket volume once (huge speed up in special cases)
@@ -892,6 +929,7 @@ Fix `Parameter format not correct - -Command` error
 More support for C++20
 Fixed a macro collision on CMake Windows builds
 Compile data/shaders during the Android Gradle build
+Better CMake presets
 
 
 ## I18N and A11Y:
