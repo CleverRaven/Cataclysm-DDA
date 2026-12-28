@@ -481,12 +481,26 @@ void item::debug_info( std::vector<iteminfo> &info, const iteminfo_query *parts,
             }
             info.emplace_back( "BASE", string_format( _( "faults: %s" ), faults ) );
 
-            units::mass sum_of_components_weight;
-            for( const item_comp &c : get_uncraft_components() ) {
-                sum_of_components_weight += c.type->weight * c.count;
+
+            if( !get_uncraft_components().empty() ) {
+                info.emplace_back( "BASE", string_format( "weight of uncraft components:" ) );
+                units::mass sum_of_components_weight;
+                for( const item_comp &c : get_uncraft_components() ) {
+                    info.emplace_back( "BASE", string_format( "%s: %s * %d = %s", c.type.str(),
+                                       weight_to_string( c.type->weight, true, true ),
+                                       c.count,
+                                       weight_to_string( c.type->weight * c.count ), true, true ) );
+                    sum_of_components_weight += c.type->weight * c.count;
+                }
+                const float percent = units::to_milligram<float>( units::abs( sum_of_components_weight -
+                                      type->weight ) ) / units::to_milligram<float>( type->weight );
+
+                info.emplace_back( "BASE", string_format( "total: %s vs item weight of %s; within %.2f%%",
+                                   weight_to_string( sum_of_components_weight, true, true ),
+                                   weight_to_string( type->weight, true, true ),
+                                   percent )
+                                 );
             }
-            info.emplace_back( "BASE", string_format( _( "weight of uncraft components: %d grams" ),
-                               static_cast<int>( std::round( to_gram( sum_of_components_weight ) ) ) ) );
         }
     }
 }

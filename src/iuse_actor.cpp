@@ -779,21 +779,8 @@ void explosion_iuse::info( const item &it, std::vector<iteminfo> &dump ) const
     dump.emplace_back( "TOOL", _( "Power at epicenter: " ), "<num> g of TNT", iteminfo::no_flags,
                        explosion.power );
 
-    const shrapnel_data &sd = explosion.shrapnel;
-    if( sd.casing_mass > 0 ) {
-
-        const float ratio = sd.casing_mass / units::to_gram<float>( it.weight() );
-
-        std::string casing_size;
-        if( ratio > 0.50f ) {
-            casing_size = colorize( _( "Vast" ), c_green );
-        } else if( ratio > 0.25f ) {
-            casing_size = colorize( _( "Moderate" ), c_yellow );
-        } else {
-            casing_size = colorize( _( "Little" ), c_red );
-        }
-
-        dump.emplace_back( "TOOL", _( "Shrapnel: " ), casing_size );
+    if( debug_mode ) {
+        dump.emplace_back( "TOOL", "Safe range: ", explosion.safe_range() );
     }
 }
 

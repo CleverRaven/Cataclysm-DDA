@@ -4,6 +4,8 @@
     "overmap_terrain_coverage_whitelist": [
       "cabin_3_reverberation",
       "cabin_roof_3_reverberation",
+      "container_yard_inland_base_1_reverberation",
+      "containers_reverberation_underground_surface",
       "inner_cabins.*",
       "dls_small_roof",
       "dls_small_surface",
