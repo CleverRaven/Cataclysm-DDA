@@ -1246,14 +1246,30 @@
       { "type": "qt_steel", "portion": 1 },
       { "type": "kevlar_rigid", "portion": 4 }
     ],
-    "material_thickness": 7,
     "faults": [ { "fault_group": "electronic_general" } ],
     "symbol": "[",
     "color": "dark_gray",
     "environmental_protection": 16,
     "armor": [
-      { "covers": [ "head" ], "coverage": 100, "encumbrance_modifiers": [ "WELL_SUPPORTED" ] },
-      { "covers": [ "eyes" ], "rigid_layer_only": true, "coverage": 100, "encumbrance": 40 }
+      {
+        "material": [
+          { "type": "thermo_resin", "covered_by_mat": 20, "thickness": 2.0 },
+          { "type": "qt_steel", "covered_by_mat": 100, "thickness": 0.5 },
+          { "type": "kevlar_rigid", "covered_by_mat": 100, "thickness": 3.5 }
+        ],
+        "covers": [ "head" ],
+        "coverage": 100,
+        "encumbrance_modifiers": [ "WELL_SUPPORTED" ]
+      },
+      {
+        "material": [
+          { "type": "qt_steel", "covered_by_mat": 100, "thickness": 0.5 },
+          { "type": "kevlar_rigid", "covered_by_mat": 100, "thickness": 3.5 }
+        ],
+        "covers": [ "eyes" ],
+        "coverage": 100,
+        "encumbrance": 40
+      }
     ],
     "warmth": 30,
     "flags": [
@@ -1425,8 +1441,25 @@
     ],
     "environmental_protection": 16,
     "armor": [
-      { "covers": [ "head" ], "coverage": 100, "encumbrance_modifiers": [ "RESTRICTS_NECK", "WELL_SUPPORTED" ] },
-      { "covers": [ "eyes" ], "rigid_layer_only": true, "coverage": 100, "encumbrance": 0 }
+      {
+        "material": [
+          { "type": "thermo_resin", "covered_by_mat": 20, "thickness": 2.0 },
+          { "type": "qt_steel", "covered_by_mat": 100, "thickness": 0.5 },
+          { "type": "kevlar_rigid", "covered_by_mat": 100, "thickness": 3.5 }
+        ],
+        "covers": [ "head" ],
+        "coverage": 100,
+        "encumbrance_modifiers": [ "WELL_SUPPORTED" ]
+      },
+      {
+        "material": [
+          { "type": "qt_steel", "covered_by_mat": 100, "thickness": 0.5 },
+          { "type": "kevlar_rigid", "covered_by_mat": 100, "thickness": 3.5 }
+        ],
+        "covers": [ "eyes" ],
+        "coverage": 100,
+        "encumbrance": 0
+      }
     ],
     "passive_effects": [ { "id": "nvg_great" }, { "id": "THERMAL_VISION_GOOD" }, { "id": "AR_targeting_system" } ]
   },
