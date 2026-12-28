@@ -79,7 +79,7 @@
           "THRESH_SLIME",
           "THRESH_SPIDER",
           "THRESH_TROGLOBITE",
-          "THRESH_URSINE", 
+          "THRESH_URSINE" 
         ],
         "order": 1150
       },
