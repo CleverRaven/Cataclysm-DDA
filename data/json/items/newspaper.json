@@ -40,6 +40,7 @@
     "name": { "str": "survivor's note" },
     "snippet_category": "note",
     "description": "A scrap of paper.  Something's written on it, scrawled in bad handwriting.",
+    "ascii_picture": "survnote",
     "price": "0 cent",
     "price_postapoc": "0 cent",
     "material": [ "paper" ],

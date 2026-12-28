@@ -8,6 +8,7 @@
     "name": { "str": "glass shard" },
     "category": "other",
     "description": "A broken shard of glass covered in sharp edges.  You could use it as a weapon, but you might want to wear gloves.",
+    "ascii_picture": "glass_shard",
     "material": [ "glass" ],
     "weight": "75 g",
     "volume": "30 ml",

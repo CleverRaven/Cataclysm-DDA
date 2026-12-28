@@ -40,6 +40,7 @@
     "id": "stereo",
     "name": { "str": "stereo system" },
     "description": "A stereo system with speakers.  It is capable of being hooked up to a vehicle.",
+    "ascii_picture": "stereo",
     "weight": "800 g",
     "color": "red",
     "symbol": "&",

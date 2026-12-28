@@ -870,6 +870,7 @@
     "subtypes": [ "ARMOR" ],
     "name": { "str_sp": "medical gloves (pair)" },
     "description": "A pair of thin latex gloves, designed to limit the spread of disease.  Too fragile to protect you from much else.",
+    "ascii_picture": "gloves_medical",
     "weight": "3 g",
     "volume": "5 ml",
     "price": "10 cent",

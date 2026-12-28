@@ -410,6 +410,99 @@
   },
   {
     "type": "ascii_art",
+    "id": "backpack",
+    "picture": [
+      "          <color_light_gray>.---.</color>",
+      "         <color_light_gray>|     |</color>",
+      "     <color_green>.---'-----'---.</color>",
+      "   <color_green>.'               '.</color>",
+      "  <color_green>/</color>  <color_light_green>.-------------.</color>  <color_green>\\</color>",
+      " <color_green>|</color>   <color_light_green>|             |</color>   <color_green>|</color>",
+      " <color_green>|</color>   <color_light_green>'</color><color_yellow>=====[ ]=====</color><color_light_green>'</color>   <color_green>|</color>",
+      "<color_light_green>.</color><color_green>|                     |</color><color_light_green>.</color>",
+      "<color_light_green>|</color><color_green>|</color>  <color_light_green>.---------------.</color>  <color_green>|</color><color_light_green>|</color>",
+      "<color_light_green>|</color><color_green>|</color>  <color_light_green>|</color>  <color_yellow>===========</color>  <color_light_green>|</color>  <color_green>|</color><color_light_green>|</color>",
+      "<color_light_green>|</color><color_green>|</color>  <color_light_green>|               |</color>  <color_green>|</color><color_light_green>|</color>",
+      "<color_light_green>|</color><color_green>|</color>  <color_light_green>|</color>      <color_yellow>[ ]</color>      <color_light_green>|</color>  <color_green>|</color><color_light_green>|</color>",
+      "<color_light_green>'</color><color_green>|</color>  <color_light_green>'---------------'</color>  <color_green>|</color><color_light_green>'</color>",
+      " <color_green>'---------------------'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "boots",
+    "picture": [
+      " <color_light_gray>.---------.        .---------.</color>",
+      " <color_light_gray>|_________|        |_________|</color>",
+      " <color_dark_gray>|</color>     <color_yellow>x x</color> <color_dark_gray>|        |</color>     <color_yellow>x x</color> <color_dark_gray>|</color>",
+      " <color_dark_gray>|</color>     <color_yellow>x x</color> <color_dark_gray>|        |</color>     <color_yellow>x x</color> <color_dark_gray>|</color>",
+      " <color_dark_gray>|</color>     <color_yellow>x x</color> <color_dark_gray>'-.      |</color>     <color_yellow>x x</color> <color_dark_gray>'-.</color>",
+      " <color_dark_gray>|</color>      <color_yellow>x x x</color><color_dark_gray>'.     |</color>      <color_yellow>x x x</color><color_dark_gray>'.</color>",
+      " <color_dark_gray>|            |     |            |</color>",
+      " <color_brown>|============|     |============|</color>",
+      " <color_brown>'-_-_-_-_-_-_'     '-_-_-_-_-_-_'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "boots_combat",
+    "picture": [
+      " <color_dark_gray>.---------.         .---------.</color>",
+      " <color_dark_gray>|</color><color_green>:::::::::</color><color_dark_gray>|         |</color><color_green>:::::::::</color><color_dark_gray>|</color>",
+      " <color_dark_gray>|</color>     <color_light_gray>x x</color> <color_dark_gray>|         |</color>     <color_light_gray>x x</color> <color_dark_gray>|</color>",
+      " <color_dark_gray>|</color> <color_light_gray>[=] x x</color> <color_dark_gray>|         |</color> <color_light_gray>[=] x x</color> <color_dark_gray>|</color>",
+      " <color_dark_gray>|</color>     <color_light_gray>x x</color> <color_dark_gray>|         |</color>     <color_light_gray>x x</color> <color_dark_gray>|</color>",
+      " <color_dark_gray>|</color>     <color_light_gray>x x</color> <color_dark_gray>|         |</color>     <color_light_gray>x x</color> <color_dark_gray>|</color>",
+      " <color_dark_gray>|</color> <color_light_gray>[=] x x</color> <color_dark_gray>|         |</color> <color_light_gray>[=] x x</color> <color_dark_gray>|</color>",
+      " <color_dark_gray>|</color>     <color_light_gray>x x</color> <color_dark_gray>'-.       |</color>     <color_light_gray>x x</color> <color_dark_gray>'-.</color>",
+      " <color_dark_gray>|</color>      <color_light_gray>x x x</color><color_dark_gray>'..     |</color>      <color_light_gray>x x x</color><color_dark_gray>'..</color>",
+      " <color_dark_gray>| .        .</color><color_green>:::</color><color_dark_gray>|    | .        .</color><color_green>:::</color><color_dark_gray>|</color>",
+      " <color_light_gray>|==============|    |==============|</color>",
+      " <color_light_gray>'-^-^-^-^-^-^-^'    '-^-^-^-^-^-^-^'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "boxer_shorts_animal",
+    "picture": [
+      "   <color_white>.---------------------------.</color>",
+      "   <color_white>|===========================|</color>",
+      "   <color_white>|___________________________|</color>",
+      "   <color_light_gray>|</color> <color_yellow>/\\_/\\</color> <color_white>(\\_/)</color> <color_light_gray>|</color>  <color_white>(\\_/)</color> <color_yellow>/\\_/\\</color><color_light_gray>|</color>",
+      "  <color_light_gray>/</color>  <color_yellow>(o.o)</color> <color_white>(^.^)</color> <color_light_gray>|</color>  <color_white>(^.^)</color> <color_yellow>(o.o)</color> <color_light_gray>\\</color>",
+      "  <color_light_gray>|              |</color><color_white>o</color>             <color_light_gray>|</color>",
+      "  <color_light_gray>|</color><color_white>(\\_/)</color>  <color_yellow>/\\_/\\</color>  <color_light_gray>|</color>  <color_yellow>/\\_/\\</color>  <color_white>(\\_/)</color><color_light_gray>|</color>",
+      " <color_light_gray>/</color> <color_white>(^.^)</color>  <color_yellow>(o.o)</color>  <color_light_gray>|</color>  <color_yellow>(o.o)</color>  <color_white>(^.^)</color> <color_light_gray>\\</color>",
+      " <color_light_gray>|               ^               |</color>",
+      " <color_light_gray>|</color> <color_yellow>/\\_/\\</color>        <color_light_gray>| |</color>        <color_yellow>/\\_/\\</color> <color_light_gray>|</color>",
+      " <color_light_gray>|</color> <color_yellow>(o.o)</color>       <color_light_gray>/   \\</color>       <color_yellow>(o.o)</color> <color_light_gray>|</color>",
+      "<color_light_gray>/              |   |              \\</color>",
+      "<color_light_gray>|</color>  <color_light_cyan>><>  ><></color>   <color_light_gray>/     \\</color>   <color_light_cyan>><>  ><></color>  <color_light_gray>|</color>",
+      "<color_light_gray>'============='     '============='</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "boxer_shorts_cartoon",
+    "picture": [
+      "   <color_white>.---------------------------.</color>",
+      "   <color_white>|===========================|</color>",
+      "   <color_white>|___________________________|</color>",
+      "   <color_light_blue>|</color> <color_light_green>.-=-.</color>       <color_light_blue>|</color>   <color_light_cyan>*</color>    <color_light_green>.-=-.</color><color_light_blue>|</color>",
+      "  <color_light_blue>/</color>  <color_light_green>(^o^)</color>  <color_yellow>POW</color>  <color_light_blue>|</color>  <color_yellow>ZAP</color>   <color_light_green>(^o^)</color> <color_light_blue>\\</color>",
+      "  <color_light_blue>|              |</color><color_white>o</color>             <color_light_blue>|</color>",
+      "  <color_light_blue>|</color> <color_red>BAM</color>   <color_pink>.-=-.</color>  <color_light_blue>|</color>  <color_pink>.-=-.</color>       <color_light_blue>|</color>",
+      " <color_light_blue>/</color>        <color_pink>(O_O)</color>  <color_light_blue>|</color>  <color_pink>(O_O)</color>    <color_red>POW</color> <color_light_blue>\\</color>",
+      " <color_light_blue>|               ^               |</color>",
+      " <color_light_blue>|</color> <color_light_green>.-=-.</color>   <color_light_cyan>*</color>    <color_light_blue>| |</color>   <color_light_cyan>*</color>    <color_light_green>.-=-.</color> <color_light_blue>|</color>",
+      " <color_light_blue>|</color> <color_light_green>(^o^)</color>       <color_light_blue>/   \\</color>       <color_light_green>(^o^)</color> <color_light_blue>|</color>",
+      "<color_light_blue>/              |   |              \\</color>",
+      "<color_light_blue>|</color>   <color_yellow>ZAP!</color>      <color_light_blue>/     \\</color>    <color_yellow>BAM!</color>     <color_light_blue>|</color>",
+      "<color_light_blue>'============='     '============='</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
     "id": "badge_deputy",
     "picture": [
       "",
@@ -549,6 +642,94 @@
   },
   {
     "type": "ascii_art",
+    "id": "boxer_shorts_hearts",
+    "picture": [
+      "   <color_white>.---------------------------.</color>",
+      "   <color_white>|===========================|</color>",
+      "   <color_white>|___________________________|</color>",
+      "   <color_light_red>|</color> <color_red>(\\/)  (\\/)</color>  <color_light_red>|</color>  <color_red>(\\/)  (\\/)</color> <color_light_red>|</color>",
+      "  <color_light_red>/</color>   <color_red>\\/    \\/</color>   <color_light_red>|</color>   <color_red>\\/    \\/</color>   <color_light_red>\\</color>",
+      "  <color_light_red>|              |</color><color_white>o</color>             <color_light_red>|</color>",
+      "  <color_light_red>|</color><color_red>(\\/)  (\\/)</color>    <color_light_red>|</color>    <color_red>(\\/)  (\\/)</color><color_light_red>|</color>",
+      " <color_light_red>/</color>  <color_red>\\/    \\/</color>     <color_light_red>|</color>     <color_red>\\/    \\/</color>  <color_light_red>\\</color>",
+      " <color_light_red>|               ^               |</color>",
+      " <color_light_red>|</color>  <color_red>(\\/) (\\/)</color>   <color_light_red>| |</color>   <color_red>(\\/)  (\\/)</color> <color_light_red>|</color>",
+      " <color_light_red>|</color>   <color_red>\\/   \\/</color>   <color_light_red>/   \\</color>   <color_red>\\/    \\/</color>  <color_light_red>|</color>",
+      "<color_light_red>/              |   |              \\</color>",
+      "<color_light_red>|             /     \\             |</color>",
+      "<color_light_red>'============='     '============='</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "boxer_shorts_money",
+    "picture": [
+      "   <color_white>.---------------------------.</color>",
+      "   <color_white>|===========================|</color>",
+      "   <color_white>|___________________________|</color>",
+      "   <color_light_gray>|</color>   <color_green>[$</color><color_light_green>100</color><color_green>$]</color>   <color_light_gray>|</color>    <color_green>[$</color><color_light_green>100</color><color_green>$]</color>  <color_light_gray>|</color>",
+      "  <color_light_gray>/              |              \\</color>",
+      "  <color_light_gray>|</color> <color_green>[$</color><color_light_green>100</color><color_green>$]</color>      <color_light_gray>|</color><color_white>o</color>     <color_green>[$</color><color_light_green>100</color><color_green>$]</color> <color_light_gray>|</color>",
+      "  <color_light_gray>|              |              |</color>",
+      " <color_light_gray>/</color>      <color_green>[$</color><color_light_green>100</color><color_green>$]</color>  <color_light_gray>|</color> <color_green>[$</color><color_light_green>100</color><color_green>$]</color>       <color_light_gray>\\</color>",
+      " <color_light_gray>|               ^               |</color>",
+      " <color_light_gray>|</color> <color_green>[$</color><color_light_green>100</color><color_green>$]</color>      <color_light_gray>| |</color>      <color_green>[$</color><color_light_green>100</color><color_green>$]</color> <color_light_gray>|</color>",
+      " <color_light_gray>|             /   \\             |</color>",
+      "<color_light_gray>/</color>    <color_green>[$</color><color_light_green>100</color><color_green>$]</color>   <color_light_gray>|   |</color>    <color_green>[$</color><color_light_green>100</color><color_green>$]</color>   <color_light_gray>\\</color>",
+      "<color_light_gray>|             /     \\             |</color>",
+      "<color_light_gray>'============='     '============='</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "bubblewrap",
+    "picture": [
+      "<color_light_cyan>.--------------------------------.</color>",
+      "<color_light_cyan>|(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)  |</color>",
+      "<color_light_cyan>|  (</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_dark_gray>x</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)|</color>",
+      "<color_light_cyan>|(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)  |</color>",
+      "<color_light_cyan>|  (</color><color_white>o</color><color_light_cyan>)(</color><color_dark_gray>x</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)|</color>",
+      "<color_light_cyan>|(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_dark_gray>x</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)  |</color>",
+      "<color_light_cyan>|  (</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)|</color>",
+      "<color_light_cyan>|(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)  |</color>",
+      "<color_light_cyan>|  (</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)(</color><color_white>o</color><color_light_cyan>)|</color>",
+      "<color_light_cyan>'--------------------------------'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "chain",
+    "picture": [
+      " <color_dark_gray>.----.   .----.   .----.   .----.</color>",
+      "<color_dark_gray>/ .--.</color><color_light_gray>=====</color><color_dark_gray>.--.</color><color_light_gray>=====</color><color_dark_gray>.--.</color><color_light_gray>=====</color><color_dark_gray>.--. \\</color>",
+      "<color_dark_gray>\\ '--'</color><color_light_gray>=====</color><color_dark_gray>'--'</color><color_light_gray>=====</color><color_dark_gray>'--'</color><color_light_gray>=====</color><color_dark_gray>'--' /</color>",
+      " <color_dark_gray>'----'   '----'   '----'   '-</color><color_light_gray>||</color><color_dark_gray>-'</color>",
+      "                              <color_light_gray>||</color>",
+      " <color_dark_gray>.----.   .----.   .----.   .-</color><color_light_gray>||</color><color_dark_gray>-.</color>",
+      "<color_dark_gray>/ .--.</color><color_light_gray>=====</color><color_dark_gray>.--.</color><color_light_gray>=====</color><color_dark_gray>.--.</color><color_light_gray>=====</color><color_dark_gray>.--. \\</color>",
+      "<color_dark_gray>\\ '--'</color><color_light_gray>=====</color><color_dark_gray>'--'</color><color_light_gray>=====</color><color_dark_gray>'--'</color><color_light_gray>=====</color><color_dark_gray>'--' /</color>",
+      " <color_dark_gray>'----'   '----'   '----'   '----'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "cotton_ball",
+    "picture": [
+      "           <color_white>.-</color><color_light_gray>~~</color><color_white>-.</color>",
+      "         <color_white>.(</color>  <color_light_gray>~</color>   <color_white>).</color>",
+      "        <color_white>(</color>   <color_light_gray>~   ~</color>  <color_white>)</color>",
+      "        <color_white>(</color>  <color_light_gray>~  ~</color>    <color_white>)</color>",
+      "         <color_white>'(</color>   <color_light_gray>~</color>  <color_white>)'</color>",
+      "   <color_white>.-</color><color_light_gray>~~</color><color_white>-.  '-</color><color_light_gray>~~</color><color_white>-' .-</color><color_light_gray>~~</color><color_white>-.</color>",
+      " <color_white>.(</color>  <color_light_gray>~</color>   <color_white>).     .(</color>  <color_light_gray>~</color>   <color_white>).</color>",
+      "<color_white>(</color>   <color_light_gray>~   ~</color>  <color_white>)   (</color>   <color_light_gray>~   ~</color>  <color_white>)</color>",
+      "<color_white>(</color>  <color_light_gray>~  ~</color>    <color_white>)   (</color>  <color_light_gray>~  ~</color>    <color_white>)</color>",
+      " <color_white>'(</color>   <color_light_gray>~</color>  <color_white>)'     '(</color>   <color_light_gray>~</color>  <color_white>)'</color>",
+      "   <color_white>'-</color><color_light_gray>~~</color><color_white>-'         '-</color><color_light_gray>~~</color><color_white>-'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
     "id": "glasses_reading",
     "picture": [
       "                                         ",
@@ -632,6 +813,97 @@
       " <color_dark_gray>█</color> <color_dark_gray>█▓</color>                                    ",
       " <color_dark_gray>███</color>                                     ",
       "                                         "
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "cotton_patchwork",
+    "picture": [
+      "<color_white>.-------------------------.</color>",
+      "<color_white>|</color> <color_light_blue>- - - - - - - - - - - -</color> <color_white>|</color>",
+      "<color_white>|</color> <color_light_blue>|</color>  <color_light_gray>:  :  :  :  :  :</color>   <color_light_blue>|</color> <color_white>|</color>",
+      "<color_white>|</color>     <color_light_gray>:  :  :  :  :  :</color>    <color_white>|</color>",
+      "<color_white>|</color> <color_light_blue>|</color>  <color_light_gray>:  :  :  :  :  :</color>   <color_light_blue>|</color> <color_white>|</color>",
+      "<color_white>|</color>     <color_light_gray>:  :  :  :  :  :</color>    <color_white>|</color>",
+      "<color_white>|</color> <color_light_blue>|</color>  <color_light_gray>:  :  :  :  :  :</color>   <color_light_blue>|</color> <color_white>|</color>",
+      "<color_white>|</color>     <color_light_gray>:  :  :  :  :  :</color>    <color_white>|</color>",
+      "<color_white>|</color> <color_light_blue>|</color>  <color_light_gray>:  :  :  :  :  :</color>   <color_light_blue>|</color> <color_white>|</color>",
+      "<color_white>|</color> <color_light_blue>- - - - - - - - - - - -</color> <color_white>|</color>",
+      "<color_white>'-------------------------'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "cu_pipe",
+    "picture": [
+      " <color_light_red>.---------------------------------.</color>",
+      "<color_light_red>(</color><color_brown>O</color><color_light_red>)</color>  <color_white>- - - - -      - - -</color>          <color_light_red>|</color>",
+      " <color_light_red>'---------------------------------'</color>",
+      "   <color_light_red>.---------------------------------.</color>",
+      "  <color_light_red>(</color><color_brown>O</color><color_light_red>)</color>      <color_white>- - -      - - - - -</color>      <color_light_red>|</color>",
+      "   <color_light_red>'---------------------------------'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "extinguisher",
+    "picture": [
+      "      <color_light_gray>.--.___</color>",
+      "     <color_light_gray>_|__|___\\__</color>",
+      "    <color_light_gray>[___________]</color><color_dark_gray>====.</color>",
+      "       <color_light_gray>|    |</color>        <color_dark_gray>||</color>",
+      "     <color_red>.-'----'-.</color>      <color_dark_gray>||</color>",
+      "    <color_red>/          \\</color>     <color_dark_gray>||</color>",
+      "   <color_red>|</color>  <color_white>.------.</color>  <color_red>|</color>    <color_dark_gray>||</color>",
+      "   <color_red>|</color>  <color_white>|</color> <color_dark_gray>~~~~</color> <color_white>|</color>  <color_red>|</color>    <color_dark_gray>||</color>",
+      "   <color_red>|</color>  <color_white>| (</color><color_yellow>**</color><color_white>) |</color>  <color_red>|</color>    <color_dark_gray>||</color>",
+      "   <color_red>|</color>  <color_white>| (</color><color_yellow>**</color><color_white>) |</color>  <color_red>|</color>   <color_dark_gray>//</color>",
+      "   <color_red>|</color>  <color_white>|</color> <color_dark_gray>~~~~</color> <color_white>|</color>  <color_red>|</color>  <color_dark_gray>/  \\</color>",
+      "   <color_red>|</color>  <color_white>'------'</color>  <color_red>|</color> <color_dark_gray>/____\\</color>",
+      "   <color_red>|            |</color>",
+      "   <color_red>|</color><color_white>============</color><color_red>|</color>",
+      "   <color_red>|            |</color>",
+      "   <color_red>|            |</color>",
+      "   <color_red>'------------'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "file",
+    "picture": [
+      "  <color_yellow>.---------.</color>",
+      " <color_yellow>/           \\____________________.</color>",
+      "<color_yellow>|                                 |</color>",
+      "<color_yellow>|</color>  <color_white>.-------------------------.</color>    <color_yellow>|</color>",
+      "<color_yellow>|</color>  <color_white>|</color>  <color_light_gray>~~~~~~~ ~~~~~</color>    <color_light_blue>_</color>     <color_white>|</color>    <color_yellow>|</color>",
+      "<color_yellow>|</color>  <color_white>|</color>  <color_light_gray>~~~~ ~~~~~~~</color>   <color_light_blue>_| |</color>    <color_white>|</color>    <color_yellow>|</color>",
+      "<color_yellow>|</color>  <color_white>|</color>  <color_light_gray>~~~~~~~~ ~~~</color>  <color_light_blue>| | |_</color>   <color_white>|</color>    <color_yellow>|</color>",
+      "<color_yellow>|</color>  <color_white>|</color>  <color_light_gray>~~~ ~~~~~</color>     <color_light_blue>|_|_|_|</color>  <color_white>|</color>    <color_yellow>|</color>",
+      "<color_yellow>|_________________________________|</color>",
+      "<color_yellow>|                                 |</color>",
+      "<color_yellow>|</color>  <color_white>[_____________]</color>                <color_yellow>|</color>",
+      "<color_yellow>|                                 |</color>",
+      "<color_yellow>'---------------------------------'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "flag_boxer_shorts",
+    "picture": [
+      "   <color_white>.---------------------------.</color>",
+      "   <color_white>|===========================|</color>",
+      "   <color_white>|___________________________|</color>",
+      "   <color_light_blue>|</color>  <color_white>*   *   *</color>  <color_light_blue>|</color><color_red>=============</color><color_light_blue>|</color>",
+      "  <color_light_blue>/</color> <color_white>*   *   *   *</color><color_light_blue>|</color><color_white>==============</color><color_light_blue>\\</color>",
+      "  <color_light_blue>|</color>   <color_white>*   *   *</color>  <color_light_blue>|</color><color_white>o</color><color_red>=====</color> <color_yellow>\\v/</color> <color_red>===</color><color_light_blue>|</color>",
+      "  <color_light_blue>|</color> <color_white>*   *   *   *</color><color_light_blue>|</color><color_white>==============</color><color_light_blue>|</color>",
+      " <color_light_blue>/</color><color_white>*   *   *   *</color>  <color_light_blue>|</color><color_red>===============</color><color_light_blue>\\</color>",
+      " <color_light_blue>|</color><color_white>===============</color><color_light_blue>^</color><color_white>===============</color><color_light_blue>|</color>",
+      " <color_light_blue>|</color><color_red>====</color> <color_yellow>\\v/</color> <color_red>=====</color><color_light_blue>| |</color><color_red>=====</color> <color_yellow>\\v/</color> <color_red>====</color><color_light_blue>|</color>",
+      " <color_light_blue>|</color><color_white>=============</color><color_light_blue>/   \\</color><color_white>=============</color><color_light_blue>|</color>",
+      "<color_light_blue>/</color><color_red>==============</color><color_light_blue>|   |</color><color_red>==============</color><color_light_blue>\\</color>",
+      "<color_light_blue>|</color><color_white>=============</color><color_light_blue>/     \\</color><color_white>=============</color><color_light_blue>|</color>",
+      "<color_light_blue>'============='     '============='</color>"
     ]
   },
   {
@@ -762,6 +1034,81 @@
   },
   {
     "type": "ascii_art",
+    "id": "glass_shard",
+    "picture": [
+      "              <color_light_cyan>/\\</color>",
+      "             <color_light_cyan>/  \\</color>",
+      "            <color_light_cyan>/</color> <color_white>/</color>  <color_light_cyan>\\</color>",
+      "           <color_light_cyan>/</color> <color_white>/</color>    <color_light_cyan>\\_</color>",
+      "          <color_light_cyan>/         \\</color>",
+      "         <color_light_cyan>/</color>  <color_white>/</color>        <color_light_cyan>\\</color>",
+      "        <color_light_cyan>/</color>  <color_white>/     /</color>    <color_light_cyan>|</color>",
+      "       <color_light_cyan>/</color>        <color_white>/</color>    <color_light_cyan>/</color>",
+      "      <color_light_cyan>/</color>        <color_white>/</color>    <color_light_cyan>/</color>",
+      "     <color_light_cyan>/____         /</color>",
+      "          <color_light_cyan>'--.__  /</color>",
+      "                <color_light_cyan>'/</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "glasses_safety",
+    "picture": [
+      "     <color_light_gray>____________     ____________</color>",
+      "    <color_light_gray>/</color>  <color_light_cyan>//</color>        <color_light_gray>\\___/</color>  <color_light_cyan>//</color>        <color_light_gray>\\</color>",
+      "<color_dark_gray>==={</color>  <color_light_cyan>//</color>          <color_light_gray>___</color>  <color_light_cyan>//</color>          <color_dark_gray>}===</color>",
+      "   <color_light_gray>|              | |              |</color>",
+      "    <color_light_gray>\\            /   \\            /</color>",
+      "     <color_light_gray>'----------'     '----------'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "gloves_medical",
+    "picture": [
+      "    <color_white>_  _  _            _  _  _</color>",
+      "   <color_white>| || || | _      _ | || || |</color>",
+      "   <color_white>| || || || |    | || || || |</color>",
+      "   <color_white>| || || || |    | || || || |</color>",
+      " <color_white>_ | || || || |    | || || || | _</color>",
+      "<color_white>| \\|          |    |          |/ |</color>",
+      " <color_white>\\            |    |            /</color>",
+      "  <color_white>\\           /    \\           /</color>",
+      "   <color_white>'.        |      |        .'</color>",
+      "    <color_light_cyan>|________|      |________|</color>",
+      "    <color_light_cyan>|________|      |________|</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "hairpin",
+    "picture": [
+      "  <color_brown>.---------------------------------.</color>",
+      " <color_brown>/ .--------------------------------'</color>",
+      "<color_brown>| |     __      __      __</color>",
+      " <color_brown>\\ '---'  '----'  '----'  '----------.</color>",
+      "  <color_brown>'---.__.----.__.----.__.-----------'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "hose",
+    "picture": [
+      "        <color_light_green>_.-----------._</color>",
+      "     <color_light_green>.-'  _.-----._    '-.</color>",
+      "   <color_light_green>.'  .-'         '-.    '.</color>",
+      "  <color_light_green>/   /</color>    <color_green>.-----.</color>    <color_light_green>\\     \\</color>",
+      " <color_light_green>|   |</color>    <color_green>/  .-.  \\</color>    <color_light_green>|     |</color>",
+      " <color_light_green>|   |</color>   <color_green>|  |   |  |</color>   <color_light_green>|     |</color>",
+      " <color_light_green>|   |</color>    <color_green>\\  '-'  /</color>    <color_light_green>|     |</color>",
+      "  <color_light_green>\\   \\</color>    <color_green>'-----'</color>    <color_light_green>/     /</color>",
+      "   <color_light_green>'.  '-._       _.-'    .'</color>",
+      "     <color_light_green>'-._  '-----'    _.-'======</color><color_yellow>[=]</color>",
+      "         <color_light_green>'-----------'=========='</color><color_yellow>[=]</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
     "id": "knife_steak",
     "picture": [
       "                                         ",
@@ -850,6 +1197,91 @@
       "         <color_light_gray>|</color> <color_dark_gray>'-----------------'</color> <color_light_gray>|</color>         ",
       "         <color_light_gray>\\</color>        <color_white>-----</color>        <color_light_gray>/</color>         ",
       "          <color_light_gray>'-------------------'</color>          "
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "knee_pads",
+    "picture": [
+      "  <color_dark_gray>.----------.      .----------.</color>",
+      "<color_dark_gray>==|</color>  <color_light_gray>.----.</color>  <color_dark_gray>|==  ==|</color>  <color_light_gray>.----.</color>  <color_dark_gray>|==</color>",
+      "  <color_dark_gray>|</color> <color_light_gray>/      \\</color> <color_dark_gray>|      |</color> <color_light_gray>/      \\</color> <color_dark_gray>|</color>",
+      "  <color_dark_gray>|</color><color_light_gray>|</color>  <color_white>::::</color>  <color_light_gray>|</color><color_dark_gray>|      |</color><color_light_gray>|</color>  <color_white>::::</color>  <color_light_gray>|</color><color_dark_gray>|</color>",
+      "  <color_dark_gray>|</color><color_light_gray>|</color>  <color_white>::::</color>  <color_light_gray>|</color><color_dark_gray>|      |</color><color_light_gray>|</color>  <color_white>::::</color>  <color_light_gray>|</color><color_dark_gray>|</color>",
+      "  <color_dark_gray>|</color><color_light_gray>|</color>  <color_white>::::</color>  <color_light_gray>|</color><color_dark_gray>|      |</color><color_light_gray>|</color>  <color_white>::::</color>  <color_light_gray>|</color><color_dark_gray>|</color>",
+      "  <color_dark_gray>|</color> <color_light_gray>\\      /</color> <color_dark_gray>|      |</color> <color_light_gray>\\      /</color> <color_dark_gray>|</color>",
+      "<color_dark_gray>==|</color>  <color_light_gray>'----'</color>  <color_dark_gray>|==  ==|</color>  <color_light_gray>'----'</color>  <color_dark_gray>|==</color>",
+      "  <color_dark_gray>'----------'      '----------'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "lc_steel_chunk",
+    "picture": [
+      "         <color_light_gray>____.-----.</color>",
+      "     <color_light_gray>_.-'   /       '-._</color>",
+      "   <color_light_gray>.'</color>  <color_white>//</color>  <color_light_gray>/</color>     <color_white>//</color>     <color_light_gray>'.</color>",
+      "  <color_light_gray>/       /___         \\  \\</color>",
+      " <color_light_gray>|</color>  <color_brown>::</color>   <color_light_gray>/    '--.__    |  |</color>",
+      " <color_light_gray>|      /</color>  <color_white>//</color>       <color_light_gray>'--.' /</color>",
+      "  <color_light_gray>\\    |</color>           <color_brown>::</color>    <color_light_gray>/</color>",
+      "   <color_light_gray>'-._|              _.'</color>",
+      "       <color_light_gray>'-.__       _.-'</color>",
+      "            <color_light_gray>'-----'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "makeshift_sling",
+    "picture": [
+      "          <color_light_gray>.--</color><color_brown>(@)</color><color_light_gray>--.</color>",
+      "        <color_light_gray>.'</color>  <color_brown>// \\\\</color>  <color_light_gray>'.</color>",
+      "      <color_light_gray>.'  .'     '.  '.</color>",
+      "     <color_light_gray>/  .'         '.  \\</color>",
+      "    <color_light_gray>/  /             \\  \\</color>",
+      "   <color_light_gray>|  |               |  |</color>",
+      "   <color_light_gray>|  |               |  |</color>",
+      "   <color_light_gray>|  '._           _.'  |</color>",
+      "   <color_light_gray>|     '-._____.-'     |</color>",
+      "   <color_light_gray>|</color>   <color_dark_gray>~~    ~~~     ~</color>   <color_light_gray>|</color>",
+      "    <color_light_gray>\\</color>     <color_dark_gray>~~     ~~~</color>    <color_light_gray>/</color>",
+      "     <color_light_gray>'._</color>   <color_dark_gray>~~~  ~~</color>   <color_light_gray>_.'</color>",
+      "        <color_light_gray>'-._______.-'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "mask_dust",
+    "picture": [
+      "<color_yellow>\\\\</color>       <color_white>.-----------.</color>       <color_yellow>//</color>",
+      " <color_yellow>\\\\</color>   <color_white>.-'</color>     <color_light_gray>===</color>     <color_white>'-.</color>   <color_yellow>//</color>",
+      "  <color_yellow>\\\\</color><color_white>.'</color>  <color_light_gray>~~~~~~~~~~~~~~~</color>  <color_white>'.</color><color_yellow>//</color>",
+      "   <color_white>|</color>   <color_light_gray>~~~~~~~~~~~~~~~~~</color>   <color_white>|</color>",
+      "   <color_white>|</color>   <color_light_gray>~~~~~~~~~~~~~~~~~</color>   <color_white>|</color>",
+      "  <color_yellow>//</color><color_white>'.</color>  <color_light_gray>~~~~~~~~~~~~~~~</color>  <color_white>.'</color><color_yellow>\\\\</color>",
+      " <color_yellow>//</color>   <color_white>'-._           _.-'</color>   <color_yellow>\\\\</color>",
+      "<color_yellow>//</color>        <color_white>'---------'</color>        <color_yellow>\\\\</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "matches",
+    "picture": [
+      " <color_light_blue>.---------------------.</color>",
+      " <color_light_blue>|                     |</color>",
+      " <color_light_blue>|</color>      <color_yellow>\\\\  |  //</color>      <color_light_blue>|</color>",
+      " <color_light_blue>|</color>     <color_yellow>--  (*)  --</color>     <color_light_blue>|</color>",
+      " <color_light_blue>|</color>      <color_yellow>//  |  \\\\</color>      <color_light_blue>|</color>",
+      " <color_light_blue>|_____________________|</color>",
+      " <color_light_blue>|                     |</color>",
+      " <color_light_blue>|</color> <color_red>o o o o o o o o o o</color> <color_light_blue>|</color>",
+      " <color_light_blue>|</color> <color_brown>| | | | | | | | | |</color> <color_light_blue>|</color>",
+      " <color_light_blue>|</color> <color_brown>| | | | | | | | | |</color> <color_light_blue>|</color>",
+      " <color_light_blue>|</color> <color_brown>| | | | | | | | | |</color> <color_light_blue>|</color>",
+      "<color_light_blue>.-----------------------.</color>",
+      "<color_light_blue>|</color><color_dark_gray>:::::::::</color><color_white>[===]</color><color_dark_gray>:::::::::</color><color_light_blue>|</color>",
+      "<color_light_blue>|</color><color_dark_gray>:::::::::::::::::::::::</color><color_light_blue>|</color>",
+      "<color_light_blue>'-----------------------'</color>"
     ]
   },
   {
@@ -1050,6 +1482,98 @@
       "                [__]                     ",
       "                [__]                     ",
       "                [__]                     "
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "medical_gauze",
+    "picture": [
+      "<color_light_gray>.---------------------------.</color>",
+      "<color_light_gray>|</color><color_light_blue>///////////////////////////</color><color_light_gray>|</color>",
+      "<color_light_gray>|---------------------------|</color>",
+      "<color_light_gray>|</color>  <color_light_cyan>.---------------------.</color>  <color_light_gray>|</color>",
+      "<color_light_gray>|</color>  <color_light_cyan>|</color><color_white>| | | | | | | | | | |</color><color_light_cyan>|</color>  <color_light_gray>|</color>",
+      "<color_light_gray>|</color>  <color_light_cyan>|</color><color_white>+-+-+-+-+-+-+-+-+-+-+</color><color_light_cyan>|</color>  <color_light_gray>|</color>",
+      "<color_light_gray>|</color>  <color_light_cyan>|</color><color_white>| | | | | | | | | | |</color><color_light_cyan>|</color>  <color_light_gray>|</color>",
+      "<color_light_gray>|</color>  <color_light_cyan>|</color><color_white>+-+-+-+-+-+-+-+-+-+-+</color><color_light_cyan>|</color>  <color_light_gray>|</color>",
+      "<color_light_gray>|</color>  <color_light_cyan>|</color><color_white>| | | | | | | | | | |</color><color_light_cyan>|</color>  <color_light_gray>|</color>",
+      "<color_light_gray>|</color>  <color_light_cyan>|</color><color_white>+-+-+-+-+-+-+-+-+-+-+</color><color_light_cyan>|</color>  <color_light_gray>|</color>",
+      "<color_light_gray>|</color>  <color_light_cyan>'---------------------'</color>  <color_light_gray>|</color>",
+      "<color_light_gray>|---------------------------|</color>",
+      "<color_light_gray>|</color><color_light_blue>///////////////////////////</color><color_light_gray>|</color>",
+      "<color_light_gray>'---------------------------'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "nomex_socks",
+    "picture": [
+      "<color_light_gray>.---------.         .---------.</color>",
+      "<color_light_gray>|_________|         |_________|</color>",
+      "<color_light_gray>|</color> <color_dark_gray>: : : :</color> <color_light_gray>|         |</color> <color_dark_gray>: : : :</color> <color_light_gray>|</color>",
+      "<color_light_gray>|</color>    <color_red>(</color>    <color_light_gray>|         |</color>    <color_red>(</color>    <color_light_gray>|</color>",
+      "<color_light_gray>|</color>   <color_red>) )</color>   <color_light_gray>|         |</color>   <color_red>) )</color>   <color_light_gray>|</color>",
+      "<color_light_gray>|</color>  <color_red>(</color> <color_yellow>(</color> <color_red>)</color>  <color_light_gray>|         |</color>  <color_red>(</color> <color_yellow>(</color> <color_red>)</color>  <color_light_gray>|</color>",
+      "<color_light_gray>|</color>  <color_red>(_</color><color_yellow>^</color><color_red>_)</color>  <color_light_gray>|         |</color>  <color_red>(_</color><color_yellow>^</color><color_red>_)</color>  <color_light_gray>|</color>",
+      "<color_light_gray>|</color> <color_dark_gray>: : : :</color> <color_light_gray>|         |</color> <color_dark_gray>: : : :</color> <color_light_gray>|</color>",
+      "<color_light_gray>|</color> <color_dark_gray>: : : :</color> <color_light_gray>|         |</color> <color_dark_gray>: : : :</color> <color_light_gray>|</color>",
+      "<color_light_gray>|</color> <color_dark_gray>: : : :</color> <color_light_gray>|         |</color> <color_dark_gray>: : : :</color> <color_light_gray>|</color>",
+      "<color_light_gray>|</color> <color_dark_gray>: : : :</color> <color_light_gray>'---.     |</color> <color_dark_gray>: : : :</color> <color_light_gray>'---.</color>",
+      "<color_light_gray>|</color><color_dark_gray>## : : : :  ##</color><color_light_gray>'.   |</color><color_dark_gray>## : : : :  ##</color><color_light_gray>'.</color>",
+      "<color_light_gray>|</color><color_dark_gray>###  : : : ####</color><color_light_gray>|   |</color><color_dark_gray>###  : : : ####</color><color_light_gray>|</color>",
+      " <color_light_gray>\\</color><color_dark_gray>###</color><color_light_gray>_______</color><color_dark_gray>###</color><color_light_gray>/     \\</color><color_dark_gray>###</color><color_light_gray>_______</color><color_dark_gray>###</color><color_light_gray>/</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "plastic_chunk",
+    "picture": [
+      "        <color_light_blue>.-------._</color>",
+      "     <color_light_blue>.-'    /     '-.</color>",
+      "    <color_light_blue>/</color>  <color_white>//</color>  <color_light_blue>/         \\</color>",
+      "   <color_light_blue>/      /.--.       |</color>",
+      "  <color_light_blue>|      |     \\      /</color>",
+      "  <color_light_blue>|</color>  <color_light_cyan>~~</color>  <color_light_blue>|</color>  <color_white>//</color>  <color_light_blue>\\    /</color>",
+      "   <color_light_blue>\\      \\     |  .'</color>",
+      "    <color_light_blue>'-.    \\    |.'</color>",
+      "       <color_light_blue>'----'---'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "pocketwatch",
+    "picture": [
+      "            <color_light_gray>(_)</color><color_yellow>-o-o-o-o-o.</color>",
+      "            <color_light_gray>| |</color>          <color_yellow>o</color>",
+      "        <color_light_gray>_.-------._</color>      <color_yellow>'o-o</color>",
+      "     <color_light_gray>.-'</color>    <color_yellow>12</color>     <color_light_gray>'-.</color>",
+      "   <color_light_gray>.'</color>        <color_white>|</color>        <color_light_gray>'.</color>",
+      "  <color_light_gray>/</color>          <color_white>|</color>          <color_light_gray>\\</color>",
+      " <color_light_gray>|</color>           <color_white>|</color>           <color_light_gray>|</color>",
+      " <color_light_gray>|</color> <color_yellow>9</color>        <color_red>(*)</color><color_white>---</color>    <color_yellow>3</color>  <color_light_gray>|</color>",
+      " <color_light_gray>|                       |</color>",
+      "  <color_light_gray>\\                     /</color>",
+      "   <color_light_gray>'.                 .'</color>",
+      "     <color_light_gray>'-._</color>    <color_yellow>6</color>    <color_light_gray>_.-'</color>",
+      "         <color_light_gray>'-------'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "polycarbonate_sheet",
+    "picture": [
+      " <color_light_cyan>.---------------------------------.</color>",
+      "<color_light_blue>.---------------------------------.</color><color_light_cyan>|</color>",
+      "<color_light_blue>|                                 |</color><color_light_cyan>|</color>",
+      "<color_light_blue>|</color>             <color_white>/ /          /</color>      <color_light_blue>|</color><color_light_cyan>|</color>",
+      "<color_light_blue>|</color>            <color_white>/ /          /</color>       <color_light_blue>|</color><color_light_cyan>|</color>",
+      "<color_light_blue>|</color>           <color_white>/ /          /</color>        <color_light_blue>|</color><color_light_cyan>|</color>",
+      "<color_light_blue>|</color>          <color_white>/ /          /</color>         <color_light_blue>|</color><color_light_cyan>|</color>",
+      "<color_light_blue>|</color>         <color_white>/ /          /</color>          <color_light_blue>|</color><color_light_cyan>|</color>",
+      "<color_light_blue>|</color>        <color_white>/ /          /</color>           <color_light_blue>|</color><color_light_cyan>|</color>",
+      "<color_light_blue>|</color>       <color_white>/ /          /</color>            <color_light_blue>|</color><color_light_cyan>|</color>",
+      "<color_light_blue>|                                 |</color><color_light_cyan>|</color>",
+      "<color_light_blue>'---------------------------------'</color>"
     ]
   },
   {
@@ -1282,6 +1806,74 @@
   },
   {
     "type": "ascii_art",
+    "id": "protein_bar_evac",
+    "picture": [
+      "<color_green>.--.-------------------</color><color_brown>-</color><color_white>/</color><color_brown>--------.</color>",
+      "<color_green>|</color><color_light_green>//</color><color_green>|</color>                   <color_white>/</color> <color_brown>::::::: '.</color>",
+      "<color_green>|</color><color_light_green>//</color><color_green>|</color>   <color_yellow>PROTEIN</color>   <color_white>(+)   \\</color> <color_brown>::</color><color_yellow>o</color><color_brown>::::</color><color_yellow>o</color> <color_brown>|</color>",
+      "<color_green>|</color><color_light_green>//</color><color_green>|</color>   <color_light_green>~~~~~~~~~~~~~</color>   <color_white>/</color> <color_brown>:::::</color><color_yellow>o</color><color_brown>:: |</color>",
+      "<color_green>|</color><color_light_green>//</color><color_green>|</color>                   <color_white>\\</color> <color_brown>:</color><color_yellow>o</color><color_brown>:::::: |</color>",
+      "<color_green>|</color><color_light_green>//</color><color_green>|</color>                   <color_white>/</color> <color_brown>::::::: .'</color>",
+      "<color_green>'--'-------------------</color><color_brown>-</color><color_white>\\</color><color_brown>--------'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "pur_tablets",
+    "picture": [
+      "      <color_white>_.-------._</color>",
+      "   <color_white>.-'</color>     <color_light_gray>|</color>     <color_white>'-.</color>",
+      "  <color_white>/</color>   <color_light_blue>^</color>    <color_light_gray>|</color>        <color_white>\\</color>",
+      " <color_white>|</color>   <color_light_blue>/ \\</color>   <color_light_gray>|</color>    <color_light_cyan>*</color>    <color_white>|</color>",
+      " <color_white>|</color>   <color_light_blue>\\_/</color>   <color_light_gray>|</color>         <color_white>|</color>",
+      " <color_white>|\\</color>        <color_light_gray>|</color>        <color_white>/|</color>",
+      " <color_white>| '-._</color>    <color_light_gray>|</color>    <color_white>_.-' |</color>",
+      "  <color_white>\\    '-------'    /</color>",
+      "   <color_white>'-._         _.-'</color>",
+      "       <color_white>'-------'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "purse",
+    "picture": [
+      "         <color_light_gray>.-------.</color>",
+      "       <color_light_gray>.'  .---.  '.</color>",
+      "      <color_light_gray>/  .'     '.  \\</color>",
+      "     <color_light_gray>|  |         |  |</color>",
+      "   <color_dark_gray>.-</color><color_yellow>(o)</color><color_dark_gray>-----------</color><color_yellow>(o)</color><color_dark_gray>-.</color>",
+      "  <color_dark_gray>/                     \\</color>",
+      " <color_dark_gray>/</color>  <color_light_gray>.-----------------.</color>  <color_dark_gray>\\</color>",
+      "<color_dark_gray>|</color>   <color_light_gray>|                 |</color>   <color_dark_gray>|</color>",
+      "<color_dark_gray>|</color>    <color_light_gray>\\               /</color>    <color_dark_gray>|</color>",
+      "<color_dark_gray>|</color>     <color_light_gray>'-----</color><color_yellow>[O]</color><color_light_gray>-----'</color>     <color_dark_gray>|</color>",
+      "<color_dark_gray>|                         |</color>",
+      "<color_dark_gray>|                         |</color>",
+      " <color_dark_gray>'-----------------------'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "radio",
+    "picture": [
+      "                             <color_red>o</color>",
+      "                            <color_white>//</color>",
+      "                           <color_white>//</color>",
+      "                          <color_white>//</color>",
+      "<color_light_gray>.-------------------------------.</color>",
+      "<color_light_gray>|  .-----------.</color>  <color_white>.---------.</color>   <color_light_gray>|</color>",
+      "<color_light_gray>|  |</color><color_dark_gray>:::::::::::</color><color_light_gray>|</color>  <color_white>|</color><color_light_cyan>'|'|'|'|'</color><color_white>|</color>   <color_light_gray>|</color>",
+      "<color_light_gray>|  |</color><color_dark_gray>:::::::::::</color><color_light_gray>|</color>  <color_white>|</color>    <color_red>|</color>    <color_white>|</color>   <color_light_gray>|</color>",
+      "<color_light_gray>|  |</color><color_dark_gray>:::::::::::</color><color_light_gray>|</color>  <color_white>'---------'</color>   <color_light_gray>|</color>",
+      "<color_light_gray>|  |</color><color_dark_gray>:::::::::::</color><color_light_gray>|                |</color>",
+      "<color_light_gray>|  |</color><color_dark_gray>:::::::::::</color><color_light_gray>|</color>   <color_yellow>(-)    (+)</color>   <color_light_gray>|</color>",
+      "<color_light_gray>|  '-----------'                |</color>",
+      "<color_light_gray>|</color>   <color_white>[=]  [=]  [=]</color>       <color_red>*</color>       <color_light_gray>|</color>",
+      "<color_light_gray>'-------------------------------'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
     "id": "guitar_electric",
     "picture": [
       "                                         ",
@@ -1414,6 +2006,62 @@
       "                   ",
       "                   ",
       "                   "
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "ref_matches",
+    "picture": [
+      "<color_light_blue>.------------------.</color><color_white>-------------.</color>",
+      "<color_light_blue>|                  |</color> <color_red>o</color><color_brown>----------</color> <color_white>|</color>",
+      "<color_light_blue>|</color>     <color_yellow>\\\\ | //</color>      <color_light_blue>|</color> <color_red>o</color><color_brown>----------</color> <color_white>|</color>",
+      "<color_light_blue>|</color>    <color_yellow>-- (*) --</color>     <color_light_blue>|</color> <color_red>o</color><color_brown>----------</color> <color_white>|</color>",
+      "<color_light_blue>|</color>     <color_yellow>// | \\\\</color>      <color_light_blue>|</color> <color_red>o</color><color_brown>----------</color> <color_white>|</color>",
+      "<color_light_blue>|                  |</color> <color_red>o</color><color_brown>----------</color> <color_white>|</color>",
+      "<color_light_blue>|------------------|</color><color_white>-------------'</color>",
+      "<color_light_blue>|</color><color_dark_gray>::::::::::::::::::</color><color_light_blue>|</color>",
+      "<color_light_blue>'------------------'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "sheet",
+    "picture": [
+      "    <color_white>.-------------------------.</color>",
+      "   <color_white>/</color>   <color_light_gray>~~~       ~~      ~~</color>  <color_white>/|</color>",
+      "  <color_white>/</color>  <color_light_gray>~~      ~~~      ~~</color>    <color_white>/ |</color>",
+      " <color_white>/_________________________/  |</color>",
+      "<color_white>(_________________________(</color>  <color_light_gray>/</color>",
+      "<color_white>(_________________________(</color> <color_light_gray>/</color>",
+      "<color_white>(_________________________(</color><color_light_gray>/</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "sheet_metal",
+    "picture": [
+      "        <color_light_cyan>.-----------------------------.</color>",
+      "       <color_light_cyan>/</color>      <color_white>/ /          /</color>         <color_light_cyan>/</color>",
+      "      <color_light_cyan>/</color>      <color_white>/ /          /</color>         <color_light_cyan>/</color>",
+      "     <color_light_cyan>/</color>      <color_white>/ /          /</color>         <color_light_cyan>/</color>",
+      "    <color_light_cyan>/</color>      <color_white>/ /          /</color>         <color_light_cyan>/</color>",
+      "   <color_light_cyan>/</color>      <color_white>/ /          /</color>         <color_light_cyan>/</color>",
+      "  <color_light_cyan>/</color>      <color_white>/ /          /</color>         <color_light_cyan>/</color>",
+      " <color_light_cyan>/</color>      <color_white>/ /          /</color>         <color_light_cyan>/</color>",
+      "<color_light_cyan>'-----------------------------'</color>",
+      "<color_light_gray>'============================='</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "sheet_metal_small",
+    "picture": [
+      "    <color_light_cyan>.---------------.</color>",
+      "   <color_light_cyan>/</color>   <color_white>/ /    /</color>    <color_light_cyan>/</color>",
+      "  <color_light_cyan>/</color>   <color_white>/ /    /</color>    <color_light_cyan>/</color>",
+      " <color_light_cyan>/</color>   <color_white>/ /    /</color>    <color_light_cyan>/</color>",
+      "<color_light_cyan>'---------------'</color>",
+      "<color_light_gray>'==============='</color>"
     ]
   },
   {
@@ -1604,6 +2252,74 @@
       "                  <color_white><_</color>                     ",
       "                   <color_white>_></color>                    ",
       "                                         "
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "sm_extinguisher",
+    "picture": [
+      "   <color_light_gray>.-.___</color>",
+      "  <color_light_gray>_|_|___\\_</color>",
+      " <color_light_gray>[_________]</color><color_dark_gray>==></color>",
+      "    <color_light_gray>|  |</color>",
+      "  <color_red>.-'--'-.</color>",
+      " <color_red>/        \\</color>",
+      " <color_red>|</color> <color_white>.----.</color> <color_red>|</color>",
+      " <color_red>|</color> <color_white>|</color> <color_yellow>**</color> <color_white>|</color> <color_red>|</color>",
+      " <color_red>|</color> <color_white>|</color> <color_dark_gray>~~</color> <color_white>|</color> <color_red>|</color>",
+      " <color_red>|</color> <color_white>'----'</color> <color_red>|</color>",
+      " <color_red>|</color><color_white>========</color><color_red>|</color>",
+      " <color_red>'--------'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "socks",
+    "picture": [
+      "<color_white>.---------.         .---------.</color>",
+      "<color_white>|</color><color_light_gray>| | | | |</color><color_white>|         |</color><color_light_gray>| | | | |</color><color_white>|</color>",
+      "<color_white>|</color><color_light_gray>| | | | |</color><color_white>|         |</color><color_light_gray>| | | | |</color><color_white>|</color>",
+      "<color_white>|</color><color_red>=========</color><color_white>|         |</color><color_red>=========</color><color_white>|</color>",
+      "<color_white>|         |         |         |</color>",
+      "<color_white>|</color><color_red>=========</color><color_white>|         |</color><color_red>=========</color><color_white>|</color>",
+      "<color_white>|         |         |         |</color>",
+      "<color_white>|         |         |         |</color>",
+      "<color_white>|         '---.     |         '---.</color>",
+      "<color_white>|</color><color_light_gray>::          ::</color><color_white>'.   |</color><color_light_gray>::          ::</color><color_white>'.</color>",
+      "<color_white>|</color><color_light_gray>:::        ::::</color><color_white>|   |</color><color_light_gray>:::        ::::</color><color_white>|</color>",
+      " <color_white>\\</color><color_light_gray>:::</color><color_white>_______</color><color_light_gray>:::</color><color_white>/     \\</color><color_light_gray>:::</color><color_white>_______</color><color_light_gray>:::</color><color_white>/</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "socks_ankle",
+    "picture": [
+      "<color_white>.---------.         .---------.</color>",
+      "<color_white>|</color><color_light_blue>=========</color><color_white>|         |</color><color_light_blue>=========</color><color_white>|</color>",
+      "<color_white>|         '---.     |         '---.</color>",
+      "<color_white>|</color><color_light_gray>::          ::</color><color_white>'.   |</color><color_light_gray>::          ::</color><color_white>'.</color>",
+      "<color_white>|</color><color_light_gray>:::        ::::</color><color_white>|   |</color><color_light_gray>:::        ::::</color><color_white>|</color>",
+      " <color_white>\\</color><color_light_gray>:::</color><color_white>_______</color><color_light_gray>:::</color><color_white>/     \\</color><color_light_gray>:::</color><color_white>_______</color><color_light_gray>:::</color><color_white>/</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "socks_wool",
+    "picture": [
+      "<color_light_gray>.-----------.       .-----------.</color>",
+      "<color_light_gray>|</color><color_dark_gray>| | | | | |</color><color_light_gray>|       |</color><color_dark_gray>| | | | | |</color><color_light_gray>|</color>",
+      "<color_light_gray>|</color><color_dark_gray>| | | | | |</color><color_light_gray>|       |</color><color_dark_gray>| | | | | |</color><color_light_gray>|</color>",
+      "<color_light_gray>'-.-------.-'       '-.-------.-'</color>",
+      "  <color_light_gray>|</color><color_light_blue>vvvvvvv</color><color_light_gray>|           |</color><color_light_blue>vvvvvvv</color><color_light_gray>|</color>",
+      "  <color_light_gray>|</color><color_light_blue>v v v v</color><color_light_gray>|           |</color><color_light_blue>v v v v</color><color_light_gray>|</color>",
+      "  <color_light_gray>|</color><color_white>xxxxxxx</color><color_light_gray>|           |</color><color_white>xxxxxxx</color><color_light_gray>|</color>",
+      "  <color_light_gray>|</color><color_light_blue>v v v v</color><color_light_gray>|           |</color><color_light_blue>v v v v</color><color_light_gray>|</color>",
+      "  <color_light_gray>|</color><color_light_blue>vvvvvvv</color><color_light_gray>|           |</color><color_light_blue>vvvvvvv</color><color_light_gray>|</color>",
+      "  <color_light_gray>|</color><color_light_blue>v v v v</color><color_light_gray>|           |</color><color_light_blue>v v v v</color><color_light_gray>|</color>",
+      "  <color_light_gray>|</color><color_light_blue>vvvvvvv</color><color_light_gray>'---.       |</color><color_light_blue>vvvvvvv</color><color_light_gray>'---.</color>",
+      "  <color_light_gray>|</color><color_blue>##</color><color_light_blue>v v v v</color> <color_blue>##</color><color_light_gray>'.     |</color><color_blue>##</color><color_light_blue>v v v v</color> <color_blue>##</color><color_light_gray>'.</color>",
+      "  <color_light_gray>|</color><color_blue>###</color><color_light_blue>vvvvvv</color><color_blue>####</color><color_light_gray>|     |</color><color_blue>###</color><color_light_blue>vvvvvv</color><color_blue>####</color><color_light_gray>|</color>",
+      "   <color_light_gray>\\</color><color_blue>##</color><color_light_gray>_______</color><color_blue>##</color><color_light_gray>/       \\</color><color_blue>##</color><color_light_gray>_______</color><color_blue>##</color><color_light_gray>/</color>"
     ]
   },
   {
@@ -1833,6 +2549,64 @@
   },
   {
     "type": "ascii_art",
+    "id": "stereo",
+    "picture": [
+      "<color_red>.---------. .-------------. .---------.</color>",
+      "<color_red>|</color>  <color_light_gray>.---.</color>  <color_red>| |</color><color_light_gray>[</color> <color_light_green>88.5 FM</color>   <color_light_gray>]</color><color_red>| |</color>  <color_light_gray>.---.</color>  <color_red>|</color>",
+      "<color_red>|</color> <color_light_gray>(</color>  <color_white>o</color>  <color_light_gray>)</color> <color_red>| |</color>  <color_light_cyan>|l|I|l|i|</color>  <color_red>| |</color> <color_light_gray>(</color>  <color_white>o</color>  <color_light_gray>)</color> <color_red>|</color>",
+      "<color_red>|</color>  <color_light_gray>'---'</color>  <color_red>| |</color><color_light_gray>-------------</color><color_red>| |</color>  <color_light_gray>'---'</color>  <color_red>|</color>",
+      "<color_red>|</color> <color_dark_gray>.-----.</color> <color_red>| |</color><color_light_gray>(o) .---. (o)</color><color_red>| |</color> <color_dark_gray>.-----.</color> <color_red>|</color>",
+      "<color_red>|</color><color_dark_gray>/ .---. \\</color><color_red>| |</color> <color_light_gray>- (</color>  <color_yellow>@</color>  <color_light_gray>) -</color> <color_red>| |</color><color_dark_gray>/ .---. \\</color><color_red>|</color>",
+      "<color_red>|</color><color_dark_gray>| (</color> <color_white>O</color> <color_dark_gray>) |</color><color_red>| |</color>    <color_light_gray>'---'</color>    <color_red>| |</color><color_dark_gray>| (</color> <color_white>O</color> <color_dark_gray>) |</color><color_red>|</color>",
+      "<color_red>|</color><color_dark_gray>\\ '---' /</color><color_red>| |</color> <color_white>[|<][>][>|]</color> <color_red>| |</color><color_dark_gray>\\ '---' /</color><color_red>|</color>",
+      "<color_red>|</color> <color_dark_gray>'-----'</color> <color_red>|</color><color_dark_gray>=</color><color_red>|</color> <color_light_gray>[_________]</color> <color_red>|</color><color_dark_gray>=</color><color_red>|</color> <color_dark_gray>'-----'</color> <color_red>|</color>",
+      "<color_red>'---------' '-------------' '---------'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "stethoscope",
+    "picture": [
+      " <color_white>o           o</color>",
+      " <color_light_gray>\\\\         //</color>",
+      "  <color_light_gray>\\\\       //</color>",
+      "   <color_light_gray>\\\\     //</color>",
+      "    <color_dark_gray>\\\\   //</color>",
+      "     <color_dark_gray>\\\\_//</color>",
+      "      <color_dark_gray>'|'</color>",
+      "      <color_dark_gray>||</color>",
+      "      <color_dark_gray>||</color>            <color_light_gray>.---.</color>",
+      "      <color_dark_gray>||</color>           <color_light_gray>/ .-. \\</color>",
+      "       <color_dark_gray>\\\\</color>         <color_light_gray>| (</color> <color_light_cyan>O</color> <color_light_gray>) |</color>",
+      "        <color_dark_gray>\\\\_______.</color><color_light_gray>'\\ '-' /</color>",
+      "         <color_dark_gray>'-------'</color>  <color_light_gray>'---'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "stick",
+    "picture": [
+      "                    <color_brown>__.---.</color>",
+      "              <color_brown>__.--'</color>  <color_yellow>~</color>    <color_brown>)</color>",
+      " <color_brown>.-----------'</color>   <color_yellow>~</color>  <color_brown>__.---'</color>",
+      "<color_brown>(</color><color_yellow>@   ~~    ~</color>    <color_brown>_.-'</color>",
+      " <color_brown>'------\\ \\----'</color>",
+      "         <color_brown>\\_\\</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "stick_long",
+    "picture": [
+      "          <color_brown>\\ \\</color>",
+      " <color_brown>.---------' '------------------------.</color>",
+      "<color_brown>(</color><color_yellow>@  ~~~~   ~~</color>   <color_brown>o</color>   <color_yellow>~~~~~    ~~   ~~~</color>  <color_brown>)</color>",
+      " <color_brown>'--------------------------. .-------'</color>",
+      "                             <color_brown>\\_\\</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
     "id": "icecream_scoop",
     "picture": [
       "                                         ",
@@ -1977,6 +2751,80 @@
       "                                         ",
       "                                         ",
       "                                         "
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "survnote",
+    "picture": [
+      "<color_white>.-------------------------.</color>",
+      "<color_white>|</color>  <color_light_gray>~~~~~ ~~~ ~~~~~~</color>        <color_white>\\</color>",
+      "<color_white>|                          |</color>",
+      "<color_white>|</color>  <color_light_gray>~~~ ~~~~~~ ~~ ~~~~~</color>     <color_white>|</color>",
+      "<color_white>|</color>  <color_light_gray>~~~~~~ ~~ ~~~~</color>    <color_red>::</color>    <color_white>|</color>",
+      "<color_white>|</color>  <color_light_gray>~~ ~~~~ ~~~~~~</color>   <color_red>::::</color>   <color_white>|</color>",
+      "<color_white>|</color>                    <color_red>::</color>    <color_white>|</color>",
+      "<color_white>|</color>  <color_light_gray>~~~~ ~~~ ~~~~~</color>     <color_red>:</color>    <color_white>|</color>",
+      "<color_white>|</color>  <color_light_gray>~~~~~~~ ~~ ~~~</color>          <color_white>|</color>",
+      "<color_white>|                          |</color>",
+      "<color_white>|</color>          <color_light_gray>- ~~~~~~</color>  <color_red>X</color>     <color_white>|</color>",
+      " <color_white>\\    _    __       _     _|</color>",
+      "  <color_white>'--' '--'  '-/\\--' '---'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "tank_top",
+    "picture": [
+      "    <color_light_gray>.--.         .--.</color>",
+      "    <color_light_gray>|  |         |  |</color>",
+      "    <color_light_gray>|   \\       /   |</color>",
+      "    <color_light_gray>|    '._ _.'    |</color>",
+      "   <color_light_gray>.'       '       '.</color>",
+      " <color_light_gray>.-'                 '-.</color>",
+      " <color_light_gray>|</color>   <color_dark_gray>~~          ~~</color>    <color_light_gray>|</color>",
+      " <color_light_gray>|                     |</color>",
+      " <color_light_gray>|                     |</color>",
+      " <color_light_gray>|</color>   <color_dark_gray>~~          ~~</color>    <color_light_gray>|</color>",
+      " <color_light_gray>|                     |</color>",
+      " <color_light_gray>|                     |</color>",
+      " <color_light_gray>|</color>   <color_dark_gray>~~          ~~</color>    <color_light_gray>|</color>",
+      " <color_light_gray>|                     |</color>",
+      " <color_light_gray>|</color><color_dark_gray>:::::::::::::::::::::</color><color_light_gray>|</color>",
+      " <color_light_gray>'---------------------'</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "towel",
+    "picture": [
+      "<color_cyan>.---------------------------.</color>",
+      "<color_cyan>|</color> <color_light_cyan>~     ~     ~     ~     ~</color> <color_cyan>|</color>",
+      "<color_cyan>|</color>    <color_light_cyan>~     ~     ~     ~</color>    <color_cyan>|</color>",
+      "<color_cyan>|</color><color_white>===========================</color><color_cyan>|</color>",
+      "<color_cyan>|</color> <color_light_cyan>~     ~     ~     ~     ~</color> <color_cyan>|</color>",
+      "<color_cyan>|</color>    <color_light_cyan>~     ~     ~     ~</color>    <color_cyan>|</color>",
+      "<color_cyan>|</color> <color_light_cyan>~     ~     ~     ~     ~</color> <color_cyan>|</color>",
+      "<color_cyan>|</color>    <color_light_cyan>~     ~     ~     ~</color>    <color_cyan>|</color>",
+      "<color_cyan>|</color> <color_light_cyan>~     ~     ~     ~     ~</color> <color_cyan>|</color>",
+      "<color_cyan>|</color>    <color_light_cyan>~     ~     ~     ~</color>    <color_cyan>|</color>",
+      "<color_cyan>|</color><color_white>===========================</color><color_cyan>|</color>",
+      "<color_cyan>|---------------------------|</color>",
+      "<color_cyan>'---------------------------'</color>",
+      " <color_light_gray>| | | | | | | | | | | | | |</color>"
+    ]
+  },
+  {
+    "type": "ascii_art",
+    "id": "wrench",
+    "picture": [
+      " <color_light_gray>.------.</color>",
+      " <color_light_gray>|  .---'.________________________.</color>",
+      " <color_light_gray>|  |</color>  <color_yellow>[@]</color>  <color_dark_gray>.------------------.</color>   <color_light_gray>'.</color>",
+      " <color_light_gray>'--'</color>  <color_yellow>[@]</color>  <color_dark_gray>|                  |</color>  <color_light_gray>() |</color>",
+      " <color_light_gray>.------.</color>   <color_dark_gray>'------------------'</color>   <color_light_gray>.'</color>",
+      " <color_light_gray>'----.  \\________________________.'</color>",
+      "       <color_light_gray>'-'</color>"
     ]
   },
   {
