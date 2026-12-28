@@ -1686,8 +1686,8 @@
     "description": "A sweatshirt with a hood, cropped to expose the stomach.",
     "proportional": { "weight": 0.75, "volume": 0.75, "warmth": 0.75 },
     "armor": [
-      { "covers": [ "torso" ], "specifically_covers": [ "torso_upper" ], "coverage": 95, "encumbrance": 4 },
-      { "covers": [ "arm_l", "arm_r" ], "coverage": 95, "encumbrance": 4 },
+      { "covers": [ "torso" ], "specifically_covers": [ "torso_upper" ], "coverage": 95, "encumbrance": 2 },
+      { "covers": [ "arm_l", "arm_r" ], "coverage": 95, "encumbrance": 3 },
       {
         "covers": [
           "arm_insect_l",
@@ -1854,7 +1854,7 @@
     "description": "A thick sweatshirt with a hood, cropped to expose the stomach.  The cold won't stop you from being fashionable.",
     "proportional": { "weight": 2, "volume": 1.8, "warmth": 2 },
     "armor": [
-      { "covers": [ "torso" ], "specifically_covers": [ "torso_upper" ], "coverage": 95, "encumbrance": 6 },
+      { "covers": [ "torso" ], "specifically_covers": [ "torso_upper" ], "coverage": 95, "encumbrance": 4 },
       { "covers": [ "arm_l", "arm_r" ], "coverage": 95, "encumbrance": 6 },
       {
         "covers": [
