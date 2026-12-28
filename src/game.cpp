@@ -5152,46 +5152,40 @@ void game::control_vehicle( const std::optional<tripoint_bub_ms> &p )
 {
     map &here = get_map();
 
-    if( !p && !here.veh_at( u.pos_bub() ) ) {
-        if( vehicle *remote_veh = remoteveh() ) { // remote controls have priority
-            for( const vpart_reference &vpr : remote_veh->get_avail_parts( "REMOTE_CONTROLS" ) ) {
-                remote_veh->interact_with( &here, vpr.pos_bub( here ) );
-                return;
-            }
+    if( vehicle *remote_veh = remoteveh() ) { // remote controls have priority
+        for( const vpart_reference &vpr : remote_veh->get_avail_parts( "REMOTE_CONTROLS" ) ) {
+            remote_veh->interact_with( &here, vpr.pos_bub( here ) );
+            return;
         }
     }
 
-    vehicle *veh = nullptr;
-    bool controls_ok = false;
-    bool reins_ok = false;
     const tripoint_bub_ms player_pos = u.pos_bub();
     const tripoint_bub_ms target_pos = p.value_or( player_pos );
 
-    if( const optional_vpart_position vp = here.veh_at( target_pos ) ) {
-        veh = &vp->vehicle();
+    if( const optional_vpart_position vp = here.veh_at( player_pos ) ) {
+        vehicle *veh = &vp->vehicle();
         const int controls_idx = veh->avail_part_with_feature( vp->mount_pos(), "CONTROLS" );
         const int reins_idx = veh->avail_part_with_feature( vp->mount_pos(), "CONTROL_ANIMAL" );
-        controls_ok = controls_idx >= 0; // controls available to "drive"
-        reins_ok = reins_idx >= 0 // reins + animal available to "drive"
-                   && veh->has_engine_type( fuel_type_animal, false )
-                   && veh->get_harnessed_animal( here );
-
-        if( target_pos == player_pos ) {
-            if( veh->player_in_control( here, u ) ) {
-                // player already "driving" - offer ways to leave
-                if( controls_ok ) {
-                    veh->interact_with( &here, u.pos_bub() );
-                } else if( reins_idx >= 0 ) {
-                    u.controlling_vehicle = false;
-                    add_msg( m_info, _( "You let go of the reins." ) );
-                }
-                return;
+        const bool controls_ok = controls_idx >= 0; // controls available to "drive"
+        const bool reins_ok = reins_idx >= 0 // reins + animal available to "drive"
+                              && veh->has_engine_type( fuel_type_animal, false )
+                              && veh->get_harnessed_animal( here );
+        if( veh->player_in_control( here, u ) ) {
+            // player already "driving" - offer ways to leave
+            if( controls_ok ) {
+                veh->interact_with( &here, player_pos );
+            } else if( reins_idx >= 0 ) {
+                u.controlling_vehicle = false;
+                add_msg( m_info, _( "You let go of the reins." ) );
+            } else {
+                u.controlling_vehicle = false;
+                add_msg( m_info, _( "You let go of the controls." ) );
             }
-        }
-
-        if( controls_ok || reins_ok ) {
+            return;
+        } else if( target_pos == player_pos && u.in_vehicle && ( controls_ok || reins_ok ) ) {
+            // player not driving but has controls or reins on tile
             if( veh->is_locked ) {
-                veh->interact_with( &here, target_pos );
+                veh->interact_with( &here, player_pos );
                 return; // interact_with offers to hotwire
             }
             if( !veh->handle_potential_theft( u ) ) {
@@ -5231,7 +5225,6 @@ void game::control_vehicle( const std::optional<tripoint_bub_ms> &p )
             } else {
                 veh->start_engines( here, &u, true );
             }
-            // Success!
             if( u.controlling_vehicle ) {
                 for( const tripoint_abs_ms &target : veh->get_points() ) {
                     u.memorize_clear_decoration( target, "vp_" );
@@ -5246,14 +5239,27 @@ void game::control_vehicle( const std::optional<tripoint_bub_ms> &p )
         }
     }
 
-    if( !p ) {
-        // Fallback search nearby if no target point provided and no controls at player position
+    // No drivable controls or reins under player position (or targeting another tile), interact nearby
+    std::optional<tripoint_bub_ms> vehicle_position;
+    std::optional<vpart_reference> vehicle_controls;
+    if( p ) {
+        if( target_pos.z() == player_pos.z() && rl_dist( player_pos, target_pos ) <= 1 ) {
+            if( const optional_vpart_position vp = here.veh_at( target_pos ) ) {
+                vehicle_controls = vp->avail_part_with_feature( "CONTROLS" );
+                if( vehicle_controls ) {
+                    vehicle_position = target_pos;
+                }
+            }
+        }
+        if( !vehicle_controls ) {
+            add_msg( _( "No vehicle controls found there." ) );
+            return;
+        }
+    } else {
         int num_valid_controls = 0;
-        std::optional<tripoint_bub_ms> vehicle_position;
-        std::optional<vpart_reference> vehicle_controls;
-        for( const tripoint_bub_ms &elem : here.points_in_radius( u.pos_bub(), 1 ) ) {
+        for( const tripoint_bub_ms &elem : here.points_in_radius( player_pos, 1 ) ) {
             if( const optional_vpart_position vp = here.veh_at( elem ) ) {
-                const std::optional<vpart_reference> controls = vp.value().part_with_feature( "CONTROLS", true );
+                const std::optional<vpart_reference> controls = vp->avail_part_with_feature( "CONTROLS" );
                 if( controls ) {
                     num_valid_controls++;
                     vehicle_position = elem;
@@ -5272,7 +5278,7 @@ void game::control_vehicle( const std::optional<tripoint_bub_ms> &p )
             vehicle_position = temp.value();
             const optional_vpart_position vp = here.veh_at( *vehicle_position );
             if( vp ) {
-                vehicle_controls = vp.value().part_with_feature( "CONTROLS", true );
+                vehicle_controls = vp->avail_part_with_feature( "CONTROLS" );
                 if( !vehicle_controls ) {
                     add_msg( _( "The vehicle doesn't have controls there." ) );
                     return;
@@ -5282,26 +5288,14 @@ void game::control_vehicle( const std::optional<tripoint_bub_ms> &p )
                 return;
             }
         }
-        if( vehicle_controls ) {
-            veh = &vehicle_controls->vehicle();
-            if( !veh->handle_potential_theft( u ) ) {
-                return;
-            }
-            veh->interact_with( &here, *vehicle_position );
-        }
-    } else {
-        add_msg( _( "No vehicle controls found there." ) );
     }
 
-    if( u.controlling_vehicle && veh ) {
-        for( const tripoint_abs_ms &target : veh->get_points() ) {
-            u.memorize_clear_decoration( target, "vp_" );
-            here.memory_cache_dec_set_dirty( here.get_bub( target ), true );
+    if( vehicle_controls ) {
+        vehicle *veh = &vehicle_controls->vehicle();
+        if( !veh->handle_potential_theft( u ) ) {
+            return;
         }
-        veh->is_following = false;
-        veh->is_patrolling = false;
-        veh->autopilot_on = false;
-        veh->is_autodriving = false;
+        veh->interact_with( &here, *vehicle_position );
     }
 }
 
