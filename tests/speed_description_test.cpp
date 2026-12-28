@@ -3,7 +3,6 @@
 #include <vector>
 
 #include "cata_catch.h"
-#include "map_helpers.h"
 #include "monster.h"
 #include "mtype.h"
 #include "player_helpers.h"
@@ -28,7 +27,6 @@ TEST_CASE( "monster_speed_description", "[monster][speed_description]" )
      */
 
     auto get_speed_string = []( const mtype_id & mon_id ) {
-        clear_map_without_vision();
         clear_avatar();
         monster mon( mon_id );
         return monster::speed_description(

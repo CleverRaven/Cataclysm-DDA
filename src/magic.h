@@ -88,6 +88,7 @@ enum class spell_flag : int {
     PSIONIC, // psychic powers instead of traditional magic
     RECHARM, // charm_monster spell adds to duration of existing charm_monster effect
     CHARM_PET, // Applies the pet friendliness adjustment to a monster when charming them
+    ANGERS_THE_TARGET, // While this spell might not damage one directly, it is still harmful, and will piss off NPCs if you target them with it.
     EVOCATION_SPELL, // Evocation spell category, used for Magiclysm proficiencies
     CHANNELING_SPELL, // Channeling spell category, used for Magiclysm proficiencies
     CONJURATION_SPELL, // Conjuration spell category, used for Magiclysm proficiencies

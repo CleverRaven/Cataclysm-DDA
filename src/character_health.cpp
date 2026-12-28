@@ -3529,8 +3529,8 @@ int Character::get_perceived_pain() const
 
 int Character::hp_percentage() const
 {
-    const bodypart_id head_id = bodypart_id( "head" );
-    const bodypart_id torso_id = bodypart_id( "torso" );
+    const bodypart_id head_id = body_part_head;
+    const bodypart_id torso_id = body_part_torso;
     int total_cur = 0;
     int total_max = 0;
     // Head and torso HP are weighted 3x and 2x, respectively

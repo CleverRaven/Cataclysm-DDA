@@ -481,12 +481,26 @@ void item::debug_info( std::vector<iteminfo> &info, const iteminfo_query *parts,
             }
             info.emplace_back( "BASE", string_format( _( "faults: %s" ), faults ) );
 
-            units::mass sum_of_components_weight;
-            for( const item_comp &c : get_uncraft_components() ) {
-                sum_of_components_weight += c.type->weight * c.count;
+
+            if( !get_uncraft_components().empty() ) {
+                info.emplace_back( "BASE", string_format( "weight of uncraft components:" ) );
+                units::mass sum_of_components_weight;
+                for( const item_comp &c : get_uncraft_components() ) {
+                    info.emplace_back( "BASE", string_format( "%s: %s * %d = %s", c.type.str(),
+                                       weight_to_string( c.type->weight, true, true ),
+                                       c.count,
+                                       weight_to_string( c.type->weight * c.count ), true, true ) );
+                    sum_of_components_weight += c.type->weight * c.count;
+                }
+                const float percent = units::to_milligram<float>( units::abs( sum_of_components_weight -
+                                      type->weight ) ) / units::to_milligram<float>( type->weight );
+
+                info.emplace_back( "BASE", string_format( "total: %s vs item weight of %s; within %.2f%%",
+                                   weight_to_string( sum_of_components_weight, true, true ),
+                                   weight_to_string( type->weight, true, true ),
+                                   percent )
+                                 );
             }
-            info.emplace_back( "BASE", string_format( _( "weight of uncraft components: %d grams" ),
-                               static_cast<int>( std::round( to_gram( sum_of_components_weight ) ) ) ) );
         }
     }
 }
@@ -2611,7 +2625,7 @@ void item::armor_fit_info( std::vector<iteminfo> &info, const iteminfo_query *pa
         info.emplace_back( "DESCRIPTION",
                            _( "* This gear is a part of power armor." ) );
         if( parts->test( iteminfo_parts::DESCRIPTION_FLAGS_POWERARMOR_RADIATIONHINT ) ) {
-            if( covers( bodypart_id( "head" ) ) ) {
+            if( covers( body_part_head ) ) {
                 info.emplace_back( "DESCRIPTION",
                                    _( "* When worn with a power armor suit, it will "
                                       "<good>fully protect</good> you from "
@@ -3759,7 +3773,7 @@ void item::melee_combat_info( std::vector<iteminfo> &info, const iteminfo_query 
     ///\EFFECT_MELEE >2 allows seeing melee damage stats on weapons
     if( ( player_character.get_skill_level( skill_melee ) >= 3 &&
           ( !dmg_types.empty() || get_to_hit() > 0 ) ) || debug_mode ) {
-        bodypart_id bp = bodypart_id( "torso" );
+        bodypart_id bp = body_part_torso;
         damage_instance non_crit;
         player_character.roll_all_damage( false, non_crit, true, *this, attack_vector_id::NULL_ID(),
                                           sub_bodypart_str_id::NULL_ID(), nullptr, bp );

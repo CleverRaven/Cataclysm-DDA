@@ -1158,10 +1158,10 @@ veh_collision vehicle::part_collision( map &here, int part, const tripoint_abs_m
                 ph->hitall( dam, 40, driver );
             } else {
                 const int armor = vpi.has_flag( "SHARP" ) ?
-                                  critter->get_armor_type( damage_cut, bodypart_id( "torso" ) ) :
-                                  critter->get_armor_type( damage_bash, bodypart_id( "torso" ) );
+                                  critter->get_armor_type( damage_cut, body_part_torso ) :
+                                  critter->get_armor_type( damage_bash, body_part_torso );
                 dam = std::max( 0, dam - armor );
-                critter->apply_damage( driver, bodypart_id( "torso" ), dam );
+                critter->apply_damage( driver, body_part_torso, dam );
                 if( !critter->has_flag( json_flag_CANNOT_TAKE_DAMAGE ) ) {
                     if( vpi.has_flag( "SHARP" ) ) {
                         critter->add_effect( effect_source( driver ), effect_bleed, 1_minutes * rng( 1, dam ),
@@ -2501,13 +2501,13 @@ units::angle map::shake_vehicle( vehicle &veh, const int velocity_before,
         // Damage passengers if d_vel is too high
         if( !throw_from_seat && ( 10 * d_vel ) > 6 * rng( 25, 50 ) ) {
             if( psg ) {
-                psg->deal_damage( nullptr, bodypart_id( "torso" ), damage_instance( damage_bash, dmg ) );
+                psg->deal_damage( nullptr, body_part_torso, damage_instance( damage_bash, dmg ) );
                 psg->add_msg_player_or_npc( m_bad,
                                             _( "You take %d damage by the power of the impact!" ),
                                             _( "<npcname> takes %d damage by the power of the "
                                                "impact!" ), dmg );
             } else {
-                pet->apply_damage( nullptr, bodypart_id( "torso" ), dmg );
+                pet->apply_damage( nullptr, body_part_torso, dmg );
             }
         }
 

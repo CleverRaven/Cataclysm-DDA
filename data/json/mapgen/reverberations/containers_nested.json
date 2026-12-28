@@ -1,0 +1,85 @@
+[
+  {
+    "type": "overmap_terrain",
+    "id": [ "containers_reverberation_underground_surface" ],
+    "name": "descent",
+    "sym": "D",
+    "color": "light_gray",
+    "see_cost": "all_clear"
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "containers_reverberation_underground_surface",
+    "object": {
+      "rows": [
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "           ####         ",
+        "          ###~###       ",
+        "      #######~~~#       ",
+        "     ##~~~#~#~~~##      ",
+        "     #~~~~###~~~~##     ",
+        "     ###~~~#~~~~###     ",
+        "     ######>#######     ",
+        "     ###~~~#~~~~###     ",
+        "     ##~~~###~~~###     ",
+        "      ###~#~#~###       ",
+        "        #######         ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "terrain": {
+        ">": "t_stairs_down_no_roof",
+        " ": [ [ "t_dirt", 60 ], [ "t_metal_floor", 40 ] ],
+        "~": "t_open_air_glowing",
+        "#": "t_grate"
+      },
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ],
+      "place_nested": [ { "chunks": [ "containers_reverberation_underground_under" ], "x": 0, "y": 0, "z": -1 } ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "containers_reverberation_underground_under",
+    "object": {
+      "mapgensize": [ 24, 24 ],
+      "rows": [
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "           #            ",
+        "           #            ",
+        "           #            ",
+        "           #            ",
+        "          ###           ",
+        "          ###           ",
+        "       #########        ",
+        "     ###~~~#~~~###      ",
+        "  #########<#########   ",
+        "     ###~~~#~~~###      ",
+        "       #########        ",
+        "          ###           ",
+        "          ###           ",
+        "           #            ",
+        "           #            ",
+        "           #            ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "terrain": { "<": "t_stairs_up", "#": "t_grate", "~": "t_open_air_glowing_super" },
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  }
+]

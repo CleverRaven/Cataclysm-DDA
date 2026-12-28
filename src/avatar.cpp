@@ -1049,7 +1049,7 @@ void avatar::reset_stats()
         add_miss_reason( _( "Your insect limbs get in the way." ), 2 );
     }
     if( has_trait( trait_INSECT_ARMS_OK ) ) {
-        if( !wearing_fitting_on( bodypart_id( "torso" ) ) ) {
+        if( !wearing_fitting_on( body_part_torso ) ) {
             mod_dex_bonus( 1 );
         } else {
             add_miss_reason( _( "Your clothing restricts your insect arms." ), 1 );
@@ -1062,7 +1062,7 @@ void avatar::reset_stats()
         add_miss_reason( _( "Your arachnid limbs get in the way." ), 4 );
     }
     if( has_trait( trait_ARACHNID_ARMS_OK ) ) {
-        if( !wearing_fitting_on( bodypart_id( "torso" ) ) ) {
+        if( !wearing_fitting_on( body_part_torso ) ) {
             mod_dex_bonus( 2 );
         } else {
             add_miss_reason( _( "Your clothing constricts your arachnid limbs." ), 2 );
@@ -1146,10 +1146,10 @@ void avatar::reset_stats()
     // Dodge-related effects
     mod_dodge_bonus( mabuff_dodge_bonus() );
     // Whiskers don't work so well if they're covered
-    if( has_trait( trait_WHISKERS ) && !natural_attack_restricted_on( bodypart_id( "mouth" ) ) ) {
+    if( has_trait( trait_WHISKERS ) && !natural_attack_restricted_on( body_part_mouth ) ) {
         mod_dodge_bonus( 1 );
     }
-    if( has_trait( trait_WHISKERS_RAT ) && !natural_attack_restricted_on( bodypart_id( "mouth" ) ) ) {
+    if( has_trait( trait_WHISKERS_RAT ) && !natural_attack_restricted_on( body_part_mouth ) ) {
         mod_dodge_bonus( 2 );
     }
     // depending on mounts size, attacks will hit the mount and use their dodge rating.

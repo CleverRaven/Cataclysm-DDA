@@ -1,12 +1,22 @@
 [
   {
     "type": "effect_on_condition",
+    "id": "EOC_LILIN_RUACH_DRAIN_MELEE",
+    "//": "Lilin cannot drain ruach while in owl or strix form.",
+    "condition": {
+      "and": [ { "not": { "npc_has_trait": "TURN_INTO_OWL_TRAITS" } }, { "not": { "npc_has_trait": "LILIN_WAR_OWL_FORM_TRAITS" } } ]
+    },
+    "effect": [ { "run_eocs": "EOC_LILIN_RUACH_DRAIN_REAL", "variables": { "melee_drain": 1 } } ],
+    "false_effect": [ { "npc_message": "You cannot absorb ruach in this form.", "type": "bad" } ]
+  },
+  {
+    "type": "effect_on_condition",
     "id": "EOC_LILIN_RUACH_DRAIN",
     "//": "Lilin cannot drain ruach while in owl or strix form.",
     "condition": {
       "and": [ { "not": { "npc_has_trait": "TURN_INTO_OWL_TRAITS" } }, { "not": { "npc_has_trait": "LILIN_WAR_OWL_FORM_TRAITS" } } ]
     },
-    "effect": [ { "run_eocs": "EOC_LILIN_RUACH_DRAIN_REAL" } ],
+    "effect": [ { "run_eocs": "EOC_LILIN_RUACH_DRAIN_REAL", "variables": { "melee_drain": 0 } } ],
     "false_effect": [ { "npc_message": "You cannot absorb ruach in this form.", "type": "bad" } ]
   },
   {
@@ -17,16 +27,25 @@
     "condition": "u_is_character",
     "effect": [
       {
-        "if": { "and": [ { "npc_has_trait": "LILIN_GAIN_EXTRA_RUACH_FROM_SLEEPY_PEOPLE" }, { "u_has_effect": "asleep" } ] },
-        "then": { "math": [ "n_vitamin('lilin_ruach_vitamin') += rng(200,300) * 1.5" ] },
-        "else": { "math": [ "n_vitamin('lilin_ruach_vitamin') += rng(200,300)" ] }
-      },
-      { "npc_message": "You feel a rush of warmth as you absorb the ruach.", "type": "good" },
-      { "math": [ "u_lilin_ruach_drained_recently = 1" ] },
-      { "run_eocs": "EOC_LILIN_RUACH_DRAIN_SIDE_EFFECTS" },
-      {
-        "if": { "npc_has_trait": "LILIN_REDUCED_NEEDS_WITH_RUACH_AND_KCAL_DRAIN" },
-        "then": { "run_eocs": "EOC_LILIN_RUACH_DRAIN_SIDE_GAIN_SUSTENANCE" }
+        "if": { "not": { "u_has_worn_with_flag": "WARDING_SYMBOL" } },
+        "then": [
+          {
+            "if": { "and": [ { "npc_has_trait": "LILIN_GAIN_EXTRA_RUACH_FROM_SLEEPY_PEOPLE" }, { "u_has_effect": "asleep" } ] },
+            "then": { "math": [ "n_vitamin('lilin_ruach_vitamin') += rng(200,300) * 1.5" ] },
+            "else": { "math": [ "n_vitamin('lilin_ruach_vitamin') += rng(200,300)" ] }
+          },
+          { "npc_message": "You feel a rush of warmth as you absorb the ruach.", "type": "good" },
+          { "math": [ "u_lilin_ruach_drained_recently = 1" ] },
+          {
+            "run_eocs": "EOC_LILIN_RUACH_DRAIN_SIDE_EFFECTS",
+            "variables": { "melee_drain": { "context_val": "melee_drain" } }
+          },
+          {
+            "if": { "npc_has_trait": "LILIN_REDUCED_NEEDS_WITH_RUACH_AND_KCAL_DRAIN" },
+            "then": { "run_eocs": "EOC_LILIN_RUACH_DRAIN_SIDE_GAIN_SUSTENANCE" }
+          }
+        ],
+        "else": [ { "npc_message": "Something repels your attempt to draw out the ruach!", "type": "bad" } ]
       }
     ],
     "false_effect": [
@@ -57,7 +76,10 @@
             "else": { "math": [ "n_vitamin('lilin_ruach_vitamin') += rng(200,300)" ] }
           },
           { "npc_message": "You feel a rush of warmth as you absorb the ruach.", "type": "good" },
-          { "run_eocs": "EOC_LILIN_RUACH_DRAIN_SIDE_EFFECTS" }
+          {
+            "run_eocs": "EOC_LILIN_RUACH_DRAIN_SIDE_EFFECTS",
+            "variables": { "melee_drain": { "context_val": "melee_drain" } }
+          }
         ],
         "else": {
           "if": { "or": [ { "u_has_species": "PLANT" }, { "u_has_species": "MIGO" } ] },
@@ -155,6 +177,7 @@
   {
     "type": "effect_on_condition",
     "id": "EOC_LILIN_RUACH_DRAIN_SIDE_EFFECTS",
+    "//": "All character-level hostility detection occurs here.",
     "effect": [
       {
         "u_add_effect": "effect_lilin_ruach_drain_side_effects",
@@ -165,52 +188,56 @@
         "if": { "and": [ "u_is_character", { "math": [ "u_effect_intensity('effect_lilin_ruach_drain_side_effects') >= 2" ] } ] },
         "then": [
           {
-            "if": {
-              "and": [ { "math": [ "rand(2) == 2" ] }, { "math": [ "u_effect_intensity('effect_lilin_ruach_drain_side_effects') >= 1" ] } ]
-            },
-            "then": { "math": [ "u_npc_fear() += 1" ] }
-          },
-          {
-            "if": {
-              "and": [ { "math": [ "rand(2) == 2" ] }, { "math": [ "u_effect_intensity('effect_lilin_ruach_drain_side_effects') >= 3" ] } ]
-            },
-            "then": { "math": [ "u_npc_trust() -= 1" ] }
-          },
-          {
-            "if": {
-              "and": [ { "math": [ "rand(2) == 2" ] }, { "math": [ "u_effect_intensity('effect_lilin_ruach_drain_side_effects') >= 5" ] } ]
-            },
-            "then": { "math": [ "u_npc_value() -= 1" ] }
-          },
-          {
-            "u_deal_damage": "biological",
-            "amount": { "math": [ "max(((u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 2)- 3), 0 )" ] },
-            "bodypart": "head"
-          },
-          {
-            "u_deal_damage": "biological",
-            "amount": { "math": [ "max(((u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 2)- 3), 0 )" ] },
-            "bodypart": "arm_l"
-          },
-          {
-            "u_deal_damage": "biological",
-            "amount": { "math": [ "max(((u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 2)- 3), 0 )" ] },
-            "bodypart": "arm_r"
-          },
-          {
-            "u_deal_damage": "biological",
-            "amount": { "math": [ "max(((u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 2)- 3), 0 )" ] },
-            "bodypart": "torso"
-          },
-          {
-            "u_deal_damage": "biological",
-            "amount": { "math": [ "max(((u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 2)- 3), 0 )" ] },
-            "bodypart": "leg_r"
-          },
-          {
-            "u_deal_damage": "biological",
-            "amount": { "math": [ "max(((u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 2)- 3), 0 )" ] },
-            "bodypart": "leg_l"
+            "if": { "math": [ "max( ( (u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 2) + (rand(4) - 2) ), 0 ) >= 1" ] },
+            "then": [
+              {
+                "foreach": "ids",
+                "target": "bodypart",
+                "var": { "context_val": "bodypart" },
+                "effect": [
+                  {
+                    "if": { "u_has_body_part": { "context_val": "bodypart" } },
+                    "then": [
+                      {
+                        "u_deal_damage": "biological",
+                        "amount": { "math": [ "max( ( (u_effect_intensity('effect_lilin_ruach_drain_side_effects') / 4) + (rand(4) - 2) ), 0 )" ] },
+                        "bodypart": { "context_val": "bodypart" }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "if": { "and": [ { "not": { "u_has_effect": "sleep" } }, { "math": [ "_melee_drain == 1" ] } ] },
+                "then": [
+                  {
+                    "if": { "x_in_y_chance": { "x": { "math": [ "90 + u_val('perception')" ] }, "y": 100 } },
+                    "then": [ { "run_eocs": "EOC_XE_LILIN_DRAIN_NPC_TARGET_GOES_HOSTILE", "alpha_talker": "npc", "beta_talker": "u" } ]
+                  }
+                ],
+                "else": [
+                  {
+                    "if": { "and": [ { "not": { "u_has_effect": "sleep" } }, { "math": [ "_melee_drain == 0" ] } ] },
+                    "then": [
+                      {
+                        "if": {
+                          "x_in_y_chance": {
+                            "x": {
+                              "math": [
+                                "20 + u_val('perception') + ( (u_effect_intensity('effect_lilin_ruach_drain_side_effects') - 2) * 4) + (u_effect_intensity('effect_lilin_drained_wariness') * 4) - (characters_nearby('radius': 10) * 6)"
+                              ]
+                            },
+                            "y": 100
+                          }
+                        },
+                        "then": [ { "run_eocs": "EOC_XE_LILIN_DRAIN_NPC_TARGET_GOES_HOSTILE", "alpha_talker": "npc", "beta_talker": "u" } ],
+                        "else": [ { "u_add_effect": "effect_lilin_drained_wariness", "duration": "365 days" } ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           },
           {
             "if": {
@@ -249,6 +276,27 @@
         ]
       }
     ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_XE_LILIN_DRAIN_NPC_TARGET_GOES_HOSTILE",
+    "condition": {
+      "or": [
+        { "compare_string": [ "yes", { "npc_val": "xe_lilin_no_second_chances" } ] },
+        {
+          "and": [ { "not": "npc_following" }, { "math": [ "n_npc_trust() <= 5" ] }, { "math": [ "n_npc_value() <= 5" ] } ]
+        }
+      ]
+    },
+    "effect": [
+      { "math": [ "n_npc_fear() += 2" ] },
+      { "math": [ "n_npc_trust() -= 5" ] },
+      { "math": [ "n_npc_value() -= 5" ] },
+      { "math": [ "n_npc_anger() += 5" ] },
+      { "npc_location_variable": { "context_val": "target" } },
+      { "u_cast_spell": { "id": "lilin_ruach_drain_damage_spell" }, "loc": { "context_val": "target" } }
+    ],
+    "false_effect": [ { "open_dialogue": { "topic": "XE_LILIN_DRAIN_NPC_CONFRONT" } } ]
   },
   {
     "type": "effect_on_condition",
@@ -519,79 +567,6 @@
       { "u_make_sound": "You let out a piercing cry!", "type": "alert", "volume": 20 },
       { "u_make_sound": "You let out a piercing cry!", "type": "alert", "volume": 35 },
       { "u_message": "You let out a piercing cry!", "type": "neutral" }
-    ]
-  },
-  {
-    "type": "effect_on_condition",
-    "id": "EOC_LILIN_AOE_LINE_DISEASE",
-    "condition": "has_alpha",
-    "effect": [
-      { "npc_message": "You summon a wind filled with pestilence.", "type": "neutral" },
-      {
-        "u_add_effect": "effect_lilin_supernatural_disease",
-        "duration": [
-          {
-            "math": [
-              "1 + ( (n_vitamin('lilin_ruach_vitamin') * 0.09) * ( (n_has_trait('INFIMMUNE') * 0.25) + 1) * ( (n_has_trait('DISIMMUNE') * 0.25) + 1) * ( (n_has_trait('LILIN_DISEASE_DAMAGE_STRIKES') * 0.35) + 1) )"
-            ]
-          },
-          {
-            "math": [
-              "15 + ( (n_vitamin('lilin_ruach_vitamin') * 0.24) * ( (n_has_trait('INFIMMUNE') * 0.25) + 1) * ( (n_has_trait('DISIMMUNE') * 0.25) + 1) * ( (n_has_trait('LILIN_DISEASE_DAMAGE_STRIKES') * 0.35) + 1) )"
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "type": "effect_on_condition",
-    "id": "EOC_LILIN_DISEASE_ENHANCEMENT_DAMAGE",
-    "effect": [
-      { "npc_message": "You infuse your ruach into the plague-infected <u_name>.", "type": "neutral" },
-      {
-        "u_add_effect": "effect_lilin_supernatural_disease_focused",
-        "duration": [
-          {
-            "math": [
-              "1 + ( (n_vitamin('lilin_ruach_vitamin') * 0.03) * ( (n_has_trait('INFIMMUNE') * 0.25) + 1) * ( (n_has_trait('DISIMMUNE') * 0.25) + 1) * ( (n_has_trait('LILIN_DISEASE_DAMAGE_STRIKES') * 0.35) + 1) )"
-            ]
-          },
-          {
-            "math": [
-              "15 + ( (n_vitamin('lilin_ruach_vitamin') * 0.09) * ( (n_has_trait('INFIMMUNE') * 0.25) + 1) * ( (n_has_trait('DISIMMUNE') * 0.25) + 1) * ( (n_has_trait('LILIN_DISEASE_DAMAGE_STRIKES') * 0.35) + 1) )"
-            ]
-          }
-        ]
-      },
-      {
-        "if": "u_is_character",
-        "then": [
-          {
-            "foreach": "ids",
-            "target": "bodypart",
-            "var": { "context_val": "bodypart" },
-            "effect": [
-              {
-                "if": { "u_has_body_part": { "context_val": "bodypart" } },
-                "then": [
-                  {
-                    "u_deal_damage": "biological",
-                    "amount": { "math": [ "rng(4,8) * max( (n_vitamin('lilin_ruach_vitamin') / 3000), 1)" ] },
-                    "bodypart": { "context_val": "bodypart" }
-                  }
-                ]
-              }
-            ]
-          }
-        ],
-        "else": [
-          {
-            "u_deal_damage": "biological",
-            "amount": { "math": [ "rng(10,35) * max( (n_vitamin('lilin_ruach_vitamin') / 3000), 1)" ] }
-          }
-        ]
-      }
     ]
   },
   {

@@ -6350,9 +6350,9 @@ void vehicle::idle( map &here, bool on_map )
         item_location base = turret_query( *turret ).base();
         // Notify player about status of a turret if they're on the same tile
         if( player_at_controls || player_character.pos_abs( ) == base.pos_abs() ) {
-            base->process( here, &player_character, base.pos_bub( here ) );
+            base->process( here, &player_character, base.pos_bub( here ), base );
         } else {
-            base->process( here, nullptr, base.pos_bub( here ) );
+            base->process( here, nullptr, base.pos_bub( here ), base );
         }
     }
 }

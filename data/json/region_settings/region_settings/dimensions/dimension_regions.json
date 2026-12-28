@@ -67,6 +67,12 @@
   },
   {
     "type": "dimension_region_layout",
+    "id": "containers",
+    "generation_mode": "UNIFORM",
+    "uniform_region": "containers"
+  },
+  {
+    "type": "dimension_region_layout",
     "id": "spider_dimension",
     "generation_mode": "UNIFORM",
     "uniform_region": "spider_dimension"

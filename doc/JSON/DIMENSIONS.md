@@ -4,11 +4,12 @@ Dimensions are defined in `json\region_settings\region_settings\dimensions\dimen
 {
 	"type": "dimension",
 	"id": "default",
-	"region_layout": "default"
+	"region_layout": "default",
+	"landmarks": [ "example_landmark" ]
 }
 ```
 
-Currently they only specify a [region_layout](REGION_LAYOUT.MD).
+They specify a [region_layout](REGION_LAYOUT.MD) and an optional list of `landmarks` (`overmap_landmark` IDs; see [OVERMAP.md](OVERMAP.md#overmap-landmark)) that are planned once when the dimension is initialized.
 
 Dimensions are stored within a save folder, they are mostly disconnected from the "main" dimension, aka the dimension stored above `/dimensions` folder.
 When travelling between them, you aren't travelling as much as you are "switching" which dimension data folder is loaded right now. There's almost no distinction between creating a dimension and loading into it. 

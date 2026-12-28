@@ -60,7 +60,7 @@
     "symbol": ",",
     "flags": [ "RAW", "RAT" ],
     "vitamins": [ [ "calcium", 10 ], [ "iron", 8 ], [ "veggy_allergen", 1 ] ],
-    "fun": -3
+    "fun": -1
   },
   {
     "type": "ITEM",
@@ -142,7 +142,7 @@
     "price_postapoc": "104 cent",
     "material": [ "veggy" ],
     "volume": "1632 ml",
-    "fun": -2,
+    "fun": -4,
     "//": "Actually, not recommended for rats and mice to eat in big quantities because gas but no way to implement that yet, very minor detail though",
     "flags": [ "RAW", "CATTLE", "RABBIT", "RAT", "MOUSE" ],
     "vitamins": [ [ "vitC", "332800 μg" ], [ "iron", "12900 μg" ], [ "calcium", "364 mg" ], [ "veggy_allergen", 1 ] ]
@@ -271,7 +271,7 @@
     "price_postapoc": "10 cent",
     "material": [ "veggy" ],
     "volume": "250 ml",
-    "fun": -12,
+    "fun": -5,
     "flags": [ "RAW", "RABBIT" ],
     "vitamins": [ [ "iron", 8 ], [ "veggy_allergen", 1 ] ]
   },
@@ -313,7 +313,7 @@
     "price_postapoc": "10 cent",
     "material": [ "veggy" ],
     "volume": "250 ml",
-    "fun": -8,
+    "fun": -6,
     "flags": [ "RAW", "RABBIT", "CATTLE" ],
     "smoking_result": "dry_veggy",
     "vitamins": [ [ "calcium", 5 ], [ "iron", 5 ], [ "veggy_allergen", 1 ] ]
@@ -512,7 +512,7 @@
     "price_postapoc": "50 cent",
     "material": [ "veggy" ],
     "volume": "250 ml",
-    "fun": -2,
+    "fun": -3,
     "smoking_result": "dry_veggy",
     "flags": [ "RAW", "RAT", "MOUSE" ],
     "vitamins": [ [ "vitC", "10600 μg" ], [ "iron", "900 μg" ], [ "calcium", "79800 μg" ], [ "veggy_allergen", 1 ] ]
@@ -562,7 +562,7 @@
     "use_action": [ "BLECH" ],
     "flags": [ "CORROSIVE" ],
     "calories": 9,
-    "fun": -15,
+    "fun": -10,
     "weight": "40 g",
     "color": "magenta",
     "symbol": ",",
@@ -589,7 +589,7 @@
     "price_postapoc": "48 cent",
     "material": [ "garlic" ],
     "volume": "45 ml",
-    "fun": -18,
+    "fun": -8,
     "flags": [ "RAW", "PLANTABLE_SEED" ],
     "vitamins": [ [ "vitC", "5400 μg" ], [ "iron", "600 μg" ], [ "calcium", "32400 μg" ], [ "veggy_allergen", 1 ] ],
     "//": "Who in their right mind would eat an entire garlic bulb raw?"
@@ -642,7 +642,7 @@
     "material": [ "veggy" ],
     "volume": "62 ml",
     "flags": [ "EDIBLE_FROZEN", "RAW" ],
-    "fun": -15,
+    "fun": -8,
     "vitamins": [ [ "veggy_allergen", 1 ] ]
   },
   {
@@ -661,7 +661,7 @@
     "price_postapoc": "80 cent",
     "material": [ "veggy" ],
     "volume": "400 ml",
-    "fun": -12,
+    "fun": -8,
     "flags": [ "FREEZERBURN", "RAW" ],
     "vitamins": [ [ "vitC", "62300 μg" ], [ "iron", "1100 μg" ], [ "calcium", "140 mg" ], [ "veggy_allergen", 1 ] ]
   },
@@ -683,7 +683,8 @@
     "material": [ "veggy" ],
     "volume": "1850 ml",
     "flags": [ "FREEZERBURN", "INEDIBLE", "RAW", "CATTLE", "RABBIT", "RAT", "MOUSE" ],
-    "vitamins": [ [ "vitC", "14 mg" ], [ "iron", "2100 μg" ], [ "calcium", "91 mg" ], [ "veggy_allergen", 1 ] ]
+    "vitamins": [ [ "vitC", "14 mg" ], [ "iron", "2100 μg" ], [ "calcium", "91 mg" ], [ "veggy_allergen", 1 ] ],
+    "fun": -2
   },
   {
     "type": "ITEM",
@@ -892,7 +893,7 @@
     "price_postapoc": "12 cent",
     "material": [ "veggy" ],
     "volume": "107 ml",
-    "fun": -12,
+    "fun": -6,
     "flags": [ "FREEZERBURN", "RAW", "RABBIT", "CATTLE" ],
     "smoking_result": "dry_veggy",
     "vitamins": [ [ "vitC", 23 ], [ "calcium", 11 ], [ "iron", 10 ], [ "veggy_allergen", 1 ] ]
@@ -913,7 +914,7 @@
     "price_postapoc": "12 cent",
     "material": [ "veggy" ],
     "volume": "117 ml",
-    "fun": -12,
+    "fun": -5,
     "//": "Apparently toxic to rabbits",
     "flags": [ "FREEZERBURN", "RAW", "CATTLE" ],
     "smoking_result": "dry_veggy",
@@ -931,13 +932,15 @@
     "symbol": "^",
     "healthy": -1,
     "calories": 41,
-    "description": "Raw woody bamboo shoots, they require some preparation before they can be eaten safely.",
+    "description": "Raw, woody bamboo shoots.  They are poisonous raw, and require some preparation before they can be eaten safely.",
     "price": "15 cent",
     "price_postapoc": "12 cent",
     "material": [ "veggy" ],
     "volume": "250 ml",
     "fun": -12,
     "flags": [ "FREEZERBURN", "RAW" ],
+    "use_action": [ "POISON" ],
+    "//": "Raw bamboo shoots contain high levels of cyanogen, which is quite poisonous",
     "smoking_result": "dry_veggy",
     "vitamins": [ [ "vitC", "6 mg" ], [ "iron", "1 mg" ], [ "calcium", "20 mg" ], [ "veggy_allergen", 1 ] ]
   },
@@ -979,7 +982,7 @@
     "price_postapoc": "12 cent",
     "material": [ "veggy" ],
     "volume": "940 ml",
-    "fun": -10,
+    "fun": -1,
     "flags": [ "RAT", "MOUSE" ],
     "smoking_result": "dry_veggy",
     "vitamins": [ [ "vitC", "4 mg" ], [ "iron", "1 mg" ], [ "calcium", "13 mg" ], [ "veggy_allergen", 1 ] ]
@@ -1004,7 +1007,7 @@
     "volume": "9 ml",
     "flags": [ "EDIBLE_FROZEN", "RAW", "IRREPLACEABLE_CONSUMABLE" ],
     "//": "Tea is sold by weight not by volume. 1 kg of tea has a volume of 3,4 liters. We use smaller packs of at least 100 mg. Such a tea has a volume of 340 ml minus package makes it around 320 ml. 3 g per serving makes 33 charges.",
-    "fun": -1,
+    "fun": -6,
     "vitamins": [ [ "veggy_allergen", 1 ] ]
   },
   {
@@ -1104,12 +1107,12 @@
     "comestible_type": "FOOD",
     "symbol": "%",
     "calories": 34,
-    "description": "An weird looking chunk of plant matter that's a shade of yellow and green, with oddly thick fibers.  It smells like a mix of rotted wood and dirt, and it leaks a clear fluid.",
+    "description": "A weird looking chunk of plant matter that's a shade of yellow and green, with oddly thick fibers.  It smells like a mix of rotted wood and dirt, and it leaks a clear fluid.",
     "price": "6 USD",
     "price_postapoc": "0 cent",
     "material": [ "veggy" ],
     "flags": [ "TRADER_AVOID", "RAW" ],
-    "fun": -3,
+    "fun": -10,
     "smoking_result": "dry_veggy",
     "volume": "250 ml",
     "//": "average of broccoli, cabbage, carrot, cattail_stalk, celery, chili_pepper, cucumber, lettuce, onion, pumpkin, raw_dandelion, rhubarb, sugar_beet, tomato, zucchini",
@@ -1129,7 +1132,7 @@
     "description": "A chunk of fungal matter from some sort of alien mushroom creature.  Eating unfamiliar mushrooms is a bad idea.",
     "price": "0 cent",
     "price_postapoc": "0 cent",
-    "fun": -10,
+    "fun": -15,
     "smoking_result": "dry_veggy_tainted",
     "flags": [ "FUNGAL_VECTOR" ]
   },
@@ -1141,7 +1144,7 @@
     "copy-from": "veggy",
     "description": "An assortment of edible-looking wild plants.  Most are quite bitter-tasting.  Some are inedible until cooked.",
     "//": "In real life many root vegetables are mildly toxic until cooked",
-    "fun": -10,
+    "fun": -5,
     "price_postapoc": "10 cent",
     "flags": [ "FREEZERBURN", "RAW" ]
   },
@@ -1164,7 +1167,8 @@
     "longest_side": "22 cm",
     "flags": [ "EATEN_HOT", "CATTLE", "MOUSE", "RAT", "MOUSE" ],
     "smoking_result": "dry_veggy",
-    "vitamins": [ [ "vitC", "35100 μg" ], [ "iron", "700 μg" ], [ "calcium", "31400 μg" ], [ "veggy_allergen", 1 ] ]
+    "vitamins": [ [ "vitC", "35100 μg" ], [ "iron", "700 μg" ], [ "calcium", "31400 μg" ], [ "veggy_allergen", 1 ] ],
+    "fun": -2
   },
   {
     "type": "ITEM",
@@ -1226,7 +1230,7 @@
     "price_postapoc": "10 cent",
     "material": [ "veggy" ],
     "volume": "62 ml",
-    "fun": -10,
+    "fun": -8,
     "use_action": [ "POISON" ],
     "//": "Fiddleheads that haven't been boiled can make you sick.  As they are poisonous here, they will get no CATTLE or RABBIT flag as the poison should not get nullified.",
     "vitamins": [ [ "vitC", 6 ], [ "calcium", 4 ], [ "veggy_allergen", 1 ] ]
@@ -1248,7 +1252,7 @@
     "price_postapoc": "10 cent",
     "material": [ "veggy" ],
     "volume": "45 ml",
-    "fun": -2,
+    "fun": -5,
     "vitamins": [ [ "vitC", 1 ], [ "veggy_allergen", 1 ] ]
   },
   {
@@ -1305,7 +1309,7 @@
     "volume": "221 ml",
     "flags": [ "RAW", "CATTLE", "RABBIT", "RAT", "MOUSE" ],
     "smoking_result": "dry_veggy",
-    "fun": -5,
+    "fun": -2,
     "vitamins": [ [ "vitC", "95700 μg" ], [ "iron", "400 μg" ], [ "calcium", "11900 μg" ], [ "veggy_allergen", 1 ] ]
   },
   {
@@ -1356,7 +1360,7 @@
     "symbol": "6",
     "quench": 2,
     "calories": 60,
-    "fun": -5,
+    "fun": -8,
     "description": "A vegetable from the gourd family, bottle gourds were brought to the Americas by the first Native American settlers crossing the Bering strait.  It can be further prepared to produce a hard, watertight shell, usable as a biodegradable liquid container.  Eating it doesn't look worth it.",
     "volume": "4500 ml",
     "flags": [ "FREEZERBURN", "RAW", "CATTLE", "RABBIT", "RAT" ],
@@ -1383,7 +1387,7 @@
     "flags": [ "RAW", "CATTLE", "RABBIT", "RAT", "MOUSE" ],
     "smoking_result": "dry_veggy",
     "vitamins": [ [ "vitC", "12100 μg" ], [ "iron", "1300 μg" ], [ "calcium", "49300 μg" ], [ "veggy_allergen", 1 ] ],
-    "fun": -8
+    "fun": -5
   },
   {
     "type": "ITEM",
@@ -1405,7 +1409,7 @@
     "flags": [ "RAW" ],
     "smoking_result": "dry_veggy",
     "vitamins": [ [ "vitC", "60500 μg" ], [ "iron", "650 μg" ], [ "calcium", "24650 μg" ], [ "veggy_allergen", 1 ] ],
-    "fun": -5
+    "fun": -3
   },
   {
     "type": "ITEM",
@@ -1521,7 +1525,7 @@
     "flags": [ "RAW", "CATTLE", "RABBIT", "RAT", "MOUSE", "FREEZERBURN" ],
     "smoking_result": "dry_veggy",
     "vitamins": [ [ "vitC", 4 ], [ "iron", 2 ], [ "calcium", 2 ], [ "veggy_allergen", 1 ] ],
-    "fun": -5
+    "fun": -3
   },
   {
     "type": "ITEM",
@@ -1543,7 +1547,7 @@
     "flags": [ "RAW" ],
     "smoking_result": "dry_veggy",
     "vitamins": [ [ "vitC", 4 ], [ "iron", 1 ], [ "calcium", 1 ], [ "veggy_allergen", 1 ] ],
-    "fun": -5
+    "fun": -1
   },
   {
     "type": "ITEM",
@@ -1565,7 +1569,7 @@
     "flags": [ "RAW", "CATTLE", "RABBIT", "RAT", "MOUSE", "FREEZERBURN" ],
     "smoking_result": "dry_veggy",
     "vitamins": [ [ "vitC", 4 ], [ "iron", 2 ], [ "calcium", 2 ], [ "veggy_allergen", 1 ] ],
-    "fun": -5
+    "fun": -3
   },
   {
     "type": "ITEM",
@@ -1609,7 +1613,7 @@
     "flags": [ "RAW" ],
     "smoking_result": "dry_veggy",
     "vitamins": [ [ "vitC", 4 ], [ "iron", 2 ], [ "calcium", 2 ], [ "veggy_allergen", 1 ] ],
-    "fun": -5
+    "fun": -3
   },
   {
     "type": "ITEM",
@@ -1630,7 +1634,7 @@
     "flags": [ "FREEZERBURN", "CATTLE", "RABBIT", "RAT", "MOUSE" ],
     "smoking_result": "dry_veggy",
     "vitamins": [ [ "calcium", 2 ], [ "iron", 4 ], [ "vitC", 3 ], [ "veggy_allergen", 1 ] ],
-    "fun": -5
+    "fun": -3
   },
   {
     "type": "ITEM",
@@ -1651,7 +1655,7 @@
     "flags": [ "FREEZERBURN", "CATTLE", "RABBIT", "RAT", "MOUSE" ],
     "smoking_result": "dry_veggy",
     "vitamins": [ [ "calcium", 2 ], [ "iron", 4 ], [ "vitC", 3 ], [ "veggy_allergen", 1 ] ],
-    "fun": -3
+    "fun": -1
   },
   {
     "type": "ITEM",
@@ -1672,7 +1676,7 @@
     "flags": [ "FREEZERBURN", "CATTLE", "RABBIT", "RAT", "MOUSE" ],
     "smoking_result": "dry_veggy",
     "vitamins": [ [ "calcium", 4 ], [ "iron", 4 ], [ "vitC", 5 ], [ "veggy_allergen", 1 ] ],
-    "fun": -5
+    "fun": -4
   },
   {
     "type": "ITEM",
@@ -1693,7 +1697,7 @@
     "flags": [ "FREEZERBURN", "CATTLE", "RABBIT", "RAT", "MOUSE" ],
     "smoking_result": "dry_veggy",
     "vitamins": [ [ "calcium", 4 ], [ "iron", 4 ], [ "vitC", 5 ], [ "veggy_allergen", 1 ] ],
-    "fun": -5
+    "fun": -2
   },
   {
     "type": "ITEM",
@@ -1712,16 +1716,15 @@
     "price_postapoc": "20 cent",
     "material": [ "veggy" ],
     "volume": "100 ml",
-    "flags": [ "FREEZERBURN", "CATTLE", "RABBIT", "RAT", "MOUSE" ],
+    "flags": [ "INEDIBLE", "CATTLE", "RABBIT", "RAT", "MOUSE" ],
     "smoking_result": "dry_veggy",
-    "vitamins": [ [ "calcium", 2 ], [ "iron", 2 ], [ "vitC", 3 ], [ "veggy_allergen", 1 ] ],
-    "fun": -5
+    "vitamins": [ [ "calcium", 2 ], [ "iron", 2 ], [ "vitC", 3 ], [ "veggy_allergen", 1 ] ]
   },
   {
     "type": "ITEM",
     "subtypes": [ "COMESTIBLE" ],
     "id": "pea",
-    "name": { "str_sp": "pea" },
+    "name": { "str": "handful of peas", "str_pl": "handfuls of peas" },
     "weight": "10 g",
     "color": "green",
     "spoils_in": "2 days",
@@ -1733,9 +1736,8 @@
     "price_postapoc": "5 cent",
     "material": [ "veggy" ],
     "volume": "15 ml",
-    "flags": [ "FREEZERBURN", "CATTLE", "RABBIT", "RAT", "MOUSE" ],
+    "flags": [ "EATEN_HOT", "CATTLE", "RABBIT", "RAT", "MOUSE" ],
     "smoking_result": "dry_veggy",
-    "vitamins": [ [ "calcium", 2 ], [ "iron", 2 ], [ "vitC", 3 ], [ "veggy_allergen", 1 ] ],
-    "fun": -5
+    "vitamins": [ [ "calcium", 2 ], [ "iron", 2 ], [ "vitC", 3 ], [ "veggy_allergen", 1 ] ]
   }
 ]

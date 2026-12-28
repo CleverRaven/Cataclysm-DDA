@@ -633,7 +633,7 @@ item &map::add_item( const tripoint_bub_ms &p, item new_item, int copies )
     // Process foods and temperature tracked items when they are added to the map, here instead of add_item_at()
     // to avoid double processing food during active item processing.
     if( new_item.has_temperature() && !new_item.is_corpse() ) {
-        new_item.process( *this, nullptr, p );
+        new_item.process( *this, nullptr, p, item_location::nowhere );
     }
 
     if( new_item.made_of( phase_id::LIQUID ) && has_flag( ter_furn_flag::TFLAG_SWIMMABLE, p ) ) {
@@ -685,6 +685,19 @@ item &map::add_item( const tripoint_bub_ms &p, item new_item, int copies )
     }
 
     return *new_pos;
+}
+
+std::vector<item_location> map::i_loc_at( const tripoint_bub_ms &p )
+{
+    map_cursor mc( p );
+    std::vector<item_location> ret;
+
+    mc.visit_items( [&ret]( const item_location & node ) {
+        ret.emplace_back( node );
+        return VisitResponse::NEXT;
+    } );
+
+    return ret;
 }
 
 // NOLINTNEXTLINE(readability-make-member-function-const)
@@ -759,24 +772,41 @@ void map::update_lum( item_location &loc, bool add )
 }
 
 template <typename veh_or_map_cursor>
+static item_location build_item_location( const veh_or_map_cursor &cur,
+        const std::vector<item *> &parent_chain, item *target )
+{
+    if( parent_chain.empty() ) {
+        return item_location( cur, target );
+    }
+    item_location loc( cur, parent_chain.front() );
+    for( auto it = std::next( parent_chain.begin() ); it != parent_chain.end(); ++it ) {
+        loc = item_location( loc, *it );
+    }
+    return item_location( loc, target );
+}
+
+template <typename veh_or_map_cursor>
 static bool process_map_items( map &here, item_stack &items, safe_reference<item> &item_ref,
-                               item *parent, const tripoint_bub_ms &location, const veh_or_map_cursor &cur, float insulation,
+                               const std::vector<item *> &parent_chain, const tripoint_bub_ms &location,
+                               const veh_or_map_cursor &cur, float insulation,
                                temperature_flag flag, float spoil_multiplier, bool watertight_container )
 {
-    if( item_ref->process( here, nullptr, location, insulation, flag, spoil_multiplier,
+    const item_location loc = build_item_location( cur, parent_chain, item_ref.get() );
+    if( item_ref->process( here, nullptr, location, loc, insulation, flag, spoil_multiplier,
                            watertight_container, false ) ) {
         // Item is to be destroyed so erase it from the map stack
         // unless it was already destroyed by processing.
+        item_location parent_loc = loc.parent_item();
         if( item_ref ) {
-            item_ref->spill_contents( location );
-            if( parent != nullptr ) {
-                item_location( cur, parent ).remove_item( *item_ref );
+            item_ref->spill_contents( &here, location );
+            if( parent_loc ) {
+                parent_loc.remove_item( *item_ref );
             } else {
                 items.erase( items.get_iterator_from_pointer( item_ref.get() ) );
             }
         }
-        if( parent != nullptr ) {
-            parent->on_contents_changed();
+        if( parent_loc ) {
+            parent_loc.on_contents_changed();
         }
         return true;
     }
@@ -1182,10 +1212,10 @@ void map::process_items_in_submap( submap &current_submap, const tripoint_rel_sm
         bool furniture_is_sealed = has_flag( ter_furn_flag::TFLAG_SEALED, map_location );
 
         map_stack items = i_at( map_location );
-        process_map_items( *this, items, active_item_ref.item_ref, active_item_ref.parent, map_location,
-                           map_cursor( this, map_location ), active_item_ref.insulation(), flag,
-                           spoil_multiplier * active_item_ref.spoil_multiplier(), furniture_is_sealed ||
-                           active_item_ref.has_watertight_container() );
+        process_map_items( *this, items, active_item_ref.item_ref, active_item_ref.parent_chain,
+                           map_location, map_cursor( this, map_location ), active_item_ref.insulation(),
+                           flag, spoil_multiplier * active_item_ref.spoil_multiplier(),
+                           furniture_is_sealed || active_item_ref.has_watertight_container() );
     }
 }
 
@@ -1239,7 +1269,8 @@ void map::process_items_in_vehicle( vehicle &cur_veh, submap &current_submap )
 {
     const bool engine_heater_is_on = cur_veh.has_part( "E_HEATER", true ) && cur_veh.engine_on;
     for( const vpart_reference &vp : cur_veh.get_any_parts( VPFLAG_FLUIDTANK ) ) {
-        vp.part().process_contents( *this, vp.pos_bub( *this ), engine_heater_is_on );
+        vp.part().process_contents( *this, vp.pos_bub( *this ), engine_heater_is_on,
+                                    vehicle_cursor( vp.vehicle(), vp.part_index() ) );
     }
 
     auto cargo_parts = cur_veh.get_parts_including_carried( VPFLAG_CARGO );
@@ -1290,9 +1321,10 @@ void map::process_items_in_vehicle( vehicle &cur_veh, submap &current_submap )
             }
         }
         bool in_tank = pt.info().has_flag( VPFLAG_FLUIDTANK );
-        if( !process_map_items( *this, items, active_item_ref.item_ref, active_item_ref.parent, item_loc,
-                                item_cur, it_insulation, flag, active_item_ref.spoil_multiplier(), in_tank ||
-                                active_item_ref.has_watertight_container() ) ) {
+        if( !process_map_items( *this, items, active_item_ref.item_ref, active_item_ref.parent_chain,
+                                item_loc, item_cur, it_insulation, flag,
+                                active_item_ref.spoil_multiplier(),
+                                in_tank || active_item_ref.has_watertight_container() ) ) {
             // If the item was NOT destroyed, we can skip the remainder,
             // which handles fallout from the vehicle being damaged.
             continue;

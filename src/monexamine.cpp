@@ -406,7 +406,7 @@ void cull( monster &z )
         add_msg( _( "You don't have a cutting tool." ) );
         return;
     }
-    z.apply_damage( nullptr, bodypart_id( "torso" ), z.get_hp() );
+    z.apply_damage( nullptr, body_part_torso, z.get_hp() );
 }
 
 void add_leash( monster &z )

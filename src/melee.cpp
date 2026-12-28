@@ -2344,9 +2344,9 @@ std::string Character::melee_special_effects( Creature &t, damage_instance &d, i
         add_msg_if_player( m_bad, _( "The %s cuts your hand!" ), weap.tname() );
         damage_instance di = damage_instance();
         di.add_damage( damage_cut, weap.damage_melee( damage_cut ) );
-        deal_damage( nullptr, bodypart_id( "hand_r" ), di );
+        deal_damage( nullptr, body_part_hand_r, di );
         if( weap.is_two_handed( *this ) ) { // Hurt left hand too, if it was big
-            deal_damage( nullptr, bodypart_id( "hand_l" ), di );
+            deal_damage( nullptr, body_part_hand_l, di );
         }
     }
 
@@ -2376,10 +2376,10 @@ std::string Character::melee_special_effects( Creature &t, damage_instance &d, i
         // Take damage
         damage_instance di = damage_instance();
         di.add_damage( damage_cut, std::clamp( rng( 0, vol * 2 ), 0, 7 ) );
-        deal_damage( nullptr, bodypart_id( "arm_r" ), di );
+        deal_damage( nullptr, body_part_arm_r, di );
         if( weap.is_two_handed( *this ) ) { // Hurt left arm too, if it was big
             //redeclare shatter_dam because deal_damage mutates it
-            deal_damage( nullptr, bodypart_id( "arm_l" ), di );
+            deal_damage( nullptr, body_part_arm_l, di );
         }
         d.add_damage( damage_cut, rng( 0, 5 + static_cast<int>( vol * 1.5 ) ) ); // Hurt the monster extra
         remove_weapon();

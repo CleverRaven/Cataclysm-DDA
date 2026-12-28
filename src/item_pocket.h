@@ -319,7 +319,8 @@ class item_pocket
          * Is part of the recursive call of item::process. see that function for additional comments
          * NOTE: this destroys the items that get processed
          */
-        void process( map &here, Character *carrier, const tripoint_bub_ms &pos, float insulation = 1,
+        void process( map &here, Character *carrier, const tripoint_bub_ms &pos,
+                      const item_location &parent_loc, float insulation = 1,
                       temperature_flag flag = temperature_flag::NORMAL, float spoil_multiplier_parent = 1.0f,
                       bool watertight_container = false );
 

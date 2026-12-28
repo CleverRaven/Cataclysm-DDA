@@ -30,7 +30,8 @@
       {
         "to_wound": "headache_small",
         "time": [ "30 minutes", "90 minutes" ],
-        "message": "Your headache isn't quite as bad anymore."
+        "message": "Your headache isn't quite as bad anymore.",
+        "flags": [ "NATURAL_HEALING" ]
       }
     ],
     "wound_progression": [ { "id": "headache_severe", "chance": 15 } ],
@@ -48,7 +49,14 @@
     "damage_required": [ 21, 35 ],
     "pain": [ 7, 15 ],
     "mod_values": [ { "type": "PAIN", "rate": "2 minutes", "amount": 1, "cap_min": 23, "cap_max": 40 } ],
-    "progress_timer": [ { "to_wound": "headache", "time": [ "15 minutes", "45 minutes" ], "message": "Your headache isn't so awful now." } ],
+    "progress_timer": [
+      {
+        "to_wound": "headache",
+        "time": [ "15 minutes", "45 minutes" ],
+        "message": "Your headache isn't so awful now.",
+        "flags": [ "NATURAL_HEALING" ]
+      }
+    ],
     "wound_progression": [ { "id": "headache_extreme", "chance": 10 } ],
     "limb_scores": [ { "score": "balance", "mod": 0.2 }, { "score": "vision", "mod": 0.36 }, { "score": "reaction", "mod": 0.4 } ],
     "whitelist_body_part_types": [ "head" ]
@@ -65,7 +73,12 @@
     "pain": [ 10, 20 ],
     "mod_values": [ { "type": "PAIN", "rate": "1 minutes", "amount": 1, "cap_min": 41, "cap_max": 80 } ],
     "progress_timer": [
-      { "to_wound": "headache_severe", "time": [ "5 minutes", "30 minutes" ], "message": "Your headache isn't so awful now." }
+      {
+        "to_wound": "headache_severe",
+        "time": [ "5 minutes", "30 minutes" ],
+        "message": "Your headache isn't so awful now.",
+        "flags": [ "NATURAL_HEALING" ]
+      }
     ],
     "limb_scores": [ { "score": "balance", "mod": 0.6 }, { "score": "vision", "mod": 0.5 }, { "score": "reaction", "mod": 0.7 } ],
     "whitelist_body_part_types": [ "head" ]

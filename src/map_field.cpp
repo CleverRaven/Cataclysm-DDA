@@ -841,8 +841,8 @@ static void field_processor_fd_push_items( const tripoint_bub_ms &p, field_entry
                     add_msg_if_player_sees( newp, _( "A %1$s hits %2$s!" ), tmp.tname(), n->get_name() );
                     n->check_dead_state( &pd.here );
                 } else if( monster *const mon = creatures.creature_at<monster>( newp ) ) {
-                    mon->apply_damage( nullptr, bodypart_id( "torso" ),
-                                       6 - mon->get_armor_type( damage_bash, bodypart_id( "torso" ) ) );
+                    mon->apply_damage( nullptr, body_part_torso,
+                                       6 - mon->get_armor_type( damage_bash, body_part_torso ) );
                     add_msg_if_player_sees( newp, _( "A %1$s hits the %2$s!" ), tmp.tname(), mon->name() );
                     mon->check_dead_state( &pd.here );
                 }
@@ -1494,12 +1494,12 @@ void map::player_in_field( Character &you )
                     for( const bodypart_id &bp : you.get_ground_contact_bodyparts( true ) ) {
                         total_damage += burn_body_part( you, cur, bp, 2 );
                     }
-                    total_damage += burn_body_part( you, cur, bodypart_id( "torso" ), 2 );
+                    total_damage += burn_body_part( you, cur, body_part_torso, 2 );
                     // Less arms = less ability to keep upright
                     if( ( !you.has_two_arms_lifting() && one_in( 4 ) ) || one_in( 2 ) ) {
-                        total_damage += burn_body_part( you, cur, bodypart_id( "arm_l" ), 1 );
-                        total_damage += burn_body_part( you, cur, bodypart_id( "arm_r" ), 1 );
-                        total_damage += burn_body_part( you, cur, bodypart_id( "head" ), 1 );
+                        total_damage += burn_body_part( you, cur, body_part_arm_l, 1 );
+                        total_damage += burn_body_part( you, cur, body_part_arm_r, 1 );
+                        total_damage += burn_body_part( you, cur, body_part_head, 1 );
                     }
                 }
 
@@ -1635,17 +1635,17 @@ void map::player_in_field( Character &you )
         if( ft == fd_tear_gas ) {
             // Tear gas will both give you teargas disease and/or blind you.
             if( ( cur.get_field_intensity() > 1 || !one_in( 3 ) ) && ( !inside || one_in( 3 ) ) ) {
-                you.add_env_effect( effect_teargas, bodypart_id( "mouth" ), 5, 20_seconds );
+                you.add_env_effect( effect_teargas, body_part_mouth, 5, 20_seconds );
             }
             if( cur.get_field_intensity() > 1 && ( !inside || one_in( 3 ) ) ) {
-                you.add_env_effect( effect_blind, bodypart_id( "eyes" ), cur.get_field_intensity() * 2,
+                you.add_env_effect( effect_blind, body_part_eyes, cur.get_field_intensity() * 2,
                                     10_seconds );
             }
         }
         if( ft == fd_fungal_haze ) {
             if( !you.has_trait( trait_M_IMMUNE ) && ( !inside || one_in( 4 ) ) ) {
-                you.add_env_effect( effect_fungus, bodypart_id( "mouth" ), 4, 10_minutes, true );
-                you.add_env_effect( effect_fungus, bodypart_id( "eyes" ), 4, 10_minutes, true );
+                you.add_env_effect( effect_fungus, body_part_mouth, 4, 10_minutes, true );
+                you.add_env_effect( effect_fungus, body_part_eyes, 4, 10_minutes, true );
             }
         }
 
@@ -1670,9 +1670,9 @@ void map::player_in_field( Character &you )
                 if( !you.has_flag( json_flag_HEATSINK ) ) {
                     you.add_msg_player_or_npc( m_bad, _( "You're torched by flames!" ),
                                                _( "<npcname> is torched by flames!" ) );
-                    you.deal_damage( nullptr, bodypart_id( "leg_l" ), damage_instance( damage_heat, rng( 2, 6 ) ) );
-                    you.deal_damage( nullptr, bodypart_id( "leg_r" ), damage_instance( damage_heat, rng( 2, 6 ) ) );
-                    you.deal_damage( nullptr, bodypart_id( "torso" ), damage_instance( damage_heat, rng( 4, 9 ) ) );
+                    you.deal_damage( nullptr, body_part_leg_l, damage_instance( damage_heat, rng( 2, 6 ) ) );
+                    you.deal_damage( nullptr, body_part_leg_r, damage_instance( damage_heat, rng( 2, 6 ) ) );
+                    you.deal_damage( nullptr, body_part_torso, damage_instance( damage_heat, rng( 4, 9 ) ) );
                     you.check_dead_state( this );
                 } else {
                     you.add_msg_player_or_npc( _( "These flames do not burn you." ),
@@ -1683,7 +1683,7 @@ void map::player_in_field( Character &you )
         if( ft == fd_electricity ) {
             // Small universal damage based on intensity, only if not electroproofed and not in vehicle.
             if( cur.get_field_intensity() > 0 && !you.is_elec_immune() && !you.in_vehicle ) {
-                const bodypart_id &main_part = bodypart_id( "torso" );
+                const bodypart_id &main_part = body_part_torso;
                 const int dmg = std::max( 1, rng( cur.get_field_intensity() / 2, cur.get_field_intensity() ) );
                 const int main_part_damage = you.deal_damage( nullptr, main_part,
                                              damage_instance( damage_electric, dmg ) ).total_damage();
@@ -1730,7 +1730,7 @@ void map::player_in_field( Character &you )
             } else {
                 you.add_msg_player_or_npc( m_bad, _( "The incendiary melts into your skin!" ),
                                            _( "The incendiary melts into <npcname>s skin!" ) );
-                you.add_effect( effect_onfire, 8_turns, bodypart_id( "torso" ) );
+                you.add_effect( effect_onfire, 8_turns, body_part_torso );
                 you.hurtall( rng( 2, 6 ), nullptr );
             }
         }
@@ -1740,16 +1740,16 @@ void map::player_in_field( Character &you )
             if( !inside ) {
                 // Full body suits protect you from the effects of the gas.
                 if( !( you.worn_with_flag( json_flag_GAS_PROOF ) &&
-                       you.get_env_resist( bodypart_id( "mouth" ) ) >= 15 &&
-                       you.get_env_resist( bodypart_id( "eyes" ) ) >= 15 ) ) {
+                       you.get_env_resist( body_part_mouth ) >= 15 &&
+                       you.get_env_resist( body_part_eyes ) >= 15 ) ) {
                     const int intensity = cur.get_field_intensity();
-                    bool inhaled = you.add_env_effect( effect_poison, bodypart_id( "mouth" ), 5,
+                    bool inhaled = you.add_env_effect( effect_poison, body_part_mouth, 5,
                                                        intensity * 1_minutes );
                     if( you.has_trait( trait_THRESH_MYCUS ) || you.has_trait( trait_THRESH_MARLOSS ) ||
                         ( ft == fd_insecticidal_gas &&
                           ( you.has_trait( trait_THRESH_INSECT ) ||
                             you.has_trait( trait_THRESH_SPIDER ) ) ) ) {
-                        inhaled |= you.add_env_effect( effect_badpoison, bodypart_id( "mouth" ), 5, intensity * 1_minutes );
+                        inhaled |= you.add_env_effect( effect_badpoison, body_part_mouth, 5, intensity * 1_minutes );
                         you.hurtall( rng( intensity, intensity * 2 ), nullptr );
                         you.add_msg_if_player( m_bad, _( "The %s burns your skin." ), cur.name() );
                     }
@@ -1887,7 +1887,7 @@ void map::monster_in_field( monster &z )
         if( cur_field_type == fd_acid ) {
             if( !z.flies() ) {
                 const int d = rng( cur.get_field_intensity(), cur.get_field_intensity() * 3 );
-                z.deal_damage( nullptr, bodypart_id( "torso" ), damage_instance( damage_acid, d ) );
+                z.deal_damage( nullptr, body_part_torso, damage_instance( damage_acid, d ) );
                 z.check_dead_state( this );
             }
 
@@ -2046,7 +2046,7 @@ void map::monster_in_field( monster &z )
             // We don't want to increase dam, but deal a separate hit so that it can apply effects
             const int field_dmg = std::max( 1, rng( cur.get_field_intensity() / 2,
                                                     cur.get_field_intensity() ) );
-            z.deal_damage( nullptr, bodypart_id( "torso" ), damage_instance( damage_electric, field_dmg ) );
+            z.deal_damage( nullptr, body_part_torso, damage_instance( damage_electric, field_dmg ) );
         }
         if( cur_field_type == fd_fatigue ) {
             if( rng( 0, 2 ) < cur.get_field_intensity() ) {

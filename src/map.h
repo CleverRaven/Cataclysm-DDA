@@ -971,6 +971,9 @@ class map
         // make sure a vehicle that is split across z-levels is properly supported
         // calls displace_vehicle() and shouldn't be called from displace_vehicle
         void level_vehicle( vehicle &veh );
+        // move water under wheels. true if moved
+        bool displace_water( const tripoint_bub_ms &dp );
+
         // Returns the wheel area of the vehicle multiplied by traction of the surface
         // When ignore_movement_modifiers is set to true, it returns the area of the wheels touching the ground
         // TODO: Remove the ugly sinking vehicle hack
@@ -1428,6 +1431,10 @@ class map
         map_stack i_at( const point_bub_ms &p ) {
             return i_at( tripoint_bub_ms( p, abs_sub.z() ) );
         }
+
+        // visits all items, including whatever is in containers in the visited items
+        std::vector<item_location> i_loc_at( const tripoint_bub_ms &p );
+
         item liquid_from( const tripoint_bub_ms &p ) const;
         void i_clear( const tripoint_bub_ms &p );
         void i_clear( const point_bub_ms &p ) {

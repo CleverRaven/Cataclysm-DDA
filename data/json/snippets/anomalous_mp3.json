@@ -80,5 +80,22 @@
       "You feel the warmth of a lit up fireplace.",
       "You hear dripping water."
     ]
+  },
+  {
+    "type": "snippet",
+    "category": "anomalous_mp3_player_reverberation_listener_containers",
+    "text": [
+      "You hear rain on metal noise.",
+      "You hear distant screaming.",
+      "You feel something pass over you.",
+      "You feel the need to protect.. something.",
+      "You feel the stars overhead burning your many eyes.",
+      "You feel the need to kill anything moving.",
+      "You feel at peace as you slowly expand.",
+      "You see red lines on the horizon.",
+      "You see insectoid limbs, claws.",
+      "You blink, you..",
+      "There's something above you, it's.."
+    ]
   }
 ]

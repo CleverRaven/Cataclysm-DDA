@@ -3691,6 +3691,24 @@
     ]
   },
   {
+    "id": "test_watertight_open_container_10L",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "copy-from": "test_watertight_open_sealed_container_1L",
+    "volume": "10120 ml",
+    "pocket_data": [
+      {
+        "pocket_type": "CONTAINER",
+        "rigid": true,
+        "watertight": true,
+        "open_container": true,
+        "max_contains_volume": "10 L",
+        "max_item_volume": "10 L",
+        "max_contains_weight": "40 kg"
+      }
+    ]
+  },
+  {
     "id": "test_watertight_open_sealed_multipocket_container_2x1L",
     "type": "ITEM",
     "subtypes": [ "ARMOR" ],
@@ -5734,6 +5752,28 @@
     "description": "A test powered tool with fast CUT speed when charged.",
     "qualities": [ [ "SCREW", 1 ] ],
     "charged_qualities": [ { "id": "CUT", "level": 2, "speed": 0.3 } ]
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "COMESTIBLE" ],
+    "id": "test_garlic",
+    "name": { "str": "garlic bulb" },
+    "weight": "18 g",
+    "color": "white",
+    "spoils_in": "360 days",
+    "comestible_type": "FOOD",
+    "symbol": "%",
+    "quench": -18,
+    "calories": 24,
+    "description": "A pungent garlic bulb.  Popular as a seasoning for its strong flavor.  Can be disassembled into cloves.",
+    "price": "12 cent",
+    "price_postapoc": "48 cent",
+    "material": [ "garlic" ],
+    "volume": "45 ml",
+    "fun": -18,
+    "flags": [ "RAW", "PLANTABLE_SEED" ],
+    "vitamins": [ [ "vitC", "5400 μg" ], [ "iron", "600 μg" ], [ "calcium", "32400 μg" ], [ "veggy_allergen", 1 ] ],
+    "//": "Who in their right mind would eat an entire garlic bulb raw?"
   },
   {
     "id": "test_multimag_gun",

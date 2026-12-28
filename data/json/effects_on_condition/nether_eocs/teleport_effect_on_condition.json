@@ -3,7 +3,13 @@
     "type": "effect_on_condition",
     "id": "EOC_DIMENSION_TELE_SICKNESS",
     "//": "for uncontrolled/wild teleports across dimensions - anywhere you'd expect there to be very bad effects",
-    "condition": { "u_has_trait": "PORTAL_DEPENDENT" },
+    "condition": {
+      "or": [
+        { "u_has_trait": "PORTAL_DEPENDENT" },
+        { "u_has_flag": "IMPERIAL_ROAD_TRAVELER" },
+        { "test_eoc": "EOC_CONDITION_MOM_TELEPORT_IMMUNITY_POSITIVE" }
+      ]
+    },
     "effect": { "u_message": "You shrug off a brief moment of disorientation.  You're somewhere else.", "type": "good" },
     "false_effect": [
       { "math": [ "_tele_sickness_dur = time(' 20 minutes')" ] },
@@ -41,7 +47,14 @@
     "type": "effect_on_condition",
     "id": "EOC_DIMENSION_TELE_SICKNESS_WEAK",
     "//": "for 'controlled' teleports, like those between parts of the Labyrinth, or via the Portal Storm Entity - where you just get physically disoriented",
-    "condition": { "or": [ { "u_has_trait": "anti_shape" }, { "u_has_trait": "PORTAL_DEPENDENT" } ] },
+    "condition": {
+      "or": [
+        { "u_has_trait": "anti_shape" },
+        { "u_has_trait": "PORTAL_DEPENDENT" },
+        { "u_has_flag": "IMPERIAL_ROAD_TRAVELER" },
+        { "test_eoc": "EOC_CONDITION_MOM_TELEPORT_IMMUNITY_POSITIVE" }
+      ]
+    },
     "effect": { "u_message": "You shrug off a brief wave of nausea.", "type": "good" },
     "false_effect": [ { "u_add_effect": "nausea", "duration": 60 }, { "u_message": "You feel nauseated.", "type": "bad" } ]
   }

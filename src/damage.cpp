@@ -676,7 +676,7 @@ dealt_damage_instance::dealt_damage_instance()
     for( const damage_type &dt : damage_type::get_all() ) {
         dealt_dams.emplace( dt.id, 0 );
     }
-    bp_hit  = bodypart_id( "torso" );
+    bp_hit  = body_part_torso;
 }
 
 void dealt_damage_instance::set_damage( const damage_type_id &dt, int amount )

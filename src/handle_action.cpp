@@ -1059,12 +1059,12 @@ avatar::smash_result avatar::smash( tripoint_bub_ms &smashp )
                     weapon->spill_contents( pos_bub() );
                     sounds::sound( pos_bub(), 24, sounds::sound_t::combat, "CRACK!", true, "smash",
                                    "glass" );
-                    deal_damage( nullptr, bodypart_id( "hand_r" ), damage_instance( damage_cut,
+                    deal_damage( nullptr, body_part_hand_r, damage_instance( damage_cut,
                                  rng( 0,
                                       vol ) ) );
                     if( vol > 20 ) {
                         // Hurt left arm too, if it was big
-                        deal_damage( nullptr, bodypart_id( "hand_l" ), damage_instance( damage_cut,
+                        deal_damage( nullptr, body_part_hand_l, damage_instance( damage_cut,
                                      rng( 0, static_cast<int>( vol * .5 ) ) ) );
                     }
                     remove_weapon();
@@ -1794,12 +1794,17 @@ static void fire()
     }
     // offer to draw a gun from worn holster
     std::vector<std::string> options;
-    std::vector<std::function<void()>> actions;
+    std::vector<std::pair<item_location, bool>> actions;
     you.worn.fire_options( you, options, actions );
     if( !options.empty() ) {
         int sel = uilist( _( "Draw what?" ), options );
         if( sel >= 0 ) {
-            actions[sel]();
+            // if the item is a holster or slung over the shoulder
+            if( actions[sel].second ) {
+                you.invoke_item( actions[sel].first, "holster" );
+            } else {
+                you.wield( actions[sel].first );
+            }
             return;
         }
     }

@@ -1430,6 +1430,7 @@
     "color": "white",
     "symbol": "`",
     "description": "A piece of paper.  Can be used to start fires.",
+    "ascii_picture": "paper",
     "price": "0 cent",
     "price_postapoc": "0 cent",
     "material": [ "paper" ],
