@@ -32,7 +32,7 @@
         "//": "for EoC wound removal",
         "to_wound": "bionic_wound_damaged_plate_small",
         "time": [ "2 hours", "4 hours" ],
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "message": "Some damaged plating has been partially repaired."
       }
     ],
@@ -55,7 +55,7 @@
         "//": "for EoC wound removal",
         "to_wound": "bionic_wound_damaged_plate_medium",
         "time": [ "2 hours", "4 hours" ],
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "message": "Some broken plating has been partially repaired."
       }
     ],
@@ -105,7 +105,7 @@
         "//": "for EoC wound removal",
         "to_wound": "partial_bionic_wound_damaged_plate_small",
         "time": [ "2 hours", "4 hours" ],
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "message": "Some damaged plating has been partially repaired."
       }
     ],
@@ -129,7 +129,7 @@
         "//": "for EoC wound removal",
         "to_wound": "partial_bionic_wound_damaged_plate_medium",
         "time": [ "2 hours", "4 hours" ],
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "message": "Some broken plating has been partially repaired."
       }
     ],
@@ -656,7 +656,7 @@
         "//": "for EoC wound removal",
         "to_wound": "bionic_wound_damaged_plate_bad",
         "time": [ "2 hours", "4 hours" ],
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "message": "Your broken bionic frame has been repaired!  The plating around the mended parts is still damaged."
       }
     ],
@@ -692,7 +692,7 @@
         "//": "for EoC wound removal",
         "to_wound": "partial_bionic_wound_damaged_plate_bad",
         "time": [ "2 hours", "4 hours" ],
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "message": "Your mangled cyberframe has been repaired!  The plating around the mended parts is still damaged."
       }
     ],
@@ -738,7 +738,7 @@
         "//": "for EoC wound removal - time is set purposefully low, so that if you get insanely lucky with nanobots etc., it can seal up your leak",
         "to_wound": "partial_bionic_wound_broken_cyberframe",
         "time": [ "5 minutes", "15 minutes" ],
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "message": "Your cyberframe breach has been sealed!"
       }
     ],
@@ -763,7 +763,7 @@
         "//": "for EoC wound removal",
         "to_wound": "bionic_wound_damaged_plate_bad",
         "time": [ "1 hours", "3 hours" ],
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "message": "A damaged circuit has been completely repaired!"
       }
     ],
@@ -786,7 +786,7 @@
         "//": "for EoC wound removal",
         "to_wound": "bionic_wound_damaged_plate_bad",
         "time": [ "1 hours", "3 hours" ],
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "message": "A damaged actuator has been completely repaired!"
       }
     ],
@@ -817,7 +817,7 @@
         "//": "for EoC wound removal",
         "to_wound": "bionic_wound_damaged_plate_bad",
         "time": [ "1 hours", "3 hours" ],
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "message": "A damaged sensor has been completely repaired!"
       }
     ],
@@ -840,7 +840,7 @@
         "//": "for EoC wound removal",
         "to_wound": "bionic_wound_damaged_plate_bad",
         "time": [ "1 hours", "3 hours" ],
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "message": "Some destroyed wires have been completely repaired!"
       }
     ],
@@ -875,7 +875,7 @@
         "//": "for EoC wound removal",
         "to_wound": "bionic_wound_damaged_plate_bad",
         "time": [ "1 hours", "3 hours" ],
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "message": "A damaged hydraulics system has been completely repaired!"
       }
     ],

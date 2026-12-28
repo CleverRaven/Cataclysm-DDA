@@ -78,7 +78,16 @@
       { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -5 },
       { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -5 }
     ],
-    "periodic_message": { "message": "Your gouge on your %s is bleeding!", "rate": "60 seconds" },
+    "periodic_message": { "message": "The gouge on your %s is bleeding!", "rate": "60 seconds" },
+    "progress_timer": [
+      {
+        "//": "for EoC healing",
+        "to_wound": "scratch_3",
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "time": [ "2 minutes", "2 minutes" ],
+        "message": "The gouge on your %s stops bleeding."
+      }
+    ],
     "blacklist_body_part_types": [ "sensor" ],
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
   },
@@ -110,7 +119,16 @@
       { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -8 },
       { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -8 }
     ],
-    "periodic_message": { "message": "Your cut on your %s is bleeding!", "rate": "60 seconds" },
+    "periodic_message": { "message": "The cut on your %s is bleeding!", "rate": "60 seconds" },
+    "progress_timer": [
+      {
+        "//": "for EoC healing",
+        "to_wound": "cut_1",
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "time": [ "2 minutes", "2 minutes" ],
+        "message": "The cut on your %s stops bleeding."
+      }
+    ],
     "blacklist_body_part_types": [ "sensor" ],
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
   },
@@ -142,7 +160,16 @@
       { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -13 },
       { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -13 }
     ],
-    "periodic_message": { "message": "Your gash on your %s is bleeding!", "rate": "40 seconds" },
+    "periodic_message": { "message": "The gash on your %s is bleeding!", "rate": "40 seconds" },
+    "progress_timer": [
+      {
+        "//": "for EoC healing",
+        "to_wound": "cut_2",
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "time": [ "7 minutes", "7 minutes" ],
+        "message": "The gash on your %s stops bleeding."
+      }
+    ],
     "blacklist_body_part_types": [ "sensor" ],
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
   },
@@ -174,7 +201,16 @@
       { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -18 },
       { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -18 }
     ],
-    "periodic_message": { "message": "Your life-threatening gash on your %s is bleeding!", "rate": "20 seconds" },
+    "periodic_message": { "message": "The life-threatening gash on your %s is bleeding!", "rate": "20 seconds" },
+    "progress_timer": [
+      {
+        "//": "for EoC healing",
+        "to_wound": "cut_3_infectious",
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "time": [ "13 minutes", "13 minutes" ],
+        "message": "The life-threatening gash on your %s stops bleeding."
+      }
+    ],
     "blacklist_body_part_types": [ "sensor" ],
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
   },
@@ -268,7 +304,12 @@
     ],
     "periodic_message": { "message": "", "rate": "999 hours" },
     "progress_timer": [
-      { "to_wound": "scratch_3", "time": [ "2 minutes", "2 minutes" ], "message": "Your gouge on your %s stops bleeding." }
+      {
+        "to_wound": "scratch_3",
+        "time": [ "2 minutes", "2 minutes" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
+        "message": "Your gouge on your %s stops bleeding."
+      }
     ],
     "wound_progression": [ { "id": "bleeding_scratch_3", "chance": 100 } ]
   },
@@ -285,7 +326,14 @@
       { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -6 }
     ],
     "periodic_message": { "message": "You can see the bandage over your wound growing a deeper red slowly.", "rate": "1 minutes" },
-    "progress_timer": [ { "to_wound": "cut_1", "time": [ "2 minutes", "2 minutes" ], "message": "Your cut on your %s stops bleeding." } ],
+    "progress_timer": [
+      {
+        "to_wound": "cut_1",
+        "time": [ "2 minutes", "2 minutes" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
+        "message": "Your cut on your %s stops bleeding."
+      }
+    ],
     "wound_progression": [ { "id": "bleeding_cut_1", "chance": 100 } ]
   },
   {
@@ -301,7 +349,14 @@
       { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -11 }
     ],
     "periodic_message": { "message": "You can see the bandage over your wound growing a deeper red quickly.", "rate": "1 minutes" },
-    "progress_timer": [ { "to_wound": "cut_2", "time": [ "7 minutes", "7 minutes" ], "message": "Your gash on your %s stops bleeding." } ],
+    "progress_timer": [
+      {
+        "to_wound": "cut_2",
+        "time": [ "7 minutes", "7 minutes" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
+        "message": "Your gash on your %s stops bleeding."
+      }
+    ],
     "wound_progression": [ { "id": "bleeding_cut_2", "chance": 100 } ]
   },
   {
@@ -321,6 +376,7 @@
       {
         "to_wound": "cut_3_infectious",
         "time": [ "13 minutes", "13 minutes" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "Your life-threatening gash on your %s stops bleeding."
       }
     ],
