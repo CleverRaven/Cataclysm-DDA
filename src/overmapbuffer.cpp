@@ -1137,27 +1137,51 @@ pf::simple_path<tripoint_abs_omt> overmapbuffer::get_travel_path(
 bool overmapbuffer::reveal_route( const tripoint_abs_omt &source, const tripoint_abs_omt &dest,
                                   int radius, bool road_only )
 {
-    static const int RADIUS = 4;            // Maximal radius of search (in overmaps)
-    static const point_rel_omt O( RADIUS * OMAPX,
-                                  RADIUS * OMAPY );   // half-height of the area to search in
+    static constexpr int max_om_radius = 4; // Maximal radius of search (in overmaps)
+    static constexpr int margin_omt = OMAPX / 2;
+    static constexpr int max_new_oms = 6;
 
     if( source.is_invalid() || dest.is_invalid() ) {
         return false;
     }
 
-    // Local source - center of the local area
-    const point_rel_omt start( O );
-    // To convert local coordinates to global ones
-    const tripoint_abs_omt base = source - start;
-    // Local destination - relative to base
+    const point_rel_omt delta = ( dest - source ).xy();
+    if( std::abs( delta.x() ) >= max_om_radius * OMAPX ||
+        std::abs( delta.y() ) >= max_om_radius * OMAPY ) {
+        return false;
+    }
+
+    const int bound_min_x = std::max( source.x() - max_om_radius * OMAPX,
+                                      std::min( source.x(), dest.x() ) - margin_omt );
+    const int bound_max_x = std::min( source.x() + max_om_radius * OMAPX - 1,
+                                      std::max( source.x(), dest.x() ) + margin_omt );
+    const int bound_min_y = std::max( source.y() - max_om_radius * OMAPY,
+                                      std::min( source.y(), dest.y() ) - margin_omt );
+    const int bound_max_y = std::min( source.y() + max_om_radius * OMAPY - 1,
+                                      std::max( source.y(), dest.y() ) + margin_omt );
+
+    // Base coordinate of the tight search box
+    const tripoint_abs_omt base( bound_min_x, bound_min_y, source.z() );
+    // Local source and destination relative to base
+    const point_rel_omt start = ( source - base ).xy();
     const point_rel_omt finish = ( dest - base ).xy();
+    const point_rel_omt box_size( bound_max_x - bound_min_x + 1,
+                                  bound_max_y - bound_min_y + 1 );
 
-    const auto get_ter_at = [&]( const point_rel_omt & p ) {
-        return ter( base + p );
-    };
+    const point_abs_om source_om = project_to<coords::om>( source.xy() );
+    const point_abs_om dest_om = project_to<coords::om>( dest.xy() );
+    // So detours around rivers/cities can still route without generating overmaps behind dest.
+    const int om_pad_x = source_om.x() == dest_om.x() ? 1 : 0;
+    const int om_pad_y = source_om.y() == dest_om.y() ? 1 : 0;
+    const inclusive_rectangle<point_abs_om> allowed_gen_oms(
+        point_abs_om( std::min( source_om.x(), dest_om.x() ) - om_pad_x,
+                      std::min( source_om.y(), dest_om.y() ) - om_pad_y ),
+        point_abs_om( std::max( source_om.x(), dest_om.x() ) + om_pad_x,
+                      std::max( source_om.y(), dest_om.y() ) + om_pad_y ) );
+    int newly_generated_oms = 0;
 
-    const oter_id oter = get_ter_at( start );
-    const auto connection = overmap_connections::guess_for( oter );
+    const oter_id start_oter = ter( source );
+    const auto connection = overmap_connections::guess_for( start_oter );
 
     if( !connection ) {
         return false;
@@ -1167,7 +1191,15 @@ bool overmapbuffer::reveal_route( const tripoint_abs_omt &source, const tripoint
         [&]( pf::directed_node<point_rel_omt> cur,
     const std::optional<pf::directed_node<point_rel_omt>> & ) {
         int cost = 0;
-        const oter_id oter = get_ter_at( cur.pos );
+        const tripoint_abs_omt abs_pos = base + cur.pos;
+        const point_abs_om om_pos = project_to<coords::om>( abs_pos.xy() );
+        if( !has( om_pos ) ) {
+            if( !allowed_gen_oms.contains( om_pos ) || newly_generated_oms >= max_new_oms ) {
+                return pf::node_score::rejected;
+            }
+            ++newly_generated_oms;
+        }
+        const oter_id oter = ter( abs_pos );
         if( !connection->has( oter ) ) {
             if( road_only ) {
                 return pf::node_score::rejected;
@@ -1183,7 +1215,7 @@ bool overmapbuffer::reveal_route( const tripoint_abs_omt &source, const tripoint
     };
 
     // TODO: use overmapbuffer::get_travel_path() with appropriate params instead
-    const auto path = pf::greedy_path( start, finish, 2 * O, estimate );
+    const auto path = pf::greedy_path( start, finish, box_size, estimate );
 
     for( const auto &node : path.nodes ) {
         reveal( base + node.pos, radius );

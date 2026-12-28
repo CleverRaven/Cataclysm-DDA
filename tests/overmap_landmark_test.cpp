@@ -1338,3 +1338,97 @@ TEST_CASE( "large_planned_landmarks_place_reliably", "[overmap][landmark]" )
         CHECK( count_special_tiles( ocean_om, overmap_special_test_ocean_planned_special ) == 16 );
     }
 }
+
+TEST_CASE( "reveal_route_bounds_overmap_generation", "[overmap][landmark]" )
+{
+    on_out_of_scope cleanup( []() {
+        overmap_buffer.clear();
+    } );
+
+    const oter_id road_id( "road_nesw" );
+    const oter_id field_id( "field" );
+
+    SECTION( "out-of-range destination bails without generating overmaps" ) {
+        overmap_buffer.clear();
+        overmap_buffer.global_state.landmarks_planned = true;
+
+        const point_abs_om source_om( 0, 0 );
+        const point_abs_om far_om( 5, 0 );
+        const tripoint_abs_omt src =
+            project_combine( source_om, tripoint_om_omt( 90, 90, 0 ) );
+        const tripoint_abs_omt dst =
+            project_combine( far_om, tripoint_om_omt( 90, 90, 0 ) );
+
+        const int count_before = overmap_buffer.global_state.overmap_count;
+        CHECK_FALSE( overmap_buffer.reveal_route( src, dst, 1, true ) );
+        CHECK( overmap_buffer.global_state.overmap_count == count_before );
+        CHECK_FALSE( overmap_buffer.has( source_om ) );
+        CHECK_FALSE( overmap_buffer.has( point_abs_om( 1, 0 ) ) );
+        CHECK_FALSE( overmap_buffer.has( far_om ) );
+    }
+
+    SECTION( "disconnected road keeps generation bounded to corridor" ) {
+        overmap_buffer.clear();
+        overmap_buffer.global_state.landmarks_planned = true;
+
+        for( int x = -3; x <= 5; ++x ) {
+            for( int y = -5; y <= 3; ++y ) {
+                overmap_buffer.global_state.placed_regions.insert_or_assign(
+                    tripoint_abs_om( x, y, 0 ), region_settings_test_region_waterless );
+            }
+        }
+
+        const point_abs_om source_om( 0, 0 );
+        const point_abs_om dest_om( 2, -2 );
+        overmap &src_om_ref = overmap_buffer.get( source_om );
+        overmap &dst_om_ref = overmap_buffer.get( dest_om );
+
+        for( int x = 90; x < OMAPX; ++x ) {
+            src_om_ref.ter_set( tripoint_om_omt( x, 90, 0 ), road_id );
+        }
+        src_om_ref.ter_set( tripoint_om_omt( 89, 90, 0 ), field_id );
+        src_om_ref.ter_set( tripoint_om_omt( 90, 89, 0 ), field_id );
+        src_om_ref.ter_set( tripoint_om_omt( 90, 91, 0 ), field_id );
+
+        dst_om_ref.ter_set( tripoint_om_omt( 90, 90, 0 ), road_id );
+        dst_om_ref.ter_set( tripoint_om_omt( 89, 90, 0 ), field_id );
+        dst_om_ref.ter_set( tripoint_om_omt( 91, 90, 0 ), field_id );
+        dst_om_ref.ter_set( tripoint_om_omt( 90, 89, 0 ), field_id );
+        dst_om_ref.ter_set( tripoint_om_omt( 90, 91, 0 ), field_id );
+
+        const tripoint_abs_omt src =
+            project_combine( source_om, tripoint_om_omt( 90, 90, 0 ) );
+        const tripoint_abs_omt dst =
+            project_combine( dest_om, tripoint_om_omt( 90, 90, 0 ) );
+
+        CHECK_FALSE( overmap_buffer.reveal_route( src, dst, 1, true ) );
+        CHECK_FALSE( overmap_buffer.has( point_abs_om( -3, 0 ) ) );
+        CHECK_FALSE( overmap_buffer.has( point_abs_om( 0, 3 ) ) );
+        CHECK_FALSE( overmap_buffer.has( point_abs_om( 5, -2 ) ) );
+        CHECK_FALSE( overmap_buffer.has( point_abs_om( 2, -5 ) ) );
+    }
+
+    SECTION( "connected road on same overmap reveals route" ) {
+        overmap_buffer.clear();
+        overmap_buffer.global_state.landmarks_planned = true;
+
+        const point_abs_om source_om( 0, 0 );
+        overmap_buffer.global_state.placed_regions.insert_or_assign(
+            tripoint_abs_om( source_om, 0 ), region_settings_test_region_waterless );
+        overmap &src_om_ref = overmap_buffer.get( source_om );
+
+        for( int x = 90; x <= 100; ++x ) {
+            src_om_ref.ter_set( tripoint_om_omt( x, 90, 0 ), road_id );
+        }
+
+        const tripoint_abs_omt src =
+            project_combine( source_om, tripoint_om_omt( 90, 90, 0 ) );
+        const tripoint_abs_omt dst =
+            project_combine( source_om, tripoint_om_omt( 100, 90, 0 ) );
+        const tripoint_abs_omt mid =
+            project_combine( source_om, tripoint_om_omt( 95, 90, 0 ) );
+
+        CHECK( overmap_buffer.reveal_route( src, dst, 1, true ) );
+        CHECK( overmap_buffer.seen( mid ) != om_vision_level::unseen );
+    }
+}
