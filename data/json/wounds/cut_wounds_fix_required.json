@@ -6,7 +6,7 @@
     "type": "wound_fix",
     "description": "Thoroughly clean the wound with a large volume of clean saline or water.  You'll need clean hands, a syringe to flush with, and the appropriate skill so as to not push debris or infectious agents deeper into the wound.",
     "time": "5 minutes",
-    "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": true } ],
+    "skills": [ { "skill": "firstaid", "level": 5, "is_mandatory": true } ],
     "wounds_applicable": [ "cut_3_infectious" ],
     "requirements": [ [ "wound_flush", 4 ], [ "wound_flush_tools", 1 ], [ "wound_wash_hands", 1 ] ],
     "proficiencies": [
