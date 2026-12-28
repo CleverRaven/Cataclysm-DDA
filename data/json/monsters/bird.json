@@ -767,5 +767,31 @@
     "copy-from": "mon_chicken_chick",
     "upgrades": { "age_grow": 112, "into": "mon_guinea_fowl" },
     "//": "16 weeks to develop adult plumage and reach maturity."
+  },
+  {
+    "id": "mon_turkey_vulture",
+    "type": "MONSTER",
+    "name": { "str": "turkey vulture" },
+    "description": "A large bird native to most of the Americas.  Its pink head is bald and the body is covered with dark plumage.",
+    "copy-from": "mon_bird_flying_base",
+    "volume": "2.7 L",
+    "weight": "2 kg",
+    "harvest": "bird_small",
+    "//": "Weight based on National Park Service average.  Speed based on 40mph estimate or twice human running speed",
+    "hp": 6,
+    "speed": 150,
+    "color": "brown",
+    "reproduction": { "baby_type": { "baby_egg": "egg_turkey_vulture" }, "baby_count": 2, "baby_timer": 151 }
+  },
+  {
+    "id": "mon_turkey_vulture_chick",
+    "type": "MONSTER",
+    "copy-from": "mon_generic_chick",
+    "petfood": {
+      "food": [ "BIRDFOOD" ],
+      "feed": "The %s seems to like you!  It runs around your legs and seems friendly.",
+      "pet": "The %s runs around your leg."
+    },
+    "upgrades": { "age_grow": 300, "into": "mon_turkey_vulture" }
   }
 ]
