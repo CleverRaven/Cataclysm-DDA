@@ -673,20 +673,7 @@
           }
         ]
       },
-      {
-        "foreach": "ids",
-        "target": "bodypart",
-        "var": { "context_val": "bodypart" },
-        "effect": [
-          {
-            "if": { "u_has_body_part": { "context_val": "bodypart" } },
-            "then": {
-              "u_mod_wounds": { "math": [ "( (u_vitamin('lilin_ruach_vitamin') + 1200) * rng(30,60))" ] },
-              "target_part": { "context_val": "bodypart" }
-            }
-          }
-        ]
-      }
+      { "u_mod_wounds": { "math": [ "( (u_vitamin('lilin_ruach_vitamin') + 1200) * rng(30,60))" ] } }
     ],
     "false_effect": [
       {
