@@ -13,7 +13,7 @@
   },
   {
     "type": "overmap_landmark",
-    "id": ";",
+    "id": "landmark_tacoma",
     "overmap_special_id": "ranch_camp",
     "allowed_areas": [ { "min": [ -3, -3 ], "max": [ 0, 0 ] } ],
     "excluded_areas": [ { "min": [ -2, -2 ], "max": [ 0, 0 ] } ],
