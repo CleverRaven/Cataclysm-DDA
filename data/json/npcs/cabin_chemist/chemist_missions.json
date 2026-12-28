@@ -92,7 +92,7 @@
     "has_generic_rewards": true,
     "dialogue": {
       "describe": "Go negotiate a trade agreement.",
-      "offer": "I was out scavenging recently, and I found one of those old evac shelters.  Turns out the computer was still on and it had an address for a refugee center.  I think my skills might be useful to them, for helping maintain medical supplies and whatnot, so I want you to head over there and see if they're interested.  I'd do it myself, but I need to look after this place.",
+      "offer": "I was out scavenging recently, and I found one of those old evac shelters.  There was a map in there and it had an address for a refugee center.  I think my skills might be useful to them, for helping maintain medical supplies and whatnot, so I want you to head over there and see if they're interested.  I'd do it myself, but I need to look after this place.",
       "advice": "It should be pretty simple making the deal, but I'd recommend taking a car over there myself.",
       "accepted": "I'll be here when you get back.  Good luck!",
       "rejected": "Please?  This is really important to me.",
