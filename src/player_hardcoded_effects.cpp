@@ -257,7 +257,7 @@ static void eff_fun_bleed( Character &u, effect &it )
             // piece together the final displayed message here instead of inline, for readability's sake
             // format the chosen string with the relevant variables to make it human-readable, then translate everything we have so far
             // we maintain a generic part-less fallback just in case the effect is added without a target body part, in order to avoid crashes
-            const std::string final_message = bp != bodypart_str_id::NULL_ID() ? string_format(
+            const std::string final_message = bp != bodypart_id::NULL_ID() ? string_format(
                                                   suffer_string.translated(),
                                                   blood_str, body_part_name( bp ) ) : _( "You lose some blood." );
             // display the final message
@@ -593,7 +593,7 @@ static void eff_fun_datura( Character &u, effect &it )
                 _( "You dissolve into beautiful paroxysms of energy.  Life fades from your nebulae and you are no more." ) );
         }
         get_event_bus().send<event_type::dies_from_drug_overdose>( u.getID(), it.get_id() );
-        u.set_part_hp_cur( bodypart_id( "torso" ), 0 );
+        u.set_part_hp_cur( body_part_torso, 0 );
     }
 }
 
@@ -622,7 +622,7 @@ static void eff_fun_hypovolemia( Character &u, effect &it )
                                      _( "<npcname> has a sudden heart attack!" ) );
             get_event_bus().send<event_type::dies_from_hypovolemia>( u.getID() );
         }
-        u.set_part_hp_cur( bodypart_id( "torso" ), 0 );
+        u.set_part_hp_cur( body_part_torso, 0 );
     };
     // this goes first because beyond minimum threshold you just die without delay,
     // while stage 4 is on a timer check with an rng grace period
@@ -673,10 +673,10 @@ static void eff_fun_hypovolemia( Character &u, effect &it )
                 case 4: {
                     warning = _( "You are sweating profusely, but you feel cold." );
                     const units::temperature_delta delta = -2_C_delta * intense;
-                    u.mod_part_temp_conv( bodypart_id( "hand_l" ), delta );
-                    u.mod_part_temp_conv( bodypart_id( "hand_r" ), delta );
-                    u.mod_part_temp_conv( bodypart_id( "foot_l" ), delta );
-                    u.mod_part_temp_conv( bodypart_id( "foot_r" ), delta );
+                    u.mod_part_temp_conv( body_part_hand_l, delta );
+                    u.mod_part_temp_conv( body_part_hand_r, delta );
+                    u.mod_part_temp_conv( body_part_foot_l, delta );
+                    u.mod_part_temp_conv( body_part_foot_r, delta );
                     break;
                 }
                 case 5:
@@ -723,20 +723,20 @@ static void eff_fun_redcells_anemia( Character &u, effect &it )
                                  _( "You cannot breathe and your body gives out!" ),
                                  _( "<npcname> gasps for air and dies!" ) );
         get_event_bus().send<event_type::dies_from_redcells_loss>( u.getID() );
-        u.set_part_hp_cur( bodypart_id( "torso" ), 0 );
+        u.set_part_hp_cur( body_part_torso, 0 );
     }
     if( one_in( 900 / intense ) && !u.in_sleep_state() ) {
         // level 1 symptoms are cold limbs, pale skin, and weakness
         switch( dice( 1, 9 ) ) {
             case 1:
                 u.add_msg_if_player( m_bad, _( "Your hands feel unusually cold." ) );
-                u.mod_part_temp_conv( bodypart_id( "hand_l" ), -4_C_delta );
-                u.mod_part_temp_conv( bodypart_id( "hand_r" ), -4_C_delta );
+                u.mod_part_temp_conv( body_part_hand_l, -4_C_delta );
+                u.mod_part_temp_conv( body_part_hand_r, -4_C_delta );
                 break;
             case 2:
                 u.add_msg_if_player( m_bad, _( "Your feet feel unusually cold." ) );
-                u.mod_part_temp_conv( bodypart_id( "foot_l" ), -4_C_delta );
-                u.mod_part_temp_conv( bodypart_id( "foot_r" ), -4_C_delta );
+                u.mod_part_temp_conv( body_part_foot_l, -4_C_delta );
+                u.mod_part_temp_conv( body_part_foot_r, -4_C_delta );
                 break;
             case 3:
                 u.add_msg_if_player( m_bad, _( "Your skin looks very pale." ) );
@@ -1173,7 +1173,7 @@ void Character::hardcoded_effects( effect &it )
         }
         if( one_in( 6144 ) ) {
             mod_daily_health( -10, -100 );
-            apply_damage( nullptr, bodypart_id( "head" ), rng( 0, 1 ) );
+            apply_damage( nullptr, body_part_head, rng( 0, 1 ) );
             if( !has_effect( effect_visuals ) ) {
                 add_msg_if_player( m_bad, _( "Your vision is getting fuzzy." ) );
                 schedule_effect( effect_visuals, rng( 1_minutes, 60_minutes ) );
@@ -1181,7 +1181,7 @@ void Character::hardcoded_effects( effect &it )
         }
         if( one_in( 24576 ) ) {
             mod_daily_health( -10, -100 );
-            apply_damage( nullptr, bodypart_id( "head" ), rng( 1, 2 ) );
+            apply_damage( nullptr, body_part_head, rng( 1, 2 ) );
             if( !is_blind() && !sleeping ) {
                 add_msg_if_player( m_bad, _( "Your vision goes black!" ) );
                 schedule_effect( effect_blind, rng( 5_turns, 20_turns ) );
@@ -1336,7 +1336,7 @@ void Character::hardcoded_effects( effect &it )
             // PAUSE_BODYPART_INFECTION is the same but only if it's on the same bodypart as the infection
             bool paused_infections = has_flag( json_flag_PAUSE_INFECTIONS );
             if( !paused_infections ) {
-                if( bp != bodypart_str_id::NULL_ID() ) {
+                if( bp != bodypart_id::NULL_ID() ) {
                     for( const effect &eff : get_effects_from_bp( bp ) ) {
                         if( eff.has_flag( json_flag_PAUSE_BODYPART_INFECTION ) ) {
                             paused_infections = true;

@@ -263,12 +263,12 @@ void memorial_logger::write_text_memorial( std::ostream &file,
     };
 
     file << _( "Final HP:" ) << eol;
-    limb_hp( _( " Head: %d/%d" ), bodypart_id( "head" ) );
-    limb_hp( _( "Torso: %d/%d" ), bodypart_id( "torso" ) );
-    limb_hp( _( "L Arm: %d/%d" ), bodypart_id( "arm_l" ) );
-    limb_hp( _( "R Arm: %d/%d" ), bodypart_id( "arm_r" ) );
-    limb_hp( _( "L Leg: %d/%d" ), bodypart_id( "leg_l" ) );
-    limb_hp( _( "R Leg: %d/%d" ), bodypart_id( "leg_r" ) );
+    limb_hp( _( " Head: %d/%d" ), body_part_head );
+    limb_hp( _( "Torso: %d/%d" ), body_part_torso );
+    limb_hp( _( "L Arm: %d/%d" ), body_part_arm_l );
+    limb_hp( _( "R Arm: %d/%d" ), body_part_arm_r );
+    limb_hp( _( "L Leg: %d/%d" ), body_part_leg_l );
+    limb_hp( _( "R Leg: %d/%d" ), body_part_leg_r );
     file << eol;
 
     //Stats

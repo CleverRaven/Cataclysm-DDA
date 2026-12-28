@@ -17,6 +17,7 @@
           "EOC_CHECK_GAMEBEGIN_BIOKIN_RECIPE_OVERCOME_PAIN",
           "EOC_CHECK_GAMEBEGIN_BIOKIN_RECIPE_BREATH_SKIN",
           "EOC_CHECK_GAMEBEGIN_BIOKIN_RECIPE_DASH",
+          "EOC_CHECK_GAMEBEGIN_BIOKIN_RECIPE_HURLING_PUNCH",
           "EOC_CHECK_GAMEBEGIN_BIOKIN_RECIPE_FLEXIBILITY",
           "EOC_CHECK_GAMEBEGIN_BIOKIN_RECIPE_ADRENALINE",
           "EOC_CHECK_GAMEBEGIN_BIOKIN_RECIPE_ARMOR_SKIN",
@@ -56,6 +57,12 @@
     "id": "EOC_CHECK_GAMEBEGIN_BIOKIN_RECIPE_DASH",
     "condition": { "and": [ { "u_has_trait": "BIOKINETIC" }, { "math": [ "u_spell_level('biokin_dash') >= 0" ] } ] },
     "effect": [ { "u_learn_recipe": "practice_biokin_dash" } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_CHECK_GAMEBEGIN_BIOKIN_RECIPE_HURLING_PUNCH",
+    "condition": { "and": [ { "u_has_trait": "BIOKINETIC" }, { "math": [ "u_spell_level('biokin_hurling_punch') >= 0" ] } ] },
+    "effect": [ { "u_learn_recipe": "practice_biokin_hurling_punch" } ]
   },
   {
     "type": "effect_on_condition",

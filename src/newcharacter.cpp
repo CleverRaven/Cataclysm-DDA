@@ -21,6 +21,7 @@
 #include "achievement.h"
 #include "addiction.h"
 #include "bionics.h"
+#include "bodypart.h"
 #include "calendar_ui.h"
 #include "cata_imgui.h"
 #include "cata_path.h"
@@ -78,8 +79,8 @@
 #include "translation.h"
 #include "translations.h"
 #include "type_id.h"
-#include "uilist.h"
 #include "ui_manager.h"
+#include "uilist.h"
 #include "units_utility.h"
 #include "veh_type.h"
 #include "worldfactory.h"
@@ -1233,7 +1234,7 @@ void draw_stat_details( avatar &u )
             u.recalc_hp();
             u.set_stored_kcal( u.get_healthy_kcal() );
             description_str =
-                string_format( _( "Base HP: %d" ), u.get_part_hp_max( bodypart_id( "head" ) ) )
+                string_format( _( "Base HP: %d" ), u.get_part_hp_max( body_part_head ) )
                 + string_format( _( "\nCarry weight: %.1f %s" ), convert_weight( u.weight_capacity() ),
                                  weight_units() )
                 + string_format( _( "\nResistance to knock down effect when hit: %.1f" ), u.stability_roll() )

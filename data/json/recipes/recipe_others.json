@@ -714,7 +714,11 @@
     "result_mult": 6,
     "autolearn": true,
     "using": [ [ "blacksmithing_standard", 4 ] ],
-    "proficiencies": [ { "proficiency": "prof_metalworking" }, { "proficiency": "prof_blacksmithing" } ],
+    "proficiencies": [
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_wiremaking", "required": true }
+    ],
     "components": [ [ [ "lc_steel_lump", 1 ] ] ]
   },
   {
@@ -732,9 +736,9 @@
     "autolearn": true,
     "qualities": [ { "id": "ANVIL", "level": 3 }, { "id": "HAMMER", "level": 3 } ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
+      { "proficiency": "prof_metalworking", "required": true },
       { "proficiency": "prof_blacksmithing" },
-      { "proficiency": "prof_wiremaking" }
+      { "proficiency": "prof_wiremaking", "required": true }
     ],
     "tools": [
       [ [ "metalworking_tongs_any", 1, "LIST" ] ],
@@ -757,7 +761,11 @@
     "result_mult": 6,
     "autolearn": true,
     "using": [ [ "blacksmithing_standard", 4 ] ],
-    "proficiencies": [ { "proficiency": "prof_metalworking" }, { "proficiency": "prof_blacksmithing" } ],
+    "proficiencies": [
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_wiremaking", "required": true }
+    ],
     "components": [ [ [ "mc_steel_lump", 1 ] ] ]
   },
   {
@@ -775,9 +783,9 @@
     "autolearn": true,
     "qualities": [ { "id": "ANVIL", "level": 3 }, { "id": "HAMMER", "level": 3 } ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
+      { "proficiency": "prof_metalworking", "required": true },
       { "proficiency": "prof_blacksmithing" },
-      { "proficiency": "prof_wiremaking" }
+      { "proficiency": "prof_wiremaking", "required": true }
     ],
     "tools": [
       [ [ "metalworking_tongs_any", 1, "LIST" ] ],
@@ -800,7 +808,11 @@
     "result_mult": 6,
     "autolearn": true,
     "using": [ [ "blacksmithing_standard", 4 ] ],
-    "proficiencies": [ { "proficiency": "prof_metalworking" }, { "proficiency": "prof_blacksmithing" } ],
+    "proficiencies": [
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_wiremaking", "required": true }
+    ],
     "components": [ [ [ "hc_steel_lump", 1 ] ] ]
   },
   {
@@ -818,9 +830,9 @@
     "autolearn": true,
     "qualities": [ { "id": "ANVIL", "level": 3 }, { "id": "HAMMER", "level": 3 } ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
+      { "proficiency": "prof_metalworking", "required": true },
       { "proficiency": "prof_blacksmithing" },
-      { "proficiency": "prof_wiremaking" }
+      { "proficiency": "prof_wiremaking", "required": true }
     ],
     "tools": [
       [ [ "metalworking_tongs_any", 1, "LIST" ] ],
@@ -843,7 +855,12 @@
     "result_mult": 6,
     "autolearn": true,
     "using": [ [ "blacksmithing_standard", 4 ], [ "carbon", 1 ] ],
-    "proficiencies": [ { "proficiency": "prof_metalworking" }, { "proficiency": "prof_blacksmithing" } ],
+    "proficiencies": [
+      { "proficiency": "prof_metalworking", "required": true },
+      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_hardening" },
+      { "proficiency": "prof_wiremaking", "required": true }
+    ],
     "components": [ [ [ "lc_steel_lump", 1 ] ] ]
   },
   {
@@ -862,9 +879,10 @@
     "qualities": [ { "id": "ANVIL", "level": 3 }, { "id": "HAMMER", "level": 3 } ],
     "using": [ [ "carbon", 1 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
+      { "proficiency": "prof_metalworking", "required": true },
       { "proficiency": "prof_blacksmithing" },
-      { "proficiency": "prof_wiremaking" }
+      { "proficiency": "prof_hardening" },
+      { "proficiency": "prof_wiremaking", "required": true }
     ],
     "tools": [
       [ [ "metalworking_tongs_any", 1, "LIST" ] ],
@@ -888,9 +906,11 @@
     "autolearn": true,
     "using": [ [ "blacksmithing_standard", 4 ], [ "carbon", 1 ] ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
+      { "proficiency": "prof_metalworking", "required": true },
       { "proficiency": "prof_blacksmithing" },
-      { "proficiency": "prof_tempering", "skill_penalty": 1 }
+      { "proficiency": "prof_hardening" },
+      { "proficiency": "prof_tempering", "skill_penalty": 1 },
+      { "proficiency": "prof_wiremaking", "required": true }
     ],
     "tools": [ [ [ "swage", -1 ] ], [ [ "metal_tank", -1 ] ], [ [ "water", -120 ], [ "water_clean", -120 ] ] ],
     "components": [ [ [ "steel_lump_any", 1, "LIST" ], [ "steel_chunk_any", 4, "LIST" ], [ "scrap", 20 ] ] ]
@@ -910,10 +930,11 @@
     "autolearn": true,
     "qualities": [ { "id": "ANVIL", "level": 3 }, { "id": "HAMMER", "level": 3 } ],
     "proficiencies": [
-      { "proficiency": "prof_metalworking" },
+      { "proficiency": "prof_metalworking", "required": true },
       { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_hardening" },
       { "proficiency": "prof_tempering", "skill_penalty": 1 },
-      { "proficiency": "prof_wiremaking" }
+      { "proficiency": "prof_wiremaking", "required": true }
     ],
     "tools": [
       [ [ "metalworking_tongs_any", 1, "LIST" ] ],

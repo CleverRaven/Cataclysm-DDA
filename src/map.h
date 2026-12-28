@@ -21,7 +21,6 @@
 #include <vector>
 
 #include "active_item_cache.h"
-#include "bodypart.h"
 #include "calendar.h"
 #include "cata_small_literal_vector.h"
 #include "cata_type_traits.h"
@@ -913,6 +912,8 @@ class map
         VehicleList get_vehicles();
         bool place_vehicle( std::unique_ptr<vehicle> &&new_vehicle );
         void add_vehicle_to_cache( vehicle * );
+        void for_noisy_vehicle( const std::function<void( const vehicle & )> &fn );
+        bool has_moving_vehicles();
         void clear_vehicle_point_from_cache( vehicle *veh, const tripoint_bub_ms &pt );
         // clears all vehicle level caches
         void clear_vehicle_level_caches();
@@ -1429,6 +1430,10 @@ class map
         map_stack i_at( const point_bub_ms &p ) {
             return i_at( tripoint_bub_ms( p, abs_sub.z() ) );
         }
+
+        // visits all items, including whatever is in containers in the visited items
+        std::vector<item_location> i_loc_at( const tripoint_bub_ms &p );
+
         item liquid_from( const tripoint_bub_ms &p ) const;
         void i_clear( const tripoint_bub_ms &p );
         void i_clear( const point_bub_ms &p ) {

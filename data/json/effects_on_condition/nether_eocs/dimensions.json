@@ -44,7 +44,8 @@
       { "alter_timed_events": "gozu_hell_stay" },
       "next_weather",
       { "give_achievement": "achievement_return_from_gozu_hell" },
-      { "clear_dimension": "gozu_hell" }
+      { "clear_dimension": "gozu_hell" },
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS" }
     ]
   }
 ]

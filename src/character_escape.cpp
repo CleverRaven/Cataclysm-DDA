@@ -233,8 +233,26 @@ bool Character::try_remove_grab( bool attacking )
         int grab_break_factor = has_grab_break_tec() ? 10 : 0;
         const tripoint_range<tripoint_bub_ms> &surrounding = here.points_in_radius( pos_bub(), 1, 0 );
 
+        // turbo dirty hack, previously grabbing (and tests)
+        // relied on body parts being in a very specific order
+        // now bodyparts are strings, therefore map types properly sort them,
+        // and apparently the loop below is not order agnostic
+        std::vector<std::reference_wrapper<const effect>> grabs = get_effects_with_flag( json_flag_GRAB );
+        std::sort( grabs.begin(), grabs.end(),
+        []( const effect & a, const effect & b ) {
+            const body_part_type &bp_a = *a.get_bp();
+            const body_part_type &bp_b = *b.get_bp();
+            if( bp_a.is_vital != bp_b.is_vital ) {
+                return bp_a.is_vital;
+            }
+            if( bp_a.hit_size != bp_b.hit_size ) {
+                return bp_a.hit_size > bp_b.hit_size;
+            }
+            return bp_a.id < bp_b.id;
+        } );
+
         // Iterate through all our grabs and attempt to break them one by one
-        for( const effect &eff : get_effects_with_flag( json_flag_GRAB ) ) {
+        for( const effect &eff : grabs ) {
             float escape_chance = 1.0f;
             float grabber_roll = static_cast<float>( eff.get_intensity() );
             // We need to figure out which monster is responsible for this grab early for good messaging
@@ -242,7 +260,7 @@ bool Character::try_remove_grab( bool attacking )
             monster *grabber = nullptr;
             for( const tripoint_bub_ms loc : surrounding ) {
                 monster *mon = creatures.creature_at<monster>( loc );
-                if( mon && mon->is_grabbing( eff.get_bp().id() ) ) {
+                if( mon && mon->is_grabbing( eff.get_bp() ) ) {
                     add_msg_debug( debugmode::DF_MATTACK, "Grabber %s found", mon->name() );
                     grabber = mon;
                     break;
@@ -317,7 +335,7 @@ bool Character::try_remove_grab( bool attacking )
             // Every attempt burns some stamina - maybe some moves?
             burn_energy_arms( -5 * eff.get_intensity() );
             if( x_in_y( escape_chance, grabber_roll ) ) {
-                grabber->remove_grab( eff.get_bp().id() );
+                grabber->remove_grab( eff.get_bp() );
                 add_msg_debug( debugmode::DF_MATTACK, "Removed grab effect %s from monster %s",
                                eff.get_bp()->name, grabber->name() );
 

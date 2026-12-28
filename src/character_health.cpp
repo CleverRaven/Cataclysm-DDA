@@ -326,7 +326,7 @@ bool Character::is_dead_state() const
         }
     }
     if( !has_vitals ) {
-        debugmsg( _( "WARNING!  %s has no vital part and is invincible." ), disp_name() );
+        debugmsg( "WARNING!  %s has no vital part and is invincible.", disp_name() );
     }
     return false;
 }
@@ -359,16 +359,16 @@ void Character::expose_to_disease( const diseasetype_id &dis_type )
     if( healt_thresh && healt_thresh.value() < get_lifestyle() ) {
         return;
     }
-    const std::set<bodypart_str_id> &bps = dis_type->affected_bodyparts;
+    const std::set<bodypart_id> &bps = dis_type->affected_bodyparts;
     if( !bps.empty() ) {
-        for( const bodypart_str_id &bp : bps ) {
-            add_effect( dis_type->symptoms, rng( dis_type->min_duration, dis_type->max_duration ), bp.id(),
+        for( const bodypart_id &bp : bps ) {
+            add_effect( dis_type->symptoms, rng( dis_type->min_duration, dis_type->max_duration ), bp,
                         false,
                         rng( dis_type->min_intensity, dis_type->max_intensity ) );
         }
     } else {
         add_effect( dis_type->symptoms, rng( dis_type->min_duration, dis_type->max_duration ),
-                    bodypart_str_id::NULL_ID(),
+                    bodypart_id::NULL_ID(),
                     false,
                     rng( dis_type->min_intensity, dis_type->max_intensity ) );
     }
@@ -387,13 +387,13 @@ void Character::recalc_hp()
 void Character::calc_all_parts_hp( float hp_mod, float hp_adjustment, int str_max, int dex_max,
                                    int per_max, int int_max, int healthy_mod, int fat_to_max_hp )
 {
-    for( std::pair<const bodypart_str_id, bodypart> &part : body ) {
+    for( std::pair<const bodypart_id, bodypart> &part : body ) {
         int new_max = ( part.first->base_hp + str_max * part.first->hp_mods.str_mod + dex_max *
                         part.first->hp_mods.dex_mod + int_max * part.first->hp_mods.int_mod + per_max *
                         part.first->hp_mods.per_mod + part.first->hp_mods.health_mod * healthy_mod + fat_to_max_hp +
                         hp_adjustment ) * hp_mod;
 
-        if( has_trait( trait_GLASSJAW ) && part.first == body_part_head ) {
+        if( has_trait( trait_GLASSJAW ) && part.first->has_type( bp_type::head ) ) {
             new_max *= 0.8;
         }
 
@@ -1138,7 +1138,7 @@ void Character::on_damage_of_type( const effect_source &source, int adjusted_dam
                     }
                 }
                 // Add the effect globally if defined
-                add_effect( source, eff.id, 1_turns * scaled_dur, eff.global ? bodypart_str_id::NULL_ID() : bp,
+                add_effect( source, eff.id, 1_turns * scaled_dur, eff.global ? bodypart_id::NULL_ID() : bp,
                             false, scaled_int );
             }
         }
@@ -1156,8 +1156,8 @@ void Character::on_damage_of_type( const effect_source &source, int adjusted_dam
                 info.has_flag( json_flag_BIONIC_FAULTY ) ) {
                 continue;
             }
-            const std::map<bodypart_str_id, size_t> &bodyparts = info.occupied_bodyparts;
-            if( bodyparts.find( bp.id() ) != bodyparts.end() ) {
+            const std::map<bodypart_id, size_t> &bodyparts = info.occupied_bodyparts;
+            if( bodyparts.find( bp ) != bodyparts.end() ) {
                 const int bp_hp = get_part_hp_cur( bp );
                 // The chance to incapacitate is as high as 50% if the attack deals damage equal to one third of the body part's current health.
                 if( x_in_y( adjusted_damage * 3, bp_hp ) && one_in( 2 ) ) {
@@ -1195,13 +1195,8 @@ void Character::regen( int rate_multiplier )
         int healing_apply = roll_remainder( rate_multiplier * heal_rate );
         if( healing_apply > 0 ) {
             for( const bodypart_id &healed_part : get_all_body_parts() ) {
-                int hp_max = get_part_hp_max( healed_part );
-                float wound_dmg = 0.f;
-
-                for( const wound &wd : get_part( healed_part )->get_wounds() ) {
-                    wound_dmg += wd.get_hp_damage();
-                }
-                hp_max -= static_cast<int>( std::lround( wound_dmg ) );
+                const int hp_max = get_part_hp_max( healed_part ) -
+                                   get_part( healed_part )->get_wound_hp_damage();
                 int part_healing = std::min( healing_apply, hp_max - get_part_hp_cur( healed_part ) );;
                 if( part_healing > 0 ) {
                     mod_part_healed_total( healed_part, part_healing );
@@ -1224,12 +1219,7 @@ void Character::regen( int rate_multiplier )
     for( const bodypart_id &bp : get_all_body_parts( get_body_part_flags::only_main ) ) {
         float healing = healing_rate_medicine( rest, bp ) * to_turns<int>( 5_minutes );
 
-        int hp_max = get_part_hp_max( bp );
-        float wound_dmg = 0.f;
-        for( const wound &wd : get_part( bp )->get_wounds() ) {
-            wound_dmg += wd.get_hp_damage();
-        }
-        hp_max -= static_cast<int>( std::lround( wound_dmg ) );
+        const int hp_max = get_part_hp_max( bp ) - get_part( bp )->get_wound_hp_damage();
         int healing_apply = static_cast<int>( std::min( roll_remainder( healing ),
                                               hp_max - get_part_hp_cur( bp ) ) );
         mod_part_healed_total( bp, healing_apply );
@@ -1252,12 +1242,12 @@ void Character::regen( int rate_multiplier )
         }
 
         // remove effects if the limb was healed by other way
-        if( has_effect( effect_bandaged, bp.id() ) && is_part_at_max_hp( bp ) ) {
+        if( has_effect( effect_bandaged, bp ) && is_part_at_max_hp( bp ) ) {
             set_part_damage_bandaged( bp, 0 );
             remove_effect( effect_bandaged, bp );
             add_msg_if_player( _( "Bandaged wounds on your %s healed." ), body_part_name( bp ) );
         }
-        if( has_effect( effect_disinfected, bp.id() ) && is_part_at_max_hp( bp ) ) {
+        if( has_effect( effect_disinfected, bp ) && is_part_at_max_hp( bp ) ) {
             set_part_damage_disinfected( bp, 0 );
             remove_effect( effect_disinfected, bp );
             add_msg_if_player( _( "Disinfected wounds on your %s healed." ), body_part_name( bp ) );
@@ -1861,7 +1851,8 @@ void Character::get_sick( bool is_flu )
     // Health is in the range [-200,200].
     // Diseases are half as common for every 50 health you gain.
     const float health_factor = std::pow( 2.0f, get_lifestyle() / 50.0f );
-    const float env_factor = 2.0f + std::pow( get_env_resist( body_part_mouth ), 0.3f );
+    const float env_factor = 2.0f + std::pow( get_env_resist( get_only_body_part_of_type(
+                                 bp_type::mouth ) ), 0.3f );
     const int disease_rarity = static_cast<int>( health_factor + env_factor );
     add_msg_debug( debugmode::DF_CHAR_HEALTH, "disease_rarity = %d", disease_rarity );
 
@@ -2034,10 +2025,10 @@ float Character::healing_rate_medicine( float at_rest_quality, const bodypart_id
             float tmp_rate = static_cast<float>( eff.get_amount( "HEAL_RATE" ) ) / to_turns<int>
                              ( 24_hours );
 
-            if( bp == body_part_head ) {
+            if( bp->has_type( bp_type::head ) ) {
                 tmp_rate *= eff.get_amount( "HEAL_HEAD" ) / 100.0f;
             }
-            if( bp == body_part_torso ) {
+            if( bp->has_type( bp_type::torso ) ) {
                 tmp_rate *= eff.get_amount( "HEAL_TORSO" ) / 100.0f;
             }
             rate_medicine += tmp_rate;
@@ -2511,7 +2502,7 @@ void Character::vomit()
 
     if( !has_effect( effect_nausea ) ) {  // Prevents never-ending nausea
         const effect dummy_nausea( effect_source( this ), &effect_nausea.obj(), 0_turns,
-                                   bodypart_str_id::NULL_ID(), false, 1, calendar::turn );
+                                   bodypart_id::NULL_ID(), false, 1, calendar::turn );
         add_effect( effect_nausea, std::max( dummy_nausea.get_max_duration() * units::to_milliliter(
                 stomach.contains() ) / 21, dummy_nausea.get_int_dur_factor() ) );
     }
@@ -2558,7 +2549,7 @@ int Character::vitamin_RDA( const vitamin_id &vitamin, int amount ) const
 
 bool Character::has_wound( wound_type_id wd ) const
 {
-    for( const std::pair<const bodypart_str_id, bodypart> &bp : get_body() ) {
+    for( const std::pair<const bodypart_id, bodypart> &bp : get_body() ) {
         if( bp.second.has_wound( wd ) ) {
             return true;
         }
@@ -2566,47 +2557,47 @@ bool Character::has_wound( wound_type_id wd ) const
     return false;
 }
 
-bool Character::has_wound( wound_type_id wd, const bodypart_str_id &part ) const
+bool Character::has_wound( wound_type_id wd, const bodypart_id &part ) const
 {
     return get_part( part )->has_wound( wd );
 }
 
-bool Character::has_bleeding_wound( const bodypart_str_id &part ) const
+bool Character::has_bleeding_wound( const bodypart_id &part ) const
 {
     return get_part( part )->has_bleeding_wound();
 }
 
-std::optional<wound_severity> Character::get_bleeding_wound_severity( const bodypart_str_id &part )
+std::optional<wound_severity> Character::get_bleeding_wound_severity( const bodypart_id &part )
 const
 {
     return get_part( part )->get_bleeding_wound_severity();
 }
 
-bool Character::has_fixable_wounds( const bodypart_str_id &part ) const
+bool Character::has_fixable_wounds( const bodypart_id &part ) const
 {
     return get_part( part )->has_fixable_wound();
 }
 
-bool Character::has_wounds( const bodypart_str_id &part ) const
+bool Character::has_wounds( const bodypart_id &part ) const
 {
     return get_part( part )->has_wounds();
 }
 
-const std::vector<wound> &Character::wounds_on( const bodypart_str_id &part ) const
+const std::vector<wound> &Character::wounds_on( const bodypart_id &part ) const
 {
     return get_part( part )->get_wounds();
 }
 
 void Character::apply_wound( bodypart_id bp, wound_type_id wd, dealt_damage_instance &ddi )
 {
-    bodypart &body_bp = body.at( bp.id() );
+    bodypart &body_bp = body.at( bp );
     body_bp.add_or_worsen_wound( wd, this, ddi );
     morale->on_stat_change( "perceived_pain", get_perceived_pain() );
 }
 
 void Character::apply_wound( bodypart_id bp, const wound &wd, dealt_damage_instance &ddi )
 {
-    bodypart &body_bp = body.at( bp.id() );
+    bodypart &body_bp = body.at( bp );
     body_bp.add_or_worsen_wound( wd, this, ddi );
     morale->on_stat_change( "perceived_pain", get_perceived_pain() );
 }
@@ -2700,7 +2691,7 @@ void Character::apply_damage( Creature *source, bodypart_id hurt, int dam,
         return;
     }
 
-    if( hurt == bodypart_str_id::NULL_ID() ) {
+    if( hurt == bodypart_id::NULL_ID() ) {
         debugmsg( "Wacky body part hurt!" );
         hurt = body_part_torso;
     }
@@ -2713,8 +2704,8 @@ void Character::apply_damage( Creature *source, bodypart_id hurt, int dam,
 
     if( has_flag( json_flag_DISTRIBUTED_DAMAGE ) ) {
         int num_limbs = 0; // number of limbs
-        for( const std::pair<const bodypart_str_id, bodypart> &elem : get_body() ) {
-            if( elem.first == bodypart_str_id::NULL_ID() ) {
+        for( const std::pair<const bodypart_id, bodypart> &elem : get_body() ) {
+            if( elem.first == bodypart_id::NULL_ID() ) {
                 continue;
             }
             num_limbs++;
@@ -2732,11 +2723,11 @@ void Character::apply_damage( Creature *source, bodypart_id hurt, int dam,
 
     if( source ) {
         cata::event e = cata::event::make<event_type::character_takes_damage>( getID(), dam_to_bodypart,
-                        part_to_damage.id(), pain );
+                        part_to_damage, pain );
         get_event_bus().send_with_talker( this, source, e );
     } else {
         get_event_bus().send<event_type::character_takes_damage>( getID(), dam_to_bodypart,
-                part_to_damage.id(), pain );
+                part_to_damage, pain );
     }
 
     if( !weapon.is_null() && !can_wield( weapon ).success() &&
@@ -2746,7 +2737,7 @@ void Character::apply_damage( Creature *source, bodypart_id hurt, int dam,
         put_into_vehicle_or_drop( *this, item_drop_reason::tumbling, { weapon } );
         i_rem( &weapon );
     }
-    if( has_effect( effect_mending, part_to_damage.id() ) && ( source == nullptr ||
+    if( has_effect( effect_mending, part_to_damage ) && ( source == nullptr ||
             !source->is_hallucination() ) ) {
         effect &e = get_effect( effect_mending, part_to_damage );
         float remove_mend = dam / 20.0f;
@@ -2760,10 +2751,10 @@ void Character::apply_damage( Creature *source, bodypart_id hurt, int dam,
     if( !bypass_med ) {
         // remove healing effects if damaged
         int remove_med = roll_remainder( dam / 5.0f );
-        if( remove_med > 0 && has_effect( effect_bandaged, part_to_damage.id() ) ) {
+        if( remove_med > 0 && has_effect( effect_bandaged, part_to_damage ) ) {
             remove_med -= reduce_healing_effect( effect_bandaged, remove_med, part_to_damage );
         }
-        if( remove_med > 0 && has_effect( effect_disinfected, part_to_damage.id() ) ) {
+        if( remove_med > 0 && has_effect( effect_disinfected, part_to_damage ) ) {
             reduce_healing_effect( effect_disinfected, remove_med, part_to_damage );
         }
     }
@@ -2797,7 +2788,7 @@ void Character::apply_random_wound_from_damage( bodypart_id bp, const dealt_dama
         weighted_int_list<wound_type_id> list = populate_potential_wounds( this, bp, new_d );
         if( !list.empty() ) {
             wound_type_id wd_id = *populate_potential_wounds( this, bp, new_d ).pick();
-            wound wd( wd_id, this, bp.id(), new_d );
+            wound wd( wd_id, this, bp, new_d );
             apply_wound( bp, wd, new_d );
         }
     }
@@ -2859,21 +2850,15 @@ dealt_damage_instance Character::deal_damage( Creature *source, bodypart_id bp,
         damage_instance acidblood_damage;
         // FIXME: Hardcoded damage type
         acidblood_damage.add_damage( damage_acid, rng( 4, 16 ) );
-        if( !one_in( 4 ) ) {
-            source->deal_damage( this, body_part_arm_l, acidblood_damage );
-            source->deal_damage( this, body_part_arm_r, acidblood_damage );
-        } else {
-            source->deal_damage( this, body_part_torso, acidblood_damage );
-            source->deal_damage( this, body_part_head, acidblood_damage );
-        }
+        const bodypart_id target_bp = source->get_random_body_part();
+        source->deal_damage( this, target_bp, acidblood_damage );
     }
 
     int recoil_mul = 100;
 
-    if( bp == body_part_hand_l || bp == body_part_arm_l ||
-        bp == body_part_hand_r || bp == body_part_arm_r ) {
+    if( bp->has_type( bp_type::arm ) || bp->has_type( bp_type::hand ) ) {
         recoil_mul = 200;
-    } else if( bp == bodypart_str_id::NULL_ID() ) {
+    } else if( bp == bodypart_id::NULL_ID() ) {
         debugmsg( "Wacky body part hit!" );
     }
 
@@ -2908,9 +2893,9 @@ dealt_damage_instance Character::deal_damage( Creature *source, bodypart_id bp,
         const int combined_dam = dealt_dams.type_damage( damage_bash ) + ( cut_type_dam * 4 );
         const int infection_chance = ( combined_dam * sum_cover ) / 100;
         if( x_in_y( infection_chance, 100 ) ) {
-            if( has_effect( effect_bite, bp.id() ) ) {
+            if( has_effect( effect_bite, bp ) ) {
                 add_effect( effect_bite, 40_minutes, bp, true );
-            } else if( has_effect( effect_infected, bp.id() ) ) {
+            } else if( has_effect( effect_infected, bp ) ) {
                 add_effect( effect_infected, 25_minutes, bp, true );
             } else {
                 add_effect( effect_bite, 1_turns, bp, true );
@@ -3005,10 +2990,10 @@ void Character::hurtall( int dam, Creature *source, bool disturb /*= true*/ )
 
         if( source ) {
             cata::event e = cata::event::make<event_type::character_takes_damage>( getID(), dam_to_bodypart,
-                            bp.id(), pain / body_parts.size() );
+                            bp, pain / body_parts.size() );
             get_event_bus().send_with_talker( this, source == nullptr ? nullptr : source, e );
         } else {
-            get_event_bus().send<event_type::character_takes_damage>( getID(), dam_to_bodypart, bp.id(),
+            get_event_bus().send<event_type::character_takes_damage>( getID(), dam_to_bodypart, bp,
                     pain / body_parts.size() );
         }
 
@@ -3039,8 +3024,8 @@ void Character::on_hurt( Creature *source, bool disturb /*= true*/ )
     }
 
     if( has_trait( trait_ADRENALINE ) && !has_effect( effect_adrenaline ) &&
-        ( get_part_hp_cur( body_part_head ) < 25 ||
-          get_part_hp_cur( body_part_torso ) < 15 ) ) {
+        ( get_part_hp_cur( get_only_body_part_of_type( bp_type::head ) ) < 25 ||
+          get_part_hp_cur( get_only_body_part_of_type( bp_type::torso ) ) < 15 ) ) {
         add_effect( effect_adrenaline, 20_minutes );
     }
 
@@ -3280,7 +3265,7 @@ int Character::get_lowest_hp() const
 {
     // Set lowest_hp to an arbitrarily large number.
     int lowest_hp = INT_MAX;
-    for( const std::pair<const bodypart_str_id, bodypart> &elem : get_body() ) {
+    for( const std::pair<const bodypart_id, bodypart> &elem : get_body() ) {
         const int cur_hp = elem.second.get_hp_cur();
         if( cur_hp < lowest_hp ) {
             lowest_hp = cur_hp;
@@ -3293,7 +3278,7 @@ int Character::get_highest_hp() const
 {
     // Set lowest_hp to an arbitrarily large number.
     int highest_hp = INT_MIN;
-    for( const std::pair<const bodypart_str_id, bodypart> &elem : get_body() ) {
+    for( const std::pair<const bodypart_id, bodypart> &elem : get_body() ) {
         const int cur_hp = elem.second.get_hp_cur();
         if( cur_hp > highest_hp ) {
             highest_hp = cur_hp;
@@ -3487,7 +3472,7 @@ bool Character::immune_to( const bodypart_id &bp, damage_unit dam ) const
 int Character::get_pain() const
 {
     int p = 0;
-    for( const std::pair<const bodypart_str_id, bodypart> &bp : get_body() ) {
+    for( const std::pair<const bodypart_id, bodypart> &bp : get_body() ) {
         for( const wound &wd : bp.second.get_wounds() ) {
             p += wd.get_pain( this );
         }
@@ -3544,14 +3529,14 @@ int Character::get_perceived_pain() const
 
 int Character::hp_percentage() const
 {
-    const bodypart_id head_id = bodypart_id( "head" );
-    const bodypart_id torso_id = bodypart_id( "torso" );
+    const bodypart_id head_id = body_part_head;
+    const bodypart_id torso_id = body_part_torso;
     int total_cur = 0;
     int total_max = 0;
     // Head and torso HP are weighted 3x and 2x, respectively
     total_cur = get_part_hp_cur( head_id ) * 3 + get_part_hp_cur( torso_id ) * 2;
     total_max = get_part_hp_max( head_id ) * 3 + get_part_hp_max( torso_id ) * 2;
-    for( const std::pair< const bodypart_str_id, bodypart> &elem : get_body() ) {
+    for( const std::pair< const bodypart_id, bodypart> &elem : get_body() ) {
         total_cur += elem.second.get_hp_cur();
         total_max += elem.second.get_hp_max();
     }

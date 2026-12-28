@@ -853,7 +853,7 @@ float npc::estimate_armour( const Character &candidate ) const
         add_msg_debug( debugmode::DF_NPC_ITEMAI,
                        "<color_light_gray>%s: %s's armour value for %s rated as %i.</color>", name,
                        candidate.disp_name(), body_part_name( part_id ), armour_step );
-        if( part_id == bodypart_id( "head" ) || part_id == bodypart_id( "torso" ) ) {
+        if( part_id == body_part_head || part_id == body_part_torso ) {
             armour_step *= 4;
             number_of_parts += 3;
         }
@@ -3001,9 +3001,9 @@ healing_options npc::patient_assessment( const Character &c )
         }
 
         int part_threshold = 75;
-        if( part_id.id() == body_part_head ) {
+        if( part_id->has_type( bp_type::head ) ) {
             part_threshold += 20;
-        } else if( part_id.id() == body_part_torso ) {
+        } else if( part_id->has_type( bp_type::torso ) ) {
             part_threshold += 10;
         }
         part_threshold = std::min( 80, part_threshold );
@@ -8325,7 +8325,7 @@ bool outfit::adjust_worn( npc &guy )
 {
     const auto covers_broken = [&guy]( const item & it, side s ) {
         const body_part_set covered = it.get_covered_body_parts( s );
-        for( const std::pair<const bodypart_str_id, bodypart> &elem : guy.get_body() ) {
+        for( const std::pair<const bodypart_id, bodypart> &elem : guy.get_body() ) {
             if( elem.second.get_hp_cur() <= 0 && covered.test( elem.first ) ) {
                 return true;
             }

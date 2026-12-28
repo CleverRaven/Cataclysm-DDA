@@ -373,9 +373,9 @@ static void do_blast( map *m, const Creature *source, const tripoint_bub_ms &p, 
         Character *pl = critter->as_character();
         if( pl == nullptr ) {
             const double dmg = std::max( force - critter->get_armor_type( damage_bash,
-                                         bodypart_id( "torso" ) ) / 2.0, 0.0 );
+                                         body_part_torso ) / 2.0, 0.0 );
             const int actual_dmg = rng_float( dmg * 2, dmg * 3 );
-            critter->apply_damage( mutable_source, bodypart_id( "torso" ), actual_dmg );
+            critter->apply_damage( mutable_source, body_part_torso, actual_dmg );
             critter->check_dead_state( m );
             add_msg_debug( debugmode::DF_EXPLOSION, "Blast hits %s for %d damage", critter->disp_name(),
                            actual_dmg );
@@ -396,13 +396,13 @@ static void do_blast( map *m, const Creature *source, const tripoint_bub_ms &p, 
         };
 
         static const std::array<blastable_part, 6> blast_parts = { {
-                { bodypart_id( "torso" ), 2.0f, 3.0f, 0.5f },
-                { bodypart_id( "head" ),  2.0f, 3.0f, 0.5f },
+                { body_part_torso, 2.0f, 3.0f, 0.5f },
+                { body_part_head,  2.0f, 3.0f, 0.5f },
                 // Hit limbs harder so that it hurts more without being much more deadly
-                { bodypart_id( "leg_l" ), 2.0f, 3.5f, 0.4f },
-                { bodypart_id( "leg_r" ), 2.0f, 3.5f, 0.4f },
-                { bodypart_id( "arm_l" ), 2.0f, 3.5f, 0.4f },
-                { bodypart_id( "arm_r" ), 2.0f, 3.5f, 0.4f },
+                { body_part_leg_l, 2.0f, 3.5f, 0.4f },
+                { body_part_leg_r, 2.0f, 3.5f, 0.4f },
+                { body_part_arm_l, 2.0f, 3.5f, 0.4f },
+                { body_part_arm_r, 2.0f, 3.5f, 0.4f },
             }
         };
 
@@ -661,7 +661,7 @@ void flashbang( const tripoint_bub_ms &p, bool player_immune, const int radius )
                            guy.worn_with_flag( json_flag_FLASH_PROTECTION ) ) {
                     flash_mod = radius / 2.6f; // Not really proper flash protection, but better than nothing
                 }
-                guy.add_env_effect( effect_blind, bodypart_id( "eyes" ),
+                guy.add_env_effect( effect_blind, body_part_eyes,
                                     ( radius * 1.5f - flash_mod - dist ) / 2,
                                     time_duration::from_turns( 10 - dist ) * dur_mod );
             }
@@ -823,7 +823,7 @@ void emp_blast( const tripoint_bub_ms &p )
                     add_msg( _( "The EMP blast fries the %s!" ), critter.name() );
                 }
                 int dam = dice( 10, 10 );
-                critter.apply_damage( nullptr, bodypart_id( "torso" ), dam );
+                critter.apply_damage( nullptr, body_part_torso, dam );
                 critter.check_dead_state( &here );
                 if( !critter.is_dead() && one_in( 6 ) ) {
                     critter.make_friendly();
@@ -843,7 +843,7 @@ void emp_blast( const tripoint_bub_ms &p )
                     add_msg( m_good, _( "It takes %d damage." ), dam );
                 }
                 critter.add_effect( effect_emp, 1_minutes );
-                critter.apply_damage( nullptr, bodypart_id( "torso" ), dam );
+                critter.apply_damage( nullptr, body_part_torso, dam );
                 critter.check_dead_state( &here );
             }
         } else if( sight ) {

@@ -682,7 +682,8 @@ enum class enumeration_conjunction : int {
     none,
     and_,
     or_,
-    arrow
+    arrow,
+    underscore
 };
 
 /**
@@ -704,6 +705,8 @@ std::string enumerate_as_string( const Container &values,
                 return values.size() > 2 ? _( ", or " ) : _( " or " );
             case enumeration_conjunction::arrow:
                 return _( " > " );
+            case enumeration_conjunction::underscore:
+                return "_";
         }
         debugmsg( "Unexpected conjunction" );
         return _( ", " );
@@ -713,6 +716,8 @@ std::string enumerate_as_string( const Container &values,
         switch( conj ) {
             case enumeration_conjunction::arrow:
                 return _( " > " );
+            case enumeration_conjunction::underscore:
+                return "_";
             default:
                 return _( ", " );
         }

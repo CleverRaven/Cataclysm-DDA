@@ -1,0 +1,129 @@
+[
+  {
+    "type": "technique",
+    "id": "TAIL_SLASH",
+    "name": "Tail Slash",
+    "melee_allowed": true,
+    "messages": [ "You slash %s with your tail", "<npcname> slashes %s with their tail" ],
+    "unarmed_allowed": true,
+    "weighting": 5,
+    "reach_ok": false,
+    "attack_vectors": [ "tail_long_tip" ],
+    "condition": { "and": [ { "u_has_trait": "TAIL_STING" } ] },
+    "tech_effects": [
+      {
+        "id": "venom_dmg",
+        "chance": 20,
+        "duration": 70,
+        "on_damage": true,
+        "message": "Venom seeps into the wound",
+        "condition": { "u_has_trait": "POISONOUS" }
+      }
+    ],
+    "flat_bonuses": [
+      { "stat": "damage", "type": "cut", "scaling-stat": "str", "scale": 1.5 },
+      { "stat": "damage", "type": "cut", "scaling-stat": "unarmed", "scale": 2.5 },
+      { "stat": "damage", "type": "cut", "scaling-stat": "dex", "scale": 1 },
+      { "stat": "movecost", "scaling-stat": "melee", "scale": -1.25 },
+      { "stat": "movecost", "scaling-stat": "dex", "scale": -0.5 }
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "TAIL_SLASH_CRIT",
+    "name": "Tail Slash",
+    "melee_allowed": true,
+    "messages": [ "You slash and setup a stab on %s using your tail", "<npcname> slashes and stabs %s with their tail" ],
+    "unarmed_allowed": true,
+    "weighting": 5,
+    "reach_ok": false,
+    "crit_tec": true,
+    "attack_vectors": [ "tail_long_tip" ],
+    "condition": { "and": [ { "u_has_trait": "TAIL_STING" } ] },
+    "tech_effects": [
+      {
+        "id": "venom_dmg",
+        "chance": 20,
+        "duration": 70,
+        "on_damage": true,
+        "message": "Venom seeps into the wound",
+        "condition": { "u_has_trait": "POISONOUS" }
+      }
+    ],
+    "flat_bonuses": [
+      { "stat": "damage", "type": "cut", "scaling-stat": "str", "scale": 1.2 },
+      { "stat": "damage", "type": "cut", "scaling-stat": "unarmed", "scale": 2.2 },
+      { "stat": "damage", "type": "cut", "scaling-stat": "dex", "scale": 0.8 },
+      { "stat": "movecost", "scaling-stat": "melee", "scale": -1.25 },
+      { "stat": "movecost", "scaling-stat": "dex", "scale": -0.5 }
+    ],
+    "eocs": [ { "id": "EOC_TECH_DEBUG_CRIT_SLASH_TAIL", "effect": [ { "u_attack": "TAIL_STAB" } ] } ]
+  },
+  {
+    "type": "technique",
+    "id": "TAIL_STAB",
+    "name": "Tail Stab",
+    "melee_allowed": true,
+    "messages": [ "You drive your tail into %s", "<npcname> stabs %s with their tail" ],
+    "unarmed_allowed": true,
+    "weighting": 5,
+    "reach_ok": false,
+    "attack_vectors": [ "tail_long_tip" ],
+    "condition": { "and": [ { "u_has_trait": "TAIL_STING" } ] },
+    "tech_effects": [
+      {
+        "id": "venom_dmg",
+        "chance": 80,
+        "duration": 70,
+        "on_damage": true,
+        "message": "You inject venom into %s",
+        "condition": { "u_has_trait": "POISONOUS" }
+      }
+    ],
+    "flat_bonuses": [
+      { "stat": "damage", "type": "pierce", "scaling-stat": "str", "scale": 1.5 },
+      { "stat": "damage", "type": "pierce", "scaling-stat": "unarmed", "scale": 2.5 },
+      { "stat": "damage", "type": "pierce", "scaling-stat": "dex", "scale": 1 },
+      { "stat": "movecost", "scaling-stat": "melee", "scale": -1.25 },
+      { "stat": "movecost", "scaling-stat": "dex", "scale": -1 }
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "TAIL_STAB_CRIT",
+    "name": "Tail Stab",
+    "melee_allowed": true,
+    "messages": [ "You drive your tail deep into %s", "<npcname> stabs %s with their tail" ],
+    "unarmed_allowed": true,
+    "weighting": 5,
+    "reach_ok": false,
+    "attack_vectors": [ "tail_long_tip" ],
+    "condition": { "and": [ { "u_has_trait": "TAIL_STING" } ] },
+    "tech_effects": [
+      {
+        "id": "venom_dmg",
+        "chance": 95,
+        "duration": 70,
+        "on_damage": true,
+        "message": "You inject venom into %s",
+        "condition": { "u_has_trait": "POISONOUS" }
+      }
+    ],
+    "flat_bonuses": [
+      { "stat": "damage", "type": "pierce", "scaling-stat": "str", "scale": 2 },
+      { "stat": "damage", "type": "pierce", "scaling-stat": "unarmed", "scale": 3 },
+      { "stat": "damage", "type": "pierce", "scaling-stat": "dex", "scale": 1.5 },
+      { "stat": "movecost", "scaling-stat": "melee", "scale": -1.25 },
+      { "stat": "movecost", "scaling-stat": "dex", "scale": -1 }
+    ]
+  },
+  {
+    "type": "attack_vector",
+    "id": "tail_long_tip",
+    "limbs": [ "afs_tail" ],
+    "contact_area": [ "tail_long_tip" ],
+    "strict_limb_definition": true,
+    "encumbrance_limit": 15,
+    "bp_hp_limit": 20
+  }
+]

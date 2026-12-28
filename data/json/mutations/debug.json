@@ -125,7 +125,7 @@
     "points": 99,
     "debug": true,
     "valid": false,
-    "enchantments": [ { "values": [ { "value": "REGEN_HP", "add": 100 } ] } ]
+    "enchantments": [ { "values": [ { "value": "REGEN_HP", "add": 100 }, { "value": "REGEN_WOUND", "add": 99 } ] } ]
   },
   {
     "type": "mutation",

@@ -172,6 +172,7 @@ class visitable : public read_only_visitable
 
         /** Removes and returns the item which must be contained by this instance */
         item remove_item( item &it );
+        item_location only_item() const;
 };
 
 #endif // CATA_SRC_VISITABLE_H

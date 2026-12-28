@@ -1079,7 +1079,7 @@
   {
     "id": "eyes_bionic_basic",
     "type": "body_part",
-    "name": "bionic eyes",
+    "name_multiple": "bionic eyes",
     "accusative": { "ctxt": "bodypart_accusative", "str": "bionic eyes" },
     "heading": "bionic eyes",
     "heading_multiple": "bionic eyes",
@@ -1087,6 +1087,7 @@
     "encumbrance_limit": 60,
     "main_part": "head_bionic_basic",
     "opposite_part": "eyes_bionic_basic",
+    "multiples_of": 2,
     "hit_size": 0.5,
     "hit_difficulty": 1.15,
     "env_protection": 16,
@@ -1158,7 +1159,7 @@
   {
     "id": "bionic_treads_leg",
     "type": "body_part",
-    "name": "bionic treads",
+    "name_multiple": "bionic treads",
     "accusative": { "ctxt": "bodypart_accusative", "str": "bionic treads" },
     "heading": "bionic treads",
     "heading_multiple": "bionic treads",
@@ -1177,6 +1178,7 @@
       [ "crawl", 0.01 ],
       [ "footing", 2.0 ]
     ],
+    "multiples_of": 2,
     "hit_size": 36,
     "hit_difficulty": 1.2,
     "side": "both",
@@ -1849,7 +1851,7 @@
   {
     "id": "eyes_bionic_basic_heavy",
     "type": "body_part",
-    "name": "bionic eyes",
+    "name_multiple": "bionic eyes",
     "accusative": { "ctxt": "bodypart_accusative", "str": "bionic eyes" },
     "heading": "bionic eyes",
     "heading_multiple": "bionic eyes",
@@ -1857,6 +1859,7 @@
     "encumbrance_limit": 60,
     "main_part": "head_bionic_basic_heavy",
     "opposite_part": "eyes_bionic_basic_heavy",
+    "multiples_of": 2,
     "hit_size": 0.5,
     "hit_difficulty": 1.15,
     "env_protection": 16,

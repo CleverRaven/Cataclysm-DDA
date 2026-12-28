@@ -1001,7 +1001,7 @@ void computer_session::action_download_software()
 {
     mission *miss = mission::find( comp.mission_id );
     if( miss == nullptr ) {
-        debugmsg( _( "Computer couldn't find its mission!" ) );
+        debugmsg( "Computer couldn't find its mission!" );
         return;
     }
     item software( miss->get_item_id(), calendar::turn_zero );

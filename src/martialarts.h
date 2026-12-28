@@ -75,11 +75,11 @@ struct attack_vector {
     bool weapon = false;
 
     // Explicit bodypart definitions
-    std::vector<bodypart_str_id> limbs;
+    std::vector<bodypart_id> limbs;
     // If true no limb substitution step happens
     bool strict_limb_definition = false;
     // The actual contact area for unarmed damage calcs
-    std::vector<sub_bodypart_str_id> contact_area;
+    std::vector<sub_bodypart_id> contact_area;
     // If we have any bodypart count restrictions
     std::vector<std::pair<bp_type, int>> limb_req;
     // Do we care about armor damage bonuses

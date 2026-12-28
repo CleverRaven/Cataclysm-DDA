@@ -209,7 +209,7 @@
           { "type": "qt_steel", "covered_by_mat": 30, "thickness": 1.0 },
           { "type": "lvl4ballisticglass", "covered_by_mat": 100, "thickness": 1.0 }
         ],
-        "encumbrance": 10,
+        "encumbrance_modifiers": [ "RESTRICTS_NECK", "WELL_SUPPORTED" ],
         "coverage": 100,
         "covers": [ "head" ],
         "layers": [ "OUTER" ],
@@ -275,7 +275,7 @@
           { "type": "qt_steel", "covered_by_mat": 30, "thickness": 1.0 },
           { "type": "lvl4ballisticglass", "covered_by_mat": 100, "thickness": 2.0 }
         ],
-        "encumbrance": 10,
+        "encumbrance_modifiers": [ "RESTRICTS_NECK", "WELL_SUPPORTED" ],
         "coverage": 100,
         "covers": [ "head" ],
         "layers": [ "OUTER" ],

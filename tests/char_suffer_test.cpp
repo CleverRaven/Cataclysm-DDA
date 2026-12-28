@@ -83,7 +83,7 @@ static std::map<bodypart_id, int> test_suffer_bodypart_hp_lost( Character &dummy
         dummy.healall( 100 );
         dummy.suffer();
         for( const bodypart_id &bp : body_parts_with_hp ) {
-            bp_hp_lost[bp] += dummy.get_part_hp_max( bp.id() ) - dummy.get_part_hp_cur( bp.id() );
+            bp_hp_lost[bp] += dummy.get_part_hp_max( bp ) - dummy.get_part_hp_cur( bp );
         }
     }
     return bp_hp_lost;
@@ -251,7 +251,7 @@ TEST_CASE( "suffering_from_sunburn", "[char][suffer][sunburn]" )
             // 60 * 0.1 * 2 (as two body parts contribute to each part with HP, e.g. l. arm + l. hand both damage l. arm)
             // bp_hp_lost = test_suffer_bodypart_hp_lost( dummy, 1_hours );
             // for( const bodypart_id &bp : body_parts_with_hp ) {
-            //     CAPTURE( bp.id().str() );
+            //     CAPTURE( bp.str() );
             //     CHECK( bp_hp_lost[bp] == Approx( 12 ).margin( 11 ) );
             // }
             // }
@@ -274,7 +274,7 @@ TEST_CASE( "suffering_from_sunburn", "[char][suffer][sunburn]" )
             THEN( "they suffer no injury" ) {
                 bp_hp_lost = test_suffer_bodypart_hp_lost( dummy, 1_hours );
                 for( const bodypart_id &bp : body_parts_with_hp ) {
-                    CAPTURE( bp.id().str() );
+                    CAPTURE( bp.str() );
                     CHECK( bp_hp_lost[bp] == 0 );
                 }
             }
@@ -292,12 +292,12 @@ TEST_CASE( "suffering_from_sunburn", "[char][suffer][sunburn]" )
             THEN( "they suffer only head injury" ) {
                 bp_hp_lost = test_suffer_bodypart_hp_lost( dummy, 1_hours );
                 for( const bodypart_id &bp : body_parts_with_hp ) {
-                    CAPTURE( bp.id().str() );
-                    // if( bp == bodypart_id( "head" ) ) {
+                    CAPTURE( bp.str() );
+                    // if( bp == body_part_head ) {
                     // 60 * 0.1
                     // CHECK( bp_hp_lost[bp] == Approx( 6 ).margin( 4 ) );
                     // } else
-                    if( bp != bodypart_id( "head" ) ) {
+                    if( bp != body_part_head ) {
                         CHECK( bp_hp_lost[bp] == 0 );
                     }
                 }
@@ -318,11 +318,11 @@ TEST_CASE( "suffering_from_sunburn", "[char][suffer][sunburn]" )
 
                 bp_hp_lost = test_suffer_bodypart_hp_lost( dummy, t );
                 for( const bodypart_id &bp : body_parts_with_hp ) {
-                    CAPTURE( bp.id().str() );
-                    if( bp.id().str() == "torso" ) {
+                    CAPTURE( bp.str() );
+                    if( bp.str() == "torso" ) {
                         CHECK( bp_hp_lost[bp] == 0 );
                     }
-                    // else if( bp.id().str() == "arm_l" || bp.id().str() == "arm_r" ) {
+                    // else if( bp.str() == "arm_l" || bp.str() == "arm_r" ) {
                     // Hands are exposed
                     // 120 * 0.1 * 1
                     // CHECK( bp_hp_lost[bp] == Approx( 12 ).margin( 11 ) );
@@ -365,7 +365,7 @@ TEST_CASE( "suffering_from_sunburn", "[char][suffer][sunburn]" )
                 THEN( "they suffer no injury" ) {
                     bp_hp_lost = test_suffer_bodypart_hp_lost( dummy, 10_minutes );
                     for( const bodypart_id &bp : body_parts_with_hp ) {
-                        CAPTURE( bp.id().str() );
+                        CAPTURE( bp.str() );
                         CHECK( bp_hp_lost[bp] == 0 );
                     }
                 }

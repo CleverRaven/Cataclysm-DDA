@@ -436,5 +436,26 @@
     "components": [ [ [ "aluminum_bar_flat", 1 ], [ "small_aluminum_bar_flat", 3 ] ] ],
     "autolearn": [ [ "fabrication", 4 ] ],
     "book_learn": [ [ "textbook_fabrication", 3 ], [ "reference_fabrication1", 2 ] ]
+  },
+  {
+    "id": "prac_wiremaking",
+    "type": "practice",
+    "activity_level": "NO_EXERCISE",
+    "category": "CC_PRACTICE",
+    "subcategory": "CSC_PRACTICE_FABRICATION",
+    "name": "wiremaking",
+    "description": "Practice drawing wires.",
+    "skill_used": "fabrication",
+    "practice_data": { "min_difficulty": 2, "max_difficulty": 3, "skill_limit": 3 },
+    "proficiencies": [
+      { "proficiency": "prof_metalworking" },
+      { "proficiency": "prof_blacksmithing" },
+      { "proficiency": "prof_wiremaking", "skill_penalty": 0 }
+    ],
+    "time": "3 h",
+    "byproducts": [ [ "scrap", 200 ] ],
+    "using": [ [ "steel_lump_any_steel", 1 ], [ "blacksmithing_standard", 4 ] ],
+    "autolearn": [ [ "fabrication", 4 ] ],
+    "book_learn": [ [ "textbook_fabrication", 2 ], [ "reference_fabrication1", 2 ] ]
   }
 ]

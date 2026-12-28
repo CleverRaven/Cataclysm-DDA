@@ -49,25 +49,25 @@
     "id": "nested_m4_carbine_no_ammo",
     "type": "item_group",
     "subtype": "collection",
-    "items": [ { "group": "modular_m4a1" }, { "group": "stanag_mags", "count": [ 1, 3 ] } ]
+    "items": [ { "group": "modular_m4a1", "contents-item": [ "stanag30" ] }, { "group": "stanag_mags", "count": [ 1, 3 ] } ]
   },
   {
     "id": "nested_m27_assault_rifle_no_ammo",
     "type": "item_group",
     "subtype": "collection",
-    "items": [ { "group": "m27iar" }, { "group": "stanag_mags", "count": [ 1, 3 ] } ]
+    "items": [ { "group": "m27iar", "contents-item": [ "stanag30" ] }, { "group": "stanag_mags", "count": [ 1, 3 ] } ]
   },
   {
     "id": "nested_h&k416a5_assault_rifle_no_ammo",
     "type": "item_group",
     "subtype": "collection",
-    "items": [ { "group": "h&k416a5_any" }, { "group": "stanag_mags", "count": [ 1, 3 ] } ]
+    "items": [ { "group": "h&k416a5_any", "contents-item": [ "stanag30" ] }, { "group": "stanag_mags", "count": [ 1, 3 ] } ]
   },
   {
     "id": "nested_m38dmr_no_ammo",
     "type": "item_group",
     "subtype": "collection",
-    "items": [ { "group": "m38dmr" }, { "group": "stanag_mags", "count": [ 1, 3 ] } ]
+    "items": [ { "group": "m38dmr", "contents-item": [ "stanag30" ] }, { "group": "stanag_mags", "count": [ 1, 3 ] } ]
   },
   {
     "id": "stanag_mags",

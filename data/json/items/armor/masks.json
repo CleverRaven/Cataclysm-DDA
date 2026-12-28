@@ -648,8 +648,7 @@
           { "type": "gold", "covered_by_mat": 100, "thickness": 0.01 }
         ],
         "covers": [ "head" ],
-        "coverage": 100,
-        "encumbrance": 7
+        "coverage": 100
       }
     ]
   }

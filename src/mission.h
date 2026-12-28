@@ -127,6 +127,7 @@ struct mission_target_params {
     std::optional<tripoint_rel_omt> offset;
     std::optional<str_or_var> replaceable_overmap_terrain;
     std::optional<str_or_var> overmap_special;
+    std::optional<str_or_var> overmap_landmark;
     std::optional<dbl_or_var> reveal_radius;
     std::optional<var_info> target_var;
     dbl_or_var min_distance;

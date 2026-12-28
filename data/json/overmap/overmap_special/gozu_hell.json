@@ -450,5 +450,49 @@
       ],
       "terrain": { " ": "t_rock", "+": "t_nether_abyss_void" }
     }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": [ [ "gozu_hell_large_fractal_w", "gozu_hell_large_fractal_c", "gozu_hell_large_fractal_e" ] ],
+    "object": {
+      "rows": [
+        "                                                                        ",
+        "                                 ..:::::...                             ",
+        "                             .:_=~~*~=__:::.........                    ",
+        "                           .:_=~*#SS#*~==____________::.                ",
+        "                          .:_=~#ssSSsSs*~~~*~~==~~***~=_:..             ",
+        "                         ..:_=~#sSSSS####sSSs****#SSs*~==_:.            ",
+        "                       ..::__=~**##sS#sSSssss#*sSsSsSS#**~=_:           ",
+        "                   ..::::___=~*ssS#sSSsSsSssSs##SsSSSSsSS#*=_.          ",
+        "                 ..:_========~#sSSSsSssSSsSsSs#ssssSSssSsS#~_.          ",
+        "               ..:_=~#S#**~~~~*#####ssSsSsSSss#*#SSSs***~~=_:.          ",
+        "              .::_=~*sSSsSs*~~~~**sSSs#sSSssSS#***##*~=__::.            ",
+        "           ..::__=~*sSSsS##***####SSSS##sS###**~====__::..              ",
+        "        ..::__====~**###Ss##SSSS####***##SsSSs*~=__::..                 ",
+        "      .::__=~*##***#SSssSSs#sSSs**~~~~*sSsSSs*~=_::.                    ",
+        "    .:_=~~***sSSS#*#ssSSsSsSss#####*~~~~**#S#~=_:..                     ",
+        "    ._~#SsSssSSssss#sSsSsSSssSsSSSs#~========_:..                       ",
+        "    ._=*#SSsSSSSsS##sSssSsSsSSs#Sss*~=___::::..                         ",
+        "     :_=~**#SSsSsSs*#ssssSSs#Ss##**~=__::..                             ",
+        "      .:_==~*sSS#****sSSs####SSSSs#~=_:..                               ",
+        "       ..:_=~***~~==~~*~~~*sSsSSss#~=_:.                                ",
+        "          .::____________==~*#SS#*~=_:.                                 ",
+        "              .........:::__=~*~~=_:.                                   ",
+        "                         ...:::::..                                     ",
+        "                                                                        "
+      ],
+      "terrain": {
+        " ": "t_sand",
+        ".": [ [ "t_sand_floating", 1 ], [ "t_sand", 2 ] ],
+        ":": [ [ "t_sand_floating", 2 ], [ "t_sand", 1 ] ],
+        "=": [ [ "t_sand_floating", 3 ], [ "t_sand", 1 ] ],
+        "_": "t_sand_floating",
+        "~": "t_open_air",
+        "*": "t_sand_fractal_ground",
+        "#": [ [ "t_open_air", 1 ], [ "t_sand_fractal_ground", 1 ] ],
+        "s": "t_wall_half_sandstone_fractal",
+        "S": "t_wall_sandstone_fractal"
+      }
+    }
   }
 ]

@@ -10,6 +10,7 @@
 #include <unordered_map>
 #include <vector>
 
+#include "bodypart.h"
 #include "color.h"
 #include "condition.h"
 #include "debug.h"
@@ -155,7 +156,7 @@ static mut_attack load_mutation_attack( const JsonObject &jo )
     jo.read( "hardcoded_effect", ret.hardcoded_effect );
 
     if( jo.has_string( "body_part" ) ) {
-        ret.bp = bodypart_str_id( jo.get_string( "body_part" ) );
+        ret.bp = bodypart_id( jo.get_string( "body_part" ) );
     }
 
     jo.read( "chance", ret.chance );
@@ -470,7 +471,7 @@ void mutation_branch::load( const JsonObject &jo, std::string_view src )
     }
 
     for( JsonArray ja : jo.get_array( "lumination" ) ) {
-        const bodypart_str_id bp = bodypart_str_id( ja.next_string() );
+        const bodypart_id bp = bodypart_id( ja.next_string() );
         lumination.emplace( bp, static_cast<float>( ja.next_float() ) );
     }
 
@@ -485,41 +486,41 @@ void mutation_branch::load( const JsonObject &jo, std::string_view src )
         int neutral = wp.get_int( "neutral", 0 );
         int good = wp.get_int( "good", 0 );
         tripoint protect = tripoint( ignored, neutral, good );
-        protection[bodypart_str_id( wp.get_string( "part" ) )] = protect;
+        protection[bodypart_id( wp.get_string( "part" ) )] = protect;
     }
 
     for( JsonArray ea : jo.get_array( "encumbrance_always" ) ) {
-        const bodypart_str_id bp = bodypart_str_id( ea.next_string() );
+        const bodypart_id bp = bodypart_id( ea.next_string() );
         const int enc = ea.next_int();
         encumbrance_always[bp] = enc;
     }
 
     for( JsonArray ec : jo.get_array( "encumbrance_covered" ) ) {
-        const bodypart_str_id bp = bodypart_str_id( ec.next_string() );
+        const bodypart_id bp = bodypart_id( ec.next_string() );
         int enc = ec.next_int();
         encumbrance_covered[bp] = enc;
     }
 
     for( JsonMember ema : jo.get_object( "encumbrance_multiplier_always" ) ) {
-        const bodypart_str_id &bp = bodypart_str_id( ema.name() );
+        const bodypart_id &bp = bodypart_id( ema.name() );
         encumbrance_multiplier_always[bp] = ema.get_float();
     }
 
     for( const std::string line : jo.get_array( "restricts_gear" ) ) {
-        bodypart_str_id bp( line );
+        bodypart_id bp( line );
         if( bp.is_valid() ) {
             restricts_gear.insert( bp );
         } else {
-            restricts_gear_subparts.insert( sub_bodypart_str_id( line ) );
+            restricts_gear_subparts.insert( sub_bodypart_id( line ) );
         }
     }
 
     for( const std::string line : jo.get_array( "remove_rigid" ) ) {
-        bodypart_str_id bp( line );
+        bodypart_id bp( line );
         if( bp.is_valid() ) {
             remove_rigid.insert( bp );
         } else {
-            remove_rigid_subparts.insert( sub_bodypart_str_id( line ) );
+            remove_rigid_subparts.insert( sub_bodypart_id( line ) );
         }
     }
 
@@ -542,7 +543,7 @@ void mutation_branch::load( const JsonObject &jo, std::string_view src )
         }
         // Set damage resistances for specific body parts
         for( const std::string &part_string : ao.get_tags( "parts" ) ) {
-            armor[bodypart_str_id( part_string )] += res;
+            armor[bodypart_id( part_string )] += res;
         }
     }
 
@@ -551,7 +552,7 @@ void mutation_branch::load( const JsonObject &jo, std::string_view src )
     }
 
     for( JsonMember member : jo.get_object( "bionic_slot_bonuses" ) ) {
-        bionic_slot_bonuses[bodypart_str_id( member.name() )] = member.get_int();
+        bionic_slot_bonuses[bodypart_id( member.name() )] = member.get_int();
     }
 
     if( jo.has_array( "attacks" ) ) {
@@ -564,7 +565,7 @@ void mutation_branch::load( const JsonObject &jo, std::string_view src )
     }
 }
 
-int mutation_branch::bionic_slot_bonus( const bodypart_str_id &part ) const
+int mutation_branch::bionic_slot_bonus( const bodypart_id &part ) const
 {
     const auto iter = bionic_slot_bonuses.find( part );
     if( iter == bionic_slot_bonuses.end() ) {
@@ -750,7 +751,7 @@ void mutation_branch::check_consistency()
             }
         }
 
-        for( const std::pair<const bodypart_str_id, resistances> &ma : mdata.armor ) {
+        for( const std::pair<const bodypart_id, resistances> &ma : mdata.armor ) {
             for( const std::pair<const damage_type_id, float> &dt : ma.second.resist_vals ) {
                 if( !dt.first.is_valid() ) {
                     debugmsg( "Invalid armor type \"%s\" for mutation %s", dt.first.c_str(), mdata.id.c_str() );

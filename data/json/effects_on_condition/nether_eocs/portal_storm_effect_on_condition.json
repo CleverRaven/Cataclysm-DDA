@@ -1033,7 +1033,7 @@
       },
       { "run_eocs": "EOC_PORTAL_STORM_DUNGEON_CRAWLING_TRACKER", "time_in_future": 60 },
       { "run_eocs": "EOC_PORTAL_STORM_DUNGEON_DIMENSION_RETURN_REMOVE_ITEM" },
-      { "if": { "not": { "u_has_trait": "anti_shape" } }, "then": { "u_add_effect": "nausea", "duration": 60 } }
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
     ]
   },
   {
@@ -1226,7 +1226,7 @@
       { "run_eocs": [ "EOC_PORTAL_STORM_DUNGEON_DIMENSION_RETURN_REMOVE_ITEM" ] },
       { "math": [ "portal_dungeon_level = 0" ] },
       { "alter_timed_events": "portal_dungeon" },
-      { "if": { "not": { "u_has_trait": "anti_shape" } }, "then": { "u_add_effect": "nausea", "duration": 60 } },
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" },
       { "alter_timed_events": "portal_dungeon" },
       {
         "if": { "math": [ "u_val('pos_z') != 0" ] },

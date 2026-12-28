@@ -268,7 +268,7 @@ void avatar::talk_to( std::unique_ptr<talker> talk_with, bool radio_contact,
     }
 
     if( uistate.distraction_conversation &&
-        !d.actor( true )->has_effect( effect_under_operation, bodypart_str_id::NULL_ID() ) ) {
+        !d.actor( true )->has_effect( effect_under_operation, bodypart_id::NULL_ID() ) ) {
         g->cancel_activity_or_ignore_query( distraction_type::talked_to,
                                             string_format( _( "%s talked to you." ),
                                                     d.actor( true )->disp_name() ) );
@@ -465,6 +465,35 @@ const
     }
 
     return std::nullopt;
+}
+
+ascii_art_id dialogue::ascii_portrait_id() const
+{
+    if( !topic_stack.empty() ) {
+        const auto iter = json_talk_topics.find( topic_stack.back().id );
+        if( iter != json_talk_topics.end() ) {
+            const std::optional<character_portrait_id> override_id = iter->second.get_portrait_override();
+            if( override_id.has_value() ) {
+                const ascii_art_id art_id( override_id.value().str() );
+                if( art_id.is_valid() ) {
+                    return art_id;
+                }
+            }
+        }
+    }
+
+    Character *partner = actor( true )->get_character();
+    if( partner ) {
+        const std::optional<character_portrait_id> filename = partner->portrait_filename;
+        if( filename.has_value() ) {
+            const ascii_art_id art_id( filename.value().str() );
+            if( art_id.is_valid() ) {
+                return art_id;
+            }
+        }
+    }
+
+    return ascii_art_id();
 }
 
 talk_response &dialogue::add_response( const std::string &text, const std::string &r,

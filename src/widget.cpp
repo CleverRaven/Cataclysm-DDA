@@ -355,7 +355,7 @@ bool widget_clause::meets_condition( const std::set<bodypart_id> &bps ) const
         return meets_condition();
     }
     for( const bodypart_id &bid : bps ) {
-        if( meets_condition( bid.id().str() ) ) {
+        if( meets_condition( bid.str() ) ) {
             return true;
         }
     }
@@ -663,7 +663,7 @@ void widget::finalize()
 
 const bodypart_id &widget::only_bp() const
 {
-    static const bodypart_id bp_null = bodypart_str_id::NULL_ID();
+    static const bodypart_id bp_null = bodypart_id::NULL_ID();
     // For widgets that rely on just one bodypart, assume there's only one in the set
     return _bps.empty() ? bp_null : *_bps.begin();
 }
@@ -1639,7 +1639,7 @@ const widget_clause *widget::get_clause( const std::string &clause_id ) const
             continue;
         }
         // Return this clause if it has no condition or the condition is true
-        if( !wp.has_condition || wp.meets_condition( only_bp().id().str() ) ) {
+        if( !wp.has_condition || wp.meets_condition( only_bp().str() ) ) {
             return &wp;
         }
     }
@@ -1920,8 +1920,8 @@ std::string widget::layout( const avatar &ava, unsigned int max_width, int label
                     total_width += cur_width;
                 }
                 if( total_width > max_width ) {
-                    debugmsg( string_format( "widget layout is wider (%d) than sidebar allows (%d) for %s.",
-                                             total_width, max_width, debug_widths ) );
+                    debugmsg( "widget layout is wider (%d) than sidebar allows (%d) for %s.",
+                              total_width, max_width, debug_widths );
                 }
                 const bool skip_pad_this = skip_pad || wid->has_flag( json_flag_W_NO_PADDING );
                 // Layout child in this column

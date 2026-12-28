@@ -481,12 +481,26 @@ void item::debug_info( std::vector<iteminfo> &info, const iteminfo_query *parts,
             }
             info.emplace_back( "BASE", string_format( _( "faults: %s" ), faults ) );
 
-            units::mass sum_of_components_weight;
-            for( const item_comp &c : get_uncraft_components() ) {
-                sum_of_components_weight += c.type->weight * c.count;
+
+            if( !get_uncraft_components().empty() ) {
+                info.emplace_back( "BASE", string_format( "weight of uncraft components:" ) );
+                units::mass sum_of_components_weight;
+                for( const item_comp &c : get_uncraft_components() ) {
+                    info.emplace_back( "BASE", string_format( "%s: %s * %d = %s", c.type.str(),
+                                       weight_to_string( c.type->weight, true, true ),
+                                       c.count,
+                                       weight_to_string( c.type->weight * c.count ), true, true ) );
+                    sum_of_components_weight += c.type->weight * c.count;
+                }
+                const float percent = units::to_milligram<float>( units::abs( sum_of_components_weight -
+                                      type->weight ) ) / units::to_milligram<float>( type->weight );
+
+                info.emplace_back( "BASE", string_format( "total: %s vs item weight of %s; within %.2f%%",
+                                   weight_to_string( sum_of_components_weight, true, true ),
+                                   weight_to_string( type->weight, true, true ),
+                                   percent )
+                                 );
             }
-            info.emplace_back( "BASE", string_format( _( "weight of uncraft components: %d grams" ),
-                               static_cast<int>( std::round( to_gram( sum_of_components_weight ) ) ) ) );
         }
     }
 }
@@ -1792,8 +1806,8 @@ bool item::armor_full_protection_info( std::vector<iteminfo> &info,
 
             std::vector<sub_bodypart_id> covered( p.sub_coverage.size() );
             std::transform( p.sub_coverage.begin(), p.sub_coverage.end(),
-            covered.begin(), []( sub_bodypart_str_id a ) {
-                return a.id();
+            covered.begin(), []( sub_bodypart_id a ) {
+                return a;
             } );
             erase_if( covered, [&viewer_parts]( const sub_bodypart_id & sbp ) {
                 return !viewer_parts.test( sbp->parent );
@@ -1827,16 +1841,16 @@ bool item::armor_full_protection_info( std::vector<iteminfo> &info,
         info.emplace_back( "DESCRIPTION", _( "<bold>Torso coverage</bold>:" ) );
         //~ Regular/Default coverage
         info.emplace_back( "ARMOR", space + _( "Default:" ) + space, "",
-                           iteminfo::no_flags, get_coverage( body_part_torso.id() ) );
+                           iteminfo::no_flags, get_coverage( body_part_torso ) );
         //~ Melee coverage
         info.emplace_back( "ARMOR", space + _( "Melee:" ) + space, "",
-                           iteminfo::no_flags, get_coverage( body_part_torso.id(), cover_type::COVER_MELEE ) );
+                           iteminfo::no_flags, get_coverage( body_part_torso, cover_type::COVER_MELEE ) );
         //~ Ranged coverage
         info.emplace_back( "ARMOR", space + _( "Ranged:" ) + space, "",
-                           iteminfo::no_flags, get_coverage( body_part_torso.id(), cover_type::COVER_RANGED ) );
+                           iteminfo::no_flags, get_coverage( body_part_torso, cover_type::COVER_RANGED ) );
         //~ Vitals coverage
         info.emplace_back( "ARMOR", space + _( "Vitals:" ) + space, "",
-                           iteminfo::no_flags, get_coverage( body_part_torso.id(), cover_type::COVER_VITALS ) );
+                           iteminfo::no_flags, get_coverage( body_part_torso, cover_type::COVER_VITALS ) );
     }
 
     return ret;
@@ -2198,7 +2212,7 @@ void item::armor_info( std::vector<iteminfo> &info, const iteminfo_query *parts,
                             const item &ablative_armor = pocket->front();
                             for( const armor_portion_data &entry : ablative_armor.find_armor_data()->sub_data ) {
                                 if( entry.rigid ) {
-                                    for( const sub_bodypart_str_id &sbp : entry.sub_coverage ) {
+                                    for( const sub_bodypart_id &sbp : entry.sub_coverage ) {
                                         covered.emplace( sbp );
                                     }
                                 }
@@ -2208,7 +2222,7 @@ void item::armor_info( std::vector<iteminfo> &info, const iteminfo_query *parts,
                 }
                 for( const armor_portion_data &entry : armor->sub_data ) {
                     if( entry.rigid ) {
-                        for( const sub_bodypart_str_id &sbp : entry.sub_coverage ) {
+                        for( const sub_bodypart_id &sbp : entry.sub_coverage ) {
                             covered.emplace( sbp );
                         }
                     }
@@ -2244,7 +2258,7 @@ void item::armor_info( std::vector<iteminfo> &info, const iteminfo_query *parts,
                 std::vector<sub_bodypart_id> covered;
                 for( const armor_portion_data &entry : armor->sub_data ) {
                     if( entry.comfortable ) {
-                        for( const sub_bodypart_str_id &sbp : entry.sub_coverage ) {
+                        for( const sub_bodypart_id &sbp : entry.sub_coverage ) {
                             covered.emplace_back( sbp );
                         }
                     }
@@ -2265,7 +2279,7 @@ void item::armor_info( std::vector<iteminfo> &info, const iteminfo_query *parts,
 
     if( parts->test( iteminfo_parts::ARMOR_COVERAGE ) && has_display_parts ) {
         std::map<int, std::vector<bodypart_id>> limb_groups;
-        for( const bodypart_str_id &bp : display_parts ) {
+        for( const bodypart_id &bp : display_parts ) {
             const armor_portion_data *portion = portion_for_bodypart( bp );
             if( portion ) {
                 limb_groups[portion->coverage].emplace_back( bp );
@@ -2293,7 +2307,7 @@ void item::armor_info( std::vector<iteminfo> &info, const iteminfo_query *parts,
         std::map<armor_encumb_data, std::vector<bodypart_id>> limb_groups;
 
         armor_encumb_header_info( *this, info );
-        for( const bodypart_str_id &bp : display_parts ) {
+        for( const bodypart_id &bp : display_parts ) {
             armor_encumb_data encumbrance( get_encumber( viewer, bp, item::encumber_flags::assume_empty ),
                                            get_encumber( viewer, bp ),
                                            get_encumber( viewer, bp, item::encumber_flags::assume_full ) );
@@ -2339,7 +2353,7 @@ void item::armor_info( std::vector<iteminfo> &info, const iteminfo_query *parts,
 
     if( parts->test( iteminfo_parts::ARMOR_WARMTH ) && has_display_parts ) {
         std::map<int, std::vector<bodypart_id>> limb_groups;
-        for( const bodypart_str_id &bp : display_parts ) {
+        for( const bodypart_id &bp : display_parts ) {
             limb_groups[get_warmth( bp )].emplace_back( bp );
         }
         // keep on one line if only 1 entry
@@ -2361,7 +2375,7 @@ void item::armor_info( std::vector<iteminfo> &info, const iteminfo_query *parts,
 
     if( parts->test( iteminfo_parts::ARMOR_BREATHABILITY ) && has_display_parts ) {
         std::map<int, std::vector<bodypart_id>> limb_groups;
-        for( const bodypart_str_id &bp : display_parts ) {
+        for( const bodypart_id &bp : display_parts ) {
             const armor_portion_data *portion = portion_for_bodypart( bp );
             if( portion ) {
                 limb_groups[portion->breathability].emplace_back( bp );
@@ -2611,7 +2625,7 @@ void item::armor_fit_info( std::vector<iteminfo> &info, const iteminfo_query *pa
         info.emplace_back( "DESCRIPTION",
                            _( "* This gear is a part of power armor." ) );
         if( parts->test( iteminfo_parts::DESCRIPTION_FLAGS_POWERARMOR_RADIATIONHINT ) ) {
-            if( covers( bodypart_id( "head" ) ) ) {
+            if( covers( body_part_head ) ) {
                 info.emplace_back( "DESCRIPTION",
                                    _( "* When worn with a power armor suit, it will "
                                       "<good>fully protect</good> you from "
@@ -3584,8 +3598,8 @@ void item::bionic_info( std::vector<iteminfo> &info, const iteminfo_query *parts
     if( !bid->encumbrance.empty() ) {
         info.emplace_back( "DESCRIPTION", _( "<bold>Encumbrance</bold>:" ),
                            iteminfo::no_newline );
-        for( const std::pair<bodypart_str_id, int> &element : sorted_lex( bid->encumbrance ) ) {
-            info.emplace_back( "CBM", " " + body_part_name_as_heading( element.first.id(), 1 ),
+        for( const std::pair<bodypart_id, int> &element : sorted_lex( bid->encumbrance ) ) {
+            info.emplace_back( "CBM", " " + body_part_name_as_heading( element.first, 1 ),
                                " <num>", iteminfo::no_newline, element.second );
         }
     }
@@ -3594,7 +3608,7 @@ void item::bionic_info( std::vector<iteminfo> &info, const iteminfo_query *parts
         info.emplace_back( "DESCRIPTION",
                            _( "<bold>Environmental Protection</bold>:" ),
                            iteminfo::no_newline );
-        for( const std::pair< bodypart_str_id, size_t > &element : sorted_lex( bid->env_protec ) ) {
+        for( const std::pair< bodypart_id, size_t > &element : sorted_lex( bid->env_protec ) ) {
             info.emplace_back( "CBM", " " + body_part_name_as_heading( element.first, 1 ),
                                " <num>", iteminfo::no_newline, static_cast<double>( element.second ) );
         }
@@ -3602,8 +3616,8 @@ void item::bionic_info( std::vector<iteminfo> &info, const iteminfo_query *parts
 
     for( const damage_info_order &dio : damage_info_order::get_all(
              damage_info_order::info_type::BIO ) ) {
-        std::map<bodypart_str_id, float> dt_protec;
-        for( const std::pair<const bodypart_str_id, resistances> &prot : bid->protec ) {
+        std::map<bodypart_id, float> dt_protec;
+        for( const std::pair<const bodypart_id, resistances> &prot : bid->protec ) {
             float res = prot.second.type_resist( dio.dmg_type );
             if( res >= 0.f ) {
                 dt_protec.emplace( prot.first, res );
@@ -3614,7 +3628,7 @@ void item::bionic_info( std::vector<iteminfo> &info, const iteminfo_query *parts
             std::string label = string_format( _( "<bold>%s Protection</bold>:" ),
                                                uppercase_first_letter( dio.dmg_type->name.translated() ) );
             info.emplace_back( "DESCRIPTION", label, iteminfo::no_newline );
-            for( const std::pair<bodypart_str_id, float> &element : sorted_lex( dt_protec ) ) {
+            for( const std::pair<bodypart_id, float> &element : sorted_lex( dt_protec ) ) {
                 info.emplace_back( "CBM", " " + body_part_name_as_heading( element.first, 1 ),
                                    " <num>", iteminfo::no_newline, element.second );
             }
@@ -3759,13 +3773,13 @@ void item::melee_combat_info( std::vector<iteminfo> &info, const iteminfo_query 
     ///\EFFECT_MELEE >2 allows seeing melee damage stats on weapons
     if( ( player_character.get_skill_level( skill_melee ) >= 3 &&
           ( !dmg_types.empty() || get_to_hit() > 0 ) ) || debug_mode ) {
-        bodypart_id bp = bodypart_id( "torso" );
+        bodypart_id bp = body_part_torso;
         damage_instance non_crit;
         player_character.roll_all_damage( false, non_crit, true, *this, attack_vector_id::NULL_ID(),
-                                          sub_bodypart_str_id::NULL_ID(), nullptr, bp );
+                                          sub_bodypart_id::NULL_ID(), nullptr, bp );
         damage_instance crit;
         player_character.roll_all_damage( true, crit, true, *this, attack_vector_id::NULL_ID(),
-                                          sub_bodypart_str_id::NULL_ID(), nullptr, bp );
+                                          sub_bodypart_id::NULL_ID(), nullptr, bp );
         int attack_cost = player_character.attack_speed( *this );
         insert_separation_line( info );
         if( parts->test( iteminfo_parts::DESCRIPTION_MELEEDMG ) ) {
@@ -4102,7 +4116,7 @@ void item::final_info( std::vector<iteminfo> &info, const iteminfo_query *parts,
             const recipe rec = *mdata.recipe_;
 
             if( rec.is_null() ) {
-                debugmsg( _( "Failed to find milling recipe for %s." ),
+                debugmsg( "Failed to find milling recipe for %s.",
                           this->tname( 1, false ) );
             } else {
                 const int product_size = rec.makes_amount();
@@ -4126,7 +4140,7 @@ void item::final_info( std::vector<iteminfo> &info, const iteminfo_query *parts,
                 }
 
                 if( lot_size == 0 ) {
-                    debugmsg( _( "Failed to find milling recipe for %s. It can't be milled." ),
+                    debugmsg( "Failed to find milling recipe for %s. It can't be milled.",
                               this->display_name().c_str() );
                 } else {
                     std::string rate_info = string_format(

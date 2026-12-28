@@ -789,7 +789,11 @@ bool vehicle::autodrive_controller::check_drivable( map &here, const tripoint_bu
 
     // don't drive over junk which could damage our wheels, the player must always manually do that.
     if( here.has_items( pt ) ) {
-        return false;
+        for( const item &it : here.i_at( pt ) ) {
+            if( !it.made_of( phase_id::LIQUID ) ) {
+                return false;
+            }
+        }
     }
 
     // check for furniture that hinders movement; furniture with 0 move cost

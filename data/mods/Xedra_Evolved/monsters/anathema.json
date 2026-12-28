@@ -83,6 +83,14 @@
         "allow_no_target": true,
         "monster_message": "%1$s accelerates to the point your eyes struggle to follow and heal their wounds as shadows surround their body!",
         "cooldown": 20
+      },
+      {
+        "type": "spell",
+        "id": "VAMPIRE_ANATHEMA_ESCAPE_CHECK",
+        "condition": { "test_eoc": "EOC_XE_CONDITION_VAMPIRE_ANATHEMA_ESCAPE_CHECK" },
+        "spell_data": { "id": "VAMPIRE_ANATHEMA_ESCAPE_CHECK", "min_level": 1, "hit_self": true },
+        "monster_message": "",
+        "cooldown": 0
       }
     ],
     "anger_triggers": [ "HURT", "PLAYER_CLOSE", "PLAYER_WEAK" ],
@@ -122,7 +130,7 @@
       "str": "This gives the protective effect to the Anathema when it spawns, as monsters cannot spawn with enchantments as of writting this.",
       "//~": "NO_I18N"
     },
-    "flags": [ "NO_EXPLOSION_SFX", "SILENT", "NO_FAIL", "NO_LEGS", "NO_HANDS" ],
+    "flags": [ "NO_EXPLOSION_SFX", "SILENT", "NO_FAIL", "NO_LEGS", "NO_HANDS", "HIIDEN_SPELL" ],
     "valid_targets": [ "self" ],
     "shape": "blast",
     "effect": "attack",
@@ -233,6 +241,112 @@
     "extra_effects": [ { "id": "VAMPIRE_ANATHEMA_HEAL", "hit_self": true, "min_level": 10 } ]
   },
   {
+    "id": "VAMPIRE_ANATHEMA_ESCAPE_CHECK",
+    "type": "SPELL",
+    "name": { "str": "Anathema Escape", "//~": "NO_I18N" },
+    "description": {
+      "str": "The Anathema leaves if you get near holy ground, large bodies of water, the sun is about to come up, or you successfully run away.",
+      "//~": "NO_I18N"
+    },
+    "flags": [ "NO_EXPLOSION_SFX", "SILENT", "NO_FAIL", "NO_LEGS", "NO_HANDS", "NO_PROJECTILE", "HIIDEN_SPELL" ],
+    "valid_targets": [ "self" ],
+    "shape": "blast",
+    "effect": "effect_on_condition",
+    "effect_str": "EOC_VAMPIRE_ANATHEMA_ESCAPES",
+    "spell_class": "NONE",
+    "energy_source": "NONE",
+    "max_level": 1,
+    "min_range": 60,
+    "max_range": 60
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_XE_CONDITION_VAMPIRE_ANATHEMA_ESCAPE_CHECK",
+    "condition": {
+      "and": [
+        {
+          "or": [
+            { "u_near_om_location": "church_1", "range": 5 },
+            { "u_near_om_location": "church_2ndfloor_1", "range": 5 },
+            { "u_near_om_location": "church_3rdfloor_1", "range": 5 },
+            { "u_near_om_location": "church_roof_1", "range": 5 },
+            { "u_near_om_location": "rural_church_parking", "range": 5 },
+            { "u_near_om_location": "rural_church", "range": 5 },
+            { "u_near_om_location": "rural_church_basement", "range": 5 },
+            { "u_near_om_location": "rural_church_steeple", "range": 5 },
+            { "u_near_om_location": "rural_church_steeple_roof", "range": 5 },
+            { "u_near_om_location": "cathedral_7_NW", "range": 5 },
+            { "u_near_om_location": "cathedral_7_NE", "range": 5 },
+            { "u_near_om_location": "cathedral_6_NW", "range": 5 },
+            { "u_near_om_location": "cathedral_6_NE", "range": 5 },
+            { "u_near_om_location": "cathedral_5_NW", "range": 5 },
+            { "u_near_om_location": "cathedral_5_NE", "range": 5 },
+            { "u_near_om_location": "cathedral_4_NW", "range": 5 },
+            { "u_near_om_location": "cathedral_4_NE", "range": 5 },
+            { "u_near_om_location": "cathedral_7_NW", "range": 5 },
+            { "u_near_om_location": "cathedral_7_NE", "range": 5 },
+            { "u_near_om_location": "cathedral_6_NW", "range": 5 },
+            { "u_near_om_location": "cathedral_6_NE", "range": 5 },
+            { "u_near_om_location": "cathedral_5_NW", "range": 5 },
+            { "u_near_om_location": "cathedral_5_NE", "range": 5 },
+            { "u_near_om_location": "cathedral_4_NW", "range": 5 },
+            { "u_near_om_location": "cathedral_4_NE", "range": 5 },
+            { "u_near_om_location": "cathedral_3_NW", "range": 5 },
+            { "u_near_om_location": "cathedral_3_NE", "range": 5 },
+            { "u_near_om_location": "cathedral_3_SW", "range": 5 },
+            { "u_near_om_location": "cathedral_3_SE", "range": 5 },
+            { "u_near_om_location": "cathedral_2_NW", "range": 5 },
+            { "u_near_om_location": "cathedral_2_NE", "range": 5 },
+            { "u_near_om_location": "cathedral_2_SW", "range": 5 },
+            { "u_near_om_location": "cathedral_2_SE", "range": 5 },
+            { "u_near_om_location": "cathedral_1_NW", "range": 5 },
+            { "u_near_om_location": "cathedral_1_NE", "range": 5 },
+            { "u_near_om_location": "cathedral_1_SW", "range": 5 },
+            { "u_near_om_location": "cathedral_1_SE", "range": 5 },
+            { "u_near_om_location": "cathedral_b_NW", "range": 5 },
+            { "u_near_om_location": "cathedral_b_NE", "range": 5 },
+            { "u_near_om_location": "cathedral_b_SW", "range": 5 },
+            { "u_near_om_location": "cathedral_b_SE", "range": 5 },
+            { "u_near_om_location": "synagogue", "range": 5 },
+            { "u_near_om_location": "synagogue_roof", "range": 5 },
+            { "u_near_om_location": "synagogue_upper_roof", "range": 5 },
+            { "u_near_om_location": "generic_river_bank", "range": 3 },
+            { "u_near_om_location": "generic_river", "range": 3 },
+            { "u_near_om_location": "river_center", "range": 3 },
+            { "u_near_om_location": "river", "range": 3 },
+            { "u_near_om_location": "river_c_not_ne", "range": 3 },
+            { "u_near_om_location": "river_c_not_nw", "range": 3 },
+            { "u_near_om_location": "river_c_not_se", "range": 3 },
+            { "u_near_om_location": "river_c_not_sw", "range": 3 },
+            { "u_near_om_location": "lake_shore", "range": 3 },
+            { "u_near_om_location": "lake_surface", "range": 3 },
+            { "u_near_om_location": "ocean", "range": 3 },
+            { "u_near_om_location": "ocean_shore", "range": 3 },
+            { "u_near_om_location": "ocean_surface", "range": 3 },
+            { "u_near_om_location": "ocean_bed", "range": 3 },
+            { "u_near_om_location": "ocean_water_cube", "range": 3 },
+            { "u_near_om_location": "ocean_surface", "range": 3 },
+            "is_day",
+            { "and": [ "npc_is_avatar", { "math": [ "distance('u', 'npc') >= 55" ] } ] }
+          ]
+        }
+      ]
+    },
+    "effect": [  ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_VAMPIRE_ANATHEMA_ESCAPES",
+    "effect": [
+      { "math": [ "Anathema_Ready = 1" ] },
+      { "u_add_effect": "blind_no_msg", "duration": "0 second" },
+      { "u_message": "The Anathema vanishes in a fine mist", "type": "good" },
+      { "npc_location_variable": { "global_val": "Vampire_Anathema" } },
+      { "run_eocs": "EOC_KILL_SHADOW", "beta_loc": { "global_val": "Vampire_Anathema" } },
+      { "u_message": "…but they will come back.", "type": "bad" }
+    ]
+  },
+  {
     "type": "effect_on_condition",
     "id": "EOC_ACTIVATE_ANATHEMA",
     "recurrence": "1 day",
@@ -240,7 +354,7 @@
     "run_for_npcs": false,
     "condition": { "and": [ { "u_has_trait": "BLOOD_DRINKER" }, { "math": [ "Anathema_Activated < 1" ] } ] },
     "effect": [ { "math": [ "Anathema_Ready = 1" ] }, { "math": [ "Anathema_Activated = 1" ] } ],
-    "deactivate_condition": { "math": [ "Anathema_Activated == 1" ] }
+    "deactivate_condition": { "or": [ { "not": { "u_has_trait": "BLOOD_DRINKER" } }, { "math": [ "Anathema_Activated == 1" ] } ] }
   },
   {
     "type": "effect_on_condition",
@@ -258,7 +372,6 @@
         { "not": { "u_has_effect": "sleep" } },
         { "not": { "u_has_effect": "effect_vampire_torpor" } },
         { "math": [ "Anathema_Ready > 0" ] },
-        { "math": [ "Anathema_Warnings >= 1" ] },
         "u_is_outside",
         {
           "not": {
@@ -328,12 +441,18 @@
         }
       ]
     },
+    "deactivate_condition": { "not": { "u_has_trait": "BLOOD_DRINKER" } },
     "effect": [
-      { "math": [ "Anathema_Ready", "=", "0" ] },
-      { "u_spawn_monster": "mon_vampire_anathema", "real_count": 1, "min_radius": 30, "max_radius": 40 },
-      { "run_eocs": "EOC_ANATHEMA_SPAWN_MESSAGE", "time_in_future": 1 }
-    ],
-    "false_effect": [ { "run_eocs": [ "EOC_ANATHEMA_WARN" ] } ]
+      {
+        "if": { "math": [ "Anathema_Warnings >= 1" ] },
+        "then": [
+          { "math": [ "Anathema_Ready", "=", "0" ] },
+          { "u_spawn_monster": "mon_vampire_anathema", "real_count": 1, "min_radius": 30, "max_radius": 40 },
+          { "run_eocs": "EOC_ANATHEMA_SPAWN_MESSAGE", "time_in_future": 1 }
+        ],
+        "else": { "run_eocs": [ "EOC_ANATHEMA_WARN" ] }
+      }
+    ]
   },
   {
     "type": "effect_on_condition",
@@ -436,100 +555,6 @@
         "popup_w_interrupt_query": true,
         "interrupt_type": "eoc"
       }
-    ]
-  },
-  {
-    "type": "effect_on_condition",
-    "id": "EOC_ANATHEMA_WITHDRAWS_FOR_NOW",
-    "recurrence": "1 second",
-    "global": true,
-    "run_for_npcs": false,
-    "//1": "Near holy ground, near vast water, the sun has risen, or you're about to outrun it (55 tiles away).",
-    "condition": {
-      "and": [
-        {
-          "or": [
-            { "u_near_om_location": "church_1", "range": 5 },
-            { "u_near_om_location": "church_2ndfloor_1", "range": 5 },
-            { "u_near_om_location": "church_3rdfloor_1", "range": 5 },
-            { "u_near_om_location": "church_roof_1", "range": 5 },
-            { "u_near_om_location": "rural_church_parking", "range": 5 },
-            { "u_near_om_location": "rural_church", "range": 5 },
-            { "u_near_om_location": "rural_church_basement", "range": 5 },
-            { "u_near_om_location": "rural_church_steeple", "range": 5 },
-            { "u_near_om_location": "rural_church_steeple_roof", "range": 5 },
-            { "u_near_om_location": "cathedral_7_NW", "range": 5 },
-            { "u_near_om_location": "cathedral_7_NE", "range": 5 },
-            { "u_near_om_location": "cathedral_6_NW", "range": 5 },
-            { "u_near_om_location": "cathedral_6_NE", "range": 5 },
-            { "u_near_om_location": "cathedral_5_NW", "range": 5 },
-            { "u_near_om_location": "cathedral_5_NE", "range": 5 },
-            { "u_near_om_location": "cathedral_4_NW", "range": 5 },
-            { "u_near_om_location": "cathedral_4_NE", "range": 5 },
-            { "u_near_om_location": "cathedral_7_NW", "range": 5 },
-            { "u_near_om_location": "cathedral_7_NE", "range": 5 },
-            { "u_near_om_location": "cathedral_6_NW", "range": 5 },
-            { "u_near_om_location": "cathedral_6_NE", "range": 5 },
-            { "u_near_om_location": "cathedral_5_NW", "range": 5 },
-            { "u_near_om_location": "cathedral_5_NE", "range": 5 },
-            { "u_near_om_location": "cathedral_4_NW", "range": 5 },
-            { "u_near_om_location": "cathedral_4_NE", "range": 5 },
-            { "u_near_om_location": "cathedral_3_NW", "range": 5 },
-            { "u_near_om_location": "cathedral_3_NE", "range": 5 },
-            { "u_near_om_location": "cathedral_3_SW", "range": 5 },
-            { "u_near_om_location": "cathedral_3_SE", "range": 5 },
-            { "u_near_om_location": "cathedral_2_NW", "range": 5 },
-            { "u_near_om_location": "cathedral_2_NE", "range": 5 },
-            { "u_near_om_location": "cathedral_2_SW", "range": 5 },
-            { "u_near_om_location": "cathedral_2_SE", "range": 5 },
-            { "u_near_om_location": "cathedral_1_NW", "range": 5 },
-            { "u_near_om_location": "cathedral_1_NE", "range": 5 },
-            { "u_near_om_location": "cathedral_1_SW", "range": 5 },
-            { "u_near_om_location": "cathedral_1_SE", "range": 5 },
-            { "u_near_om_location": "cathedral_b_NW", "range": 5 },
-            { "u_near_om_location": "cathedral_b_NE", "range": 5 },
-            { "u_near_om_location": "cathedral_b_SW", "range": 5 },
-            { "u_near_om_location": "cathedral_b_SE", "range": 5 },
-            { "u_near_om_location": "synagogue", "range": 5 },
-            { "u_near_om_location": "synagogue_roof", "range": 5 },
-            { "u_near_om_location": "synagogue_upper_roof", "range": 5 },
-            { "u_near_om_location": "generic_river_bank", "range": 3 },
-            { "u_near_om_location": "generic_river", "range": 3 },
-            { "u_near_om_location": "river_center", "range": 3 },
-            { "u_near_om_location": "river", "range": 3 },
-            { "u_near_om_location": "river_c_not_ne", "range": 3 },
-            { "u_near_om_location": "river_c_not_nw", "range": 3 },
-            { "u_near_om_location": "river_c_not_se", "range": 3 },
-            { "u_near_om_location": "river_c_not_sw", "range": 3 },
-            { "u_near_om_location": "lake_shore", "range": 3 },
-            { "u_near_om_location": "lake_surface", "range": 3 },
-            { "u_near_om_location": "ocean", "range": 3 },
-            { "u_near_om_location": "ocean_shore", "range": 3 },
-            { "u_near_om_location": "ocean_surface", "range": 3 },
-            { "u_near_om_location": "ocean_bed", "range": 3 },
-            { "u_near_om_location": "ocean_water_cube", "range": 3 },
-            { "u_near_om_location": "ocean_surface", "range": 3 },
-            "is_day",
-            { "math": [ "u_monsters_nearby('mon_vampire_anathema', 'radius': 55) == 0" ] }
-          ]
-        },
-        { "math": [ "u_monsters_nearby('mon_vampire_anathema', 'radius': 60) > 0" ] }
-      ]
-    },
-    "//2": "Despawn the Anathema, adjust var for later to bring them back.",
-    "//3": "Reuses the Shadow's EOC as they are identical in effect.",
-    "effect": [
-      { "math": [ "Anathema_Ready = 1" ] },
-      { "u_add_effect": "blind_no_msg", "duration": "0 second" },
-      { "u_message": "The Anathema vanishes in a fine mist", "type": "good" },
-      {
-        "u_location_variable": { "global_val": "Vampire_Anathema" },
-        "monster": "mon_vampire_anathema",
-        "target_min_radius": 0,
-        "target_max_radius": 60
-      },
-      { "run_eocs": "EOC_KILL_SHADOW", "beta_loc": { "global_val": "Vampire_Anathema" } },
-      { "u_message": "…but they will come back.", "type": "bad" }
     ]
   },
   {

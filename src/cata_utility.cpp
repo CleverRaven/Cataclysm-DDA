@@ -460,7 +460,7 @@ bool read_from_file( const std::filesystem::path &path,
     try {
         reader( *finp );
     } catch( const std::exception &err ) {
-        debugmsg( _( "Failed to read from \"%1$s\": %2$s" ), path,
+        debugmsg( "Failed to read from \"%1$s\": %2$s", path,
                   err.what() );
         return false;
     }
@@ -509,7 +509,7 @@ std::unique_ptr<std::istream> read_maybe_compressed_file( const std::filesystem:
         }
 
     } catch( const std::exception &err ) {
-        debugmsg( _( "Failed to read from \"%1$s\": %2$s" ), path,
+        debugmsg( "Failed to read from \"%1$s\": %2$s", path,
                   err.what() );
     }
     return nullptr;
@@ -550,7 +550,7 @@ std::optional<std::string> read_whole_file( const std::filesystem::path &path )
 
         return std::optional<std::string>( std::move( outstring ) );
     } catch( const std::exception &err ) {
-        debugmsg( _( "Failed to read from \"%1$s\": %2$s" ), path,
+        debugmsg( "Failed to read from \"%1$s\": %2$s", path,
                   err.what() );
     }
     return std::nullopt;
@@ -569,7 +569,7 @@ bool read_from_file_json( const cata_path &path,
         reader( jo );
         return true;
     } catch( const std::exception &err ) {
-        debugmsg( _( "Failed to read from \"%1$s\": %2$s" ), path,
+        debugmsg( "Failed to read from \"%1$s\": %2$s", path,
                   err.what() );
         return false;
     }
@@ -618,7 +618,7 @@ bool read_from_zzip_optional( const zzip &z,
         reader( sv );
         return true;
     } catch( const std::exception &err ) {
-        debugmsg( _( "Failed to read from \"%1$s\": %2$s" ), file, err.what() );
+        debugmsg( "Failed to read from \"%1$s\": %2$s", file, err.what() );
         return false;
     }
 }
@@ -636,7 +636,7 @@ bool read_from_zzip_optional( const std::shared_ptr<zzip_stack> &z,
         reader( sv );
         return true;
     } catch( const std::exception &err ) {
-        debugmsg( _( "Failed to read from \"%1$s\": %2$s" ), file,
+        debugmsg( "Failed to read from \"%1$s\": %2$s", file,
                   err.what() );
         return false;
     }

@@ -8,18 +8,17 @@
 #include <vector>
 
 #include "coordinates.h"
+#include "item.h"
 #include "item_pocket.h"
 #include "point.h"
 #include "safe_reference.h"
-
-class item;
 
 // A struct used to uniquely identify an item within a submap or vehicle.
 struct item_reference {
     point_rel_ms location;
     safe_reference<item> item_ref;
-    // parent invalidating would also invalidate item_ref so it's safe to use a raw pointers here
-    item *parent = nullptr;
+    // Ordered outermost-to-innermost. for anything nested 2+ containers deep
+    std::vector<item *> parent_chain;
     std::vector<item_pocket const *> pocket_chain;
 
     float spoil_multiplier() const;
@@ -56,6 +55,10 @@ class active_item_cache
         std::unordered_map<int, std::list<item_reference>> active_items;
         std::unordered_map<special_item_type, std::list<item_reference>> special_items;
         std::unordered_map<int, std::unordered_map<item *, safe_reference<item>>> active_items_index;
+
+        bool add_recursive( item &it, point_rel_ms location,
+                            std::vector<item *> &parent_chain,
+                            std::vector<item_pocket const *> &pocket_chain );
     public:
         /**
          * Adds the reference to the cache. Does nothing if the reference is already in the cache.
@@ -63,10 +66,8 @@ class active_item_cache
          * These two operations are really the same, but tailored to their usages.
          * The submap coordinates are for submaps, and the relative ones are for vehicles.
          */
-        bool add( item &it, point_sm_ms location, item *parent = nullptr,
-                  std::vector<item_pocket const *> const &pocket_chain = {} );
-        bool add( item &it, point_rel_ms location, item *parent = nullptr,
-                  std::vector<item_pocket const *> const &pocket_chain = {} );
+        bool add( item &it, point_sm_ms location );
+        bool add( item &it, point_rel_ms location );
 
         /**
          * Returns true if the cache is empty

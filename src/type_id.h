@@ -36,12 +36,10 @@ struct bionic_data;
 using bionic_id = string_id<bionic_data>;
 
 struct body_part_type;
-using bodypart_id = int_id<body_part_type>;
-using bodypart_str_id = string_id<body_part_type>;
+using bodypart_id = string_id<body_part_type>;
 
 struct sub_body_part_type;
-using sub_bodypart_id = int_id<sub_body_part_type>;
-using sub_bodypart_str_id = string_id<sub_body_part_type>;
+using sub_bodypart_id = string_id<sub_body_part_type>;
 
 struct bodygraph;
 using bodygraph_id = string_id<bodygraph>;
@@ -93,6 +91,9 @@ using dimension_id = string_id<dimension_world>;
 
 class dimension_region_layout;
 using dimension_region_layout_id = string_id<dimension_region_layout>;
+
+struct overmap_landmark;
+using overmap_landmark_id = string_id<overmap_landmark>;
 
 class disease_type;
 using diseasetype_id = string_id<disease_type>;

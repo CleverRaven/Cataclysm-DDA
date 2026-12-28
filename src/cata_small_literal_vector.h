@@ -168,14 +168,12 @@ private:
         } else {
             // Don't bother 'unheapifying', but do shrink allocation.
             // GCC incorrectly tags heap_ as possibly uninitialized in the copy_init path.
-#if defined(__GNUC__) && !defined(__clang__)
 #pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wmaybe-uninitialized"
+#if defined(__GNUC__) && !defined(__clang__) && __GNUC__ < 15
+# pragma GCC diagnostic ignored "-Wmaybe-uninitialized"
 #endif
             heap = static_cast<T *>( std::realloc( heap_, sizeof( T ) * new_capacity ) );
-#if defined(__GNUC__) && !defined(__clang__)
 #pragma GCC diagnostic pop
-#endif
             if( heap ) {
                 heap_ = heap;
             } else {
