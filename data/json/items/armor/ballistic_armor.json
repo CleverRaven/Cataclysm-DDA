@@ -898,7 +898,7 @@
           { "type": "nylon", "covered_by_mat": 100, "thickness": 1.0 },
           { "type": "kevlar_layered", "covered_by_mat": 100, "thickness": 4.4 }
         ],
-        "encumbrance": 3,
+        "encumbrance": 4,
         "coverage": 90,
         "covers": [ "torso" ],
         "specifically_covers": [ "torso_upper" ],
@@ -1265,7 +1265,7 @@
           { "type": "nylon", "covered_by_mat": 100, "thickness": 1.0 },
           { "type": "kevlar", "covered_by_mat": 95, "thickness": 2 }
         ],
-        "encumbrance": 3,
+        "encumbrance": 2,
         "coverage": 100,
         "cover_vitals": 70,
         "covers": [ "torso" ]
