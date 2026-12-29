@@ -739,6 +739,7 @@
     "symbol": "%",
     "calories": 44,
     "description": "An aromatic onion used in cooking.  Cutting these up can make your eyes sting!",
+    "ascii_picture": "onion",
     "price": "17 cent",
     "price_postapoc": "50 cent",
     "material": [ "veggy" ],

@@ -28,6 +28,7 @@
     "subtypes": [ "TOOL" ],
     "name": { "str": "funnel" },
     "description": "A plastic funnel used to collect rainwater.  Use it outside and place a container beneath it to collect water when it rains.",
+    "ascii_picture": "funnel",
     "weight": "150 g",
     "volume": "500 ml",
     "price": "5 USD",

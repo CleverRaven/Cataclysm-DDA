@@ -294,6 +294,7 @@
     "color": "blue",
     "name": { "str": "hand pump" },
     "description": "A hand-powered pump suitable for pumping air into inflatable objects.",
+    "ascii_picture": "hand_pump",
     "price": "4 USD",
     "price_postapoc": "2 USD 50 cent",
     "material": [ "aluminum", "plastic" ],

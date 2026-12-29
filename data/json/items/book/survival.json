@@ -121,6 +121,7 @@
     "category": "manuals",
     "name": { "str": "Pocket Survival Guide", "str_pl": "copies of Pocket Survival Guide" },
     "description": "This pocket-sized leather-bound survival guide combines a wealth of concise information with simple to follow instructions and easy to read illustrations.",
+    "ascii_picture": "pocket_survival",
     "weight": "212 g",
     "volume": "250 ml",
     "price": "40 USD",

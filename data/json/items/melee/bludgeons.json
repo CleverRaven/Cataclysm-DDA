@@ -78,6 +78,7 @@
     "id": "bat",
     "name": { "str": "baseball bat" },
     "description": "A sturdy wooden bat used to play the great American pastime.  Makes for a great melee weapon too.",
+    "ascii_picture": "bat",
     "weight": "940 g",
     "longest_side": "864 mm",
     "to_hit": { "grip": "weapon", "length": "long", "surface": "any", "balance": "good" },
