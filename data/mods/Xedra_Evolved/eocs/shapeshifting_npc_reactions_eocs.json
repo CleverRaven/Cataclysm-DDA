@@ -71,5 +71,18 @@
         }
       }
     ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_XE_NPC_GO_HOSTILE_VIEWING_SHAPESHIFTING_LILIN",
+    "//": "You can transform just fine in front of people you've told the truth to",
+    "condition": { "not": { "compare_string": [ "full", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] } },
+    "effect": [ { "u_run_eocs": "EOC_XE_NPC_GO_HOSTILE_VIEWING_SHAPESHIFTING" } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_XE_NPC_FEEL_UNEASY_VIEWING_SHAPESHIFTING_LILIN",
+    "condition": { "not": { "compare_string": [ "full", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] } },
+    "effect": [ { "u_run_eocs": "EOC_XE_NPC_FEEL_UNEASY_VIEWING_SHAPESHIFTING" } ]
   }
 ]
