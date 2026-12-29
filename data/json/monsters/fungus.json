@@ -700,5 +700,91 @@
     "death_function": { "effect": { "id": "death_fungus", "hit_self": true } },
     "flags": [ "SEES", "NOHEAD", "POISON", "NO_BREATHE", "IMMOBILE" ],
     "armor": { "bash": 2 }
+  },
+  {
+    "id": "mon_fungaloid_sensor",
+    "type": "MONSTER",
+    "name": { "str": "fungaloid sensor" },
+    "description": "A large viny fungus, with thousands of red and blue dots lining it's cap, gleaming like camera lenses.  It seems to be staring right back at you.",
+    "copy-from": "mon_fungaloid",
+    "volume": "120 L",
+    "weight": "160 kg",
+    "hp": 150,
+    "speed": 100,
+    "bleed_rate": 0,
+    "vision_day": 5,
+    "vision_night": 5,
+    "aggression": 100,
+    "morale": 100,
+    "special_attacks": [
+      {
+        "id": "fungaloid_sensor_summon",
+        "type": "spell",
+        "spell_data": { "id": "fungaloid_sensor_summon_help" },
+        "cooldown": { "math": [ "25 + rand(50)" ] },
+        "monster_message": "%1$s begins to screech!"
+      }
+    ],
+    "death_drops": [ { "group": "SUS_trash_metal", "count": 5 }, { "group": "SUS_trash_forest_no_manmade", "count": 5 } ],
+    "upgrades": false,
+    "flags": [ "SEES", "STUMBLES", "POISON", "NO_BREATHE", "NOHEAD", "IMMOBILE" ],
+    "armor": { "bash": 4, "cut": 10, "stab": 20, "acid": 3, "bullet": 20, "electric": 3 }
+  },
+  {
+    "id": "fungaloid_sensor_summon_help",
+    "type": "SPELL",
+    "name": "Summon Tanglevine",
+    "description": "This spell causes a fungaloid warden to appear nearby.",
+    "valid_targets": [ "ground" ],
+    "flags": [ "RANDOM_AOE", "RANDOM_DURATION", "HOSTILE_SUMMON" ],
+    "effect": "summon",
+    "effect_str": "mon_fungaloid_defense",
+    "shape": "blast",
+    "min_damage": 1,
+    "max_damage": 1,
+    "min_range": 5,
+    "max_range": 15,
+    "min_aoe": 2,
+    "max_aoe": 3,
+    "min_duration": 12000,
+    "max_duration": 42000
+  },
+  {
+    "id": "mon_fungaloid_defense",
+    "type": "MONSTER",
+    "name": { "str": "fungaloid warden" },
+    "description": "A large, brown bulb-shaped fungus, shaking as it moves.  Beneath the thin membrane of it's skin, sharp thorns sit visibly tensed up",
+    "copy-from": "mon_fungaloid",
+    "volume": "120 L",
+    "weight": "160 kg",
+    "hp": 150,
+    "speed": 20,
+    "bleed_rate": 0,
+    "vision_day": 5,
+    "vision_night": 5,
+    "aggression": 100,
+    "morale": 100,
+    "melee_skill": 4,
+    "melee_dice": 2,
+    "melee_dice_sides": 4,
+    "melee_damage": [ { "damage_type": "cut", "amount": 4 } ],
+    "starting_ammo": { "barb_fungus": 100 },
+    "special_attacks": [
+      [ "FUNGUS", 20 ],
+      {
+        "type": "gun",
+        "cooldown": 2,
+        "gun_type": "fungus_barb_launcher",
+        "ammo_type": "barb_fungus",
+        "no_ammo_sound": "unch",
+        "require_targeting_player": false,
+        "ranges": [ [ 2, 12, "DEFAULT" ] ],
+        "description": "The fungal warden launches a barb!"
+      }
+    ],
+    "death_drops": [ { "group": "SUS_trash_metal", "count": 5 }, { "group": "SUS_trash_forest_no_manmade", "count": 5 } ],
+    "upgrades": false,
+    "flags": [ "SEES", "STUMBLES", "POISON", "NO_BREATHE", "NOHEAD" ],
+    "armor": { "bash": 4, "cut": 10, "stab": 20, "acid": 3, "bullet": 20, "electric": 3 }
   }
 ]
