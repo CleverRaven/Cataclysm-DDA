@@ -415,12 +415,12 @@ item item::make_corpse( const mtype_id &mt, time_point turn, const std::string &
     }
 
     if( !mt.is_null() ) {
-        result.set_var( "minimum_reanimation_hours", mt->minimum_reanimation_hours );
-        result.set_var( "maximium_reanimation_hours", mt->maximium_reanimation_hours );
+        result.set_var( "minimum_reanimation_hours", mt->reanimation_hours.first );
+        result.set_var( "maximium_reanimation_hours", mt->reanimation_hours.second );
     } else {
         // If we don't have a mtpy passed, assume its an NPC so use human mtype
-        result.set_var( "minimum_reanimation_hours", mon_human->minimum_reanimation_hours );
-        result.set_var( "maximium_reanimation_hours", mon_human->maximium_reanimation_hours );
+        result.set_var( "minimum_reanimation_hours", mon_human->reanimation_hours.first );
+        result.set_var( "maximium_reanimation_hours", mon_human->reanimation_hours.second );
     }
 
     // This is unconditional because the const itemructor above sets result.name to
