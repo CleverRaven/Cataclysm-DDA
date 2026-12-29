@@ -663,7 +663,7 @@
     "difficulty": 4,
     "autolearn": true,
     "steps": [
-      { "name": "Scraping", "time": "10 m", "activity_level": "NO_EXERCISE", "qualities": [ { "id": "CUT", "level": 1 } ] },
+      { "name": "Scraping", "time": "10 m", "activity_level": "LIGHT_EXERCISE", "qualities": [ { "id": "CUT", "level": 1 } ] },
       {
         "name": "Pounding",
         "time": "30 m",
