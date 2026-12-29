@@ -20,7 +20,8 @@
       "WATER_FRIENDLY",
       "NEVER_JAMS",
       "BELTED",
-      "FRAGILE_MELEE"
+      "FRAGILE_MELEE",
+      "TRADER_AVOID"
     ],
     "skill": "throw",
     "min_strength": 6,
