@@ -26,7 +26,7 @@
       { "item": "yrax_trinket", "count": [ 0, 1 ], "prob": 1 },
       { "item": "ephemeral_gem", "count": [ 0, 1 ], "prob": 2 },
       { "item": "necklace_teeth", "count": [ 0, 1 ], "prob": 10 },
-      { "item": "sinew", "count": [ 0, 10 ], "prob": 20, "charges": [ 1, 20 ] },
+      { "item": "sinew", "count": [ 0, 10 ], "prob": 20 },
       { "item": "leech_flower", "count": [ 0, 3 ], "prob": 5 },
       { "item": "meat_bark", "count": [ 0, 3 ], "prob": 5 },
       { "item": "ruined_chunks", "count": [ 0, 2 ], "prob": 30 },
