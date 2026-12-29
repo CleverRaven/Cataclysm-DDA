@@ -141,11 +141,11 @@
           {
             "if": { "npc_has_trait": "personality_neg_bravery_plus" },
             "then": [
-              { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "10 days", "intensity": 10 },
+              { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "10 days" },
               { "u_add_effect": "effect_xe_supernatural_npc_tempted_to_leave_trigger", "duration": "10 days" }
             ],
             "else": [
-              { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "6 days", "intensity": 6 },
+              { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "6 days" },
               { "u_add_effect": "effect_xe_supernatural_npc_tempted_to_leave_trigger", "duration": "6 days" }
             ]
           }
@@ -172,7 +172,7 @@
         "effect": [
           { "npc_add_var": "xe_lilin_told_follower_about_lilin_nature", "value": "full" },
           { "npc_add_var": "xe_lilin_no_second_chances", "value": "yes" },
-          { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "3 days", "intensity": 3 },
+          { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "3 days" },
           { "u_add_effect": "effect_xe_supernatural_npc_tempted_to_leave_trigger", "duration": "3 days" }
         ],
         "topic": "TALK_FRIEND"
@@ -237,7 +237,7 @@
           { "npc_add_var": "xe_lilin_told_follower_about_lilin_nature", "value": "full" },
           { "math": [ "n_npc_trust() -= 1" ] },
           { "math": [ "n_npc_value() -= 1" ] },
-          { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "2 days", "intensity": 2 },
+          { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "2 days" },
           { "u_add_effect": "effect_xe_supernatural_npc_tempted_to_leave_trigger", "duration": "2 days" }
         ],
         "topic": "TALK_FRIEND"
@@ -315,7 +315,7 @@
           { "npc_add_var": "xe_lilin_no_second_chances", "value": "yes" },
           { "math": [ "n_npc_trust() -= 8" ] },
           { "math": [ "n_npc_value() -= 8" ] },
-          { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "19 days", "intensity": 19 },
+          { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "19 days" },
           { "u_add_effect": "effect_xe_supernatural_npc_tempted_to_leave_trigger", "duration": "19 days" }
         ],
         "topic": "TALK_FRIEND"
@@ -373,7 +373,7 @@
         "effect": [
           { "npc_add_var": "xe_lilin_no_second_chances", "value": "yes" },
           { "npc_add_var": "xe_lilin_told_follower_about_lilin_nature", "value": "partial" },
-          { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "2 days", "intensity": 2 },
+          { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "2 days" },
           { "u_add_effect": "effect_xe_supernatural_npc_tempted_to_leave_trigger", "duration": "2 days" }
         ],
         "condition": { "npc_has_trait": "personality_neg_altruist" }
@@ -434,7 +434,7 @@
         "effect": [
           { "npc_add_var": "xe_lilin_no_second_chances", "value": "yes" },
           { "npc_add_var": "xe_lilin_told_follower_about_lilin_nature", "value": "refusal" },
-          { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "12 days", "intensity": 15 },
+          { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "12 days" },
           { "u_add_effect": "effect_xe_supernatural_npc_tempted_to_leave_trigger", "duration": "12 days" },
           { "math": [ "n_npc_fear() += 3" ] },
           { "math": [ "n_npc_trust() -= -4" ] }
@@ -447,7 +447,7 @@
         "effect": [
           { "npc_add_var": "xe_lilin_no_second_chances", "value": "yes" },
           { "npc_add_var": "xe_lilin_told_follower_about_lilin_nature", "value": "refusal" },
-          { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "7 days", "intensity": 7 },
+          { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "7 days" },
           { "u_add_effect": "effect_xe_supernatural_npc_tempted_to_leave_trigger", "duration": "7 days" },
           { "math": [ "n_npc_anger() += 3" ] },
           { "math": [ "n_npc_fear() += 1" ] }
@@ -481,7 +481,7 @@
         "effect": [
           { "npc_add_var": "xe_lilin_no_second_chances", "value": "yes" },
           { "npc_add_var": "xe_lilin_told_follower_about_lilin_nature", "value": "refusal" },
-          { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "3 days", "intensity": 3 },
+          { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "3 days" },
           { "u_add_effect": "effect_xe_supernatural_npc_tempted_to_leave_trigger", "duration": "3 days" },
           { "math": [ "n_npc_fear() += 1" ] },
           { "math": [ "n_npc_trust() -= -2" ] }

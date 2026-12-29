@@ -20,6 +20,20 @@
   },
   {
     "type": "effect_on_condition",
+    "id": "EOC_XE_NPC_GO_HOSTILE_VIEWING_SHAPESHIFTING_CHECK",
+    "condition": { "math": [ "u_characters_nearby('radius': 45, 'attitude': 'any') >= 1" ] },
+    "effect": [
+      { "message": "Nearby NPCs are being checked for shapeshifting hostility", "type": "debug" },
+      {
+        "if": { "u_has_trait": "LILIN_TRAITS" },
+        "then": [ { "u_run_npc_eocs": [ "EOC_XE_NPC_GO_HOSTILE_VIEWING_SHAPESHIFTING_LILIN" ], "local": true, "npc_must_see": true } ],
+        "else": [ { "u_run_npc_eocs": [ "EOC_XE_NPC_GO_HOSTILE_VIEWING_SHAPESHIFTING" ], "local": true, "npc_must_see": true } ]
+      },
+      { "u_cast_spell": { "id": "xe_shapeshifting_hostility_trigger" } }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
     "id": "EOC_XE_NPC_GO_HOSTILE_VIEWING_SHAPESHIFTING",
     "condition": { "and": [ { "not": "u_following" }, "u_can_see" ] },
     "effect": [
@@ -44,6 +58,20 @@
           }
         }
       }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_XE_NPC_FEEL_UNEASY_VIEWING_SHAPESHIFTING_CHECK",
+    "condition": { "math": [ "u_characters_nearby('radius': 45, 'attitude': 'any') >= 1" ] },
+    "effect": [
+      { "message": "Nearby NPCs are being checked for shapeshifting uneasiness", "type": "debug" },
+      {
+        "if": { "u_has_trait": "LILIN_TRAITS" },
+        "then": [ { "u_run_npc_eocs": [ "EOC_XE_NPC_FEEL_UNEASY_VIEWING_SHAPESHIFTING_LILIN" ], "local": true, "npc_must_see": true } ],
+        "else": [ { "u_run_npc_eocs": [ "EOC_XE_NPC_FEEL_UNEASY_VIEWING_SHAPESHIFTING" ], "local": true, "npc_must_see": true } ]
+      },
+      { "u_cast_spell": { "id": "xe_shapeshifting_hostility_trigger" } }
     ]
   },
   {

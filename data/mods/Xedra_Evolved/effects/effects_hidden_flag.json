@@ -142,8 +142,7 @@
     "name": [ "" ],
     "desc": [ "" ],
     "max_intensity": 20,
-    "int_decay_step": -1,
-    "int_decay_tick": 86400,
+    "int_dur_factor": 86400,
     "int_decay_remove": true
   },
   {
