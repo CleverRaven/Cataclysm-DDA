@@ -1212,10 +1212,8 @@ void mtype::load( const JsonObject &jo, const std::string_view src )
 
     // 7 and 48 are based on the previously hardcoded values.
     // Due to int casting, there was an off by one bug in the old code so the default minimum is 7, not 6
-    optional( jo, was_loaded, "minimum_reanimation_hours", minimum_reanimation_hours,
-              get_option<int>( "MINIMUM_CORPSE_REANIMATION_HOURS" ) );
-    optional( jo, was_loaded, "maximium_reanimation_hours", maximium_reanimation_hours,
-              get_option<int>( "MAXIMUM_CORPSE_REANIMATION_HOURS" ) );
+    optional( jo, was_loaded, "minimum_reanimation_hours", minimum_reanimation_hours, 7 );
+    optional( jo, was_loaded, "maximium_reanimation_hours", maximium_reanimation_hours, 48 );
     if( minimum_reanimation_hours < 0 ) {
         debugmsg( "Reanimation minimum time for %s is less than 0 (%d), set to 0.", id.str(),
                   minimum_reanimation_hours );

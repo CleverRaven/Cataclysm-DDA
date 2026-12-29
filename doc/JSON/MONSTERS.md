@@ -795,5 +795,6 @@ See [MONSTER_SPECIAL_ATTACKS.md](MONSTER_SPECIAL_ATTACKS.md)
 (int, optional)
 
 A pair of properties, both optional. `minimum_reanimation_hours` and `maximium_reanimation_hours`.
-Both are a number of hours defining the minimum and maximum hours of the range where a monster can reanimate.  When defined, these values will override the external options `MINIMUM_CORPSE_REANIMATION_HOURS` and `MAXIMUM_CORPSE_REANIMATION_HOURS` respectively. They are required to be 0 or greater and maximum >= minimum.
+Both are a number of hours defining the minimum and maximum hours of the range where a monster can reanimate.  They are required to be 0 or greater and maximum >= minimum.
 The amount of damage a corpse has and the amount of burn it has will both degrade the minimum value, making it take longer before the corpse is allowed to reanimate.
+Human corpses, such as NPCs, can have their reanimation times set on `mon_human` monster definition.

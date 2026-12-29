@@ -418,10 +418,9 @@ item item::make_corpse( const mtype_id &mt, time_point turn, const std::string &
         result.set_var( "minimum_reanimation_hours", mt->minimum_reanimation_hours );
         result.set_var( "maximium_reanimation_hours", mt->maximium_reanimation_hours );
     } else {
-        result.set_var( "minimum_reanimation_hours",
-                        get_option<int>( "MINIMUM_CORPSE_REANIMATION_HOURS" ) );
-        result.set_var( "maximium_reanimation_hours",
-                        get_option<int>( "MAXIMUM_CORPSE_REANIMATION_HOURS" ) );
+        // If we don't have a mtpy passed, assume its an NPC so use human mtype
+        result.set_var( "minimum_reanimation_hours", mon_human->minimum_reanimation_hours );
+        result.set_var( "maximium_reanimation_hours", mon_human->maximium_reanimation_hours );
     }
 
     // This is unconditional because the const itemructor above sets result.name to
@@ -2680,11 +2679,9 @@ bool item::ready_to_revive( map &here, const tripoint_bub_ms &pos ) const
         age_in_hours /= ( damage_level() + 1 );
     }
 
-    // Default values for existing corpses in the world prior to this change
-    int min_rez_hours = get_var( "minimum_reanimation_hours",
-                                 get_option<int>( "MINIMUM_CORPSE_REANIMATION_HOURS" ) );
-    int max_rez_hours = get_var( "maximium_reanimation_hours",
-                                 get_option<int>( "MAXIMUM_CORPSE_REANIMATION_HOURS" ) );
+    // Default values for existing corpses in the world prior to this change, based on old hardcoded values
+    int min_rez_hours = get_var( "minimum_reanimation_hours", 7 );
+    int max_rez_hours = get_var( "maximium_reanimation_hours", 48 );
     int rez_factor = max_rez_hours - age_in_hours;
 
     // Arbitrary limit allowing you to take breaks to eat, instruct companions, etc., but not long enough to
