@@ -1,0 +1,35 @@
+[
+  {
+    "type": "palette",
+    "id": "fungal_singularity",
+    "terrain": {
+      ";": "t_open_air",
+      "1": [ [ "t_grass", 6 ], "t_dirtmound", "t_grass_dead", "t_fungus" ],
+      "`": [ [ "t_fungus", 25 ], "t_fungus_mound", [ "t_tree_fungal", 3 ], [ "t_tree_fungal_young", 2 ] ],
+      "@": [ [ "t_fungus", 10 ], "t_rock_floor" ],
+      ".": [ [ "t_region_groundcover_urban", 80 ], [ "t_region_shrub", 2 ] ],
+      "%": [ [ "t_region_tree", 80 ], [ "t_region_shrub", 2 ] ],
+      "!": [ [ "t_fungus_wall_transformed", 10 ], "t_fungus_wall" ],
+      "r": "t_fungus",
+      "0": "t_fungus_tendril_floor",
+      "'": "t_fungus_tendril_thorn",
+      ",": "t_fungus_tendril_wall",
+      "c": "t_concrete_wall",
+      "w": "t_wall_wood",
+      "b": "t_brick_wall",
+      "<": "t_stairs_up",
+      ">": "t_stairs_down"
+    },
+    "furniture": {
+      "`": [ [ "f_null", 40 ], [ "f_fungal_mass", 10 ], [ "f_fungal_clump", 5 ], [ "f_flower_fungal", 2 ] ],
+      "r": [ [ "f_boulder_small", 10 ], [ "f_boulder_medium", 5 ], [ "f_boulder_large", 2 ] ],
+      "R": [ [ "f_boulder_small", 10 ], [ "f_boulder_medium", 5 ], [ "f_boulder_large", 2 ] ]
+    },
+    "monster": {
+      "s": { "monster": "mon_fungaloid_sensor" },
+      "m": { "monster": "mon_marloss_zealot_f" },
+      "M": { "monster": "mon_marloss_zealot_m" },
+      "X": { "monster": "mon_fungaloid_queen" }
+    }
+  }
+]
