@@ -1247,24 +1247,22 @@
       },
       { "math": [ "_healing_pool = rng(_minimum_healing_timer, _maximum_healing_timer)" ] },
       {
-        "if": {
-          "u_has_trait": "DHAMPIR_TRAIT",
-          "then": [
-            {
-              "u_mod_wounds": { "math": [ "_healing_pool" ] },
-              "max_targets": 12,
-              "blacklist_bp_flags": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ],
-              "excluded_wound_flags": [ "BONE_WOUND" ]
-            }
-          ],
-          "else": [
-            {
-              "u_mod_wounds": { "math": [ "_healing_pool" ] },
-              "max_targets": 12,
-              "blacklist_bp_flags": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
-            }
-          ]
-        }
+        "if": { "u_has_trait": "DHAMPIR_TRAIT" },
+        "then": [
+          {
+            "u_mod_wounds": { "math": [ "_healing_pool" ] },
+            "max_targets": 12,
+            "blacklist_bp_flags": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ],
+            "excluded_wound_flags": [ "BONE_WOUND" ]
+          }
+        ],
+        "else": [
+          {
+            "u_mod_wounds": { "math": [ "_healing_pool" ] },
+            "max_targets": 12,
+            "blacklist_bp_flags": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
+          }
+        ]
       }
     ],
     "false_effect": [ { "u_message": "You don't have enough blood to heal your wounds.", "type": "bad" } ]
