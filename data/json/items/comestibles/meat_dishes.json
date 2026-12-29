@@ -1605,7 +1605,7 @@
     "material": [ { "type": "cured_meat", "portion": 10 }, { "type": "flesh", "portion": 1 } ],
     "volume": "125 ml",
     "flags": [ "EDIBLE_FROZEN" ],
-    "vitamins": [ [ "meat_allergen", 1 ] ]
+    "vitamins": [ [ "calcium", 2 ], [ "iron", 12 ], [ "meat_allergen", 1 ] ]
   },
   {
     "type": "ITEM",
