@@ -19,7 +19,7 @@
     "components": [
       [ [ "water", 1 ], [ "water_clean", 1 ] ],
       [
-        [ "bone_any", 10, "LIST" ],
+        [ "bone_edible", 10, "LIST" ],
         [ "skull_humanlike", 10, "LIST" ],
         [ "skull_medium", 10, "LIST" ],
         [ "skull_small", 40, "LIST" ],

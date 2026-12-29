@@ -195,7 +195,7 @@
     "id": "bone_fractured",
     "type": "wound",
     "name": { "str": "fractured bone" },
-    "description": "One of your bones has taken enough punishment to fracture, but remains in alignment.",
+    "description": "One of your bones has taken enough punishment to fracture, but remains in alignment.  It won't be able to heal properly unless it's immobilized.",
     "weight": 40,
     "limit": 2,
     "damage_types": [ "bash" ],
@@ -216,17 +216,26 @@
     ],
     "blacklist_flag": [ "MEND_ALL" ],
     "blacklist_body_part_types": [ "torso", "sensor", "head" ],
+    "progress_timer": [
+      {
+        "//": "for EoC healing and GUI",
+        "time": [ "1 hours", "2 hours" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "provides_flags": [ "NEEDS_SPECIAL_TREATMENT" ],
+        "message": "Your fractured bone has been mended!"
+      }
+    ],
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "BONELESS", "NON_FLESH_LIMB" ]
   },
   {
     "id": "bone_broken",
     "type": "wound",
     "name": { "str": "broken bone" },
-    "description": "Your bone has completely broken and been knocked out of alignment.  If not set properly, the bone could heal incorrectly causing permanent damage.",
+    "description": "Your bone has completely broken and knocked out of alignment.  If not set, it will not heal.  If not set properly, it may not heal well.",
     "weight": 40,
     "limit": 2,
     "damage_types": [ "bash" ],
-    "damage_required": [ 60, 120 ],
+    "damage_required": [ 60, 9999 ],
     "pain": [ 40, 49 ],
     "flags": [ "BONE_WOUND" ],
     "limb_scores": [
@@ -242,6 +251,15 @@
     ],
     "blacklist_flag": [ "MEND_ALL" ],
     "blacklist_body_part_types": [ "torso", "sensor", "head" ],
+    "progress_timer": [
+      {
+        "//": "for EoC healing and GUI - long because even magic might struggle with it out of alignment.",
+        "time": [ "3 days", "4 days" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "provides_flags": [ "NEEDS_SPECIAL_TREATMENT" ],
+        "message": "Your broken bone has been mended!"
+      }
+    ],
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "BONELESS", "NON_FLESH_LIMB" ]
   },
   {

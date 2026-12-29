@@ -72,6 +72,15 @@ wounds use following flags:
 |---|---|
 | `BONE_WOUND` | Used to denote bone-related wounds |
 
+#### wound-related flags
+The following flags interact with wounds:
+
+| flag| description |
+|---|---|
+| `ARMUS_GUNSHOT_PROTECTION` | A character with this flag cannot receive catastrophic torso gunshot wounds.  They can still receive catastrophic headshots  |
+| `BONELESS` | Used ON bodyparts without bones, making those bodyparts immune to broken bones |
+| `BRUISE_IMMUNE` | A character with this flag cannot receive bruise wounds |
+
 ### wound_fix
 
 Wound fix is a way for wounds to be treated. You should append _fix to the end of a wound fix.

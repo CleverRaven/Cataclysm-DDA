@@ -68,7 +68,6 @@
 #include "requirements.h"
 #include "ret_val.h"
 #include "string_formatter.h"
-#include "subbodypart.h"
 #include "translation.h"
 #include "translations.h"
 #include "trap.h"
@@ -1120,7 +1119,7 @@ std::vector<intrinsic_quality_source> Character::intrinsic_quality_sources(
                 bp_q.disable_percent ) {
                 intrinsic_quality_source src;
                 src.owner = intrinsic_quality_source::owner_kind::body_part;
-                src.bp = bp.id();
+                src.bp = bp;
                 src.slot = intrinsic_quality_source::slot_kind::itemless;
                 src.level = bp_q.level;
                 ret.push_back( src );

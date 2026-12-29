@@ -81,7 +81,7 @@ void wound_type::load( const JsonObject &jo, const std::string_view & )
 
 }
 
-wound::wound( wound_type_id wd, const Character *who, bodypart_str_id bp,
+wound::wound( wound_type_id wd, const Character *who, bodypart_id bp,
               dealt_damage_instance &ddi ):
     type( wd ),
     pain( wd->evaluate_pain( who, bp ) ),
@@ -89,7 +89,7 @@ wound::wound( wound_type_id wd, const Character *who, bodypart_str_id bp,
     progress_timer( wd->assign_progress_timers() )
 {}
 
-wound::wound( wound_type_id wd, const Character *who, bodypart_str_id bp, float hp_damage ):
+wound::wound( wound_type_id wd, const Character *who, bodypart_id bp, float hp_damage ):
     type( wd ),
     pain( wd->evaluate_pain( who, bp ) ),
     hp_damage( hp_damage ),
@@ -555,7 +555,7 @@ const requirement_data &wound_fix::get_requirements() const
     return *requirements;
 }
 
-bool wound_type::allowed_on_bodypart( bodypart_str_id bp_id ) const
+bool wound_type::allowed_on_bodypart( bodypart_id bp_id ) const
 {
 
     // doesn't have bp type we want
@@ -618,7 +618,7 @@ bool wound_type::is_bleeding_wound() const
     return _is_bleeding_wound;
 }
 
-int wound_type::evaluate_pain( const Character *who, bodypart_str_id bp ) const
+int wound_type::evaluate_pain( const Character *who, bodypart_id bp ) const
 {
     float ret = static_cast<float>( rng( pain_.first, pain_.second ) );
 
@@ -626,7 +626,7 @@ int wound_type::evaluate_pain( const Character *who, bodypart_str_id bp ) const
         ret *= who->enchantment_cache->get_value_multiply( enchant_vals::mod::PAIN );
     }
 
-    if( bp != bodypart_str_id::NULL_ID() ) {
+    if( bp != bodypart_id::NULL_ID() ) {
         ret *= bp->pain_mod;
     }
 
@@ -710,7 +710,7 @@ bool wound_type::can_be_applied( const Character *who, const bp_wounds &pt_wd,
     if( !iwwlfb ) {
         add_msg_debug( debugmode::DF_WOUNDS,
                        "%s: trying to apply wound %s to bodypart %s, but hits the wound limit, wound is not applied",
-                       who->name, id.str(), bp.id().str() );
+                       who->name, id.str(), bp.str() );
         return false;
     }
 
@@ -1153,7 +1153,7 @@ bool wound::matches_filter( const wound_timer_filter &filter ) const
 }
 
 wound wound::handle_wound_transform( const wound_type_progress_timer &timer, const Character &who,
-                                     bodypart_str_id bp ) const
+                                     bodypart_id bp ) const
 {
     const int new_damage = get_hp_damage();
     wound new_wd( *timer.to_wound, &who, bp, new_damage );

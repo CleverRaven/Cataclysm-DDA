@@ -7,7 +7,7 @@
     "time": "2 minutes",
     "skills": [ { "skill": "firstaid", "level": 0 } ],
     "requirements": [ [ "wound_clean", 1 ] ],
-    "proficiencies": [ { "proficiency": "prof_wound_care", "time_save": 0.9 } ]
+    "proficiencies": [ { "proficiency": "prof_wound_care", "time_save": 0.7 } ]
   },
   {
     "abstract": "clean_wound_2",
@@ -17,7 +17,7 @@
     "time": "3 minutes",
     "skills": [ { "skill": "firstaid", "level": 0 } ],
     "requirements": [ [ "wound_clean", 2 ] ],
-    "proficiencies": [ { "proficiency": "prof_wound_care", "time_save": 0.9 } ]
+    "proficiencies": [ { "proficiency": "prof_wound_care", "time_save": 0.7 } ]
   },
   {
     "abstract": "clean_wound_3",
@@ -25,9 +25,9 @@
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
     "time": "4 minutes",
-    "skills": [ { "skill": "firstaid", "level": 2 } ],
+    "skills": [ { "skill": "firstaid", "level": 2, "time_save": 0.5, "is_mandatory": false } ],
     "requirements": [ [ "wound_clean", 3 ] ],
-    "proficiencies": [ { "proficiency": "prof_wound_care", "time_save": 0.9 } ]
+    "proficiencies": [ { "proficiency": "prof_wound_care", "time_save": 0.7 } ]
   },
   {
     "abstract": "clean_wound_4",
@@ -35,9 +35,9 @@
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
     "time": "5 minutes",
-    "skills": [ { "skill": "firstaid", "level": 3 } ],
+    "skills": [ { "skill": "firstaid", "level": 2, "time_save": 0.5, "is_mandatory": false } ],
     "requirements": [ [ "wound_clean", 5 ] ],
-    "proficiencies": [ { "proficiency": "prof_wound_care", "time_save": 0.9 } ]
+    "proficiencies": [ { "proficiency": "prof_wound_care", "time_save": 0.7 } ]
   },
   {
     "abstract": "bandage_wound_1",
@@ -55,7 +55,7 @@
     "description": { "str": "dummy", "//~": "NO_I18N" },
     "time": "4 minutes",
     "skills": [ { "skill": "firstaid", "level": 0 } ],
-    "requirements": [ [ "wound_bandage", 1 ], [ "wound_clean", 1 ] ],
+    "requirements": [ [ "wound_bandage", 1 ], [ "wound_clean", 2 ] ],
     "proficiencies": [ { "proficiency": "prof_wound_care", "time_save": 0.8 } ]
   },
   {
@@ -65,7 +65,7 @@
     "description": { "str": "dummy", "//~": "NO_I18N" },
     "time": "7 minutes",
     "skills": [ { "skill": "firstaid", "level": 2, "time_save": 0.5, "is_mandatory": false } ],
-    "requirements": [ [ "wound_bandage", 1 ], [ "wound_clean", 1 ] ],
+    "requirements": [ [ "wound_bandage", 1 ], [ "wound_clean", 3 ] ],
     "proficiencies": [ { "proficiency": "prof_wound_care", "time_save": 0.7 } ]
   },
   {
@@ -75,7 +75,7 @@
     "description": { "str": "dummy", "//~": "NO_I18N" },
     "time": "9 minutes",
     "skills": [ { "skill": "firstaid", "level": 2, "time_save": 0.5, "is_mandatory": false } ],
-    "requirements": [ [ "wound_bandage", 2 ] ],
+    "requirements": [ [ "wound_bandage", 2 ], [ "wound_clean", 5 ] ],
     "proficiencies": [ { "proficiency": "prof_wound_care", "time_save": 0.7 } ]
   },
   {

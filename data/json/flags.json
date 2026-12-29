@@ -3164,5 +3164,10 @@
     "id": "BONE_WOUND",
     "type": "json_flag",
     "info": "An injury to a bone"
+  },
+  {
+    "id": "ARMUS_GUNSHOT_PROTECTION",
+    "type": "json_flag",
+    "info": "You cannot be inevitably killed by critical torso gunshots"
   }
 ]

@@ -12,7 +12,6 @@
 #include <type_traits>
 #include <vector>
 
-#include "bodypart.h"
 #include "calendar.h"
 #include "cata_variant.h"
 #include "cata_compiler_support.h"
@@ -357,7 +356,7 @@ double effect_intensity_eval( const_dialogue const &d, char scope,
                               std::vector<diag_value> const &params, diag_kwargs const &kwargs )
 {
     std::string const bp_str = kwargs.kwarg_or( "bodypart" ).str( d );
-    bodypart_id const bp = bp_str.empty() ? bodypart_str_id::NULL_ID() : bodypart_id( bp_str );
+    bodypart_id const bp = bp_str.empty() ? bodypart_id::NULL_ID() : bodypart_id( bp_str );
     effect target =
         d.const_actor( is_beta( scope ) )->get_effect( efftype_id( params[0].str( d ) ), bp );
     return target.is_null() ? -1 : target.get_intensity();
@@ -635,7 +634,7 @@ double hp_eval( const_dialogue const &d, char scope, std::vector<diag_value> con
         }
         return ret;
     }
-    bodypart_id const bp = bp_str == "ALL" ? bodypart_str_id::NULL_ID() : bodypart_id( bp_str );
+    bodypart_id const bp = bp_str == "ALL" ? bodypart_id::NULL_ID() : bodypart_id( bp_str );
     return d.const_actor( is_beta( scope ) )->get_cur_hp( bp );
 }
 
@@ -1464,7 +1463,7 @@ double effect_duration_eval( const_dialogue const &d, char scope,
     diag_value unit_val = kwargs.kwarg_or( "unit" );
 
     std::string const &bp_str = bp_val.str( d );
-    bodypart_id const bp = bp_str.empty() ? bodypart_str_id::NULL_ID() : bodypart_id( bp_str );
+    bodypart_id const bp = bp_str.empty() ? bodypart_id::NULL_ID() : bodypart_id( bp_str );
     effect target =
         d.const_actor( is_beta( scope ) )->get_effect( efftype_id( params[0].str( d ) ), bp );
     return target.is_null()

@@ -13,6 +13,7 @@
 #include "avatar.h"
 #include "basecamp.h"
 #include "bodygraph.h"
+#include "bodypart.h"
 #include "calendar.h"
 #include "cata_utility.h"
 #include "character.h"
@@ -406,7 +407,7 @@ static std::pair<bodypart_id, bodypart_id> temp_delta( const Character &u )
 }
 
 std::pair<std::string, nc_color> display::temp_text_color( const Character &u,
-        const bodypart_str_id &bp )
+        const bodypart_id &bp )
 {
     /// Find hottest/coldest bodypart
     // Calculate the most extreme body temperatures
@@ -986,14 +987,14 @@ nc_color display::encumb_color( const int level )
 nc_color display::limb_color( const Character &u, const bodypart_id &bp, bool bleed, bool bite,
                               bool infect )
 {
-    if( bp == bodypart_str_id::NULL_ID() ) {
+    if( bp == bodypart_id::NULL_ID() ) {
         return c_light_gray;
     }
     nc_color i_color = c_light_gray;
     const int intense = u.get_effect_int( effect_bleed, bp );
     const bool bleeding = bleed && intense > 0;
-    const bool bitten = bite && u.has_effect( effect_bite, bp.id() );
-    const bool infected = infect && u.has_effect( effect_infected, bp.id() );
+    const bool bitten = bite && u.has_effect( effect_bite, bp );
+    const bool infected = infect && u.has_effect( effect_infected, bp );
 
     // Handle worst cases first
     if( bleeding && infected ) {
@@ -1515,7 +1516,7 @@ static std::pair<std::string, nc_color> get_bodygraph_bp_sym_color( const Charac
         const bodygraph_part &bgp, const bodygraph_var var )
 {
     const bodypart_id &bid = bgp.sub_bodyparts.empty() ?
-                             bgp.bodyparts.front() : bgp.sub_bodyparts.front()->parent.id();
+                             bgp.bodyparts.front() : bgp.sub_bodyparts.front()->parent;
     return { bgp.sym, display::get_bodygraph_bp_color( u, bid, var ) };
 }
 

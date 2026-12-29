@@ -8,7 +8,6 @@
 
 #include "basecamp.h"
 #include "behavior.h"
-#include "bodypart.h"
 #include "calendar.h"
 #include "character.h"
 #include "coordinates.h"

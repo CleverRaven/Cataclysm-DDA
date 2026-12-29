@@ -83,7 +83,7 @@ int Character::get_armor_type( const damage_type_id &dt, bodypart_id bp ) const
         ret += bonus->second;
     }
     for( const bionic_id &bid : get_bionics() ) {
-        const auto prot = bid->protec.find( bp.id() );
+        const auto prot = bid->protec.find( bp );
         if( prot != bid->protec.end() ) {
             ret += prot->second.type_resist( dt );
         }
@@ -105,7 +105,7 @@ int Character::get_env_resist( bodypart_id bp ) const
     float ret = worn.get_env_resist( *this, bp );
 
     for( const bionic_id &bid : get_bionics() ) {
-        const auto EP = bid->env_protec.find( bp.id() );
+        const auto EP = bid->env_protec.find( bp );
         if( EP != bid->env_protec.end() ) {
             ret += EP->second;
         }

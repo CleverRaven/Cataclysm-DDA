@@ -36,7 +36,7 @@
     "name": "Staunch bleeding life-threatening gash (bandages and gauze)",
     "description": "Use an absorbent material to apply pressure to the life-threatening gash and stop the bleeding.",
     "wounds_removed": [ "bleeding_cut_3" ],
-    "wounds_added": [ "cut_3" ],
+    "wounds_added": [ "cut_3_infectious" ],
     "success_msg": "It's not easy and it takes some time, but with enough pressure the flow of blood from the life-threatening gash stops."
   },
   {
@@ -76,7 +76,7 @@
     "name": "Staunch bleeding life-threatening gash (fewer bandages, more gauze)",
     "description": "Use an absorbent material to apply pressure to the life-threatening gash and stop the bleeding.",
     "wounds_removed": [ "bleeding_cut_3" ],
-    "wounds_added": [ "cut_3" ],
+    "wounds_added": [ "cut_3_infectious" ],
     "success_msg": "It's not easy and it takes some time, but with enough pressure the flow of blood from the life-threatening gash stops."
   },
   {
@@ -116,7 +116,7 @@
     "name": "Staunch bleeding life-threatening gash (only bandages)",
     "description": "Use bandages to apply pressure to the life-threatening gash and stop the bleeding.",
     "wounds_removed": [ "bleeding_cut_3" ],
-    "wounds_added": [ "cut_3" ],
+    "wounds_added": [ "cut_3_infectious" ],
     "success_msg": "It's not easy and it takes some time, but with enough pressure the flow of blood from the life-threatening gash stops."
   },
   {
@@ -156,7 +156,7 @@
     "name": "Apply hand pressure to life-threatening gash",
     "description": "Apply pressure to the life-threatening gash and stop the bleeding.  This would be more effective with absorbent materials, like bandages.",
     "wounds_removed": [ "bleeding_cut_3" ],
-    "wounds_added": [ "cut_3" ],
+    "wounds_added": [ "cut_3_infectious" ],
     "success_msg": "You apply pressure, and the flow of blood from the life-threatening gash stops."
   },
   {

@@ -26,7 +26,7 @@
     "name": "Staunch bleeding stab wound (bandages and gauze)",
     "description": "Use an absorbent material to pack the stab wound and stop the bleeding.",
     "wounds_removed": [ "bleeding_stab_3" ],
-    "wounds_added": [ "stab_3" ],
+    "wounds_added": [ "stab_3_infectious" ],
     "success_msg": "You apply pressure, and the flow of blood from the stab wound stops."
   },
   {
@@ -36,7 +36,7 @@
     "name": "Staunch bleeding impalement (bandages and gauze)",
     "description": "Use an absorbent material to pack your impaled limb and hope it stops the torrent of blood leaving your body.",
     "wounds_removed": [ "bleeding_stab_4" ],
-    "wounds_added": [ "stab_4" ],
+    "wounds_added": [ "stab_4_infectious" ],
     "success_msg": "You spend a while applying pressure until the profuse bleeding is under control."
   },
   {
@@ -66,7 +66,7 @@
     "name": "Staunch bleeding stab wound (fewer bandages, more gauze)",
     "description": "Use an absorbent material to apply pressure to the stab wound and stop the bleeding.",
     "wounds_removed": [ "bleeding_stab_3" ],
-    "wounds_added": [ "stab_3" ],
+    "wounds_added": [ "stab_3_infectious" ],
     "success_msg": "You apply pressure, and the flow of blood from the stab wound stops."
   },
   {
@@ -76,7 +76,7 @@
     "name": "Staunch bleeding impalement (fewer bandages, more gauze)",
     "description": "Use an absorbent material to apply pressure to your impaled limb and hope it stops the torrent of blood leaving your body.",
     "wounds_removed": [ "bleeding_stab_4" ],
-    "wounds_added": [ "stab_4" ],
+    "wounds_added": [ "stab_4_infectious" ],
     "success_msg": "You spend a while applying pressure until the profuse bleeding is under control."
   },
   {
@@ -106,7 +106,7 @@
     "name": "Staunch bleeding stab wound (only bandages)",
     "description": "Use bandages to apply pressure to the stab wound and stop the bleeding.",
     "wounds_removed": [ "bleeding_stab_3" ],
-    "wounds_added": [ "stab_3" ],
+    "wounds_added": [ "stab_3_infectious" ],
     "success_msg": "You apply pressure, and the flow of blood from the stab wound stops."
   },
   {
@@ -116,7 +116,7 @@
     "name": "Staunch bleeding impalement (only bandages)",
     "description": "Use bandages to apply pressure to your impaled limb and hope it stops the torrent of blood leaving your body.",
     "wounds_removed": [ "bleeding_stab_4" ],
-    "wounds_added": [ "stab_4" ],
+    "wounds_added": [ "stab_4_infectious" ],
     "success_msg": "You spend a while applying pressure until the profuse bleeding is under control."
   },
   {
@@ -146,7 +146,7 @@
     "name": "Apply hand pressure to stab wound",
     "description": "Apply pressure to the stab wound and try to stop the bleeding  This would be more effective with absorbent materials, like bandages.",
     "wounds_removed": [ "bleeding_stab_3" ],
-    "wounds_added": [ "stab_3" ],
+    "wounds_added": [ "stab_3_infectious" ],
     "success_msg": "You apply pressure, and the flow of blood from the stab wound stops."
   },
   {
@@ -156,7 +156,7 @@
     "name": "Apply hand pressure to impalement",
     "description": "Apply pressure to your impaled limb and hope it stops the torrent of blood leaving your body.  This would be more effective with absorbent materials, like bandages.",
     "wounds_removed": [ "bleeding_stab_4" ],
-    "wounds_added": [ "stab_4" ],
+    "wounds_added": [ "stab_4_infectious" ],
     "success_msg": "You spend a while applying pressure until the profuse bleeding is under control."
   },
   {
