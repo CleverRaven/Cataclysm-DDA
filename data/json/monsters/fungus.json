@@ -774,9 +774,9 @@
       {
         "type": "gun",
         "cooldown": 2,
-        "gun_type": "fungus_barb_launcher",
+        "gun_type": "barb_launcher",
         "ammo_type": "barb_fungus",
-        "no_ammo_sound": "unch",
+        "no_ammo_sound": "crrk!",
         "require_targeting_player": false,
         "ranges": [ [ 2, 12, "DEFAULT" ] ],
         "description": "The fungal warden launches a barb!"
