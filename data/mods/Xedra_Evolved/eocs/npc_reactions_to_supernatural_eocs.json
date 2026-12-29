@@ -1,0 +1,28 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_XE_CHECK_FOR_NPCS_LEAVING_SUPERNATURALS",
+    "eoc_type": "EVENT",
+    "required_event": "character_falls_asleep",
+    "condition": { "u_has_effect": "effect_xe_supernatural_npc_tempted_to_leave_trigger" },
+    "effect": [ { "u_run_npc_eocs": [ "EOC_XE_CHECK_FOR_NPCS_LEAVING_SUPERNATURALS_NPC_CHECK" ] } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "//": "For the moment, they just get the hell out of dodge.  Once more possible NPC interactions are possible, we can do more.",
+    "//2": "Every NPC that leaves triggers *another* check to see if NPCs leave.  We can assume they're talking to each other about how their boss is a monster.",
+    "id": "EOC_XE_NPC_GO_HOSTILE_VIEWING_SHAPESHIFTING",
+    "condition": { "u_has_effect": "effect_xe_supernatural_npc_tempted_to_leave" },
+    "effect": [
+      {
+        "if": {
+          "x_in_y_chance": { "x": { "math": [ "u_effect_intensity('effect_xe_supernatural_npc_tempted_to_leave')" ] }, "y": 20 }
+        },
+        "then": [
+          { "u_run_npc_eocs": [ "EOC_XE_CHECK_FOR_NPCS_LEAVING_SUPERNATURALS_NPC_CHECK" ] },
+          { "u_die": { "remove_corpse": true, "supress_message": true } }
+        ]
+      }
+    ]
+  }
+]

@@ -141,8 +141,14 @@
           { "npc_add_var": "xe_lilin_told_follower_about_lilin_nature", "value": "full" },
           {
             "if": { "npc_has_trait": "personality_neg_bravery_plus" },
-            "then": { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "10 days", "intensity": 10 },
-            "else": { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "6 days", "intensity": 6 }
+            "then": [
+              { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "10 days", "intensity": 10 },
+              { "u_add_effect": "effect_xe_supernatural_npc_tempted_to_leave_trigger", "duration": "10 days" }
+            ],
+            "else": [
+              { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "6 days", "intensity": 6 },
+              { "u_add_effect": "effect_xe_supernatural_npc_tempted_to_leave_trigger", "duration": "6 days" }
+            ]
           }
         ],
         "topic": "TALK_DONE"
@@ -167,7 +173,8 @@
         "effect": [
           { "npc_add_var": "xe_lilin_told_follower_about_lilin_nature", "value": "full" },
           { "npc_add_var": "xe_lilin_no_second_chances", "value": "yes" },
-          { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "3 days", "intensity": 3 }
+          { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "3 days", "intensity": 3 },
+          { "u_add_effect": "effect_xe_supernatural_npc_tempted_to_leave_trigger", "duration": "3 days" }
         ],
         "topic": "TALK_FRIEND"
       },
@@ -231,7 +238,8 @@
           { "npc_add_var": "xe_lilin_told_follower_about_lilin_nature", "value": "full" },
           { "math": [ "n_npc_trust() -= 1" ] },
           { "math": [ "n_npc_value() -= 1" ] },
-          { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "2 days", "intensity": 2 }
+          { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "2 days", "intensity": 2 },
+          { "u_add_effect": "effect_xe_supernatural_npc_tempted_to_leave_trigger", "duration": "2 days" }
         ],
         "topic": "TALK_FRIEND"
       }
@@ -304,7 +312,8 @@
           { "npc_add_var": "xe_lilin_no_second_chances", "value": "yes" },
           { "math": [ "n_npc_trust() -= 8" ] },
           { "math": [ "n_npc_value() -= 8" ] },
-          { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "19 days", "intensity": 19 }
+          { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "19 days", "intensity": 19 },
+          { "u_add_effect": "effect_xe_supernatural_npc_tempted_to_leave_trigger", "duration": "19 days" }
         ],
         "topic": "TALK_FRIEND"
       },
@@ -351,8 +360,7 @@
         "topic": "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE_PARTIAL_SUCCESS_COWARD",
         "effect": [
           { "npc_add_var": "xe_lilin_no_second_chances", "value": "yes" },
-          { "npc_add_var": "xe_lilin_told_follower_about_lilin_nature", "value": "partial" },
-          { "npc_add_effect": "" }
+          { "npc_add_var": "xe_lilin_told_follower_about_lilin_nature", "value": "partial" }
         ],
         "condition": { "test_eoc": "EOC_XE_CONDITION_NPC_IS_COWARD" }
       },
@@ -362,9 +370,33 @@
         "effect": [
           { "npc_add_var": "xe_lilin_no_second_chances", "value": "yes" },
           { "npc_add_var": "xe_lilin_told_follower_about_lilin_nature", "value": "partial" },
-          { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "2 days", "intensity": 2 }
+          { "npc_add_effect": "effect_xe_supernatural_npc_tempted_to_leave", "duration": "2 days", "intensity": 2 },
+          { "u_add_effect": "effect_xe_supernatural_npc_tempted_to_leave_trigger", "duration": "2 days" }
         ],
         "condition": { "npc_has_trait": "personality_neg_altruist" }
+      },
+      {
+        "text": "Thank you.",
+        "topic": "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE_PARTIAL_SUCCESS_KIND",
+        "effect": [
+          { "npc_add_var": "xe_lilin_no_second_chances", "value": "yes" },
+          { "npc_add_var": "xe_lilin_told_follower_about_lilin_nature", "value": "partial" }
+        ],
+        "condition": { "npc_has_trait": "personality_altruist" }
+      },
+      {
+        "text": "Thank you.",
+        "topic": "TALK_FRIEND_FOLLOWING_REVEAL_LILIN_NATURE_PARTIAL_SUCCESS_OTHERS",
+        "effect": [
+          { "npc_add_var": "xe_lilin_no_second_chances", "value": "yes" },
+          { "npc_add_var": "xe_lilin_told_follower_about_lilin_nature", "value": "partial" }
+        ],
+        "condition": {
+          "and": [
+            { "not": { "test_eoc": "EOC_XE_CONDITION_NPC_IS_COWARD" } },
+            { "npc_has_any_trait": [ "personality_neg_altruist", "personality_altruist" ] }
+          ]
+        }
       }
     ]
   },
@@ -392,7 +424,8 @@
                 { "compare_string": [ "partial", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] },
                 { "compare_string": [ "full", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] }
               ]
-            }
+            },
+            { "not": { "compare_string": [ "refusal", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] } }
           ]
         }
       }
@@ -424,7 +457,8 @@
                 { "compare_string": [ "partial", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] },
                 { "compare_string": [ "full", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] }
               ]
-            }
+            },
+            { "not": { "compare_string": [ "refusal", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] } }
           ]
         }
       }
@@ -449,7 +483,8 @@
                 { "compare_string": [ "partial", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] },
                 { "compare_string": [ "full", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] }
               ]
-            }
+            },
+            { "not": { "compare_string": [ "refusal", { "npc_val": "xe_lilin_told_follower_about_lilin_nature" } ] } }
           ]
         }
       }
