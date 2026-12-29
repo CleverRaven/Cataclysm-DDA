@@ -11,7 +11,7 @@
     "type": "effect_on_condition",
     "//": "For the moment, they just get the hell out of dodge.  Once more possible NPC interactions are possible, we can do more.",
     "//2": "Every NPC that leaves triggers *another* check to see if NPCs leave.  We can assume they're talking to each other about how their boss is a monster.",
-    "id": "EOC_XE_NPC_GO_HOSTILE_VIEWING_SHAPESHIFTING",
+    "id": "EOC_XE_CHECK_FOR_NPCS_LEAVING_SUPERNATURALS_NPC_CHECK",
     "condition": { "u_has_effect": "effect_xe_supernatural_npc_tempted_to_leave" },
     "effect": [
       {
