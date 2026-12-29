@@ -101,7 +101,8 @@
           }
         }
       }
-    ]
+    ],
+    "false_effect": { "message": "<u_name> did not meet the conditions for shapeshifting hostility", "type": "debug" }
   },
   {
     "type": "effect_on_condition",
