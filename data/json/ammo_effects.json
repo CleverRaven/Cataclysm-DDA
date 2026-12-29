@@ -513,5 +513,11 @@
     "type": "ammo_effect",
     "always_cast_spell": true,
     "spell_data": [ { "id": "nl_phase_goo" } ]
-  }
+  },
+  {
+    "id": "FUNGUS",
+    "type": "ammo_effect",
+    "//": "runs EoC that cause you to get fungal infected.",
+    "eoc": [ "EOC_FUNGUS" ]
+  },
 ]
