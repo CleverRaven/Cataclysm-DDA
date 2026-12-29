@@ -76,7 +76,9 @@
     "type": "effect_on_condition",
     "id": "EOC_XE_NPC_GO_HOSTILE_VIEWING_SHAPESHIFTING_LILIN",
     "//": "You can transform just fine in front of people you've told the truth to, but no one else.  Need separate copies because of the u_following check above",
-    "condition": { "not": { "compare_string": [ "full", { "u_val": "xe_lilin_told_follower_about_lilin_nature" } ] } },
+    "condition": {
+      "and": [ { "not": { "compare_string": [ "full", { "u_val": "xe_lilin_told_follower_about_lilin_nature" } ] } }, "u_can_see" ]
+    },
     "effect": [
       { "u_add_effect": "effect_xe_shapeshifting_npc_anger", "duration": 1 },
       { "message": "<u_name> is being checked for shapeshifting hostility", "type": "debug" },
@@ -104,7 +106,9 @@
   {
     "type": "effect_on_condition",
     "id": "EOC_XE_NPC_FEEL_UNEASY_VIEWING_SHAPESHIFTING_LILIN",
-    "condition": { "not": { "compare_string": [ "full", { "u_val": "xe_lilin_told_follower_about_lilin_nature" } ] } },
+    "condition": {
+      "and": [ { "not": { "compare_string": [ "full", { "u_val": "xe_lilin_told_follower_about_lilin_nature" } ] } }, "u_can_see" ]
+    },
     "effect": [
       {
         "if": {
