@@ -556,15 +556,24 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install gettext
-      - name: Build CDDA (android)
-        if: runner.os == 'Linux' && matrix.android != 'none'
+      - name: Set up keystore from repo secrets if configured (android)
+        env:
+          HAVE_KEYSTORE: ${{ secrets.KEYSTORE != '' }}
+        if: runner.os == 'Linux' && matrix.android != 'none' && env.HAVE_KEYSTORE == 'true'
         working-directory: ./android
         run: |
           echo "${{ secrets.KEYSTORE }}" > release.keystore.asc
           gpg -d --passphrase "${{ secrets.KEYSTORE_PASSWORD }}" --batch release.keystore.asc > app/release.keystore
           echo "${{ secrets.KEYSTORE_PROPERTIES }}" > keystore.properties.asc
           gpg -d --passphrase "${{ secrets.KEYSTORE_PASSWORD }}" --batch keystore.properties.asc > keystore.properties
-          export UPSTREAM_BUILD_NUMBER="$((11581 + ${{ github.run_number }}))"
+      - name: Build CDDA (android)
+        if: runner.os == 'Linux' && matrix.android != 'none'
+        working-directory: ./android
+        run: |
+          if [ -f keystore.properties ]
+          then
+               export UPSTREAM_BUILD_NUMBER="$((11581 + ${{ github.run_number }}))"
+          fi
           chmod +x gradlew
           if [ ${{ matrix.android }} = arm64 ]
           then
