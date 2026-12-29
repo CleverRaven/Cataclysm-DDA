@@ -5,7 +5,13 @@
     "name": { "str_sp": "strange mucositis" },
     "description": "Your mucous membranes are slightly swollen and seeping fluid.  Perhaps that red haze had something to do with it?",
     "weight": 0,
-    "progress_timer": [ { "//": "removes wound", "time": [ "12 hours", "36 hours" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "12 hours", "36 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ]
+      }
+    ],
     "pain": [ 4, 8 ],
     "limb_scores": [
       { "score": "vision", "mod": 0.05 },
@@ -45,7 +51,13 @@
     "name": { "str_sp": "lingering bronchitis" },
     "description": "Your airways are healing.  You're still wheezing softly, but you feel a lot better than you did.",
     "weight": 0,
-    "progress_timer": [ { "//": "removes wound", "time": [ "2 hours", "6 hours" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "2 hours", "6 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ]
+      }
+    ],
     "limb_scores": [ { "score": "breathing", "value": 0.01 }, { "score": "reaction", "value": 0.01 } ],
     "whitelist_body_part_types": [ "torso" ]
   },
@@ -78,7 +90,13 @@
     "name": { "str_sp": "lingering pneumonitis" },
     "description": "Your lungs are healing.  It's still difficult to get a full breath, but it's getting better every day.",
     "weight": 0,
-    "progress_timer": [ { "//": "removes wound", "time": [ "24 hours", "48 hours" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
+    "progress_timer": [
+      {
+        "//": "removes wound",
+        "time": [ "24 hours", "48 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ]
+      }
+    ],
     "limb_scores": [ { "score": "breathing", "value": 0.02 }, { "score": "reaction", "value": 0.02 } ],
     "whitelist_body_part_types": [ "torso" ]
   },
@@ -123,7 +141,9 @@
     "name": { "str_sp": "Scarlet Lung" },
     "description": "You're recovering from that strange illness, but you're not out of the woods yet.  At least you aren't coughing up blood, anymore.",
     "weight": 0,
-    "progress_timer": [ { "//": "removes wound", "time": [ "3 days", "6 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ] } ],
+    "progress_timer": [
+      { "//": "removes wound", "time": [ "3 days", "6 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ] }
+    ],
     "limb_scores": [ { "score": "breathing", "value": 0.02 }, { "score": "balance", "value": 0.1 }, { "score": "reaction", "value": 0.1 } ],
     "whitelist_body_part_types": [ "torso" ]
   }
