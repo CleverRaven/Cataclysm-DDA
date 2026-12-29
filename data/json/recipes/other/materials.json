@@ -653,6 +653,56 @@
   },
   {
     "type": "recipe",
+    "result": "sinew_thread",
+    "charges": 200,
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_MATERIALS",
+    "skill_used": "survival",
+    "difficulty": 4,
+    "autolearn": true,
+    "steps": [
+      {
+        "name": "Scraping",
+        "time": "10 m",
+        "activity_level": "NO_EXERCISE",
+        "qualities": [ { "id": "CUT", "level": 1 } ]
+      },
+      {
+        "name": "Pounding",
+        "time": "30 m",
+        "activity_level": "MODERATE_EXERCISE",
+        "qualities": [ { "id": "HAMMER", "level": 1 } ],
+        "//COMMENT": "No batch savings here. You pound each tendon by itself, you can't just work on them all at the same time or you'll ruin them by overworking or underworking some."
+      },
+      {
+        "name": "Splitting",
+        "time": "10 m",
+        "activity_level": "NO_EXERCISE",
+        "//COMMENT": "Very minor batching here. This can be done with your hands, just need to be careful.",
+        "batch_time_factors": [ 20, 1 ]
+      },
+      {
+        "name": "Drying",
+        "//COMMENT": "This is a highly optimistic time estimate.",
+        "time": "7 d",
+        "activity_level": "NO_EXERCISE",
+        "qualities": [ { "id": "SURFACE", "level": 2 } ],
+        "batch_time_factors": [ 99, 1 ],
+        "attention": "unattended",
+        "max_time": "21 d"
+      },
+      {
+        "name": "Twisting",
+        "time": "50 m",
+        "activity_level": "LIGHT_EXERCISE",
+        "//COMMENT": "Very minor batching here. Having more pieces on hand gives you more choices to work with, so you can 'match' easier and not struggle to turn your only pieces of sinew into a thread.",
+        "batch_time_factors": [ 20, 1 ]
+      }
+    ],
+    "components": [ [ [ "sinew", 1 ] ] ]
+  },
+  {
+    "type": "recipe",
     "activity_level": "LIGHT_EXERCISE",
     "result": "thread_canvas",
     "id_suffix": "from_thread",
@@ -662,7 +712,7 @@
     "time": "5 m",
     "autolearn": true,
     "charges": 1,
-    "components": [ [ [ "thread", 3 ], [ "sinew", 3 ], [ "yarn", 3 ], [ "plant_fibre", 3 ] ] ],
+    "components": [ [ [ "thread", 3 ], [ "sinew_thread", 3 ], [ "yarn", 3 ], [ "plant_fibre", 3 ] ] ],
     "proficiencies": [ { "proficiency": "prof_fibers" } ]
   },
   {
@@ -679,7 +729,7 @@
     "autolearn": true,
     "tools": [ [ [ "spinwheelitem", -1 ] ] ],
     "proficiencies": [ { "proficiency": "prof_spinning", "required": false, "time_multiplier": 1.5 } ],
-    "components": [ [ [ "thread", 150 ], [ "sinew", 150 ], [ "yarn", 150 ], [ "plant_fibre", 150 ], [ "cotton_ball", 9 ] ] ]
+    "components": [ [ [ "thread", 150 ], [ "sinew_thread", 150 ], [ "yarn", 150 ], [ "plant_fibre", 150 ], [ "cotton_ball", 9 ] ] ]
   },
   {
     "type": "recipe",
@@ -695,7 +745,7 @@
     "autolearn": true,
     "tools": [ [ [ "electric_spinwheel", 11 ] ] ],
     "proficiencies": [ { "proficiency": "prof_spinning", "required": false, "time_multiplier": 1.5 } ],
-    "components": [ [ [ "thread", 150 ], [ "sinew", 150 ], [ "yarn", 150 ], [ "plant_fibre", 150 ], [ "cotton_ball", 9 ] ] ]
+    "components": [ [ [ "thread", 150 ], [ "sinew_thread", 150 ], [ "yarn", 150 ], [ "plant_fibre", 150 ], [ "cotton_ball", 9 ] ] ]
   },
   {
     "result": "grass_yarn",
