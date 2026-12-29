@@ -1163,7 +1163,7 @@
     ],
     "weight": "275 g",
     "volume": "2 L",
-    "warmth": 0,
+    "warmth": 5,
     "flags": [ "STURDY", "WATER_FRIENDLY" ],
     "material": [ "nylon" ],
     "pocket_data": [
