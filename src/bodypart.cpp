@@ -1297,7 +1297,17 @@ float bodypart::advance_wounds( Character &who, const float dt_seconds,
                 to_add.emplace_back( current_wd.handle_wound_transform( timer, who, id ) );
             }
 
-            who.add_msg_if_player( string_format( timer.get_message(), body_part_name( id ) ) );
+            // only print messages if another timer doesn't have the flag
+            bool suppress_wound_message = !timer.provides_flags.empty();
+            for( const wound_timer_flag_id &flag : timer.provides_flags ) {
+                if( !current_wd.has_timer_flag( flag ) ) {
+                    suppress_wound_message = false;
+                    break;
+                }
+            }
+            if( !suppress_wound_message ) {
+                who.add_msg_if_player( string_format( timer.get_message(), body_part_name( id ) ) );
+            }
 
             if( timer.has_flag( json_flag_DELETE_WOUND ) ) {
                 wounds.erase( wounds.begin() + i );

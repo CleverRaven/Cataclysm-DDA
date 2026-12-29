@@ -162,11 +162,13 @@ std::string medical_ui::get_limb_wounds( const Character &you, const bodypart_id
                 string_format( "%s - %s\n", colorize( wd.type->get_name(), severity_color ),
                                wd.type->get_description() );
 
+            std::set<wound_timer_flag_id> unique_flags;
+
             for( const prog_timer_instance &t : wd.progress_timer ) {
                 for( const wound_timer_flag_id &fl : t.second.get()->provides_flags ) {
                     // guard against flags that are not defined in json
                     // and, therefore, do not have info
-                    if( fl.is_valid() && !fl->info().empty() ) {
+                    if( fl.is_valid() && !fl->info().empty() && unique_flags.insert( fl ).second ) {
                         detail_str += string_format( " - %s\n", fl->info() );
                     }
                 }
