@@ -3631,14 +3631,14 @@
       {
         "covers": [ "head" ],
         "specifically_covers": [ "head_crown", "head_forehead" ],
-        "encumbrance": 10,
+        "encumbrance_modifiers": [ "WELL_SUPPORTED" ],
         "coverage": 100,
         "material": [ { "type": "nanotubes", "covered_by_mat": 100, "thickness": 9 } ]
       },
       {
         "covers": [ "head" ],
         "specifically_covers": [ "head_nape", "head_throat", "head_ear_r", "head_ear_l" ],
-        "encumbrance": 5,
+        "encumbrance_modifiers": [ "WELL_SUPPORTED" ],
         "coverage": 100,
         "material": [ { "type": "nanotubes", "covered_by_mat": 100, "thickness": 2.5 } ]
       },
@@ -3669,14 +3669,14 @@
       {
         "covers": [ "head" ],
         "specifically_covers": [ "head_crown", "head_forehead" ],
-        "encumbrance": 10,
+        "encumbrance_modifiers": [ "WELL_SUPPORTED" ],
         "coverage": 100,
         "material": [ { "type": "nanotubes", "covered_by_mat": 100, "thickness": 9 } ]
       },
       {
         "covers": [ "head" ],
         "specifically_covers": [ "head_nape", "head_throat" ],
-        "encumbrance": 10,
+        "encumbrance_modifiers": [ "WELL_SUPPORTED" ],
         "coverage": 50,
         "material": [ { "type": "nanotubes", "covered_by_mat": 100, "thickness": 5 } ]
       }

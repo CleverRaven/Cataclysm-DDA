@@ -2098,7 +2098,7 @@ talk_effect_fun_t::func f_remove_effect( const JsonObject &jo, std::string_view 
             all_bprts.emplace_back( "bp_null" );
             for( const str_or_var &old_effect : old_effects ) {
                 for( bodypart_id bp : all_bprts ) {
-                    d.actor( is_npc )->remove_effect( efftype_id( old_effect.evaluate( d ) ), bp.id().c_str() );
+                    d.actor( is_npc )->remove_effect( efftype_id( old_effect.evaluate( d ) ), bp.c_str() );
                 }
             }
         } else {
@@ -2418,7 +2418,7 @@ talk_effect_fun_t::func f_pick_bodypart( const JsonObject &jo, std::string_view 
         // pick_random, or list contain only 1 bodypart, or talker is not avatar
         if( pick_random || final_bp.size() == 1 || !d.actor( is_npc )->get_character()->is_avatar() ) {
             const bodypart_id picked_bp = random_entry( final_bp );
-            write_var_value( var.type, var.name, &d, picked_bp.id().str() );
+            write_var_value( var.type, var.name, &d, picked_bp.str() );
             return;
         }
 
@@ -2437,7 +2437,7 @@ talk_effect_fun_t::func f_pick_bodypart( const JsonObject &jo, std::string_view 
         }
 
         const bodypart_id picked_bp = final_bp[list.ret];
-        write_var_value( var.type, var.name, &d, picked_bp.id().str() );
+        write_var_value( var.type, var.name, &d, picked_bp.str() );
     };
 }
 
@@ -2573,12 +2573,12 @@ talk_effect_fun_t::func f_mod_wounds( const JsonObject &jo, std::string_view mem
             bps.emplace();
             bps->reserve( target_parts->size() );
             for( const str_or_var &tp : *target_parts ) {
-                const bodypart_str_id bp_str( tp.evaluate( d ) );
+                const bodypart_id bp_str( tp.evaluate( d ) );
                 if( !bp_str.is_valid() ) {
                     debugmsg( "u_mod_wounds: invalid bodypart/s id '%s'", bp_str.str() );
                     continue;
                 }
-                bps->emplace_back( bp_str.id() );
+                bps->emplace_back( bp_str );
             }
         }
 
@@ -6458,7 +6458,7 @@ talk_effect_fun_t::func f_deal_damage( const JsonObject &jo, std::string_view me
         }
 
         if( d.actor( is_npc )->get_monster() ) {
-            bp = bodypart_str_id::NULL_ID();
+            bp = bodypart_id::NULL_ID();
         }
 
         dmg_inst.add_damage( damage_type, dmg_amount.evaluate( d ), arpen.evaluate( d ),

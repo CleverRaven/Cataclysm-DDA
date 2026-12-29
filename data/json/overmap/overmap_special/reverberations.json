@@ -146,5 +146,14 @@
     "city_distance": [ 0, -1 ],
     "occurrences": [ 50, 100 ],
     "flags": [ "MAN_MADE", "GLOBALLY_UNIQUE", "INNER_CABINS_REVERBERATION", "EXTRADIMENSIONAL" ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "containers_descent",
+    "locations": [ "containers_reverberation" ],
+    "overmaps": [ { "point": [ 0, 0, 0 ], "overmap": "containers_reverberation_underground_surface_north" } ],
+    "city_distance": [ 0, -1 ],
+    "occurrences": [ 50, 100 ],
+    "flags": [ "MAN_MADE", "CONTAINERS_REVERBERATION", "EXTRADIMENSIONAL" ]
   }
 ]

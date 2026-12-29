@@ -222,7 +222,6 @@
 #include "visitable.h"
 #include "vpart_position.h"
 #include "vpart_range.h"
-#include "water_splash.h"
 #include "wcwidth.h"
 #include "weakpoint.h"
 #include "weather.h"
@@ -241,7 +240,6 @@
 #endif
 
 static const activity_id ACT_MOVE_LOOT( "ACT_MOVE_LOOT" );
-static const activity_id ACT_TRAVELLING( "ACT_TRAVELLING" );
 
 static const bionic_id bio_jointservo( "bio_jointservo" );
 static const bionic_id bio_probability_travel( "bio_probability_travel" );
@@ -1510,7 +1508,7 @@ bool game::cancel_activity_or_ignore_query( const distraction_type type, const s
         if( cancel_auto_move( u, text ) ) {
             return true;
         } else {
-            u.set_destination( u.get_auto_move_route(), player_activity( ACT_TRAVELLING ) );
+            u.set_destination( u.get_auto_move_route(), player_activity( autotravel_activity_actor() ) );
             return false;
         }
     }
@@ -1565,7 +1563,7 @@ bool game::portal_storm_query( const distraction_type type, const std::string &t
         if( cancel_auto_move( u, text ) ) {
             return true;
         } else {
-            u.set_destination( u.get_auto_move_route(), player_activity( ACT_TRAVELLING ) );
+            u.set_destination( u.get_auto_move_route(), player_activity( autotravel_activity_actor() ) );
             return false;
         }
     }
@@ -1606,7 +1604,7 @@ bool game::cancel_activity_query( const std::string &text )
         if( cancel_auto_move( u, text ) ) {
             return true;
         } else if( u.has_distant_destination() ) {
-            u.set_destination( u.get_auto_move_route(), player_activity( ACT_TRAVELLING ) );
+            u.set_destination( u.get_auto_move_route(), player_activity( autotravel_activity_actor() ) );
             return false;
         }
     }
@@ -5154,46 +5152,40 @@ void game::control_vehicle( const std::optional<tripoint_bub_ms> &p )
 {
     map &here = get_map();
 
-    if( !p && !here.veh_at( u.pos_bub() ) ) {
-        if( vehicle *remote_veh = remoteveh() ) { // remote controls have priority
-            for( const vpart_reference &vpr : remote_veh->get_avail_parts( "REMOTE_CONTROLS" ) ) {
-                remote_veh->interact_with( &here, vpr.pos_bub( here ) );
-                return;
-            }
+    if( vehicle *remote_veh = remoteveh() ) { // remote controls have priority
+        for( const vpart_reference &vpr : remote_veh->get_avail_parts( "REMOTE_CONTROLS" ) ) {
+            remote_veh->interact_with( &here, vpr.pos_bub( here ) );
+            return;
         }
     }
 
-    vehicle *veh = nullptr;
-    bool controls_ok = false;
-    bool reins_ok = false;
     const tripoint_bub_ms player_pos = u.pos_bub();
     const tripoint_bub_ms target_pos = p.value_or( player_pos );
 
-    if( const optional_vpart_position vp = here.veh_at( target_pos ) ) {
-        veh = &vp->vehicle();
+    if( const optional_vpart_position vp = here.veh_at( player_pos ) ) {
+        vehicle *veh = &vp->vehicle();
         const int controls_idx = veh->avail_part_with_feature( vp->mount_pos(), "CONTROLS" );
         const int reins_idx = veh->avail_part_with_feature( vp->mount_pos(), "CONTROL_ANIMAL" );
-        controls_ok = controls_idx >= 0; // controls available to "drive"
-        reins_ok = reins_idx >= 0 // reins + animal available to "drive"
-                   && veh->has_engine_type( fuel_type_animal, false )
-                   && veh->get_harnessed_animal( here );
-
-        if( target_pos == player_pos ) {
-            if( veh->player_in_control( here, u ) ) {
-                // player already "driving" - offer ways to leave
-                if( controls_ok ) {
-                    veh->interact_with( &here, u.pos_bub() );
-                } else if( reins_idx >= 0 ) {
-                    u.controlling_vehicle = false;
-                    add_msg( m_info, _( "You let go of the reins." ) );
-                }
-                return;
+        const bool controls_ok = controls_idx >= 0; // controls available to "drive"
+        const bool reins_ok = reins_idx >= 0 // reins + animal available to "drive"
+                              && veh->has_engine_type( fuel_type_animal, false )
+                              && veh->get_harnessed_animal( here );
+        if( veh->player_in_control( here, u ) ) {
+            // player already "driving" - offer ways to leave
+            if( controls_ok ) {
+                veh->interact_with( &here, player_pos );
+            } else if( reins_idx >= 0 ) {
+                u.controlling_vehicle = false;
+                add_msg( m_info, _( "You let go of the reins." ) );
+            } else {
+                u.controlling_vehicle = false;
+                add_msg( m_info, _( "You let go of the controls." ) );
             }
-        }
-
-        if( controls_ok || reins_ok ) {
+            return;
+        } else if( target_pos == player_pos && u.in_vehicle && ( controls_ok || reins_ok ) ) {
+            // player not driving but has controls or reins on tile
             if( veh->is_locked ) {
-                veh->interact_with( &here, target_pos );
+                veh->interact_with( &here, player_pos );
                 return; // interact_with offers to hotwire
             }
             if( !veh->handle_potential_theft( u ) ) {
@@ -5233,7 +5225,6 @@ void game::control_vehicle( const std::optional<tripoint_bub_ms> &p )
             } else {
                 veh->start_engines( here, &u, true );
             }
-            // Success!
             if( u.controlling_vehicle ) {
                 for( const tripoint_abs_ms &target : veh->get_points() ) {
                     u.memorize_clear_decoration( target, "vp_" );
@@ -5248,14 +5239,27 @@ void game::control_vehicle( const std::optional<tripoint_bub_ms> &p )
         }
     }
 
-    if( !p ) {
-        // Fallback search nearby if no target point provided and no controls at player position
+    // No drivable controls or reins under player position (or targeting another tile), interact nearby
+    std::optional<tripoint_bub_ms> vehicle_position;
+    std::optional<vpart_reference> vehicle_controls;
+    if( p ) {
+        if( target_pos.z() == player_pos.z() && rl_dist( player_pos, target_pos ) <= 1 ) {
+            if( const optional_vpart_position vp = here.veh_at( target_pos ) ) {
+                vehicle_controls = vp->avail_part_with_feature( "CONTROLS" );
+                if( vehicle_controls ) {
+                    vehicle_position = target_pos;
+                }
+            }
+        }
+        if( !vehicle_controls ) {
+            add_msg( _( "No vehicle controls found there." ) );
+            return;
+        }
+    } else {
         int num_valid_controls = 0;
-        std::optional<tripoint_bub_ms> vehicle_position;
-        std::optional<vpart_reference> vehicle_controls;
-        for( const tripoint_bub_ms &elem : here.points_in_radius( u.pos_bub(), 1 ) ) {
+        for( const tripoint_bub_ms &elem : here.points_in_radius( player_pos, 1 ) ) {
             if( const optional_vpart_position vp = here.veh_at( elem ) ) {
-                const std::optional<vpart_reference> controls = vp.value().part_with_feature( "CONTROLS", true );
+                const std::optional<vpart_reference> controls = vp->avail_part_with_feature( "CONTROLS" );
                 if( controls ) {
                     num_valid_controls++;
                     vehicle_position = elem;
@@ -5274,7 +5278,7 @@ void game::control_vehicle( const std::optional<tripoint_bub_ms> &p )
             vehicle_position = temp.value();
             const optional_vpart_position vp = here.veh_at( *vehicle_position );
             if( vp ) {
-                vehicle_controls = vp.value().part_with_feature( "CONTROLS", true );
+                vehicle_controls = vp->avail_part_with_feature( "CONTROLS" );
                 if( !vehicle_controls ) {
                     add_msg( _( "The vehicle doesn't have controls there." ) );
                     return;
@@ -5284,26 +5288,14 @@ void game::control_vehicle( const std::optional<tripoint_bub_ms> &p )
                 return;
             }
         }
-        if( vehicle_controls ) {
-            veh = &vehicle_controls->vehicle();
-            if( !veh->handle_potential_theft( u ) ) {
-                return;
-            }
-            veh->interact_with( &here, *vehicle_position );
-        }
-    } else {
-        add_msg( _( "No vehicle controls found there." ) );
     }
 
-    if( u.controlling_vehicle && veh ) {
-        for( const tripoint_abs_ms &target : veh->get_points() ) {
-            u.memorize_clear_decoration( target, "vp_" );
-            here.memory_cache_dec_set_dirty( here.get_bub( target ), true );
+    if( vehicle_controls ) {
+        vehicle *veh = &vehicle_controls->vehicle();
+        if( !veh->handle_potential_theft( u ) ) {
+            return;
         }
-        veh->is_following = false;
-        veh->is_patrolling = false;
-        veh->autopilot_on = false;
-        veh->is_autodriving = false;
+        veh->interact_with( &here, *vehicle_position );
     }
 }
 
@@ -7615,7 +7607,7 @@ std::vector<std::string> game::get_dangerous_tile( const tripoint_bub_ms &dest_l
     const bool u_dex_is_78 = u.get_dex() >= magic_number_78;
     // none is a dummy part here, since only monsters can be mounted, and monsters do not have bp
     const bool mount_protects_u = u.is_mounted() &&
-                                  u.mounted_creature->get_armor_type( damage_cut, bodypart_str_id::NULL_ID() ) >= 10;
+                                  u.mounted_creature->get_armor_type( damage_cut, bodypart_id::NULL_ID() ) >= 10;
     const bool u_are_immune_to_damage = std::all_of(
                                             u_all_bps.begin(), u_all_bps.end(), sharp_bp_check );
 
@@ -7925,6 +7917,8 @@ bool game::walk_move( const tripoint_bub_ms &dest_loc, const bool via_ramp,
         }
     }
 
+    u.make_footstep_noise();
+
     //only clatter items every so often based on activity level
     if( to_turns<int>( calendar::turn - u.last_pocket_noise ) > std::max( static_cast<int>
             ( 10 - u.activity_level() ), 1 ) ) {
@@ -7937,9 +7931,9 @@ bool game::walk_move( const tripoint_bub_ms &dest_loc, const bool via_ramp,
     }
 
     tripoint_bub_ms oldpos = pos;
-    const tripoint_abs_ms old_abs_pos = here.get_abs( oldpos );
-    const tripoint_abs_ms dest_abs = here.get_abs( dest_loc );
-    const bool moving = dest_abs != old_abs_pos;
+    tripoint_abs_ms old_abs_pos = here.get_abs( oldpos );
+
+    bool moving = dest_loc != oldpos;
 
     point_rel_sm submap_shift = place_player( dest_loc );
     point_rel_ms ms_shift = coords::project_to<coords::ms>( submap_shift );
@@ -7947,21 +7941,9 @@ bool game::walk_move( const tripoint_bub_ms &dest_loc, const bool via_ramp,
 
     if( moving ) {
         cata_event_dispatch::avatar_moves( old_abs_pos, u, here );
-    }
 
-    // A failed move or a teleport trap can leave us somewhere other than the intended tile.
-    if( moving && u.pos_abs() == dest_abs ) {
-        u.make_footstep_noise();
-        const bool animate = get_option<bool>( "ANIMATIONS" );
-        if( animate && is_wading( u ) ) {
-            // An empty curses glyph keeps the player visible under the droplets.
-            const tripoint_bub_ms foot = u.pos_bub( here );
-            draw_async_anim( foot, "weather_rain_drop", "", c_light_cyan );
-            if( ( u.is_walking() || u.is_running() ) && has_splash_water( here, oldpos ) &&
-                !here.has_vehicle_floor( oldpos ) ) {
-                draw_water_splash( here, oldpos, foot - oldpos, u.is_running() );
-            }
-        } else if( animate && u.is_running() ) {
+        // Add trail animation when sprinting
+        if( get_option<bool>( "ANIMATIONS" ) && u.is_running() ) {
             if( pos.y() < oldpos.y() ) {
                 if( pos.x() < oldpos.x() ) {
                     draw_async_anim( oldpos, "run_nw", "\\", c_light_gray );
@@ -11406,10 +11388,10 @@ pulp_data game::calculate_character_ability_to_pulp( const Character &you )
     // bash is good, but the rest physical damages can be useful also
     damage_instance di;
     u.roll_damage( damage_cut, false, di, true, pair_bash.second, attack_vector_id::NULL_ID(),
-                   sub_bodypart_str_id::NULL_ID(), 1.f );
+                   sub_bodypart_id::NULL_ID(), 1.f );
 
     u.roll_damage( damage_stab, false, di, true, pair_bash.second, attack_vector_id::NULL_ID(),
-                   sub_bodypart_str_id::NULL_ID(), 1.f );
+                   sub_bodypart_id::NULL_ID(), 1.f );
 
     for( const damage_unit &du : di ) {
         // potentially move it to json, if someone find necrotic mace +3 should pulp faster for some reason

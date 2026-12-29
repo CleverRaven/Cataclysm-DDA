@@ -80,7 +80,7 @@ TEST_CASE( "eyedrops", "[iuse][eyedrops]" )
     clear_character( dummy );
     //Give eyes to our dummy
     dummy.set_body();
-    REQUIRE( dummy.has_part( bodypart_id( "eyes" ) ) );
+    REQUIRE( dummy.has_part( body_part_eyes ) );
     dummy.normalize();
 
 
@@ -112,9 +112,9 @@ TEST_CASE( "eyedrops", "[iuse][eyedrops]" )
     REQUIRE( charges_before > 0 );
 
     GIVEN( "avatar gets conjunctivitis" ) {
-        dummy.add_effect( effect_conjunctivitis, 72_hours, bodypart_id( "eyes" ) );
-        REQUIRE( dummy.has_effect( effect_conjunctivitis, bodypart_id( "eyes" ) ) );
-        REQUIRE( dummy.get_effect_dur( effect_conjunctivitis, bodypart_id( "eyes" ) ) > 24_hours );
+        dummy.add_effect( effect_conjunctivitis, 72_hours, body_part_eyes );
+        REQUIRE( dummy.has_effect( effect_conjunctivitis, body_part_eyes ) );
+        REQUIRE( dummy.get_effect_dur( effect_conjunctivitis, body_part_eyes ) > 24_hours );
 
         WHEN( "they use eye drops" ) {
             dummy.consume( eyedrops );
@@ -123,7 +123,7 @@ TEST_CASE( "eyedrops", "[iuse][eyedrops]" )
                 CHECK( eyedrops->charges == charges_before - 1 );
 
                 AND_THEN( "it shortens the duration of conjunctivitis" ) {
-                    CHECK( dummy.get_effect_dur( effect_conjunctivitis, bodypart_id( "eyes" ) ) <= 24_hours );
+                    CHECK( dummy.get_effect_dur( effect_conjunctivitis, body_part_eyes ) <= 24_hours );
                 }
             }
         }
@@ -417,6 +417,7 @@ TEST_CASE( "caffeine_and_atomic_caffeine", "[iuse][caff][atomic_caff]" )
 {
     avatar dummy;
     dummy.normalize();
+    dummy.worn.wear_item( dummy, item( itype_debug_backpack ), false, false );
 
     // Baseline sleepiness level before caffeinating
     int sleepiness_before = 200;
@@ -429,18 +430,23 @@ TEST_CASE( "caffeine_and_atomic_caffeine", "[iuse][caff][atomic_caff]" )
     REQUIRE( dummy.get_rad() == 0 );
 
     SECTION( "coffee reduces sleepiness, but does not give stimulant effect" ) {
-        item coffee( itype_coffee, calendar::turn_zero, item::default_charges_tag{} );
+        item_location coffee = dummy.i_add( item( itype_coffee, calendar::turn_zero,
+                                            item::default_charges_tag{} ) );
+        const int coffee_sleepiness_mod = coffee->get_comestible()->sleepiness_mod;
+        const int coffee_stim = coffee->get_comestible()->stim;
         dummy.consume( coffee );
-        CHECK( dummy.get_sleepiness() == sleepiness_before - coffee.get_comestible()->sleepiness_mod );
-        CHECK( dummy.get_stim() == coffee.get_comestible()->stim );
+        CHECK( dummy.get_sleepiness() == sleepiness_before - coffee_sleepiness_mod );
+        CHECK( dummy.get_stim() == coffee_stim );
     }
 
     SECTION( "atomic caffeine greatly reduces sleepiness, and increases stimulant effect" ) {
-        item atomic_coffee( itype_atomic_coffee, calendar::turn_zero, item::default_charges_tag{} );
+        item_location atomic_coffee = dummy.i_add( item( itype_atomic_coffee,
+                                      calendar::turn_zero, item::default_charges_tag{} ) );
+        const int atomic_coffee_sleepiness_mod = atomic_coffee->get_comestible()->sleepiness_mod;
+        const int atomic_coffee_stim = atomic_coffee->get_comestible()->stim;
         dummy.consume( atomic_coffee );
-        CHECK( dummy.get_sleepiness() == sleepiness_before -
-               atomic_coffee.get_comestible()->sleepiness_mod );
-        CHECK( dummy.get_stim() == atomic_coffee.get_comestible()->stim );
+        CHECK( dummy.get_sleepiness() == sleepiness_before - atomic_coffee_sleepiness_mod );
+        CHECK( atomic_coffee_stim );
     }
 }
 
@@ -458,20 +464,20 @@ TEST_CASE( "towel", "[iuse][towel]" )
         // Saturate torso, head, and both arms
         dummy.drench( 100, { body_part_torso, body_part_head, body_part_arm_l, body_part_arm_r },
                       false );
-        REQUIRE( dummy.get_part_wetness( bodypart_id( "torso" ) ) > 0 );
-        REQUIRE( dummy.get_part_wetness( bodypart_id( "head" ) ) > 0 );
-        REQUIRE( dummy.get_part_wetness( bodypart_id( "arm_l" ) ) > 0 );
-        REQUIRE( dummy.get_part_wetness( bodypart_id( "arm_r" ) ) > 0 );
+        REQUIRE( dummy.get_part_wetness( body_part_torso ) > 0 );
+        REQUIRE( dummy.get_part_wetness( body_part_head ) > 0 );
+        REQUIRE( dummy.get_part_wetness( body_part_arm_l ) > 0 );
+        REQUIRE( dummy.get_part_wetness( body_part_arm_r ) > 0 );
 
         WHEN( "they use a dry towel" ) {
             REQUIRE_FALSE( towel.has_flag( flag_WET ) );
             dummy.invoke_item( loc_towel );
 
             THEN( "it dries them off" ) {
-                CHECK( dummy.get_part_wetness( bodypart_id( "torso" ) ) == 0 );
-                CHECK( dummy.get_part_wetness( bodypart_id( "head" ) ) == 0 );
-                CHECK( dummy.get_part_wetness( bodypart_id( "arm_l" ) ) == 0 );
-                CHECK( dummy.get_part_wetness( bodypart_id( "arm_r" ) ) == 0 );
+                CHECK( dummy.get_part_wetness( body_part_torso ) == 0 );
+                CHECK( dummy.get_part_wetness( body_part_head ) == 0 );
+                CHECK( dummy.get_part_wetness( body_part_arm_l ) == 0 );
+                CHECK( dummy.get_part_wetness( body_part_arm_r ) == 0 );
 
                 AND_THEN( "the towel becomes wet" ) {
                     CHECK( towel.typeId().str() == "towel_wet" );
@@ -485,10 +491,10 @@ TEST_CASE( "towel", "[iuse][towel]" )
             dummy.invoke_item( loc_towel );
 
             THEN( "it does not dry them off" ) {
-                CHECK( dummy.get_part_wetness( bodypart_id( "torso" ) ) > 0 );
-                CHECK( dummy.get_part_wetness( bodypart_id( "head" ) ) > 0 );
-                CHECK( dummy.get_part_wetness( bodypart_id( "arm_l" ) ) > 0 );
-                CHECK( dummy.get_part_wetness( bodypart_id( "arm_r" ) ) > 0 );
+                CHECK( dummy.get_part_wetness( body_part_torso ) > 0 );
+                CHECK( dummy.get_part_wetness( body_part_head ) > 0 );
+                CHECK( dummy.get_part_wetness( body_part_arm_l ) > 0 );
+                CHECK( dummy.get_part_wetness( body_part_arm_r ) > 0 );
             }
         }
     }

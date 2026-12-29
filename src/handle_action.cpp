@@ -1012,7 +1012,7 @@ avatar::smash_result avatar::smash( tripoint_bub_ms &smashp )
 
     if( !has_weapon() ) {
         std::pair<bodypart_id, int> best_part_to_smash = this->best_part_to_smash();
-        if( best_part_to_smash.first != bodypart_str_id::NULL_ID() && here.is_bashable( smashp ) ) {
+        if( best_part_to_smash.first != bodypart_id::NULL_ID() && here.is_bashable( smashp ) ) {
             std::string name_to_bash = _( "thing" );
             if( here.is_bashable_furn( smashp ) ) {
                 name_to_bash = here.furnname( smashp );
@@ -1794,12 +1794,17 @@ static void fire()
     }
     // offer to draw a gun from worn holster
     std::vector<std::string> options;
-    std::vector<std::function<void()>> actions;
+    std::vector<std::pair<item_location, bool>> actions;
     you.worn.fire_options( you, options, actions );
     if( !options.empty() ) {
         int sel = uilist( _( "Draw what?" ), options );
         if( sel >= 0 ) {
-            actions[sel]();
+            // if the item is a holster or slung over the shoulder
+            if( actions[sel].second ) {
+                you.invoke_item( actions[sel].first, "holster" );
+            } else {
+                you.wield( actions[sel].first );
+            }
             return;
         }
     }

@@ -12,6 +12,7 @@
         "xe_troll_slayer",
         "xe_specter",
         "xe_offworld_cyborg",
+        "xe_gracken_hunter",
         "xe_eater",
         "xe_dreamer",
         "xe_inventor",
@@ -20,6 +21,47 @@
       ]
     },
     "id": "heli_crash"
+  },
+  {
+    "type": "scenario",
+    "copy-from": "migo_prisoner",
+    "id": "migo_prisoner",
+    "extend": { "professions": [ "prof_species_gracken" ] }
+  },
+  {
+    "type": "scenario",
+    "copy-from": "wilderness",
+    "id": "wilderness",
+    "extend": { "professions": [ "prof_species_gracken" ] }
+  },
+  {
+    "type": "scenario",
+    "copy-from": "beach_day",
+    "id": "beach_day",
+    "extend": { "professions": [ "prof_species_gracken" ] }
+  },
+  {
+    "type": "scenario",
+    "copy-from": "trapped_in_labyrinth",
+    "id": "trapped_in_labyrinth",
+    "extend": {
+      "professions": [
+        "zebra_investigator",
+        "spy",
+        "fbi_investigator",
+        "xe_jotunn_hunter",
+        "xe_troll_slayer",
+        "xe_specter",
+        "xe_offworld_cyborg",
+        "xe_gracken_hunter",
+        "xe_eater",
+        "xe_dreamer",
+        "xe_inventor",
+        "xe_dreamsmith",
+        "xe_hedge_mage_magic_squares",
+        "prof_species_gracken"
+      ]
+    }
   },
   {
     "type": "scenario",

@@ -1988,15 +1988,10 @@ void veh_interact::do_siphon( map &here )
             hide_ui( here, false );
         } );
         hide_ui( here, true );
-        const item &base = pt.get_base();
         const int idx = veh->index_of_part( &pt );
-        const item &liquid = base.legacy_front();
-        const int liq_charges = liquid.charges;
         liquid_dest_opt liquid_target;
-        if( liquid_handler::handle_liquid( liquid_wrapper(
-                                               vpart_reference( *veh, idx ) ), std::nullopt, 1 ) )  {
-            veh->drain( here, idx, liq_charges - liquid.charges );
-        }
+        liquid_handler::handle_liquid( liquid_wrapper(
+                                           vpart_reference( *veh, idx ) ), std::nullopt, 1 );
     };
 
     overview( here, sel, act );

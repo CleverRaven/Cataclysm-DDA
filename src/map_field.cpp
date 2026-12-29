@@ -1815,7 +1815,7 @@ void map::maybe_apply_field_effect( const std::vector<field_effect> &vfe, Creatu
         }
         bool effect_added = false;
         if( fe.is_environmental ) {
-            effect_added = critter.add_env_effect( fe.id, fe.bp.id(), fe.intensity,  fe.get_duration() );
+            effect_added = critter.add_env_effect( fe.id, fe.bp, fe.intensity,  fe.get_duration() );
         } else {
             effect_added = true;
             critter.add_effect( field_fx.get_id(), field_fx.get_duration(), field_fx.get_bp(),

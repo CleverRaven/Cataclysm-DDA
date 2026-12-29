@@ -12,14 +12,14 @@ class body_part_set
 {
     private:
 
-        cata::flat_set<bodypart_str_id> parts;
+        cata::flat_set<bodypart_id> parts;
 
-        explicit body_part_set( const cata::flat_set<bodypart_str_id> &other ) : parts( other ) {}
+        explicit body_part_set( const cata::flat_set<bodypart_id> &other ) : parts( other ) {}
 
     public:
         body_part_set() = default;
-        body_part_set( std::initializer_list<bodypart_str_id> bps ) {
-            for( const bodypart_str_id &bp : bps ) {
+        body_part_set( std::initializer_list<bodypart_id> bps ) {
+            for( const bodypart_id &bp : bps ) {
                 set( bp );
             }
         }
@@ -31,13 +31,13 @@ class body_part_set
 
         void fill( const std::vector<bodypart_id> &bps );
 
-        bool test( const bodypart_str_id &bp ) const {
+        bool test( const bodypart_id &bp ) const {
             return parts.count( bp ) > 0;
         }
-        void set( const bodypart_str_id &bp ) {
+        void set( const bodypart_id &bp ) {
             parts.insert( bp );
         }
-        void reset( const bodypart_str_id &bp ) {
+        void reset( const bodypart_id &bp ) {
             parts.erase( bp );
         }
         bool any() const {
@@ -50,11 +50,11 @@ class body_part_set
             return parts.size();
         }
 
-        cata::flat_set<bodypart_str_id>::iterator begin() const {
+        cata::flat_set<bodypart_id>::iterator begin() const {
             return parts.begin();
         }
 
-        cata::flat_set<bodypart_str_id>::iterator end() const {
+        cata::flat_set<bodypart_id>::iterator end() const {
             return parts.end();
         }
 

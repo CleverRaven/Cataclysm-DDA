@@ -68,7 +68,6 @@
 #include "requirements.h"
 #include "ret_val.h"
 #include "string_formatter.h"
-#include "subbodypart.h"
 #include "translation.h"
 #include "translations.h"
 #include "trap.h"
@@ -1120,7 +1119,7 @@ std::vector<intrinsic_quality_source> Character::intrinsic_quality_sources(
                 bp_q.disable_percent ) {
                 intrinsic_quality_source src;
                 src.owner = intrinsic_quality_source::owner_kind::body_part;
-                src.bp = bp.id();
+                src.bp = bp;
                 src.slot = intrinsic_quality_source::slot_kind::itemless;
                 src.level = bp_q.level;
                 ret.push_back( src );
@@ -2464,9 +2463,7 @@ bool Character::add_or_drop_with_msg( item &it, const bool /*unloading*/, const 
                                       const item *original_inventory_item )
 {
     if( it.made_of( phase_id::LIQUID ) ) {
-        if( liquid_handler::handle_liquid( liquid_wrapper( it ), std::nullopt, 1 ) ) {
-            return true;
-        }
+        return liquid_handler::handle_liquid( liquid_wrapper( it ), std::nullopt, 1 );
     }
     if( !this->can_pickVolume( it, false, avoid ) ) {
         put_into_vehicle_or_drop( *this, item_drop_reason::too_large, { it } );
@@ -2511,9 +2508,7 @@ bool Character::add_or_drop_with_msg( item_location &it, const bool /*unloading*
 {
     if( it->made_of( phase_id::LIQUID ) ) {
         liquid_wrapper handled_liquid = liquid_wrapper( it );
-        if( liquid_handler::handle_liquid( *this, handled_liquid, std::nullopt, 1 ) ) {
-            return true;
-        }
+        return liquid_handler::handle_liquid( *this, handled_liquid, std::nullopt, 1 );
     }
     return add_or_drop_with_msg( *it, false, avoid, original_inventory_item );
 }
@@ -2868,7 +2863,8 @@ void Character::leak_items()
 
 void Character::process_items( map *here )
 {
-    if( weapon.process( *here, this, pos_bub( *here ) ) ) {
+    if( !weapon.is_null() &&
+        weapon.process( *here, this, pos_bub( *here ), item_location( *this, &weapon ) ) ) {
         weapon.spill_contents( here,  pos_bub( *here ) );
         remove_weapon();
     }
@@ -2878,7 +2874,7 @@ void Character::process_items( map *here )
         if( !it ) {
             continue;
         }
-        if( it->process( *here, this, pos_bub( *here ) ) ) {
+        if( it->process( *here, this, pos_bub( *here ), it ) ) {
             it->spill_contents( here, pos_bub( *here ) );
             removed_items.push_back( it );
         }

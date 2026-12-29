@@ -22,7 +22,6 @@
 #include "activity_handlers.h"
 #include "avatar.h"
 #include "bionics.h"
-#include "bodypart.h"
 #include "cata_assert.h"
 #include "cata_bitset.h"
 #include "cata_utility.h"
@@ -1597,7 +1596,7 @@ void vehicle::add_effect( const effect_source &source, const efftype_id &eff_id,
         // If we don't already have it then add a new one
 
         // Now we can make the new effect for application
-        effect e( effect_source( source ), &type, dur, bodypart_str_id::NULL_ID(), permanent, intensity,
+        effect e( effect_source( source ), &type, dur, bodypart_id::NULL_ID(), permanent, intensity,
                   calendar::turn );
 
         effects[eff_id] = e;
@@ -6350,9 +6349,9 @@ void vehicle::idle( map &here, bool on_map )
         item_location base = turret_query( *turret ).base();
         // Notify player about status of a turret if they're on the same tile
         if( player_at_controls || player_character.pos_abs( ) == base.pos_abs() ) {
-            base->process( here, &player_character, base.pos_bub( here ) );
+            base->process( here, &player_character, base.pos_bub( here ), base );
         } else {
-            base->process( here, nullptr, base.pos_bub( here ) );
+            base->process( here, nullptr, base.pos_bub( here ), base );
         }
     }
 }

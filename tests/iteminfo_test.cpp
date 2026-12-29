@@ -35,7 +35,7 @@
 #include "units.h"
 #include "value_ptr.h"
 
-static const bodypart_str_id body_part_test_alt_arm_l( "test_alt_arm_l" );
+static const bodypart_id body_part_test_alt_arm_l( "test_alt_arm_l" );
 
 static const damage_type_id damage_acid( "acid" );
 static const damage_type_id damage_bash( "bash" );
@@ -141,7 +141,7 @@ static const recipe_id recipe_test_nutrient_info_item( "test_nutrient_info_item"
 
 static const skill_id skill_survival( "survival" );
 
-static const sub_bodypart_str_id sub_body_part_eyes_right( "eyes_right" );
+static const sub_bodypart_id sub_body_part_eyes_right( "eyes_right" );
 
 static const trait_id trait_ANTIFRUIT( "ANTIFRUIT" );
 static const trait_id trait_CANNIBAL( "CANNIBAL" );
@@ -787,17 +787,17 @@ TEST_CASE( "techniques_when_wielded", "[iteminfo][weapon][techniques]" )
 static std::vector<bodypart_id> bodyparts_to_check()
 {
     return {
-        bodypart_id( "torso" ),
-        bodypart_id( "arm_l" ),
-        bodypart_id( "arm_r" ),
-        bodypart_id( "leg_l" ),
-        bodypart_id( "leg_r" ),
-        bodypart_id( "hand_l" ),
-        bodypart_id( "hand_r" ),
-        bodypart_id( "head" ),
-        bodypart_id( "mouth" ),
-        bodypart_id( "foot_l" ),
-        bodypart_id( "foot_r" ),
+        body_part_torso,
+        body_part_arm_l,
+        body_part_arm_r,
+        body_part_leg_l,
+        body_part_leg_r,
+        body_part_hand_l,
+        body_part_hand_r,
+        body_part_head,
+        body_part_mouth,
+        body_part_foot_l,
+        body_part_foot_r,
     };
 }
 
@@ -806,7 +806,7 @@ static void verify_item_coverage( const item &i, const std::map<bodypart_id, int
     CAPTURE( i.typeId() );
     REQUIRE( i.get_covered_body_parts().any() );
     for( const bodypart_id &bp : bodyparts_to_check() ) {
-        CAPTURE( bp.id() );
+        CAPTURE( bp );
         REQUIRE( i.get_coverage( bp ) == expected.at( bp ) );
     }
 }
@@ -817,7 +817,7 @@ static void verify_item_warmth_by_bodypart( const item &i )
     std::vector<std::pair<bodypart_id, int>> warmth_by_bodypart;
     i.get_warmth_by_bodypart( warmth_by_bodypart );
     for( const bodypart_id &bp : bodyparts_to_check() ) {
-        CAPTURE( bp.id() );
+        CAPTURE( bp );
         const auto found = std::find_if( warmth_by_bodypart.begin(), warmth_by_bodypart.end(),
         [&]( const auto & entry ) {
             return entry.first == bp;
@@ -833,7 +833,7 @@ static void verify_item_encumbrance( const item &i, item::encumber_flags flags, 
     CAPTURE( i.typeId() );
     REQUIRE( i.get_avg_encumber( get_player_character(), flags ) == average );
     for( const bodypart_id &bp : bodyparts_to_check() ) {
-        CAPTURE( bp.id() );
+        CAPTURE( bp );
         REQUIRE( i.get_encumber( get_player_character(), bp, flags ) == expected.at( bp ) );
     }
 }
@@ -866,17 +866,17 @@ TEST_CASE( "armor_coverage_warmth_and_encumbrance", "[iteminfo][armor][coverage]
         item longshirt( itype_test_longshirt );
         verify_item_coverage(
         longshirt, {
-            { bodypart_id( "torso" ), 90 },
-            { bodypart_id( "arm_l" ), 90 },
-            { bodypart_id( "arm_r" ), 90 },
-            { bodypart_id( "leg_l" ), 0 },
-            { bodypart_id( "leg_r" ), 0 },
-            { bodypart_id( "hand_l" ), 0 },
-            { bodypart_id( "hand_r" ), 0 },
-            { bodypart_id( "head" ), 0 },
-            { bodypart_id( "mouth" ), 0 },
-            { bodypart_id( "foot_l" ), 0 },
-            { bodypart_id( "foot_r" ), 0 },
+            { body_part_torso, 90 },
+            { body_part_arm_l, 90 },
+            { body_part_arm_r, 90 },
+            { body_part_leg_l, 0 },
+            { body_part_leg_r, 0 },
+            { body_part_hand_l, 0 },
+            { body_part_hand_r, 0 },
+            { body_part_head, 0 },
+            { body_part_mouth, 0 },
+            { body_part_foot_l, 0 },
+            { body_part_foot_r, 0 },
         }
         );
 
@@ -908,33 +908,33 @@ TEST_CASE( "armor_coverage_warmth_and_encumbrance", "[iteminfo][armor][coverage]
 
         verify_item_encumbrance(
         longshirt, item::encumber_flags::none, 3, {
-            { bodypart_id( "torso" ), 3 },
-            { bodypart_id( "arm_l" ), 3 },
-            { bodypart_id( "arm_r" ), 3 },
-            { bodypart_id( "leg_l" ), 0 },
-            { bodypart_id( "leg_r" ), 0 },
-            { bodypart_id( "hand_l" ), 0 },
-            { bodypart_id( "hand_r" ), 0 },
-            { bodypart_id( "head" ), 0 },
-            { bodypart_id( "mouth" ), 0 },
-            { bodypart_id( "foot_l" ), 0 },
-            { bodypart_id( "foot_r" ), 0 },
+            { body_part_torso, 3 },
+            { body_part_arm_l, 3 },
+            { body_part_arm_r, 3 },
+            { body_part_leg_l, 0 },
+            { body_part_leg_r, 0 },
+            { body_part_hand_l, 0 },
+            { body_part_hand_r, 0 },
+            { body_part_head, 0 },
+            { body_part_mouth, 0 },
+            { body_part_foot_l, 0 },
+            { body_part_foot_r, 0 },
         }
         );
 
         verify_item_encumbrance(
         longshirt, item::encumber_flags::assume_full, 3, {
-            { bodypart_id( "torso" ), 3 },
-            { bodypart_id( "arm_l" ), 3 },
-            { bodypart_id( "arm_r" ), 3 },
-            { bodypart_id( "leg_l" ), 0 },
-            { bodypart_id( "leg_r" ), 0 },
-            { bodypart_id( "hand_l" ), 0 },
-            { bodypart_id( "hand_r" ), 0 },
-            { bodypart_id( "head" ), 0 },
-            { bodypart_id( "mouth" ), 0 },
-            { bodypart_id( "foot_l" ), 0 },
-            { bodypart_id( "foot_r" ), 0 },
+            { body_part_torso, 3 },
+            { body_part_arm_l, 3 },
+            { body_part_arm_r, 3 },
+            { body_part_leg_l, 0 },
+            { body_part_leg_r, 0 },
+            { body_part_hand_l, 0 },
+            { body_part_hand_r, 0 },
+            { body_part_head, 0 },
+            { body_part_mouth, 0 },
+            { body_part_foot_l, 0 },
+            { body_part_foot_r, 0 },
         }
         );
 
@@ -971,52 +971,52 @@ TEST_CASE( "armor_coverage_warmth_and_encumbrance", "[iteminfo][armor][coverage]
 
         verify_item_coverage(
         swat_armor, {
-            { bodypart_id( "torso" ), 95 },
-            { bodypart_id( "leg_l" ), 95 },
-            { bodypart_id( "leg_r" ), 95 },
-            { bodypart_id( "arm_l" ), 95 },
-            { bodypart_id( "arm_r" ), 95 },
-            { bodypart_id( "head" ), 0 },
-            { bodypart_id( "foot_l" ), 0 },
-            { bodypart_id( "foot_r" ), 0 },
-            { bodypart_id( "eyes" ), 0 },
-            { bodypart_id( "mouth" ), 0 },
-            { bodypart_id( "hand_r" ), 0 },
-            { bodypart_id( "hand_l" ), 0 },
+            { body_part_torso, 95 },
+            { body_part_leg_l, 95 },
+            { body_part_leg_r, 95 },
+            { body_part_arm_l, 95 },
+            { body_part_arm_r, 95 },
+            { body_part_head, 0 },
+            { body_part_foot_l, 0 },
+            { body_part_foot_r, 0 },
+            { body_part_eyes, 0 },
+            { body_part_mouth, 0 },
+            { body_part_hand_r, 0 },
+            { body_part_hand_l, 0 },
         }
         );
 
         verify_item_encumbrance(
         swat_armor, item::encumber_flags::none, 12, {
-            { bodypart_id( "torso" ), 12 },
-            { bodypart_id( "leg_l" ), 12 },
-            { bodypart_id( "leg_r" ), 12 },
-            { bodypart_id( "arm_l" ), 12 },
-            { bodypart_id( "arm_r" ), 12 },
-            { bodypart_id( "head" ), 0 },
-            { bodypart_id( "foot_l" ), 0 },
-            { bodypart_id( "foot_r" ), 0 },
-            { bodypart_id( "eyes" ), 0 },
-            { bodypart_id( "mouth" ), 0 },
-            { bodypart_id( "hand_l" ), 0 },
-            { bodypart_id( "hand_r" ), 0 },
+            { body_part_torso, 12 },
+            { body_part_leg_l, 12 },
+            { body_part_leg_r, 12 },
+            { body_part_arm_l, 12 },
+            { body_part_arm_r, 12 },
+            { body_part_head, 0 },
+            { body_part_foot_l, 0 },
+            { body_part_foot_r, 0 },
+            { body_part_eyes, 0 },
+            { body_part_mouth, 0 },
+            { body_part_hand_l, 0 },
+            { body_part_hand_r, 0 },
         }
         );
 
         verify_item_encumbrance(
         swat_armor, item::encumber_flags::assume_full, 25, {
-            { bodypart_id( "torso" ), 25 },
-            { bodypart_id( "leg_l" ), 25 },
-            { bodypart_id( "leg_r" ), 25 },
-            { bodypart_id( "arm_l" ), 25 },
-            { bodypart_id( "arm_r" ), 25 },
-            { bodypart_id( "foot_l" ), 0 },
-            { bodypart_id( "foot_r" ), 0 },
-            { bodypart_id( "head" ), 0 },
-            { bodypart_id( "eyes" ), 0 },
-            { bodypart_id( "mouth" ), 0 },
-            { bodypart_id( "hand_l" ), 0 },
-            { bodypart_id( "hand_r" ), 0 },
+            { body_part_torso, 25 },
+            { body_part_leg_l, 25 },
+            { body_part_leg_r, 25 },
+            { body_part_arm_l, 25 },
+            { body_part_arm_r, 25 },
+            { body_part_foot_l, 0 },
+            { body_part_foot_r, 0 },
+            { body_part_head, 0 },
+            { body_part_eyes, 0 },
+            { body_part_mouth, 0 },
+            { body_part_hand_l, 0 },
+            { body_part_hand_r, 0 },
         }
         );
 
@@ -1047,52 +1047,52 @@ TEST_CASE( "armor_coverage_warmth_and_encumbrance", "[iteminfo][armor][coverage]
                "<color_c_white>Warmth</color>  <color_c_yellow>70</color>: The <color_c_cyan>legs</color>.\n" );
         verify_item_coverage(
         faux_fur_pants, {
-            { bodypart_id( "torso" ), 0 },
-            { bodypart_id( "leg_l" ), 95 },
-            { bodypart_id( "leg_r" ), 95 },
-            { bodypart_id( "arm_l" ), 0 },
-            { bodypart_id( "arm_r" ), 0 },
-            { bodypart_id( "foot_r" ), 0 },
-            { bodypart_id( "foot_l" ), 0 },
-            { bodypart_id( "head" ), 0 },
-            { bodypart_id( "eyes" ), 0 },
-            { bodypart_id( "mouth" ), 0 },
-            { bodypart_id( "hand_l" ), 0 },
-            { bodypart_id( "hand_r" ), 0 },
+            { body_part_torso, 0 },
+            { body_part_leg_l, 95 },
+            { body_part_leg_r, 95 },
+            { body_part_arm_l, 0 },
+            { body_part_arm_r, 0 },
+            { body_part_foot_r, 0 },
+            { body_part_foot_l, 0 },
+            { body_part_head, 0 },
+            { body_part_eyes, 0 },
+            { body_part_mouth, 0 },
+            { body_part_hand_l, 0 },
+            { body_part_hand_r, 0 },
         }
         );
 
         verify_item_encumbrance(
         faux_fur_pants, item::encumber_flags::none, 16, {
-            { bodypart_id( "torso" ), 0 },
-            { bodypart_id( "leg_l" ), 16 },
-            { bodypart_id( "leg_r" ), 16 },
-            { bodypart_id( "arm_l" ), 0 },
-            { bodypart_id( "arm_r" ), 0 },
-            { bodypart_id( "foot_r" ), 0 },
-            { bodypart_id( "foot_l" ), 0 },
-            { bodypart_id( "head" ), 0 },
-            { bodypart_id( "eyes" ), 0 },
-            { bodypart_id( "mouth" ), 0 },
-            { bodypart_id( "hand_l" ), 0 },
-            { bodypart_id( "hand_r" ), 0 },
+            { body_part_torso, 0 },
+            { body_part_leg_l, 16 },
+            { body_part_leg_r, 16 },
+            { body_part_arm_l, 0 },
+            { body_part_arm_r, 0 },
+            { body_part_foot_r, 0 },
+            { body_part_foot_l, 0 },
+            { body_part_head, 0 },
+            { body_part_eyes, 0 },
+            { body_part_mouth, 0 },
+            { body_part_hand_l, 0 },
+            { body_part_hand_r, 0 },
         }
         );
 
         verify_item_encumbrance(
         faux_fur_pants, item::encumber_flags::assume_full, 20, {
-            { bodypart_id( "torso" ), 0 },
-            { bodypart_id( "leg_l" ), 20 },
-            { bodypart_id( "leg_r" ), 20 },
-            { bodypart_id( "arm_l" ), 0 },
-            { bodypart_id( "arm_r" ), 0 },
-            { bodypart_id( "foot_r" ), 0 },
-            { bodypart_id( "foot_l" ), 0 },
-            { bodypart_id( "head" ), 0 },
-            { bodypart_id( "eyes" ), 0 },
-            { bodypart_id( "mouth" ), 0 },
-            { bodypart_id( "hand_l" ), 0 },
-            { bodypart_id( "hand_r" ), 0 },
+            { body_part_torso, 0 },
+            { body_part_leg_l, 20 },
+            { body_part_leg_r, 20 },
+            { body_part_arm_l, 0 },
+            { body_part_arm_r, 0 },
+            { body_part_foot_r, 0 },
+            { body_part_foot_l, 0 },
+            { body_part_head, 0 },
+            { body_part_eyes, 0 },
+            { body_part_mouth, 0 },
+            { body_part_hand_l, 0 },
+            { body_part_hand_r, 0 },
         }
         );
 
@@ -1125,52 +1125,52 @@ TEST_CASE( "armor_coverage_warmth_and_encumbrance", "[iteminfo][armor][coverage]
         REQUIRE( faux_fur_suit.get_avg_coverage() == 75 );
         verify_item_coverage(
         faux_fur_suit, {
-            { bodypart_id( "torso" ), 100 },
-            { bodypart_id( "leg_l" ), 50 },
-            { bodypart_id( "leg_r" ), 100 },
-            { bodypart_id( "arm_l" ), 50 },
-            { bodypart_id( "arm_r" ), 100 },
-            { bodypart_id( "head" ), 50 },
-            { bodypart_id( "eyes" ), 0 },
-            { bodypart_id( "mouth" ), 0 },
-            { bodypart_id( "hand_l" ), 0 },
-            { bodypart_id( "hand_r" ), 0 },
-            { bodypart_id( "foot_l" ), 0 },
-            { bodypart_id( "foot_r" ), 0 },
+            { body_part_torso, 100 },
+            { body_part_leg_l, 50 },
+            { body_part_leg_r, 100 },
+            { body_part_arm_l, 50 },
+            { body_part_arm_r, 100 },
+            { body_part_head, 50 },
+            { body_part_eyes, 0 },
+            { body_part_mouth, 0 },
+            { body_part_hand_l, 0 },
+            { body_part_hand_r, 0 },
+            { body_part_foot_l, 0 },
+            { body_part_foot_r, 0 },
         }
         );
 
         verify_item_encumbrance(
         faux_fur_suit, item::encumber_flags::none, 7, {
-            { bodypart_id( "torso" ), 10 },
-            { bodypart_id( "leg_l" ), 5 },
-            { bodypart_id( "leg_r" ), 10 },
-            { bodypart_id( "arm_l" ), 5 },
-            { bodypart_id( "arm_r" ), 10 },
-            { bodypart_id( "head" ), 5 },
-            { bodypart_id( "eyes" ), 0 },
-            { bodypart_id( "mouth" ), 0 },
-            { bodypart_id( "foot_l" ), 0 },
-            { bodypart_id( "foot_r" ), 0 },
-            { bodypart_id( "hand_l" ), 0 },
-            { bodypart_id( "hand_r" ), 0 },
+            { body_part_torso, 10 },
+            { body_part_leg_l, 5 },
+            { body_part_leg_r, 10 },
+            { body_part_arm_l, 5 },
+            { body_part_arm_r, 10 },
+            { body_part_head, 5 },
+            { body_part_eyes, 0 },
+            { body_part_mouth, 0 },
+            { body_part_foot_l, 0 },
+            { body_part_foot_r, 0 },
+            { body_part_hand_l, 0 },
+            { body_part_hand_r, 0 },
         }
         );
 
         verify_item_encumbrance(
         faux_fur_suit, item::encumber_flags::assume_full, 17, {
-            { bodypart_id( "torso" ), 25 },
-            { bodypart_id( "leg_l" ), 9 },
-            { bodypart_id( "leg_r" ), 25 },
-            { bodypart_id( "arm_l" ), 9 },
-            { bodypart_id( "arm_r" ), 25 },
-            { bodypart_id( "head" ), 9 },
-            { bodypart_id( "eyes" ), 0 },
-            { bodypart_id( "mouth" ), 0 },
-            { bodypart_id( "hand_l" ), 0 },
-            { bodypart_id( "hand_r" ), 0 },
-            { bodypart_id( "foot_l" ), 0 },
-            { bodypart_id( "foot_r" ), 0 },
+            { body_part_torso, 25 },
+            { body_part_leg_l, 9 },
+            { body_part_leg_r, 25 },
+            { body_part_arm_l, 9 },
+            { body_part_arm_r, 25 },
+            { body_part_head, 9 },
+            { body_part_eyes, 0 },
+            { body_part_mouth, 0 },
+            { body_part_hand_l, 0 },
+            { body_part_hand_r, 0 },
+            { body_part_foot_l, 0 },
+            { body_part_foot_r, 0 },
         }
         );
 
@@ -1207,35 +1207,35 @@ TEST_CASE( "armor_coverage_warmth_and_encumbrance", "[iteminfo][armor][coverage]
 
         verify_item_coverage(
         super_tank_top, {
-            { bodypart_id( "torso" ), 100 },
-            { bodypart_id( "leg_l" ), 0 },
-            { bodypart_id( "leg_r" ), 0 },
-            { bodypart_id( "arm_l" ), 0 },
-            { bodypart_id( "arm_r" ), 0 },
-            { bodypart_id( "head" ), 0 },
-            { bodypart_id( "foot_l" ), 0 },
-            { bodypart_id( "foot_r" ), 0 },
-            { bodypart_id( "eyes" ), 0 },
-            { bodypart_id( "mouth" ), 0 },
-            { bodypart_id( "hand_r" ), 0 },
-            { bodypart_id( "hand_l" ), 0 },
+            { body_part_torso, 100 },
+            { body_part_leg_l, 0 },
+            { body_part_leg_r, 0 },
+            { body_part_arm_l, 0 },
+            { body_part_arm_r, 0 },
+            { body_part_head, 0 },
+            { body_part_foot_l, 0 },
+            { body_part_foot_r, 0 },
+            { body_part_eyes, 0 },
+            { body_part_mouth, 0 },
+            { body_part_hand_r, 0 },
+            { body_part_hand_l, 0 },
         }
         );
 
         verify_item_encumbrance(
         super_tank_top, item::encumber_flags::none, 7, {
-            { bodypart_id( "torso" ), 7 },
-            { bodypart_id( "leg_l" ), 0 },
-            { bodypart_id( "leg_r" ), 0 },
-            { bodypart_id( "arm_l" ), 0 },
-            { bodypart_id( "arm_r" ), 0 },
-            { bodypart_id( "head" ), 0 },
-            { bodypart_id( "foot_l" ), 0 },
-            { bodypart_id( "foot_r" ), 0 },
-            { bodypart_id( "eyes" ), 0 },
-            { bodypart_id( "mouth" ), 0 },
-            { bodypart_id( "hand_l" ), 0 },
-            { bodypart_id( "hand_r" ), 0 },
+            { body_part_torso, 7 },
+            { body_part_leg_l, 0 },
+            { body_part_leg_r, 0 },
+            { body_part_arm_l, 0 },
+            { body_part_arm_r, 0 },
+            { body_part_head, 0 },
+            { body_part_foot_l, 0 },
+            { body_part_foot_r, 0 },
+            { body_part_eyes, 0 },
+            { body_part_mouth, 0 },
+            { body_part_hand_l, 0 },
+            { body_part_hand_r, 0 },
         }
         );
 
@@ -1339,9 +1339,9 @@ TEST_CASE( "armor_stats", "[armor][protection]" )
 
 TEST_CASE( "helmet_with_pockets_stats", "[iteminfo][armor][protection]" )
 {
-    bodypart_id bp_head = body_part_head.id();
-    bodypart_id bp_eyes = body_part_eyes.id();
-    sub_bodypart_id eye_r = sub_body_part_eyes_right.id();
+    bodypart_id bp_head = body_part_head;
+    bodypart_id bp_eyes = body_part_eyes;
+    sub_bodypart_id eye_r = sub_body_part_eyes_right;
 
     item hh( itype_hat_hard );
     THEN( "base stats" ) {
@@ -1398,7 +1398,7 @@ TEST_CASE( "helmet_with_pockets_stats", "[iteminfo][armor][protection]" )
 
 TEST_CASE( "vest_with_plate_stats", "[iteminfo][armor][protection]" )
 {
-    bodypart_id bp_torso = body_part_torso.id();
+    bodypart_id bp_torso = body_part_torso;
 
     item vest = item( itype_ballistic_vest_esapi );
     //nylon: 1 (mat resist) * 1 (thickness)

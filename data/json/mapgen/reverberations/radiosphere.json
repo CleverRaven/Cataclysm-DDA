@@ -194,14 +194,15 @@
   {
     "type": "terrain",
     "id": "t_radiosphere_glowing_floor",
-    "name": "vanishing floor",
-    "description": "The sheer fact you can stand on this dumbfounds you, but anything left behind on this plane will vanish.",
+    "name": "open air",
+    "description": "You can't see anything below.",
+    "looks_like": "t_open_air",
     "symbol": "~",
     "color": "cyan",
     "trap": "tr_lava",
     "light_emitted": 50,
     "move_cost": 4,
-    "flags": [ "TRANSPARENT", "NO_SCENT", "DESTROY_ITEM" ]
+    "flags": [ "TRANSPARENT", "TRANSPARENT_FLOOR", "NO_SCENT", "DESTROY_ITEM" ]
   },
   {
     "type": "overmap_terrain",

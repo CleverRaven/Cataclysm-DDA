@@ -465,7 +465,7 @@
     "tiles_animation": "weather_rain_drop",
     "weather_animation": { "factor": 0.04, "color": "blue", "sym": ";" },
     "sound_category": "rainstorm",
-    "condition": { "current_dimension": "radiosphere" },
+    "condition": { "or": [ { "current_dimension": "radiosphere" }, { "current_dimension": "containers" } ] },
     "priority": 5
   },
   {
@@ -805,5 +805,24 @@
         { "current_dimension": "netherum_labyrinth_safehouse" }
       ]
     }
+  },
+  {
+    "id": "clear_dark_reverberation",
+    "type": "weather_type",
+    "name": "starry sky",
+    "color": "blue",
+    "map_color": "i_blue",
+    "sym": "*",
+    "sun_sym": "*",
+    "ranged_penalty": 6,
+    "sight_penalty": 1.2,
+    "light_modifier": -10000,
+    "sun_multiplier": 0.001,
+    "sound_attn": 0,
+    "dangerous": false,
+    "precip": "none",
+    "rains": false,
+    "condition": { "current_dimension": "containers" },
+    "priority": 5
   }
 ]

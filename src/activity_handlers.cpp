@@ -37,8 +37,6 @@
 #include "vehicle.h"
 #include "vpart_position.h"
 
-static const activity_id ACT_TRAVELLING( "ACT_TRAVELLING" );
-
 static const ammotype ammo_battery( "battery" );
 
 static const flag_id json_flag_IRREMOVABLE( "IRREMOVABLE" );
@@ -432,8 +430,7 @@ void autotravel_activity_actor::do_turn( player_activity &act, Character &who )
         const std::vector<tripoint_bub_ms> route_to =
             here.route( who, pathfinding_target::radius( centre_sub, 2 ) );
         if( !route_to.empty() ) {
-            const activity_id act_travel = ACT_TRAVELLING;
-            who.set_destination( route_to, player_activity( act_travel ) );
+            who.set_destination( route_to, player_activity( autotravel_activity_actor() ) );
         } else {
             who.add_msg_if_player( m_warning, _( "You cannot reach that destination." ) );
             ui::omap::force_quit();

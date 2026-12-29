@@ -19,7 +19,6 @@
 #include "json.h"
 #include "monster.h"
 #include "mtype.h"
-#include "subbodypart.h"
 #include "talker.h"
 #include "units.h"
 
@@ -409,7 +408,7 @@ void damage_type::onhit_effects( Creature *source, Creature *target ) const
 }
 
 void damage_instance::ondamage_effects( Creature *source, Creature *target,
-                                        const damage_instance &premitigated, bodypart_str_id bp ) const
+                                        const damage_instance &premitigated, bodypart_id bp ) const
 {
     std::set<damage_type_id> used_types;
     for( const damage_unit &du : damage_units ) {
@@ -434,7 +433,7 @@ void damage_instance::ondamage_effects( Creature *source, Creature *target,
     }
 }
 
-void damage_type::ondamage_effects( Creature *source, Creature *target, bodypart_str_id bp,
+void damage_type::ondamage_effects( Creature *source, Creature *target, bodypart_id bp,
                                     double total_damage, double damage_taken ) const
 {
     for( const effect_on_condition_id &eoc : ondamage_eocs ) {

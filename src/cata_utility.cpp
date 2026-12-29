@@ -120,18 +120,22 @@ bool lcmatch( const translation &str, std::string_view qry )
     return lcmatch( str.translated(), qry );
 }
 
-bool match_include_exclude( std::string_view text, std::string_view filter )
+bool match_include_exclude( std::string_view text, std::string filter )
 {
+    size_t iPos;
     bool found = false;
 
-    for( std::string_view term : string_split( filter, ',' ) ) {
-        if( term.empty() ) {
-            continue;
-        }
+    if( filter.empty() ) {
+        return false;
+    }
 
-        const bool exclude = term.front() == '-';
+    do {
+        iPos = filter.find( ',' );
+
+        std::string term = iPos == std::string::npos ? filter : filter.substr( 0, iPos );
+        const bool exclude = term.substr( 0, 1 ) == "-";
         if( exclude ) {
-            term.remove_prefix( 1 );
+            term = term.substr( 1 );
         }
 
         if( ( !found || exclude ) && lcmatch( text, term ) ) {
@@ -141,7 +145,11 @@ bool match_include_exclude( std::string_view text, std::string_view filter )
 
             found = true;
         }
-    }
+
+        if( iPos != std::string::npos ) {
+            filter = filter.substr( iPos + 1, filter.size() );
+        }
+    } while( iPos != std::string::npos );
 
     return found;
 }

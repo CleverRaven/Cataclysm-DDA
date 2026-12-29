@@ -216,7 +216,7 @@
   {
     "type": "test_data",
     "//": "Axe like tools/weapons",
-    "expected_dps": { "battleaxe": 25.2, "fire_ax": 18.55, "ax": 17.4, "brush_axe": 16.88 }
+    "expected_dps": { "battleaxe": 25.2, "fire_ax": 18.55, "ax": 19.5, "brush_axe": 16.88, "ax_maul": 25.6 }
   },
   {
     "type": "test_data",

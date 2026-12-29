@@ -1,6 +1,7 @@
 #include "map.h" // IWYU pragma: associated
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstdlib>
 #include <optional>
@@ -30,6 +31,7 @@
 #include "overmapbuffer.h"
 #include "player_activity.h"
 #include "power_network.h"
+#include "rng.h"
 #include "sounds.h"
 #include "string_formatter.h"
 #include "submap.h"
@@ -41,7 +43,6 @@
 #include "vehicle.h"
 #include "vpart_position.h"
 #include "vpart_range.h"
-#include "water_splash.h"
 
 static const damage_type_id damage_bash( "bash" );
 
@@ -747,21 +748,12 @@ vehicle *map::move_vehicle( vehicle &veh, const tripoint_rel_ms &dp, const tiler
         const float weight_to_damage_factor = 0.05f; // Nobody likes a magic number.
         const float vehicle_mass_kg = to_kilogram( veh.total_mass( *this ) );
 
-        const bool can_splash = !veh.is_flying_in_air() && !veh.is_falling && this == &reality_bubble();
-        const double speed_mps = vmiph_to_mps( std::abs( velocity_after ) );
-        bool splashed = false;
         for( const int vp_wheel_idx : wheel_indices ) {
             vehicle_part &vp_wheel = veh.part( vp_wheel_idx );
             const tripoint_bub_ms wheel_p = veh.bub_part_pos( *this, vp_wheel );
-            if( can_splash && has_splash_water( *this, wheel_p ) ) {
-                // One sound per vehicle step, even when several wheels are in the water.
-                if( !splashed ) {
-                    const int volume = std::min( 40, 4 + static_cast<int>( 3 * speed_mps ) );
-                    sounds::sound( wheel_p, volume, sounds::sound_t::movement, _( "splash!" ), false,
-                                   "environment", "splash" );
-                    splashed = true;
-                }
-                draw_water_splash( *this, wheel_p, dp, speed_mps >= 5.0 );
+            if( one_in( 2 ) && displace_water( wheel_p ) ) {
+                sounds::sound( wheel_p, 4, sounds::sound_t::movement, _( "splash!" ), false,
+                               "environment", "splash" );
             }
 
             veh.handle_trap( this, wheel_p, vp_wheel );

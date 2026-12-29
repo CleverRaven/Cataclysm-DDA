@@ -3001,9 +3001,9 @@ healing_options npc::patient_assessment( const Character &c )
         }
 
         int part_threshold = 75;
-        if( part_id.id()->has_type( bp_type::head ) ) {
+        if( part_id->has_type( bp_type::head ) ) {
             part_threshold += 20;
-        } else if( part_id.id()->has_type( bp_type::torso ) ) {
+        } else if( part_id->has_type( bp_type::torso ) ) {
             part_threshold += 10;
         }
         part_threshold = std::min( 80, part_threshold );
@@ -3881,9 +3881,9 @@ void npc::move_to( const tripoint_bub_ms &pt, bool no_bashing, std::set<tripoint
     }
 
     if( moved ) {
+        make_footstep_noise();
         const tripoint_bub_ms old_pos = pos;
         setpos( here, p );
-        make_footstep_noise();
         if( old_pos.x() - p.x() < 0 ) {
             facing = FacingDirection::RIGHT;
         } else {
@@ -8325,7 +8325,7 @@ bool outfit::adjust_worn( npc &guy )
 {
     const auto covers_broken = [&guy]( const item & it, side s ) {
         const body_part_set covered = it.get_covered_body_parts( s );
-        for( const std::pair<const bodypart_str_id, bodypart> &elem : guy.get_body() ) {
+        for( const std::pair<const bodypart_id, bodypart> &elem : guy.get_body() ) {
             if( elem.second.get_hp_cur() <= 0 && covered.test( elem.first ) ) {
                 return true;
             }

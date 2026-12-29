@@ -83,8 +83,8 @@ std::string medical_ui::get_limb_effects( const Character &you, const bodypart_i
 
     const int bleed_intensity = you.get_effect_int( effect_bleed, part );
     const bool bleeding = bleed_intensity > 0;
-    const bool bitten = you.has_effect( effect_bite, part.id() );
-    const bool infected = you.has_effect( effect_infected, part.id() );
+    const bool bitten = you.has_effect( effect_bite, part );
+    const bool infected = you.has_effect( effect_infected, part );
 
     // BLEEDING block
     if( bleeding ) {
@@ -92,7 +92,7 @@ std::string medical_ui::get_limb_effects( const Character &you, const bodypart_i
         const nc_color bleeding_color = colorize_bleeding_intensity( bleed_intensity );
         description += string_format( "[ %s ] - %s\n",
                                       colorize( bleed_effect.get_speed_name(), bleeding_color ),
-                                      string_format( bleed_effect.disp_short_desc(), body_part_name( part.id() ) ) );
+                                      string_format( bleed_effect.disp_short_desc(), body_part_name( part ) ) );
     }
 
     // BITTEN block
@@ -100,7 +100,7 @@ std::string medical_ui::get_limb_effects( const Character &you, const bodypart_i
         const effect bite_effect = you.get_effect( effect_bite, part );
         description += string_format( "[ %s ] - %s\n",
                                       colorize( bite_effect.get_speed_name(), c_yellow ),
-                                      string_format( bite_effect.disp_short_desc(), body_part_name( part.id() ) ) );
+                                      string_format( bite_effect.disp_short_desc(), body_part_name( part ) ) );
     }
 
     // INFECTED block
@@ -108,7 +108,7 @@ std::string medical_ui::get_limb_effects( const Character &you, const bodypart_i
         const effect infected_effect = you.get_effect( effect_infected, part );
         description += string_format( "[ %s ] - %s\n",
                                       colorize( infected_effect.get_speed_name(), c_pink ),
-                                      string_format( infected_effect.disp_short_desc(), body_part_name( part.id() ) ) );
+                                      string_format( infected_effect.disp_short_desc(), body_part_name( part ) ) );
     }
 
     // rest of effects
@@ -117,7 +117,7 @@ std::string medical_ui::get_limb_effects( const Character &you, const bodypart_i
             eff.get_id() != effect_bite &&
             eff.get_id() != effect_infected ) {
             description += string_format( "[ %s ] - %s\n", colorize( eff.get_speed_name(), c_bold ),
-                                          string_format( eff.disp_short_desc(), body_part_name( part.id() ) ) );
+                                          string_format( eff.disp_short_desc(), body_part_name( part ) ) );
         }
     }
 
@@ -162,7 +162,15 @@ std::string medical_ui::get_limb_wounds( const Character &you, const bodypart_id
                 string_format( "%s - %s\n", colorize( wd.type->get_name(), severity_color ),
                                wd.type->get_description() );
 
-            // todo: add how painful the wound is
+            for( const prog_timer_instance &t : wd.progress_timer ) {
+                for( const wound_timer_flag_id &fl : t.second.get()->provides_flags ) {
+                    // guard against flags that are not defined in json
+                    // and, therefore, do not have info
+                    if( fl.is_valid() && !fl->info().empty() ) {
+                        detail_str += string_format( " - %s\n", fl->info() );
+                    }
+                }
+            }
         }
     }
 
@@ -222,11 +230,12 @@ void medical_ui::print_debug_wound_info( const Character &you, const bodypart_id
 
                 if( !wd.progress_timer.empty() ) {
                     tooltip += "progresses:\n";
-                    for( const wound_progress_timer &wpt : wd.progress_timer ) {
+                    for( const prog_timer_instance &wpt_pair : wd.progress_timer ) {
+                        const wound_progress_timer &wpt = wpt_pair.second;
                         tooltip += string_format( "%s: %s/%s (%.2f%%)\n", wpt.id,
                                                   to_string( time_duration::from_seconds( wpt.progress ), true ),
                                                   to_string( wpt.duration, true ),
-                                                  wpt.progress / to_seconds<float>( wpt.duration ) );
+                                                  wpt.progress / to_seconds<float>( wpt.duration ) * 100.f );
                     }
                     tooltip += "-----\n";
                 }
@@ -390,11 +399,11 @@ std::string medical_ui::get_modified_limb_name( const Character &you,
 
     const int bleed_intensity = you.get_effect_int( effect_bleed, part );
     const bool bleeding = bleed_intensity > 0;
-    const bool bleeding_wound = you.has_bleeding_wound( part.id() );
-    const bool bitten = you.has_effect( effect_bite, part.id() );
-    const bool infected = you.has_effect( effect_infected, part.id() );
-    const bool wounded = you.has_wounds( part.id() );
-    const bool has_tourniquet = you.has_tourniquet_applied( part.id() );
+    const bool bleeding_wound = you.has_bleeding_wound( part );
+    const bool bitten = you.has_effect( effect_bite, part );
+    const bool infected = you.has_effect( effect_infected, part );
+    const bool wounded = you.has_wounds( part );
+    const bool has_tourniquet = you.has_tourniquet_applied( part );
     const bool no_feeling = you.has_flag( json_flag_PAIN_IMMUNE );
     const int maximal_hp = you.get_part_hp_max( part );
     const int current_hp = you.get_part_hp_cur( part );
@@ -433,10 +442,10 @@ std::string medical_ui::get_modified_limb_name( const Character &you,
         detail += string_format( _( "[ %s ]" ), colorize( _( "BLEEDING" ), bleeding_color ) );
     } else if( bleeding_wound ) {
         detail += string_format( _( "[ %s ]" ), colorize( _( "BLEEDING" ),
-                                 colorize_bleeding_wound( you.get_bleeding_wound_severity( part.id() ).value() ) ) );
+                                 colorize_bleeding_wound( you.get_bleeding_wound_severity( part ).value() ) ) );
     } else if( wounded ) {
         detail += string_format( _( "[ %s ]" ), colorize( _( "WOUNDED" ),
-                                 you.has_fixable_wounds( part.id() ) ? c_light_blue : c_cyan ) );
+                                 you.has_fixable_wounds( part ) ? c_light_blue : c_cyan ) );
     }
 
     if( bitten ) {
@@ -715,33 +724,35 @@ static bool optional_debug_modify_wounds( const Character &you, bodypart &bp )
     return true;
 }
 
-std::pair<bool, float> wound_fix::doable_by( const Character &c, const wound &wd ) const
+static bool timer_allows_the_fix( const wound_fix &wd_fix, const wound &wd )
 {
-
-    float time_save = 1.0f;
-
-    bool only_duplicates = false;
-    bool grace_period = false;
-    // if our wound has a timer..
-    for( const wound_progress_timer &wpt : wd.progress_timer ) {
-        // that provides flag..
-        for( const flag_id &f : wpt.get()->flags ) {
-            // and our fix has timer..
-            for( const wound_type_progress_timer_id &wtpt_id_fix : timers_added ) {
-                // that provides the same flag
-                const wound_type_progress_timer wtpt_fix = *get_progress_timer( wtpt_id_fix );
-                if( wtpt_fix.provides_flag( f ) ) {
-                    // we probably do not want it
-                    only_duplicates = only_duplicates || true;
-                };
-                // unless it is within grace period, then we can allow it
-                if( wpt.duration - time_duration::from_seconds( wpt.progress ) <= wtpt_fix.grace_period ) {
-                    grace_period = true;
-                }
+    for( const wound_type_progress_timer_id &wtpt_id_fix : wd_fix.timers_added ) {
+        const wound_type_progress_timer wtpt_fix = *get_progress_timer( wtpt_id_fix );
+        // timers without provides_flags have no conflicts, so go ahead
+        if( wtpt_fix.provides_flags.empty() ) {
+            continue;
+        }
+        // block if an existing timer already provides all provides_flags the fix in question would provide
+        // e.g. CLEANED blocks CLEANED, and CLEANED+BANDAGED blocks CLEANED, but CLEANED does not block CLEANED+BANDAGED
+        // also allow during grace period
+        for( const prog_timer_instance &wpt_pair : wd.progress_timer ) {
+            const wound_progress_timer &wpt = wpt_pair.second;
+            const std::set<flag_id> &current = wpt.get()->provides_flags;
+            if( std::includes( current.begin(), current.end(), wtpt_fix.provides_flags.begin(),
+                               wtpt_fix.provides_flags.end() ) && ( wtpt_fix.grace_period == 0_seconds ||
+                                       wpt.duration - time_duration::from_seconds( wpt.progress ) > wtpt_fix.grace_period ) ) {
+                return false;
             }
         }
     }
-    if( only_duplicates && !grace_period ) {
+    return true;
+}
+
+std::pair<bool, float> wound_fix::doable_by( const Character &c, const wound &wd ) const
+{
+    float time_save = 1.0f;
+
+    if( !timer_allows_the_fix( *this, wd ) ) {
         return {false, 1.0f};
     }
 
