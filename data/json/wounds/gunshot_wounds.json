@@ -610,7 +610,8 @@
       }
     ],
     "whitelist_body_part_types": [ "torso" ],
-    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
+    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ],
+    "blacklist_flag": [ "ARMUS_GUNSHOT_PROTECTION" ]
   },
   {
     "id": "gunshot_generic",
