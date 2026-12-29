@@ -265,8 +265,9 @@
     "looks_like": "ruined_chunks",
     "description": "A clump of flesh torn from a corpse.  With a lot of work, you could get a small amount of sinew out of this.",
     "material": [ "flesh" ],
-    "volume": "250 ml",
-    "weight": "200 g"
+    "//COMMENT": "This is intentionally rather 'small' on a per-item basis, for granularity.",
+    "volume": "50 ml",
+    "weight": "40 g"
   },
   {
     "type": "ITEM",

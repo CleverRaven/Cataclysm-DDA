@@ -654,19 +654,16 @@
   {
     "type": "recipe",
     "result": "sinew_thread",
-    "charges": 200,
+    "charges": 40,
+    "//COMMENT": "This produces far more byproduct volume than is used as input, but it simply has to be the case. Butchery refuse only comes in 300mL increments.",
+    "byproducts": [ [ "ruined_chunks", 1 ] ],
     "category": "CC_OTHER",
     "subcategory": "CSC_OTHER_MATERIALS",
     "skill_used": "survival",
     "difficulty": 4,
     "autolearn": true,
     "steps": [
-      {
-        "name": "Scraping",
-        "time": "10 m",
-        "activity_level": "NO_EXERCISE",
-        "qualities": [ { "id": "CUT", "level": 1 } ]
-      },
+      { "name": "Scraping", "time": "10 m", "activity_level": "NO_EXERCISE", "qualities": [ { "id": "CUT", "level": 1 } ] },
       {
         "name": "Pounding",
         "time": "30 m",
