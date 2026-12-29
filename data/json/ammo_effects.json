@@ -519,5 +519,5 @@
     "type": "ammo_effect",
     "//": "runs EoC that cause you to get fungal infected.",
     "eoc": [ "EOC_FUNGUS" ]
-  },
+  }
 ]
