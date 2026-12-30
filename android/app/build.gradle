@@ -420,6 +420,12 @@ android {
     }
 
     signingConfigs {
+        devMockSigned {
+            storeFile file("devMockSigned.keystore")
+            storePassword "fake-password"
+            keyAlias "devMockSigned"
+            keyPassword "fake-password"
+        }
         if (keystoreProperties.getProperty('storeFile') != null) {
             if (file(keystoreProperties.getProperty('storeFile')).exists()) {
                 release {
@@ -451,6 +457,10 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
             if (signingConfigs.hasProperty("release")) {
                 signingConfig signingConfigs.release
+            } else {
+                signingConfig signingConfigs.devMockSigned
+                applicationIdSuffix ".devUnofficial"
+                resValue "string", "app_name", "CDDA unofficial dev build"
             }
             externalNativeBuild {
                 cmake {
