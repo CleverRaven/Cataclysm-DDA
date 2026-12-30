@@ -162,11 +162,12 @@ std::string medical_ui::get_limb_wounds( const Character &you, const bodypart_id
                 string_format( "%s - %s\n", colorize( wd.type->get_name(), severity_color ),
                                wd.type->get_description() );
 
+            std::set<wound_timer_flag_id> shown_flags;
             for( const prog_timer_instance &t : wd.progress_timer ) {
                 for( const wound_timer_flag_id &fl : t.second.get()->provides_flags ) {
                     // guard against flags that are not defined in json
                     // and, therefore, do not have info
-                    if( fl.is_valid() && !fl->info().empty() ) {
+                    if( shown_flags.insert( fl ).second && fl.is_valid() && !fl->info().empty() ) {
                         detail_str += string_format( " - %s\n", fl->info() );
                     }
                 }
@@ -216,7 +217,7 @@ void medical_ui::print_debug_wound_info( const Character &you, const bodypart_id
             cataimgui::draw_colored_text( string_format( "%.3fx", wd.get_wound_healing_modifier( &you ) ) );
             ImGui::TableNextColumn();
             // pain
-            cataimgui::draw_colored_text( string_format( "%d (raw %d)", wd.get_pain( &you ),
+            cataimgui::draw_colored_text( string_format( "%d (raw %.1f)", wd.get_pain( &you ),
                                           wd.get_pain_raw() ) );
             ImGui::TableNextColumn();
             // damage
@@ -243,9 +244,10 @@ void medical_ui::print_debug_wound_info( const Character &you, const bodypart_id
                 if( !wd.type->get_limb_scores().empty() ) {
                     tooltip += "limb scores applied:\n";
                     for( const wound_limb_score &s : wd.type->get_limb_scores() ) {
+                        const auto [cur_val, cur_mod] = wd.get_limb_score_penalty( s.score );
                         tooltip += string_format( "%s: %s%s\n", s.score.str(),
-                                                  s.value != 0.f ? string_format( "%.2f", s.value ) : "",
-                                                  s.mod != 1.f ? string_format( "%.2f", s.mod ) : "" );
+                                                  cur_val != 0.f ? string_format( "%.2f", cur_val ) : "",
+                                                  cur_mod != 0.f ? string_format( "%.2f", cur_mod ) : "" );
 
                     }
                     tooltip += "-----\n";
@@ -724,12 +726,12 @@ static bool optional_debug_modify_wounds( const Character &you, bodypart &bp )
     return true;
 }
 
-static bool timer_allows_the_fix( const wound_fix &wd_fix, const wound &wd )
+bool wound_fix::timer_allows_fix( const wound &wd ) const
 {
-    for( const wound_type_progress_timer_id &wtpt_id_fix : wd_fix.timers_added ) {
-        const wound_type_progress_timer wtpt_fix = *get_progress_timer( wtpt_id_fix );
+    for( const wound_type_progress_timer_id &wtpt_id_fix : timers_added ) {
+        const wound_type_progress_timer *wtpt_fix = get_progress_timer( wtpt_id_fix );
         // timers without provides_flags have no conflicts, so go ahead
-        if( wtpt_fix.provides_flags.empty() ) {
+        if( wtpt_fix == nullptr || wtpt_fix->provides_flags.empty() ) {
             continue;
         }
         // block if an existing timer already provides all provides_flags the fix in question would provide
@@ -737,10 +739,14 @@ static bool timer_allows_the_fix( const wound_fix &wd_fix, const wound &wd )
         // also allow during grace period
         for( const prog_timer_instance &wpt_pair : wd.progress_timer ) {
             const wound_progress_timer &wpt = wpt_pair.second;
-            const std::set<flag_id> &current = wpt.get()->provides_flags;
-            if( std::includes( current.begin(), current.end(), wtpt_fix.provides_flags.begin(),
-                               wtpt_fix.provides_flags.end() ) && ( wtpt_fix.grace_period == 0_seconds ||
-                                       wpt.duration - time_duration::from_seconds( wpt.progress ) > wtpt_fix.grace_period ) ) {
+            const wound_type_progress_timer *existing_type = wpt.get();
+            if( existing_type == nullptr ) {
+                continue;
+            }
+            const std::set<flag_id> &current = existing_type->provides_flags;
+            if( std::includes( current.begin(), current.end(), wtpt_fix->provides_flags.begin(),
+                               wtpt_fix->provides_flags.end() ) && ( wtpt_fix->grace_period == 0_seconds ||
+                                       wpt.duration - time_duration::from_seconds( wpt.progress ) > wtpt_fix->grace_period ) ) {
                 return false;
             }
         }
@@ -752,7 +758,7 @@ std::pair<bool, float> wound_fix::doable_by( const Character &c, const wound &wd
 {
     float time_save = 1.0f;
 
-    if( !timer_allows_the_fix( *this, wd ) ) {
+    if( !timer_allows_fix( wd ) ) {
         return {false, 1.0f};
     }
 

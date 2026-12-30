@@ -1,0 +1,464 @@
+[
+  {
+    "id": "test_wound_bandage",
+    "type": "ITEM",
+    "category": "drugs",
+    "name": { "str": "test wound bandage" },
+    "description": "Test bandage item for wound unit tests.",
+    "material": [ "test_material" ],
+    "weight": "1 g",
+    "volume": "1 ml",
+    "symbol": "!",
+    "color": "white"
+  },
+  {
+    "id": "test_wound_bandage_req",
+    "type": "requirement",
+    "components": [ [ [ "test_wound_bandage", 1 ] ] ]
+  },
+  {
+    "id": "test_wound_stage_1",
+    "type": "wound",
+    "name": { "str": "test stage 1 wound" },
+    "description": "Terminal stage of a synthetic multi-stage test wound.",
+    "weight": 0,
+    "pain": [ 10, 10 ],
+    "progress_timer": [ { "time": [ "20 hours", "20 hours" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ] } ],
+    "limb_scores": [ { "score": "manip", "mod": 0.1 }, { "score": "move_speed", "mod": 0.2 } ]
+  },
+  {
+    "id": "test_wound_stage_2",
+    "type": "wound",
+    "name": { "str": "test stage 2 wound" },
+    "description": "Initial stage of a synthetic multi-stage test wound.",
+    "weight": 0,
+    "pain": [ 20, 20 ],
+    "progress_timer": [
+      {
+        "to_wound": "test_wound_stage_1",
+        "time": [ "10 hours", "10 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ]
+      }
+    ],
+    "limb_scores": [ { "score": "manip", "mod": 0.3 }, { "score": "move_speed", "mod": 0.4 } ]
+  },
+  {
+    "id": "test_wound_perm_end",
+    "type": "wound",
+    "name": { "str": "test permanent end wound" },
+    "description": "Permanent end-state test wound with no healing timer.",
+    "weight": 0,
+    "pain": [ 10, 10 ],
+    "limb_scores": [ { "score": "manip", "mod": 0.5 } ]
+  },
+  {
+    "id": "test_wound_perm_healing",
+    "type": "wound",
+    "name": { "str": "test healing-to-permanent wound" },
+    "description": "Test wound that heals into a permanent end-state wound.",
+    "weight": 0,
+    "pain": [ 50, 50 ],
+    "progress_timer": [
+      {
+        "to_wound": "test_wound_perm_end",
+        "time": [ "10 hours", "10 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ]
+      }
+    ],
+    "limb_scores": [ { "score": "manip", "mod": 0.9 } ]
+  },
+  {
+    "id": "test_wound_untreated",
+    "type": "wound",
+    "name": { "str": "test untreated wound" },
+    "description": "Untreated test wound replaced by a wound_fix.",
+    "weight": 0,
+    "pain": [ 10, 10 ]
+  },
+  {
+    "id": "test_wound_bandage_fix",
+    "type": "wound_fix",
+    "name": "Test bandage wound",
+    "description": "Applies BANDAGED and CLEANED timer to test_wound_stage_1.",
+    "time": "1 minute",
+    "requirements": [ [ "test_wound_bandage_req", 1 ] ],
+    "wounds_applicable": [ "test_wound_stage_1" ],
+    "timers_added": [
+      {
+        "time": [ "24 hours", "24 hours" ],
+        "grace_period": "6 hours",
+        "provides_flags": [ "CLEANED", "BANDAGED" ],
+        "message": "Your test bandage on %s expired."
+      }
+    ],
+    "success_msg": "You apply the test bandage."
+  },
+  {
+    "id": "test_wound_multi_applicable_fix",
+    "type": "wound_fix",
+    "name": "Test clean multi-stage wound",
+    "description": "Applies CLEANED timer to both test_wound_stage_2 and test_wound_stage_1.",
+    "time": "1 minute",
+    "requirements": [ [ "test_wound_bandage_req", 1 ] ],
+    "wounds_applicable": [ "test_wound_stage_2", "test_wound_stage_1" ],
+    "timers_added": [
+      {
+        "time": [ "12 hours", "12 hours" ],
+        "provides_flags": [ "CLEANED" ],
+        "message": "Your test clean timer on %s expired."
+      }
+    ],
+    "success_msg": "You clean the test wound."
+  },
+  {
+    "id": "test_wound_replace_fix",
+    "type": "wound_fix",
+    "name": "Test treat untreated wound",
+    "description": "Replaces test_wound_untreated with test_wound_stage_1.",
+    "time": "1 minute",
+    "wounds_removed": [ "test_wound_untreated" ],
+    "wounds_added": [ "test_wound_stage_1" ],
+    "success_msg": "You treat the test wound."
+  },
+  {
+    "type": "json_flag",
+    "id": "TEST_WOUND_EXCLUDED"
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_test_wound_timer_fired",
+    "effect": [
+      { "copy_var": { "context_val": "wound_id" }, "target_var": { "u_val": "test_wound_eoc_wound_id" } },
+      { "copy_var": { "context_val": "bp_id" }, "target_var": { "u_val": "test_wound_eoc_bp_id" } }
+    ]
+  },
+  {
+    "id": "test_wound_stage_2_bandage_fix",
+    "type": "wound_fix",
+    "name": "Test bandage multi-stage wound",
+    "description": "Applies a 12h BANDAGED and CLEANED timer with 3h grace period to stage 2 and stage 1 test wounds.",
+    "time": "1 minute",
+    "requirements": [ [ "test_wound_bandage_req", 1 ] ],
+    "wounds_applicable": [ "test_wound_stage_2", "test_wound_stage_1" ],
+    "timers_added": [
+      {
+        "time": [ "12 hours", "12 hours" ],
+        "grace_period": "3 hours",
+        "provides_flags": [ "CLEANED", "BANDAGED" ],
+        "message": "Your multi-stage test bandage on %s expired."
+      }
+    ],
+    "success_msg": "You apply the multi-stage test bandage."
+  },
+  {
+    "id": "test_wound_eoc_delete",
+    "type": "wound",
+    "name": { "str": "test EoC delete wound" },
+    "description": "Test wound that fires an EoC on its DELETE_WOUND timer.",
+    "weight": 0,
+    "pain": [ 10, 10 ],
+    "progress_timer": [
+      {
+        "time": [ "4 hours", "4 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ],
+        "eocs": [ "EOC_test_wound_timer_fired" ]
+      }
+    ]
+  },
+  {
+    "id": "test_wound_no_passive",
+    "type": "wound",
+    "name": { "str": "test no-passive wound" },
+    "description": "MAJOR test wound that only progresses via mod_wounds.",
+    "weight": 0,
+    "severity": "MAJOR",
+    "pain": [ 10, 10 ],
+    "flags": [ "TEST_WOUND_EXCLUDED" ],
+    "progress_timer": [ { "time": [ "10 hours", "10 hours" ], "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ] } ]
+  },
+  {
+    "id": "test_wound_bleeding",
+    "type": "wound",
+    "name": { "str": "test bleeding wound" },
+    "description": "MINOR bleeding test wound for priority ordering tests.",
+    "weight": 0,
+    "severity": "MINOR",
+    "pain": [ 10, 10 ],
+    "mod_values": [
+      { "type": "BLEED", "rate": "10 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "10 seconds", "amount": -1 }
+    ],
+    "progress_timer": [ { "time": [ "10 hours", "10 hours" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ] } ]
+  },
+  {
+    "id": "test_wound_chance_zero",
+    "type": "wound",
+    "name": { "str": "test zero-chance timer wound" },
+    "description": "Test wound whose timer always fails its completion roll and resets.",
+    "weight": 0,
+    "pain": [ 5, 5 ],
+    "progress_timer": [ { "time": [ "2 hours", "2 hours" ], "chance": 0, "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ] } ]
+  },
+  {
+    "id": "test_wound_armor_pen_end",
+    "type": "wound",
+    "name": { "str": "test armor penalty end wound" },
+    "description": "Terminal stage of synthetic armor penalty wound.",
+    "weight": 0,
+    "pain": [ 5, 5 ],
+    "armor_penalty": { "bash": 2 },
+    "progress_timer": [ { "time": [ "10 hours", "10 hours" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ] } ]
+  },
+  {
+    "id": "test_wound_armor_pen",
+    "type": "wound",
+    "name": { "str": "test armor penalty wound" },
+    "description": "Test wound with bash armor penalty only transitioning to test_wound_armor_pen_end.",
+    "weight": 0,
+    "pain": [ 5, 5 ],
+    "armor_penalty": { "bash": 4 },
+    "progress_timer": [
+      {
+        "to_wound": "test_wound_armor_pen_end",
+        "time": [ "10 hours", "10 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ]
+      }
+    ]
+  },
+  {
+    "id": "test_wound_multi_prog",
+    "type": "wound",
+    "name": { "str": "test multi-progression wound" },
+    "description": "Test wound with two 100%-chance wound_progression entries.",
+    "weight": 0,
+    "pain": [ 5, 5 ],
+    "wound_progression": [ { "id": "test_wound_stage_2", "chance": 100 }, { "id": "test_wound_stage_1", "chance": 100 } ],
+    "progress_timer": [ { "time": [ "10 hours", "10 hours" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ] } ]
+  },
+  {
+    "id": "test_wound_zero_prog",
+    "type": "wound",
+    "name": { "str": "test zero-progression wound" },
+    "description": "Test wound with a 0%-chance wound_progression entry.",
+    "weight": 0,
+    "pain": [ 5, 5 ],
+    "wound_progression": [ { "id": "test_wound_stage_2", "chance": 0 } ],
+    "progress_timer": [ { "time": [ "10 hours", "10 hours" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ] } ]
+  },
+  {
+    "id": "test_wound_z_bandage_fix",
+    "type": "wound_fix",
+    "name": "Test z-ordered bandage wound",
+    "description": "Bandage fix whose timer ID sorts alphabetically after test_wound_stage_2's MAIN_TIMER.",
+    "time": "1 minute",
+    "wounds_applicable": [ "test_wound_stage_2" ],
+    "timers_added": [
+      {
+        "time": [ "12 hours", "12 hours" ],
+        "provides_flags": [ "CLEANED", "BANDAGED" ],
+        "message": "Your z-ordered test bandage on %s expired."
+      }
+    ],
+    "success_msg": "You apply the z-ordered test bandage."
+  },
+  {
+    "id": "test_wound_dual_timers",
+    "type": "wound",
+    "name": { "str": "test dual timers wound" },
+    "description": "Wound whose earlier timer sorts alphabetically after its later timer.",
+    "weight": 0,
+    "pain": [ 5, 5 ],
+    "progress_timer": [
+      {
+        "id": "test_dual_a_late",
+        "to_wound": "test_wound_untreated",
+        "time": [ "10 hours", "10 hours" ],
+        "flags": [ "DELETE_WOUND" ],
+        "eocs": [ "EOC_test_wound_timer_fired" ]
+      },
+      {
+        "id": "test_dual_z_early",
+        "to_wound": "test_wound_stage_1",
+        "time": [ "4 hours", "4 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ]
+      }
+    ]
+  },
+  {
+    "id": "test_wound_dual_timers_rev",
+    "type": "wound",
+    "name": { "str": "test dual timers reversed wound" },
+    "description": "Wound whose earlier non-main timer finishes before its later MAIN_TIMER.",
+    "weight": 0,
+    "pain": [ 5, 5 ],
+    "progress_timer": [
+      {
+        "id": "test_dual_rev_a_early",
+        "to_wound": "test_wound_stage_1",
+        "time": [ "4 hours", "4 hours" ],
+        "flags": [ "DELETE_WOUND" ]
+      },
+      {
+        "id": "test_dual_rev_z_late",
+        "to_wound": "test_wound_untreated",
+        "time": [ "10 hours", "10 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ]
+      }
+    ]
+  },
+  {
+    "id": "test_wound_tie_timers",
+    "type": "wound",
+    "name": { "str": "test tied timers wound" },
+    "description": "Wound with a deleting MAIN_TIMER and a non-deleting EoC timer that finish simultaneously.",
+    "weight": 0,
+    "pain": [ 5, 5 ],
+    "progress_timer": [
+      {
+        "id": "test_tie_a_delete",
+        "to_wound": "test_wound_stage_1",
+        "time": [ "4 hours", "4 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ]
+      },
+      { "id": "test_tie_z_eoc", "time": [ "4 hours", "4 hours" ], "eocs": [ "EOC_test_wound_timer_fired" ] }
+    ]
+  },
+  {
+    "id": "test_wound_dmg",
+    "type": "damage_type",
+    "physical": false,
+    "magic_color": "white",
+    "name": "test wound damage"
+  },
+  {
+    "id": "test_wound_dmg",
+    "type": "damage_info_order",
+    "info_display": "none",
+    "bionic_info": { "order": 999999, "show_type": false },
+    "protection_info": { "order": 999999, "show_type": false },
+    "pet_prot_info": { "order": 999999, "show_type": false },
+    "melee_combat_info": { "order": 999999, "show_type": false },
+    "ablative_info": { "order": 999999, "show_type": false }
+  },
+  {
+    "id": "test_wound_dmg_derived",
+    "type": "damage_type",
+    "physical": false,
+    "magic_color": "white",
+    "name": "test derived wound damage",
+    "derived_from": [ "test_wound_dmg", 1.0 ]
+  },
+  {
+    "id": "test_wound_dmg_derived",
+    "type": "damage_info_order",
+    "info_display": "none",
+    "bionic_info": { "order": 999999, "show_type": false },
+    "protection_info": { "order": 999999, "show_type": false },
+    "pet_prot_info": { "order": 999999, "show_type": false },
+    "melee_combat_info": { "order": 999999, "show_type": false },
+    "ablative_info": { "order": 999999, "show_type": false }
+  },
+  {
+    "id": "test_wound_dmg_second",
+    "type": "damage_type",
+    "physical": false,
+    "magic_color": "white",
+    "name": "test second wound damage"
+  },
+  {
+    "id": "test_wound_dmg_second",
+    "type": "damage_info_order",
+    "info_display": "none",
+    "bionic_info": { "order": 999999, "show_type": false },
+    "protection_info": { "order": 999999, "show_type": false },
+    "pet_prot_info": { "order": 999999, "show_type": false },
+    "melee_combat_info": { "order": 999999, "show_type": false },
+    "ablative_info": { "order": 999999, "show_type": false }
+  },
+  {
+    "id": "test_wound_from_dmg_light",
+    "type": "wound",
+    "name": { "str": "test light damage wound" },
+    "description": "Synthetic wound triggered by 5-14 test_wound_dmg.",
+    "weight": 100,
+    "damage_types": [ "test_wound_dmg" ],
+    "damage_required": [ 5, 14 ],
+    "limit": 2,
+    "pain": [ 10, 10 ],
+    "progress_timer": [ { "time": [ "10 hours", "10 hours" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ] } ]
+  },
+  {
+    "id": "test_wound_from_dmg_heavy",
+    "type": "wound",
+    "name": { "str": "test heavy damage wound" },
+    "description": "Synthetic wound triggered by 15-30 test_wound_dmg.",
+    "weight": 100,
+    "damage_types": [ "test_wound_dmg" ],
+    "damage_required": [ 15, 30 ],
+    "pain": [ 25, 25 ],
+    "progress_timer": [ { "time": [ "10 hours", "10 hours" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ] } ]
+  },
+  {
+    "id": "test_wound_from_dmg_arm_only",
+    "type": "wound",
+    "name": { "str": "test arm-only damage wound" },
+    "description": "Synthetic wound triggered by test_wound_dmg_second on arms only unless TEST_WOUND_CHAR_FLAG is set.",
+    "weight": 100,
+    "damage_types": [ "test_wound_dmg_second" ],
+    "damage_required": [ 1, 50 ],
+    "whitelist_body_part_types": [ "arm" ],
+    "blacklist_flag": [ "TEST_WOUND_CHAR_FLAG" ],
+    "pain": [ 8, 8 ],
+    "progress_timer": [ { "time": [ "10 hours", "10 hours" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ] } ]
+  },
+  {
+    "type": "json_flag",
+    "id": "TEST_WOUND_CHAR_FLAG"
+  },
+  {
+    "type": "mutation",
+    "id": "test_wound_flag_trait",
+    "name": "Test Wound Flag Trait",
+    "points": 0,
+    "description": "Synthetic trait granting TEST_WOUND_CHAR_FLAG for wound unit tests.",
+    "starting_trait": false,
+    "purifiable": false,
+    "valid": false,
+    "flags": [ "TEST_WOUND_CHAR_FLAG" ]
+  },
+  {
+    "id": "test_wound_from_dmg_leg_flagged",
+    "type": "wound",
+    "name": { "str": "test flagged leg damage wound" },
+    "description": "Synthetic wound triggered by test_wound_dmg_second on legs only when TEST_WOUND_CHAR_FLAG is set.",
+    "weight": 100,
+    "damage_types": [ "test_wound_dmg_second" ],
+    "damage_required": [ 1, 50 ],
+    "whitelist_body_part_types": [ "leg" ],
+    "whitelist_flags": [ "TEST_WOUND_CHAR_FLAG" ],
+    "pain": [ 8, 8 ],
+    "progress_timer": [ { "time": [ "10 hours", "10 hours" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ] } ]
+  },
+  {
+    "type": "material",
+    "id": "test_wound_armor_mat",
+    "name": "Test wound armor material",
+    "copy-from": "test_material",
+    "resist": { "bash": 0, "cut": 0, "bullet": 0, "acid": 0, "heat": 0, "test_wound_dmg": 10 }
+  },
+  {
+    "id": "test_wound_armor",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str": "test wound armor" },
+    "description": "Unbreakable full-coverage arm armor resisting 10 test_wound_dmg.",
+    "weight": "100 g",
+    "volume": "100 ml",
+    "material": [ "test_wound_armor_mat" ],
+    "symbol": "[",
+    "color": "white",
+    "material_thickness": 1,
+    "flags": [ "UNBREAKABLE", "SKINTIGHT" ],
+    "armor": [ { "coverage": 100, "covers": [ "arm_l", "arm_r" ], "encumbrance": 0 } ]
+  }
+]
