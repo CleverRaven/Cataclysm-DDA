@@ -3307,7 +3307,7 @@
     "subcategory": "CSC_AMMO_OTHER",
     "name": "slingshot ammunition",
     "description": "Recipes related to creating pebbles, pellets, and other small objects for use in slings and slingshots.",
-    "nested_category_data": [ "marble", "bearing", "pebble_clay", "pebble" ]
+    "nested_category_data": [ "marble", "steelball", "pebble_clay", "pebble" ]
   },
   {
     "id": "nested_ammo_rockets",
