@@ -6,6 +6,7 @@
     "category": "manuals",
     "name": { "str": "Advanced Electronics", "str_pl": "copies of Advanced Electronics" },
     "description": "A college textbook on circuit design.",
+    "ascii_picture": "advanced_electronics",
     "weight": "1587 g",
     "volume": "1750 ml",
     "price": "82 USD",
@@ -28,6 +29,7 @@
     "category": "manuals",
     "name": { "str": "Arduino Experiments", "str_pl": "copies of Arduino Experiments" },
     "description": "A textbook-sized book of electronics and robotics experiments.",
+    "ascii_picture": "arduino_experiments",
     "weight": "1587 g",
     "volume": "1750 ml",
     "price": "82 USD",
@@ -50,6 +52,7 @@
     "category": "manuals",
     "name": { "str": "Ham Radio Illustrated", "str_pl": "issues of Ham Radio Illustrated" },
     "description": "An amusing magazine about ham radio, with lots of diagrams and illustrations for making your own electronic devices.",
+    "ascii_picture": "mag_electronics",
     "weight": "45 g",
     "volume": "250 ml",
     "price": "4 USD 50 cent",
@@ -70,6 +73,7 @@
     "category": "manuals",
     "name": { "str": "What's a Transistor?", "str_pl": "copies of What's a Transistor?" },
     "description": "A basic manual of electronics and circuit design.",
+    "ascii_picture": "manual_electronics",
     "weight": "454 g",
     "volume": "750 ml",
     "price": "22 USD",
@@ -107,6 +111,7 @@
     "category": "manuals",
     "name": { "str": "Amateur Home Radio for Enthusiasts", "str_pl": "copies of Amateur Home Radio for Enthusiasts" },
     "description": "A book about ham radio and citizen's band radio.  It contains numerous diagrams and illustrations explaining the science behind the electronics.",
+    "ascii_picture": "radio_book",
     "weight": "1587 g",
     "volume": "1750 ml",
     "price": "33 USD",
@@ -129,6 +134,7 @@
     "category": "manuals",
     "name": { "str": "computer printout" },
     "description": "One side of this sheet is printed with a meaningless jumble of characters, but the other side shows a complicated, hand-drawn circuit diagram.",
+    "ascii_picture": "recipe_atomic_battery",
     "weight": "10 g",
     "volume": "12 ml",
     "price": "400 USD",
@@ -152,6 +158,7 @@
       "str_pl": "copies of The Role of Robotics in Modern Day Manufacturing"
     },
     "description": "A hefty book containing a whole bunch of technical info on industrial robotics.  While constructing these robots are no doubt outside any realm of feasibility, the information provided still has a fair bit to teach about complex electronics.",
+    "ascii_picture": "recipe_augs",
     "weight": "1500 g",
     "volume": "1250 ml",
     "price": "30 USD",
@@ -173,6 +180,7 @@
     "category": "manuals",
     "name": { "str": "lab journal-Herrera", "str_pl": "lab journals-Herrera" },
     "description": "This hefty binder contains a multitude of diagrams and technical specifications for various electronic materials.  Some of the diagrams use symbols you've not seen before…",
+    "ascii_picture": "recipe_lab_elec",
     "weight": "2000 g",
     "volume": "2400 ml",
     "price": "560 USD",
@@ -194,6 +202,7 @@
     "category": "manuals",
     "name": { "str": "2XI design binder-CLASSIFIED", "str_pl": "2XI design binders-CLASSIFIED" },
     "description": "This DoubleTech Industries binder has several intimidating security warnings on the cover.  Probably because it contains complete design specs, technical drawings, and test results for their military-grade bionic implants.",
+    "ascii_picture": "recipe_mil_augs",
     "weight": "400 g",
     "volume": "500 ml",
     "price": "740 USD",
@@ -216,6 +225,7 @@
     "category": "manuals",
     "name": { "str_sp": "plans for a radio repeater mod" },
     "description": "Instructions on how to create a mod for a radio station terminal which converts the entire system into a repeater.",
+    "ascii_picture": "repeater_mod_guide",
     "weight": "5 g",
     "volume": "250 ml",
     "price": "50 USD",
@@ -237,6 +247,7 @@
     "category": "manuals",
     "name": { "str": "Electronic Circuit Theory", "str_pl": "copies of Electronic Circuit Theory" },
     "description": "An advanced college textbook on circuit theory, design, and organization.",
+    "ascii_picture": "textbook_electronics",
     "weight": "1587 g",
     "volume": "1750 ml",
     "price": "93 USD",
@@ -259,6 +270,7 @@
     "category": "manuals",
     "name": { "str": "Robots for Fun & Profit", "str_pl": "copies of Robots for Fun & Profit" },
     "description": "A rare book on the design of robots, with lots of helpful step-by-step guides.",
+    "ascii_picture": "textbook_robots",
     "weight": "2063 g",
     "volume": "2 L",
     "price": "92 USD",
@@ -281,6 +293,7 @@
     "category": "manuals",
     "name": { "str_sp": "trifacet handling procedures" },
     "description": "A heavy and disparate binder detailing the deactivation, storage and transport procedures for a so called \"Trifacet\" UGV.  The pages and schematics within have been compiled from the internal reports of a vast array of governmental agencies, many of which you had never heard of before.",
+    "ascii_picture": "robofac_yrax_trifacet_deactivation_manual",
     "weight": "550 g",
     "volume": "500 ml",
     "price": "840 USD",
@@ -302,6 +315,7 @@
     "category": "manuals",
     "name": { "str_sp": "CBM interface wiring reference" },
     "description": "A printed technical reference for the Exodii's CBM interface wire kit using numerous alien symbols along with Anglic terminology.  Thankfully someone's hand-written a legend for those symbols and terms along the margins, but it'll still take significant electronics knowledge to decipher this document.",
+    "ascii_picture": "exodii_wiring_kit_reference",
     "weight": "30 g",
     "volume": "400 ml",
     "price_postapoc": "50 USD",
@@ -321,6 +335,7 @@
     "subtypes": [ "BOOK" ],
     "name": { "str_sp": "nurse bot schematics" },
     "description": "Bearing the logo of Uncanny, these are assembly plans, design specs, and technical drawings for the nurse bot.  Most of this is useless to you, but you could use the assembly plans to re-assemble the robot from salvaged parts.",
+    "ascii_picture": "schematics_nursebot",
     "copy-from": "schematics_generic"
   },
   {
@@ -329,6 +344,7 @@
     "subtypes": [ "BOOK" ],
     "name": { "str_sp": "grocery bot schematics" },
     "description": "Bearing the logo of Uncanny, these are assembly plans, design specs, and technical drawings for the grocery bot.  Most of this is useless to you, but you could use the assembly plans to re-assemble the robot from salvaged parts.",
+    "ascii_picture": "schematics_grocerybot",
     "copy-from": "schematics_generic"
   },
   {
@@ -337,6 +353,7 @@
     "subtypes": [ "BOOK" ],
     "name": { "str_sp": "security bot schematics" },
     "description": "Assembly plans, design specs, and technical drawings for the security bot.  Most of this is useless to you, but you could use the assembly plans to re-assemble the robot from salvaged parts.",
+    "ascii_picture": "schematics_secubot",
     "copy-from": "schematics_generic"
   },
   {
@@ -345,6 +362,7 @@
     "subtypes": [ "BOOK" ],
     "name": { "str_sp": "skitterbot schematics" },
     "description": "Assembly plans, design specs, and technical drawings for the skitterbot.  Most of this is useless to you, but you could use the assembly plans to re-assemble the robot from salvaged parts.",
+    "ascii_picture": "schematics_skitterbot",
     "copy-from": "schematics_generic"
   },
   {
@@ -353,6 +371,7 @@
     "subtypes": [ "BOOK" ],
     "name": { "str_sp": "cleaner bot schematics" },
     "description": "Assembly plans, design specs, and technical drawings for the cleaner bot.  Most of this is useless to you, but you could use the assembly plans to re-assemble the robot from salvaged parts.",
+    "ascii_picture": "schematics_hazmatbot",
     "copy-from": "schematics_generic"
   },
   {
@@ -361,6 +380,7 @@
     "subtypes": [ "BOOK" ],
     "name": { "str_sp": "lab defense bot schematics" },
     "description": "Assembly plans, design specs, and technical drawings for the lab defense bot.  Most of this is useless to you, but you could use the assembly plans to re-assemble the robot from salvaged parts.",
+    "ascii_picture": "schematics_sciencebot",
     "copy-from": "schematics_generic"
   },
   {
@@ -369,6 +389,7 @@
     "subtypes": [ "BOOK" ],
     "name": { "str_sp": "dispatch schematics" },
     "description": "Bearing the logo of Northrop, these are assembly plans, design specs, and technical drawings for the dispatch.  Most of this is useless to you, but you could use the assembly plans to re-assemble the robot from salvaged parts.",
+    "ascii_picture": "schematics_dispatch",
     "copy-from": "schematics_generic"
   },
   {
@@ -377,6 +398,7 @@
     "subtypes": [ "BOOK" ],
     "name": { "str_sp": "military dispatch schematics" },
     "description": "Bearing the logo of Northrop, these are assembly plans, design specs, and technical drawings for the military dispatch.  Most of this is useless to you, but you could use the assembly plans to re-assemble the robot from salvaged parts.",
+    "ascii_picture": "schematics_dispatch_military",
     "copy-from": "schematics_generic"
   },
   {
@@ -385,6 +407,7 @@
     "subtypes": [ "BOOK" ],
     "name": { "str_sp": "anti-materiel turret schematics" },
     "description": "Assembly plans, design specs, and technical drawings for the anti-materiel turret.  Most of this is useless to you, but you could use the assembly plans to re-assemble the robot from salvaged parts.",
+    "ascii_picture": "schematics_antimateriel",
     "copy-from": "schematics_generic"
   },
   {
@@ -393,6 +416,7 @@
     "subtypes": [ "BOOK" ],
     "name": { "str_sp": "milspec searchlight schematics" },
     "description": "Assembly plans, design specs, and technical drawings for the milspec searchlight.  Most of this is useless to you, but you could use the assembly plans to re-assemble the robot from salvaged parts.",
+    "ascii_picture": "schematics_searchlight",
     "copy-from": "schematics_generic"
   }
 ]

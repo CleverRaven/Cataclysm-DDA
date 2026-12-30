@@ -6,6 +6,7 @@
     "category": "manuals",
     "name": { "str": "Modern Rifleman", "str_pl": "issues of Modern Rifleman" },
     "description": "An informative magazine all about rifles and shooting.  There is an excellent article about proper maintenance in this issue.",
+    "ascii_picture": "mag_rifle",
     "variants": [
       {
         "id": "mag_rifle",
@@ -49,6 +50,7 @@
     "category": "manuals",
     "name": { "str": "FM 23-16 Army marksmanship manual" },
     "description": "A hefty military field manual about automatic rifle usage and techniques which improve marksmanship and proper weapons-handling.",
+    "ascii_picture": "manual_rifle",
     "variants": [
       {
         "id": "manual_rifle",
@@ -170,6 +172,7 @@
     "category": "manuals",
     "name": { "str": "retool instructions", "str_pl": "copies of retool instructions" },
     "description": "This is a small booklet, containing several diagrams and clearly worded instructions for assisting one in assembling, installing, and using their newly purchased weapon conversion kit.  The flyer's rear is covered in neatly printed rows of advertisements, displaying other products by the same manufacturer.  All in all, it, strangely enough, brings to mind nostalgic images of the instructions for assembling Legos—a very angry, explosive Lego construct that goes boom.",
+    "ascii_picture": "retool_instructions",
     "weight": "25 g",
     "volume": "100 ml",
     "price": "1 USD 50 cent",

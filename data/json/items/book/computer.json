@@ -6,6 +6,7 @@
     "category": "manuals",
     "name": { "str": "SICP", "str_pl": "copies of SICP" },
     "description": "A classic text, \"The Structure and Interpretation of Computer Programs.\" Written with examples in LISP, but applicable to any language.",
+    "ascii_picture": "SICP",
     "variants": [
       {
         "id": "SICP",
@@ -54,6 +55,7 @@
     "category": "manuals",
     "name": { "str": "Computer Science 301", "str_pl": "copies of Computer Science 301" },
     "description": "A college textbook on computer science.",
+    "ascii_picture": "computer_science",
     "variants": [
       {
         "id": "computer_science",
@@ -105,6 +107,7 @@
     "category": "manuals",
     "name": { "str": "How to Browse the Web", "str_pl": "copies of How to Browse the Web" },
     "description": "Very beginner-level information about computers.",
+    "ascii_picture": "howto_computer",
     "variants": [
       {
         "id": "howto_computer",
@@ -159,6 +162,7 @@
     "category": "manuals",
     "name": { "str": "Computer World", "str_pl": "issues of Computer World" },
     "description": "An informative magazine all about computers, both hardware and software.",
+    "ascii_picture": "mag_computer",
     "variants": [
       {
         "id": "mag_computer",
@@ -207,6 +211,7 @@
     "name": { "str": "Computer Science 101", "str_pl": "copies of Computer Science 101" },
     "//": "College-level textbooks are Cheap at $60.",
     "description": "An entry-level textbook about computers.",
+    "ascii_picture": "manual_computer",
     "variants": [
       {
         "id": "manual_computer",
@@ -257,6 +262,7 @@
     "category": "manuals",
     "name": { "str": "Principles of Advanced Programming", "str_pl": "copies of Principles of Advanced Programming" },
     "description": "A heavy textbook dedicated to advanced-level software design, written for several different programming languages.",
+    "ascii_picture": "textbook_computer",
     "variants": [
       {
         "id": "textbook_computer",
@@ -324,6 +330,7 @@
     "name": { "str": "Web Design Basics", "str_pl": "copies of Web Design Basics" },
     "//": "An entry-level book for younger coders that includes real coding practice.",
     "description": "A thick glossy paperback instructional manual for aspiring web designers that includes a teaching guide for young students.",
+    "ascii_picture": "webbasics_computer",
     "variants": [
       {
         "id": "webbasics_computer",
@@ -390,6 +397,7 @@
     "name": { "str": "Pro Hacker Secrets", "str_pl": "copies of Pro Hacker Secrets" },
     "//": "A pristine, almost untouched book about coding targeted at teenagers.",
     "description": "A thinly veiled attempt at teaching kids coding skills.  Not nearly as exciting as the authors might have hoped, but there's some real knowledge in here.",
+    "ascii_picture": "hackerman_computer",
     "variants": [
       {
         "id": "hackerman_computer",

@@ -6,6 +6,7 @@
     "category": "manuals",
     "name": { "str": "Duelist's Annual" },
     "description": "An annual publication about fencing and dueling.  There are many good illustrations which describe proper technique and form.",
+    "ascii_picture": "mag_stabbing",
     "variants": [
       {
         "id": "mag_stabbing",
@@ -70,6 +71,7 @@
     "category": "manuals",
     "name": { "str": "FM 23-25 Army bayonet manual" },
     "description": "A hefty military field manual about bayonet usage and combat theory.",
+    "ascii_picture": "manual_stabbing",
     "variants": [
       {
         "id": "manual_stabbing",
@@ -136,6 +138,7 @@
     "category": "manuals",
     "name": { "str": "Spetsnaz Knife Techniques", "str_pl": "copies of Spetsnaz Knife Techniques" },
     "description": "A classic Soviet text on the art of attacking with a blade.",
+    "ascii_picture": "manual_knives",
     "variants": [
       {
         "id": "manual_knives",

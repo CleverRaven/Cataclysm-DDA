@@ -6,6 +6,7 @@
     "category": "manuals",
     "name": { "str": "Dance Dance Dance!", "str_pl": "issues of Dance Dance Dance!" },
     "description": "Learn the moves of the trendiest dances right now.",
+    "ascii_picture": "mag_dodge",
     "variants": [
       { "id": "mag_dodge", "//": "inherit name from item" },
       {
@@ -57,6 +58,7 @@
     "category": "manuals",
     "name": { "str": "The Book of Dances", "str_pl": "copies of The Book of Dances" },
     "description": "This massive antique book documents dances from all around the world in great detail.  A perceptive reader could learn a lot about defensive footwork from some of the war dances.",
+    "ascii_picture": "manual_dodge",
     "variants": [
       { "id": "manual_dodge", "//": "inherit name from item" },
       {
@@ -98,6 +100,7 @@
     "category": "manuals",
     "name": { "str": "Break a Leg!", "str_pl": "copies of Break a Leg!" },
     "description": "\"The Kids' Guide to Acting and Stagecraft\".  This book is packed with engaging outdoor games, complete with rules, strategies, and tips for mastering each activity, along with some simple drills to train skills in an easy way.",
+    "ascii_picture": "manual_dodge_kid",
     "variants": [
       { "id": "manual_dodge_kid", "//": "inherit name from item" },
       {
@@ -124,6 +127,7 @@
     "category": "manuals",
     "name": { "str": "Treasury of Legends about Western Dancing", "str_pl": "copies of Treasury of Legends about Western Dancing" },
     "description": "Written by Emanuel Nogueira, a constabulario and historian of Nuevo Laredo, this massive book details the movements and cultural legacies of a variety of North American folk dances.",
+    "ascii_picture": "book_nonf_hard_dodge_tlwd",
     "variants": [
       { "id": "book_nonf_hard_dodge_tlwd", "//": "inherit name from item" },
       {
