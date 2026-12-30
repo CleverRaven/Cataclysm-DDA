@@ -10,7 +10,7 @@
     "symbol": "(",
     "color": "brown",
     "price": "45 USD",
-    "price_postapoc": "7 USD 50 cent",
+    "price_postapoc": "50 cent",
     "longest_side": "60 cm",
     "material": [ "wood" ],
     "flags": [
