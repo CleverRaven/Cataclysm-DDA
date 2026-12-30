@@ -145,6 +145,7 @@
     "category": "drugs",
     "name": { "str_sp": "antiseptic soaked cotton balls" },
     "description": "Fluffy balls of clean white cotton.  Now that they've been soaked with antiseptic, they are somewhat useful to disinfect a wound.",
+    "ascii_picture": "cotton_ball",
     "weight": "15 g",
     "//": "Can't copy-from cotton_ball, breaks volume",
     "volume": "30 ml",

@@ -3770,6 +3770,7 @@
     "color": "blue",
     "name": { "str": "towel" },
     "description": "A large, sopping wet towel.  If you wait a little bit, it should dry out.  Don't panic.",
+    "ascii_picture": "towel",
     "price": "20 USD",
     "price_postapoc": "0 cent",
     "material": [ "cotton", "water" ],
