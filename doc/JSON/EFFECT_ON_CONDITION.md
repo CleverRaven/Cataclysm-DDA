@@ -2740,7 +2740,7 @@ Pick up items exactly from the positions you are standing on
 ```
 
 #### `u_run_npc_eocs`, `npc_run_npc_eocs`
-NPC run EoCs, provided by this effect; can work outside of reality bubble
+NPC run EoCs, provided by this effect; can work outside of reality bubble.  While most of the following parameters are optional, one of `local` or `unique_ids` is required to determine what NPCs to affect.
 
 | Syntax | Optionality | Value  | Info |
 | --- | --- | --- | --- |
