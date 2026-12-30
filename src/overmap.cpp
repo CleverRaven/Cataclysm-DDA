@@ -3146,7 +3146,7 @@ std::vector<tripoint_om_omt> overmap::place_special(
             continue;
         }
 
-                for( int attempt = 0; attempt < 20; attempt++ ) {
+        for( int attempt = 0; attempt < 20; attempt++ ) {
             const point offset{ rng( -ue.radius_max, ue.radius_max ),
                                 rng( -ue.radius_max, ue.radius_max ) };
 
