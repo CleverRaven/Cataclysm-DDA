@@ -1,0 +1,67 @@
+[
+  {
+    "type": "item_group",
+    "id": "gozu_hell_map_extra_corpse_skulls",
+    "subtype": "distribution",
+    "items": [
+      { "item": "skull_human", "prob": 60 },
+      { "item": "skull_humanoid", "prob": 30 },
+      { "item": "skull_inhuman", "prob": 10 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "gozu_hell_map_extra_corpse_gear",
+    "subtype": "distribution",
+    "items": [
+      { "item": "null", "prob": 250 },
+      { "group": "gozu_hell_map_extra_corpse_gear_stone_age", "prob": 30, "damage": [ 3, 4 ] },
+      { "group": "gozu_hell_map_extra_corpse_gear_bronze_age", "prob": 40, "damage": [ 3, 4 ] },
+      { "group": "gozu_hell_map_extra_corpse_gear_iron_age", "prob": 30, "damage": [ 3, 4 ] },
+      { "group": "gozu_hell_map_extra_corpse_gear_fusion_age", "prob": 1 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "gozu_hell_map_extra_corpse_gear_stone_age",
+    "subtype": "collection",
+    "//": "Gear below is minimal--everything organic, like cloth or leather, is gone",
+    "items": [
+      { "distribution": [ { "item": "spear_stone", "prob": 50 }, { "item": "aztec_spear_stone", "prob": 50 } ], "prob": 50 },
+      { "item": "primitive_adze", "prob": 10 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "gozu_hell_map_extra_corpse_gear_bronze_age",
+    "subtype": "collection",
+    "items": [
+      { "distribution": [ { "item": "spear_bronze", "prob": 50 }, { "item": "sword_xiphos", "prob": 50 } ], "prob": 50 },
+      { "item": "legguard_bronze", "prob": 10 },
+      { "item": "armguard_bronze", "prob": 10 },
+      { "item": "armor_thessalonian", "prob": 25 },
+      { "item": "leggings_thessalonian", "prob": 25 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "gozu_hell_map_extra_corpse_gear_iron_age",
+    "subtype": "collection",
+    "items": [
+      {
+        "distribution": [ { "item": "qt_mace", "prob": 40 }, { "item": "hc_spear_steel", "prob": 60 }, { "item": "hc_longsword", "prob": 20 } ],
+        "prob": 50
+      },
+      { "item": "cuirass_lightplate", "prob": 20 },
+      { "item": "lamellae_ch", "prob": 10, "count": [ 15, 30 ] },
+      { "item": "mc_sabaton", "prob": 15 },
+      { "item": "helmet_armet", "prob": 10 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "gozu_hell_map_extra_corpse_gear_fusion_age",
+    "subtype": "collection",
+    "items": [ { "item": "gozu_hell_broken_blaster_rifle", "prob": 100 }, { "item": "gozu_hell_futuristic_insigna", "prob": 100 } ]
+  }
+]

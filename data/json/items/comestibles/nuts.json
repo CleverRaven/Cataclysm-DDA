@@ -706,7 +706,7 @@
     "name": { "str": "Handful of blanched acorns", "str_pl": "of blanched acorns" },
     "display_type": "BY_WEIGHT",
     "copy-from": "acorns",
-    "spoils_in": "11 days",
+    "spoils_in": "12 days",
     "description": "A handful of mushy blanched acorns.  No longer bitter, but not pleasant to eat in this state.",
     "price": "90 cent",
     "price_postapoc": "2 USD",

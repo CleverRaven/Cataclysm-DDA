@@ -446,8 +446,7 @@
         "run_eocs": [
           "EOC_VITAKIN_CURE_DISEASE_VS_COMMON_COLD",
           "EOC_VITAKIN_CURE_DISEASE_VS_FLU",
-          "EOC_VITAKIN_CURE_DISEASE_VS_HAY_FEVER",
-          "EOC_VITAKIN_CURE_DISEASE_VS_UNCLEAN_WOUNDS"
+          "EOC_VITAKIN_CURE_DISEASE_VS_HAY_FEVER"
         ]
       },
       {
@@ -503,29 +502,6 @@
     "effect": [
       { "u_message": "Your eyes burn and your nose is clogged with mucus.", "type": "bad" },
       { "u_add_effect": "severe_hay_fever", "duration": { "math": [ "rand(28800) + 600" ] } }
-    ]
-  },
-  {
-    "type": "effect_on_condition",
-    "id": "EOC_VITAKIN_CURE_DISEASE_VS_UNCLEAN_WOUNDS",
-    "condition": {
-      "x_in_y_chance": {
-        "x": { "math": [ "15 + (u_spell_level('vita_cure_disease') + u_spell_level('vita_cure_disease_knack') )" ] },
-        "y": 100
-      }
-    },
-    "effect": [
-      {
-        "foreach": "ids",
-        "target": "bodypart",
-        "var": { "context_val": "bodypart" },
-        "effect": [
-          {
-            "run_eocs": "EOC_REGEN_MUTATIONS_CLEANING_WOUNDS_EFFECTS",
-            "variables": { "bodypart": { "context_val": "bodypart" } }
-          }
-        ]
-      }
     ]
   },
   {

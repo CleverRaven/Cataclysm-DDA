@@ -1005,7 +1005,7 @@ void player_morale::on_worn_item_washed( const item &it )
 
     if( covered.any() ) {
         for( const bodypart_id &bp : get_player_character().get_all_body_parts() ) {
-            if( covered.test( bp.id() ) ) {
+            if( covered.test( bp ) ) {
                 update_body_part( body_parts[bp] );
             }
         }
@@ -1019,13 +1019,13 @@ void player_morale::on_worn_item_washed( const item &it )
 void player_morale::on_effect_int_change( const efftype_id &eid, int intensity,
         const bodypart_id &bp )
 {
-    if( eid == effect_took_prozac && bp == bodypart_str_id::NULL_ID() ) {
+    if( eid == effect_took_prozac && bp == bodypart_id::NULL_ID() ) {
         set_prozac( intensity != 0 );
-    } else if( eid == effect_took_prozac_bad && bp == bodypart_str_id::NULL_ID() ) {
+    } else if( eid == effect_took_prozac_bad && bp == bodypart_id::NULL_ID() ) {
         set_prozac_bad( intensity != 0 );
-    } else if( eid == effect_cold && bp != bodypart_str_id::NULL_ID() ) {
+    } else if( eid == effect_cold && bp != bodypart_id::NULL_ID() ) {
         body_parts[bp].cold = intensity;
-    } else if( eid == effect_hot && bp != bodypart_str_id::NULL_ID() ) {
+    } else if( eid == effect_hot && bp != bodypart_id::NULL_ID() ) {
         body_parts[bp].hot = intensity;
     }
 }
@@ -1050,7 +1050,7 @@ void player_morale::set_worn( const item &it, bool worn )
 
     if( covered.any() ) {
         for( const bodypart_id &bp : get_player_character().get_all_body_parts() ) {
-            if( covered.test( bp.id() ) ) {
+            if( covered.test( bp ) ) {
                 update_body_part( body_parts[bp] );
             }
         }
@@ -1141,20 +1141,20 @@ void player_morale::update_constrained_penalty()
     int pen = 0;
 
     if( has_mutation( trait_VANITY ) ) {
-        pen += bp_pen( bodypart_id( "mouth" ), 5 );
-        pen += bp_pen( bodypart_id( "eyes" ), 5 );
+        pen += bp_pen( body_part_mouth, 5 );
+        pen += bp_pen( body_part_eyes, 5 );
     }
     if( has_mutation( trait_FLOWERS ) ) {
-        pen += bp_pen( bodypart_id( "head" ), 10 );
+        pen += bp_pen( body_part_head, 10 );
     }
     if( has_mutation( trait_ROOTS1 ) || has_mutation( trait_ROOTS2 ) ||
         has_mutation( trait_ROOTS3 ) || has_mutation( trait_CHLOROMORPH ) ) {
-        pen += bp_pen( bodypart_id( "foot_l" ), 5 );
-        pen += bp_pen( bodypart_id( "foot_r" ), 5 );
+        pen += bp_pen( body_part_foot_l, 5 );
+        pen += bp_pen( body_part_foot_r, 5 );
     }
     if( has_mutation( trait_LEAVES2 ) || has_mutation( trait_LEAVES3 ) ) {
-        pen += bp_pen( bodypart_id( "arm_l" ), 5 );
-        pen += bp_pen( bodypart_id( "arm_r" ), 5 );
+        pen += bp_pen( body_part_arm_l, 5 );
+        pen += bp_pen( body_part_arm_r, 5 );
     }
     set_permanent( morale_perm_constrained, -std::min( pen, 10 ) );
 }

@@ -400,9 +400,28 @@ void wet_character( Character &target, int amount )
     if( !calendar::once_every( 6_seconds ) ) {
         return;
     }
-    std::map<bodypart_id, int> warmth_bp = target.worn.warmth( target );
-    const int warmth_delay = warmth_bp[body_part_torso] * 0.8 +
-                             warmth_bp[body_part_head] * 0.2;
+    const std::map<bodypart_id, int> warmth_bp = target.worn.warmth( target );
+
+    int warmth_delay = 0;
+
+    const auto torso = std::find_if( warmth_bp.begin(),
+    warmth_bp.end(), []( const std::pair<bodypart_id, int> &p ) {
+        return p.first->has_type( bp_type::torso );
+    } );
+
+    if( torso != warmth_bp.end() ) {
+        warmth_delay += torso->second * 0.8;
+    }
+
+    const auto head = std::find_if( warmth_bp.begin(),
+    warmth_bp.end(), []( const std::pair<bodypart_id, int> &p ) {
+        return p.first->has_type( bp_type::head );
+    } );
+
+    if( head != warmth_bp.end() ) {
+        warmth_delay += head->second * 0.2;
+    }
+
     if( rng( 0, 100 - amount + warmth_delay ) > 10 ) {
         // Thick clothing slows down (but doesn't cap) soaking
         return;

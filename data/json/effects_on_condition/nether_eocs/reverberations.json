@@ -10,6 +10,47 @@
       {
         "if": { "or": [ { "u_at_om_location": "cabin_roof_3" }, { "u_at_om_location": "cabin_roof_3_reverberation_hint" } ] },
         "then": { "run_eocs": "EOC_PORTAL_CABINS" }
+      },
+      {
+        "if": {
+          "or": [
+            { "u_at_om_location": "container_yard_inland_base_1a" },
+            { "u_at_om_location": "container_yard_inland_base_1b" },
+            { "u_at_om_location": "container_yard_inland_base_5a" },
+            { "u_at_om_location": "container_yard_inland_fence_corner_office_roof" },
+            { "u_at_om_location": "container_yard_inland_fence_corner_garage_roof" },
+            { "u_at_om_location": "container_yard_inland_base_1_bandit" },
+            { "u_at_om_location": "container_yard_inland_base_2_bandit" },
+            { "u_at_om_location": "container_yard_inland_base_3_bandit" },
+            { "u_at_om_location": "container_yard_inland_base_4_bandit" },
+            { "u_at_om_location": "container_yard_inland_base_5_bandit" },
+            { "u_at_om_location": "container_yard_inland_base_6_bandit" },
+            { "u_at_om_location": "container_yard_inland_fence_bandit" },
+            { "u_at_om_location": "container_yard_inland_fence_front_bandit" },
+            { "u_at_om_location": "container_yard_inland_fence_entry_bandit" },
+            { "u_at_om_location": "container_yard_inland_fence_corner_bandit" },
+            { "u_at_om_location": "container_yard_inland_fence_corner_office_bandit" },
+            { "u_at_om_location": "container_yard_inland_fence_corner_garage_bandit" },
+            { "u_at_om_location": "container_yard_inland_base_1a_bandit" },
+            { "u_at_om_location": "container_yard_inland_base_1b_bandit" },
+            { "u_at_om_location": "container_yard_inland_base_5a_bandit" },
+            { "u_at_om_location": "container_yard_inland_fence_corner_office_roof_bandit" },
+            { "u_at_om_location": "container_yard_inland_fence_corner_garage_roof_bandit" },
+            { "u_at_om_location": "container_yard_inland_base_1" },
+            { "u_at_om_location": "container_yard_inland_base_2" },
+            { "u_at_om_location": "container_yard_inland_base_3" },
+            { "u_at_om_location": "container_yard_inland_base_4" },
+            { "u_at_om_location": "container_yard_inland_base_5" },
+            { "u_at_om_location": "container_yard_inland_base_6" },
+            { "u_at_om_location": "container_yard_inland_fence" },
+            { "u_at_om_location": "container_yard_inland_fence_front" },
+            { "u_at_om_location": "container_yard_inland_fence_entry" },
+            { "u_at_om_location": "container_yard_inland_fence_corner" },
+            { "u_at_om_location": "container_yard_inland_fence_corner_office" },
+            { "u_at_om_location": "container_yard_inland_fence_corner_garage" }
+          ]
+        },
+        "then": { "run_eocs": "EOC_PORTAL_CONTAINERS" }
       }
     ]
   },
@@ -172,6 +213,66 @@
   },
   {
     "type": "effect_on_condition",
+    "id": "EOC_PORTAL_CONTAINERS",
+    "condition": { "and": [ { "test_eoc": "EOC_PORTAL_STORM_CONDITION_FLAG_DIMENSIONAL_ANCHOR" }, { "not": "u_driving" } ] },
+    "effect": [
+      { "u_add_effect": "blind", "duration": 0 },
+      { "u_location_variable": { "u_val": "container_reverberation_return" } },
+      { "u_travel_to_dimension": "containers", "npc_travel_radius": 0, "npc_travel_filter": "none" },
+      {
+        "u_location_variable": { "context_val": "nearest_floor" },
+        "terrain": "t_dirt",
+        "z_adjust": 0,
+        "z_override": true,
+        "target_max_radius": 60,
+        "min_radius": 0,
+        "max_radius": 0
+      },
+      { "u_teleport": { "context_val": "nearest_floor" } },
+      { "u_message": "Your surroundings change.", "popup": true, "popup_w_interrupt_query": true },
+      { "run_eocs": "EOC_PORTAL_CONTAINERS_RETURN", "time_in_future": [ "60 minutes", "2 hours" ] },
+      { "math": [ "u_ire -= 5" ] },
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PORTAL_CONTAINERS_RETURN",
+    "condition": {
+      "and": [
+        { "test_eoc": "EOC_PORTAL_STORM_CONDITION_FLAG_DIMENSIONAL_ANCHOR" },
+        { "not": "u_driving" },
+        { "current_dimension": "containers" }
+      ]
+    },
+    "effect": [
+      { "u_add_effect": "blind", "duration": 0 },
+      {
+        "u_travel_to_dimension": "default",
+        "npc_travel_radius": 0,
+        "npc_travel_filter": "none",
+        "fail_message": "Nothing seems to change.",
+        "success_message": "Your surroundings warp and fold into the recesses of the world you know."
+      },
+      { "u_teleport": { "u_val": "container_reverberation_return" }, "fail_message": "", "success_message": "" },
+      { "clear_dimension": "containers" },
+      { "u_message": "You're back.", "popup": true, "popup_w_interrupt_query": true },
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS" }
+    ],
+    "false_effect": [
+      {
+        "if": { "current_dimension": "containers" },
+        "then": [
+          {
+            "u_message": "You feel a slight push in a direction you can't name, but soon it ceases.  You have a feeling it'll happen again later."
+          },
+          { "run_eocs": "EOC_PORTAL_CONTAINERS_RETURN", "time_in_future": [ "60 minutes", "2 hours" ] }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
     "id": "EOC_CABIN_DAY_CYCLE_OR_KILL_CYCLE",
     "//": "hacky way of a shorter day cycle.",
     "global": true,
@@ -215,7 +316,8 @@
       { "math": [ "interstice_counter = 600" ] },
       { "math": [ "previous_interstice_counter = 600" ] },
       { "u_add_trait": "INTERSTICE_SHRINKING" },
-      { "run_eocs": "EOC_INNER_CABINS_INTERSTICE_COUNTER", "time_in_future": [ "1 minutes", "2 minutes" ] }
+      { "run_eocs": "EOC_INNER_CABINS_INTERSTICE_COUNTER", "time_in_future": [ "1 minutes", "2 minutes" ] },
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
     ]
   },
   {
@@ -232,7 +334,8 @@
         "popup_w_interrupt_query": true
       },
       { "run_eocs": "EOC_PORTAL_CABINS_RETURN", "time_in_future": [ "6 hours", "12 hours" ] },
-      { "run_eocs": [ "EOC_CABIN_DAY_CYCLE_OR_KILL_CYCLE" ] }
+      { "run_eocs": [ "EOC_CABIN_DAY_CYCLE_OR_KILL_CYCLE" ] },
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
     ],
     "false_effect": { "u_message": "Standing at the edge of the void tickles your senses.", "popup": false }
   },
@@ -404,7 +507,8 @@
       {
         "u_message": "You step through the swirling vortex and into a cabin, which quickly unfolds itself in space and time, dizzying your senses.  Then, you find your footing.",
         "popup": true
-      }
+      },
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
     ],
     "false_effect": { "u_message": "Something tickles at the edge of your senses." }
   },

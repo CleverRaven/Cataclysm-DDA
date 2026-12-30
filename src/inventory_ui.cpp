@@ -374,7 +374,6 @@ void uistatedata::serialize( JsonOut &json ) const
 
     /**** if you want to save whatever so it's whatever when the game is started next, declare here and.... ****/
     // non array stuffs
-    json.member( "ags_pay_gas_selected_pump", ags_pay_gas_selected_pump );
     json.member( "adv_inv_container_location", adv_inv_container_location );
     json.member( "adv_inv_container_index", adv_inv_container_index );
     json.member( "adv_inv_container_in_vehicle", adv_inv_container_in_vehicle );
@@ -475,7 +474,6 @@ void uistatedata::deserialize( const JsonObject &jo )
     transfer_save.deserialize( jo, "transfer_save_" );
     load_inv_state( jo );
     // the rest
-    jo.read( "ags_pay_gas_selected_pump", ags_pay_gas_selected_pump );
     jo.read( "adv_inv_container_location", adv_inv_container_location );
     jo.read( "adv_inv_container_index", adv_inv_container_index );
     jo.read( "adv_inv_container_in_vehicle", adv_inv_container_in_vehicle );

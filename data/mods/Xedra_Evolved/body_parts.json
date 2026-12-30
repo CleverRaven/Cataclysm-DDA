@@ -116,7 +116,7 @@
   {
     "id": "stalker_eyes",
     "type": "body_part",
-    "name": "stalker's eyes",
+    "name_multiple": "stalker's eyes",
     "accusative": { "ctxt": "bodypart_accusative", "str": "stalker's eyes" },
     "heading": "s. eyes",
     "heading_multiple": "s. eyes",
@@ -124,6 +124,7 @@
     "encumbrance_limit": 60,
     "main_part": "head",
     "opposite_part": "stalker_eyes",
+    "multiples_of": 2,
     "hit_size": 0.5,
     "hit_difficulty": 1.15,
     "limb_types": "sensor",
@@ -149,7 +150,7 @@
   {
     "id": "gracken_eyes",
     "type": "body_part",
-    "name": "gracken's eyes",
+    "name_multiple": "gracken's eyes",
     "accusative": { "ctxt": "bodypart_accusative", "str": "gracken's eyes" },
     "heading": "s. eyes",
     "heading_multiple": "s. eyes",
@@ -157,6 +158,7 @@
     "encumbrance_limit": 60,
     "main_part": "head",
     "opposite_part": "gracken_eyes",
+    "multiples_of": 2,
     "hit_size": 0.5,
     "hit_difficulty": 1.15,
     "limb_types": "sensor",

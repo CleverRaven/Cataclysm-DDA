@@ -1,6 +1,5 @@
-#include <array>
-#include <map>
 #include <string>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -24,28 +23,59 @@ static const mtype_id mon_fish_rainbow_trout( "mon_fish_rainbow_trout" );
 static const mtype_id mon_zombie( "mon_zombie" );
 static const mtype_id mon_zombie_cop( "mon_zombie_cop" );
 
-static std::array<std::array<float, 12>, 2> expected_weights_base = { {
-        { { 36, 0, 0, 0, 13, 13, 1.5, 1.5, 39, 39, 6, 6 } },
-        { { 36, 4, 0.5, 0.5, 13, 13, 1.5, 1.5, 13, 13, 2, 2 } }
-    }
-};
+namespace
+{
+struct hit_weights {
+    // expected weight when only lower body parts are attacked
+    float weight_lower;
+    // expected weight when both lower and upper body parts are attacked
+    float weight_base;
 
-static std::array<std::array<float, 12>, 2> expected_weights_max = { {
-        { { 3600, 0, 0, 0, 1032.63, 1032.63, 237.74, 237.74, 2460.73, 2460.73, 238.86, 238.86 } },
-        { { 3600, 1004.75, 99.77, 99.77, 1032.63, 1032.63, 237.74, 237.74, 820.24, 820.24, 79.62, 79.62 } }
-    }
+    float max_weight_lower;
+    float max_weight_base;
+
+    // how many times this body part was actually hit in testing
+    int actual_hits;
+
+    float get_expected_weight( bool can_attack_high, bool max ) const;
 };
-// Torso   head   eyes   mouth   arm   arm   hand   hand   leg   leg   foot   foot
-//   36     4U    0.5U   0.5U    13    13    1.5   1.5     13L   13L   2L     2L
-//   1      1.2   1.15   1.15   0.95  0.95    1.1   1.1    0.9   0.9   0.8    0.8
+} // namespace
+
+float hit_weights::get_expected_weight( const bool can_attack_high, const bool max ) const
+{
+    if( max ) {
+        if( can_attack_high ) {
+            return max_weight_base;
+        } else {
+            return max_weight_lower;
+        }
+    } else {
+        if( can_attack_high ) {
+            return weight_base;
+        } else {
+            return weight_lower;
+        }
+    }
+}
 
 static void calculate_bodypart_distribution( const bool can_attack_high,
-        const int hit_roll, const std::array<float, 12> &expected )
+        const int hit_roll, const bool max )
 {
     INFO( "hit roll = " << hit_roll );
-    std::map<bodypart_id, int> selected_part_histogram = {
-        { bodypart_id( "torso" ), 0 }, { bodypart_id( "head" ), 0 }, { bodypart_id( "eyes" ), 0 }, { bodypart_id( "mouth" ), 0 }, { bodypart_id( "arm_l" ), 0 }, { bodypart_id( "arm_r" ), 0 },
-        { bodypart_id( "hand_l" ), 0 }, { bodypart_id( "hand_r" ), 0 }, { bodypart_id( "leg_l" ), 0 }, { bodypart_id( "leg_r" ), 0 }, { bodypart_id( "foot_l" ), 0 }, { bodypart_id( "foot_r" ), 0 }
+    std::unordered_map<bodypart_id, hit_weights> expected_weights = {
+        // { bodypart_id,   { weight_lower, weight_base, max_weight_lower, max_weight_base, actual_hits } }
+        { body_part_torso,  { 36, 36, 3600, 3600, 0 } },
+        { body_part_head,   { 0, 4, 0, 1004.75, 0 } },
+        { body_part_eyes,   { 0, 0.5, 0, 99.77, 0 } },
+        { body_part_mouth,  { 0, 0.5, 0, 99.77, 0 } },
+        { body_part_arm_l,  { 13, 13, 1032.63, 1032.63, 0 } },
+        { body_part_arm_r,  { 13, 13, 1032.63, 1032.63, 0 } },
+        { body_part_hand_l, { 1.5, 1.5, 237.74, 237.74, 0 } },
+        { body_part_hand_r, { 1.5, 1.5, 237.74, 237.74, 0 } },
+        { body_part_leg_l,  { 39, 13, 2460.73, 820.24, 0 } },
+        { body_part_leg_r,  { 39, 13, 2460.73, 820.24, 0 } },
+        { body_part_foot_l, { 6, 2, 238.86, 79.62, 0 } },
+        { body_part_foot_r, { 6, 2, 238.86, 79.62, 0 } }
     };
 
     npc &defender = spawn_npc( point_bub_ms::zero, "thug" );
@@ -56,21 +86,19 @@ static void calculate_bodypart_distribution( const bool can_attack_high,
     const int num_tests = 15000;
 
     for( int i = 0; i < num_tests; ++i ) {
-        selected_part_histogram[defender.select_body_part( -1, -1, can_attack_high,
-                                                           hit_roll )]++;
+        expected_weights[defender.select_body_part( -1, -1, can_attack_high, hit_roll )].actual_hits++;
     }
 
     float total_weight = 0.0f;
-    for( float w : expected ) {
-        total_weight += w;
+    for( const std::pair<const bodypart_id, hit_weights> &pair : expected_weights ) {
+        total_weight += pair.second.get_expected_weight( can_attack_high, max );
     }
 
-    int j = 0;
-    for( std::pair<const bodypart_id, int> weight : selected_part_histogram ) {
+    for( const std::pair<const bodypart_id, hit_weights> &weight : expected_weights ) {
         INFO( body_part_name( weight.first ) );
-        const double expected_proportion = expected[j] / total_weight;
-        CHECK_THAT( weight.second, IsBinomialObservation( num_tests, expected_proportion ) );
-        j++;
+        const float expected_weight = weight.second.get_expected_weight( can_attack_high, max );
+        const double expected_proportion = expected_weight / total_weight;
+        CHECK_THAT( weight.second.actual_hits, IsBinomialObservation( num_tests, expected_proportion ) );
     }
 }
 
@@ -79,12 +107,9 @@ TEST_CASE( "Check_distribution_of_attacks_to_body_parts_for_attackers_who_can_no
 {
     rng_set_engine_seed( 4242424242 );
 
-    calculate_bodypart_distribution( false, 0,
-                                     expected_weights_base[0] );
-    calculate_bodypart_distribution( false, 1,
-                                     expected_weights_base[0] );
-    calculate_bodypart_distribution( false, 100,
-                                     expected_weights_max[0] );
+    calculate_bodypart_distribution( false, 0, false );
+    calculate_bodypart_distribution( false, 1, false );
+    calculate_bodypart_distribution( false, 100, true );
 }
 
 TEST_CASE( "Check_distribution_of_attacks_to_body_parts_for_attackers_who_can_attack_upper_limbs",
@@ -92,23 +117,20 @@ TEST_CASE( "Check_distribution_of_attacks_to_body_parts_for_attackers_who_can_at
 {
     rng_set_engine_seed( 4242424242 );
 
-    calculate_bodypart_distribution( true, 0,
-                                     expected_weights_base[1] );
-    calculate_bodypart_distribution( true, 1,
-                                     expected_weights_base[1] );
-    calculate_bodypart_distribution( true, 100,
-                                     expected_weights_max[1] );
+    calculate_bodypart_distribution( true, 0, false );
+    calculate_bodypart_distribution( true, 1, false );
+    calculate_bodypart_distribution( true, 100, true );
 }
 
 TEST_CASE( "body_part_sorting_all", "[bodypart]" )
 {
     std::vector<bodypart_id> expected = {
-        bodypart_id( "head" ), bodypart_id( "eyes" ), bodypart_id( "mouth" ),
-        bodypart_id( "torso" ),
-        bodypart_id( "arm_l" ), bodypart_id( "hand_l" ),
-        bodypart_id( "arm_r" ), bodypart_id( "hand_r" ),
-        bodypart_id( "leg_l" ), bodypart_id( "foot_l" ),
-        bodypart_id( "leg_r" ), bodypart_id( "foot_r" )
+        body_part_head, body_part_eyes, body_part_mouth,
+        body_part_torso,
+        body_part_arm_l, body_part_hand_l,
+        body_part_arm_r, body_part_hand_r,
+        body_part_leg_l, body_part_foot_l,
+        body_part_leg_r, body_part_foot_r
     };
     std::vector<bodypart_id> observed =
         get_player_character().get_all_body_parts( get_body_part_flags::sorted );
@@ -118,9 +140,9 @@ TEST_CASE( "body_part_sorting_all", "[bodypart]" )
 TEST_CASE( "body_part_sorting_main", "[bodypart]" )
 {
     std::vector<bodypart_id> expected = {
-        bodypart_id( "head" ), bodypart_id( "torso" ),
-        bodypart_id( "arm_l" ), bodypart_id( "arm_r" ),
-        bodypart_id( "leg_l" ), bodypart_id( "leg_r" )
+        body_part_head, body_part_torso,
+        body_part_arm_l, body_part_arm_r,
+        body_part_leg_l, body_part_leg_r
     };
     std::vector<bodypart_id> observed =
         get_player_character().get_all_body_parts(

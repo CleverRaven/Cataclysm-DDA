@@ -334,5 +334,166 @@
         ]
       }
     ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_SCARLET_POISON_INIT",
+    "eoc_type": "EVENT",
+    "required_event": "character_gains_effect",
+    "condition": {
+      "and": [
+        { "math": [ "u_effect_intensity('effect_scarlet_atmopshere') >= 1" ] },
+        { "math": [ "checking_scarlet_poison != 1" ] }
+      ]
+    },
+    "effect": [ { "run_eocs": "EOC_SCARLET_POISON_CHECK" } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_SCARLET_STORM_POISON_INIT",
+    "eoc_type": "EVENT",
+    "required_event": "character_gains_effect",
+    "condition": {
+      "and": [
+        { "math": [ "u_effect_intensity('scarlet_storm_lungs') >= 1" ] },
+        { "math": [ "checking_scarlet_storm_poison != 1" ] }
+      ]
+    },
+    "effect": [ { "run_eocs": "EOC_SCARLET_STORM_POISON_CHECK" } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "//": "avg 20 min to level 1, then 20 more minutes to level 2, then 80 more to level 3, then 120 more to level 4",
+    "id": "EOC_SCARLET_POISON_CHECK",
+    "condition": { "math": [ "u_effect_intensity('effect_scarlet_atmopshere') >= 1" ] },
+    "effect": [
+      { "math": [ "checking_scarlet_poison = 1" ] },
+      {
+        "if": { "math": [ "u_effect_intensity('effect_scarlet_atmopshere') >= 100" ] },
+        "then": [
+          {
+            "if": {
+              "and": [
+                { "not": { "u_has_any_wound": [ "scarlet_atmo_4a" ], "bodypart": "torso" } },
+                { "u_has_any_wound": [ "scarlet_atmo_3a" ], "bodypart": "torso" },
+                { "one_in_chance": 7200 }
+              ]
+            },
+            "then": { "run_eocs": "EOC_SCARLET_POISON_APPLY_WOUND_4" }
+          },
+          {
+            "if": {
+              "and": [
+                { "not": { "u_has_any_wound": [ "scarlet_atmo_3a" ], "bodypart": "torso" } },
+                { "u_has_any_wound": [ "scarlet_atmo_2a" ], "bodypart": "torso" },
+                { "one_in_chance": 4800 }
+              ]
+            },
+            "then": { "run_eocs": "EOC_SCARLET_POISON_APPLY_WOUND_3" }
+          },
+          {
+            "if": {
+              "and": [
+                { "not": { "u_has_any_wound": [ "scarlet_atmo_2a" ], "bodypart": "torso" } },
+                { "u_has_any_wound": [ "scarlet_atmo_1" ], "bodypart": "torso" },
+                { "one_in_chance": 1200 }
+              ]
+            },
+            "then": { "run_eocs": "EOC_SCARLET_POISON_APPLY_WOUND_2" }
+          },
+          {
+            "if": { "and": [ { "not": { "u_has_any_wound": [ "scarlet_atmo_1" ], "bodypart": "torso" } }, { "one_in_chance": 1200 } ] },
+            "then": { "run_eocs": "EOC_SCARLET_POISON_APPLY_WOUND_1" }
+          }
+        ]
+      },
+      { "run_eocs": "EOC_SCARLET_POISON_CHECK", "time_in_future": "1 seconds" }
+    ],
+    "false_effect": { "math": [ "checking_scarlet_poison = 0" ] }
+  },
+  {
+    "type": "effect_on_condition",
+    "//": "avg 24 hrs to level 1, then 24 hrs more to level 2, then 4 days more to level 3, then 6 more to level 4",
+    "id": "EOC_SCARLET_STORM_POISON_CHECK",
+    "condition": { "math": [ "u_effect_intensity('scarlet_storm_lungs') >= 1" ] },
+    "effect": [
+      { "math": [ "checking_scarlet_storm_poison = 1" ] },
+      {
+        "if": { "math": [ "u_effect_intensity('scarlet_storm_lungs') >= 100" ] },
+        "then": [
+          {
+            "if": {
+              "and": [
+                { "not": { "u_has_any_wound": [ "scarlet_atmo_4a" ], "bodypart": "torso" } },
+                { "u_has_any_wound": [ "scarlet_atmo_3a" ], "bodypart": "torso" },
+                { "one_in_chance": 518400 }
+              ]
+            },
+            "then": { "run_eocs": "EOC_SCARLET_POISON_APPLY_WOUND_4" }
+          },
+          {
+            "if": {
+              "and": [
+                { "not": { "u_has_any_wound": [ "scarlet_atmo_3a" ], "bodypart": "torso" } },
+                { "u_has_any_wound": [ "scarlet_atmo_2a" ], "bodypart": "torso" },
+                { "one_in_chance": 345600 }
+              ]
+            },
+            "then": { "run_eocs": "EOC_SCARLET_POISON_APPLY_WOUND_3" }
+          },
+          {
+            "if": {
+              "and": [
+                { "not": { "u_has_any_wound": [ "scarlet_atmo_2a" ], "bodypart": "torso" } },
+                { "u_has_any_wound": [ "scarlet_atmo_1" ], "bodypart": "torso" },
+                { "one_in_chance": 86400 }
+              ]
+            },
+            "then": { "run_eocs": "EOC_SCARLET_POISON_APPLY_WOUND_2" }
+          },
+          {
+            "if": { "and": [ { "not": { "u_has_any_wound": [ "scarlet_atmo_1" ], "bodypart": "torso" } }, { "one_in_chance": 86400 } ] },
+            "then": { "run_eocs": "EOC_SCARLET_POISON_APPLY_WOUND_1" }
+          }
+        ]
+      },
+      { "run_eocs": "EOC_SCARLET_POISON_CHECK", "time_in_future": "1 seconds" }
+    ],
+    "false_effect": { "math": [ "checking_scarlet_storm_poison = 0" ] }
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_SCARLET_POISON_APPLY_WOUND_1",
+    "effect": [
+      { "u_add_wound": "torso", "wound_id": "scarlet_atmo_1", "damage_amount": 10 },
+      { "u_add_wound": "head", "wound_id": "scarlet_atmo_1", "damage_amount": 10 },
+      { "u_add_wound": "eyes", "wound_id": "scarlet_atmo_1", "damage_amount": 10 },
+      { "u_add_wound": "mouth", "wound_id": "scarlet_atmo_1", "damage_amount": 10 },
+      { "u_message": "Your eyes and throat are starting to feel severely irritated.", "type": "bad" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_SCARLET_POISON_APPLY_WOUND_2",
+    "effect": [
+      { "u_add_wound": "torso", "wound_id": "scarlet_atmo_2a", "damage_amount": 10 },
+      { "u_message": "Your throat feels swollen and severely irritated.", "type": "bad" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_SCARLET_POISON_APPLY_WOUND_3",
+    "effect": [
+      { "u_add_wound": "torso", "wound_id": "scarlet_atmo_3a", "damage_amount": 10 },
+      { "u_message": "You're having trouble breathing!", "type": "bad" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_SCARLET_POISON_APPLY_WOUND_4",
+    "effect": [
+      { "u_add_wound": "torso", "wound_id": "scarlet_atmo_4a", "damage_amount": 10 },
+      { "u_message": "You cough up some blood!", "type": "bad" }
+    ]
   }
 ]

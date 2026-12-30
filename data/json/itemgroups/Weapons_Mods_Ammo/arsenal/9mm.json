@@ -47,7 +47,7 @@
     "id": "nested_m9_no_ammo",
     "type": "item_group",
     "subtype": "collection",
-    "items": [ { "item": "m9", "variant": "m9" }, { "group": "m9_mags", "count": [ 1, 3 ] } ]
+    "items": [ { "item": "m9", "variant": "m9", "contents-item": [ "m9mag_17rd" ] }, { "group": "m9_mags", "count": [ 1, 3 ] } ]
   },
   {
     "id": "m9_mags",
@@ -64,13 +64,13 @@
     "id": "nested_m11_no_ammo",
     "type": "item_group",
     "subtype": "collection",
-    "items": [ { "item": "m11" }, { "item": "p228mag_13rd_9x19mm", "count": [ 1, 3 ] } ]
+    "items": [ { "item": "m11", "contents-item": [ "p228mag_13rd_9x19mm" ] }, { "item": "p228mag_13rd_9x19mm", "count": [ 1, 3 ] } ]
   },
   {
     "id": "nested_m17_no_ammo",
     "type": "item_group",
     "subtype": "collection",
-    "items": [ { "item": "m17" }, { "group": "m17_mags", "count": [ 1, 3 ] } ]
+    "items": [ { "item": "m17", "contents-item": [ "p320mag_17rd_9x19mm" ] }, { "group": "m17_mags", "count": [ 1, 3 ] } ]
   },
   {
     "id": "m17_mags",
@@ -85,13 +85,13 @@
     "id": "nested_m18_no_ammo",
     "type": "item_group",
     "subtype": "collection",
-    "items": [ { "item": "m18" }, { "group": "m17_mags", "count": [ 1, 3 ] } ]
+    "items": [ { "item": "m18", "contents-item": [ "p320mag_17rd_9x19mm" ] }, { "group": "m17_mags", "count": [ 1, 3 ] } ]
   },
   {
     "id": "nested_p226_no_ammo",
     "type": "item_group",
     "subtype": "collection",
-    "items": [ { "item": "p226_9mm" }, { "group": "p226_mags", "count": [ 1, 3 ] } ]
+    "items": [ { "item": "p226_9mm", "contents-item": [ "p226mag_15rd_9x19mm" ] }, { "group": "p226_mags", "count": [ 1, 3 ] } ]
   },
   {
     "id": "p226_mags",
@@ -102,7 +102,7 @@
     "id": "nested_glock_19_no_ammo",
     "type": "item_group",
     "subtype": "collection",
-    "items": [ { "item": "glock_19" }, { "group": "glock_19_mags", "count": [ 1, 3 ] } ]
+    "items": [ { "item": "glock_19", "contents-item": [ "glock17_17" ] }, { "group": "glock_19_mags", "count": [ 1, 3 ] } ]
   },
   {
     "id": "glock_19_mags",
@@ -113,7 +113,7 @@
     "id": "nested_glock_17_no_ammo",
     "type": "item_group",
     "subtype": "collection",
-    "items": [ { "item": "glock_17" }, { "group": "glock_17_mags", "count": [ 1, 3 ] } ]
+    "items": [ { "item": "glock_17", "contents-item": [ "glock17_17" ] }, { "group": "glock_17_mags", "count": [ 1, 3 ] } ]
   },
   {
     "id": "glock_17_mags",

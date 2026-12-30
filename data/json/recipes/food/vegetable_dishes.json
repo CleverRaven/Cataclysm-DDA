@@ -1601,7 +1601,7 @@
         "time": "6 d",
         "activity_level": "NO_EXERCISE",
         "attention": "unattended",
-        "batch_time_factors": [ 99, 1 ],
+        "batch_time_factors": [ 100, 1 ],
         "tools": [ [ [ "metal_tank", -1 ] ] ],
         "//": "Assuming max batch size so 60L tank",
         "unattend_message": "The acorns are ready to decant."

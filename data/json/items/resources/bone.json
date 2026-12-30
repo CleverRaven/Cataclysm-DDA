@@ -245,6 +245,82 @@
   },
   {
     "type": "ITEM",
+    "id": "skull_humanoid",
+    "looks_like": "skull_human",
+    "subtypes": [ "MILLING", " COMESTIBLE" ],
+    "name": { "str": "humanoid skull" },
+    "description": {
+      "str": "The skull of something that looks very similar to a human being.  Carrying this around probably isn't going to win you any friends.",
+      "//~": "NO_I18N"
+    },
+    "copy-from": "skull_human",
+    "variant_type": "generic",
+    "variants": [
+      {
+        "id": "skull_humanoid_neanderthal",
+        "name": { "str": "humanoid skull" },
+        "description": "A skull, longer and flatter than a human skull, with a prominent nose ridge, recessed chin, and thickened jaw."
+      },
+      {
+        "id": "skull_humanoid_denisovan",
+        "name": { "str": "humanoid skull" },
+        "description": "A skull with extremely thick brow ridges and a flattened cranium."
+      },
+      {
+        "id": "skull_humanoid_nobilis",
+        "//": "This is meant to be post-modern continuation of evolution, though not as far as the inhuman skull below.  If Homo Erectus is on one end, we're in the middle and this is the other end",
+        "name": { "str": "humanoid skull" },
+        "description": "A skull with a slightly enlarged cranium and large eye sockets.  The jaw is thinner and narrower, and the teeth flatter, than a human."
+      }
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "skull_inhuman",
+    "looks_like": "skull_human",
+    "subtypes": [ "MILLING", "COMESTIBLE" ],
+    "name": { "str": "inhuman skull" },
+    "description": {
+      "str": "The skull of something that looks almost but not like a human being.  Carrying this around probably isn't going to win you any friends.",
+      "//~": "NO_I18N"
+    },
+    "copy-from": "skull_human",
+    "variant_type": "generic",
+    "variants": [
+      {
+        "id": "skull_inhuman_carnivorous",
+        "name": { "str": "inhuman skull" },
+        "description": "A skull that looks almost exactly like a human skull, until you take a closer look and notice the lengthened canines and that it has carnassials instead of molars."
+      },
+      {
+        "id": "skull_inhuman_third_eye",
+        "name": { "str": "inhuman skull" },
+        "description": "A human skull, but with a third eye socket in the center of the forehead."
+      },
+      {
+        "id": "skull_inhuman_horns",
+        "name": { "str": "inhuman skull" },
+        "description": "A human skull, but with a pair of small pointed horns above and offset from each eye."
+      },
+      {
+        "id": "skull_inhuman_bone_crest",
+        "name": { "str": "inhuman skull" },
+        "description": "A human skull, but greatly elongated.  The back part of the skull expands outward into a horizontal fan of bone, like a crest extending 25 cm away from the cranium."
+      },
+      {
+        "id": "skull_inhuman_black",
+        "name": { "str": "inhuman skull" },
+        "description": "A human skull, but obsidian black in color."
+      },
+      {
+        "id": "skull_inhuman_posthuman",
+        "name": { "str": "inhuman skull" },
+        "description": "A human-like skull, but with greatly enlarged eye sockets, a narrow, pointed jaw, and a small nasal cavity below a large cranium.  All of its teeth are flat."
+      }
+    ]
+  },
+  {
+    "type": "ITEM",
     "subtypes": [ "MILLING", "COMESTIBLE" ],
     "id": "skull_human_tainted",
     "name": { "str": "tainted human skull" },

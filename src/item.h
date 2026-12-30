@@ -1595,7 +1595,8 @@ class item
          * should than delete the item wherever it was stored.
          * Returns false if the item is not destroyed.
          */
-        bool process( map &here, Character *carrier, const tripoint_bub_ms &pos, float insulation = 1,
+        bool process( map &here, Character *carrier, const tripoint_bub_ms &pos,
+                      const item_location &loc, float insulation = 1,
                       temperature_flag flag = temperature_flag::NORMAL, float spoil_multiplier_parent = 1.0f,
                       bool watertight_container = false, bool recursive = true );
 
@@ -1988,7 +1989,7 @@ class item
          *          If c is the player, liquids will be handled, otherwise they will be spilled.
          * @return If the item is now empty.
          */
-        bool spill_contents( Character &c );
+        bool spill_contents( Character &c, const item_location &parent_container = item_location::nowhere );
         /**
          * Unloads the item's contents.
          * @param pos Position to dump the contents on.
@@ -1996,7 +1997,8 @@ class item
          */
         bool spill_contents( const tripoint_bub_ms &pos );
         bool spill_contents( map *here, const tripoint_bub_ms &pos );
-        bool spill_open_pockets( Character &guy, const item *avoid = nullptr );
+        bool spill_open_pockets( Character &guy,
+                                 const item_location &parent_container = item_location::nowhere );
         /** Spill items that don't fit in the container. */
         void overflow( map &here, const tripoint_bub_ms &pos,
                        const item_location &loc = item_location::nowhere );
@@ -2276,6 +2278,10 @@ class item
          */
         bool covers( const bodypart_id &bp, bool check_ablative_armor = true ) const;
         /**
+         * Returns true if all bodyparts of this type are covered
+         */
+        bool covers( const Character &p, const bp_type &bp_type, bool check_ablative_armor = true ) const;
+        /**
          * Whether this item (when worn) covers the given sub body part.
          */
         bool covers( const sub_bodypart_id &bp, bool check_ablative_armor = true ) const;
@@ -2381,7 +2387,7 @@ class item
         /**
         * Used by items that do not have actual coverage, but has to cover some location still (like tourniquets)
         */
-        std::optional<bodypart_str_id> get_pseudo_cover_location() const;
+        std::optional<bodypart_id> get_pseudo_cover_location() const;
         /**
          * Returns clothing layer for item.
          */
@@ -2715,7 +2721,8 @@ class item
          * in the container if the player cancels spilling. Removing liquid from
          * a magazine requires unload logic.
          */
-        void handle_liquid_or_spill( Character &guy, const item *avoid = nullptr );
+        void handle_liquid_or_spill( Character &guy,
+                                     const item_location &parent_container = item_location::nowhere );
 
         /**
          * Check if sufficient ammo is loaded for given number of uses
@@ -3482,13 +3489,14 @@ class item
         const use_function *get_use_internal( const std::string &use_name ) const;
         template<typename Item>
         static Item *get_usable_item_helper( Item &self, const std::string &use_name );
-        bool process_internal( map &here, Character *carrier, const tripoint_bub_ms &pos, float insulation,
+        bool process_internal( map &here, Character *carrier, const tripoint_bub_ms &pos,
+                               const item_location &loc, float insulation,
                                temperature_flag flag, float spoil_modifier, bool watertight_container );
         void iterate_covered_body_parts_internal( side s,
-                const std::function<void( const bodypart_str_id & )> &cb,
+                const std::function<void( const bodypart_id & )> &cb,
                 bool check_ablative_armor = true ) const;
         void iterate_covered_sub_body_parts_internal( side s,
-                const std::function<void( const sub_bodypart_str_id & )> &cb,
+                const std::function<void( const sub_bodypart_id & )> &cb,
                 bool check_ablative_armor = true ) const;
         /**
          * Calculate the thermal energy and temperature change of the item
@@ -3543,8 +3551,10 @@ class item
         // The interface is the same as for @ref process.
         bool process_corpse( map &here, Character *carrier, const tripoint_bub_ms &pos );
         bool process_wet( Character *carrier, const tripoint_bub_ms &pos );
-        bool process_litcig( map &here, Character *carrier, const tripoint_bub_ms &pos );
-        bool process_extinguish( map &here, Character *carrier, const tripoint_bub_ms &pos );
+        bool process_litcig( map &here, Character *carrier, const tripoint_bub_ms &pos,
+                             const item_location &loc );
+        bool process_extinguish( map &here, Character *carrier, const tripoint_bub_ms &pos,
+                                 const item_location &loc );
         // Place conditions that should remove fake smoke item in this sub-function
         bool process_fake_smoke( map &here, Character *carrier, const tripoint_bub_ms &pos );
         bool process_fake_mill( map &here, Character *carrier, const tripoint_bub_ms &pos );
@@ -3553,7 +3563,8 @@ class item
                                   link_state required_state );
         bool process_blackpowder_fouling( Character *carrier );
         bool process_gun_cooling( Character *carrier );
-        bool process_tool( Character *carrier, const tripoint_bub_ms &pos );
+        bool process_tool( map &here, Character *carrier, const tripoint_bub_ms &pos,
+                           const item_location &loc );
         bool process_decay_in_air( map &here, Character *carrier, const tripoint_bub_ms &pos,
                                    int max_air_exposure_hours,
                                    time_duration time_delta );

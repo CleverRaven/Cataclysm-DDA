@@ -10,7 +10,6 @@
 #include <utility>
 #include <vector>
 
-#include "bodypart.h"
 #include "calendar.h"
 #include "color.h"
 #include "coords_fwd.h"
@@ -231,7 +230,7 @@ namespace iuse
 struct effect_data {
     efftype_id id;
     time_duration duration = 0_seconds;
-    bodypart_id bp = bodypart_id( "bp_null" );
+    bodypart_id bp = bodypart_id::NULL_ID();
     int intensity;
     bool permanent = false;
 
@@ -1202,10 +1201,9 @@ class link_up_actor : public iuse_actor
         std::set<link_state> targets;
         std::set<std::string> can_extend;
 
-        std::optional<int> link_to_veh_app( Character *p, item &it, bool to_ports ) const;
-        std::optional<int> link_tow_cable( Character *p, item &it, bool to_towing ) const;
-        std::optional<int> link_extend_cable( Character *p, item &it, map *here,
-                                              const tripoint_bub_ms &pnt ) const;
+        std::optional<int> link_to_veh_app( Character *p, item_location &it, bool to_ports ) const;
+        std::optional<int> link_tow_cable( Character *p, item_location &it, bool to_towing ) const;
+        std::optional<int> link_extend_cable( Character *p, item_location &it, map *here ) const;
         std::optional<int> remove_extensions( Character *p, item &it ) const;
 
         link_up_actor() : iuse_actor( "link_up" ) {}

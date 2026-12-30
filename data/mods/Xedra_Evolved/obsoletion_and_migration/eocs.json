@@ -230,5 +230,11 @@
       ]
     },
     "effect": { "u_learn_recipe": "prac_gramarye_changeling" }
+  },
+  {
+    "type": "effect_on_condition",
+    "//": "Remove in 0.J",
+    "id": "EOC_ANATHEMA_WITHDRAWS_FOR_NOW",
+    "effect": [  ]
   }
 ]

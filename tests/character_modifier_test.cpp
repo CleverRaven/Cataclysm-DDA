@@ -20,12 +20,12 @@
 #include "player_helpers.h"
 #include "type_id.h"
 
-static const bodypart_str_id body_part_test_bird_foot_l( "test_bird_foot_l" );
-static const bodypart_str_id body_part_test_bird_foot_r( "test_bird_foot_r" );
-static const bodypart_str_id body_part_test_bird_wing_l( "test_bird_wing_l" );
-static const bodypart_str_id body_part_test_bird_wing_r( "test_bird_wing_r" );
-static const bodypart_str_id body_part_test_corvid_beak( "test_corvid_beak" );
-static const bodypart_str_id body_part_test_tail( "test_tail" );
+static const bodypart_id body_part_test_bird_foot_l( "test_bird_foot_l" );
+static const bodypart_id body_part_test_bird_foot_r( "test_bird_foot_r" );
+static const bodypart_id body_part_test_bird_wing_l( "test_bird_wing_l" );
+static const bodypart_id body_part_test_bird_wing_r( "test_bird_wing_r" );
+static const bodypart_id body_part_test_corvid_beak( "test_corvid_beak" );
+static const bodypart_id body_part_test_tail( "test_tail" );
 
 static const character_modifier_id
 character_modifier_test_add_limbscores_mod( "test_add_limbscores_mod" );

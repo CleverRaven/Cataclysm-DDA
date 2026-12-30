@@ -17,7 +17,7 @@ import java.io.IOException;
 
 /**
  * DocumentsProvider for Cataclysm: Dark Days Ahead.
- * Exposes the app's external private data directory (/storage/emulated/0/Android/data/package/)
+ * Exposes the app's user data directory (/storage/emulated/0/Android/media/package/files)
  * so that users can back up saves, mods, and configs without root access.
  * <p>
  * Root document ID is "root" (non-empty) for compatibility with third-party file managers.
@@ -35,17 +35,18 @@ public class CDDADocumentsProvider extends DocumentsProvider {
     public boolean onCreate() {
         Context context = getContext();
         if (context != null) {
-            File externalFilesDir = context.getExternalFilesDir(null);
-            if (externalFilesDir != null) {
-                externalDataRoot = externalFilesDir.getParentFile();
-            }
+            externalDataRoot = GamePaths.activeUserRoot(context);
         }
         return true;
     }
 
     private void ensureRoot() throws FileNotFoundException {
+        Context context = getContext();
+        if (context != null) {
+            externalDataRoot = GamePaths.activeUserRoot(context);
+        }
         if (externalDataRoot == null || !externalDataRoot.exists()) {
-            throw new FileNotFoundException("External data root not accessible");
+            throw new FileNotFoundException("User data root not accessible");
         }
     }
 

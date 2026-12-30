@@ -264,7 +264,7 @@ bool trap::detect_trap( const tripoint_bub_ms &pos, const Character &p ) const
     const float weighted_stat_average = ( 4.0f * p.get_per() + p.get_int() ) / 5.0f;
 
     // Eye encumbrance will penalize spotting
-    const float encumbrance_penalty = p.encumb( bodypart_id( "eyes" ) ) / 10.0f;
+    const float encumbrance_penalty = p.encumb( body_part_eyes ) / 10.0f;
 
     // The further away the trap is, the harder it is to spot.
     // Subtract 1 so that we don't get an unfair penalty when not quite on top of the trap.

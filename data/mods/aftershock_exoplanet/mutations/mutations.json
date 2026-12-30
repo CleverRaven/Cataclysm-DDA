@@ -921,5 +921,15 @@
     "valid": false,
     "purifiable": false,
     "enchantments": [ { "values": [ { "value": "INTELLIGENCE", "add": -4 }, { "value": "PERCEPTION", "add": -2 } ] } ]
+  },
+  {
+    "type": "mutation",
+    "id": "NO_CBM_ALPHA",
+    "copy-from": "NO_CBM_ALPHA",
+    "extend": { "category": [ "MIGO" ] },
+    "name": { "str": "Technological rejection" },
+    "description": "You could never trust the brutish inventions of the hairy apes, much less put it in your body.",
+    "prereqs": [  ],
+    "threshreq": [ "THRESH_YUGGOTH" ]
   }
 ]

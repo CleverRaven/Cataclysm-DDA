@@ -32,7 +32,7 @@ class disease_type
         int min_intensity = 1;
         int max_intensity = 1;
         /**Affected body parts*/
-        std::set<bodypart_str_id> affected_bodyparts;
+        std::set<bodypart_id> affected_bodyparts;
         /**If not empty this sets the health threshold above which you're immune to the disease*/
         std::optional<int> health_threshold;
         /**effect applied by this disease*/

@@ -12,7 +12,6 @@
 #include <utility>
 #include <vector>
 
-#include "bodypart.h"
 #include "calendar.h"
 #include "damage.h"
 #include "enums.h"
@@ -67,7 +66,7 @@ struct mut_attack {
     std::set<trait_id> blocker_mutations;
 
     /** If not empty, this body part needs to be uncovered for the attack to proc */
-    bodypart_str_id bp;
+    bodypart_id bp;
 
     /** Chance to proc is one_in( chance - dex - unarmed ) */
     int chance = 0;
@@ -248,7 +247,7 @@ struct mutation_branch {
         std::optional<scenttype_id> scent_typeid;
 
         /**Map of glowing body parts and their glow intensity*/
-        std::map<bodypart_str_id, float> lumination;
+        std::map<bodypart_id, float> lumination;
 
         // Bonus or penalty to social checks (additive).  50 adds 50% to success, -25 subtracts 25%
         social_modifiers social_mods;
@@ -276,7 +275,7 @@ struct mutation_branch {
         std::set<mutation_category_id> allowed_category;
 
         /**List of body parts locked out of bionics*/
-        std::set<bodypart_str_id> no_cbm_on_bp;
+        std::set<bodypart_id> no_cbm_on_bp;
 
         // spells learned and their associated level when gaining the mutation
         std::map<spell_id, int> spells_learned;
@@ -342,26 +341,26 @@ struct mutation_branch {
         std::set<json_character_flag> flags; // Mutation flags
         std::set<json_character_flag> active_flags; // Mutation flags only when active
         std::set<json_character_flag> inactive_flags; // Mutation flags only when inactive
-        std::map<bodypart_str_id, tripoint> protection; // Mutation wet effects
-        std::map<bodypart_str_id, int> encumbrance_always; // Mutation encumbrance that always applies
+        std::map<bodypart_id, tripoint> protection; // Mutation wet effects
+        std::map<bodypart_id, int> encumbrance_always; // Mutation encumbrance that always applies
         // Mutation encumbrance that applies when covered with unfitting item
-        std::map<bodypart_str_id, int> encumbrance_covered;
+        std::map<bodypart_id, int> encumbrance_covered;
         // a multiplier to encumbrance that is already modified by mutations
-        std::map<bodypart_str_id, float> encumbrance_multiplier_always;
+        std::map<bodypart_id, float> encumbrance_multiplier_always;
         // Body parts that now need OVERSIZE gear
-        std::set<bodypart_str_id> restricts_gear;
-        std::set<sub_bodypart_str_id> restricts_gear_subparts;
+        std::set<bodypart_id> restricts_gear;
+        std::set<sub_bodypart_id> restricts_gear_subparts;
         // Body parts that will now already have rigid gear
-        std::set<bodypart_str_id> remove_rigid;
-        std::set<sub_bodypart_str_id> remove_rigid_subparts;
+        std::set<bodypart_id> remove_rigid;
+        std::set<sub_bodypart_id> remove_rigid_subparts;
         // item flags that allow wearing gear even if its body part is restricted
         std::set<flag_id> allowed_items;
-        std::map<bodypart_str_id, resistances> armor; // Modifiers to protection values
+        std::map<bodypart_id, resistances> armor; // Modifiers to protection values
         std::vector<itype_id> integrated_armor; // Armor pseudo-items that are put on by this mutation
         std::vector<matype_id>
         initial_ma_styles; // Martial art styles that can be chosen upon character generation
     private:
-        std::map<bodypart_str_id, int> bionic_slot_bonuses;
+        std::map<bodypart_id, int> bionic_slot_bonuses;
         translation raw_name;
         translation raw_desc;
     public:
@@ -403,7 +402,7 @@ struct mutation_branch {
         /**
          * Returns bionic slot bonus on a given body part granted by this mutation
          */
-        int bionic_slot_bonus( const bodypart_str_id &part ) const;
+        int bionic_slot_bonus( const bodypart_id &part ) const;
         /**
          * All known mutations. Key is the mutation id, value is the mutation_branch that you would
          * also get by calling @ref get.

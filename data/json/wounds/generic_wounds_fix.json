@@ -1,6 +1,6 @@
 [
   {
-    "abstract": "clean_wound_small",
+    "abstract": "clean_wound_1",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -10,7 +10,7 @@
     "proficiencies": [ { "proficiency": "prof_wound_care", "time_save": 0.9 } ]
   },
   {
-    "abstract": "clean_wound_medium",
+    "abstract": "clean_wound_2",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -20,7 +20,7 @@
     "proficiencies": [ { "proficiency": "prof_wound_care", "time_save": 0.9 } ]
   },
   {
-    "abstract": "clean_wound_bad",
+    "abstract": "clean_wound_3",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -30,7 +30,7 @@
     "proficiencies": [ { "proficiency": "prof_wound_care", "time_save": 0.9 } ]
   },
   {
-    "abstract": "clean_wound_terrible",
+    "abstract": "clean_wound_4",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -40,46 +40,46 @@
     "proficiencies": [ { "proficiency": "prof_wound_care", "time_save": 0.9 } ]
   },
   {
-    "abstract": "bandage_wound_small",
+    "abstract": "bandage_wound_1",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
-    "time": "20 seconds",
+    "time": "120 seconds",
     "skills": [ { "skill": "firstaid", "level": 0 } ],
-    "requirements": [ [ "wound_bandage_small", 1 ] ]
+    "requirements": [ [ "wound_bandage_small", 1 ], [ "wound_clean", 1 ] ]
   },
   {
-    "abstract": "bandage_wound_medium",
-    "name": { "str": "base wound fix", "//~": "NO_I18N" },
-    "type": "wound_fix",
-    "description": { "str": "dummy", "//~": "NO_I18N" },
-    "time": "1 minutes",
-    "skills": [ { "skill": "firstaid", "level": 0 } ],
-    "requirements": [ [ "wound_bandage", 1 ] ],
-    "proficiencies": [ { "proficiency": "prof_wound_care", "time_save": 0.8 } ]
-  },
-  {
-    "abstract": "bandage_wound_bad",
-    "name": { "str": "base wound fix", "//~": "NO_I18N" },
-    "type": "wound_fix",
-    "description": { "str": "dummy", "//~": "NO_I18N" },
-    "time": "3 minutes",
-    "skills": [ { "skill": "firstaid", "level": 2, "time_save": 0.5, "is_mandatory": false } ],
-    "requirements": [ [ "wound_bandage", 1 ] ],
-    "proficiencies": [ { "proficiency": "prof_wound_care", "time_save": 0.7 } ]
-  },
-  {
-    "abstract": "bandage_wound_terrible",
+    "abstract": "bandage_wound_2",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
     "time": "4 minutes",
+    "skills": [ { "skill": "firstaid", "level": 0 } ],
+    "requirements": [ [ "wound_bandage", 1 ], [ "wound_clean", 1 ] ],
+    "proficiencies": [ { "proficiency": "prof_wound_care", "time_save": 0.8 } ]
+  },
+  {
+    "abstract": "bandage_wound_3",
+    "name": { "str": "base wound fix", "//~": "NO_I18N" },
+    "type": "wound_fix",
+    "description": { "str": "dummy", "//~": "NO_I18N" },
+    "time": "7 minutes",
+    "skills": [ { "skill": "firstaid", "level": 2, "time_save": 0.5, "is_mandatory": false } ],
+    "requirements": [ [ "wound_bandage", 1 ], [ "wound_clean", 1 ] ],
+    "proficiencies": [ { "proficiency": "prof_wound_care", "time_save": 0.7 } ]
+  },
+  {
+    "abstract": "bandage_wound_4",
+    "name": { "str": "base wound fix", "//~": "NO_I18N" },
+    "type": "wound_fix",
+    "description": { "str": "dummy", "//~": "NO_I18N" },
+    "time": "9 minutes",
     "skills": [ { "skill": "firstaid", "level": 2, "time_save": 0.5, "is_mandatory": false } ],
     "requirements": [ [ "wound_bandage", 2 ] ],
     "proficiencies": [ { "proficiency": "prof_wound_care", "time_save": 0.7 } ]
   },
   {
-    "abstract": "bleed_wound_medium",
+    "abstract": "bleed_wound_2",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -87,12 +87,12 @@
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "requirements": [ [ "wound_bleed", 1 ] ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.5 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.3 }
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
     ]
   },
   {
-    "abstract": "bleed_wound_bad",
+    "abstract": "bleed_wound_3",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -100,12 +100,12 @@
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "requirements": [ [ "wound_bleed", 1 ] ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.5 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.3 }
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
     ]
   },
   {
-    "abstract": "bleed_wound_terrible",
+    "abstract": "bleed_wound_4",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -113,12 +113,12 @@
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "requirements": [ [ "wound_bleed", 2 ] ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.5 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.3 }
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
     ]
   },
   {
-    "abstract": "bleed_wound_difficult_medium",
+    "abstract": "bleed_wound_difficult_2",
     "//0": "difficult as in: stab wounds, bullet wounds, or similar things.  wounds that probably require packing or relatively advanced firstaid",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
@@ -127,12 +127,12 @@
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "requirements": [ [ "wound_bleed", 1 ] ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.5 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.3 }
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
     ]
   },
   {
-    "abstract": "bleed_wound_difficult_bad",
+    "abstract": "bleed_wound_difficult_3",
     "//0": "difficult as in: stab wounds, bullet wounds, or similar things.",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
@@ -141,12 +141,12 @@
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "requirements": [ [ "wound_bleed", 2 ] ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.5 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.3 }
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
     ]
   },
   {
-    "abstract": "bleed_wound_difficult_terrible",
+    "abstract": "bleed_wound_difficult_4",
     "//0": "difficult as in: stab wounds, bullet wounds, or similar things.",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
@@ -155,12 +155,12 @@
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "requirements": [ [ "wound_bleed", 2 ] ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.5 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.3 }
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
     ]
   },
   {
-    "abstract": "bleed_wound_medium_alternate",
+    "abstract": "bleed_wound_2_alternate",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -168,12 +168,12 @@
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "requirements": [ [ "wound_bleed_alternate", 1 ] ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.5 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.3 }
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
     ]
   },
   {
-    "abstract": "bleed_wound_bad_alternate",
+    "abstract": "bleed_wound_3_alternate",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -181,12 +181,12 @@
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "requirements": [ [ "wound_bleed_alternate", 1 ] ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.5 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.3 }
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
     ]
   },
   {
-    "abstract": "bleed_wound_terrible_alternate",
+    "abstract": "bleed_wound_4_alternate",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -194,12 +194,12 @@
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "requirements": [ [ "wound_bleed_alternate", 2 ] ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.5 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.3 }
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
     ]
   },
   {
-    "abstract": "bleed_wound_difficult_medium_alternate",
+    "abstract": "bleed_wound_difficult_2_alternate",
     "//0": "difficult as in: stab wounds, bullet wounds, or similar things.  wounds that probably require packing or relatively advanced firstaid",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
@@ -208,12 +208,12 @@
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "requirements": [ [ "wound_bleed_alternate", 1 ] ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.5 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.3 }
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
     ]
   },
   {
-    "abstract": "bleed_wound_difficult_bad_alternate",
+    "abstract": "bleed_wound_difficult_3_alternate",
     "//0": "difficult as in: stab wounds, bullet wounds, or similar things.",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
@@ -222,12 +222,12 @@
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "requirements": [ [ "wound_bleed_alternate", 2 ] ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.5 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.3 }
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
     ]
   },
   {
-    "abstract": "bleed_wound_difficult_terrible_alternate",
+    "abstract": "bleed_wound_difficult_4_alternate",
     "//0": "difficult as in: stab wounds, bullet wounds, or similar things.",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
@@ -236,12 +236,12 @@
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "requirements": [ [ "wound_bleed_alternate", 2 ] ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.5 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.3 }
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
     ]
   },
   {
-    "abstract": "bleed_wound_medium_bandages",
+    "abstract": "bleed_wound_2_bandages",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -249,12 +249,12 @@
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "requirements": [ [ "wound_bandage", 1 ] ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.5 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.2 }
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
     ]
   },
   {
-    "abstract": "bleed_wound_bad_bandages",
+    "abstract": "bleed_wound_3_bandages",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -262,12 +262,12 @@
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "requirements": [ [ "wound_bandage", 1 ] ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.5 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.2 }
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
     ]
   },
   {
-    "abstract": "bleed_wound_terrible_bandages",
+    "abstract": "bleed_wound_4_bandages",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
@@ -275,8 +275,8 @@
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "requirements": [ [ "wound_bandage", 2 ] ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.5 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.2 }
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
     ]
   },
   {
@@ -288,48 +288,48 @@
     "skills": [ { "skill": "firstaid", "level": 1 } ],
     "requirements": [ [ "wound_emergency", 1 ] ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.5 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.3 }
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
     ]
   },
   {
-    "abstract": "bleed_wound_medium_pressure",
+    "abstract": "bleed_wound_2_pressure",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
     "time": "18 minutes",
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.5 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.3 }
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
     ]
   },
   {
-    "abstract": "bleed_wound_bad_pressure",
+    "abstract": "bleed_wound_3_pressure",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
     "time": "33 minutes",
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.5 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.3 }
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
     ]
   },
   {
-    "abstract": "bleed_wound_terrible_pressure",
+    "abstract": "bleed_wound_4_pressure",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
     "description": { "str": "dummy", "//~": "NO_I18N" },
     "time": "54 minutes",
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.5 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.3 }
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
     ]
   },
   {
-    "abstract": "bleed_wound_difficult_medium_bandages",
+    "abstract": "bleed_wound_difficult_2_bandages",
     "//0": "difficult as in: stab wounds, bullet wounds, or similar things.  wounds that probably require packing or relatively advanced firstaid",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
@@ -338,12 +338,12 @@
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "requirements": [ [ "wound_bandage", 1 ] ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.5 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.3 }
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
     ]
   },
   {
-    "abstract": "bleed_wound_difficult_bad_bandages",
+    "abstract": "bleed_wound_difficult_3_bandages",
     "//0": "difficult as in: stab wounds, bullet wounds, or similar things.",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
@@ -352,12 +352,12 @@
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "requirements": [ [ "wound_bandage", 2 ] ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.5 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.3 }
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
     ]
   },
   {
-    "abstract": "bleed_wound_difficult_terrible_bandages",
+    "abstract": "bleed_wound_difficult_4_bandages",
     "//0": "difficult as in: stab wounds, bullet wounds, or similar things.",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
@@ -366,12 +366,12 @@
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "requirements": [ [ "wound_bandage", 2 ] ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.5 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.3 }
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
     ]
   },
   {
-    "abstract": "bleed_wound_difficult_medium_pressure",
+    "abstract": "bleed_wound_difficult_2_pressure",
     "//0": "difficult as in: stab wounds, bullet wounds, or similar things.  wounds that probably require packing or relatively advanced firstaid",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
@@ -379,12 +379,12 @@
     "time": "18 minutes",
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.5 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.3 }
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
     ]
   },
   {
-    "abstract": "bleed_wound_difficult_bad_pressure",
+    "abstract": "bleed_wound_difficult_3_pressure",
     "//0": "difficult as in: stab wounds, bullet wounds, or similar things.",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
@@ -392,12 +392,12 @@
     "time": "33 minutes",
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.5 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.3 }
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
     ]
   },
   {
-    "abstract": "bleed_wound_difficult_terrible_pressure",
+    "abstract": "bleed_wound_difficult_4_pressure",
     "//0": "difficult as in: stab wounds, bullet wounds, or similar things.",
     "name": { "str": "base wound fix", "//~": "NO_I18N" },
     "type": "wound_fix",
@@ -405,8 +405,8 @@
     "time": "54 minutes",
     "skills": [ { "skill": "firstaid", "level": 5, "time_save": 0.3, "is_mandatory": false } ],
     "proficiencies": [
-      { "proficiency": "prof_wound_care", "time_save": 0.5 },
-      { "proficiency": "prof_wound_care_expert", "time_save": 0.3 }
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
     ]
   }
 ]

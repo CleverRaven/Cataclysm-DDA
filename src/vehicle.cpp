@@ -22,7 +22,6 @@
 #include "activity_handlers.h"
 #include "avatar.h"
 #include "bionics.h"
-#include "bodypart.h"
 #include "cata_assert.h"
 #include "cata_bitset.h"
 #include "cata_utility.h"
@@ -1597,7 +1596,7 @@ void vehicle::add_effect( const effect_source &source, const efftype_id &eff_id,
         // If we don't already have it then add a new one
 
         // Now we can make the new effect for application
-        effect e( effect_source( source ), &type, dur, bodypart_str_id::NULL_ID(), permanent, intensity,
+        effect e( effect_source( source ), &type, dur, bodypart_id::NULL_ID(), permanent, intensity,
                   calendar::turn );
 
         effects[eff_id] = e;
@@ -6350,9 +6349,9 @@ void vehicle::idle( map &here, bool on_map )
         item_location base = turret_query( *turret ).base();
         // Notify player about status of a turret if they're on the same tile
         if( player_at_controls || player_character.pos_abs( ) == base.pos_abs() ) {
-            base->process( here, &player_character, base.pos_bub( here ) );
+            base->process( here, &player_character, base.pos_bub( here ), base );
         } else {
-            base->process( here, nullptr, base.pos_bub( here ) );
+            base->process( here, nullptr, base.pos_bub( here ), base );
         }
     }
 }
@@ -8465,9 +8464,10 @@ const std::set<tripoint_abs_ms> &vehicle::get_points( const bool force_refresh,
 
 void vehicle::part_project_points( const tripoint_rel_ms &dp )
 {
+    update_projected_active_fakes();
     for( int p = 0; p < part_count(); p++ ) {
         vehicle_part &vp = parts.at( p );
-        if( vp.removed || !vp.is_real_or_active_fake() ) {
+        if( vp.removed || !vp.is_real_or_projected_active_fake() ) {
             continue;
         }
 
@@ -8487,6 +8487,13 @@ std::set<tripoint_abs_ms> vehicle::get_projected_part_points() const
 
     for( int p = 0; p < part_count(); p++ ) {
         const vehicle_part &vp = parts.at( p );
+        if( vp.removed || !vp.is_real_or_projected_active_fake() ) {
+            continue;
+        }
+        const vpart_info &info = vp.info();
+        if( !vp.is_fake && info.location != vpart_location_structure && !info.has_flag( VPFLAG_ROTOR ) ) {
+            continue;
+        }
         projected_points.insert( vp.next_pos );
     }
     return projected_points;

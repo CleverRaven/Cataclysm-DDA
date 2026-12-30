@@ -2778,5 +2778,29 @@
         "effects": [ { "effect_id": "crowned_speaking", "intensity": 1, "min_duration": "10 seconds", "max_duration": "20 seconds" } ]
       }
     ]
+  },
+  {
+    "id": "fd_gozu_hell_floating_sand",
+    "looks_like": "fd_smoke",
+    "type": "field_type",
+    "intensity_levels": [
+      { "name": "floating sand", "color": "yellow", "transparent": true },
+      { "name": "floating sand", "color": "yellow", "transparent": false }
+    ],
+    "decrease_intensity_on_contact": false,
+    "indestructible": true,
+    "priority": -1,
+    "display_field": true
+  },
+  {
+    "id": "fd_ebon_shrike_shadow_spines",
+    "type": "field_type",
+    "intensity_levels": [ { "name": "shadow spines", "sym": "|", "color": "dark_gray", "dangerous": true, "move_cost": 150 } ],
+    "priority": 10,
+    "half_life": "30 turns",
+    "phase": "solid",
+    "display_items": true,
+    "display_field": true,
+    "immunity_data": { "flags": [ "WEBWALK" ] }
   }
 ]

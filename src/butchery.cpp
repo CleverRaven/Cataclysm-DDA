@@ -874,7 +874,7 @@ bool butchery_drops_harvest( butchery_data bt, Character &you )
                         drop_on_map( you, item_drop_reason::deliberate, { obj }, &here, corpse_loc );
                     }
                 } else {
-                    liquid_handler::handle_all_or_npc_liquid( you, obj, 1 );
+                    liquid_handler::handle_liquid( you, liquid_wrapper( obj ), std::nullopt, 1 );
                 }
             } else if( drop->count_by_charges() ) {
                 std::vector<item> objs = create_charge_items( drop, roll, entry, &corpse_item, you );

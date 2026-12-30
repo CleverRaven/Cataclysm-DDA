@@ -7,6 +7,14 @@
     "weight": 600,
     "damage_types": [ "cut", "stab", "bash", "bullet", "pure", "acid" ],
     "damage_required": [ 1, 10 ],
+    "progress_timer": [
+      {
+        "//": "for EoC wound removal",
+        "time": [ "2 hours", "4 hours" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "message": "Some worn plating has been completely repaired!"
+      }
+    ],
     "limit": 4,
     "wound_progression": [ { "id": "bionic_wound_damaged_plate_medium", "chance": 100 } ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB" ]
@@ -19,6 +27,15 @@
     "weight": 400,
     "damage_types": [ "cut", "stab", "bash", "bullet", "pure", "acid" ],
     "damage_required": [ 10, 20 ],
+    "progress_timer": [
+      {
+        "//": "for EoC wound removal",
+        "to_wound": "bionic_wound_damaged_plate_small",
+        "time": [ "2 hours", "4 hours" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "message": "Some damaged plating has been partially repaired."
+      }
+    ],
     "limit": 4,
     "armor_penalty": { "bash": 2, "cut": 2, "bullet": 2, "stab": 2 },
     "wound_progression": [ { "id": "bionic_wound_damaged_plate_bad", "chance": 100 } ],
@@ -33,6 +50,15 @@
     "severity": "MAJOR",
     "damage_types": [ "cut", "stab", "bash", "bullet", "pure", "acid" ],
     "damage_required": [ 20, 25 ],
+    "progress_timer": [
+      {
+        "//": "for EoC wound removal",
+        "to_wound": "bionic_wound_damaged_plate_medium",
+        "time": [ "2 hours", "4 hours" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "message": "Some broken plating has been partially repaired."
+      }
+    ],
     "limit": 4,
     "wound_progression": [
       { "id": "bionic_wound_broken_circuit", "chance": 20 },
@@ -53,6 +79,14 @@
     "weight": 600,
     "damage_types": [ "cut", "stab", "bash", "bullet", "pure", "acid" ],
     "damage_required": [ 1, 10 ],
+    "progress_timer": [
+      {
+        "//": "for EoC wound removal",
+        "time": [ "2 hours", "4 hours" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "message": "Some worn plating has been completely repaired!"
+      }
+    ],
     "limit": 4,
     "wound_progression": [ { "id": "partial_bionic_wound_damaged_plate_medium", "chance": 100 } ],
     "whitelist_body_part_types": [ "head", "torso", "sensor" ],
@@ -66,6 +100,15 @@
     "weight": 400,
     "damage_types": [ "cut", "stab", "bash", "bullet", "pure", "acid" ],
     "damage_required": [ 10, 20 ],
+    "progress_timer": [
+      {
+        "//": "for EoC wound removal",
+        "to_wound": "partial_bionic_wound_damaged_plate_small",
+        "time": [ "2 hours", "4 hours" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "message": "Some damaged plating has been partially repaired."
+      }
+    ],
     "limit": 4,
     "armor_penalty": { "bash": 2, "cut": 2, "bullet": 2, "stab": 2 },
     "wound_progression": [ { "id": "partial_bionic_wound_damaged_plate_bad", "chance": 100 } ],
@@ -81,6 +124,15 @@
     "severity": "MAJOR",
     "damage_types": [ "cut", "stab", "bash", "bullet", "pure", "acid" ],
     "damage_required": [ 20, 9999 ],
+    "progress_timer": [
+      {
+        "//": "for EoC wound removal",
+        "to_wound": "partial_bionic_wound_damaged_plate_medium",
+        "time": [ "2 hours", "4 hours" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "message": "Some broken plating has been partially repaired."
+      }
+    ],
     "limit": 4,
     "wound_progression": [ { "id": "partial_bionic_wound_broken_cyberframe", "chance": 100 } ],
     "armor_penalty": { "bash": 4, "cut": 4, "bullet": 4, "stab": 4 },
@@ -100,7 +152,7 @@
       {
         "//": "removes wound",
         "time": [ "50 seconds", "100 seconds" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "Some zapped wires are now functioning properly."
       }
     ],
@@ -120,7 +172,7 @@
       {
         "//": "removes wound",
         "time": [ "50 seconds", "100 seconds" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "A zapped circuit has returned to normal function."
       }
     ],
@@ -140,7 +192,7 @@
       {
         "//": "removes wound",
         "time": [ "50 seconds", "100 seconds" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "A zapped actuator has returned to normal function."
       }
     ],
@@ -160,7 +212,7 @@
       {
         "//": "removes wound",
         "time": [ "50 seconds", "100 seconds" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "A zapped sensor has returned to normal function."
       }
     ],
@@ -180,7 +232,7 @@
       {
         "//": "removes wound",
         "time": [ "50 seconds", "100 seconds" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "A zapped hydraulics system has returned to normal function."
       }
     ],
@@ -201,7 +253,7 @@
       {
         "//": "removes wound",
         "time": [ "190 seconds", "470 seconds" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "Some of your wires are no longer overheating."
       }
     ],
@@ -221,7 +273,7 @@
       {
         "//": "removes wound",
         "time": [ "190 seconds", "470 seconds" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "One of your circuits is no longer overheating."
       }
     ],
@@ -241,7 +293,7 @@
       {
         "//": "removes wound",
         "time": [ "190 seconds", "470 seconds" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "One of your actuators is no longer overheating."
       }
     ],
@@ -261,7 +313,7 @@
       {
         "//": "removes wound",
         "time": [ "190 seconds", "470 seconds" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "One of your sensors is no longer overheating."
       }
     ],
@@ -281,7 +333,7 @@
       {
         "//": "removes wound",
         "time": [ "190 seconds", "470 seconds" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "One of your hydraulic systems is no longer overheating."
       }
     ],
@@ -302,7 +354,7 @@
       {
         "//": "removes wound",
         "time": [ "190 seconds", "470 seconds" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "One of your hydraulic systems is no longer frozen up."
       }
     ],
@@ -323,7 +375,7 @@
       {
         "//": "removes wound",
         "time": [ "190 seconds", "470 seconds" ],
-        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "One of your actuators is no longer frozen up."
       }
     ],
@@ -339,6 +391,14 @@
     "damage_types": [ "electric", "heat", "pure" ],
     "wound_progression": [ { "id": "bionic_wound_circuit_bad", "chance": 100 } ],
     "damage_required": [ 10, 25 ],
+    "progress_timer": [
+      {
+        "//": "for EoC wound removal",
+        "time": [ "1 hours", "3 hours" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "message": "A damaged circuit has been completely repaired!"
+      }
+    ],
     "limb_scores": [ { "score": "reaction", "value": 0.05 } ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
@@ -350,6 +410,14 @@
     "weight": 50,
     "damage_types": [ "electric", "heat", "pure" ],
     "damage_required": [ 25, 9999 ],
+    "progress_timer": [
+      {
+        "//": "for EoC wound removal",
+        "time": [ "1 hours", "3 hours" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "message": "A damaged circuit has been completely repaired!"
+      }
+    ],
     "limb_scores": [ { "score": "reaction", "value": 0.1 } ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
@@ -361,6 +429,14 @@
     "weight": 50,
     "damage_types": [ "electric", "heat", "pure" ],
     "damage_required": [ 10, 25 ],
+    "progress_timer": [
+      {
+        "//": "for EoC wound removal",
+        "time": [ "1 hours", "3 hours" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "message": "A damaged actuator has been completely repaired!"
+      }
+    ],
     "wound_progression": [ { "id": "bionic_wound_actuator_bad", "chance": 100 } ],
     "limb_scores": [
       { "score": "manip", "value": 0.05 },
@@ -381,6 +457,14 @@
     "weight": 50,
     "damage_types": [ "electric", "heat", "pure" ],
     "damage_required": [ 25, 9999 ],
+    "progress_timer": [
+      {
+        "//": "for EoC wound removal",
+        "time": [ "1 hours", "3 hours" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "message": "A damaged actuator has been completely repaired!"
+      }
+    ],
     "limb_scores": [
       { "score": "manip", "value": 0.1 },
       { "score": "lift", "value": 0.1 },
@@ -401,6 +485,14 @@
     "damage_types": [ "electric", "heat", "pure" ],
     "wound_progression": [ { "id": "bionic_wound_sensor_bad", "chance": 100 } ],
     "damage_required": [ 10, 25 ],
+    "progress_timer": [
+      {
+        "//": "for EoC wound removal",
+        "time": [ "1 hours", "3 hours" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "message": "A damaged sensor has been completely repaired!"
+      }
+    ],
     "limb_scores": [ { "score": "balance", "value": 0.05 }, { "score": "footing", "value": 0.05 } ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
@@ -412,6 +504,14 @@
     "weight": 50,
     "damage_types": [ "electric", "heat", "pure" ],
     "damage_required": [ 25, 9999 ],
+    "progress_timer": [
+      {
+        "//": "for EoC wound removal",
+        "time": [ "1 hours", "3 hours" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "message": "A damaged sensor has been completely repaired!"
+      }
+    ],
     "limb_scores": [ { "score": "balance", "value": 0.1 }, { "score": "footing", "value": 0.1 } ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
   },
@@ -423,6 +523,14 @@
     "weight": 100,
     "damage_types": [ "electric", "heat", "pure" ],
     "damage_required": [ 10, 25 ],
+    "progress_timer": [
+      {
+        "//": "for EoC wound removal",
+        "time": [ "1 hours", "3 hours" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "message": "Some damaged wires have been completely repaired!"
+      }
+    ],
     "wound_progression": [ { "id": "bionic_wound_wire_bad", "chance": 100 } ],
     "limb_scores": [
       { "score": "manip", "value": 0.05 },
@@ -447,6 +555,14 @@
     "weight": 100,
     "damage_types": [ "electric", "heat", "pure" ],
     "damage_required": [ 25, 9999 ],
+    "progress_timer": [
+      {
+        "//": "for EoC wound removal",
+        "time": [ "1 hours", "3 hours" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "message": "Some destroyed wires have been completely repaired!"
+      }
+    ],
     "limb_scores": [
       { "score": "manip", "value": 0.1 },
       { "score": "lift", "value": 0.1 },
@@ -470,6 +586,14 @@
     "weight": 50,
     "damage_types": [ "electric", "heat", "cold", "pure" ],
     "damage_required": [ 10, 25 ],
+    "progress_timer": [
+      {
+        "//": "for EoC wound removal",
+        "time": [ "1 hours", "3 hours" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "message": "A damaged hydraulic system has been completely repaired!"
+      }
+    ],
     "wound_progression": [ { "id": "bionic_wound_hydraulics_bad", "chance": 100 } ],
     "limb_scores": [
       { "score": "manip", "value": 0.2 },
@@ -494,6 +618,14 @@
     "weight": 50,
     "damage_types": [ "electric", "heat", "cold", "pure" ],
     "damage_required": [ 25, 9999 ],
+    "progress_timer": [
+      {
+        "//": "for EoC wound removal",
+        "time": [ "1 hours", "3 hours" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "message": "A damaged hydraulic system has been completely repaired!"
+      }
+    ],
     "severity": "MAJOR",
     "limb_scores": [
       { "score": "manip", "value": 0.4 },
@@ -519,6 +651,15 @@
     "damage_types": [ "cut", "stab", "bash", "bullet", "pure" ],
     "armor_penalty": { "bash": 10, "cut": 10, "bullet": 10, "stab": 10 },
     "damage_required": [ 30, 9999 ],
+    "progress_timer": [
+      {
+        "//": "for EoC wound removal",
+        "to_wound": "bionic_wound_damaged_plate_bad",
+        "time": [ "2 hours", "4 hours" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "message": "Your broken bionic frame has been repaired!  The plating around the mended parts is still damaged."
+      }
+    ],
     "severity": "CRITICAL",
     "limb_scores": [
       { "score": "manip", "mod": 1 },
@@ -546,6 +687,15 @@
     "description": "A piece of armored plating and part of your core cyberframe has sustained significant damage.<color_light_red>  Your last bits of internal shielding remain intact, but, depending upon the state of your other plating, a significant or well-placed hit could breach your biological core, quickly leading to</color><color_red> your death.</color>",
     "weight": 1,
     "damage_required": [ 10, 9999 ],
+    "progress_timer": [
+      {
+        "//": "for EoC wound removal",
+        "to_wound": "partial_bionic_wound_damaged_plate_bad",
+        "time": [ "2 hours", "4 hours" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "message": "Your mangled cyberframe has been repaired!  The plating around the mended parts is still damaged."
+      }
+    ],
     "damage_types": [ "cut", "bash", "stab", "bullet", "pure" ],
     "wound_progression": [ { "id": "partial_bionic_wound_core_breach", "chance": 100 } ],
     "severity": "CRITICAL",
@@ -583,6 +733,15 @@
       { "score": "night_vis", "mod": 1 },
       { "score": "reaction", "mod": 1 }
     ],
+    "progress_timer": [
+      {
+        "//": "for EoC wound removal - time is set purposefully low, so that if you get insanely lucky with nanobots etc., it can seal up your leak",
+        "to_wound": "partial_bionic_wound_broken_cyberframe",
+        "time": [ "5 minutes", "15 minutes" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "message": "Your cyberframe breach has been sealed!"
+      }
+    ],
     "periodic_message": { "message": "Your insides are spilling out of your breached %s!", "rate": "5 seconds" },
     "armor_penalty": { "bash": 30, "cut": 30, "bullet": 25, "stab": 30, "cold": 30, "heat": 30 },
     "whitelist_body_part_types": [ "head", "torso", "sensor" ],
@@ -599,6 +758,15 @@
     "armor_penalty": { "bash": 4, "cut": 4, "bullet": 4, "stab": 4 },
     "severity": "MAJOR",
     "damage_required": [ 25, 30 ],
+    "progress_timer": [
+      {
+        "//": "for EoC wound removal",
+        "to_wound": "bionic_wound_damaged_plate_bad",
+        "time": [ "1 hours", "3 hours" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "message": "A damaged circuit has been completely repaired!"
+      }
+    ],
     "limb_scores": [ { "score": "reaction", "value": 0.1 } ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB" ]
   },
@@ -613,6 +781,15 @@
     "armor_penalty": { "bash": 4, "cut": 4, "bullet": 4, "stab": 4 },
     "severity": "MAJOR",
     "damage_required": [ 25, 30 ],
+    "progress_timer": [
+      {
+        "//": "for EoC wound removal",
+        "to_wound": "bionic_wound_damaged_plate_bad",
+        "time": [ "1 hours", "3 hours" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "message": "A damaged actuator has been completely repaired!"
+      }
+    ],
     "limb_scores": [
       { "score": "manip", "value": 0.1 },
       { "score": "lift", "value": 0.1 },
@@ -635,6 +812,15 @@
     "armor_penalty": { "bash": 4, "cut": 4, "bullet": 4, "stab": 4 },
     "severity": "MAJOR",
     "damage_required": [ 25, 30 ],
+    "progress_timer": [
+      {
+        "//": "for EoC wound removal",
+        "to_wound": "bionic_wound_damaged_plate_bad",
+        "time": [ "1 hours", "3 hours" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "message": "A damaged sensor has been completely repaired!"
+      }
+    ],
     "limb_scores": [ { "score": "balance", "value": 0.1 }, { "score": "footing", "value": 0.1 } ],
     "whitelist_bp_with_flag": [ "BIONIC_LIMB" ]
   },
@@ -649,6 +835,15 @@
     "armor_penalty": { "bash": 4, "cut": 4, "bullet": 4, "stab": 4 },
     "severity": "MAJOR",
     "damage_required": [ 25, 30 ],
+    "progress_timer": [
+      {
+        "//": "for EoC wound removal",
+        "to_wound": "bionic_wound_damaged_plate_bad",
+        "time": [ "1 hours", "3 hours" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "message": "Some destroyed wires have been completely repaired!"
+      }
+    ],
     "limb_scores": [
       { "score": "manip", "value": 0.1 },
       { "score": "lift", "value": 0.1 },
@@ -675,6 +870,15 @@
     "armor_penalty": { "bash": 4, "cut": 4, "bullet": 4, "stab": 4 },
     "severity": "MAJOR",
     "damage_required": [ 25, 30 ],
+    "progress_timer": [
+      {
+        "//": "for EoC wound removal",
+        "to_wound": "bionic_wound_damaged_plate_bad",
+        "time": [ "1 hours", "3 hours" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "message": "A damaged hydraulics system has been completely repaired!"
+      }
+    ],
     "limb_scores": [
       { "score": "manip", "value": 0.4 },
       { "score": "lift", "value": 0.4 },

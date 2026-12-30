@@ -165,10 +165,10 @@
         "Ġ": "f_exodii_generator_3",
         "Ģ": "f_exodii_generator_4",
         "s": "f_sign",
-        "o": "f_exodii_floor_portal_enclosure"
+        "o": "f_exodii_floor_portal_enclosure",
+        "O": "f_exodii_labyrinth_console"
       },
-      "monster": { "T": { "monster": "mon_exodii_turret" }, "t": { "monster": "mon_exodii_turret" } },
-      "computers": { "O": { "name": "Strange Terminal", "eocs": [ "EOC_LS_Computer" ], "chat_topics": [ "COMP_LS_Entrance_Controls" ] } }
+      "monster": { "T": { "monster": "mon_exodii_turret" }, "t": { "monster": "mon_exodii_turret" } }
     }
   },
   {

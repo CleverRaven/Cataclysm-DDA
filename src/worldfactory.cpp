@@ -1509,13 +1509,9 @@ static bool ensure_recommended_mods_or_warn( const WORLD *world )
         return true;
     }
 
-    // Yes, there are TWO warnings. Because this is really important.
     if( need_warn &&
         ( !query_yn(
-              _( "Your world is missing the default mods recommended by the developers.  These mods are recommended for the best gameplay experience.  Do you want to proceed anyway?" ) )
-          ||
-          !query_yn(
-              _( "There is absolutely no support for playing without these mods, you will encounter serious gamebreaking bugs.  Are you SURE you want to proceed?" ) )
+              _( "Your world is missing either Disable NPC Needs or Portal Storms Ignore NPCs, these are default mods recommended by the developers.  Without them, you are likely to encounter significant bugs.  Do you want to proceed anyway?" ) )
         ) ) {
         world_generator->get_mod_manager().set_default_mods( MOD_INFORMATION_dev_default );
         return false;

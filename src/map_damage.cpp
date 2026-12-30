@@ -1092,19 +1092,19 @@ void map::crush( const tripoint_bub_ms &p )
             // TODO: Make this depend on the ceiling material
             const int dam = rng( 0, 40 );
             // Torso and head take the brunt of the blow
-            crushed_player->deal_damage( nullptr, bodypart_id( "head" ), damage_instance( damage_bash,
+            crushed_player->deal_damage( nullptr, body_part_head, damage_instance( damage_bash,
                                          dam * .25 ) );
-            crushed_player->deal_damage( nullptr, bodypart_id( "torso" ), damage_instance( damage_bash,
+            crushed_player->deal_damage( nullptr, body_part_torso, damage_instance( damage_bash,
                                          dam * .45 ) );
             // Legs take the next most through transferred force
-            crushed_player->deal_damage( nullptr, bodypart_id( "leg_l" ), damage_instance( damage_bash,
+            crushed_player->deal_damage( nullptr, body_part_leg_l, damage_instance( damage_bash,
                                          dam * .10 ) );
-            crushed_player->deal_damage( nullptr, bodypart_id( "leg_r" ), damage_instance( damage_bash,
+            crushed_player->deal_damage( nullptr, body_part_leg_r, damage_instance( damage_bash,
                                          dam * .10 ) );
             // Arms take the least
-            crushed_player->deal_damage( nullptr, bodypart_id( "arm_l" ), damage_instance( damage_bash,
+            crushed_player->deal_damage( nullptr, body_part_arm_l, damage_instance( damage_bash,
                                          dam * .05 ) );
-            crushed_player->deal_damage( nullptr, bodypart_id( "arm_r" ), damage_instance( damage_bash,
+            crushed_player->deal_damage( nullptr, body_part_arm_r, damage_instance( damage_bash,
                                          dam * .05 ) );
 
             // Pin whoever got hit
@@ -1115,7 +1115,7 @@ void map::crush( const tripoint_bub_ms &p )
 
     if( monster *const monhit = creatures.creature_at<monster>( p ) ) {
         // 25 ~= 60 * .45 (torso)
-        monhit->deal_damage( nullptr, bodypart_id( "torso" ), damage_instance( damage_bash, rng( 0,
+        monhit->deal_damage( nullptr, body_part_torso, damage_instance( damage_bash, rng( 0,
                              25 ) ) );
 
         // Pin whoever got hit

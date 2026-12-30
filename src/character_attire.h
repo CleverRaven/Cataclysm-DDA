@@ -15,7 +15,6 @@
 #include <vector>
 
 #include "body_part_set.h"
-#include "bodypart.h"
 #include "color.h"
 #include "item.h"
 #include "item_location.h"
@@ -37,6 +36,7 @@ class npc;
 class player_morale;
 struct bodygraph_info;
 struct damage_unit;
+struct encumbrance_data;
 
 struct item_penalties {
     std::vector<bodypart_id> body_parts_with_stacking_penalty;
@@ -115,7 +115,7 @@ class outfit
         // get the best blocking value with the flag that allows worn.
         item *best_shield();
         // find the best clothing weapon when unarmed modifies
-        item *current_unarmed_weapon( const sub_bodypart_str_id &contact_area );
+        item *current_unarmed_weapon( const sub_bodypart_id &contact_area );
         item_location first_item_covering_bp( Character &guy, bodypart_id bp );
         void inv_dump( std::vector<item *> &ret );
         void inv_dump( std::vector<const item *> &ret ) const;
@@ -148,14 +148,14 @@ class outfit
         std::map<bodypart_id, int> warmth( const Character &guy ) const;
         /** Returns wind resistance provided by worn items. */
         std::map<bodypart_id, int> wind_resistance( const Character &guy ) const;
-        int get_env_resist( bodypart_id bp ) const;
+        int get_env_resist( const Character &guy, bodypart_id bp ) const;
         int sum_filthy_cover( bool ranged, bool melee, bodypart_id bp ) const;
-        ret_val<void> power_armor_conflicts( const item &clothing ) const;
-        bool is_wearing_power_armor( bool *has_helmet = nullptr ) const;
+        ret_val<void> power_armor_conflicts( const item &clothing, const Character &who ) const;
+        bool is_wearing_power_armor( const Character &who, bool *has_helmet = nullptr ) const;
         bool is_wearing_active_power_armor() const;
         bool is_wearing_active_optcloak() const;
         ret_val<void> only_one_conflicts( const item &clothing ) const;
-        bool wears_tourniquet_at_bp( const bodypart_str_id &bp ) const;
+        bool wears_tourniquet_at_bp( const bodypart_id &bp ) const;
         bool one_per_layer_change_side( item &it, const Character &guy ) const;
         void one_per_layer_sidedness( item &clothing ) const;
         ret_val<void> check_rigid_conflicts( const item &clothing, side s ) const;
@@ -204,7 +204,7 @@ class outfit
         void insert_item_at_index( const item &clothing, int index );
         void check_and_recover_morale( player_morale &test_morale ) const;
         void absorb_damage( Character &guy, damage_unit &elem, bodypart_id bp,
-                            std::list<item> &worn_remains, bool &armor_destroyed );
+                            std::list<item> &worn_remains, bool &armor_destroyed, float &bash_out );
         /** Draws the UI and handles player input for the armor re-ordering window */
         void sort_armor( Character &guy );
         void sort();
@@ -232,7 +232,7 @@ class outfit
         void add_AIM_items_from_area( avatar &you, advanced_inv_area &square,
                                       advanced_inventory_pane &pane );
         void fire_options( Character &guy, std::vector<std::string> &options,
-                           std::vector<std::function<void()>> &actions ) const;
+                           std::vector<std::pair<item_location, bool>> &actions ) const;
         // an extension of Character::best_pocket()
         void best_pocket( Character &guy, const item &it, const item *avoid,
                           std::pair<item_location, item_pocket *> &current_best,

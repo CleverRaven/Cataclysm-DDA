@@ -309,6 +309,7 @@ Spells may have any number of flags, for example:
 
 Flag                       | Description
 -------------------------  | ---
+`ANGERS_THE_TARGET`        | Spell that, when casted, pisses off the NPC
 `CONCENTRATE`              | Focus affects spell fail %.
 `EXTRA_EFFECTS_FIRST`      | The spell's `extra_effects` will happen before the main spell effect.
 `FRIENDLY_POLY`            | The target of a `targeted_polymorph` spell will become friendly to the caster if the spell resolves successfully.

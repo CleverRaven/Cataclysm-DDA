@@ -485,6 +485,12 @@ std::vector<string_id<profession>> scenario::permitted_hobbies( bool is_npc ) co
         if( is_npc && !hobby->chargen_allow_npc() ) {
             continue;
         }
+        if( hobby->has_flag( "SCEN_ONLY" ) ) {
+            if( hobbies_whitelist && !hobby_exclusion.empty() && hobby_exclusion.count( hobby ) != 0 ) {
+                res.push_back( hobby );
+            }
+            continue;
+        }
 
         res.push_back( hobby );
     }

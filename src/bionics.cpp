@@ -5,7 +5,6 @@
 #include <cmath>
 #include <cstdint>
 #include <cstdlib>
-#include <forward_list>
 #include <functional>
 #include <iterator>
 #include <list>
@@ -36,7 +35,6 @@
 #include "dialogue.h"
 #include "dialogue_helpers.h"
 #include "dispersion.h"
-#include "effect.h"
 #include "effect_on_condition.h"
 #include "effect_source.h"
 #include "enums.h"
@@ -106,7 +104,6 @@ static const bionic_id bio_lighter( "bio_lighter" );
 static const bionic_id bio_lockpick( "bio_lockpick" );
 static const bionic_id bio_magnet( "bio_magnet" );
 static const bionic_id bio_meteorologist( "bio_meteorologist" );
-static const bionic_id bio_nanobots( "bio_nanobots" );
 static const bionic_id bio_painkiller( "bio_painkiller" );
 static const bionic_id bio_radscrubber( "bio_radscrubber" );
 static const bionic_id bio_remote( "bio_remote" );
@@ -120,7 +117,6 @@ static const damage_type_id damage_bash( "bash" );
 
 static const efftype_id effect_assisted( "assisted" );
 static const efftype_id effect_asthma( "asthma" );
-static const efftype_id effect_bleed( "bleed" );
 static const efftype_id effect_heating_bionic( "heating_bionic" );
 static const efftype_id effect_narcosis( "narcosis" );
 static const efftype_id effect_operating( "operating" );
@@ -265,7 +261,7 @@ std::vector<bodypart_id> get_occupied_bodyparts( const bionic_id &bid )
     std::vector<bodypart_id> parts;
     for( const std::pair<const string_id<body_part_type>, size_t> &element : bid->occupied_bodyparts ) {
         if( element.second > 0 ) {
-            parts.push_back( element.first.id() );
+            parts.push_back( element.first );
         }
     }
     return parts;
@@ -393,7 +389,7 @@ void bionic_data::load( const JsonObject &jsobj, std::string_view src )
         // clear data first so that copy-from can override it
         encumbrance.clear();
         for( JsonArray ja : jsobj.get_array( "encumbrance" ) ) {
-            encumbrance.emplace( bodypart_str_id( ja.get_string( 0 ) ),
+            encumbrance.emplace( bodypart_id( ja.get_string( 0 ) ),
                                  ja.get_int( 1 ) );
         }
     }
@@ -401,7 +397,7 @@ void bionic_data::load( const JsonObject &jsobj, std::string_view src )
         // clear data first so that copy-from can override it
         occupied_bodyparts.clear();
         for( JsonArray ja : jsobj.get_array( "occupied_bodyparts" ) ) {
-            occupied_bodyparts.emplace( bodypart_str_id( ja.get_string( 0 ) ),
+            occupied_bodyparts.emplace( bodypart_id( ja.get_string( 0 ) ),
                                         ja.get_int( 1 ) );
         }
     }
@@ -409,13 +405,13 @@ void bionic_data::load( const JsonObject &jsobj, std::string_view src )
         // clear data first so that copy-from can override it
         env_protec.clear();
         for( JsonArray ja : jsobj.get_array( "env_protec" ) ) {
-            env_protec.emplace( bodypart_str_id( ja.get_string( 0 ) ), ja.get_int( 1 ) );
+            env_protec.emplace( bodypart_id( ja.get_string( 0 ) ), ja.get_int( 1 ) );
         }
     }
     if( jsobj.has_array( "protec" ) ) {
         protec.clear();
         for( JsonArray ja : jsobj.get_array( "protec" ) ) {
-            protec.emplace( bodypart_str_id( ja.get_string( 0 ) ),
+            protec.emplace( bodypart_id( ja.get_string( 0 ) ),
                             load_resistances_instance( ja.get_object( 1 ) ) );
         }
     }
@@ -569,7 +565,7 @@ void bionic_data::check_bionic_consistency()
         if( !item::type_is_defined( bio.itype() ) && !bio.included ) {
             debugmsg( "Bionic %s has no defined item version", bio.id.c_str() );
         }
-        for( const std::pair<const bodypart_str_id, resistances> &bprot : bio.protec ) {
+        for( const std::pair<const bodypart_id, resistances> &bprot : bio.protec ) {
             for( const std::pair<const damage_type_id, float> &dt : bprot.second.resist_vals ) {
                 if( !dt.first.is_valid() ) {
                     debugmsg( "Invalid protection type \"%s\" for bionic %s", dt.first.c_str(), bio.id.c_str() );
@@ -1007,7 +1003,7 @@ bool Character::activate_bionic( bionic &bio, bool eff_only, bool *close_bionics
                                   colorize( it.tname(), it.color_in_inventory() ) ) ) {
                         item water( itype_water_clean, calendar::turn, avail );
                         water.set_item_temperature( it.temperature );
-                        if( liquid_handler::consume_liquid( water ) ) {
+                        if( liquid_handler::handle_liquid( liquid_wrapper( water ), std::nullopt, 1 ) ) {
                             add_msg_activate();
                             extracted = true;
                             it.set_var( "remaining_water", water.charges );
@@ -1559,8 +1555,8 @@ void Character::heat_emission( const bionic &bio, units::energy fuel_energy )
         const int heat_spread = std::max( heat_prod / 10 - heat_level, 1 );
         here.emit_field( pos_bub(), hotness, heat_spread );
     }
-    for( const std::pair<const bodypart_str_id, size_t> &bp : bio.info().occupied_bodyparts ) {
-        add_effect( effect_heating_bionic, 2_seconds, bp.first.id(), false, heat_prod );
+    for( const std::pair<const bodypart_id, size_t> &bp : bio.info().occupied_bodyparts ) {
+        add_effect( effect_heating_bionic, 2_seconds, bp.first, false, heat_prod );
     }
 }
 
@@ -1570,9 +1566,9 @@ float Character::get_effective_efficiency( const bionic &bio, float fuel_efficie
     float effective_efficiency = fuel_efficiency;
     if( coverage_penalty ) {
         int coverage = 0;
-        const std::map< bodypart_str_id, size_t > &occupied_bodyparts = bio.info().occupied_bodyparts;
-        for( const std::pair< const bodypart_str_id, size_t > &elem : occupied_bodyparts ) {
-            coverage += worn.coverage_with_flags_exclude( elem.first.id(),
+        const std::map< bodypart_id, size_t > &occupied_bodyparts = bio.info().occupied_bodyparts;
+        for( const std::pair< const bodypart_id, size_t > &elem : occupied_bodyparts ) {
+            coverage += worn.coverage_with_flags_exclude( elem.first,
             { flag_ALLOWS_NATURAL_ATTACKS, flag_SEMITANGIBLE, flag_PERSONAL, flag_AURA } );
         }
         effective_efficiency = fuel_efficiency * ( 1.0 - ( coverage / ( 100.0 *
@@ -1681,42 +1677,6 @@ void Character::process_bionic( bionic &bio )
             bio.powered = false;
             add_msg_if_player( m_warning, _( "Your %s has lost connection and is turning off." ),
                                bio.info().name );
-        }
-    } else if( bio.id == bio_nanobots ) {
-        std::forward_list<bodypart_id> bleeding_bp_parts;
-        for( const bodypart_id &bp : get_all_body_parts() ) {
-            if( has_effect( effect_bleed, bp.id() ) ) {
-                bleeding_bp_parts.push_front( bp );
-            }
-        }
-        std::vector<bodypart_id> damaged_hp_parts;
-        for( const std::pair<const bodypart_str_id, bodypart> &part : get_body() ) {
-            const int hp_cur = part.second.get_hp_cur();
-            if( hp_cur > 0 && hp_cur < part.second.get_hp_max() ) {
-                damaged_hp_parts.push_back( part.first.id() );
-            }
-        }
-        if( damaged_hp_parts.empty() && bleeding_bp_parts.empty() ) {
-            // Nothing to heal. Return the consumed power and exit early
-            mod_power_level( cost );
-            return;
-        }
-        for( const bodypart_id &i : bleeding_bp_parts ) {
-            // effectively reduces by 1 intensity level
-            if( get_stored_kcal() >= 15 ) {
-                get_effect( effect_bleed, i ).mod_duration( -get_effect( effect_bleed, i ).get_int_dur_factor() );
-                mod_stored_kcal( -15 );
-            } else {
-                bleeding_bp_parts.clear();
-                break;
-            }
-        }
-        if( calendar::once_every( 60_turns ) ) {
-            if( get_stored_kcal() >= 5 && !damaged_hp_parts.empty() ) {
-                const bodypart_id part_to_heal = damaged_hp_parts[ rng( 0, damaged_hp_parts.size() - 1 ) ];
-                heal( part_to_heal, 1 );
-                mod_stored_kcal( -5 );
-            }
         }
     } else if( bio.id == bio_painkiller ) {
         const int pkill = get_painkiller();
@@ -1827,7 +1787,7 @@ void Character::bionics_uninstall_failure( int difficulty, int success, float ad
         case 2:
         case 3:
             for( const bodypart_id &bp : get_all_body_parts() ) {
-                if( has_effect( effect_under_operation, bp.id() ) ) {
+                if( has_effect( effect_under_operation, bp ) ) {
                     if( bp_hurt.count( bp->main_part ) > 0 ) {
                         continue;
                     }
@@ -1842,7 +1802,7 @@ void Character::bionics_uninstall_failure( int difficulty, int success, float ad
         case 4:
         case 5:
             for( const bodypart_id &bp : get_all_body_parts() ) {
-                if( has_effect( effect_under_operation, bp.id() ) ) {
+                if( has_effect( effect_under_operation, bp ) ) {
                     if( bp_hurt.count( bp->main_part ) > 0 ) {
                         continue;
                     }
@@ -1915,7 +1875,7 @@ void Character::bionics_uninstall_failure( monster &installer, Character &patien
         case 2:
         case 3:
             for( const bodypart_id &bp : get_all_body_parts() ) {
-                if( has_effect( effect_under_operation, bp.id() ) ) {
+                if( has_effect( effect_under_operation, bp ) ) {
                     if( bp_hurt.count( bp->main_part ) > 0 ) {
                         continue;
                     }
@@ -1932,7 +1892,7 @@ void Character::bionics_uninstall_failure( monster &installer, Character &patien
         case 4:
         case 5:
             for( const bodypart_id &bp : get_all_body_parts() ) {
-                if( has_effect( effect_under_operation, bp.id() ) ) {
+                if( has_effect( effect_under_operation, bp ) ) {
                     if( bp_hurt.count( bp->main_part ) > 0 ) {
                         continue;
                     }
@@ -2164,7 +2124,7 @@ bool Character::can_uninstall_bionic( const bionic &bio, Character &installer, b
             if( installed == bio.id ) {
                 continue;
             }
-            for( const bodypart_str_id &bp : bio.id->replaced_bodyparts ) {
+            for( const bodypart_id &bp : bio.id->replaced_bodyparts ) {
                 if( installed->occupied_bodyparts.count( bp ) > 0 ) {
                     dependent_bionics.push_back( installed->name.translated() );
                     break;
@@ -2233,8 +2193,8 @@ bool Character::uninstall_bionic( const bionic &bio, Character &installer, bool 
     }
     assign_activity( bionic_operation_activity_actor( false, success, autodoc, pl_skill,
                      difficulty, bio.id, bio.get_uid() ) );
-    for( const std::pair<const bodypart_str_id, size_t> &elem : bio.id->occupied_bodyparts ) {
-        add_effect( effect_under_operation, difficulty * 20_minutes, elem.first.id(), true, difficulty );
+    for( const std::pair<const bodypart_id, size_t> &elem : bio.id->occupied_bodyparts ) {
+        add_effect( effect_under_operation, difficulty * 20_minutes, elem.first, true, difficulty );
     }
 
     return true;
@@ -2267,7 +2227,7 @@ void Character::perform_uninstall( const bionic &bio, int difficulty, int succes
 
             bool conflicts = false;
 
-            for( const bodypart_str_id &bp : bio_id->replaced_bodyparts ) {
+            for( const bodypart_id &bp : bio_id->replaced_bodyparts ) {
                 if( installed.id->occupied_bodyparts.count( bp ) > 0 ) {
                     conflicts = true;
                     break;
@@ -2450,7 +2410,7 @@ ret_val<void> Character::is_installable( const item *it, const bool by_autodoc )
     if( !bid->replaced_bodyparts.empty() ) {
         std::vector<std::string> conflicts;
         for( const bionic_id &installed : get_bionics() ) {
-            for( const bodypart_str_id &bp : bid->replaced_bodyparts ) {
+            for( const bodypart_id &bp : bid->replaced_bodyparts ) {
                 if( installed->replaced_bodyparts.count( bp ) > 0 ) {
                     conflicts.push_back( installed->name.translated() );
                     break;
@@ -2594,8 +2554,8 @@ bool Character::install_bionics( const itype &type, Character &installer, bool a
     assign_activity( bionic_operation_activity_actor( true, success, autodoc, pl_skill,
                      difficulty, bioid, upbio_uid, installer_name ) );
 
-    for( const std::pair<const bodypart_str_id, size_t> &elem : bioid->occupied_bodyparts ) {
-        add_effect( effect_under_operation, difficulty * 20_minutes, elem.first.id(), true, difficulty );
+    for( const std::pair<const bodypart_id, size_t> &elem : bioid->occupied_bodyparts ) {
+        add_effect( effect_under_operation, difficulty * 20_minutes, elem.first, true, difficulty );
     }
 
     return true;
@@ -2719,7 +2679,7 @@ void Character::bionics_install_failure( const bionic_id &bid, const std::string
             case 4:
             case 5: {
                 for( const bodypart_id &bp : get_all_body_parts() ) {
-                    if( has_effect( effect_under_operation, bp.id() ) ) {
+                    if( has_effect( effect_under_operation, bp ) ) {
                         if( bp_hurt.count( bp->main_part ) > 0 ) {
                             continue;
                         }
@@ -2753,11 +2713,11 @@ std::string list_occupied_bps( const bionic_id &bio_id, const std::string &intro
         return "";
     }
     std::string desc = intro;
-    for( const std::pair<const bodypart_str_id, size_t> &elem : bio_id->occupied_bodyparts ) {
+    for( const std::pair<const bodypart_id, size_t> &elem : bio_id->occupied_bodyparts ) {
         desc += ( each_bp_on_new_line ? "\n" : " " );
         //~ <Bodypart name> (<number of occupied slots> slots);
         desc += string_format( _( "%s (%i slots);" ),
-                               body_part_name_as_heading( elem.first.id(), 1 ),
+                               body_part_name_as_heading( elem.first, 1 ),
                                elem.second );
     }
     return desc;
@@ -2806,7 +2766,7 @@ bool Character::has_any_bionic() const
 int Character::get_used_bionics_slots( const bodypart_id &bp ) const
 {
     int used_slots = 0;
-    const bodypart_str_id slot_bp = bp->similar_bodypart.value_or( bp->id );
+    const bodypart_id slot_bp = bp->similar_bodypart.value_or( bp->id );
     for( const bionic_id &bid : get_bionics() ) {
         auto search = bid->occupied_bodyparts.find( slot_bp );
         if( search != bid->occupied_bodyparts.end() ) {
@@ -2831,14 +2791,14 @@ std::map<bodypart_id, int> Character::bionic_installation_issues( const bionic_i
 
 int Character::get_total_bionics_slots( const bodypart_id &bp ) const
 {
-    const bodypart_str_id &id = bp.id();
+    const bodypart_id &id = bp;
     int mut_bio_slots = 0;
     for( const trait_id &mut : get_functioning_mutations() ) {
         mut_bio_slots += mut->bionic_slot_bonus( id );
     }
     int similar_bio_slots = 0;
-    for( const bodypart_str_id &similar : id->get_all_combined_similar_bodyparts() ) {
-        if( similar->similar_bodypart == id && has_part( similar.id() ) ) {
+    for( const bodypart_id &similar : id->get_all_combined_similar_bodyparts() ) {
+        if( similar->similar_bodypart == id && has_part( similar ) ) {
             similar_bio_slots += similar->bionic_slots();
         }
     }
@@ -3579,7 +3539,7 @@ float Character::bionic_armor_bonus( const bodypart_id &bp, const damage_type_id
 {
     float result = 0.0f;
     for( const bionic_id &bid : get_bionics() ) {
-        const auto prot = bid->protec.find( bp.id() );
+        const auto prot = bid->protec.find( bp );
         if( prot != bid->protec.end() ) {
             result += prot->second.type_resist( dt );
         }

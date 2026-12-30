@@ -566,7 +566,7 @@ bool talker_character_const::has_wound( const wound_type_id &wound_id ) const
 
 bool talker_character_const::has_wound( const wound_type_id &wound_id, const bodypart_id &bp ) const
 {
-    return me_chr_const->has_wound( wound_id, bp.id() );
+    return me_chr_const->has_wound( wound_id, bp );
 }
 
 float talker_character_const::get_limb_score( const limb_score_id &score, const bp_type &bp ) const
@@ -592,7 +592,7 @@ void talker_character::add_effect( const efftype_id &new_effect, const time_dura
     if( "RANDOM" == bp ) {
         target_part = get_player_character().random_body_part( true );
     } else {
-        target_part = bodypart_str_id( bp );
+        target_part = bodypart_id( bp );
     }
 
     me_chr->add_effect( new_effect, dur, target_part, permanent, intensity, force );
@@ -604,7 +604,7 @@ void talker_character::remove_effect( const efftype_id &old_effect, const std::s
     if( "RANDOM" == bp ) {
         target_part = get_player_character().random_body_part( true );
     } else {
-        target_part = bodypart_str_id( bp );
+        target_part = bodypart_id( bp );
     }
     me_chr->remove_effect( old_effect, target_part );
 }

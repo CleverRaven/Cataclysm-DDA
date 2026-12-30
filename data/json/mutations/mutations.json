@@ -7634,5 +7634,19 @@
     "starting_trait": false,
     "player_display": false,
     "flags": [ "HEATSINK", "ACID_IMMUNE", "IRRITANT_IMMUNE" ]
+  },
+  {
+    "type": "mutation",
+    "id": "NO_CBM_ALPHA",
+    "copy-from": "NO_CBM_INSTALLATION",
+    "name": { "str": "Perfect" },
+    "description": "You're more perfect than god, you could never taint your precious temple with machinery made by mere mortals.",
+    "category": [ "ALPHA" ],
+    "prereqs": [ "ALPHA_COMPLEX" ],
+    "threshreq": [ "THRESH_ALPHA" ],
+    "cancels": [  ],
+    "starting_trait": false,
+    "purifiable": false,
+    "vitamin_cost": 180
   }
 ]

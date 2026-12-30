@@ -195,6 +195,7 @@ std::string enum_to_string<spell_flag>( spell_flag data )
         case spell_flag::PSIONIC: return "PSIONIC";
         case spell_flag::RECHARM: return "RECHARM";
         case spell_flag::CHARM_PET: return "CHARM_PET";
+        case spell_flag::ANGERS_THE_TARGET: return "ANGERS_THE_TARGET";
         case spell_flag::EVOCATION_SPELL: return "EVOCATION_SPELL";
         case spell_flag::CHANNELING_SPELL: return "CHANNELING_SPELL";
         case spell_flag::CONJURATION_SPELL: return "CONJURATION_SPELL";
@@ -1528,7 +1529,7 @@ int spell::bps_affected( ) const
 
 bool spell::bp_is_affected( const bodypart_id &bp ) const
 {
-    return type->affected_bps.test( bp.id() );
+    return type->affected_bps.test( bp );
 }
 
 void spell::create_field( const tripoint_bub_ms &at, Creature &caster ) const
@@ -2732,7 +2733,7 @@ bool known_magic::has_enough_energy( const Character &guy, const spell &sp ) con
             return current_vitamin_level >= cost + min_vitamin_level;
         }
         case magic_energy_type::hp:
-            for( const std::pair<const bodypart_str_id, bodypart> &elem : guy.get_body() ) {
+            for( const std::pair<const bodypart_id, bodypart> &elem : guy.get_body() ) {
                 if( elem.second.get_hp_cur() > cost ) {
                     return true;
                 }
