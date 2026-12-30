@@ -1,0 +1,8 @@
+[
+  {
+    "id": "atlatl",
+    "copy-from": "atlatl",
+    "type": "ITEM",
+    "delete": { "flags": [ "TRADER_AVOID" ] }
+  }
+]
