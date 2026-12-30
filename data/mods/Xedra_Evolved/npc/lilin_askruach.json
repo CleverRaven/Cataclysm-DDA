@@ -64,7 +64,7 @@
       "yes": {
         "npc_has_trait": "SPIRITUAL",
         "yes": [ "A demon.  An actual demon!", "Oh no.  No.  No." ],
-        "no": [ "You're what??  And I'm here with you?", "* turns pale. \"I- You- And I'm-.\"" ]
+        "no": [ "You're what??  And I'm here with you?", "* turns pale.  \"I- You- And I'm-.\"" ]
       },
       "no": {
         "npc_has_any_trait": [ "personality_brave_plus", "personality_brave" ],
