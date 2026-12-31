@@ -50,6 +50,7 @@ void item_category::load_item_cat( const JsonObject &jo, const std::string &src 
 void item_category::reset()
 {
     item_category_factory.reset();
+    item_category_spawn_rates::get_item_category_spawn_rates().reset();
 }
 
 void item_category::load( const JsonObject &jo, std::string_view )
@@ -143,12 +144,11 @@ float item_category::get_spawn_rate() const
 
 void item_category_spawn_rates::set_spawn_rate( const item_category_id &id, const float &rate )
 {
-    auto it = spawn_rates.find( id );
-    if( it != spawn_rates.end() ) {
-        it->second = rate;
-    } else {
-        spawn_rates.insert( std::make_pair( id, rate ) );
+    if( rate == 1.0f ) {
+        spawn_rates.erase( id );
+        return;
     }
+    spawn_rates[id] = rate;
 }
 
 float item_category_spawn_rates::get_spawn_rate( const item_category_id &id )

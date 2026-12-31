@@ -1481,8 +1481,9 @@ class map
 
         /**
          * Gets spawn_rate value for item category of 'itm'.
-         * If spawn_rate is more than or equal to 1.0, it will use roll_remainder on it.
-        */
+         * Returns 1.0f immediately when no category has a non-default spawn rate.
+         * Otherwise rolls remainder when spawn_rate > 1.0f.
+         */
         float item_category_spawn_rate( const item &itm );
 
         /**
@@ -2072,6 +2073,15 @@ class map
          * than two, since both duties visit the same locations.
          */
         void reconcile_loaded_items( reconcile_scope scope );
+        /**
+         * Additive variant that walks only the specified newly loaded submap grids
+         * (map tiles and vehicles anchored on those submaps, recursing into containers).
+         * Used by map::shift, where submaps that stayed in the bubble keep their
+         * absolute coordinates and existing wakeup/reservation state.
+         */
+        void reconcile_loaded_items( const std::vector<tripoint_rel_sm> &grids );
+        void reconcile_loaded_items_impl( reconcile_scope scope,
+                                          const std::vector<tripoint_rel_sm> *grids );
         /**
          * Fast forward a submap that has just been loading into this map.
          * This is used to rot and remove rotten items, grow plants, fill funnels etc.

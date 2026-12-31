@@ -4999,9 +4999,7 @@ void item::preserve_location( const tripoint_abs_ms &location )
             set_var( "spawn_location", location );
         }
     }
-    for( item *subitem : all_items_ptr() ) {
-        subitem->preserve_location( location );
-    }
+    contents.preserve_location( location );
 }
 
 bool item::is_seed() const

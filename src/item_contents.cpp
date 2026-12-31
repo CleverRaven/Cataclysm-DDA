@@ -12,6 +12,7 @@
 #include <string>
 #include <tuple>
 #include <type_traits>
+#include <utility>
 
 #include "avatar.h"
 #include "cata_imgui.h"
@@ -710,22 +711,27 @@ void item_contents::read_mods( const item_contents &read_input )
 {
     for( const item_pocket &pocket : read_input.contents ) {
         if( pocket.saved_type() == pocket_type::MOD ) {
-            for( const item *it : pocket.all_items_top() ) {
-                if( it->is_gunmod() || it->is_toolmod() ) {
-                    insert_item( *it, pocket_type::MOD );
+            for( const item &it : pocket.get_contents() ) {
+                if( it.is_gunmod() || it.is_toolmod() ) {
+                    insert_item( it, pocket_type::MOD );
                 } else {
-                    debugmsg( "Non-mod %s in MOD pocket!", it->tname() );
-                    insert_item( *it, pocket_type::MIGRATION );
+                    debugmsg( "Non-mod %s in MOD pocket!", it.tname() );
+                    insert_item( it, pocket_type::MIGRATION );
                 }
             }
         }
     }
 }
 
-void item_contents::combine( const item_contents &read_input, const bool convert,
-                             const bool into_bottom, bool restack_charges, bool ignore_contents )
+template<typename ContentsRef>
+void item_contents::combine_impl( ContentsRef &&read_input, const bool convert,
+                                  const bool into_bottom, bool restack_charges,
+                                  bool ignore_contents )
 {
-    std::list<item_pocket> mismatched_pockets;
+    constexpr bool is_move = !std::is_const_v<std::remove_reference_t<ContentsRef>>;
+    using pocket_ptr = std::conditional_t<is_move, item_pocket *, const item_pocket *>;
+
+    std::vector<pocket_ptr> mismatched_pockets;
     std::vector<item> uninserted_items;
     size_t pocket_index = 0;
 
@@ -733,7 +739,7 @@ void item_contents::combine( const item_contents &read_input, const bool convert
         add_pocket( pocket );
     }
 
-    for( const item_pocket &pocket : read_input.contents ) {
+    for( auto &pocket : read_input.contents ) {
         if( pocket_index < contents.size() ) {
             if( convert ) {
                 if( pocket.is_type( pocket_type::MIGRATION ) ||
@@ -742,8 +748,15 @@ void item_contents::combine( const item_contents &read_input, const bool convert
                     pocket.is_type( pocket_type::MAGAZINE_WELL ) ||
                     pocket.is_type( pocket_type::E_FILE_STORAGE ) ) {
                     ++pocket_index;
-                    for( const item *it : pocket.all_items_top() ) {
-                        insert_item( *it, pocket.get_pocket_data()->type, ignore_contents );
+                    const pocket_type pk_type = pocket.get_pocket_data()->type;
+                    if constexpr( is_move ) {
+                        for( item &it : pocket.edit_contents() ) {
+                            insert_item( std::move( it ), pk_type, ignore_contents );
+                        }
+                    } else {
+                        for( const item &it : pocket.get_contents() ) {
+                            insert_item( it, pk_type, ignore_contents );
+                        }
                     }
                     continue;
                 } else if( pocket.is_type( pocket_type::MOD ) ) {
@@ -759,8 +772,15 @@ void item_contents::combine( const item_contents &read_input, const bool convert
                     continue;
                 } else if( pocket.saved_type() == pocket_type::MIGRATION ||
                            pocket.saved_type() == pocket_type::CORPSE ) {
-                    for( const item *it : pocket.all_items_top() ) {
-                        insert_item( *it, pocket.saved_type(), ignore_contents );
+                    const pocket_type pk_type = pocket.saved_type();
+                    if constexpr( is_move ) {
+                        for( item &it : pocket.edit_contents() ) {
+                            insert_item( std::move( it ), pk_type, ignore_contents );
+                        }
+                    } else {
+                        for( const item &it : pocket.get_contents() ) {
+                            insert_item( it, pk_type, ignore_contents );
+                        }
                     }
                     ++pocket_index;
                     continue;
@@ -771,47 +791,104 @@ void item_contents::combine( const item_contents &read_input, const bool convert
 
             if( !current_pocket_iter->is_type( convert ? pocket.get_pocket_data()->type :
                                                pocket.saved_type() ) ) {
-                mismatched_pockets.push_back( pocket );
+                mismatched_pockets.push_back( &pocket );
                 continue;
             }
 
-            for( const item *it : pocket.all_items_top() ) {
-                const ret_val<item *> inserted = current_pocket_iter->insert_item( *it,
-                                                 into_bottom, restack_charges, ignore_contents );
-                if( !inserted.success() ) {
-                    uninserted_items.push_back( *it );
-                    DebugLog( DebugLevel::D_WARNING, DebugClass::D_GAME ) <<
-                            "error: item " << it->typeId().str() << "cannot fit into pocket while loading: " << inserted.str();
+            if constexpr( is_move ) {
+                std::list<item> &src = pocket.edit_contents();
+                for( auto it = src.begin(); it != src.end(); ) {
+                    auto cur = it++;
+                    const ret_val<item *> inserted = current_pocket_iter->splice_item(
+                                                         src, cur, into_bottom, restack_charges,
+                                                         ignore_contents );
+                    if( !inserted.success() ) {
+                        DebugLog( DebugLevel::D_WARNING, DebugClass::D_GAME ) <<
+                                "error: item " << cur->typeId().str() << "cannot fit into pocket while loading: " <<
+                                inserted.str();
+                        uninserted_items.push_back( std::move( *cur ) );
+                    }
+                }
+            } else {
+                for( const item &it : pocket.get_contents() ) {
+                    const ret_val<item *> inserted = current_pocket_iter->insert_item(
+                                                         it, into_bottom, restack_charges,
+                                                         ignore_contents );
+                    if( !inserted.success() ) {
+                        uninserted_items.push_back( it );
+                        DebugLog( DebugLevel::D_WARNING, DebugClass::D_GAME ) <<
+                                "error: item " << it.typeId().str() << "cannot fit into pocket while loading: " << inserted.str();
+                    }
                 }
             }
 
             if( pocket.saved_sealed() ) {
                 current_pocket_iter->seal();
             }
-            current_pocket_iter->settings = pocket.settings;
+            if constexpr( is_move ) {
+                current_pocket_iter->settings = std::move( pocket.settings );
+            } else {
+                current_pocket_iter->settings = pocket.settings;
+            }
         } else {
-            for( const item *it : pocket.all_items_top() ) {
-                uninserted_items.push_back( *it );
+            if constexpr( is_move ) {
+                for( item &it : pocket.edit_contents() ) {
+                    uninserted_items.push_back( std::move( it ) );
+                }
+            } else {
+                for( const item &it : pocket.get_contents() ) {
+                    uninserted_items.push_back( it );
+                }
             }
         }
         ++pocket_index;
     }
 
-    for( const item_pocket &pocket : mismatched_pockets ) {
-        const pocket_type mismatched_type = convert ? pocket.get_pocket_data()->type : pocket.saved_type();
-        for( const item *it : pocket.all_items_top() ) {
-            const ret_val<item *> inserted = insert_item( *it, mismatched_type, ignore_contents );
-            if( !inserted.success() ) {
-                uninserted_items.push_back( *it );
-                debugmsg( "error: item %s cannot fit into any pocket while loading: %s",
-                          it->typeId().str(), inserted.str() );
+    for( pocket_ptr pocket : mismatched_pockets ) {
+        const pocket_type mismatched_type = convert ? pocket->get_pocket_data()->type :
+                                            pocket->saved_type();
+        if constexpr( is_move ) {
+            for( item &it : pocket->edit_contents() ) {
+                const itype_id item_id = it.typeId();
+                const ret_val<item *> inserted =
+                    insert_item( std::move( it ), mismatched_type, ignore_contents );
+                if( !inserted.success() ) {
+                    debugmsg( "error: item %s cannot fit into any pocket while loading: %s",
+                              item_id.str(), inserted.str() );
+                    // insert_item( item && ) leaves `it` untouched when insertion fails
+                    // but tidy really doesn't like that soo
+                    // NOLINTNEXTLINE(bugprone-use-after-move)
+                    uninserted_items.push_back( std::move( it ) );
+                }
+            }
+        } else {
+            for( const item &it : pocket->get_contents() ) {
+                const ret_val<item *> inserted =
+                    insert_item( it, mismatched_type, ignore_contents );
+                if( !inserted.success() ) {
+                    uninserted_items.push_back( it );
+                    debugmsg( "error: item %s cannot fit into any pocket while loading: %s",
+                              it.typeId().str(), inserted.str() );
+                }
             }
         }
     }
 
-    for( const item &uninserted_item : uninserted_items ) {
-        insert_item( uninserted_item, pocket_type::MIGRATION, ignore_contents );
+    for( item &uninserted_item : uninserted_items ) {
+        insert_item( std::move( uninserted_item ), pocket_type::MIGRATION, ignore_contents );
     }
+}
+
+void item_contents::combine( const item_contents &read_input, const bool convert,
+                             const bool into_bottom, bool restack_charges, bool ignore_contents )
+{
+    combine_impl( read_input, convert, into_bottom, restack_charges, ignore_contents );
+}
+
+void item_contents::combine( item_contents &&read_input, const bool convert,
+                             const bool into_bottom, bool restack_charges, bool ignore_contents )
+{
+    combine_impl( std::move( read_input ), convert, into_bottom, restack_charges, ignore_contents );
 }
 
 struct item_contents::item_contents_helper {
@@ -902,7 +979,8 @@ int item_contents::insert_cost( const item &it ) const
     }
 }
 
-ret_val<item *> item_contents::insert_item( const item &it,
+template<typename ItemRef>
+ret_val<item *> item_contents::insert_item_impl( ItemRef &&it,
         pocket_type pk_type, bool ignore_contents, const bool unseal_pockets )
 {
     if( pk_type == pocket_type::LAST ) {
@@ -915,7 +993,8 @@ ret_val<item *> item_contents::insert_item( const item &it,
         return ret_val<item *>::make_failure( nullptr, pocket.str() );
     }
 
-    ret_val<item *> inserted = pocket.value()->insert_item( it, false, true, ignore_contents );
+    ret_val<item *> inserted =
+        pocket.value()->insert_item( std::forward<ItemRef>( it ), false, true, ignore_contents );
     if( inserted.success() ) {
         if( unseal_pockets ) {
             pocket.value()->unseal();
@@ -925,15 +1004,38 @@ ret_val<item *> item_contents::insert_item( const item &it,
     return ret_val<item *>::make_failure( nullptr, inserted.str() );
 }
 
-void item_contents::force_insert_item( const item &it, pocket_type pk_type )
+ret_val<item *> item_contents::insert_item( const item &it,
+        pocket_type pk_type, bool ignore_contents, const bool unseal_pockets )
+{
+    return insert_item_impl( it, pk_type, ignore_contents, unseal_pockets );
+}
+
+ret_val<item *> item_contents::insert_item( item &&it,
+        pocket_type pk_type, bool ignore_contents, const bool unseal_pockets )
+{
+    return insert_item_impl( std::move( it ), pk_type, ignore_contents, unseal_pockets );
+}
+
+template<typename ItemRef>
+void item_contents::force_insert_item_impl( ItemRef &&it, pocket_type pk_type )
 {
     for( item_pocket &pocket : contents ) {
         if( pocket.is_type( pk_type ) ) {
-            pocket.add( it );
+            pocket.add( std::forward<ItemRef>( it ) );
             return;
         }
     }
     debugmsg( "ERROR: Could not insert item %s as contents does not have pocket type", it.tname() );
+}
+
+void item_contents::force_insert_item( const item &it, pocket_type pk_type )
+{
+    force_insert_item_impl( it, pk_type );
+}
+
+void item_contents::force_insert_item( item &&it, pocket_type pk_type )
+{
+    force_insert_item_impl( std::move( it ), pk_type );
 }
 
 std::pair<item_location, item_pocket *> item_contents::best_pocket( const item &it,
@@ -1609,6 +1711,7 @@ void item_contents::clear_items()
 
 void item_contents::begin_bulk_fill()
 {
+    bulk_filling = true;
     for( item_pocket &pocket : contents ) {
         pocket.begin_bulk_fill();
     }
@@ -1616,9 +1719,47 @@ void item_contents::begin_bulk_fill()
 
 void item_contents::end_bulk_fill()
 {
+    bulk_filling = false;
     for( item_pocket &pocket : contents ) {
         pocket.end_bulk_fill();
     }
+}
+
+void item_contents::add_automatic_whitelist()
+{
+    item_pocket *single_pocket = nullptr;
+    for( item_pocket &pkt : contents ) {
+        if( !pkt.is_type( pocket_type::CONTAINER ) ) {
+            continue;
+        }
+        if( single_pocket != nullptr ) {
+            return;
+        }
+        single_pocket = &pkt;
+    }
+    if( single_pocket == nullptr ) {
+        return;
+    }
+    const item *first = nullptr;
+    if( single_pocket->all_items_stack_with_first( first ) && first != nullptr ) {
+        single_pocket->settings.whitelist_item( first->typeId() );
+        single_pocket->settings.set_priority( 100 );
+        single_pocket->settings.set_collapse( true );
+    }
+}
+
+bool item_contents::contents_only_one_type() const
+{
+    const item *first = nullptr;
+    for( const item_pocket &pkt : contents ) {
+        if( !pkt.is_type( pocket_type::CONTAINER ) ) {
+            continue;
+        }
+        if( !pkt.all_items_stack_with_first( first ) ) {
+            return false;
+        }
+    }
+    return first != nullptr;
 }
 
 void item_contents::clear_magazines()
@@ -2969,6 +3110,13 @@ void item_contents::info( std::vector<iteminfo> &info, const iteminfo_query *par
     }
     if( describe_contents ) {
         info.insert( info.end(), contents_info.begin(), contents_info.end() );
+    }
+}
+
+void item_contents::preserve_location( const tripoint_abs_ms &location )
+{
+    for( item_pocket &pocket : contents ) {
+        pocket.preserve_location( location );
     }
 }
 

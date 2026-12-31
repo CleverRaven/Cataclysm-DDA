@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "coords_fwd.h"
+#include "enum_bitset.h"
 #include "enums.h"
 #include "item_location.h"
 #include "item_pocket.h"
@@ -340,7 +341,11 @@ class item_contents
          */
         ret_val<item *> insert_item( const item &it, pocket_type pk_type,
                                      bool ignore_contents = false, bool unseal_pockets = false );
+        // Leaves `it` untouched if insertion fails.
+        ret_val<item *> insert_item( item &&it, pocket_type pk_type,
+                                     bool ignore_contents = false, bool unseal_pockets = false );
         void force_insert_item( const item &it, pocket_type pk_type );
+        void force_insert_item( item &&it, pocket_type pk_type );
         bool can_unload_liquid() const;
 
         /**
@@ -365,6 +370,11 @@ class item_contents
         /** Engage bulk-fill mode on all pockets. See item_pocket::begin_bulk_fill. */
         void begin_bulk_fill();
         void end_bulk_fill();
+        bool is_bulk_filling() const {
+            return bulk_filling;
+        }
+        void add_automatic_whitelist();
+        bool contents_only_one_type() const;
         /** Clear all items from magazine type pockets. */
         void clear_magazines();
         void clear_pockets_if( const std::function<bool( item_pocket const & )> &filter );
@@ -446,17 +456,27 @@ class item_contents
          * NOTE: upon expansion, this may need to be filtered by type enum depending on accessibility
          */
         VisitResponse visit_contents( const std::function<VisitResponse( const item_location & )> &func,
-                                      const item_location &parent, const std::set<pocket_type> &allowed_pockets = { pocket_type::CONTAINER, pocket_type::E_FILE_STORAGE} );
+                                      const item_location &parent,
+                                      enum_bitset<pocket_type> allowed_pockets = { pocket_type::CONTAINER, pocket_type::E_FILE_STORAGE } );
         VisitResponse visit_contents_legacy( const std::function<VisitResponse( item *, item * )> &func,
-                                             item *parent, const std::set<pocket_type> &allowed_pockets = { pocket_type::CONTAINER, pocket_type::E_FILE_STORAGE } );
+                                             item *parent,
+                                             enum_bitset<pocket_type> allowed_pockets = { pocket_type::CONTAINER, pocket_type::E_FILE_STORAGE } );
         void remove_internal( const std::function<bool( item & )> &filter,
                               int &count, std::list<item> &res );
 
+        void preserve_location( const tripoint_abs_ms &location );
+
         void info( std::vector<iteminfo> &info, const iteminfo_query *parts ) const;
+
+        const std::list<item_pocket> &get_all_pockets() const {
+            return contents;
+        }
 
         /** Read the items in the MOD pocket only. */
         void read_mods( const item_contents &read_input );
         void combine( const item_contents &read_input, bool convert = false, bool into_bottom = false,
+                      bool restack_charges = true, bool ignore_contents = false );
+        void combine( item_contents &&read_input, bool convert = false, bool into_bottom = false,
                       bool restack_charges = true, bool ignore_contents = false );
 
         void serialize( JsonOut &json ) const;
@@ -472,6 +492,15 @@ class item_contents
         ret_val<const item_pocket *> find_pocket_for( const item &it,
                 pocket_type pk_type = pocket_type::CONTAINER ) const;
 
+        template<typename ItemRef>
+        ret_val<item *> insert_item_impl( ItemRef &&it, pocket_type pk_type,
+                                          bool ignore_contents, bool unseal_pockets );
+        template<typename ItemRef>
+        void force_insert_item_impl( ItemRef &&it, pocket_type pk_type );
+        template<typename ContentsRef>
+        void combine_impl( ContentsRef &&read_input, bool convert, bool into_bottom,
+                           bool restack_charges, bool ignore_contents );
+
         std::list<item_pocket> contents;
 
         /** Pockets that have been custom added. */
@@ -483,6 +512,7 @@ class item_contents
 
         /** An abstraction for how many 'spaces' of this item have been used attaching additional pockets. */
         int additional_pockets_space_used = 0; // NOLINT(cata-serialize)
+        bool bulk_filling = false; // NOLINT(cata-serialize)
 
         struct item_contents_helper;
 

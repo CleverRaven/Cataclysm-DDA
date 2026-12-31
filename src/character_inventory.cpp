@@ -34,6 +34,7 @@
 #include "coordinates.h"
 #include "debug.h"
 #include "effect.h"
+#include "enum_bitset.h"
 #include "enums.h"
 #include "event.h"
 #include "event_bus.h"

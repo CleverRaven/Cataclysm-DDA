@@ -6,7 +6,6 @@
 #include <limits>
 #include <map>
 #include <memory>
-#include <set>
 #include <string>
 #include <unordered_map>
 #include <utility>
@@ -19,6 +18,7 @@
 #include "coordinates.h"
 #include "craft_reservation.h"
 #include "debug.h"
+#include "enum_bitset.h"
 #include "flag.h"
 #include "item.h"
 #include "item_contents.h"
@@ -452,9 +452,51 @@ std::vector<item *> read_only_visitable::items_with(
     return items_with_internal<item *>( *this, filter );
 }
 
+static constexpr enum_bitset<pocket_type> default_visit_pockets = {
+    pocket_type::CONTAINER, pocket_type::E_FILE_STORAGE
+};
+
+template<typename Fn>
+static bool has_item_matching( const item &node, const Fn &filter )
+{
+    if( filter( node ) ) {
+        return true;
+    }
+    for( const item_pocket &pocket : node.get_contents().get_all_pockets() ) {
+        if( !pocket.is_type( default_visit_pockets ) ) {
+            continue;
+        }
+        for( const item &e : pocket.get_contents() ) {
+            if( has_item_matching( e, filter ) ) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+template<typename Fn>
+static void collect_items_matching( const item &node, const Fn &filter,
+                                    std::vector<const item *> &res )
+{
+    if( filter( node ) ) {
+        res.push_back( &node );
+    }
+    for( const item_pocket &pocket : node.get_contents().get_all_pockets() ) {
+        if( !pocket.is_type( default_visit_pockets ) ) {
+            continue;
+        }
+        for( const item &e : pocket.get_contents() ) {
+            collect_items_matching( e, filter, res );
+        }
+    }
+}
+
 static VisitResponse visit_internal( const std::function<VisitResponse( const item_location & )>
                                      &func,
-                                     const item_location &node, const std::set<pocket_type> &allowed_pockets = { pocket_type::CONTAINER, pocket_type::E_FILE_STORAGE } )
+                                     const item_location &node,
+                                     const enum_bitset<pocket_type> allowed_pockets =
+                                             default_visit_pockets )
 {
     if( !node.valid() ) {
         return VisitResponse::NEXT;
@@ -479,13 +521,14 @@ static VisitResponse visit_internal( const std::function<VisitResponse( const it
 
 VisitResponse item_location::visit_contents( const
         std::function<VisitResponse( const item_location & )>
-        &func, const std::set<pocket_type> &allowed_pockets ) const
+        &func, const enum_bitset<pocket_type> allowed_pockets ) const
 {
     return const_cast<item *>( get_item() )->visit_contents( func, *this, allowed_pockets );
 }
 
 static VisitResponse visit_internal_legacy( const std::function<VisitResponse( item *, item * )>
-        &func, const item *node, item *parent = nullptr, const std::set<pocket_type> &allowed_pockets = { pocket_type::CONTAINER, pocket_type::E_FILE_STORAGE } )
+        &func, const item *node, item *parent = nullptr,
+        const enum_bitset<pocket_type> allowed_pockets = default_visit_pockets )
 {
     // hack to avoid repetition
     item *m_node = const_cast<item *>( node );
@@ -515,32 +558,27 @@ bool item::has_quality( const quality_id &qual, int level, int qty ) const
 
 std::vector<const item *> item::items_with( const item_filter &filter ) const
 {
-
     std::vector<const item *> res;
-    visit_items( [&res, &filter]( const item * node, const item * ) {
-        if( filter( *node ) ) {
-            res.push_back( node );
-        }
-        return VisitResponse::NEXT;
-    } );
+    collect_items_matching( *this, filter, res );
     return res;
 }
 
 VisitResponse item::visit_contents_legacy( const std::function<VisitResponse( item *, item * )>
-        &func, item *parent, const std::set<pocket_type> &allowed_pockets )
+        &func, item *parent, const enum_bitset<pocket_type> allowed_pockets )
 {
     return contents.visit_contents_legacy( func, parent, allowed_pockets );
 }
 
 VisitResponse item::visit_contents( const std::function<VisitResponse( const item_location & )>
-                                    &func, const item_location &parent, const std::set<pocket_type> &allowed_pockets )
+                                    &func, const item_location &parent,
+                                    const enum_bitset<pocket_type> allowed_pockets )
 {
     return contents.visit_contents( func, parent, allowed_pockets );
 }
 
 VisitResponse item_contents::visit_contents_legacy( const
         std::function<VisitResponse( item *, item * )>
-        &func, item *parent, const std::set<pocket_type> &allowed_pockets )
+        &func, item *parent, const enum_bitset<pocket_type> allowed_pockets )
 {
     for( item_pocket &pocket : contents ) {
         if( !pocket.is_type( allowed_pockets ) ) {
@@ -555,7 +593,7 @@ VisitResponse item_contents::visit_contents_legacy( const
 
 VisitResponse item_contents::visit_contents( const
         std::function<VisitResponse( const item_location & )>
-        &func, const item_location &parent, const std::set<pocket_type> &allowed_pockets )
+        &func, const item_location &parent, const enum_bitset<pocket_type> allowed_pockets )
 {
     for( item_pocket &pocket : contents ) {
         if( !pocket.is_type( allowed_pockets ) ) {
@@ -574,7 +612,7 @@ VisitResponse item_contents::visit_contents( const
 
 VisitResponse item_pocket::visit_contents_legacy( const
         std::function<VisitResponse( item *, item * )>
-        &func, item *parent, const std::set<pocket_type> &allowed_pockets )
+        &func, item *parent, const enum_bitset<pocket_type> allowed_pockets )
 {
     for( item &e : contents ) {
         switch( visit_internal_legacy( func, &e, parent, allowed_pockets ) ) {
@@ -589,7 +627,7 @@ VisitResponse item_pocket::visit_contents_legacy( const
 
 VisitResponse item_pocket::visit_contents( const
         std::function<VisitResponse( const item_location & )>
-        &func, const item_location &parent, const std::set<pocket_type> &allowed_pockets )
+        &func, const item_location &parent, const enum_bitset<pocket_type> allowed_pockets )
 {
     for( item &e : contents ) {
         switch( visit_internal( func, item_location( parent, &e ), allowed_pockets ) ) {
@@ -610,16 +648,14 @@ VisitResponse item::visit_items(
 
 bool item::has_item( const item &rhs ) const
 {
-    return has_item_with( [&rhs]( const item & lhs ) {
+    return has_item_matching( *this, [&rhs]( const item & lhs ) {
         return &rhs == &lhs;
     } );
 }
 
 bool item::has_item_with( const std::function<bool( const item & )> &filter ) const
 {
-    return visit_items( [&filter]( const item * node, item * ) {
-        return filter( *node ) ? VisitResponse::ABORT : VisitResponse::NEXT;
-    } ) == VisitResponse::ABORT;
+    return has_item_matching( *this, filter );
 }
 
 /** @relates visitable */

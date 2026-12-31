@@ -205,6 +205,20 @@ void clear_test_enumerate_handlers()
     test_enumerator_registry().clear();
 }
 
+bool has_test_enumerate_handlers()
+{
+    return !test_enumerator_registry().empty();
+}
+
+bool may_have_scheduled_wakeups( const item &it )
+{
+    if( it.is_craft() ) {
+        return true;
+    }
+    const std::map<itype_id, item_wakeup_test_enumerator> &reg = test_enumerator_registry();
+    return !reg.empty() && reg.count( it.typeId() ) > 0;
+}
+
 std::vector<desired_wakeup> enumerate_scheduled_dispatch( const item &it,
         const item_location &loc )
 {
@@ -212,9 +226,11 @@ std::vector<desired_wakeup> enumerate_scheduled_dispatch( const item &it,
         return craft_enumerate_scheduled_wakeups( it, loc );
     }
     const std::map<itype_id, item_wakeup_test_enumerator> &reg = test_enumerator_registry();
-    const auto entry = reg.find( it.typeId() );
-    if( entry != reg.end() ) {
-        return entry->second( it, loc );
+    if( !reg.empty() ) {
+        const auto entry = reg.find( it.typeId() );
+        if( entry != reg.end() ) {
+            return entry->second( it, loc );
+        }
     }
     return {};
 }
@@ -353,22 +369,29 @@ void item_wakeup_manager::rebuild_for_item( const item_location &loc )
     if( it == nullptr ) {
         return;
     }
-    const int64_t uid = it->uid().get_value();
-    const item_locator_hint hint = hint_from_location( loc );
     const std::vector<desired_wakeup> desired = it->enumerate_scheduled_wakeups( loc );
+    if( desired.empty() && by_key_.empty() ) {
+        return;
+    }
+    const int64_t uid = it->uid().get_value();
 
-    for( int k = 0; k < static_cast<int>( item_wakeup_kind::last ); ++k ) {
-        const item_wakeup_kind kind = static_cast<item_wakeup_kind>( k );
-        const bool wanted = std::any_of( desired.begin(), desired.end(),
-        [kind]( const desired_wakeup & d ) {
-            return d.kind == kind;
-        } );
-        if( !wanted ) {
-            by_key_.erase( {uid, kind} );
+    if( !by_key_.empty() ) {
+        for( int k = 0; k < static_cast<int>( item_wakeup_kind::last ); ++k ) {
+            const item_wakeup_kind kind = static_cast<item_wakeup_kind>( k );
+            const bool wanted = std::any_of( desired.begin(), desired.end(),
+            [kind]( const desired_wakeup & d ) {
+                return d.kind == kind;
+            } );
+            if( !wanted ) {
+                by_key_.erase( {uid, kind} );
+            }
         }
     }
-    for( const desired_wakeup &d : desired ) {
-        schedule_or_update( uid, d.when, d.kind, hint );
+    if( !desired.empty() ) {
+        const item_locator_hint hint = hint_from_location( loc );
+        for( const desired_wakeup &d : desired ) {
+            schedule_or_update( uid, d.when, d.kind, hint );
+        }
     }
     clean_heap_top();
 }
@@ -588,6 +611,15 @@ void item_wakeup_manager::deserialize( const JsonObject &jo )
     }
     std::make_heap( heap_.begin(), heap_.end(), heap_greater );
     stats_.dropped_on_load = dropped;
+}
+
+bool item_wakeup_manager::has_any_for( const int64_t uid ) const
+{
+    if( by_key_.empty() ) {
+        return false;
+    }
+    const auto it = by_key_.lower_bound( { uid, static_cast<item_wakeup_kind>( 0 ) } );
+    return it != by_key_.end() && it->first.first == uid;
 }
 
 // Item-side dispatch entry called from item.cpp.
