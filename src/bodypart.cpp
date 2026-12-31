@@ -19,6 +19,8 @@
 #include "dialogue_helpers.h"
 #include "effect_on_condition.h"
 #include "enum_conversions.h"
+#include "event.h"
+#include "event_bus.h"
 #include "flexbuffer_json.h"
 #include "generic_factory.h"
 #include "json.h"
@@ -1032,17 +1034,14 @@ float bodypart::wound_adjusted_limb_value( const float val, const limb_score_id 
 
     if( id->has_limb_score( score ) ) {
         for( const wound &wd : wounds ) {
-            for( const wound_limb_score &s : wd.type->get_limb_scores() ) {
-                if( s.score == score ) {
-                    wound_score_penalty_flat += s.value;
-                    wound_score_penalty_mult += s.mod;
-                }
-            }
+            const auto [flat, mult] = wd.get_limb_score_penalty( score );
+            wound_score_penalty_flat += flat;
+            wound_score_penalty_mult += mult;
         }
     }
 
-    // makes the penalty less harsh, i imagine?
-    percent /= 0.75;
+    // No HP penalty above 75%, clamp before applying wound penalties
+    percent = std::min( 1.f, percent / 0.75f );
 
     float ret = val * percent;
     ret -= wound_score_penalty_flat;
@@ -1115,13 +1114,18 @@ void bodypart::add_or_worsen_wound( const wound_type_id wd, const Character *who
     wound wo = wound( wd, who, id, ddi );
     add_or_worsen_wound( wo, who, ddi );
 }
-int bodypart::get_wound_hp_damage() const
+float bodypart::get_wound_hp_damage_raw() const
 {
     float total = 0.f;
     for( const wound &wd : wounds ) {
         total += wd.get_hp_damage();
     }
-    return static_cast<int>( std::lround( total ) );
+    return total;
+}
+
+int bodypart::get_wound_hp_damage() const
+{
+    return static_cast<int>( std::lround( get_wound_hp_damage_raw() ) );
 }
 
 void bodypart::add_or_worsen_wound( const wound &wd, const Character *who,
@@ -1134,24 +1138,24 @@ void bodypart::add_or_worsen_wound( const wound &wd, const Character *who,
     if( has_wound( wd.type ) && !wound_progression.empty() && one_in( 2 ) ) {
         for( const wound_progress &wdp : wound_progression ) {
             if( x_in_y( wdp.chance, 100 ) ) {
-
                 const wound *old_wound = get_wound( wd.type );
-                wound new_wound = wound( wdp.id, who, id, ddi );
-                new_wound += *old_wound;
+                if( old_wound != nullptr ) {
+                    wound new_wound = wound( wdp.id, who, id, ddi );
+                    new_wound += *old_wound;
 
-                add_msg_debug( debugmode::DF_WOUNDS, "at bodypart %s, wound %s progresses to wound %s.",
-                               id.str(), wd.type.str(), new_wound.type.str() );
+                    add_msg_debug( debugmode::DF_WOUNDS, "at bodypart %s, wound %s progresses to wound %s.",
+                                   id.str(), wd.type.str(), new_wound.type.str() );
 
-                remove_wound( *old_wound );
-                add_wound( new_wound );
+                    remove_wound( *old_wound );
+                    add_wound( new_wound );
+                    return;
+                }
             }
         }
-
-    } else {
-        add_msg_debug( debugmode::DF_WOUNDS, "at bodypart %s, adding wound %s.", id.str(), wd.type.str() );
-
-        add_wound( wd );
     }
+
+    add_msg_debug( debugmode::DF_WOUNDS, "at bodypart %s, adding wound %s.", id.str(), wd.type.str() );
+    add_wound( wd );
 }
 
 void bodypart::add_wound( const wound &wd )
@@ -1274,8 +1278,9 @@ float bodypart::advance_wounds( Character &who, const float dt_seconds,
         return 0.f;
     }
 
-    const bool restore_hp = !is_passive && dt_seconds > 0.f;
-    const int dmg_before = restore_hp ? get_wound_hp_damage() : 0;
+    const bodypart_id hp_bp_id = id->main_part;
+    const bool restore_hp = dt_seconds > 0.f && ( hp_bp_id == id || who.has_part( hp_bp_id ) );
+    const int dmg_before = restore_hp ? who.get_wound_hp_damage( hp_bp_id ) : 0;
 
     const size_t first = wound_idx.value_or( 0 );
     const size_t last = wound_idx.has_value() ? *wound_idx + 1 : wounds.size();
@@ -1289,30 +1294,52 @@ float bodypart::advance_wounds( Character &who, const float dt_seconds,
         const wound_advance_result res = current_wd.advance_timers( &who, dt_seconds, filter, is_passive );
         total_used += res.seconds_used;
 
-        if( res.update.selected_progress.has_value() ) {
+        if( !res.update.completed_timers.empty() ) {
+            // Needed cause current_wd can get invalidated otherwise
+            const wound_type_id old_type = current_wd.type;
+            std::vector<effect_on_condition_id> pending_eocs;
+            bool kill_character = false;
 
-            const wound_type_progress_timer &timer = *get_progress_timer( *res.update.selected_progress );
+            for( const wound_type_progress_timer_id &timer_id : res.update.completed_timers ) {
+                const wound_type_progress_timer *timer_ptr = get_progress_timer( timer_id );
+                if( timer_ptr == nullptr ) {
+                    continue;
+                }
+                const wound_type_progress_timer &timer = *timer_ptr;
 
-            if( timer.to_wound.has_value() ) {
-                to_add.emplace_back( current_wd.handle_wound_transform( timer, who, id ) );
+                if( timer.to_wound.has_value() ) {
+                    to_add.emplace_back( current_wd.handle_wound_transform( timer, who, id ) );
+                }
+
+                who.add_msg_if_player( string_format( timer.get_message(), body_part_name( id ) ) );
+
+                pending_eocs.insert( pending_eocs.end(), timer.eocs.begin(), timer.eocs.end() );
+
+                const bool deletes_wound = timer.has_flag( json_flag_DELETE_WOUND );
+                if( deletes_wound ) {
+                    wounds.erase( wounds.begin() + i );
+                }
+
+                if( timer.has_flag( json_flag_KILL_CHARACTER ) ) {
+                    kill_character = true;
+                }
+
+                // Once this wound is deleted or kills character later timers on it do not fire
+                if( deletes_wound || kill_character ) {
+                    break;
+                }
             }
 
-            who.add_msg_if_player( string_format( timer.get_message(), body_part_name( id ) ) );
-
-            if( timer.has_flag( json_flag_DELETE_WOUND ) ) {
-                wounds.erase( wounds.begin() + i );
-            }
-
-            for( const effect_on_condition_id &eoc : timer.eocs ) {
+            for( const effect_on_condition_id &eoc : pending_eocs ) {
                 dialogue d( get_talker_for( who ), nullptr );
-                write_var_value( var_type::context, "wound_id", &d, current_wd.type.str() );
+                write_var_value( var_type::context, "wound_id", &d, old_type.str() );
                 write_var_value( var_type::context, "bp_id", &d, id.str() );
-                d.amend_callstack( string_format( "Wound: %s, bodypart: %s, Character: %s", current_wd.type.str(),
+                d.amend_callstack( string_format( "Wound: %s, bodypart: %s, Character: %s", old_type.str(),
                                                   id.str(), who.disp_name() ) );
                 eoc->activate_activation_only( d, "a wound timer" );
             }
 
-            if( timer.has_flag( json_flag_KILL_CHARACTER ) ) {
+            if( kill_character ) {
                 who.die( &get_map(), nullptr );
             }
         }
@@ -1322,12 +1349,22 @@ float bodypart::advance_wounds( Character &who, const float dt_seconds,
         add_wound( new_wound );
     }
 
-    if( restore_hp && total_used > 0.f && get_hp_cur() > 0 ) {
-        const int dmg_after = get_wound_hp_damage();
-        const int unlocked = dmg_before - dmg_after;
-        const int cap = get_hp_max() - dmg_after;
-        if( unlocked > 0 && get_hp_cur() < cap ) {
-            set_hp_cur( std::min( cap, get_hp_cur() + unlocked ) );
+    if( restore_hp && total_used > 0.f && !who.is_dead_state() &&
+        ( hp_bp_id == id || who.has_part( hp_bp_id ) ) ) {
+        bodypart *hp_part = ( hp_bp_id == id ) ? this : who.get_part( hp_bp_id );
+        if( hp_part->get_hp_cur() > 0 ) {
+            const int dmg_after = who.get_wound_hp_damage( hp_bp_id );
+            const int unlocked = dmg_before - dmg_after;
+            const int cap = hp_part->get_hp_max() - dmg_after;
+            if( unlocked > 0 && hp_part->get_hp_cur() < cap ) {
+                const int new_hp = std::min( cap, hp_part->get_hp_cur() + unlocked );
+                const int healed = new_hp - hp_part->get_hp_cur();
+                if( healed > 0 ) {
+                    hp_part->set_hp_cur( new_hp );
+                    hp_part->mod_healed_total( healed );
+                    get_event_bus().send<event_type::character_heals_damage>( who.getID(), healed );
+                }
+            }
         }
     }
     return total_used;

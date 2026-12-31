@@ -4311,6 +4311,8 @@ class Character : public Creature, public visitable
         bool has_wounds( const bodypart_id &part ) const;
 
         const std::vector<wound> &wounds_on( const bodypart_id &part ) const;
+        // total rounded wound HP damage across part's main_part and any sub-parts sharing that main_part
+        int get_wound_hp_damage( const bodypart_id &part ) const;
 
         pimpl<player_morale> morale;
         /** Processes human-specific effects of an effect. */

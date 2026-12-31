@@ -11594,10 +11594,6 @@ void fix_wound_activity_actor::finish( player_activity &act, Character &who )
 
     bodypart *bp = who.get_part( healed_bp );
 
-    if( !bp->has_wound( mended_wound ) ) {
-        // wound naturally disappeared while we tried to treat it
-        return;
-    }
     if( mending_method.is_empty() ) {
         debugmsg( "missing wound fix for ACT_TREAT_WOUND." );
         return;
@@ -11607,52 +11603,76 @@ void fix_wound_activity_actor::finish( player_activity &act, Character &who )
         return;
     }
     const wound_fix &fix = *mending_method;
+
+    std::vector<wound> &wounds = bp->get_wounds();
+    std::vector<size_t> target_indices;
+    for( size_t i = 0; i < wounds.size() &&
+         static_cast<int>( target_indices.size() ) < amount; ++i ) {
+        const wound &wd = wounds[i];
+        const bool type_matches = wd.type == mended_wound ||
+                                  fix.wounds_applicable.count( wd.type ) > 0 ||
+                                  fix.wounds_removed.count( wd.type ) > 0;
+        if( type_matches && fix.timer_allows_fix( wd ) ) {
+            target_indices.push_back( i );
+        }
+    }
+
+    const int actual_amount = static_cast<int>( target_indices.size() );
+    if( actual_amount == 0 ) {
+        // wounds naturally disappeared or were already treated while we tried to treat them
+        return;
+    }
+
     const requirement_data &reqs = fix.get_requirements();
     const temp_crafting_inventory &inv = who.crafting_inventory();
-    if( !reqs.can_make_with_inventory( &who, inv, is_crafting_component ) ) {
+    if( !reqs.can_make_with_inventory( &who, inv, is_crafting_component, actual_amount ) ) {
         add_msg( m_info, _( "You are currently unable to heal the %s." ), healed_bp->name.translated() );
         return;
     }
     for( const auto &e : reqs.get_components() ) {
-        who.consume_items( e, amount );
+        who.consume_items( e, actual_amount );
     }
     for( const auto &e : reqs.get_tools() ) {
-        who.consume_tools( e, amount );
+        who.consume_tools( e, actual_amount );
     }
     who.invalidate_crafting_inventory();
 
-    for( int i = 0; i < amount; i++ ) {
+    for( const size_t idx : target_indices ) {
+        for( const wound_type_progress_timer_id &t : fix.timers_added ) {
+            wounds[idx].add_progress_timer( t );
+        }
+    }
+
+    std::vector<float> target_damages;
+    target_damages.reserve( target_indices.size() );
+    for( const size_t idx : target_indices ) {
+        target_damages.push_back( wounds[idx].get_hp_damage() );
+    }
+
+    if( !fix.wounds_removed.empty() ) {
+        for( auto it = target_indices.rbegin(); it != target_indices.rend(); ++it ) {
+            if( fix.wounds_removed.count( wounds[*it].type ) > 0 ) {
+                wounds.erase( wounds.begin() + *it );
+            }
+        }
+    }
+
+    for( const float dmg : target_damages ) {
         for( const wound_type_id &id : fix.wounds_added ) {
-            const wound *to_be_removed = bp->get_wound( mended_wound );
-            bp->add_wound( id, who, to_be_removed->get_hp_damage() );
+            bp->add_wound( id, who, dmg );
         }
     }
 
     if( fix.mod_hp ) {
-        bp->mod_hp_cur( fix.mod_hp * amount );
+        bp->mod_hp_cur( fix.mod_hp * actual_amount );
     }
 
     for( const wound_skill &sk : fix.skills ) {
-        who.practice( sk.skill, 10 * amount, static_cast<int>( sk.level * 1.25 ) );
+        who.practice( sk.skill, 10 * actual_amount, static_cast<int>( sk.level * 1.25 ) );
     }
 
     for( const wound_proficiency &wound_prof : fix.proficiencies ) {
         who.practice_proficiency( wound_prof.prof, fix.time );
-    }
-
-    for( const wound_type_progress_timer_id &t : fix.timers_added ) {
-        wound *wd_instance = bp->get_wound( mended_wound );
-        if( wd_instance == nullptr ) {
-            continue;
-        }
-
-        wd_instance->add_progress_timer( t );
-    }
-
-    for( int i = 0; i < amount; i++ ) {
-        for( const wound_type_id &id : fix.wounds_removed ) {
-            bp->remove_wound( id );
-        }
     }
 
     add_msg( m_good, fix.success_msg.translated() );
@@ -11673,7 +11693,7 @@ void fix_wound_activity_actor::finish( player_activity &act, Character &who )
         who.takeoff( t_loc );
     }
 
-    if( who.has_fixable_wounds( healed_bp ) ) {
+    if( !test_mode && who.has_fixable_wounds( healed_bp ) ) {
         who.pick_wound_fix( healed_bp );
     }
 }
