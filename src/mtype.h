@@ -584,6 +584,9 @@ struct mtype {
         // Do we indiscriminately attack characters, or should we wait until one annoys us?
         bool aggro_character = true;
 
+        // Hours, min and max, used for reanimation timers
+        std::pair<int, int> reanimation_hours = {7, 48};
+
         mtype();
         /**
          * Check if this type is of the same species as the other one, because

@@ -62,6 +62,7 @@
   - ["path_settings"](#path_settings)
   - ["move_skills"](#move_skills)
   - ["special_attacks"](#special_attacks)
+  - ["reanimation_hours"](#reanimation_hours)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -179,6 +180,7 @@ Property                 | Description
 `split_move_cost`        | (int) For monsters with the `SPLIT` special attack. Determines the move cost when splitting into a copy of itself.
 `revive_forms`           | (array of objects) allows to define conditional monster
 `move_skills`           | (object with optional members) allows to define how well the monster moves on difficult terrain. Skill can range from 0-10.
+`reanimation_hours`        | (int pair) Minimum and maximum number of hours before the corpse can reanimate.
 
 Properties in the above tables are explained in more detail in the sections below.
 
@@ -787,3 +789,12 @@ Field                | Description
 ## "special_attacks"
 
 See [MONSTER_SPECIAL_ATTACKS.md](MONSTER_SPECIAL_ATTACKS.md)
+
+## "reanimation_hours"
+([ int, int ], optional)
+
+`"reanimation_hours": [ 12, 24 ],`  
+Defaults to `[ 7, 48 ]` based on the previously hardcoded times.  
+The first number is the minimum and the sceond number is the maximum hours of the range where a monster can reanimate.  They are required to be 0 or greater and maximum >= minimum.  
+The amount of damage a corpse has and the amount of burn it has will both degrade the minimum value, making it take longer before the corpse is allowed to reanimate.  
+Human corpses, such as NPCs, can have their reanimation times set on `mon_human` monster definition.
