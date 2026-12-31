@@ -126,6 +126,7 @@ jobs:
             ccache_limit: 4.5G
             ccache_key: linux-llvm-14
             extra_package: clang-14
+            test_timeout_minutes: 120
 
           - compiler: clang++
             os: macos-15
@@ -339,6 +340,7 @@ jobs:
     # TODO: post ccache here, however actions/cache@v2 does not support manual upload step
     - name: run tests
       if: ${{ env.SKIP == 'false' && env.SKIP_TESTS == 'false' }}
+      timeout-minutes: ${{ matrix.test_timeout_minutes || 180 }}
       run: bash ./build-scripts/gha_test_only.sh
     - run: |
         echo ${{ github.event.number }} > pull_request_id
