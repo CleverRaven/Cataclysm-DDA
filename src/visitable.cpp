@@ -454,7 +454,7 @@ std::vector<item *> read_only_visitable::items_with(
 
 static VisitResponse visit_internal( const std::function<VisitResponse( const item_location & )>
                                      &func,
-                                     const item_location &node, const std::set<pocket_type> &allowed_pockets = {pocket_type::CONTAINER} )
+                                     const item_location &node, const std::set<pocket_type> &allowed_pockets = { pocket_type::CONTAINER, pocket_type::E_FILE_STORAGE } )
 {
     if( !node.valid() ) {
         return VisitResponse::NEXT;
@@ -485,7 +485,7 @@ VisitResponse item_location::visit_contents( const
 }
 
 static VisitResponse visit_internal_legacy( const std::function<VisitResponse( item *, item * )>
-        &func, const item *node, item *parent = nullptr, const std::set<pocket_type> &allowed_pockets = { pocket_type::CONTAINER } )
+        &func, const item *node, item *parent = nullptr, const std::set<pocket_type> &allowed_pockets = { pocket_type::CONTAINER, pocket_type::E_FILE_STORAGE } )
 {
     // hack to avoid repetition
     item *m_node = const_cast<item *>( node );
