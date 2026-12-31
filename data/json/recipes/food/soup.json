@@ -235,7 +235,7 @@
         "activity_level": "LIGHT_EXERCISE",
         "qualities": [ { "id": "BOIL", "level": 1 } ],
         "proficiencies": [ { "proficiency": "prof_food_prep" } ],
-        "tools": [ [ [ "water_boiling_heat", 1, "LIST" ] ] ],
+        "tools": [ [ [ "water_boiling_heat_controlled", 1, "LIST" ] ] ],
         "batch_time_factors": [ 80, 4 ]
       },
       {
@@ -244,7 +244,7 @@
         "time": "15 m",
         "batch_time_factors": [ 80, 4 ],
         "activity_level": "NO_EXERCISE",
-        "tools": [ [ [ "water_boiling_heat", 3, "LIST" ] ] ],
+        "tools": [ [ [ "water_boiling_heat_controlled", 3, "LIST" ] ] ],
         "qualities": [ { "id": "COOK", "level": 3 } ],
         "attention": "unattended"
       }
@@ -333,7 +333,7 @@
         "batch_time_factors": [ 20, 1 ],
         "activity_level": "NO_EXERCISE",
         "qualities": [ { "id": "COOK", "level": 3 } ],
-        "tools": [ [ [ "water_boiling_heat", 1, "LIST" ] ] ],
+        "tools": [ [ [ "water_boiling_heat_controlled", 1, "LIST" ] ] ],
         "attention": "unattended"
       },
       {
@@ -342,7 +342,7 @@
         "time": "5 m",
         "batch_time_factors": [ 80, 4 ],
         "activity_level": "NO_EXERCISE",
-        "tools": [ [ [ "surface_heat", 3, "LIST" ] ] ],
+        "tools": [ [ [ "water_boiling_heat_controlled", 3, "LIST" ] ] ],
         "qualities": [ { "id": "COOK", "level": 3 } ],
         "attention": "unattended"
       },
@@ -352,7 +352,7 @@
         "time": "20 m",
         "batch_time_factors": [ 80, 4 ],
         "activity_level": "NO_EXERCISE",
-        "tools": [ [ [ "surface_heat", 13, "LIST" ] ] ],
+        "tools": [ [ [ "water_boiling_heat_controlled", 13, "LIST" ] ] ],
         "qualities": [ { "id": "COOK", "level": 3 } ],
         "attention": "unattended"
       }
