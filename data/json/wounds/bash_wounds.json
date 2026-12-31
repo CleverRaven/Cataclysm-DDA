@@ -23,7 +23,7 @@
       { "score": "move_speed", "mod": 0.0 }
     ],
     "blacklist_flag": [ "BRUISE_IMMUNE" ],
-    "blacklist_body_part_types": [ "sensor" ],
+    "blacklist_body_part_types": [ "torso", "sensor", "head" ],
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
   },
   {
@@ -57,7 +57,7 @@
       { "score": "move_speed", "mod": 0.0 }
     ],
     "blacklist_flag": [ "BRUISE_IMMUNE" ],
-    "blacklist_body_part_types": [ "sensor" ],
+    "blacklist_body_part_types": [ "torso", "sensor", "head" ],
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
   },
   {
@@ -91,7 +91,7 @@
       { "score": "move_speed", "mod": 0 }
     ],
     "blacklist_flag": [ "BRUISE_IMMUNE" ],
-    "blacklist_body_part_types": [ "sensor" ],
+    "blacklist_body_part_types": [ "torso", "sensor", "head" ],
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
   },
   {
@@ -125,14 +125,14 @@
       { "score": "move_speed", "mod": 0 }
     ],
     "blacklist_flag": [ "BRUISE_IMMUNE" ],
-    "blacklist_body_part_types": [ "sensor" ],
+    "blacklist_body_part_types": [ "torso", "sensor", "head" ],
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
   },
   {
     "id": "bleeding_laceration_1",
     "type": "wound",
     "name": { "str": "bleeding torn skin", "str_pl": "bleeding torn skin sections" },
-    "description": "A tender part of your skin has been hit hard enough to tear it open, causing blood to drip out.",
+    "description": "A tender part of your skin has been hit hard enough to tear it open.  It's bleeding.",
     "weight": 20,
     "limit": 8,
     "damage_types": [ "bash" ],
@@ -166,7 +166,7 @@
         "message": "The torn skin on your %s stops bleeding."
       }
     ],
-    "blacklist_body_part_types": [ "sensor" ],
+    "blacklist_body_part_types": [ "torso", "sensor", "head" ],
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
   },
   {
@@ -206,7 +206,7 @@
         "message": "The badly torn skin on your %s stops bleeding."
       }
     ],
-    "blacklist_body_part_types": [ "sensor" ],
+    "blacklist_body_part_types": [ "torso", "sensor", "head" ],
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
   },
   {
@@ -256,6 +256,7 @@
     "damage_required": [ 60, 9999 ],
     "pain": [ 40, 49 ],
     "flags": [ "BONE_WOUND" ],
+    "severity": "CRITICAL",
     "limb_scores": [
       { "score": "manip", "mod": 1 },
       { "score": "block", "mod": 1 },
@@ -426,5 +427,714 @@
     ],
     "periodic_message": {  },
     "wound_progression": [ { "id": "bleeding_laceration_2", "chance": 45 } ]
+  },
+  {
+    "id": "bruise_head_1",
+    "type": "wound",
+    "name": { "str_sp": "light bruising" },
+    "description": "A small patch of your skin has been left off color and slightly tender.",
+    "weight": 50,
+    "limit": 8,
+    "damage_types": [ "bash" ],
+    "damage_required": [ 1, 10 ],
+    "pain": [ 1, 2 ],
+    "progress_timer": [ { "time": [ "2 days", "4 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ] } ],
+    "wound_progression": [ { "id": "bruise_head_2", "chance": 50 } ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.05 },
+      { "score": "block", "mod": 0.05 },
+      { "score": "grip", "mod": 0.05 },
+      { "score": "lift", "mod": 0.05 },
+      { "score": "swim", "mod": 0.05 },
+      { "score": "crawl", "mod": 0.02 },
+      { "score": "balance", "mod": 0.02 },
+      { "score": "footing", "mod": 0.02 }
+    ],
+    "blacklist_flag": [ "BRUISE_IMMUNE" ],
+    "whitelist_body_part_types": [ "head" ],
+    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
+  },
+  {
+    "id": "bruise_head_2",
+    "type": "wound",
+    "name": { "str_sp": "bruising" },
+    "description": "Parts of your skin are a light reddish color, and it's rather tender to the touch.",
+    "weight": 40,
+    "limit": 8,
+    "damage_types": [ "bash" ],
+    "damage_required": [ 10, 14 ],
+    "pain": [ 5, 8 ],
+    "wound_progression": [ { "id": "bruise_head_3", "chance": 70 } ],
+    "progress_timer": [
+      {
+        "to_wound": "bruise_1",
+        "time": [ "2 days", "3 days 12 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The bruising on your %s is faint now, and will soon disappear."
+      }
+    ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.1 },
+      { "score": "block", "mod": 0.1 },
+      { "score": "grip", "mod": 0.1 },
+      { "score": "lift", "mod": 0.1 },
+      { "score": "swim", "mod": 0.1 },
+      { "score": "crawl", "mod": 0.05 },
+      { "score": "balance", "mod": 0.05 },
+      { "score": "footing", "mod": 0.05 }
+    ],
+    "blacklist_flag": [ "BRUISE_IMMUNE" ],
+    "whitelist_body_part_types": [ "head" ],
+    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
+  },
+  {
+    "id": "bruise_head_3",
+    "type": "wound",
+    "name": { "str_sp": "heavy bruising" },
+    "description": "The skin here is a deep purple, and a sharp painful jolt shoots through you whenever you touch the area.",
+    "weight": 40,
+    "limit": 8,
+    "damage_types": [ "bash" ],
+    "damage_required": [ 15, 25 ],
+    "pain": [ 10, 15 ],
+    "wound_progression": [ { "id": "bruise_head_4", "chance": 70 }, { "id": "bleeding_laceration_1", "chance": 50 } ],
+    "progress_timer": [
+      {
+        "to_wound": "bruise_2",
+        "time": [ "2 days 12 hours", "4 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The heavy bruising on your %s has lessened in color, and is no longer as painful."
+      }
+    ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.2 },
+      { "score": "block", "mod": 0.2 },
+      { "score": "grip", "mod": 0.2 },
+      { "score": "lift", "mod": 0.2 },
+      { "score": "swim", "mod": 0.2 },
+      { "score": "crawl", "mod": 0.2 },
+      { "score": "balance", "mod": 0.15 },
+      { "score": "footing", "mod": 0.15 }
+    ],
+    "blacklist_flag": [ "BRUISE_IMMUNE" ],
+    "whitelist_body_part_types": [ "head" ],
+    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
+  },
+  {
+    "id": "bruise_head_4",
+    "type": "wound",
+    "name": { "str_sp": "severe bruising" },
+    "description": "The skin here is a terrifying patchwork of red, purple, blue, and almost black.  Every small movement and touch brings aftershocks of pain to the area you can feel all the way to your bones.  Getting hit again here could be very bad.",
+    "weight": 40,
+    "limit": 8,
+    "damage_types": [ "bash" ],
+    "damage_required": [ 26, 34 ],
+    "pain": [ 16, 21 ],
+    "wound_progression": [ { "id": "bone_fractured_head", "chance": 50 }, { "id": "bleeding_laceration_2", "chance": 80 } ],
+    "progress_timer": [
+      {
+        "to_wound": "bruise_head_3",
+        "time": [ "3 days", "4 days 12 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "It still hurts quite a bit, but the color on your %s has faded and the pain lessened somewhat."
+      }
+    ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.3 },
+      { "score": "block", "mod": 0.3 },
+      { "score": "grip", "mod": 0.3 },
+      { "score": "lift", "mod": 0.3 },
+      { "score": "swim", "mod": 0.3 },
+      { "score": "crawl", "mod": 0.3 },
+      { "score": "balance", "mod": 0.25 },
+      { "score": "footing", "mod": 0.25 }
+    ],
+    "blacklist_flag": [ "BRUISE_IMMUNE" ],
+    "whitelist_body_part_types": [ "head" ],
+    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
+  },
+  {
+    "id": "bleeding_laceration_head_1",
+    "type": "wound",
+    "name": { "str": "bleeding torn skin", "str_pl": "bleeding torn skin sections" },
+    "description": "A tender part of your skin has been hit hard enough to tear it open.  It's bleeding.",
+    "weight": 20,
+    "limit": 8,
+    "damage_types": [ "bash" ],
+    "damage_required": [ 20, 25 ],
+    "pain": [ 14, 20 ],
+    "severity": "MAJOR",
+    "wound_progression": [ { "id": "bleeding_laceration_head_2", "chance": 70 } ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.3 },
+      { "score": "block", "mod": 0.3 },
+      { "score": "grip", "mod": 0.3 },
+      { "score": "lift", "mod": 0.3 },
+      { "score": "swim", "mod": 0.3 },
+      { "score": "crawl", "mod": 0.3 },
+      { "score": "balance", "mod": 0.25 },
+      { "score": "footing", "mod": 0.25 }
+    ],
+    "mod_values": [
+      { "type": "BLEED", "rate": "4 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -8 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -8 }
+    ],
+    "periodic_message": { "message": "The torn skin on your %s is bleeding!", "rate": "80 seconds" },
+    "progress_timer": [
+      {
+        "//": "for EoC healing",
+        "to_wound": "laceration_head_1",
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "time": [ "2 minutes", "2 minutes" ],
+        "message": "The torn skin on your %s stops bleeding."
+      }
+    ],
+    "whitelist_body_part_types": [ "head" ],
+    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
+  },
+  {
+    "id": "bleeding_laceration_head_2",
+    "type": "wound",
+    "name": { "str": "bleeding badly torn skin", "str_pl": "bleeding badly torn skin sections" },
+    "description": "A tender part of your skin has been hit hard enough to tear it open completely, causing blood to flow out.",
+    "weight": 20,
+    "limit": 8,
+    "damage_types": [ "bash" ],
+    "damage_required": [ 26, 34 ],
+    "pain": [ 20, 26 ],
+    "severity": "MAJOR",
+    "limb_scores": [
+      { "score": "manip", "mod": 0.4 },
+      { "score": "block", "mod": 0.4 },
+      { "score": "grip", "mod": 0.4 },
+      { "score": "lift", "mod": 0.4 },
+      { "score": "swim", "mod": 0.4 },
+      { "score": "crawl", "mod": 0.4 },
+      { "score": "balance", "mod": 0.35 },
+      { "score": "footing", "mod": 0.35 }
+    ],
+    "mod_values": [
+      { "type": "BLEED", "rate": "2 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -17 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -17 }
+    ],
+    "periodic_message": { "message": "The badly torn skin on your %s is bleeding!", "rate": "40 seconds" },
+    "progress_timer": [
+      {
+        "//": "for EoC healing",
+        "to_wound": "laceration_head_2",
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "time": [ "2 minutes", "2 minutes" ],
+        "message": "The badly torn skin on your %s stops bleeding."
+      }
+    ],
+    "whitelist_body_part_types": [ "head" ],
+    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
+  },
+  {
+    "id": "bone_fractured_head",
+    "type": "wound",
+    "name": { "str": "skull fracture" },
+    "description": "You have a hairline fracture in your skull.  Additional damage would lead to certain death.  All you can do is wait for it to heal.",
+    "weight": 40,
+    "damage_types": [ "bash" ],
+    "damage_required": [ 35, 59 ],
+    "severity": "CRITICAL",
+    "pain": [ 35, 45 ],
+    "wound_progression": [ { "id": "bone_broken_head", "chance": 95 } ],
+    "flags": [ "BONE_WOUND" ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.4 },
+      { "score": "block", "mod": 0.4 },
+      { "score": "grip", "mod": 0.4 },
+      { "score": "lift", "mod": 0.4 },
+      { "score": "swim", "mod": 0.4 },
+      { "score": "crawl", "mod": 0.4 },
+      { "score": "balance", "mod": 0.35 },
+      { "score": "footing", "mod": 0.35 }
+    ],
+    "blacklist_flag": [ "MEND_ALL" ],
+    "whitelist_body_part_types": [ "head" ],
+    "progress_timer": [
+      {
+        "time": [ "15 days", "20 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ],
+        "message": "Your %s feels better."
+      }
+    ],
+    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "BONELESS", "NON_FLESH_LIMB" ]
+  },
+  {
+    "id": "bone_broken_head",
+    "type": "wound",
+    "name": { "str": "catastrophic head wound" },
+    "description": "Your head has been catastrophically damaged by some blunt force.  <color_red>Death approaches</color>.",
+    "weight": 40,
+    "limit": 2,
+    "damage_types": [ "bash" ],
+    "damage_required": [ 60, 9999 ],
+    "pain": [ 40, 49 ],
+    "flags": [ "BONE_WOUND" ],
+    "limb_scores": [
+      { "score": "manip", "mod": 1 },
+      { "score": "block", "mod": 1 },
+      { "score": "grip", "mod": 1 },
+      { "score": "lift", "mod": 1 },
+      { "score": "swim", "mod": 1 },
+      { "score": "crawl", "mod": 1 },
+      { "score": "balance", "mod": 1 },
+      { "score": "footing", "mod": 1 },
+      { "score": "move_speed", "mod": 1 },
+      { "score": "consume_liquid", "mod": 1 },
+      { "score": "consume_solid", "mod": 1 },
+      { "score": "breathing", "mod": 1 },
+      { "score": "vision", "mod": 1 },
+      { "score": "night_vis", "mod": 1 },
+      { "score": "reaction", "mod": 1 }
+    ],
+    "mod_values": [
+      { "type": "BLEED", "rate": "1 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -5000 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -5000 }
+    ],
+    "periodic_message": { "message": "Your %s is bleeding!", "rate": "1 seconds" },
+    "blacklist_flag": [ "MEND_ALL" ],
+    "whitelist_body_part_types": [ "head" ],
+    "progress_timer": [
+      {
+        "//": "for EoC healing",
+        "to_wound": "bone_fractured_head",
+        "time": [ "52 minutes", "52 minutes" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "message": "You've somehow recovered from your catastrophic head wound!?  Phew!"
+      }
+    ],
+    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "BONELESS", "NON_FLESH_LIMB" ]
+  },
+  {
+    "id": "laceration_head_1",
+    "copy-from": "bleeding_laceration_head_1",
+    "type": "wound",
+    "name": { "str": "torn skin" },
+    "description": "Your skin has been torn open, but the bleeding has stopped.  You should keep it clean and bandaged.",
+    "weight": 0,
+    "mod_values": [  ],
+    "progress_timer": [ { "time": [ "5 days", "9 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ] } ],
+    "periodic_message": {  },
+    "wound_progression": [ { "id": "bleeding_laceration_head_1", "chance": 40 } ]
+  },
+  {
+    "id": "laceration_head_2",
+    "copy-from": "bleeding_laceration_head_2",
+    "type": "wound",
+    "name": { "str": "badly torn skin" },
+    "description": "Your skin has been ripped open, but you've managed to staunch the bleeding.  You should keep it clean and bandaged.",
+    "weight": 0,
+    "mod_values": [  ],
+    "progress_timer": [
+      {
+        "to_wound": "laceration_head_1",
+        "time": [ "4 days", "7 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The badly torn skin on your %s has started to close up."
+      }
+    ],
+    "periodic_message": {  },
+    "wound_progression": [ { "id": "bleeding_laceration_head_2", "chance": 45 } ]
+  },
+  {
+    "id": "bruise_torso_1",
+    "type": "wound",
+    "name": { "str_sp": "light bruising" },
+    "description": "A small patch of your skin has been left off color and slightly tender.",
+    "weight": 50,
+    "limit": 8,
+    "damage_types": [ "bash" ],
+    "damage_required": [ 1, 10 ],
+    "pain": [ 1, 2 ],
+    "progress_timer": [ { "time": [ "2 days", "4 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ] } ],
+    "wound_progression": [ { "id": "bruise_torso_2", "chance": 50 } ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.05 },
+      { "score": "block", "mod": 0.05 },
+      { "score": "grip", "mod": 0.05 },
+      { "score": "lift", "mod": 0.05 },
+      { "score": "swim", "mod": 0.05 },
+      { "score": "crawl", "mod": 0.02 },
+      { "score": "balance", "mod": 0.02 },
+      { "score": "footing", "mod": 0.02 }
+    ],
+    "blacklist_flag": [ "BRUISE_IMMUNE" ],
+    "whitelist_body_part_types": [ "torso" ],
+    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
+  },
+  {
+    "id": "bruise_torso_2",
+    "type": "wound",
+    "name": { "str_sp": "bruising" },
+    "description": "Parts of your skin are a light reddish color, and it's rather tender to the touch.",
+    "weight": 40,
+    "limit": 8,
+    "damage_types": [ "bash" ],
+    "damage_required": [ 10, 14 ],
+    "pain": [ 5, 8 ],
+    "wound_progression": [ { "id": "bruise_torso_3", "chance": 70 } ],
+    "progress_timer": [
+      {
+        "to_wound": "bruise_torso_1",
+        "time": [ "2 days", "3 days 12 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The bruising on your %s is faint now, and will soon disappear."
+      }
+    ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.1 },
+      { "score": "block", "mod": 0.1 },
+      { "score": "grip", "mod": 0.1 },
+      { "score": "lift", "mod": 0.1 },
+      { "score": "swim", "mod": 0.1 },
+      { "score": "crawl", "mod": 0.05 },
+      { "score": "balance", "mod": 0.05 },
+      { "score": "footing", "mod": 0.05 }
+    ],
+    "blacklist_flag": [ "BRUISE_IMMUNE" ],
+    "whitelist_body_part_types": [ "torso" ],
+    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
+  },
+  {
+    "id": "bruise_torso_3",
+    "type": "wound",
+    "name": { "str_sp": "heavy bruising" },
+    "description": "The skin here is a deep purple, and a sharp painful jolt shoots through you whenever you touch the area.",
+    "weight": 40,
+    "limit": 8,
+    "damage_types": [ "bash" ],
+    "damage_required": [ 15, 25 ],
+    "pain": [ 10, 15 ],
+    "wound_progression": [ { "id": "bruise_torso_4", "chance": 70 }, { "id": "bleeding_laceration_1", "chance": 50 } ],
+    "progress_timer": [
+      {
+        "to_wound": "bruise_torso_2",
+        "time": [ "2 days 12 hours", "4 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The heavy bruising on your %s has lessened in color, and is no longer as painful."
+      }
+    ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.2 },
+      { "score": "block", "mod": 0.2 },
+      { "score": "grip", "mod": 0.2 },
+      { "score": "lift", "mod": 0.2 },
+      { "score": "swim", "mod": 0.2 },
+      { "score": "crawl", "mod": 0.2 },
+      { "score": "balance", "mod": 0.15 },
+      { "score": "footing", "mod": 0.15 }
+    ],
+    "blacklist_flag": [ "BRUISE_IMMUNE" ],
+    "whitelist_body_part_types": [ "torso" ],
+    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
+  },
+  {
+    "id": "bruise_torso_4",
+    "type": "wound",
+    "name": { "str_sp": "severe bruising" },
+    "description": "The skin here is a terrifying patchwork of red, purple, blue, and almost black.  Every small movement and touch brings aftershocks of pain to the area you can feel all the way to your bones.  Getting hit again here could be very bad.",
+    "weight": 40,
+    "limit": 8,
+    "damage_types": [ "bash" ],
+    "damage_required": [ 26, 34 ],
+    "pain": [ 16, 21 ],
+    "wound_progression": [ { "id": "bone_fractured_torso", "chance": 50 }, { "id": "bleeding_laceration_2", "chance": 80 } ],
+    "progress_timer": [
+      {
+        "to_wound": "bruise_torso_3",
+        "time": [ "3 days", "4 days 12 hours" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "It still hurts quite a bit, but the color on your %s has faded and the pain lessened somewhat."
+      }
+    ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.3 },
+      { "score": "block", "mod": 0.3 },
+      { "score": "grip", "mod": 0.3 },
+      { "score": "lift", "mod": 0.3 },
+      { "score": "swim", "mod": 0.3 },
+      { "score": "crawl", "mod": 0.3 },
+      { "score": "balance", "mod": 0.25 },
+      { "score": "footing", "mod": 0.25 }
+    ],
+    "blacklist_flag": [ "BRUISE_IMMUNE" ],
+    "whitelist_body_part_types": [ "torso" ],
+    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
+  },
+  {
+    "id": "bleeding_laceration_torso_1",
+    "type": "wound",
+    "name": { "str": "bleeding torn skin", "str_pl": "bleeding torn skin sections" },
+    "description": "A tender part of your skin has been hit hard enough to tear it open.  It's bleeding.",
+    "weight": 20,
+    "limit": 8,
+    "damage_types": [ "bash" ],
+    "damage_required": [ 20, 25 ],
+    "pain": [ 14, 20 ],
+    "severity": "MAJOR",
+    "wound_progression": [ { "id": "bleeding_laceration_torso_2", "chance": 70 } ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.3 },
+      { "score": "block", "mod": 0.3 },
+      { "score": "grip", "mod": 0.3 },
+      { "score": "lift", "mod": 0.3 },
+      { "score": "swim", "mod": 0.3 },
+      { "score": "crawl", "mod": 0.3 },
+      { "score": "balance", "mod": 0.25 },
+      { "score": "footing", "mod": 0.25 }
+    ],
+    "mod_values": [
+      { "type": "BLEED", "rate": "6 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -5 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -5 }
+    ],
+    "periodic_message": { "message": "The torn skin on your %s is bleeding!", "rate": "80 seconds" },
+    "progress_timer": [
+      {
+        "//": "for EoC healing",
+        "to_wound": "laceration_torso_1",
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "time": [ "2 minutes", "2 minutes" ],
+        "message": "The torn skin on your %s stops bleeding."
+      }
+    ],
+    "whitelist_body_part_types": [ "torso" ],
+    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
+  },
+  {
+    "id": "bleeding_laceration_torso_2",
+    "type": "wound",
+    "name": { "str": "bleeding badly torn skin", "str_pl": "bleeding badly torn skin sections" },
+    "description": "A tender part of your skin has been hit hard enough to tear it open completely, causing blood to flow out.",
+    "weight": 20,
+    "limit": 8,
+    "damage_types": [ "bash" ],
+    "damage_required": [ 26, 34 ],
+    "pain": [ 20, 26 ],
+    "severity": "MAJOR",
+    "limb_scores": [
+      { "score": "manip", "mod": 0.4 },
+      { "score": "block", "mod": 0.4 },
+      { "score": "grip", "mod": 0.4 },
+      { "score": "lift", "mod": 0.4 },
+      { "score": "swim", "mod": 0.4 },
+      { "score": "crawl", "mod": 0.4 },
+      { "score": "balance", "mod": 0.35 },
+      { "score": "footing", "mod": 0.35 }
+    ],
+    "mod_values": [
+      { "type": "BLEED", "rate": "3 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -11 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -11 }
+    ],
+    "periodic_message": { "message": "The badly torn skin on your %s is bleeding!", "rate": "40 seconds" },
+    "progress_timer": [
+      {
+        "//": "for EoC healing",
+        "to_wound": "laceration_torso_2",
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "time": [ "2 minutes", "2 minutes" ],
+        "message": "The badly torn skin on your %s stops bleeding."
+      }
+    ],
+    "whitelist_body_part_types": [ "torso" ],
+    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
+  },
+  {
+    "id": "bone_fractured_torso",
+    "type": "wound",
+    "name": { "str": "cracked rib" },
+    "description": "There's a crack in one of your ribs.  Not much you can do except protect it from further damage and wait for it to heal.",
+    "weight": 40,
+    "damage_types": [ "bash" ],
+    "damage_required": [ 35, 59 ],
+    "pain": [ 35, 45 ],
+    "wound_progression": [ { "id": "bone_broken_torso", "chance": 95 } ],
+    "flags": [ "BONE_WOUND" ],
+    "limb_scores": [
+      { "score": "manip", "mod": 0.4 },
+      { "score": "block", "mod": 0.4 },
+      { "score": "grip", "mod": 0.4 },
+      { "score": "lift", "mod": 0.4 },
+      { "score": "swim", "mod": 0.4 },
+      { "score": "crawl", "mod": 0.4 },
+      { "score": "balance", "mod": 0.35 },
+      { "score": "footing", "mod": 0.35 },
+      { "score": "breathing", "mod": 0.1 }
+    ],
+    "blacklist_flag": [ "MEND_ALL" ],
+    "whitelist_body_part_types": [ "torso" ],
+    "progress_timer": [
+      {
+        "time": [ "15 days", "20 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ],
+        "message": "Your cracked rib has healed."
+      }
+    ],
+    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "BONELESS", "NON_FLESH_LIMB" ]
+  },
+  {
+    "id": "bone_broken_torso",
+    "type": "wound",
+    "name": { "str": "broken rib" },
+    "description": "One of your ribs has been broken.  Not much you can do except wait for it to heal.",
+    "weight": 40,
+    "limit": 12,
+    "damage_types": [ "bash" ],
+    "damage_required": [ 60, 9999 ],
+    "pain": [ 40, 49 ],
+    "flags": [ "BONE_WOUND" ],
+    "severity": "CRITICAL",
+    "limb_scores": [
+      { "score": "manip", "mod": 0.4 },
+      { "score": "block", "mod": 0.4 },
+      { "score": "grip", "mod": 0.4 },
+      { "score": "lift", "mod": 0.4 },
+      { "score": "swim", "mod": 0.4 },
+      { "score": "crawl", "mod": 0.4 },
+      { "score": "balance", "mod": 0.35 },
+      { "score": "footing", "mod": 0.35 },
+      { "score": "breathing", "mod": 0.2 }
+    ],
+    "blacklist_flag": [ "MEND_ALL" ],
+    "whitelist_body_part_types": [ "torso" ],
+    "progress_timer": [
+      {
+        "time": [ "21 days", "28 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ],
+        "message": "Your broken rib has healed."
+      }
+    ],
+    "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "BONELESS", "NON_FLESH_LIMB" ]
+  },
+  {
+    "id": "laceration_torso_1",
+    "copy-from": "bleeding_laceration_1",
+    "type": "wound",
+    "name": { "str": "torn skin" },
+    "description": "Your skin has been torn open, but the bleeding has stopped.  You should keep it clean and bandaged.",
+    "weight": 0,
+    "mod_values": [  ],
+    "progress_timer": [ { "time": [ "5 days", "9 days" ], "flags": [ "MAIN_TIMER", "NATURAL_HEALING", "DELETE_WOUND" ] } ],
+    "periodic_message": {  },
+    "wound_progression": [ { "id": "bleeding_laceration_torso_1", "chance": 40 } ]
+  },
+  {
+    "id": "laceration_torso_2",
+    "copy-from": "bleeding_laceration_2",
+    "type": "wound",
+    "name": { "str": "badly torn skin" },
+    "description": "Your skin has been ripped open, but you've managed to staunch the bleeding.  You should keep it clean and bandaged.",
+    "weight": 0,
+    "mod_values": [  ],
+    "progress_timer": [
+      {
+        "to_wound": "laceration_torso_1",
+        "time": [ "4 days", "7 days" ],
+        "flags": [ "MAIN_TIMER", "NATURAL_HEALING" ],
+        "message": "The badly torn skin on your %s has started to close up."
+      }
+    ],
+    "periodic_message": {  },
+    "wound_progression": [ { "id": "bleeding_laceration_torso_2", "chance": 45 } ]
+  },
+  {
+    "id": "emergency_laceration_1",
+    "copy-from": "bleeding_laceration_1",
+    "type": "wound",
+    "name": { "str": "torn skin" },
+    "description": "The emergency bandage is applying pressure.  The bleeding should stop soon.",
+    "weight": 0,
+    "mod_values": [
+      { "type": "BLEED", "rate": "7 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -4 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -4 }
+    ],
+    "periodic_message": { "message": "", "rate": "999 hours" },
+    "progress_timer": [
+      {
+        "to_wound": "laceration_1",
+        "time": [ "2 minutes", "2 minutes" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
+        "message": "Your torn skin on your %s stops bleeding."
+      }
+    ],
+    "wound_progression": [ { "id": "bleeding_laceration_1", "chance": 100 } ]
+  },
+  {
+    "id": "emergency_laceration_torso_1",
+    "copy-from": "bleeding_laceration_torso_1",
+    "type": "wound",
+    "name": { "str": "torn skin" },
+    "description": "The emergency bandage is applying pressure.  The bleeding should stop soon.",
+    "weight": 0,
+    "mod_values": [
+      { "type": "BLEED", "rate": "7 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -4 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -4 }
+    ],
+    "periodic_message": { "message": "", "rate": "999 hours" },
+    "progress_timer": [
+      {
+        "to_wound": "laceration_torso_1",
+        "time": [ "2 minutes", "2 minutes" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
+        "message": "Your torn skin on your %s stops bleeding."
+      }
+    ],
+    "wound_progression": [ { "id": "bleeding_laceration_torso_1", "chance": 100 } ]
+  },
+  {
+    "id": "emergency_laceration_2",
+    "copy-from": "bleeding_laceration_2",
+    "type": "wound",
+    "name": { "str": "badly torn skin" },
+    "description": "The emergency bandage is applying pressure.  The bleeding should stop soon.",
+    "weight": 0,
+    "mod_values": [
+      { "type": "BLEED", "rate": "7 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -6 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -6 }
+    ],
+    "periodic_message": { "message": "", "rate": "999 hours" },
+    "progress_timer": [
+      {
+        "to_wound": "laceration_2",
+        "time": [ "2 minutes", "2 minutes" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
+        "message": "Your torn skin on your %s stops bleeding."
+      }
+    ],
+    "wound_progression": [ { "id": "bleeding_laceration_2", "chance": 100 } ]
+  },
+  {
+    "id": "emergency_laceration_torso_2",
+    "copy-from": "bleeding_laceration_torso_2",
+    "type": "wound",
+    "name": { "str": "badly torn skin" },
+    "description": "The emergency bandage is applying pressure.  The bleeding should stop soon.",
+    "weight": 0,
+    "mod_values": [
+      { "type": "BLEED", "rate": "6 seconds" },
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -6 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -6 }
+    ],
+    "periodic_message": { "message": "", "rate": "999 hours" },
+    "progress_timer": [
+      {
+        "to_wound": "laceration_torso_2",
+        "time": [ "2 minutes", "2 minutes" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
+        "message": "Your torn skin on your %s stops bleeding."
+      }
+    ],
+    "wound_progression": [ { "id": "bleeding_laceration_torso_2", "chance": 100 } ]
   }
 ]
