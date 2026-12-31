@@ -280,7 +280,7 @@
       { "point": [ 1, 1, 1 ], "overmap": "genius_loci_SE_roof_north" }
     ],
     "locations": [ "land" ],
-    "city_distance": [ 20, -1 ],
+    "city_distance": [ 4, -1 ],
     "city_sizes": [ 0, 20 ],
     "occurrences": [ 5, 100 ],
     "flags": [ "OVERMAP_UNIQUE", "WILDERNESS" ],
