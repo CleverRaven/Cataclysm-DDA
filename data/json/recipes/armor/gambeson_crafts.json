@@ -1330,7 +1330,7 @@
         [ "cotton_patchwork", 40 ],
         [ "felt_patch", 50 ],
         [ "wool_staple", 200 ],
-        [ "sinew", 200 ],
+        [ "sinew_thread", 200 ],
         [ "thread", 200 ],
         [ "yarn", 200 ],
         [ "plant_fibre", 200 ],

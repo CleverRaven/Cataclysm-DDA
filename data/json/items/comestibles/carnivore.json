@@ -612,7 +612,7 @@
   {
     "type": "ITEM",
     "subtypes": [ "COMESTIBLE" ],
-    "comestible_type": "FOOD",
+    "comestible_type": "INVALID",
     "id": "ruined_chunks",
     "//": "This item should not get any use whatsoever, it is merely conservation of mass and an attractor for carrion.",
     "symbol": "¨",

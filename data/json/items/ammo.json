@@ -234,10 +234,10 @@
   {
     "type": "ITEM",
     "subtypes": [ "AMMO" ],
-    "id": "sinew",
+    "id": "sinew_thread",
     "category": "spare_parts",
     "price": "0 cent",
-    "price_postapoc": "25 cent",
+    "price_postapoc": "1 cent",
     "name": { "str": "sinew" },
     "symbol": "=",
     "color": "light_red",
@@ -249,6 +249,25 @@
     "ammo_type": "thread",
     "count": 10,
     "stack_size": 200
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "COMESTIBLE" ],
+    "comestible_type": "INVALID",
+    "spoils_in": "4 days",
+    "id": "sinew",
+    "category": "spare_parts",
+    "price": "0 cent",
+    "price_postapoc": "0 cent",
+    "name": { "str": "raw tendon" },
+    "symbol": "=",
+    "color": "light_red",
+    "looks_like": "ruined_chunks",
+    "description": "A tendon and it surrounding tissues cut from a corpse.  With a lot of work, you could get a small amount of sinew out of this.",
+    "material": [ "flesh" ],
+    "//COMMENT": "This is intentionally rather 'small' on a per-item basis, for granularity.",
+    "volume": "50 ml",
+    "weight": "40 g"
   },
   {
     "type": "ITEM",

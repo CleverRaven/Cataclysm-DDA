@@ -57,7 +57,7 @@ static const itype_id itype_pebble( "pebble" );
 static const itype_id itype_reloaded_308( "reloaded_308" );
 static const itype_id itype_rock( "rock" );
 static const itype_id itype_sewing_kit( "sewing_kit" );
-static const itype_id itype_sinew( "sinew" );
+static const itype_id itype_sinew_thread( "sinew_thread" );
 static const itype_id itype_sling( "sling" );
 static const itype_id itype_slingshot( "slingshot" );
 static const itype_id itype_solder_wire( "solder_wire" );
@@ -187,7 +187,7 @@ TEST_CASE( "ammo_types", "[ammo][ammo_types]" )
 
     SECTION( "AMMO items themselves do NOT have ammo_types" ) {
         REQUIRE( item( itype_38_special ).is_ammo() );
-        REQUIRE( item( itype_sinew ).is_ammo() );
+        REQUIRE( item( itype_sinew_thread ).is_ammo() );
 
         // Ammo for guns
         CHECK_FALSE( has_ammo_types( item( itype_38_special ) ) );
@@ -195,7 +195,7 @@ TEST_CASE( "ammo_types", "[ammo][ammo_types]" )
         CHECK_FALSE( has_ammo_types( item( itype_bp_9mmfmj ) ) );
         CHECK_FALSE( has_ammo_types( item( itype_44magnum ) ) );
         // Not for guns but classified as ammo
-        CHECK_FALSE( has_ammo_types( item( itype_sinew ) ) );
+        CHECK_FALSE( has_ammo_types( item( itype_sinew_thread ) ) );
         CHECK_FALSE( has_ammo_types( item( itype_nail ) ) );
         CHECK_FALSE( has_ammo_types( item( itype_rock ) ) );
         CHECK_FALSE( has_ammo_types( item( itype_solder_wire ) ) );
