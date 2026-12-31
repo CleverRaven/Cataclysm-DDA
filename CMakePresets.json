@@ -7,52 +7,71 @@
   },
   "configurePresets": [
     {
-      "name": "windows-x64",
-      "binaryDir": "${sourceDir}/out/build/${presetName}",
-      "displayName": "Windows x64 MSYS2 (MinGW)",
-      "description": "Target Windows (64-bit) with the MingGW Win64 development environment.",
+      "name": "common",
+      "hidden": true,
+      "environment": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "True"
+      },
       "generator": "Ninja Multi-Config",
       "cacheVariables": {
-        "DYNAMIC_LINKING": "False",
-        "CURSES": "True", "LOCALIZE": "True", "TILES": "False", "SOUND": "False", "TESTS": "True",
-        "CMAKE_INSTALL_MESSAGE": "NEVER"
+        "CMAKE_INSTALL_MESSAGE": "NEVER",
+        "LOCALIZE": "True", "TESTS": "True",
+        "DYNAMIC_LINKING": "False"
+      }
+    },
+    {
+      "name": "curses",
+      "generator": "Ninja Multi-Config",
+      "hidden": true,
+      "cacheVariables": {
+        "CURSES": "True", "TILES": "False", "SOUND": "False"
+      }
+    },
+    {
+      "name": "tiles",
+      "generator": "Ninja Multi-Config",
+      "hidden": true,
+      "cacheVariables": {
+        "CURSES": "False", "TILES": "True", "SOUND": "True"
+      }
+    },
+    {
+      "name": "windows-x64",
+      "inherits": ["common", "curses"],
+      "binaryDir": "out/build/${presetName}",
+      "displayName": "Windows x64 MSYS2 (MinGW)",
+      "description": "Target Windows (64-bit) with the MingGW Win64 development environment.",
+      "cacheVariables": {
+        "CMAKE_MAKE_PROGRAM": "ninja.exe"
       }
     },
     {
       "name": "windows-x64-msvc",
-      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "inherits": ["windows-x64"],
+      "binaryDir": "out/build/${presetName}",
       "displayName": "Windows x64 MSVC",
       "description": "Target Windows (64-bit) with the Visual Studio development environment.",
-      "generator": "Visual Studio 17 2022",
       "cacheVariables": {
-        "DYNAMIC_LINKING": "False",
-        "CURSES": "True", "LOCALIZE": "True", "TILES": "False", "SOUND": "False", "TESTS": "True",
         "CMAKE_PROJECT_INCLUDE_BEFORE": "${sourceDir}/build-scripts/windows-tiles-sounds-x64-msvc.cmake",
         "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/build-scripts/MSVC.cmake",
-        "VCPKG_TARGET_TRIPLET": "x64-windows-static",
-        "CMAKE_INSTALL_MESSAGE": "NEVER"
+        "VCPKG_TARGET_TRIPLET": "x64-windows-static"
       }
     },
     {
       "name": "windows-tiles-sounds-x64",
-      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "inherits": ["tiles", "windows-x64"],
+      "binaryDir": "out/build/${presetName}",
       "displayName": "Windows Tiles Sounds x64 MSYS2 (MinGW)",
-      "description": "Target Windows (64-bit) with the MingGW Win64 development environment.",
-      "generator": "Ninja Multi-Config",
-      "cacheVariables": {
-        "DYNAMIC_LINKING": "False",
-        "CURSES": "False", "LOCALIZE": "True", "TILES": "True", "SOUND": "True", "TESTS": "True",
-        "CMAKE_INSTALL_MESSAGE": "NEVER"
-      }
+      "description": "Target Windows (64-bit) with the MingGW Win64 development environment."
     },
     {
       "name": "windows-tiles-sounds-x64-msvc",
-      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "inherits": ["common", "tiles"],
+      "binaryDir": "out/build/${presetName}",
       "displayName": "Windows Tiles Sounds x64 MSVC",
       "description": "Target Windows (64-bit) with the Visual Studio development environment.",
-      "generator": "Visual Studio 17 2022",
-      "inherits": "windows-tiles-sounds-x64",
       "cacheVariables": {
+        "CMAKE_MAKE_PROGRAM": "ninja.exe",
         "CMAKE_PROJECT_INCLUDE_BEFORE": "${sourceDir}/build-scripts/${presetName}.cmake",
         "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/build-scripts/MSVC.cmake",
         "VCPKG_TARGET_TRIPLET": "x64-windows-static"
@@ -60,15 +79,14 @@
     },
     {
       "name": "windows-tiles-sounds-x64-clang-cl",
-      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "binaryDir": "out/build/${presetName}",
       "displayName": "Windows Tiles Sounds x64 ClangCL",
       "description": "Target Windows (64-bit) with the ClangCL development environment.",
       "inherits": "windows-tiles-sounds-x64-msvc",
       "toolset": "CLangCL",
-      "environment": {
-        "CXXFLAGS": "-ftime-trace"
-      },
+      "generator": "Visual Studio 17 2022",
       "cacheVariables": {
+        "CMAKE_MAKE_PROGRAM": null,
         "CMAKE_PROJECT_INCLUDE_BEFORE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
         "CMAKE_TOOLCHAIN_FILE": null,
         "VCPKG_MANIFEST_DIR": "${sourceDir}/msvc-full-features",
@@ -77,34 +95,23 @@
     },
     {
       "name": "linux-x64",
-      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "inherits": ["common", "curses"],
+      "binaryDir": "out/build/${presetName}",
       "displayName": "Linux x64",
-      "description": "Target Linux (64-bit) with the GCC development environment.",
-      "generator": "Ninja Multi-Config",
-      "cacheVariables": {
-        "DYNAMIC_LINKING": "True",
-        "CURSES": "True", "LOCALIZE": "True", "TILES": "False", "SOUND": "False", "TESTS": "True",
-        "CMAKE_INSTALL_MESSAGE": "NEVER"
-      }
+      "description": "Target Linux (64-bit) with the GCC development environment."
     },
     {
       "name": "linux-tiles-sounds-x64",
-      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "inherits": ["tiles", "linux-x64"],
+      "binaryDir": "out/build/${presetName}",
       "displayName": "Linux Tiles Sounds x64",
-      "description": "Target Linux (64-bit) with the GCC development environment.",
-      "generator": "Ninja Multi-Config",
-      "cacheVariables": {
-        "DYNAMIC_LINKING": "True",
-        "CURSES": "False", "LOCALIZE": "True", "TILES": "True", "SOUND": "True", "TESTS": "True",
-        "CMAKE_INSTALL_MESSAGE": "NEVER"
-      }
+      "description": "Target Linux (64-bit) with the GCC development environment."
     },
     {
       "name": "linux-tiles-sounds-x64-vcpkg",
       "inherits": ["linux-tiles-sounds-x64"],
       "displayName": "Linux Tiles Sounds x64 VCPKG",
       "description": "Target Linux (64-bit) with the GCC development environment and VCPKG.",
-      "generator": "Ninja Multi-Config",
       "environment": {
         "VCPKG_ROOT": "/usr/local/vcpkg"
       },

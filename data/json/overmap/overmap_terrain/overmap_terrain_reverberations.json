@@ -228,5 +228,10 @@
     "see_cost": "high",
     "vision_levels": "underground_dirt",
     "travel_cost_type": "basement"
+  },
+  {
+    "type": "overmap_location",
+    "id": "containers_reverberation",
+    "terrains": [ "container_yard_inland_base_1_reverberation" ]
   }
 ]

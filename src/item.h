@@ -2393,7 +2393,7 @@ class item
         /**
         * Used by items that do not have actual coverage, but has to cover some location still (like tourniquets)
         */
-        std::optional<bodypart_str_id> get_pseudo_cover_location() const;
+        std::optional<bodypart_id> get_pseudo_cover_location() const;
         /**
          * Returns clothing layer for item.
          */
@@ -3377,10 +3377,10 @@ class item
         // "parent" will be self plus the required other ref for the item_location constructor
         VisitResponse visit_contents( const std::function<VisitResponse( const item_location & )> &func,
                                       const item_location &parent,
-                                      enum_bitset<pocket_type> allowed_pockets = { pocket_type::CONTAINER } );
+                                      enum_bitset<pocket_type> allowed_pockets = { pocket_type::CONTAINER, pocket_type::E_FILE_STORAGE } );
         VisitResponse visit_contents_legacy( const std::function<VisitResponse( item *, item * )> &func,
                                              item *parent,
-                                             enum_bitset<pocket_type> allowed_pockets = { pocket_type::CONTAINER } );
+                                             enum_bitset<pocket_type> allowed_pockets = { pocket_type::CONTAINER, pocket_type::E_FILE_STORAGE } );
         std::vector<const item *> items_with( const item_filter &filter ) const;
         bool has_quality( const quality_id &qual, int level = 1, int qty = 1 ) const;
         bool has_item_with( const std::function<bool( const item & )> &filter ) const;
@@ -3500,10 +3500,10 @@ class item
                                const item_location &loc, float insulation,
                                temperature_flag flag, float spoil_modifier, bool watertight_container );
         void iterate_covered_body_parts_internal( side s,
-                const std::function<void( const bodypart_str_id & )> &cb,
+                const std::function<void( const bodypart_id & )> &cb,
                 bool check_ablative_armor = true ) const;
         void iterate_covered_sub_body_parts_internal( side s,
-                const std::function<void( const sub_bodypart_str_id & )> &cb,
+                const std::function<void( const sub_bodypart_id & )> &cb,
                 bool check_ablative_armor = true ) const;
         /**
          * Calculate the thermal energy and temperature change of the item

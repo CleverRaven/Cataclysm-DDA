@@ -780,21 +780,8 @@ void explosion_iuse::info( const item &it, std::vector<iteminfo> &dump ) const
     dump.emplace_back( "TOOL", _( "Power at epicenter: " ), "<num> g of TNT", iteminfo::no_flags,
                        explosion.power );
 
-    const shrapnel_data &sd = explosion.shrapnel;
-    if( sd.casing_mass > 0 ) {
-
-        const float ratio = sd.casing_mass / units::to_gram<float>( it.weight() );
-
-        std::string casing_size;
-        if( ratio > 0.50f ) {
-            casing_size = colorize( _( "Vast" ), c_green );
-        } else if( ratio > 0.25f ) {
-            casing_size = colorize( _( "Moderate" ), c_yellow );
-        } else {
-            casing_size = colorize( _( "Little" ), c_red );
-        }
-
-        dump.emplace_back( "TOOL", _( "Shrapnel: " ), casing_size );
+    if( debug_mode ) {
+        dump.emplace_back( "TOOL", "Safe range: ", explosion.safe_range() );
     }
 }
 
@@ -810,7 +797,7 @@ void effect_data::deserialize( const JsonObject &jo )
 {
     mandatory( jo, false, "id", id );
     optional( jo, false, "duration", duration, 0_seconds );
-    optional( jo, false, "bp", bp, bodypart_str_id::NULL_ID() );
+    optional( jo, false, "bp", bp, bodypart_id::NULL_ID() );
     optional( jo, false, "permanent", permanent, false );
     optional( jo, false, "intensity", intensity, 0 );
 }
@@ -3699,8 +3686,8 @@ std::optional<int> heal_actor::use( Character *p, item_location &it, map *here,
     }
 
     Character &patient = get_patient( *p, here, pos );
-    const bodypart_str_id hpp = use_healing_item( *p, patient, *it, false ).id();
-    if( hpp == bodypart_str_id::NULL_ID() ) {
+    const bodypart_id hpp = use_healing_item( *p, patient, *it, false );
+    if( hpp == bodypart_id::NULL_ID() ) {
         return std::nullopt;
     }
 
@@ -3964,7 +3951,7 @@ static bodypart_id pick_part_to_heal(
         bodypart_id healed_part = patient.body_window( menu_header, force, precise,
                                   limb_power, head_bonus, torso_bonus,
                                   bleed_stop, bite_chance, infect_chance, bandage_power, disinfectant_power );
-        if( healed_part == bodypart_str_id::NULL_ID() ) {
+        if( healed_part == bodypart_id::NULL_ID() ) {
             return healed_part;
         }
 
@@ -4000,7 +3987,7 @@ static bodypart_id pick_part_to_heal(
 bodypart_id heal_actor::use_healing_item( Character &healer, Character &patient, item &it,
         bool force ) const
 {
-    bodypart_id healed = bodypart_str_id::NULL_ID();
+    bodypart_id healed = bodypart_id::NULL_ID();
     const int head_bonus = get_heal_value( healer, body_part_head );
     const int limb_power = get_heal_value( healer, body_part_arm_l );
     const int torso_bonus = get_heal_value( healer, body_part_torso );
@@ -4009,7 +3996,7 @@ bodypart_id heal_actor::use_healing_item( Character &healer, Character &patient,
         patient.add_msg_player_or_npc( m_bad,
                                        _( "Your biology is not compatible with that item." ),
                                        _( "<npcname>'s biology is not compatible with that item." ) );
-        return bodypart_str_id::NULL_ID().id(); // canceled
+        return bodypart_id::NULL_ID(); // canceled
     }
 
     if( healer.is_npc() ) {
@@ -4041,12 +4028,12 @@ bodypart_id heal_actor::use_healing_item( Character &healer, Character &patient,
             healed = pick_part_to_heal( healer, patient, menu_header, limb_power, head_bonus, torso_bonus,
                                         get_stopbleed_level( healer ), bite, infect, force, get_bandaged_level( healer ),
                                         get_disinfected_level( healer ) );
-            if( healed == bodypart_str_id::NULL_ID() ) {
+            if( healed == bodypart_id::NULL_ID() ) {
                 add_msg( m_info, _( "Never mind." ) );
-                return bodypart_str_id::NULL_ID().id(); // canceled
+                return bodypart_id::NULL_ID(); // canceled
             }
-            if( patient.has_wounds( healed.id() ) ) {
-                const std::vector<wound> &wounds = patient.wounds_on( healed.id() );
+            if( patient.has_wounds( healed ) ) {
+                const std::vector<wound> &wounds = patient.wounds_on( healed );
                 if( !std::any_of( wounds.begin(), wounds.end(), [&healer]( const wound & wd ) {
                 return wd.treatable_by( healer );
                 } ) ) {
@@ -4055,11 +4042,11 @@ bodypart_id heal_actor::use_healing_item( Character &healer, Character &patient,
                         query_yn( _( "You have wounds on this limb that won't be healed by this.  Continue?" ) ) ) {
                         return healed;
                     }
-                    return bodypart_str_id::NULL_ID().id();
+                    return bodypart_id::NULL_ID();
                 }
                 if( query_yn( _( "A wound on this limb can be treated.  Do you want to do that instead?" ) ) ) {
                     healer.pick_wound_fix( healed );
-                    return bodypart_str_id::NULL_ID().id();
+                    return bodypart_id::NULL_ID();
 
                 }
             }

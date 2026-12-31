@@ -10,7 +10,7 @@
     "symbol": "(",
     "color": "brown",
     "price": "45 USD",
-    "price_postapoc": "7 USD 50 cent",
+    "price_postapoc": "1 USD 50 cent",
     "longest_side": "60 cm",
     "material": [ "wood" ],
     "flags": [
@@ -20,7 +20,8 @@
       "WATER_FRIENDLY",
       "NEVER_JAMS",
       "BELTED",
-      "FRAGILE_MELEE"
+      "FRAGILE_MELEE",
+      "TRADER_AVOID"
     ],
     "skill": "throw",
     "min_strength": 6,

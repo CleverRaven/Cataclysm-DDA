@@ -1529,7 +1529,7 @@ int spell::bps_affected( ) const
 
 bool spell::bp_is_affected( const bodypart_id &bp ) const
 {
-    return type->affected_bps.test( bp.id() );
+    return type->affected_bps.test( bp );
 }
 
 void spell::create_field( const tripoint_bub_ms &at, Creature &caster ) const
@@ -2733,7 +2733,7 @@ bool known_magic::has_enough_energy( const Character &guy, const spell &sp ) con
             return current_vitamin_level >= cost + min_vitamin_level;
         }
         case magic_energy_type::hp:
-            for( const std::pair<const bodypart_str_id, bodypart> &elem : guy.get_body() ) {
+            for( const std::pair<const bodypart_id, bodypart> &elem : guy.get_body() ) {
                 if( elem.second.get_hp_cur() > cost ) {
                     return true;
                 }

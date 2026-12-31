@@ -457,10 +457,10 @@ class item_contents
          */
         VisitResponse visit_contents( const std::function<VisitResponse( const item_location & )> &func,
                                       const item_location &parent,
-                                      enum_bitset<pocket_type> allowed_pockets = { pocket_type::CONTAINER } );
+                                      enum_bitset<pocket_type> allowed_pockets = { pocket_type::CONTAINER, pocket_type::E_FILE_STORAGE } );
         VisitResponse visit_contents_legacy( const std::function<VisitResponse( item *, item * )> &func,
                                              item *parent,
-                                             enum_bitset<pocket_type> allowed_pockets = { pocket_type::CONTAINER } );
+                                             enum_bitset<pocket_type> allowed_pockets = { pocket_type::CONTAINER, pocket_type::E_FILE_STORAGE } );
         void remove_internal( const std::function<bool( item & )> &filter,
                               int &count, std::list<item> &res );
 

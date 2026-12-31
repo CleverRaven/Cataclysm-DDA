@@ -3616,8 +3616,8 @@
     "category": "armor",
     "name": { "str": "lunar veil" },
     "description": "A wide-brimmed helm anchoring a veil of faintly latticed cloth.  The metallic fibers diffuse light in soft gradients, dimming near the crescent-moon eye-slit.",
-    "weight": "4100 g",
-    "volume": "2450 ml",
+    "weight": "2370 g",
+    "volume": "800 ml",
     "price_postapoc": "150 USD",
     "symbol": "n",
     "color": "blue",
@@ -3631,14 +3631,14 @@
       {
         "covers": [ "head" ],
         "specifically_covers": [ "head_crown", "head_forehead" ],
-        "encumbrance": 10,
+        "encumbrance_modifiers": [ "WELL_SUPPORTED" ],
         "coverage": 100,
         "material": [ { "type": "nanotubes", "covered_by_mat": 100, "thickness": 9 } ]
       },
       {
         "covers": [ "head" ],
         "specifically_covers": [ "head_nape", "head_throat", "head_ear_r", "head_ear_l" ],
-        "encumbrance": 5,
+        "encumbrance_modifiers": [ "WELL_SUPPORTED" ],
         "coverage": 100,
         "material": [ { "type": "nanotubes", "covered_by_mat": 100, "thickness": 2.5 } ]
       },
@@ -3659,8 +3659,8 @@
     "category": "armor",
     "name": { "str": "lunar veil (lowered)", "str_pl": "lunar veils (lowered)" },
     "description": "A wide-brimmed helm; the veil of faintly latticed cloth gathered into a crinkled scarf.  The metallic fibers diffuse light in soft gradients.",
-    "weight": "3100 g",
-    "volume": "2450 ml",
+    "weight": "2370 g",
+    "volume": "800 ml",
     "price_postapoc": "150 USD",
     "symbol": "n",
     "color": "blue",
@@ -3669,14 +3669,14 @@
       {
         "covers": [ "head" ],
         "specifically_covers": [ "head_crown", "head_forehead" ],
-        "encumbrance": 10,
+        "encumbrance_modifiers": [ "WELL_SUPPORTED" ],
         "coverage": 100,
         "material": [ { "type": "nanotubes", "covered_by_mat": 100, "thickness": 9 } ]
       },
       {
         "covers": [ "head" ],
         "specifically_covers": [ "head_nape", "head_throat" ],
-        "encumbrance": 10,
+        "encumbrance_modifiers": [ "WELL_SUPPORTED" ],
         "coverage": 50,
         "material": [ { "type": "nanotubes", "covered_by_mat": 100, "thickness": 5 } ]
       }

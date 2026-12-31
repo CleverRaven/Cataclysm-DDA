@@ -231,7 +231,7 @@ struct mon_effect_data {
     // Whether the effect is permanent.
     bool permanent;
     bool affect_hit_bp;
-    bodypart_str_id bp;
+    bodypart_id bp;
     // The range of the durations (in turns) of the effect.
     std::pair<int, int> duration;
     // The range of the intensities of the effect.
@@ -583,6 +583,9 @@ struct mtype {
 
         // Do we indiscriminately attack characters, or should we wait until one annoys us?
         bool aggro_character = true;
+
+        // Hours, min and max, used for reanimation timers
+        std::pair<int, int> reanimation_hours = {7, 48};
 
         mtype();
         /**

@@ -400,7 +400,7 @@ class item_pocket
                                       enum_bitset<pocket_type> allowed_pockets );
         VisitResponse visit_contents_legacy( const std::function<VisitResponse( item *, item * )> &func,
                                              item *parent,
-                                             enum_bitset<pocket_type> allowed_pockets = { pocket_type::CONTAINER } );
+                                             enum_bitset<pocket_type> allowed_pockets = { pocket_type::CONTAINER, pocket_type::E_FILE_STORAGE } );
 
         void general_info( std::vector<iteminfo> &info, int pocket_number, bool disp_pocket_number ) const;
         void contents_info( std::vector<iteminfo> &info, int pocket_number, bool disp_pocket_number ) const;

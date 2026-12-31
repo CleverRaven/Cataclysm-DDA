@@ -15,7 +15,6 @@
 #include <vector>
 
 #include "body_part_set.h"
-#include "bodypart.h"
 #include "color.h"
 #include "item.h"
 #include "item_location.h"
@@ -37,6 +36,7 @@ class npc;
 class player_morale;
 struct bodygraph_info;
 struct damage_unit;
+struct encumbrance_data;
 
 struct item_penalties {
     std::vector<bodypart_id> body_parts_with_stacking_penalty;
@@ -115,7 +115,7 @@ class outfit
         // get the best blocking value with the flag that allows worn.
         item *best_shield();
         // find the best clothing weapon when unarmed modifies
-        item *current_unarmed_weapon( const sub_bodypart_str_id &contact_area );
+        item *current_unarmed_weapon( const sub_bodypart_id &contact_area );
         item_location first_item_covering_bp( Character &guy, bodypart_id bp );
         void inv_dump( std::vector<item *> &ret );
         void inv_dump( std::vector<const item *> &ret ) const;
@@ -155,7 +155,7 @@ class outfit
         bool is_wearing_active_power_armor() const;
         bool is_wearing_active_optcloak() const;
         ret_val<void> only_one_conflicts( const item &clothing ) const;
-        bool wears_tourniquet_at_bp( const bodypart_str_id &bp ) const;
+        bool wears_tourniquet_at_bp( const bodypart_id &bp ) const;
         bool one_per_layer_change_side( item &it, const Character &guy ) const;
         void one_per_layer_sidedness( item &clothing ) const;
         ret_val<void> check_rigid_conflicts( const item &clothing, side s ) const;

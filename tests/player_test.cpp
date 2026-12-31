@@ -56,7 +56,7 @@ static void temperature_check( Character *p, const int ambient_temp,
     units::temperature prev_temp = 0_K;
     units::temperature_delta prev_diff = 0_C_delta;
     for( int i = 0; i < 10000; i++ ) {
-        const units::temperature torso_temp_cur = p->get_part_temp_cur( bodypart_id( "torso" ) );
+        const units::temperature torso_temp_cur = p->get_part_temp_cur( body_part_torso );
         if( prev_diff != prev_temp - torso_temp_cur ) {
             prev_diff = prev_temp - torso_temp_cur;
         } else if( prev_temp == torso_temp_cur ) {
@@ -67,8 +67,8 @@ static void temperature_check( Character *p, const int ambient_temp,
     }
     const units::temperature high = target_temp + 0.2_C_delta;
     const units::temperature low = target_temp - 0.2_C_delta;
-    CHECK( low < p->get_part_temp_cur( bodypart_id( "torso" ) ) );
-    CHECK( high > p->get_part_temp_cur( bodypart_id( "torso" ) ) );
+    CHECK( low < p->get_part_temp_cur( body_part_torso ) );
+    CHECK( high > p->get_part_temp_cur( body_part_torso ) );
 }
 
 // Set the stage for a particular ambient and target temperature and run update_bodytemp() until
@@ -88,8 +88,8 @@ static void temperature_and_sweat_check( Character *p, const int ambient_temp,
     }
     const units::temperature high = target_temp + 0.2_C_delta;
     const units::temperature low = target_temp - 0.2_C_delta;
-    CHECK( low < p->get_part_temp_cur( bodypart_id( "torso" ) ) );
-    CHECK( high > p->get_part_temp_cur( bodypart_id( "torso" ) ) );
+    CHECK( low < p->get_part_temp_cur( body_part_torso ) );
+    CHECK( high > p->get_part_temp_cur( body_part_torso ) );
 }
 
 static void equip_clothing( Character *p, const itype_id &clothing )

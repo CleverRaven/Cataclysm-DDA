@@ -1236,53 +1236,31 @@
         ]
       },
       {
-        "foreach": "ids",
-        "target": "bodypart",
-        "var": { "context_val": "bodypart" },
-        "effect": [
-          {
-            "run_eocs": "EOC_REGEN_MUTATIONS_STOP_BLEEDING_WOUNDS_EFFECTS",
-            "variables": { "bodypart": { "context_val": "bodypart" } }
-          }
+        "math": [
+          "_minimum_healing_timer = ( time('6 h') + (vampire_total_tier_one_traits() * time('1 h') ) + (vampire_total_tier_two_traits() * time('90 m') ) + (vampire_total_tier_three_traits() * time('140 m') ) + (vampire_total_tier_four_traits_plus_potence() * time('220 m') ) + (vampire_total_tier_five_traits() * time('300 m') ) )"
         ]
       },
       {
-        "if": { "u_has_trait": "VAMPIRE" },
-        "then": {
-          "foreach": "ids",
-          "target": "bodypart",
-          "var": { "context_val": "bodypart" },
-          "effect": [
-            {
-              "run_eocs": "EOC_REGEN_MUTATIONS_CLEANING_WOUNDS_EFFECTS",
-              "variables": { "bodypart": { "context_val": "bodypart" } }
-            }
-          ]
-        }
+        "math": [
+          "_maximum_healing_timer = min( time('12 h') + (vampire_total_tier_one_traits() * time('1.5 h') ) + (vampire_total_tier_two_traits() * time('150 m') ) + (vampire_total_tier_three_traits() * time('250 m') ) + (vampire_total_tier_four_traits_plus_potence() * time('330 m') ) + (vampire_total_tier_five_traits() * time('440 m') ) )"
+        ]
       },
+      { "math": [ "_healing_pool = rng(_minimum_healing_timer, _maximum_healing_timer)" ] },
       {
-        "foreach": "ids",
-        "target": "bodypart",
-        "var": { "context_val": "bodypart" },
-        "effect": [
+        "if": { "u_has_trait": "DHAMPIR_TRAIT" },
+        "then": [
           {
-            "if": { "u_has_body_part": { "context_val": "bodypart" } },
-            "then": {
-              "run_eocs": "EOC_GENERIC_SUPERNATURAL_WOUND_HEALING",
-              "variables": {
-                "bodypart": { "context_val": "bodypart" },
-                "minimum_healing_pool": {
-                  "math": [
-                    "min((5 + (vampire_total_tier_one_traits() * 1) + (vampire_total_tier_two_traits() * 1.6) + (vampire_total_tier_three_traits() * 2.4) + (vampire_total_tier_four_traits_plus_potence() * 3.8) + (vampire_total_tier_five_traits() * 5)), 200)"
-                  ]
-                },
-                "maximum_healing_pool": {
-                  "math": [
-                    "min((15 + (vampire_total_tier_one_traits() * 2.25) + (vampire_total_tier_two_traits() * 3.6) + (vampire_total_tier_three_traits() * 5.4) + (vampire_total_tier_four_traits_plus_potence() * 8.5) + (vampire_total_tier_five_traits() * 11.25)), 450)"
-                  ]
-                }
-              }
-            }
+            "u_mod_wounds": { "math": [ "_healing_pool" ] },
+            "max_targets": 12,
+            "blacklist_bp_flags": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ],
+            "excluded_wound_flags": [ "BONE_WOUND" ]
+          }
+        ],
+        "else": [
+          {
+            "u_mod_wounds": { "math": [ "_healing_pool" ] },
+            "max_targets": 12,
+            "blacklist_bp_flags": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
           }
         ]
       }
@@ -2009,10 +1987,7 @@
               { "u_add_trait": "VAMPIRE_BAT_FORM_TRAITS" },
               { "u_add_trait": "ECHOLOCATION" },
               { "math": [ "u_calories('dont_affect_weariness': true) /= 4" ] },
-              {
-                "if": { "math": [ "u_characters_nearby('radius': 45, 'attitude': 'any') >= 1" ] },
-                "then": [ { "u_run_npc_eocs": [ "EOC_XE_NPC_FEEL_UNEASY_VIEWING_SHAPESHIFTING" ], "local": true, "npc_must_see": true } ]
-              },
+              { "run_eocs": "EOC_XE_NPC_FEEL_UNEASY_VIEWING_SHAPESHIFTING_CHECK" },
               {
                 "if": { "u_has_trait": "VAMPIRE_BAT_FORM_REFINEMENT_SWARM" },
                 "then": {
@@ -2086,10 +2061,7 @@
                 "u_message": "Your nose pushes out into a muzzle as you fall forward on all fours and let out a snarl.",
                 "type": "good"
               },
-              {
-                "if": { "math": [ "u_characters_nearby('radius': 45, 'attitude': 'any') >= 1" ] },
-                "then": [ { "u_run_npc_eocs": [ "EOC_XE_NPC_FEEL_UNEASY_VIEWING_SHAPESHIFTING" ], "local": true, "npc_must_see": true } ]
-              }
+              { "run_eocs": "EOC_XE_NPC_FEEL_UNEASY_VIEWING_SHAPESHIFTING_CHECK" }
             ],
             "false_effect": [
               { "u_message": "You don't have enough blood to transform into a wolf.", "type": "bad" },
@@ -2160,13 +2132,7 @@
               { "u_add_effect": "incorporeal", "duration": "PERMANENT" },
               { "math": [ "u_spell_level('vampire_mist_form_pass_through_doors_and_windows') = 0" ] },
               { "u_message": "Your body falls apart into billowing mist.", "type": "good" },
-              {
-                "if": { "math": [ "u_characters_nearby('radius': 45, 'attitude': 'any') >= 1" ] },
-                "then": [
-                  { "u_run_npc_eocs": [ "EOC_XE_NPC_GO_HOSTILE_VIEWING_SHAPESHIFTING" ], "local": true, "npc_must_see": true },
-                  { "u_cast_spell": { "id": "xe_shapeshifting_hostility_trigger" } }
-                ]
-              }
+              { "run_eocs": "EOC_XE_NPC_GO_HOSTILE_VIEWING_SHAPESHIFTING_CHECK" }
             ],
             "false_effect": [
               {

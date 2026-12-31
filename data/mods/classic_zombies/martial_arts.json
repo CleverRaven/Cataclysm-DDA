@@ -1,0 +1,116 @@
+[
+  {
+    "type": "martial_art",
+    "id": "style_brawling_evasion",
+    "name": { "str": "Evasion" },
+    "description": "You're used to hand-to-creature fighting and getting away from it as fast as possible.  You know how to maximize your chances of getting away from a conflict that you're forced into.",
+    "initiate": [ "You clench your fists and get ready to run.", "%s gets ready to run." ],
+    "priority": 1,
+    "autolearn": [ [ "melee", 1 ] ],
+    "arm_block": 1,
+    "nonstandard_block": 5,
+    "allow_all_weapons": true,
+    "static_buffs": [
+      {
+        "id": "buff_brawling_evasion_block",
+        "name": "Enhanced Blocking",
+        "description": "Combat experience has led to you being able to block multiple attacks at a time.\n\n+1 block attempt.",
+        "unarmed_allowed": true,
+        "melee_allowed": true,
+        "skill_requirements": [ { "name": "melee", "level": 5 } ],
+        "bonus_blocks": 1
+      }
+    ],
+    "onpause_buffs": [
+      {
+        "id": "buff_brawling_evasion_onpause",
+        "name": "Evasion",
+        "description": "You take a moment to prepare your stance before the enemy, getting ready to avoid their attacks.\n\n-1 accuracy, +1 dodge.  Lasts 2 turns.  Stacks 2 times.",
+        "unarmed_allowed": true,
+        "melee_allowed": true,
+        "skill_requirements": [ { "name": "melee", "level": 1 } ],
+        "max_stacks": 2,
+        "buff_duration": 2,
+        "flat_bonuses": [ { "stat": "hit", "scale": -1.0 }, { "stat": "dodge", "scale": 1.0 } ]
+      }
+    ],
+    "ondodge_buffs": [
+      {
+        "id": "buff_brawling_evasion_ondodge",
+        "name": "Escape",
+        "description": "You dodged that attack, it's time to get out of here.\n\n-10 move cost.",
+        "skill_requirements": [ { "name": "dodge", "level": 3 } ],
+        "unarmed_allowed": true,
+        "melee_allowed": true,
+        "buff_duration": 2,
+        "flat_bonuses": [ { "stat": "speed", "scale": 10.0 } ]
+      }
+    ],
+    "techniques": [
+      "tec_brawl_break_unarmed",
+      "tec_brawl_trip",
+      "tec_brawl_break_melee",
+      "tec_brawl_evasive_shove",
+      "tec_brawl_evasive_pull_down"
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_brawl_evasive_shove",
+    "name": "Shove",
+    "messages": [ "You shove %s", "<npcname> shoves %s" ],
+    "skill_requirements": [ { "name": "unarmed", "level": 1 } ],
+    "unarmed_allowed": true,
+    "melee_allowed": false,
+    "condition": {
+      "and": [
+        { "not": { "and": [ { "npc_has_flag": "GRAB_FILTER" }, { "u_has_flag": "GRAB" } ] } },
+        { "math": [ "u_val('size') + 1 >= n_val('size')" ] },
+        { "math": [ "u_val('size') - 1 <= n_val('size')" ] },
+        { "or": [ { "npc_bodytype": "angel" }, { "npc_bodytype": "human" } ] },
+        { "not": { "npc_has_effect": "downed" } },
+        { "or": [ { "not": { "npc_has_flag": "FLIES" } }, { "npc_has_flag": "DISABLE_FLIGHT" } ] }
+      ]
+    },
+    "condition_desc": "* Only works on a <info>non-downed humanoid</info> target of <info>similar</info> size incapable of flight who are <info>not grabbing you</info>",
+    "knockback_dist": 1,
+    "knockback_spread": 1,
+    "tech_effects": [ { "id": "staggered", "chance": 100, "duration": 2, "message": "" } ],
+    "mult_bonuses": [
+      { "stat": "damage", "type": "bash", "scale": 0.1 },
+      { "stat": "damage", "type": "cut", "scale": 0.1 },
+      { "stat": "damage", "type": "stab", "scale": 0.1 }
+    ],
+    "attack_vectors": [ "vector_punch" ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_brawl_evasive_pull_down",
+    "name": "Redirect",
+    "messages": [ "You deflect %s's attack and pull them past you", "After blocking %s's attack <npcname> pulls them past" ],
+    "skill_requirements": [ { "name": "unarmed", "level": 3 } ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "block_counter": true,
+    "crit_ok": true,
+    "side_switch": true,
+    "//condition": "Humanoids of similar size and no flying",
+    "condition": {
+      "and": [
+        { "math": [ "u_val('size') + 1 >= n_val('size')" ] },
+        { "math": [ "n_val('size') != 1" ] },
+        { "not": { "and": [ { "npc_has_flag": "GRAB_FILTER" }, { "u_has_flag": "GRAB" } ] } },
+        { "not": { "npc_has_effect": "downed" } },
+        { "or": [ { "npc_bodytype": "human" }, { "npc_bodytype": "angel" } ] },
+        { "not": { "u_has_worn_with_flag": "RESTRICT_HANDS" } },
+        { "not": { "u_has_wielded_with_flag": "ALWAYS_TWOHAND" } },
+        { "npc_has_flag": "CLUMSY_ATTACKS" },
+        { "or": [ { "not": { "npc_has_flag": "FLIES" } }, { "npc_has_flag": "DISABLE_FLIGHT" } ] }
+      ]
+    },
+    "condition_desc": "* Only works on a <info>non-downed humanoid</info> target of <info>similar or smaller</info> size incapable of flight, who attacks clumsily.  You cannot use it when <info>wielding a two-handed weapon</info>",
+    "stun_dur": 1,
+    "down_dur": 1,
+    "attack_vectors": [ "vector_null" ]
+  }
+]

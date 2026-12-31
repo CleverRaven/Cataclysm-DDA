@@ -651,6 +651,7 @@
   {
     "type": "effect_on_condition",
     "id": "EOC_LILIN_INSTANT_HEAL",
+    "//": "",
     "condition": {
       "and": [
         "u_is_outside",
@@ -660,7 +661,6 @@
       ]
     },
     "effect": [
-      { "math": [ "u_vitamin('lilin_ruach_vitamin') -= 1200 * lilin_has_ruach_efficiency()" ] },
       { "npc_message": "Your wounded flesh knits together in moments.", "type": "neutral" },
       {
         "foreach": "array",
@@ -673,20 +673,7 @@
           }
         ]
       },
-      {
-        "foreach": "ids",
-        "target": "bodypart",
-        "var": { "context_val": "bodypart" },
-        "effect": [
-          {
-            "if": { "u_has_body_part": { "context_val": "bodypart" } },
-            "then": {
-              "u_mod_wounds": { "math": [ "( (u_vitamin('lilin_ruach_vitamin') + 1200) * rng(30,60))" ] },
-              "target_part": { "context_val": "bodypart" }
-            }
-          }
-        ]
-      }
+      { "u_mod_wounds": { "math": [ "( (u_vitamin('lilin_ruach_vitamin') + 1200) * rng(30,60))" ] } }
     ],
     "false_effect": [
       {

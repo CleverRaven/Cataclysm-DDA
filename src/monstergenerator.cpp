@@ -746,7 +746,7 @@ mon_effect_data::mon_effect_data() :
     chance( 100.0f ),
     permanent( false ),
     affect_hit_bp( false ),
-    bp( bodypart_str_id::NULL_ID() ),
+    bp( bodypart_id::NULL_ID() ),
     duration( 1, 1 ),
     intensity( 0, 0 ) {}
 
@@ -756,7 +756,7 @@ void mon_effect_data::load( const JsonObject &jo )
     optional( jo, false, "chance", chance, 100.f );
     optional( jo, false, "permanent", permanent, false );
     optional( jo, false, "affect_hit_bp", affect_hit_bp, false );
-    optional( jo, false, "bp", bp, bodypart_str_id::NULL_ID() );
+    optional( jo, false, "bp", bp, bodypart_id::NULL_ID() );
     optional( jo, false, "message", message );
     // Support shorthand for a single value.
     if( jo.has_int( "duration" ) ) {
@@ -1209,6 +1209,10 @@ void mtype::load( const JsonObject &jo, const std::string_view src )
         optional( jop, was_loaded, "avoid_sharp", path_settings.avoid_sharp, false );
         optional( jop, was_loaded, "avoid_dangerous_fields", path_settings.avoid_dangerous_fields, false );
     }
+
+    // 7 and 48 are based on the previously hardcoded values.
+    // Due to int casting, there was an off by one bug in the old code so the default minimum is 7, not 6
+    optional( jo, was_loaded, "reanimation_hours", reanimation_hours, pair_reader<int, int> {}, {7, 48} );
 }
 
 void MonsterGenerator::load_species( const JsonObject &jo, const std::string &src )
@@ -1599,6 +1603,15 @@ void MonsterGenerator::check_monster_definitions() const
         }
 
         mon.weakpoints.check();
+
+        if( mon.reanimation_hours.first < 0 ) {
+            debugmsg( "Reanimation minimum time for %s is less than 0 (%d)", mon.id.str(),
+                      mon.reanimation_hours.first );
+        }
+        if( mon.reanimation_hours.second < mon.reanimation_hours.first ) {
+            debugmsg( "Reanimation maximum time for %s (%d) is less than minimum time (%d)", mon.id.str(),
+                      mon.reanimation_hours.second, mon.reanimation_hours.first );
+        }
     }
 }
 

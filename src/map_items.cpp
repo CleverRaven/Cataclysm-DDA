@@ -1803,8 +1803,8 @@ void map::reconcile_loaded_items_impl( const reconcile_scope scope,
         }
         return !wakeups.empty() && wakeups.has_any_for( it.uid().get_value() );
     };
-    // Direct CONTAINER pocket recursion rather than item::has_item_with, avoiding
-    // visit_internal_legacy's std::function indirection and std::set pocket_type lookups.
+    // Direct CONTAINER/E_FILE_STORAGE pocket recursion rather than item::has_item_with, avoiding
+    // visit_internal_legacy's std::function.
     const auto tree_needs_reconcile = [&item_needs_reconcile]( const auto & self,
     const item & it ) -> bool {
         if( item_needs_reconcile( it ) )
@@ -1813,7 +1813,8 @@ void map::reconcile_loaded_items_impl( const reconcile_scope scope,
         }
         for( const item_pocket &pocket : it.get_contents().get_all_pockets() )
         {
-            if( !pocket.is_type( pocket_type::CONTAINER ) ) {
+            if( !pocket.is_type( pocket_type::CONTAINER ) &&
+                !pocket.is_type( pocket_type::E_FILE_STORAGE ) ) {
                 continue;
             }
             for( const item &contained : pocket.get_contents() ) {

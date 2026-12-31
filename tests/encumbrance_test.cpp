@@ -2,7 +2,6 @@
 #include <string>
 #include <vector>
 
-#include "bodypart.h"
 #include "cata_catch.h"
 #include "character.h"
 #include "character_attire.h"

@@ -1005,7 +1005,7 @@ void player_morale::on_worn_item_washed( const item &it )
 
     if( covered.any() ) {
         for( const bodypart_id &bp : get_player_character().get_all_body_parts() ) {
-            if( covered.test( bp.id() ) ) {
+            if( covered.test( bp ) ) {
                 update_body_part( body_parts[bp] );
             }
         }
@@ -1019,13 +1019,13 @@ void player_morale::on_worn_item_washed( const item &it )
 void player_morale::on_effect_int_change( const efftype_id &eid, int intensity,
         const bodypart_id &bp )
 {
-    if( eid == effect_took_prozac && bp == bodypart_str_id::NULL_ID() ) {
+    if( eid == effect_took_prozac && bp == bodypart_id::NULL_ID() ) {
         set_prozac( intensity != 0 );
-    } else if( eid == effect_took_prozac_bad && bp == bodypart_str_id::NULL_ID() ) {
+    } else if( eid == effect_took_prozac_bad && bp == bodypart_id::NULL_ID() ) {
         set_prozac_bad( intensity != 0 );
-    } else if( eid == effect_cold && bp != bodypart_str_id::NULL_ID() ) {
+    } else if( eid == effect_cold && bp != bodypart_id::NULL_ID() ) {
         body_parts[bp].cold = intensity;
-    } else if( eid == effect_hot && bp != bodypart_str_id::NULL_ID() ) {
+    } else if( eid == effect_hot && bp != bodypart_id::NULL_ID() ) {
         body_parts[bp].hot = intensity;
     }
 }
@@ -1050,7 +1050,7 @@ void player_morale::set_worn( const item &it, bool worn )
 
     if( covered.any() ) {
         for( const bodypart_id &bp : get_player_character().get_all_body_parts() ) {
-            if( covered.test( bp.id() ) ) {
+            if( covered.test( bp ) ) {
                 update_body_part( body_parts[bp] );
             }
         }

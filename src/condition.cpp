@@ -344,11 +344,11 @@ void write_var_value( var_type type, const std::string &name, dialogue *d,
 
 static bodypart_id get_bp_from_str( const std::string &ctxt )
 {
-    bodypart_id bid = bodypart_str_id::NULL_ID();
+    bodypart_id bid = bodypart_id::NULL_ID();
     if( !ctxt.empty() ) {
         bid = bodypart_id( ctxt );
         if( !bid.is_valid() ) {
-            bid = bodypart_str_id::NULL_ID();
+            bid = bodypart_id::NULL_ID();
         }
     }
     return bid;
@@ -902,12 +902,12 @@ conditional_t::func f_has_any_wound( const JsonObject &jo, std::string_view memb
     optional( jo, false, "bodypart", bp );
 
     return [wounds_to_check, bp, is_npc]( const_dialogue const & d ) {
-        bodypart_id bid = bp.evaluate( d ).empty() ? bodypart_str_id::NULL_ID() :
+        bodypart_id bid = bp.evaluate( d ).empty() ? bodypart_id::NULL_ID() :
                           bodypart_id( bp.evaluate( d ) );
         for( const str_or_var &wd_id : wounds_to_check ) {
             wound_type_id wd( wd_id.evaluate( d ) );
 
-            if( bid == bodypart_str_id::NULL_ID() ) {
+            if( bid == bodypart_id::NULL_ID() ) {
                 if( d.const_actor( is_npc )->has_wound( wd ) ) {
                     return true;
                 }
@@ -1007,7 +1007,7 @@ conditional_t::func f_bodypart_is_bleeding( const JsonObject &jo, std::string_vi
     const bool check_sublimbs = jo.get_bool( "check_sublimbs", false );
 
     return [bp, severity_var, is_npc, check_sublimbs]( const_dialogue const & d ) {
-        bodypart_id bid = bp.evaluate( d ).empty() ? bodypart_str_id::NULL_ID() :
+        bodypart_id bid = bp.evaluate( d ).empty() ? bodypart_id::NULL_ID() :
                           bodypart_id( bp.evaluate( d ) );
         const std::string severity_str = severity_var.evaluate( d );
         wound_severity severity = wound_severity::MINOR;
@@ -1621,7 +1621,7 @@ conditional_t::func f_npc_service( const JsonObject &jo, std::string_view member
 {
     dbl_or_var dov = get_dbl_or_var( jo, member );
     return [is_npc, dov]( const_dialogue const & d ) {
-        return !d.const_actor( is_npc )->has_effect( effect_currently_busy, bodypart_str_id::NULL_ID() ) &&
+        return !d.const_actor( is_npc )->has_effect( effect_currently_busy, bodypart_id::NULL_ID() ) &&
                d.const_actor( false )->cash() >= dov.evaluate( d );
     };
 }
@@ -1629,7 +1629,7 @@ conditional_t::func f_npc_service( const JsonObject &jo, std::string_view member
 conditional_t::func f_npc_available( bool is_npc )
 {
     return [is_npc]( const_dialogue const & d ) {
-        return !d.const_actor( is_npc )->has_effect( effect_currently_busy, bodypart_str_id::NULL_ID() );
+        return !d.const_actor( is_npc )->has_effect( effect_currently_busy, bodypart_id::NULL_ID() );
     };
 }
 

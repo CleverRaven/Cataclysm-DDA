@@ -1,0 +1,38 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_XE_CHECK_FOR_NPCS_LEAVING_SUPERNATURALS",
+    "//": "For the moment, they just get the hell out of dodge.  Once more possible NPC interactions are possible, we can do more.",
+    "//2": "Every NPC that leaves triggers *another* check to see if NPCs leave.  We can assume they're talking to each other about how their boss is a monster.",
+    "eoc_type": "EVENT",
+    "required_event": "character_falls_asleep",
+    "condition": { "u_has_effect": "effect_xe_supernatural_npc_tempted_to_leave_trigger" },
+    "effect": [
+      { "u_message": "A check is being run to see if some of your followers leave.", "type": "debug" },
+      {
+        "u_run_npc_eocs": [
+          {
+            "id": "EOC_XE_CHECK_FOR_NPCS_LEAVING_SUPERNATURALS_NPC_CHECK",
+            "condition": "u_following",
+            "effect": [
+              { "message": "<u_name> is being checked to see if they'll abandon you.", "type": "debug" },
+              {
+                "if": {
+                  "x_in_y_chance": { "x": { "math": [ "u_effect_intensity('effect_xe_supernatural_npc_tempted_to_leave')" ] }, "y": 20 }
+                },
+                "then": [
+                  { "message": "Aware of your true nature, <u_name> has abandoned you.", "type": "bad" },
+                  { "u_lose_effect": "effect_xe_supernatural_npc_tempted_to_leave" },
+                  { "u_run_npc_eocs": [ "EOC_XE_CHECK_FOR_NPCS_LEAVING_SUPERNATURALS_NPC_CHECK" ], "local": true },
+                  { "u_die": { "remove_corpse": true, "supress_message": true } }
+                ],
+                "else": [ { "u_message": "<u_name> sticks with you, for now.", "type": "debug" } ]
+              }
+            ]
+          }
+        ],
+        "local": true
+      }
+    ]
+  }
+]

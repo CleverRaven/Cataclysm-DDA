@@ -452,7 +452,9 @@ std::vector<item *> read_only_visitable::items_with(
     return items_with_internal<item *>( *this, filter );
 }
 
-static constexpr enum_bitset<pocket_type> default_visit_pockets = { pocket_type::CONTAINER };
+static constexpr enum_bitset<pocket_type> default_visit_pockets = {
+    pocket_type::CONTAINER, pocket_type::E_FILE_STORAGE
+};
 
 template<typename Fn>
 static bool has_item_matching( const item &node, const Fn &filter )
@@ -461,7 +463,7 @@ static bool has_item_matching( const item &node, const Fn &filter )
         return true;
     }
     for( const item_pocket &pocket : node.get_contents().get_all_pockets() ) {
-        if( !pocket.is_type( pocket_type::CONTAINER ) ) {
+        if( !pocket.is_type( default_visit_pockets ) ) {
             continue;
         }
         for( const item &e : pocket.get_contents() ) {
@@ -481,7 +483,7 @@ static void collect_items_matching( const item &node, const Fn &filter,
         res.push_back( &node );
     }
     for( const item_pocket &pocket : node.get_contents().get_all_pockets() ) {
-        if( !pocket.is_type( pocket_type::CONTAINER ) ) {
+        if( !pocket.is_type( default_visit_pockets ) ) {
             continue;
         }
         for( const item &e : pocket.get_contents() ) {

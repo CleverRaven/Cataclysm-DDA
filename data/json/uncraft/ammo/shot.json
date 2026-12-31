@@ -8,6 +8,14 @@
     "components": [ [ [ "unprimed_shot_hull", 1 ] ], [ [ "shotgun_primer", 1 ] ], [ [ "gunpowder_shotgun", 11 ] ], [ [ "lead", 11 ] ] ]
   },
   {
+    "result": "reloaded_shot_00",
+    "type": "uncraft",
+    "activity_level": "MODERATE_EXERCISE",
+    "time": "1 s",
+    "qualities": [ { "id": "PULL", "level": 1 } ],
+    "components": [ [ [ "unprimed_shot_hull", 1 ] ], [ [ "shotgun_primer", 1 ] ], [ [ "gunpowder_shotgun", 11 ] ], [ [ "lead", 11 ] ] ]
+  },
+  {
     "result": "shot_beanbag",
     "type": "uncraft",
     "activity_level": "MODERATE_EXERCISE",
@@ -22,6 +30,14 @@
   },
   {
     "result": "shot_bird",
+    "type": "uncraft",
+    "activity_level": "MODERATE_EXERCISE",
+    "time": "1 s",
+    "qualities": [ { "id": "PULL", "level": 1 } ],
+    "components": [ [ [ "unprimed_shot_hull", 1 ] ], [ [ "shotgun_primer", 1 ] ], [ [ "gunpowder_shotgun", 15 ] ], [ [ "lead", 10 ] ] ]
+  },
+  {
+    "result": "reloaded_shot_bird",
     "type": "uncraft",
     "activity_level": "MODERATE_EXERCISE",
     "time": "1 s",

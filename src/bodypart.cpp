@@ -12,35 +12,46 @@
 #include "body_part_set.h"
 #include "calendar.h"
 #include "character.h"
+#include "condition.h"
 #include "creature.h"
 #include "debug.h"
+#include "dialogue.h"
+#include "dialogue_helpers.h"
+#include "effect_on_condition.h"
 #include "enum_conversions.h"
+#include "event.h"
+#include "event_bus.h"
 #include "flexbuffer_json.h"
 #include "generic_factory.h"
 #include "json.h"
 #include "localized_comparator.h"
 #include "magic_enchantment.h"
+#include "map.h"
 #include "messages.h"
 #include "pimpl.h"
 #include "rng.h"
 #include "string_formatter.h"
 #include "subbodypart.h"
+#include "talker.h"
 #include "translations.h"
 #include "type_id.h"
 #include "wound.h"
 
-const bodypart_str_id body_part_arm_l( "arm_l" );
-const bodypart_str_id body_part_arm_r( "arm_r" );
-const bodypart_str_id body_part_eyes( "eyes" );
-const bodypart_str_id body_part_foot_l( "foot_l" );
-const bodypart_str_id body_part_foot_r( "foot_r" );
-const bodypart_str_id body_part_hand_l( "hand_l" );
-const bodypart_str_id body_part_hand_r( "hand_r" );
-const bodypart_str_id body_part_head( "head" );
-const bodypart_str_id body_part_leg_l( "leg_l" );
-const bodypart_str_id body_part_leg_r( "leg_r" );
-const bodypart_str_id body_part_mouth( "mouth" );
-const bodypart_str_id body_part_torso( "torso" );
+const bodypart_id body_part_arm_l( "arm_l" );
+const bodypart_id body_part_arm_r( "arm_r" );
+const bodypart_id body_part_eyes( "eyes" );
+const bodypart_id body_part_foot_l( "foot_l" );
+const bodypart_id body_part_foot_r( "foot_r" );
+const bodypart_id body_part_hand_l( "hand_l" );
+const bodypart_id body_part_hand_r( "hand_r" );
+const bodypart_id body_part_head( "head" );
+const bodypart_id body_part_leg_l( "leg_l" );
+const bodypart_id body_part_leg_r( "leg_r" );
+const bodypart_id body_part_mouth( "mouth" );
+const bodypart_id body_part_torso( "torso" );
+
+static const wound_flag_id json_flag_DELETE_WOUND( "DELETE_WOUND" );
+static const wound_flag_id json_flag_KILL_CHARACTER( "KILL_CHARACTER" );
 
 side opposite_side( side s )
 {
@@ -109,7 +120,7 @@ generic_factory<body_part_type> body_part_factory( "body part" );
 generic_factory<limb_score> limb_score_factory( "limb score" );
 
 // groups all the bodypart into a shared bucket
-std::unordered_map<bodypart_str_id, std::vector<bodypart_str_id>> combined_similar_bodyparts;
+std::unordered_map<bodypart_id, std::vector<bodypart_id>> combined_similar_bodyparts;
 
 } // namespace
 
@@ -162,13 +173,6 @@ bool string_id<body_part_type>::is_valid() const
     return body_part_factory.is_valid( *this );
 }
 
-/** @relates int_id */
-template<>
-bool int_id<body_part_type>::is_valid() const
-{
-    return body_part_factory.is_valid( *this );
-}
-
 /**@relates string_id*/
 template<>
 const body_part_type &string_id<body_part_type>::obj() const
@@ -176,34 +180,9 @@ const body_part_type &string_id<body_part_type>::obj() const
     return body_part_factory.obj( *this );
 }
 
-/** @relates int_id */
-template<>
-const body_part_type &int_id<body_part_type>::obj() const
+const bodypart_id &convert_bp( body_part bp )
 {
-    return body_part_factory.obj( *this );
-}
-
-/** @relates int_id */
-template<>
-const bodypart_str_id &int_id<body_part_type>::id() const
-{
-    return body_part_factory.convert( *this );
-}
-
-/**@relates string_id*/
-template<>
-bodypart_id string_id<body_part_type>::id() const
-{
-    return body_part_factory.convert( *this, bodypart_id( 0 ) );
-}
-
-/** @relates int_id */
-template<>
-int_id<body_part_type>::int_id( const string_id<body_part_type> &id ) : _id( id.id() ) {}
-
-const bodypart_str_id &convert_bp( body_part bp )
-{
-    static const std::vector<bodypart_str_id> body_parts = {
+    static const std::vector<bodypart_id> body_parts = {
         body_part_torso,
         body_part_head,
         body_part_eyes,
@@ -216,7 +195,7 @@ const bodypart_str_id &convert_bp( body_part bp )
         body_part_leg_r,
         body_part_foot_l,
         body_part_foot_r,
-        bodypart_str_id::NULL_ID(),
+        bodypart_id::NULL_ID(),
     };
     if( bp > num_bp || bp < bp_torso ) {
         debugmsg( "Invalid body part token %d", bp );
@@ -249,18 +228,18 @@ bool body_part_type::has_flag( const json_character_flag &flag ) const
 sub_bodypart_id body_part_type::random_sub_part( bool secondary ) const
 {
     int total_weight = 0;
-    for( const sub_bodypart_str_id &bp : sub_parts ) {
+    for( const sub_bodypart_id &bp : sub_parts ) {
         // filter for secondary sub locations
         if( secondary == bp->secondary ) {
             total_weight += bp->max_coverage;
         }
     }
     int roll = rng( 1, total_weight );
-    for( const sub_bodypart_str_id &bp : sub_parts ) {
+    for( const sub_bodypart_id &bp : sub_parts ) {
         // filter for secondary sub locations
         if( secondary == bp->secondary ) {
             if( roll <= bp->max_coverage ) {
-                return bp.id();
+                return bp;
             }
             roll = roll - bp->max_coverage;
         }
@@ -541,7 +520,7 @@ void body_part_type::finalize()
 void body_part_type::check_consistency()
 {
     for( const body_part bp : all_body_parts ) {
-        const bodypart_str_id &legacy_bp = convert_bp( bp );
+        const bodypart_id &legacy_bp = convert_bp( bp );
         if( !legacy_bp.is_valid() ) {
             debugmsg( "Mandatory body part %s was not loaded", legacy_bp.c_str() );
         }
@@ -608,8 +587,8 @@ void body_part_type::check() const
 
     // Check that connected_to leads eventually to the root bodypart (currently always head),
     // without any loops
-    std::unordered_set<bodypart_str_id> visited = { id };
-    bodypart_str_id next = connected_to;
+    std::unordered_set<bodypart_id> visited = { id };
+    bodypart_id next = connected_to;
     while( !visited.count( next ) ) {
         visited.insert( next );
         next = next->connected_to;
@@ -683,17 +662,17 @@ std::set<translation, localized_comparator> body_part_type::consolidate(
     //first try to compress sets of sub body parts together into a full limb
     for( size_t i = 0; i < covered.size(); i++ ) {
         const sub_bodypart_id &sbp = covered[i];
-        if( sbp == sub_bodypart_str_id::NULL_ID() ) {
+        if( sbp == sub_bodypart_id::NULL_ID() ) {
             // if we have already covered this continue
             continue;
         }
 
         // try to find all matching sublimbs from the parent
         bool found_all = true;
-        for( const sub_bodypart_str_id &searching : sbp->parent->sub_parts ) {
+        for( const sub_bodypart_id &searching : sbp->parent->sub_parts ) {
             //skip secondary locations for this
             if( !searching->secondary &&
-                std::find( covered.begin(), covered.end(), searching.id() ) == covered.end() ) {
+                std::find( covered.begin(), covered.end(), searching ) == covered.end() ) {
                 found_all = false;
                 break;
             }
@@ -704,10 +683,10 @@ std::set<translation, localized_comparator> body_part_type::consolidate(
         if( found_all ) {
             full_bps.emplace_back( sbp->parent );
             // set the initial to a skipped value
-            for( const sub_bodypart_str_id &searching : sbp->parent->sub_parts ) {
+            for( const sub_bodypart_id &searching : sbp->parent->sub_parts ) {
                 if( !searching->secondary ) {
-                    auto sbp_it = std::find( covered.begin(), covered.end(), searching.id() );
-                    *sbp_it = sub_bodypart_str_id::NULL_ID();
+                    auto sbp_it = std::find( covered.begin(), covered.end(), searching );
+                    *sbp_it = sub_bodypart_id::NULL_ID();
                 }
             }
         }
@@ -717,12 +696,12 @@ std::set<translation, localized_comparator> body_part_type::consolidate(
     for( size_t i = 0; i < full_bps.size(); i++ ) {
         const bodypart_id &bp = full_bps[i];
 
-        if( bp == bodypart_str_id::NULL_ID().id() ) {
+        if( bp == bodypart_id::NULL_ID() ) {
             //its already been covered
             continue;
         }
         // bodyparts with no opposite are their own opposite
-        if( bp->opposite_part.id() == bp ) {
+        if( bp->opposite_part == bp ) {
             // if no opposite don't look for one
             to_return.insert( bp->name_as_heading );
             continue;
@@ -734,20 +713,20 @@ std::set<translation, localized_comparator> body_part_type::consolidate(
             continue;
         }
 
-        *bp_itt = bodypart_str_id::NULL_ID().id();
+        *bp_itt = bodypart_id::NULL_ID();
         to_return.insert( bp->name_as_heading_multiple );
 
     }
 
     for( size_t i = 0; i < covered.size(); i++ ) {
         const sub_bodypart_id &sbp = covered[i];
-        if( sbp == sub_bodypart_str_id::NULL_ID() ) {
+        if( sbp == sub_bodypart_id::NULL_ID() ) {
             // if we have already covered this value as a pair continue
             continue;
         }
         sub_bodypart_id temp;
         // if our sub part has an opposite
-        if( sbp->opposite != sub_bodypart_str_id::NULL_ID() && sbp->opposite != sbp.id() ) {
+        if( sbp->opposite != sub_bodypart_id::NULL_ID() && sbp->opposite != sbp ) {
             temp = sbp->opposite;
         } else {
             // if it doesn't have an opposite add it to the return vector alone and continue
@@ -763,7 +742,7 @@ std::set<translation, localized_comparator> body_part_type::consolidate(
                 to_return.insert( sbp->name_multiple );
                 found = true;
                 // set the found part to a null value
-                sbp_it = sub_bodypart_str_id::NULL_ID();
+                sbp_it = sub_bodypart_id::NULL_ID();
                 break;
             }
         }
@@ -785,12 +764,12 @@ std::set<translation, localized_comparator> body_part_type::consolidate(
     for( size_t i = 0; i < covered.size(); i++ ) {
         const bodypart_id &bp = covered[i];
 
-        if( bp == bodypart_str_id::NULL_ID().id() ) {
+        if( bp == bodypart_id::NULL_ID() ) {
             //its already been covered
             continue;
         }
         // bodyparts with no opposite are their own opposite
-        if( bp->opposite_part.id() == bp ) {
+        if( bp->opposite_part == bp ) {
             // if no opposite don't look for one
             to_return.insert( bp->name_as_heading );
             continue;
@@ -802,14 +781,14 @@ std::set<translation, localized_comparator> body_part_type::consolidate(
             continue;
         }
 
-        *bp_itt = bodypart_str_id::NULL_ID().id();
+        *bp_itt = bodypart_id::NULL_ID();
         to_return.insert( bp->name_as_heading_multiple );
     }
 
     return to_return;
 }
 
-std::vector<bodypart_str_id> body_part_type::get_all_combined_similar_bodyparts() const
+std::vector<bodypart_id> body_part_type::get_all_combined_similar_bodyparts() const
 {
     const auto found = combined_similar_bodyparts.find( id );
 
@@ -817,7 +796,7 @@ std::vector<bodypart_str_id> body_part_type::get_all_combined_similar_bodyparts(
         return found->second;
     }
 
-    return std::vector<bodypart_str_id>();
+    return std::vector<bodypart_id>();
 }
 
 bool body_part_type::can_bleed() const
@@ -862,22 +841,6 @@ bool encumbrance_data::add_sub_location(
     }
     // otherwise we should add it to the list
     layer_penalty_details[static_cast<size_t>( level )].covered_sub_parts.push_back( sbp );
-
-    return false;
-}
-
-bool encumbrance_data::add_sub_location(
-    const layer_level level, const sub_bodypart_str_id sbp )
-{
-    for( const sub_bodypart_id &layer_sbp : layer_penalty_details[static_cast<size_t>
-            ( level )].covered_sub_parts ) {
-        // if we find a location return true since we should add penalty
-        if( sbp.id() == layer_sbp ) {
-            return true;
-        }
-    }
-    // otherwise we should add it to the list
-    layer_penalty_details[static_cast<size_t>( level )].covered_sub_parts.push_back( sbp.id() );
 
     return false;
 }
@@ -930,7 +893,7 @@ std::string encumb_text( const bodypart_id &bp )
 
 body_part_set body_part_set::unify_set( const body_part_set &rhs )
 {
-    for( const bodypart_str_id &i : rhs ) {
+    for( const bodypart_id &i : rhs ) {
         if( !test( i ) ) {
             set( i );
         }
@@ -941,7 +904,7 @@ body_part_set body_part_set::unify_set( const body_part_set &rhs )
 body_part_set body_part_set::intersect_set( const body_part_set &rhs )
 {
     body_part_set temp;
-    for( const bodypart_str_id &j : rhs ) {
+    for( const bodypart_id &j : rhs ) {
         if( test( j ) ) {
             temp.set( j );
         }
@@ -953,7 +916,7 @@ body_part_set body_part_set::intersect_set( const body_part_set &rhs )
 
 body_part_set body_part_set::substract_set( const body_part_set &rhs )
 {
-    for( const bodypart_str_id &j : rhs ) {
+    for( const bodypart_id &j : rhs ) {
         if( test( j ) ) {
             reset( j );
         }
@@ -971,7 +934,7 @@ body_part_set body_part_set::make_intersection( const body_part_set &rhs ) const
 void body_part_set::fill( const std::vector<bodypart_id> &bps )
 {
     for( const bodypart_id &bp : bps ) {
-        parts.insert( bp.id() );
+        parts.insert( bp );
     }
 }
 
@@ -1071,17 +1034,14 @@ float bodypart::wound_adjusted_limb_value( const float val, const limb_score_id 
 
     if( id->has_limb_score( score ) ) {
         for( const wound &wd : wounds ) {
-            for( const wound_limb_score &s : wd.type->get_limb_scores() ) {
-                if( s.score == score ) {
-                    wound_score_penalty_flat += s.value;
-                    wound_score_penalty_mult += s.mod;
-                }
-            }
+            const auto [flat, mult] = wd.get_limb_score_penalty( score );
+            wound_score_penalty_flat += flat;
+            wound_score_penalty_mult += mult;
         }
     }
 
-    // makes the penalty less harsh, i imagine?
-    percent /= 0.75;
+    // No HP penalty above 75%, clamp before applying wound penalties
+    percent = std::min( 1.f, percent / 0.75f );
 
     float ret = val * percent;
     ret -= wound_score_penalty_flat;
@@ -1154,13 +1114,18 @@ void bodypart::add_or_worsen_wound( const wound_type_id wd, const Character *who
     wound wo = wound( wd, who, id, ddi );
     add_or_worsen_wound( wo, who, ddi );
 }
-int bodypart::get_wound_hp_damage() const
+float bodypart::get_wound_hp_damage_raw() const
 {
     float total = 0.f;
     for( const wound &wd : wounds ) {
         total += wd.get_hp_damage();
     }
-    return static_cast<int>( std::lround( total ) );
+    return total;
+}
+
+int bodypart::get_wound_hp_damage() const
+{
+    return static_cast<int>( std::lround( get_wound_hp_damage_raw() ) );
 }
 
 void bodypart::add_or_worsen_wound( const wound &wd, const Character *who,
@@ -1173,24 +1138,24 @@ void bodypart::add_or_worsen_wound( const wound &wd, const Character *who,
     if( has_wound( wd.type ) && !wound_progression.empty() && one_in( 2 ) ) {
         for( const wound_progress &wdp : wound_progression ) {
             if( x_in_y( wdp.chance, 100 ) ) {
-
                 const wound *old_wound = get_wound( wd.type );
-                wound new_wound = wound( wdp.id, who, id, ddi );
-                new_wound += *old_wound;
+                if( old_wound != nullptr ) {
+                    wound new_wound = wound( wdp.id, who, id, ddi );
+                    new_wound += *old_wound;
 
-                add_msg_debug( debugmode::DF_WOUNDS, "at bodypart %s, wound %s progresses to wound %s.",
-                               id.str(), wd.type.str(), new_wound.type.str() );
+                    add_msg_debug( debugmode::DF_WOUNDS, "at bodypart %s, wound %s progresses to wound %s.",
+                                   id.str(), wd.type.str(), new_wound.type.str() );
 
-                remove_wound( *old_wound );
-                add_wound( new_wound );
+                    remove_wound( *old_wound );
+                    add_wound( new_wound );
+                    return;
+                }
             }
         }
-
-    } else {
-        add_msg_debug( debugmode::DF_WOUNDS, "at bodypart %s, adding wound %s.", id.str(), wd.type.str() );
-
-        add_wound( wd );
     }
+
+    add_msg_debug( debugmode::DF_WOUNDS, "at bodypart %s, adding wound %s.", id.str(), wd.type.str() );
+    add_wound( wd );
 }
 
 void bodypart::add_wound( const wound &wd )
@@ -1298,13 +1263,13 @@ void bodypart::remove_all_wounds_of_type( const wound_type_id wd )
     } ), wounds.end() );
 }
 
-void bodypart::update_wounds( const Character &who, time_duration time_passed )
+void bodypart::update_wounds( Character &who, time_duration time_passed )
 {
     advance_wounds( who, to_seconds<float>( time_passed ),
                     wound_timer_filter{}, std::nullopt, /*is_passive=*/true );
 }
 
-float bodypart::advance_wounds( const Character &who, const float dt_seconds,
+float bodypart::advance_wounds( Character &who, const float dt_seconds,
                                 const wound_timer_filter &filter,
                                 const std::optional<size_t> wound_idx,
                                 const bool is_passive )
@@ -1313,8 +1278,9 @@ float bodypart::advance_wounds( const Character &who, const float dt_seconds,
         return 0.f;
     }
 
-    const bool restore_hp = !is_passive && dt_seconds > 0.f;
-    const int dmg_before = restore_hp ? get_wound_hp_damage() : 0;
+    const bodypart_id hp_bp_id = id->main_part;
+    const bool restore_hp = dt_seconds > 0.f && ( hp_bp_id == id || who.has_part( hp_bp_id ) );
+    const int dmg_before = restore_hp ? who.get_wound_hp_damage( hp_bp_id ) : 0;
 
     const size_t first = wound_idx.value_or( 0 );
     const size_t last = wound_idx.has_value() ? *wound_idx + 1 : wounds.size();
@@ -1328,14 +1294,54 @@ float bodypart::advance_wounds( const Character &who, const float dt_seconds,
         const wound_advance_result res = current_wd.advance_timers( &who, dt_seconds, filter, is_passive );
         total_used += res.seconds_used;
 
-        if( res.update.progress_to_wound.has_value() ) {
-            to_add.emplace_back( current_wd.handle_wound_transform( *res.update.progress_to_wound, who, id ) );
-        }
-        if( !res.update.message.empty() ) {
-            who.add_msg_if_player( string_format( res.update.message, body_part_name( id ) ) );
-        }
-        if( res.update.delete_wound ) {
-            wounds.erase( wounds.begin() + i );
+        if( !res.update.completed_timers.empty() ) {
+            // Needed cause current_wd can get invalidated otherwise
+            const wound_type_id old_type = current_wd.type;
+            std::vector<effect_on_condition_id> pending_eocs;
+            bool kill_character = false;
+
+            for( const wound_type_progress_timer_id &timer_id : res.update.completed_timers ) {
+                const wound_type_progress_timer *timer_ptr = get_progress_timer( timer_id );
+                if( timer_ptr == nullptr ) {
+                    continue;
+                }
+                const wound_type_progress_timer &timer = *timer_ptr;
+
+                if( timer.to_wound.has_value() ) {
+                    to_add.emplace_back( current_wd.handle_wound_transform( timer, who, id ) );
+                }
+
+                who.add_msg_if_player( string_format( timer.get_message(), body_part_name( id ) ) );
+
+                pending_eocs.insert( pending_eocs.end(), timer.eocs.begin(), timer.eocs.end() );
+
+                const bool deletes_wound = timer.has_flag( json_flag_DELETE_WOUND );
+                if( deletes_wound ) {
+                    wounds.erase( wounds.begin() + i );
+                }
+
+                if( timer.has_flag( json_flag_KILL_CHARACTER ) ) {
+                    kill_character = true;
+                }
+
+                // Once this wound is deleted or kills character later timers on it do not fire
+                if( deletes_wound || kill_character ) {
+                    break;
+                }
+            }
+
+            for( const effect_on_condition_id &eoc : pending_eocs ) {
+                dialogue d( get_talker_for( who ), nullptr );
+                write_var_value( var_type::context, "wound_id", &d, old_type.str() );
+                write_var_value( var_type::context, "bp_id", &d, id.str() );
+                d.amend_callstack( string_format( "Wound: %s, bodypart: %s, Character: %s", old_type.str(),
+                                                  id.str(), who.disp_name() ) );
+                eoc->activate_activation_only( d, "a wound timer" );
+            }
+
+            if( kill_character ) {
+                who.die( &get_map(), nullptr );
+            }
         }
     }
 
@@ -1343,12 +1349,22 @@ float bodypart::advance_wounds( const Character &who, const float dt_seconds,
         add_wound( new_wound );
     }
 
-    if( restore_hp && total_used > 0.f && get_hp_cur() > 0 ) {
-        const int dmg_after = get_wound_hp_damage();
-        const int unlocked = dmg_before - dmg_after;
-        const int cap = get_hp_max() - dmg_after;
-        if( unlocked > 0 && get_hp_cur() < cap ) {
-            set_hp_cur( std::min( cap, get_hp_cur() + unlocked ) );
+    if( restore_hp && total_used > 0.f && !who.is_dead_state() &&
+        ( hp_bp_id == id || who.has_part( hp_bp_id ) ) ) {
+        bodypart *hp_part = ( hp_bp_id == id ) ? this : who.get_part( hp_bp_id );
+        if( hp_part->get_hp_cur() > 0 ) {
+            const int dmg_after = who.get_wound_hp_damage( hp_bp_id );
+            const int unlocked = dmg_before - dmg_after;
+            const int cap = hp_part->get_hp_max() - dmg_after;
+            if( unlocked > 0 && hp_part->get_hp_cur() < cap ) {
+                const int new_hp = std::min( cap, hp_part->get_hp_cur() + unlocked );
+                const int healed = new_hp - hp_part->get_hp_cur();
+                if( healed > 0 ) {
+                    hp_part->set_hp_cur( new_hp );
+                    hp_part->mod_healed_total( healed );
+                    get_event_bus().send<event_type::character_heals_damage>( who.getID(), healed );
+                }
+            }
         }
     }
     return total_used;

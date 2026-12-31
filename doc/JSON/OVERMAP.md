@@ -65,6 +65,11 @@
   - [Cities](#cities)
     - [Fields](#fields-6)
     - [Example](#example-5)
+  - [Overmap Landmark](#overmap-landmark)
+    - [Fields](#fields-7)
+    - [Overmap overrides](#overmap-overrides)
+    - [Exclusion zone](#exclusion-zone)
+    - [Example](#example-6)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -1362,6 +1367,88 @@ Note that no random cities would be spawned if there is at least one city define
     "size": 64,
     "pos_om": [ 46, 15 ],
     "pos": [ 57, 94 ]
+  }
+}
+```
+
+## Overmap Landmark
+
+An `overmap_landmark` reserves an overmap coordinate for a specific `overmap_special`
+when a dimension is initialized, without generating any overmaps up front.  The referenced special
+must have the `PLANNED_PLACEMENT` flag (which skips normal random placement) and the landmark ID
+must be listed in a `dimension`'s `"landmarks"` array (see [DIMENSIONS.md](DIMENSIONS.md)).  When that planned overmap is eventually generated, it keeps its region from the dimension's region layout, places the landmark special first (bypassing any `special_whitelist`), and applies any configured overmap overrides or `exclusion_zone`.
+
+### Fields
+
+| Identifier               | Description                                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| `type`                   | Must be `"overmap_landmark"`.                                                                                                 |
+| `id`                     | Unique id.                                                                                                                    |
+| `overmap_special_id`     | Required. ID of the `overmap_special` to place (must have the `PLANNED_PLACEMENT` flag).                                      |
+| `allowed_areas`          | Required. List of inclusive overmap coordinate rectangles `{ "min": [ x, y ], "max": [ x, y ] }` where the landmark may be planned. |
+| `excluded_areas`         | Optional. List of inclusive overmap coordinate rectangles carved out from `allowed_areas`.                                    |
+| `allowed_regions`        | Optional. List of `region_settings` IDs. If not empty, only candidate overmaps whose layout region matches one of these IDs are considered. |
+| `max_water_fraction`     | Maximum estimated water fraction (`0.0` - `1.0`) for candidate overmaps; falls back to the driest sampled candidate. Default `0.5`. |
+| `exclusive_overmap`      | If `true`, no other landmark may share the chosen overmap. Default `true`.                                                    |
+| `max_placement_attempts` | Number of placement retries on the planned overmap before marking the landmark `FAILED`. Default `10`.                        |
+| `city_size_range`        | Optional `[ min, max ]` city size override for the planned overmap: `[ 0, 0 ]` disables cities, or `2 <= min <= max <= 55` limits generated city sizes. |
+| `city_spacing`           | Optional integer (`0` - `8`) overriding the planned overmap's final city spacing.                                            |
+| `special_whitelist`      | Optional list of `overmap_special` IDs; if non-empty, only listed non-landmark specials may spawn on the planned overmap.     |
+| `exclusion_zone`         | Optional object blocking matching specials from spawning within a radius around the placed landmark on the same overmap.      |
+
+### Overmap overrides
+
+Landmarks always inherit the planned overmap's `region_settings` from the dimension's region
+layout so they do not punch holes in surrounding biomes.  Use `allowed_regions` to restrict
+planning to specific regions in the layout, and optionally tune generation on the chosen overmap
+with `city_size_range`, `city_spacing`, and `special_whitelist`:
+
+- `city_size_range` pins randomly generated city sizes to `[ min, max ]` (in `2` - `55`) or
+  suppresses all cities on that overmap with `[ 0, 0 ]`.  Regions that already disable cities
+  (`city_size: 0`) stay cityless, and non-zero ranges do not resize predetermined static `city`
+  definitions.  City count is still calculated from the region's base `city_size`, so shrinking
+  cities keeps the region's city count rather than filling the overmap with tiny towns; if you
+  increase city sizes above the region's `city_size`, pair it with a higher `city_spacing`.
+- `city_spacing` overrides the overmap's final city spacing (`0` - `8`) after coordinate dependant urbanization.  
+  Setting either`city_size_range` or `city_spacing` also bypasses `is_megacity` on that overmap while keeping
+  the rest of the region's terrain, weather, and building palette intact.
+- `special_whitelist` restricts which non-landmark specials may spawn on that overmap (planned
+  landmarks themselves bypass `special_whitelist`).
+
+Two non-exclusive (`"exclusive_overmap": false`) landmarks can share an overmap if they have
+identical `city_size_range` and `special_whitelist` settings; if they specify different
+`city_spacing` values, the largest (sparsest) `city_spacing` is used.
+
+### Exclusion zone
+
+| Identifier | Description                                                                                          |
+| ---------- | ---------------------------------------------------------------------------------------------------- |
+| `radius`   | Required positive integer radius in overmap terrain tiles (OMT) around the placed landmark.          |
+| `flags`    | Optional list of `overmap_special` flags to exclude within `radius`.                                 |
+| `specials` | Optional list of `overmap_special` IDs to exclude within `radius`. At least one flag or special is required. |
+
+### Example
+
+```jsonc
+{
+  "type": "overmap_landmark",
+  "id": "example_landmark",
+  "overmap_special_id": "example_planned_special",
+  "allowed_regions": [ "default" ],
+  "allowed_areas": [ { "min": [ -4, -4 ], "max": [ 4, 4 ] } ],
+  "excluded_areas": [ { "min": [ -1, -1 ], "max": [ 1, 1 ] } ],
+  "max_water_fraction": 0.4,
+  "exclusive_overmap": true,
+  // Optional overmap overrides (the overmap still keeps its layout region):
+  // Use [ 0, 0 ] to disable cities, or [ min, max ] in 2..55 to pin random city sizes.
+  "city_size_range": [ 2, 4 ],
+  // Spacing is decided after coordinate dependant urbanization. Either field also bypasses is_megacity.
+  "city_spacing": 5,
+  "special_whitelist": [ "Cabin", "Farm" ],
+  "exclusion_zone": {
+    "radius": 30,
+    "flags": [ "FUNGAL", "MI-GO" ],
+    "specials": [ "Triffid Grove" ]
   }
 }
 ```

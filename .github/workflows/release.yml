@@ -89,6 +89,31 @@ jobs:
           (cd translations && tar --sort=name --owner=0 --group=0 --numeric-owner -czf "../${archive}" -- *)
           gh release upload "cdda-experimental-${NEEDS_RELEASE_OUTPUTS_TIMESTAMP}" "${archive}"
 
+  publish-tilesets:
+    name: Publish tilesets
+    needs:
+      - release
+      - compose-tilesets
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Fetch tileset artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: tileset-*
+          path: gfx
+          merge-multiple: true
+      - name: Upload tilesets to release
+        env:
+          GH_REPO: ${{ github.repository }}
+          NEEDS_RELEASE_OUTPUTS_TIMESTAMP: ${{ needs.release.outputs.timestamp }}
+        run: |
+          archive="cdda-tilesets-${NEEDS_RELEASE_OUTPUTS_TIMESTAMP}.zip"
+          (cd gfx && zip -Xr "../${archive}" . )
+          gh release upload "cdda-experimental-${NEEDS_RELEASE_OUTPUTS_TIMESTAMP}" "${archive}"
+
+
   # Compile GLSL -> spv/dxil/msl once on Linux and share with every tiles
   # platform job. Runtime variant_pass picks the format matching its GPU
   # backend (Vulkan/D3D12/Metal). Curses jobs do not fetch it.
@@ -187,7 +212,7 @@ jobs:
             android: arm32
             artifact: android-x32
             ext: apk
-            content: application/apk 
+            content: application/apk
           #- name: WebAssembly Bundle
           #  os: ubuntu-latest
           #  artifact: wasm
@@ -525,21 +550,30 @@ jobs:
         uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4
         with:
           java-version: '17'
-          distribution: 'temurin'   
+          distribution: 'temurin'
       - name: Setup Build and Dependencies (android)
         if: runner.os == 'Linux' && matrix.android != 'none'
         run: |
           sudo apt-get update
-          sudo apt-get install gettext          
+          sudo apt-get install gettext
+      - name: Set up keystore from repo secrets if configured (android)
+        env:
+          HAVE_KEYSTORE: ${{ secrets.KEYSTORE != '' }}
+        if: runner.os == 'Linux' && matrix.android != 'none' && env.HAVE_KEYSTORE == 'true'
+        working-directory: ./android
+        run: |
+          echo "${{ secrets.KEYSTORE }}" > release.keystore.asc
+          gpg -d --passphrase "${{ secrets.KEYSTORE_PASSWORD }}" --batch release.keystore.asc > app/release.keystore
+          echo "${{ secrets.KEYSTORE_PROPERTIES }}" > keystore.properties.asc
+          gpg -d --passphrase "${{ secrets.KEYSTORE_PASSWORD }}" --batch keystore.properties.asc > keystore.properties
       - name: Build CDDA (android)
         if: runner.os == 'Linux' && matrix.android != 'none'
         working-directory: ./android
         run: |
-          echo "${{ secrets.KEYSTORE }}" > release.keystore.asc   
-          gpg -d --passphrase "${{ secrets.KEYSTORE_PASSWORD }}" --batch release.keystore.asc > app/release.keystore 
-          echo "${{ secrets.KEYSTORE_PROPERTIES }}" > keystore.properties.asc   
-          gpg -d --passphrase "${{ secrets.KEYSTORE_PASSWORD }}" --batch keystore.properties.asc > keystore.properties
-          export UPSTREAM_BUILD_NUMBER="$((11581 + ${{ github.run_number }}))"
+          if [ -f keystore.properties ]
+          then
+               export UPSTREAM_BUILD_NUMBER="$((11581 + ${{ github.run_number }}))"
+          fi
           chmod +x gradlew
           if [ ${{ matrix.android }} = arm64 ]
           then
@@ -548,7 +582,7 @@ jobs:
           elif [ ${{ matrix.android }} = arm32 ]
           then
                ./gradlew -Pj=$((`nproc`+0)) -Pabi_arm_64=false assembleExperimentalRelease
-               mv ./app/build/outputs/apk/experimental/release/*.apk ../cdda-${{ matrix.artifact }}-${{ needs.release.outputs.timestamp }}.apk 
+               mv ./app/build/outputs/apk/experimental/release/*.apk ../cdda-${{ matrix.artifact }}-${{ needs.release.outputs.timestamp }}.apk
           fi
       - run: |
           gh release upload cdda-experimental-${{ needs.release.outputs.timestamp }} cdda-${{ matrix.artifact }}-${{ needs.release.outputs.timestamp }}.${{ matrix.ext }}

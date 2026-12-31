@@ -1,0 +1,53 @@
+[
+  {
+    "id": "cut_3_infectious_fix_required",
+    "//": "Assume required knowledge of an EMT.  Lots of liquid and a syringe.  Assume angiocath is abstracted away.  Should perhaps seperate out torso wounds to require someone else.",
+    "name": { "str": "Flush the life-threatening gash of debris and bacteria" },
+    "type": "wound_fix",
+    "description": "Thoroughly clean the wound with clean saline or water.  You'll need clean hands, a syringe to flush with, and the appropriate skill so as to not push debris or infectious agents deeper into the wound.",
+    "time": "5 minutes",
+    "skills": [ { "skill": "firstaid", "level": 5, "is_mandatory": true } ],
+    "wounds_applicable": [ "cut_3_infectious" ],
+    "requirements": [ [ "wound_flush", 5 ], [ "wound_flush_tools", 1 ], [ "wound_wash_hands", 1 ] ],
+    "proficiencies": [
+      { "proficiency": "prof_emergency_wound_care", "time_save": 0.5 },
+      { "proficiency": "prof_emergency_wound_care_expert", "time_save": 0.3 }
+    ],
+    "wounds_removed": [ "cut_3_infectious" ],
+    "wounds_added": [ "cut_3" ],
+    "success_msg": "You skillfully flush out the life-threatening gash."
+  },
+  {
+    "id": "clean_cut_3_infectious_fix",
+    "copy-from": "clean_wound_4",
+    "type": "wound_fix",
+    "name": "Rinse life-threatening gash (no bandage)",
+    "description": "Rinse the wound from the surface.  While this is better than nothing, the wound is still an infection risk and will still heal slowly.  The wound should be properly treated.",
+    "wounds_applicable": [ "cut_3_infectious" ],
+    "timers_added": [
+      {
+        "time": [ "11 hours", "13 hours" ],
+        "provides_flags": [ "CLEANED" ],
+        "message": "The life-threatening gash on your %s needs cleaning."
+      }
+    ],
+    "success_msg": "You rinse the life-threatening gash."
+  },
+  {
+    "id": "bandage_cut_3_infectious_fix",
+    "copy-from": "bandage_wound_4",
+    "type": "wound_fix",
+    "name": "Rinse and bandage life-threatening gash",
+    "description": "Rinse and bandage the wound.  While this is better than nothing, the wound is still an infection risk and will still heal slowly.  The wound should be properly treated.",
+    "wounds_applicable": [ "cut_3_infectious" ],
+    "timers_added": [
+      {
+        "time": [ "1 days", "2 days" ],
+        "grace_period": "6 hours",
+        "provides_flags": [ "CLEANED", "BANDAGED" ],
+        "message": "The life-threatening gash on your %s needs a new bandage."
+      }
+    ],
+    "success_msg": "You quickly rinse and bandage the life-threatening gash."
+  }
+]
