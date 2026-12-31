@@ -196,7 +196,7 @@
     "//": "1u for the veggy, 1u for the broth, 2u for the time spent boiling.",
     "steps": [
       {
-        "name": "Boiling and Preparation",
+        "name": "Boiling and preparation",
         "//": "Bring water to a boil, while snapping ingredients to size (such as vegetables and pasta)",
         "time": "5 m",
         "activity_level": "LIGHT_EXERCISE",
@@ -264,7 +264,7 @@
     "//": "rice: 4u, beans: 4u, corn: 2u, 3u for the pumpkin, 2u for oil/broth, 1u flex",
     "steps": [
       {
-        "name": "Preperation",
+        "name": "Preparation",
         "//": "Cut/mash quarter pumpkin to size",
         "time": "3 m",
         "activity_level": "LIGHT_EXERCISE",
@@ -321,7 +321,7 @@
     "//": "rice: 4u, beans: 4u, corn: 2u, 3u for the pumpkin, 2u for oil/broth, 1u flex",
     "steps": [
       {
-        "name": "Preperation",
+        "name": "Preparation",
         "time": "3 m",
         "activity_level": "LIGHT_EXERCISE",
         "proficiencies": [ { "proficiency": "prof_food_prep" } ]
