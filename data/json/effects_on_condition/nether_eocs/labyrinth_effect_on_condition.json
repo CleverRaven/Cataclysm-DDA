@@ -55,7 +55,8 @@
           { "run_eocs": [ "EOC_LS_ROLL_FOR_STRING_DIMENSION_ENCOUNTER" ] },
           { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
         ]
-      }
+      },
+      { "give_achievement": "achievement_reach_labyrinth" }
     ],
     "false_effect": [ { "u_message": "You feel a prickle at the edge of your senses." } ]
   },
@@ -117,7 +118,8 @@
           { "run_eocs": [ "EOC_LS_ROLL_FOR_STRING_DIMENSION_ENCOUNTER" ] },
           { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
         ]
-      }
+      },
+      { "give_achievement": "achievement_reach_labyrinth" }
     ],
     "false_effect": [ { "u_message": "You feel a prickle at the edge of your senses." } ]
   },
@@ -225,7 +227,8 @@
             ]
           }
         ]
-      }
+      },
+      { "give_achievement": "achievement_reach_labyrinth" }
     ],
     "false_effect": [ { "u_message": "You feel a prickle at the edge of your senses." } ]
   },
@@ -274,7 +277,8 @@
       {
         "if": { "not": { "compare_string": [ "yes", { "u_val": "traveled_to_labyrinth_safehouse" } ] } },
         "then": { "open_dialogue": { "topic": "COMP_labyrinthine_safehouse_computer_meeting" } }
-      }
+      },
+      { "give_achievement": "achievement_reach_labyrinth" }
     ],
     "false_effect": [ { "u_message": "You feel a prickle at the edge of your senses." } ]
   },
@@ -304,7 +308,8 @@
       { "math": [ "ls_exit_control_locked = 1" ] },
       { "run_eocs": "EOC_LS_unlock_terminal", "time_in_future": "24 hours" },
       { "run_eocs": [ "EOC_LS_ROLL_FOR_STRING_DIMENSION_ENCOUNTER" ] },
-      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" }
+      { "run_eocs": "EOC_DIMENSION_TELE_SICKNESS_WEAK" },
+      { "give_achievement": "achievement_reach_labyrinth" }
     ],
     "false_effect": [ { "u_message": "You feel a prickle at the edge of your senses." } ]
   },
@@ -1792,7 +1797,8 @@
       { "u_teleport": { "context_val": "player_teleport_loc" }, "fail_message": "Nope!", "force": true },
       { "clear_dimension": "portal_storm_dungeon_dimension" },
       { "math": [ "portal_dungeon_level = 0" ] },
-      { "alter_timed_events": "portal_dungeon" }
+      { "alter_timed_events": "portal_dungeon" },
+      { "give_achievement": "achievement_reach_labyrinth" }
     ]
   },
   {
@@ -1817,7 +1823,8 @@
       { "u_teleport": { "context_val": "player_teleport_loc" }, "fail_message": "Nope!", "force": true },
       { "clear_dimension": "portal_storm_dungeon_dimension" },
       { "math": [ "portal_dungeon_level = 0" ] },
-      { "alter_timed_events": "portal_dungeon" }
+      { "alter_timed_events": "portal_dungeon" },
+      { "give_achievement": "achievement_reach_labyrinth" }
     ]
   },
   {

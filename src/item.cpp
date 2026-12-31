@@ -414,6 +414,15 @@ item item::make_corpse( const mtype_id &mt, time_point turn, const std::string &
         result.set_var( "zombie_form", mt->zombify_into.c_str() );
     }
 
+    if( !mt.is_null() ) {
+        result.set_var( "minimum_reanimation_hours", mt->reanimation_hours.first );
+        result.set_var( "maximium_reanimation_hours", mt->reanimation_hours.second );
+    } else {
+        // If we don't have a mtpy passed, assume its an NPC so use human mtype
+        result.set_var( "minimum_reanimation_hours", mon_human->reanimation_hours.first );
+        result.set_var( "maximium_reanimation_hours", mon_human->reanimation_hours.second );
+    }
+
     // This is unconditional because the const itemructor above sets result.name to
     // "human corpse".
     result.corpse_name = name;
@@ -2669,14 +2678,19 @@ bool item::ready_to_revive( map &here, const tripoint_bub_ms &pos ) const
     if( damage_level() > 0 ) {
         age_in_hours /= ( damage_level() + 1 );
     }
-    int rez_factor = 48 - age_in_hours;
+
+    // Default values for existing corpses in the world prior to this change, based on old hardcoded values
+    int min_rez_hours = get_var( "minimum_reanimation_hours", 7 );
+    int max_rez_hours = get_var( "maximium_reanimation_hours", 48 );
+    int rez_factor = max_rez_hours - age_in_hours;
 
     // Arbitrary limit allowing you to take breaks to eat, instruct companions, etc., but not long enough to
     // easily be abused to keep corpses from rising as a strategy.
     bool butchery_block = calendar::turn - ( calendar::start_of_cataclysm +
                           time_duration::from_turns<double>(
                               get_var( butcher_progress_time_var(), 0.0 ) ) ) < 30_minutes;
-    if( age_in_hours > 6 && !butchery_block && ( rez_factor <= 0 || one_in( rez_factor ) ) ) {
+    if( age_in_hours >= min_rez_hours && !butchery_block && ( rez_factor <= 0 ||
+            one_in( rez_factor ) ) ) {
         // If we're a special revival zombie, wait to get up until the player is nearby.
         const bool isReviveSpecial = has_flag( flag_REVIVE_SPECIAL );
         if( isReviveSpecial ) {

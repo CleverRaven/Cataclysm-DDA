@@ -1087,28 +1087,24 @@
       { "if": { "math": [ "u_vitamin('blood') < -1000" ] }, "then": { "math": [ "u_vitamin('blood') += 500" ] } },
       { "if": { "math": [ "u_vitamin('blood') < -10000" ] }, "then": { "math": [ "u_vitamin('blood') += 2500" ] } },
       {
-        "foreach": "ids",
-        "target": "bodypart",
-        "var": { "context_val": "bodypart" },
-        "effect": [
-          {
-            "if": { "u_has_body_part": { "context_val": "bodypart" } },
-            "then": [
-              {
-                "if": { "math": [ "u_hp(_bodypart) < u_hp_max(_bodypart)" ] },
-                "then": { "math": [ "u_hp(_bodypart) += max(( 1 * psionic_power_modifiers() ), 1)" ] }
-              },
-              {
-                "run_eocs": "EOC_GENERIC_SUPERNATURAL_WOUND_HEALING",
-                "variables": {
-                  "bodypart": { "context_val": "bodypart" },
-                  "minimum_healing_pool": { "math": [ "( (u_spell_level('vita_super_heal') * 2.1) + 10) * psionic_power_modifiers()" ] },
-                  "maximum_healing_pool": { "math": [ "( (u_spell_level('vita_super_heal') * 4.9) + 25) * psionic_power_modifiers()" ] }
-                }
-              }
-            ]
-          }
+        "math": [
+          "_minimum_healing_timer = ( (u_spell_level('vita_super_heal') * time('38 m') ) + time('78 m') ) * psionic_power_modifiers()"
         ]
+      },
+      {
+        "math": [
+          "_maximum_healing_timer = ( (u_spell_level('vita_super_heal') * time('92 m') ) + time('129 m') ) * psionic_power_modifiers()"
+        ]
+      },
+      { "math": [ "_healing_pool = rng(_minimum_healing_timer, _maximum_healing_timer)" ] },
+      {
+        "if": { "u_has_effect": "effect_vita_super_heal_return_from_death" },
+        "then": [ { "math": [ "_healing_pool *= max( rng( 1, (u_spell_level('vita_return_from_death') / 3) ), 1)" ] } ]
+      },
+      {
+        "u_mod_wounds": { "math": [ "_healing_pool" ] },
+        "max_targets": 12,
+        "blacklist_bp_flags": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB" ]
       }
     ]
   },
@@ -1116,7 +1112,7 @@
     "type": "effect_on_condition",
     "id": "EOC_VITA_SUPER_HEAL_DRAIN",
     "effect": [
-      { "math": [ "u_calories('dont_affect_weariness': true) -= rng( 150,650 )" ] },
+      { "math": [ "u_calories('dont_affect_weariness': true) -= rng( 250,950 ) * psionic_power_modifiers()" ] },
       { "math": [ "u_vitamin('iron') -= rng( 50,200 )" ] },
       { "math": [ "u_vitamin('calcium') -= rng( 100,200 )" ] },
       { "math": [ "u_vitamin('vitC') -= rng( 20,60 )" ] },

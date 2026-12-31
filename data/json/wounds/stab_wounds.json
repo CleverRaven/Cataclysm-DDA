@@ -28,6 +28,15 @@
       { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -3 },
       { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -3 }
     ],
+    "progress_timer": [
+      {
+        "//": "for EoC healing",
+        "to_wound": "stab_1",
+        "time": [ "2 minutes", "2 minutes" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "message": "The puncture on your %s stops bleeding."
+      }
+    ],
     "periodic_message": { "message": "The puncture on your %s is bleeding!", "rate": "60 seconds" },
     "blacklist_body_part_types": [ "sensor" ],
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
@@ -60,6 +69,15 @@
       { "type": "BLEED", "rate": "3 seconds" },
       { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -10 },
       { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -10 }
+    ],
+    "progress_timer": [
+      {
+        "//": "for EoC healing",
+        "to_wound": "stab_2",
+        "time": [ "2 minutes", "2 minutes" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "message": "The deep puncture on your %s stops bleeding."
+      }
     ],
     "periodic_message": { "message": "The deep puncture on your %s is bleeding!", "rate": "40 seconds" },
     "blacklist_body_part_types": [ "sensor" ],
@@ -95,6 +113,15 @@
       { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -17 }
     ],
     "periodic_message": { "message": "Your stabbed %s is bleeding!", "rate": "20 seconds" },
+    "progress_timer": [
+      {
+        "//": "for EoC healing",
+        "to_wound": "stab_3_infectious",
+        "time": [ "6 minutes", "6 minutes" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "message": "Your stabbed %s stops bleeding."
+      }
+    ],
     "blacklist_body_part_types": [ "sensor", "head" ],
     "//0": "if a knife goes through your head or organs you're dead",
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
@@ -128,6 +155,15 @@
       { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -23 }
     ],
     "periodic_message": { "message": "Your impaled %s is bleeding!", "rate": "10 seconds" },
+    "progress_timer": [
+      {
+        "//": "for EoC healing",
+        "to_wound": "stab_4_infectious",
+        "time": [ "9 minutes", "9 minutes" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "message": "Your impaled %s stops bleeding."
+      }
+    ],
     "blacklist_body_part_types": [ "sensor", "head" ],
     "//0": "if a knife goes through your head or organs you're dead",
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
@@ -263,7 +299,12 @@
     ],
     "periodic_message": { "message": "", "rate": "999 hours" },
     "progress_timer": [
-      { "to_wound": "stab_1", "time": [ "2 minutes", "2 minutes" ], "message": "Your puncture on your %s stops bleeding." }
+      {
+        "to_wound": "stab_1",
+        "time": [ "2 minutes", "2 minutes" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
+        "message": "The puncture on your %s stops bleeding."
+      }
     ],
     "wound_progression": [ { "id": "bleeding_stab_1", "chance": 100 } ]
   },
@@ -284,7 +325,8 @@
       {
         "to_wound": "stab_2",
         "time": [ "2 minutes", "2 minutes" ],
-        "message": "Your deep puncture on your %s stops bleeding."
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
+        "message": "The deep puncture on your %s stops bleeding."
       }
     ],
     "wound_progression": [ { "id": "bleeding_stab_2", "chance": 100 } ]
@@ -306,7 +348,8 @@
       {
         "to_wound": "stab_3_infectious",
         "time": [ "6 minutes", "6 minutes" ],
-        "message": "Your stab on your %s stops bleeding."
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
+        "message": "The stab on your %s stops bleeding."
       }
     ],
     "wound_progression": [ { "id": "bleeding_stab_3", "chance": 100 } ]
@@ -325,7 +368,12 @@
     ],
     "periodic_message": { "message": "Blood flows like a river from your impaled limb even under the emergency bandage", "rate": "30 seconds" },
     "progress_timer": [
-      { "to_wound": "stab_4_infectious", "time": [ "9 minutes", "9 minutes" ], "message": "Your impaled %s stops bleeding." }
+      {
+        "to_wound": "stab_4_infectious",
+        "time": [ "9 minutes", "9 minutes" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
+        "message": "Your impaled %s stops bleeding."
+      }
     ],
     "wound_progression": [ { "id": "bleeding_stab_4", "chance": 100 } ]
   }

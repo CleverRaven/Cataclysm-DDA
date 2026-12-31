@@ -1196,8 +1196,8 @@ void Character::regen( int rate_multiplier )
         if( healing_apply > 0 ) {
             for( const bodypart_id &healed_part : get_all_body_parts() ) {
                 const int hp_max = get_part_hp_max( healed_part ) -
-                                   get_part( healed_part )->get_wound_hp_damage();
-                int part_healing = std::min( healing_apply, hp_max - get_part_hp_cur( healed_part ) );;
+                                   get_wound_hp_damage( healed_part );
+                int part_healing = std::min( healing_apply, hp_max - get_part_hp_cur( healed_part ) );
                 if( part_healing > 0 ) {
                     mod_part_healed_total( healed_part, part_healing );
                     heal( healed_part, part_healing );
@@ -1219,25 +1219,27 @@ void Character::regen( int rate_multiplier )
     for( const bodypart_id &bp : get_all_body_parts( get_body_part_flags::only_main ) ) {
         float healing = healing_rate_medicine( rest, bp ) * to_turns<int>( 5_minutes );
 
-        const int hp_max = get_part_hp_max( bp ) - get_part( bp )->get_wound_hp_damage();
+        const int hp_max = get_part_hp_max( bp ) - get_wound_hp_damage( bp );
         int healing_apply = static_cast<int>( std::min( roll_remainder( healing ),
                                               hp_max - get_part_hp_cur( bp ) ) );
-        mod_part_healed_total( bp, healing_apply );
-        heal( bp, healing_apply );
-        if( get_part_damage_bandaged( bp ) > 0 ) {
-            mod_part_damage_bandaged( bp, -healing_apply );
-            if( get_part_damage_bandaged( bp ) <= 0 ) {
-                set_part_damage_bandaged( bp, 0 );
-                remove_effect( effect_bandaged, bp );
-                add_msg_if_player( _( "Bandaged wounds on your %s healed." ), body_part_name( bp ) );
+        if( healing_apply > 0 ) {
+            mod_part_healed_total( bp, healing_apply );
+            heal( bp, healing_apply );
+            if( get_part_damage_bandaged( bp ) > 0 ) {
+                mod_part_damage_bandaged( bp, -healing_apply );
+                if( get_part_damage_bandaged( bp ) <= 0 ) {
+                    set_part_damage_bandaged( bp, 0 );
+                    remove_effect( effect_bandaged, bp );
+                    add_msg_if_player( _( "Bandaged wounds on your %s healed." ), body_part_name( bp ) );
+                }
             }
-        }
-        if( get_part_damage_disinfected( bp ) > 0 ) {
-            mod_part_damage_disinfected( bp, -healing_apply );
-            if( get_part_damage_disinfected( bp ) <= 0 ) {
-                set_part_damage_disinfected( bp, 0 );
-                remove_effect( effect_disinfected, bp );
-                add_msg_if_player( _( "Disinfected wounds on your %s healed." ), body_part_name( bp ) );
+            if( get_part_damage_disinfected( bp ) > 0 ) {
+                mod_part_damage_disinfected( bp, -healing_apply );
+                if( get_part_damage_disinfected( bp ) <= 0 ) {
+                    set_part_damage_disinfected( bp, 0 );
+                    remove_effect( effect_disinfected, bp );
+                    add_msg_if_player( _( "Disinfected wounds on your %s healed." ), body_part_name( bp ) );
+                }
             }
         }
 
@@ -2588,6 +2590,18 @@ const std::vector<wound> &Character::wounds_on( const bodypart_id &part ) const
     return get_part( part )->get_wounds();
 }
 
+int Character::get_wound_hp_damage( const bodypart_id &part ) const
+{
+    const bodypart_id main_bp = part->main_part;
+    float total = 0.f;
+    for( const std::pair<const bodypart_id, bodypart> &elem : body ) {
+        if( elem.first == main_bp || elem.first->main_part == main_bp ) {
+            total += elem.second.get_wound_hp_damage_raw();
+        }
+    }
+    return static_cast<int>( std::lround( total ) );
+}
+
 void Character::apply_wound( bodypart_id bp, wound_type_id wd, dealt_damage_instance &ddi )
 {
     bodypart &body_bp = body.at( bp );
@@ -2631,7 +2645,7 @@ void Character::update_wounds( time_duration time_passed )
                             if( mod_val.vitamin.has_value() ) {
                                 const vitamin_id vit = *mod_val.vitamin;
 
-                                if( vitamin_get( vit ) <= mod_val.cap_min &&
+                                if( vitamin_get( vit ) <= mod_val.cap_min ||
                                     vitamin_get( vit ) >= mod_val.cap_max ) {
                                     break;
                                 }
@@ -2673,7 +2687,7 @@ bool Character::is_bleeding( const bodypart_id bp ) const
         }
     }
 
-    return true;
+    return false;
 }
 
 /*
@@ -2787,7 +2801,7 @@ void Character::apply_random_wound_from_damage( bodypart_id bp, const dealt_dama
 
         weighted_int_list<wound_type_id> list = populate_potential_wounds( this, bp, new_d );
         if( !list.empty() ) {
-            wound_type_id wd_id = *populate_potential_wounds( this, bp, new_d ).pick();
+            wound_type_id wd_id = *list.pick();
             wound wd( wd_id, this, bp, new_d );
             apply_wound( bp, wd, new_d );
         }

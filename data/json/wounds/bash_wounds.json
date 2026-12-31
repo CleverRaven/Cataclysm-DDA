@@ -157,6 +157,15 @@
       { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -5 }
     ],
     "periodic_message": { "message": "The torn skin on your %s is bleeding!", "rate": "80 seconds" },
+    "progress_timer": [
+      {
+        "//": "for EoC healing",
+        "to_wound": "laceration_1",
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "time": [ "2 minutes", "2 minutes" ],
+        "message": "The torn skin on your %s stops bleeding."
+      }
+    ],
     "blacklist_body_part_types": [ "sensor" ],
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
   },
@@ -188,6 +197,15 @@
       { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -11 }
     ],
     "periodic_message": { "message": "The badly torn skin on your %s is bleeding!", "rate": "40 seconds" },
+    "progress_timer": [
+      {
+        "//": "for EoC healing",
+        "to_wound": "laceration_2",
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
+        "time": [ "2 minutes", "2 minutes" ],
+        "message": "The badly torn skin on your %s stops bleeding."
+      }
+    ],
     "blacklist_body_part_types": [ "sensor" ],
     "blacklist_bp_with_flag": [ "BIONIC_LIMB", "PARTIAL_BIONIC_LIMB", "NON_FLESH_LIMB" ]
   },

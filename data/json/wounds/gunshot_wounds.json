@@ -30,7 +30,7 @@
       {
         "//": "for EoC healing",
         "to_wound": "gunshot_glancing",
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "time": [ "2 minutes", "2 minutes" ],
         "message": "The superficial gunshot wound on your %s stops bleeding."
       }
@@ -66,6 +66,7 @@
       {
         "to_wound": "gunshot_glancing",
         "time": [ "2 minutes", "2 minutes" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "The superficial gunshot wound on your %s stops bleeding."
       }
     ]
@@ -102,7 +103,7 @@
       {
         "//": "for EoC healing",
         "to_wound": "gunshot_generic_infectious",
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "time": [ "4 minutes", "4 minutes" ],
         "message": "The gunshot wound on your %s stops bleeding."
       }
@@ -130,6 +131,7 @@
       {
         "to_wound": "gunshot_generic_infectious",
         "time": [ "4 minutes", "4 minutes" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "The gunshot wound on your %s stops bleeding."
       }
     ]
@@ -165,7 +167,7 @@
       {
         "//": "for EoC healing",
         "to_wound": "gunshot_generic_infectious",
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "time": [ "7 minutes", "7 minutes" ],
         "message": "The gunshot wound on your %s stops bleeding."
       }
@@ -190,6 +192,7 @@
       {
         "to_wound": "gunshot_generic_infectious",
         "time": [ "7 minutes", "7 minutes" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "Your gunshot wound on your %s stops bleeding."
       }
     ]
@@ -225,7 +228,7 @@
       {
         "//": "for EoC healing",
         "to_wound": "gunshot_large_infectious",
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "time": [ "13 minutes", "13 minutes" ],
         "message": "The large gunshot wound on your %s stops bleeding."
       }
@@ -295,6 +298,7 @@
       {
         "to_wound": "gunshot_large_infectious",
         "time": [ "13 minutes", "13 minutes" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "The gunshot wound on your %s stops bleeding."
       }
     ]
@@ -337,7 +341,7 @@
       {
         "//": "for EoC healing",
         "to_wound": "gunshot_generic_infectious",
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "time": [ "13 minutes", "13 minutes" ],
         "message": "The gunshot wound on your %s stops bleeding."
       }
@@ -382,7 +386,7 @@
       {
         "//": "for EoC healing",
         "to_wound": "gunshot_generic_infectious",
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "time": [ "26 minutes", "26 minutes" ],
         "message": "The gunshot wound on your %s stops bleeding."
       }
@@ -428,7 +432,7 @@
       {
         "//": "for EoC healing",
         "to_wound": "gunshot_large_infectious",
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "time": [ "52 minutes", "52 minutes" ],
         "message": "The catastrophic gunshot wound on your %s stops bleeding?!  Phew!"
       }
@@ -472,7 +476,7 @@
       {
         "//": "for EoC healing",
         "to_wound": "gunshot_generic_infectious",
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "time": [ "5 minutes", "5 minutes" ],
         "message": "The gunshot wound on your %s stops bleeding."
       }
@@ -500,6 +504,7 @@
       {
         "to_wound": "gunshot_generic_infectious",
         "time": [ "5 minutes", "5 minutes" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "The gunshot wound on your %s stops bleeding."
       }
     ]
@@ -539,7 +544,7 @@
       {
         "//": "for EoC healing",
         "to_wound": "gunshot_generic_infectious",
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "time": [ "7 minutes", "7 minutes" ],
         "message": "The gunshot wound on your %s stops bleeding."
       }
@@ -564,6 +569,7 @@
       {
         "to_wound": "gunshot_generic_infectious",
         "time": [ "7 minutes", "7 minutes" ],
+        "flags": [ "MAIN_TIMER", "DELETE_WOUND" ],
         "message": "Your gunshot wound on your %s stops bleeding."
       }
     ]
@@ -604,7 +610,7 @@
       {
         "//": "for EoC healing",
         "to_wound": "gunshot_large_infectious",
-        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS" ],
+        "flags": [ "MAIN_TIMER", "NO_PASSIVE_PROGRESS", "DELETE_WOUND" ],
         "time": [ "52 minutes", "52 minutes" ],
         "message": "The catastrophic gunshot wound on your %s stops bleeding?!  Phew!"
       }
