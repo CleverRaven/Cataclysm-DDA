@@ -6027,6 +6027,31 @@
   },
   {
     "type": "effect_type",
+    "id": "effect_panopticon_warden_charge_up",
+    "name": [ "Peeled Eyes" ],
+    "desc": [ "The monster plants its feet and its flesh recedes, revealing countless eyes." ],
+    "rating": "good",
+    "max_intensity": 1,
+    "int_add_val": 1,
+    "flags": [ "CANNOT_MOVE" ]
+  },
+  {
+    "type": "effect_type",
+    "id": "effect_panopticon_warden_hesitance",
+    "name": [ "" ],
+    "desc": [ "" ],
+    "removes_effects": [ "effect_panopticon_warden_charge_up" ]
+  },
+  {
+    "type": "effect_type",
+    "id": "effect_panopticon_warden_scream",
+    "//": "Keeps the warden's eyes vulnerable, prevents the attack from being run while screaming",
+    "name": [ "" ],
+    "desc": [ "" ],
+    "removes_effects": [ "effect_panopticon_warden_charge_up" ],
+    "flags": [ "CANNOT_MOVE" ]
+  },
+  {
     "id": "effect_mom_sensed_minds",
     "//": "Used in Mind Over Matter-only dialogue choices, so the same option doesn't keep showing up after you've already done it once",
     "name": [ "" ],

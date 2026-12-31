@@ -503,6 +503,97 @@
     "extend": { "move_skills": { "climb": 8 }, "flags": [ "SMELLS" ] }
   },
   {
+    "id": "mon_zombie_panopticon",
+    "type": "MONSTER",
+    "name": { "str": "panopticon zombie" },
+    "description": "This distended corpse stands staggeringly tall, its torso rigid and upright even as it shambles. Its head carries rows of unblinking eyes, each deliberately scanning its surroundings. Even as the zombie's eyes scan over you without regarding you, its head is locked in your direction.",
+    "copy-from": "mon_zombie_base",
+    "hp": 100,
+    "speed": 80,
+    "color": "green_white",
+    "melee_skill": 7,
+    "melee_dice_sides": 6,
+    "melee_damage": [ { "damage_type": "cut", "amount": 1 } ],
+    "dodge": 2,
+    "vision_day": 100,
+    "vision_night": 15,
+    "special_attacks": [ { "id": "grab", "cooldown": 6 }, { "id": "scratch_humanoid", "cooldown": 15 } ],
+    "upgrades": { "half_life": 110, "into": "mon_zombie_panopticon_warden" },
+    "armor": { "bash": 5, "cut": 3, "bullet": 2, "electric": 2 },
+    "extend": { "flags": [ "CLUMSY_ATTACKS" ] }
+  },
+  {
+    "id": "mon_zombie_panopticon_warden",
+    "type": "MONSTER",
+    "name": { "str": "striding warden" },
+    "description": "Four spindly legs gracefully carry a mass of gnarled, creased flesh nearly two stories in the air. The towering giant carefully flows around and under obstructions as it silently marches towards what has piqued its interest, in spite of its lack of eyes, or any features at all.",
+    "volume": "875 L",
+    "weight": "750 kg",
+    "copy-from": "mon_zombie_base",
+    "harvest": "zombie_panopticon_warden",
+    "hp": 200,
+    "speed": 40,
+    "move_skills": { "climb": 5 },
+    "color": "black_red",
+    "melee_skill": 1,
+    "dodge": 1,
+    "vision_day": 100,
+    "vision_night": 100,
+    "//": "vision and night vision simulate it detecting even tiny disturbances, as such, it is effectively always able to 'see' the player.",
+    "weakpoints": [
+      {
+        "name": "the leg",
+        "armor_mult": { "physical": 1.2 },
+        "effects": [
+          { "effect": "maimed_leg", "chance": 20, "message": "The %s takes its weight off of its leg, it must be injured!", "damage_required": [ 15, 30 ], "permanent": true },
+          { "effect": "maimed_leg", "chance": 40, "message": "The %s retracts its leg, it must be injured!", "damage_required": [ 31, 50 ], "permanent": true },
+          { "effect": "maimed_leg", "chance": 100, "message": "The %s's leg recoils! It must be injured!", "damage_required": [ 51, 100 ], "permanent": true }
+        ],
+        "coverage": 30,
+        "condition": { "not": { "u_has_any_effect": [ "maimed_leg" ] } }
+      },
+      {
+        "name": "the leg",
+        "//": "a second leg, even with enough legs to balance, it can no longer support its weight if it loses enough",
+        "armor_mult": { "physical": 1.2 },
+        "effects": [
+          { "effect": "downed", "chance": 20, "message": "With another leg injured, the %s loses its balance and crashes to the ground!", "damage_required": [ 15, 30 ], "permanent": true },
+          { "effect": "downed", "chance": 40, "message": "With another leg injured, the %s loses its balance and crashes to the ground!", "damage_required": [ 31, 50 ], "permanent": true },
+          { "effect": "downed", "chance": 100, "message": "With another leg injured, the %s loses its balance and crashes to the ground!", "damage_required": [ 51, 100 ], "permanent": true }
+        ],
+        "coverage": 28,
+        "condition": { "u_has_any_effect": [ "maimed_leg" ] }
+      },
+      {
+        "name": "the eyes",
+        "armor_mult": { "physical": 0 },
+        "difficulty": { "melee": 8 },
+        "//": "difficulty in melee represents the body being out of reach and more awkward to hit",
+        "effects": [ { "effect": "effect_panopticon_warden_hesitance", "chance": 100, "message": "The %s recoils as several of its eyes burst!", "damage_required": [ 1, 100 ], "duration": [ "20 seconds", "30 seconds" ] } ],
+        "coverage": 8,
+        "condition": { "and": [ { "u_has_any_effect": [ "effect_panopticon_warden_charge_up", "effect_panopticon_warden_scream" ] }, { "not": { "u_has_any_effect": [ "maimed_leg" ] } } ] }
+      },
+      {
+        "name": "the eyes",
+        "armor_mult": { "physical": 0 },
+        "effects": [ { "effect": "effect_panopticon_warden_hesitance", "chance": 100, "message": "The %s recoils as several of its eyes burst!", "damage_required": [ 1, 100 ], "duration": [ "20 seconds", "30 seconds" ] } ],
+        "coverage": 8,
+        "condition": { "and": [ { "u_has_any_effect": [ "effect_panopticon_warden_charge_up", "effect_panopticon_warden_scream" ] }, { "u_has_any_effect": [ "maimed_leg" ] } ] }
+      }
+    ],
+    "weakpoint_sets": [ ],
+    "families": [ "prof_gross_anatomy", "prof_intro_biology", "prof_physiology", "prof_wp_zombie", "prof_wp_hulk" ],
+    "tracking_distance": 4,
+    "special_attacks": [ { "id": "panopticon_warden_peer_charge_up", "cooldown": 15 }, { "id": "panopticon_warden_peer", "cooldown": 10 } ],
+    "upgrades": false,
+    "armor": { "bash": 8, "cut": 12, "electric": 2 },
+    "death_drops": "zed_skin",
+    "burn_into": "mon_zombie_fiend",
+    "fungalize_into": "mon_zombie_hulk_dusted",
+    "extend": { "flags": [ "PATH_AVOID_DANGER", "PACIFIST", "QUIETMOVES", "KEEP_DISTANCE", "INFRARED_VISION", "NOHEAD" ] },
+    "delete": { "flags": [ "STUMBLES", "GRABS", "BASHES" ] }
+  },
+  {
     "id": "mon_zombie_mancroc",
     "type": "MONSTER",
     "name": { "str": "zombie snapper" },
@@ -875,7 +966,7 @@
     "bleed_rate": 125,
     "vision_day": 100,
     "special_attacks": [ { "id": "grab", "cooldown": 6 }, { "id": "scratch_humanoid", "cooldown": 15 } ],
-    "upgrades": false,
+    "upgrades": { "half_life": 100, "into": "mon_zombie_panopticon" },
     "armor": { "bash": 5, "cut": 3, "bullet": 2, "electric": 2 },
     "extend": { "flags": [ "CLUMSY_ATTACKS" ] }
   },

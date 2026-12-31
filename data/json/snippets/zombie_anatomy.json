@@ -314,6 +314,30 @@
   },
   {
     "type": "snippet",
+    "category": "<zombie_harvest_panopticon_warden_general>",
+    "text": [
+      "The sheer scale of the carcass leaves you only with a luxury of choice on where to start your work.",
+      "Its legs take up most of its body and bulk, each packed with tendons and muscle. You expect to find a distended skeleton, but instead find pockets of spongey bone which freely compress. It feels more reminiscent of a spider than anything human.",
+      "Your search for the source of the creature's size has you discover a cluster of glandular organs deep in the body, most of which you are unable to identify.",
+      "Searching for any sign of what this monstrosity used to be leads you to a pocket of compressed, deformed, apparently-vestigial organs and structures near the bottom of the \"body\".",
+      "Prying apart the folds of flesh on the main mass of the carcass reveals hundreds of pitch-black, void-like eyes. Dissecting a baseball-sized specimen, you find it hollow, able to see all the way down its wide... optic nerve?",
+      "It appears most of the muscular tissue on the main mass of the body is inside the folds on its exterior. You find no major skeletal structures, which makes the rest of the dissection proceed quickly."
+    ]
+  },
+  {
+    "type": "snippet",
+    "category": "<zombie_harvest_panopticon_warden_deeper>",
+    "text": [
+      "As you continue, you realize that you haven't seen a mouth anywhere on this body. You work backwards until you reach the sea of eyes, and find that they open and stretch without much effort.",
+      "Typically, you can trace the eye's optic nerve to the brain. This creature's many optic nerves twist and tangle together with no clear endpoint, let alone anything resembling a brain.",
+      "Among the deformed organs pooling where the main body meets the legs, you don't find a brain. You're left puzzled until dissecting one of the creature's veins, finding the tube filled with moist nervous tissue. The concentration around sensory organs would explain the creature's abilities.",
+      "You find a clump of cartilage while inspecting one of the many winding optical nerves. It almost looks like a larynx, and on closer inspection, each of these hollow \"optic nerves\" have one. You find a connection to the lungs deeper inside, confirming your suspicions.",
+      "A closer look at one of the hollow eyes reveals its casing is thicker, and contains the gelatin-like liquid and the rest of the structures which make the eye function.",
+      "You discover pockets of tiny bones behind each eye, similar to the bones inside ears. A second look at the folds on the carcass's exterior reminds you of the folds of an ear, only wrapped around the entire \"head\"."
+    ]
+  },
+  {
+    "type": "snippet",
     "category": "<zombie_harvest_grabber_general>",
     "text": [
       "The sheer remaining tension in each of the muscles of its arms and shoulders makes them unwind with a sonorous thwang each time you cut one off the supporting bones.",
@@ -495,6 +519,15 @@
       "<zombie_harvest_hulk_general>  <zombie_humanoid_harvest_general_deeper>",
       "<zombie_humanoid_harvest_general>",
       "<zombie_humanoid_harvest_general>  <zombie_humanoid_harvest_general_deeper>"
+    ]
+  },
+  {
+    "type": "snippet",
+    "category": "<zombie_panopticon_warden_harvest>",
+    "//": "NO_I18N",
+    "text": [
+      "<zombie_harvest_panopticon_warden_general>",
+      "<zombie_harvest_panopticon_warden_general>  <zombie_harvest_panopticon_warden_deeper>"
     ]
   },
   {
