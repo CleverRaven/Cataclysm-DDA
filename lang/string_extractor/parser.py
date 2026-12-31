@@ -204,6 +204,7 @@ parsers = {
     "overlay_order": dummy_parser,
     "overmap_connection": dummy_parser,
     "overmap_land_use_code": parse_overmap_land_use_code,
+    "overmap_landmark": dummy_parser,
     "overmap_location": dummy_parser,
     "overmap_special": parse_overmap_special,
     "overmap_special_migration": dummy_parser,

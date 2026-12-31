@@ -210,8 +210,8 @@ Identifier             | Description
 ---                    | ---
 `om_terrain`           | ID of overmap terrain which will be selected as the target. Mandatory unless `om_landmark` or `var` is set.  String or [variable object](#variable-object)
 `om_terrain_match_type`| Matching rule to use with `om_terrain`. Defaults to TYPE. Details below.
-`om_special`           | ID of overmap special containing the overmap terrain. Requires `om_terrain` and cannot be combined with `om_landmark`.  String or [variable object](#variable-object)
-`om_landmark`          | ID of an `overmap_landmark` (see [OVERMAP.md](OVERMAP.md#overmap-landmark)). Cannot be combined with `om_special`; the landmark's own `overmap_special_id` is used automatically.  String or [variable object](#variable-object)
+`om_special`           | ID of overmap special containing the overmap terrain. Requires `om_terrain` and cannot be combined with `om_landmark`. If the referenced special has a planned `overmap_landmark` in the current dimension, it resolves to that landmark's planned overmap instead of spawning a new copy near the origin; specials with `PLANNED_PLACEMENT` are never force-placed onto arbitrary overmaps.  String or [variable object](#variable-object)
+`om_landmark`          | ID of an `overmap_landmark` (see [OVERMAP.md](OVERMAP.md#overmap-landmark)). Cannot be combined with `om_special`; the landmark's own `overmap_special_id` is used automatically. If `om_terrain` isn't defined, it will point to the middle of the landmark's overmap. String or [variable object](#variable-object)
 `om_terrain_replace`   | ID of overmap terrain to be found and replaced if `om_terrain` cannot be found. String or or [variable object](#variable-object)
 `reveal_radius`        | Radius in overmap terrain coordinates to reveal.  Int or or [variable object](#variable-object)
 `must_see`             | If true, the `om_terrain` must have been seen already.

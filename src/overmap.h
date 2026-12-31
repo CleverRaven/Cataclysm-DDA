@@ -623,6 +623,10 @@ class overmap
 
         void clear_mon_groups();
         void clear_overmap_special_placements();
+        const std::unordered_map<tripoint_om_omt, overmap_special_id> &
+        get_overmap_special_placements() const {
+            return overmap_special_placements;
+        }
         void clear_cities();
         void clear_connections_out();
         void place_special_forced( const overmap_special_id &special_id, const tripoint_om_omt &p,

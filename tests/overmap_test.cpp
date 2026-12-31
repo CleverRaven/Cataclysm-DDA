@@ -39,6 +39,7 @@
 #include "overmap.h"
 #include "overmap_location.h"
 #include "overmap_types.h"
+#include "overmap_worldgen.h"
 #include "overmapbuffer.h"
 #include "point.h"
 #include "recipe.h"
@@ -512,9 +513,29 @@ TEST_CASE( "overmap_terrain_coverage", "[overmap][slow]" )
     finalize_item_counts( item_counts );
     map &main_map = get_map();
     point_abs_om overmap_origin = project_to<coords::om>( main_map.get_abs_sub().xy() );
-    g->place_player_overmap( { project_to<coords::omt>( overmap_origin + ( 6 * point::north_west ) ), 0 } );
+    point_abs_om player_om = overmap_origin + ( 6 * point::north_west );
+    g->place_player_overmap( { project_to<coords::omt>( player_om ), 0 } );
     // Don't inherit overmap state from initialization or previous tests.
     overmap_buffer.clear();
+    overmap_buffer.init_region_layout();
+    // Main_map doesn't overlap any planned landmark overmap
+    bool moved_player_om = false;
+    for( const auto &entry : overmap_buffer.global_state.planned_landmarks ) {
+        const point_abs_om &loc = entry.second.location;
+        if( loc.x() <= player_om.x() ) {
+            player_om.x() = loc.x() - 2;
+            moved_player_om = true;
+        }
+        if( loc.y() <= player_om.y() ) {
+            player_om.y() = loc.y() - 2;
+            moved_player_om = true;
+        }
+    }
+    if( moved_player_om ) {
+        g->place_player_overmap( { project_to<coords::omt>( player_om ), 0 } );
+        overmap_buffer.clear();
+        overmap_buffer.init_region_layout();
+    }
     // Build the set of terrain types we expect to find. Anything still in this
     // set after generation is reported as missing.
     std::unordered_set<oter_type_id> yet_to_be_seen;
@@ -581,11 +602,55 @@ TEST_CASE( "overmap_terrain_coverage", "[overmap][slow]" )
         }
     }
 
+    const auto scan_overmap = [&]( const point_abs_om & om_cur ) {
+        point_abs_omt omt_start = project_to<coords::omt>( om_cur );
+        if( overmap_buffer.ter_existing( { omt_start, 0 } ) == oter_id() ) {
+            return;
+        }
+        point_abs_omt omt_end = omt_start + ( point::south_east * OMAPX );
+        for( point_abs_omt p = omt_start; p.y() < omt_end.y(); p.y()++ ) {
+            for( p.x() = omt_start.x(); p.x() < omt_end.x(); p.x()++ ) {
+                if( main_map.inbounds( tripoint_abs_ms( project_to<coords::ms>( p ), 0 ) ) ) {
+                    FAIL( "overmap point is inbounds of main map" );
+                }
+                for( int z = -OVERMAP_DEPTH; z <= OVERMAP_HEIGHT; ++z ) {
+                    tripoint_abs_omt tp( p, z );
+                    oter_type_id id = overmap_buffer.ter( tp )->get_type_id();
+                    auto iter_bool = stats.emplace( id, tp );
+                    if( iter_bool.second ) {
+                        yet_to_be_seen.erase( id );
+                    }
+                    iter_bool.first->second.last_observed = tp;
+                    ++iter_bool.first->second.count;
+                }
+            }
+        }
+    };
+
     constexpr int max_attempts = 10;
     for( int attempt_no = 0; attempt_no < max_attempts && !yet_to_be_seen.empty();
          ++attempt_no ) {
         if( attempt_no > 0 ) {
             overmap_buffer.reset();
+            for( auto &entry : overmap_buffer.global_state.planned_landmarks ) {
+                if( entry.second.status == planned_landmark_status::FAILED ) {
+                    entry.second.status = planned_landmark_status::PLANNED;
+                }
+            }
+        }
+        // Generate planned landmark overmaps that haven't placed yet so PLANNED_PLACEMENT
+        // specials are covered even when planned outside the central area.
+        std::vector<point_abs_om> touched_planned_oms;
+        for( const auto &entry : overmap_buffer.global_state.planned_landmarks ) {
+            if( entry.second.status == planned_landmark_status::PLANNED ) {
+                touched_planned_oms.push_back( entry.second.location );
+            }
+        }
+        std::sort( touched_planned_oms.begin(), touched_planned_oms.end() );
+        touched_planned_oms.erase( std::unique( touched_planned_oms.begin(), touched_planned_oms.end() ),
+                                   touched_planned_oms.end() );
+        for( const point_abs_om &om_cur : touched_planned_oms ) {
+            overmap_buffer.ter( { project_to<coords::omt>( om_cur ), 0 } );
         }
         // First we just touch all the overmaps in an area to cause them to generate.
         for( const point_abs_om &om_cur : closest_points_first( overmap_origin, 0, 3 ) ) {
@@ -593,32 +658,18 @@ TEST_CASE( "overmap_terrain_coverage", "[overmap][slow]" )
             overmap_buffer.ter( { omt_start, 0 } );
         }
         // Then we scan the generated overmaps.
+        std::unordered_set<point_abs_om> scanned_oms;
         for( const point_abs_om &om_cur : closest_points_first( overmap_origin, 0, 5 ) ) {
-            point_abs_omt omt_start = project_to<coords::omt>( om_cur );
             // In the two rows of overmaps outside the central area, special placement logic.
             // Can trigger additional overmap placement, this checcks to see if an overmap
             // Has already been placed, and skips it if it hasn't.
             // This insures we can scan all the overmaps we generate.
-            if( overmap_buffer.ter_existing( { omt_start, 0 } ) == oter_id() ) {
-                continue;
-            }
-            point_abs_omt omt_end = omt_start + ( point::south_east * OMAPX );
-            for( point_abs_omt p = omt_start; p.y() < omt_end.y(); p.y()++ ) {
-                for( p.x() = omt_start.x(); p.x() < omt_end.x(); p.x()++ ) {
-                    if( main_map.inbounds( tripoint_abs_ms( project_to<coords::ms>( p ), 0 ) ) ) {
-                        FAIL( "overmap point is inbounds of main map" );
-                    }
-                    for( int z = -OVERMAP_DEPTH; z <= OVERMAP_HEIGHT; ++z ) {
-                        tripoint_abs_omt tp( p, z );
-                        oter_type_id id = overmap_buffer.ter( tp )->get_type_id();
-                        auto iter_bool = stats.emplace( id, tp );
-                        if( iter_bool.second ) {
-                            yet_to_be_seen.erase( id );
-                        }
-                        iter_bool.first->second.last_observed = tp;
-                        ++iter_bool.first->second.count;
-                    }
-                }
+            scan_overmap( om_cur );
+            scanned_oms.insert( om_cur );
+        }
+        for( const point_abs_om &om_cur : touched_planned_oms ) {
+            if( scanned_oms.insert( om_cur ).second ) {
+                scan_overmap( om_cur );
             }
         }
         // The second phase of this test is to perform the tile-level mapgen

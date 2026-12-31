@@ -317,7 +317,13 @@ void mission_start::reveal_refugee_center( mission *miss )
             3, false );
     const tripoint_abs_omt dest_road = overmap_buffer.find_closest( *target_pos, "road", 3, false );
 
-    if( overmap_buffer.reveal_route( source_road, dest_road, 1, true ) ) {
+    constexpr int max_route_om_dist = 2;
+    const bool within_route_range =
+        !source_road.is_invalid() && !dest_road.is_invalid() &&
+        square_dist( project_to<coords::om>( source_road.xy() ),
+                     project_to<coords::om>( dest_road.xy() ) ) <= max_route_om_dist;
+
+    if( within_route_range && overmap_buffer.reveal_route( source_road, dest_road, 1, true ) ) {
         //reset the mission target to the refugee center entrance and reveal path from the road
         t.overmap_terrain = "refctr_S3e";
         t.reveal_radius = 3;

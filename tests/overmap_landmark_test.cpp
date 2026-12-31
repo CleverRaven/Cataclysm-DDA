@@ -992,6 +992,120 @@ TEST_CASE( "mission_util_om_landmark_lookup", "[overmap][landmark]" )
         CHECK( mission_util::get_om_terrain_pos( missing_params, d ) ==
                tripoint_abs_omt( get_player_character().pos_abs_omt().xy(), 0 ) );
     }
+
+    SECTION( "om_special targeting a PLANNED_PLACEMENT special resolves via its planned landmark" ) {
+        overmap &player_om_ref = overmap_buffer.get( player_om );
+        REQUIRE( count_special_tiles( player_om_ref, overmap_special_test_planned_special ) == 0 );
+        REQUIRE_FALSE( overmap_buffer.has( target_om ) );
+
+        mission_target_params unseen_params = parse_mission_target( R"({
+            "om_special": "test_planned_special",
+            "om_terrain": "test_planned_landmark_oter",
+            "must_see": true
+        })" );
+        mission unseen_miss;
+        unseen_params.mission_pointer = &unseen_miss;
+        std::optional<tripoint_abs_omt> unseen_res;
+        const std::string unseen_dmsg = capture_debugmsg_during( [&]() {
+            unseen_res = mission_util::assign_mission_target( unseen_params, d );
+        } );
+        CHECK( unseen_dmsg.empty() );
+        CHECK_FALSE( unseen_res.has_value() );
+        CHECK_FALSE( overmap_buffer.has( target_om ) );
+        CHECK( count_special_tiles( player_om_ref, overmap_special_test_planned_special ) == 0 );
+
+        // Omit "z" to verify multi-z matching through overmap_special_placements.
+        mission_target_params params = parse_mission_target( R"({
+            "om_special": "test_planned_special",
+            "om_terrain": "test_planned_landmark_oter"
+        })" );
+        mission miss;
+        params.mission_pointer = &miss;
+        const std::optional<tripoint_abs_omt> result =
+            mission_util::assign_mission_target( params, d );
+        REQUIRE( result.has_value() );
+        CHECK( miss.get_target() == *result );
+        CHECK( project_to<coords::om>( result->xy() ) == target_om );
+        CHECK( count_special_tiles( player_om_ref, overmap_special_test_planned_special ) == 0 );
+        CHECK( overmap_buffer.has( target_om ) );
+        CHECK_FALSE( overmap_buffer.has( mid_om ) );
+        CHECK( landmark_status( overmap_landmark_test_landmark_det_a ) ==
+               planned_landmark_status::PLACED );
+
+        std::optional<tripoint_abs_omt> placed_unseen_res;
+        const std::string placed_unseen_dmsg = capture_debugmsg_during( [&]() {
+            placed_unseen_res = mission_util::assign_mission_target( unseen_params, d );
+        } );
+        CHECK( placed_unseen_dmsg.empty() );
+        CHECK_FALSE( placed_unseen_res.has_value() );
+    }
+
+    SECTION( "om_special picks the closest active planned landmark when multiple share a special" ) {
+        overmap_buffer.global_state.planned_landmarks.clear();
+        const point_abs_om near_om = player_om + point_rel_om( -5, -5 );
+        const point_abs_om far_om = player_om + point_rel_om( -12, -12 );
+        overmap_buffer.global_state.placed_regions.insert_or_assign(
+            tripoint_abs_om( near_om, 0 ), region_settings_test_region_waterless );
+        overmap_buffer.global_state.placed_regions.insert_or_assign(
+            tripoint_abs_om( far_om, 0 ), region_settings_test_region_waterless );
+
+        add_planned_landmark( overmap_landmark_test_landmark_det_a,
+                              overmap_special_test_planned_special, far_om );
+        add_planned_landmark( overmap_landmark_test_landmark_det_b,
+                              overmap_special_test_planned_special, near_om );
+
+        mission_target_params params = parse_mission_target( R"({
+            "om_special": "test_planned_special",
+            "om_terrain": "test_planned_landmark_oter"
+        })" );
+        mission miss;
+        params.mission_pointer = &miss;
+        const std::optional<tripoint_abs_omt> result =
+            mission_util::assign_mission_target( params, d );
+        REQUIRE( result.has_value() );
+        CHECK( project_to<coords::om>( result->xy() ) == near_om );
+        CHECK( overmap_buffer.has( near_om ) );
+        CHECK_FALSE( overmap_buffer.has( far_om ) );
+    }
+
+    SECTION( "place_special and assign_mission_target never force-place PLANNED_PLACEMENT specials" ) {
+        overmap &player_om_ref = overmap_buffer.get( player_om );
+        overmap_buffer.global_state.planned_landmarks.clear();
+
+        CHECK_FALSE( overmap_buffer.place_special(
+                         overmap_special_test_planned_special,
+                         get_player_character().pos_abs_omt(), OMAPX ) );
+        CHECK_FALSE( overmap_buffer.contains_unique_special( overmap_special_test_planned_special ) );
+        CHECK( count_special_tiles( player_om_ref, overmap_special_test_planned_special ) == 0 );
+
+        mission_target_params params = parse_mission_target( R"({
+            "om_special": "test_planned_special",
+            "om_terrain": "test_planned_landmark_oter"
+        })" );
+        mission miss;
+        params.mission_pointer = &miss;
+        std::optional<tripoint_abs_omt> res;
+        const std::string dmsg = capture_debugmsg_during( [&]() {
+            res = mission_util::assign_mission_target( params, d );
+        } );
+        CHECK( dmsg.find( "Unable to find and assign mission target" ) != std::string::npos );
+        CHECK_FALSE( res.has_value() );
+        CHECK_FALSE( overmap_buffer.contains_unique_special( overmap_special_test_planned_special ) );
+        CHECK( count_special_tiles( player_om_ref, overmap_special_test_planned_special ) == 0 );
+
+        add_planned_landmark( overmap_landmark_test_landmark_det_a,
+                              overmap_special_test_planned_special, target_om,
+                              planned_landmark_status::FAILED );
+        std::optional<tripoint_abs_omt> failed_res;
+        const std::string failed_dmsg = capture_debugmsg_during( [&]() {
+            failed_res = mission_util::assign_mission_target( params, d );
+        } );
+        CHECK( failed_dmsg.find( "Unable to find and assign mission target" ) != std::string::npos );
+        CHECK_FALSE( failed_res.has_value() );
+        CHECK_FALSE( overmap_buffer.has( target_om ) );
+        CHECK_FALSE( overmap_buffer.contains_unique_special( overmap_special_test_planned_special ) );
+        CHECK( count_special_tiles( player_om_ref, overmap_special_test_planned_special ) == 0 );
+    }
 }
 
 TEST_CASE( "landmark_exclusion_zone_matches_and_blocks_specials", "[overmap][landmark]" )
@@ -1222,5 +1336,99 @@ TEST_CASE( "large_planned_landmarks_place_reliably", "[overmap][landmark]" )
         CHECK( overmap_buffer.contains_unique_special(
                    overmap_special_test_ocean_planned_special ) );
         CHECK( count_special_tiles( ocean_om, overmap_special_test_ocean_planned_special ) == 16 );
+    }
+}
+
+TEST_CASE( "reveal_route_bounds_overmap_generation", "[overmap][landmark]" )
+{
+    on_out_of_scope cleanup( []() {
+        overmap_buffer.clear();
+    } );
+
+    const oter_id road_id( "road_nesw" );
+    const oter_id field_id( "field" );
+
+    SECTION( "out-of-range destination bails without generating overmaps" ) {
+        overmap_buffer.clear();
+        overmap_buffer.global_state.landmarks_planned = true;
+
+        const point_abs_om source_om( 0, 0 );
+        const point_abs_om far_om( 5, 0 );
+        const tripoint_abs_omt src =
+            project_combine( source_om, tripoint_om_omt( 90, 90, 0 ) );
+        const tripoint_abs_omt dst =
+            project_combine( far_om, tripoint_om_omt( 90, 90, 0 ) );
+
+        const int count_before = overmap_buffer.global_state.overmap_count;
+        CHECK_FALSE( overmap_buffer.reveal_route( src, dst, 1, true ) );
+        CHECK( overmap_buffer.global_state.overmap_count == count_before );
+        CHECK_FALSE( overmap_buffer.has( source_om ) );
+        CHECK_FALSE( overmap_buffer.has( point_abs_om( 1, 0 ) ) );
+        CHECK_FALSE( overmap_buffer.has( far_om ) );
+    }
+
+    SECTION( "disconnected road keeps generation bounded to corridor" ) {
+        overmap_buffer.clear();
+        overmap_buffer.global_state.landmarks_planned = true;
+
+        for( int x = -3; x <= 5; ++x ) {
+            for( int y = -5; y <= 3; ++y ) {
+                overmap_buffer.global_state.placed_regions.insert_or_assign(
+                    tripoint_abs_om( x, y, 0 ), region_settings_test_region_waterless );
+            }
+        }
+
+        const point_abs_om source_om( 0, 0 );
+        const point_abs_om dest_om( 2, -2 );
+        overmap &src_om_ref = overmap_buffer.get( source_om );
+        overmap &dst_om_ref = overmap_buffer.get( dest_om );
+
+        for( int x = 90; x < OMAPX; ++x ) {
+            src_om_ref.ter_set( tripoint_om_omt( x, 90, 0 ), road_id );
+        }
+        src_om_ref.ter_set( tripoint_om_omt( 89, 90, 0 ), field_id );
+        src_om_ref.ter_set( tripoint_om_omt( 90, 89, 0 ), field_id );
+        src_om_ref.ter_set( tripoint_om_omt( 90, 91, 0 ), field_id );
+
+        dst_om_ref.ter_set( tripoint_om_omt( 90, 90, 0 ), road_id );
+        dst_om_ref.ter_set( tripoint_om_omt( 89, 90, 0 ), field_id );
+        dst_om_ref.ter_set( tripoint_om_omt( 91, 90, 0 ), field_id );
+        dst_om_ref.ter_set( tripoint_om_omt( 90, 89, 0 ), field_id );
+        dst_om_ref.ter_set( tripoint_om_omt( 90, 91, 0 ), field_id );
+
+        const tripoint_abs_omt src =
+            project_combine( source_om, tripoint_om_omt( 90, 90, 0 ) );
+        const tripoint_abs_omt dst =
+            project_combine( dest_om, tripoint_om_omt( 90, 90, 0 ) );
+
+        CHECK_FALSE( overmap_buffer.reveal_route( src, dst, 1, true ) );
+        CHECK_FALSE( overmap_buffer.has( point_abs_om( -3, 0 ) ) );
+        CHECK_FALSE( overmap_buffer.has( point_abs_om( 0, 3 ) ) );
+        CHECK_FALSE( overmap_buffer.has( point_abs_om( 5, -2 ) ) );
+        CHECK_FALSE( overmap_buffer.has( point_abs_om( 2, -5 ) ) );
+    }
+
+    SECTION( "connected road on same overmap reveals route" ) {
+        overmap_buffer.clear();
+        overmap_buffer.global_state.landmarks_planned = true;
+
+        const point_abs_om source_om( 0, 0 );
+        overmap_buffer.global_state.placed_regions.insert_or_assign(
+            tripoint_abs_om( source_om, 0 ), region_settings_test_region_waterless );
+        overmap &src_om_ref = overmap_buffer.get( source_om );
+
+        for( int x = 90; x <= 100; ++x ) {
+            src_om_ref.ter_set( tripoint_om_omt( x, 90, 0 ), road_id );
+        }
+
+        const tripoint_abs_omt src =
+            project_combine( source_om, tripoint_om_omt( 90, 90, 0 ) );
+        const tripoint_abs_omt dst =
+            project_combine( source_om, tripoint_om_omt( 100, 90, 0 ) );
+        const tripoint_abs_omt mid =
+            project_combine( source_om, tripoint_om_omt( 95, 90, 0 ) );
+
+        CHECK( overmap_buffer.reveal_route( src, dst, 1, true ) );
+        CHECK( overmap_buffer.seen( mid ) != om_vision_level::unseen );
     }
 }
