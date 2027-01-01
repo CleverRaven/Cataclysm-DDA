@@ -294,7 +294,7 @@
     "type": "wound_fix",
     "name": "Clean and bandage badly torn skin",
     "description": "Clean and bandage the badly torn skin, promoting healing and staving off infection.  The bandage will need to be changed in a day or two.",
-    "wounds_applicable": [ "laceration_2", "laceration_head_2", "laceration_torso_1" ],
+    "wounds_applicable": [ "laceration_2", "laceration_head_2", "laceration_torso_2" ],
     "timers_added": [
       {
         "time": [ "1 days", "2 days" ],
