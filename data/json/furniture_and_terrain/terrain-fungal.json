@@ -219,5 +219,85 @@
     "flags": [ "NOITEM", "FUNGUS", "TREE", "REDUCE_SCENT" ],
     "examine_action": "tree_marloss",
     "bash": { "str_min": 40, "str_max": 180, "sound": "crunch!", "sound_fail": "poof!", "ter_set": "t_fungus" }
+  },
+  {
+    "type": "terrain",
+    "id": "t_fungus_thorn",
+    "name": "fungal thorns",
+    "description": "Large fungal thorns grows thick here, obscuring the ground beneath it.  Looks like it'd cut you up pretty badly.",
+    "symbol": ".",
+    "color": "light_gray",
+    "move_cost": 3,
+    "flags": [ "TRANSPARENT", "FUNGUS", "SHARP" ],
+    "bash": {
+      "sound": "smash",
+      "//": "muffled because fungus",
+      "ter_set": "t_null",
+      "str_min": 20,
+      "str_max": 400,
+      "str_min_supported": 50,
+      "hit_field": [ "fd_spores", 1 ],
+      "destroyed_field": [ "fd_fungal_splinters", 1 ]
+    }
+  },
+  {
+    "type": "terrain",
+    "id": "t_fungus_tendril_thorn",
+    "name": "oversized thorny fungal tendrils",
+    "description": "Large fungal tendrils grows thick like wood interknit with itself, with barbs covering the skin.  Looks like it'd cut you up pretty badly.",
+    "symbol": ".",
+    "color": "light_gray",
+    "move_cost": 3,
+    "flags": [ "TRANSPARENT", "FUNGUS", "SHARP" ],
+    "bash": {
+      "sound": "smash",
+      "//": "muffled because fungus",
+      "ter_set": "t_null",
+      "str_min": 20,
+      "str_max": 400,
+      "str_min_supported": 50,
+      "hit_field": [ "fd_spores", 1 ],
+      "destroyed_field": [ "fd_fungal_splinters", 1 ]
+    }
+  },
+  {
+    "type": "terrain",
+    "id": "t_fungus_tendril_floor",
+    "name": "fungal tendril floor",
+    "description": "Large fungal tendrils grows thick like wood interknit with itself, forming an uneven floor.  Stray spores waft through the air.",
+    "symbol": ".",
+    "color": "light_gray",
+    "move_cost": 3,
+    "flags": [ "TRANSPARENT", "SUPPORTS_ROOF", "FUNGUS" ],
+    "bash": {
+      "sound": "smash",
+      "//": "muffled because fungus",
+      "ter_set": "t_null",
+      "str_min": 20,
+      "str_max": 400,
+      "str_min_supported": 50,
+      "hit_field": [ "fd_spores", 1 ],
+      "destroyed_field": [ "fd_fungal_splinters", 1 ]
+    }
+  },
+  {
+    "type": "terrain",
+    "id": "t_fungus_tendril_wall",
+    "name": "oversized fungal tendril_wall",
+    "description": "Large fungal tendrils have grown thickly and tightly enough to form a wall here.",
+    "symbol": ".",
+    "color": "light_gray",
+    "move_cost": 3,
+    "flags": [ "NOITEM", "SUPPORTS_ROOF", "FUNGUS", "WALL", "NO_SCENT", "AUTO_WALL_SYMBOL", "MINEABLE" ],
+    "bash": {
+      "sound": "smash",
+      "//": "muffled because fungus",
+      "ter_set": "t_null",
+      "str_min": 20,
+      "str_max": 400,
+      "str_min_supported": 50,
+      "hit_field": [ "fd_spores", 1 ],
+      "destroyed_field": [ "fd_fungal_splinters", 1 ]
+    }
   }
 ]
