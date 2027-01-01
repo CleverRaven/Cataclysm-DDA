@@ -1446,6 +1446,7 @@ When adding a new bionic, if it's not included with another one, you must also a
 | `immune_flags`      | _(optional)_ An object with two optional fields: `"character"` and `"monster"`. Both inner fields list an array of character flags and monster flags, respectively, that would make the character or monster immune to this damage type.
 | `magic_color`       | _(optional)_ Determines which color identifies this damage type when used in spells. (defaults to "black")
 | `derived_from`      | _(optional)_ An array that determines how this damage type should be calculated in terms of armor protection and monster resistance values. The first value is the source damage type and the second value is the modifier applied to source damage type calculations.
+| `derive_wounds`     | _(optional)_ If TRUE (default) it will be possible to roll wounds for this damage type and the one it is derived from.  If FALSE, it will only be possible to roll wounds from this damage type.
 | `onhit_eocs`        | _(optional)_ An array of effect-on-conditions that activate when a monster or character hits another monster or character with this damage type. In this case, `u` refers to the damage source and `npc` refers to the damage target.
 | `ondamage_eocs`        | _(optional)_ An array of effect-on-conditions that activate when a monster or character takes damage from another monster or character with this damage type. In this case, `u` refers to the damage source and `npc` refers to the damage target. Also have access to some [context vals](EFFECT_ON_CONDITION.md#context-variables-for-other-eocs)
 
@@ -1463,6 +1464,7 @@ When adding a new bionic, if it's not included with another one, you must also a
     "skill": "stabbing",
     "//2": "derived from cut only for monster defs",
     "derived_from": [ "cut", 0.8 ],
+    "derive_wounds": true,
     "immune_flags": { "character": [ "STAB_IMMUNE" ] }
   },
   {
