@@ -356,6 +356,14 @@ void overmap_special::load( const JsonObject &jo, const std::string_view src )
 
     optional( jo, was_loaded, "spawns", monster_spawns_ );
 
+    if( jo.has_array( "unique_extras" ) ) {
+        for( JsonObject ue_jo : jo.get_array( "unique_extras" ) ) {
+            overmap_special_unique_extra ue;
+            ue.deserialize( ue_jo );
+            unique_extras_.push_back( std::move( ue ) );
+        }
+    }
+
     optional( jo, was_loaded, "rotate", rotatable_, true );
     optional( jo, was_loaded, "flags", flags_, string_reader{} );
 }
@@ -377,6 +385,50 @@ void overmap_special::finalize_mapgen_parameters()
 void overmap_special::check() const
 {
     data_->check( string_format( "overmap special %s", id.str() ) );
+
+    for( const overmap_special_unique_extra &ue : unique_extras_ ) {
+        if( ue.chance < 0 || ue.chance > 100 ) {
+            debugmsg( "overmap special %s: unique_extras chance must be 0-100", id.str() );
+        }
+
+        if( ue.radius_min < 0 || ue.radius_max < ue.radius_min ) {
+            debugmsg( "overmap special %s: invalid unique_extras radius", id.str() );
+        }
+
+        for( const auto &entry : ue.extras ) {
+            if( !entry.first.is_valid() ) {
+                debugmsg( "overmap special %s: unknown map extra %s",
+                          id.str(), entry.first.str() );
+            }
+        }
+
+        for( const overmap_location_id &location : ue.locations ) {
+            if( !location.is_valid() ) {
+                debugmsg( "overmap special %s: invalid unique_extras location %s",
+                          id.str(), location.str() );
+            }
+        }
+    }
+}
+
+void overmap_special_unique_extra::deserialize( const JsonObject &jo )
+{
+    for( JsonArray pair : jo.get_array( "map_group" ) ) {
+        const map_extra_id mx( pair.get_string( 0 ) );
+        extras.add( mx, pair.get_int( 1 ) );
+    }
+
+    if( jo.has_array( "locations" ) ) {
+        JsonArray locs = jo.get_array( "locations" );
+        for( size_t i = 0; i < locs.size(); i++ ) {
+            locations.insert( overmap_location_id( locs.get_string( i ) ) );
+        }
+    }
+
+    JsonArray rad = jo.get_array( "radius" );
+    radius_min = rad.get_int( 0 );
+    radius_max = rad.size() > 1 ? rad.get_int( 1 ) : radius_min;
+    chance = jo.get_int( "chance" );
 }
 
 overmap_special_id overmap_specials::create_building_from( const string_id<oter_type_t> &base )

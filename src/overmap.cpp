@@ -3148,6 +3148,63 @@ std::vector<tripoint_om_omt> overmap::place_special(
         }
     }
 
+    for( const overmap_special_unique_extra &ue : special.get_unique_extras() ) {
+        if( !x_in_y( ue.chance, 100 ) ) {
+            continue;
+        }
+        // Pool of extras not yet used in this world
+        weighted_int_list<map_extra_id> pool;
+        for( const auto &[mx, weight] : ue.extras ) {
+            if( weight > 0 && !overmap_buffer.contains_unique_extra( mx ) ) {
+                pool.add( mx, weight );
+            }
+        }
+        if( pool.empty() ) {
+            continue;
+        }
+        const map_extra_id *pick = pool.pick();
+        if( pick == nullptr ) {
+            continue;
+        }
+
+        for( int attempt = 0; attempt < 20; attempt++ ) {
+            const point offset{ rng( -ue.radius_max, ue.radius_max ),
+                                rng( -ue.radius_max, ue.radius_max ) };
+
+            if( std::max( std::abs( offset.x ), std::abs( offset.y ) ) < ue.radius_min ) {
+                continue;
+            }
+
+            const tripoint_om_omt where( p.x() + offset.x, p.y() + offset.y, p.z() );
+
+            if( !inbounds( where ) || has_extra( where ) ||
+                is_omt_generated( where ) ) {
+                continue;
+            }
+
+            if( !ue.locations.empty() &&
+                !is_amongst_locations( ter( where ), ue.locations ) ) {
+                continue;
+            }
+
+            bool inside_special = false;
+            for( const tripoint_om_omt &used : result.omts_used ) {
+                if( used.xy() == where.xy() ) {
+                    inside_special = true;
+                    break;
+                }
+            }
+
+            if( inside_special ) {
+                continue;
+            }
+
+            add_extra( where, *pick );
+            overmap_buffer.add_unique_extra( *pick );
+            break;
+        }
+    }
+
     return result.omts_used;
 }
 
