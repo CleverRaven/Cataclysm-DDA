@@ -618,13 +618,14 @@ bool Creature::sees( const map &here, const Creature &critter ) const
         return false;
     }
 
-    const int target_range = rl_dist( pos_abs( ), critter.pos_abs( ) );
+    const int target_range = rl_dist( pos_abs(), critter.pos_abs() );
     if( target_range > MAX_VIEW_DISTANCE ) {
         return false;
     }
 
-    if( critter.has_flag( mon_flag_ALWAYS_VISIBLE ) || ( ( has_flag( mon_flag_ALWAYS_SEES_YOU ) ||
-            has_effect( effect_monster_locked_on ) ) && critter.is_avatar() ) ) {
+    if( critter.has_flag( mon_flag_ALWAYS_VISIBLE ) ||
+        ( critter.is_avatar() &&
+          ( has_flag( mon_flag_ALWAYS_SEES_YOU ) || has_effect( effect_monster_locked_on ) ) ) ) {
         return true;
     }
 
@@ -655,7 +656,11 @@ bool Creature::sees( const map &here, const Creature &critter ) const
     }
 
     // Check means to detect invisibility here
-    if( ( has_flag( json_flag_TRUE_SEEING ) || has_flag( mon_flag_TRUESIGHT ) ) &&
+    const bool has_truesight =
+        is_monster()
+        ? ( has_flag( mon_flag_TRUESIGHT ) || has_effect_with_flag( json_flag_TRUE_SEEING ) )
+        : has_flag( json_flag_TRUE_SEEING );
+    if( has_truesight &&
         ( critter.has_flag( mon_flag_CAMOUFLAGE ) || critter.has_effect_with_flag( json_flag_INVISIBLE ) ||
           critter.has_flag( mon_flag_NIGHT_INVISIBILITY ) ||
           critter.has_flag( mon_flag_PERMANENT_INVISIBILITY ) ) ) {
@@ -663,8 +668,8 @@ bool Creature::sees( const map &here, const Creature &critter ) const
     }
 
     // Creature has stumbled into an invisible player and is now aware of them
-    if( has_effect( effect_stumbled_into_invisible ) &&
-        here.has_field_at( critter_pos, field_fd_last_known ) && critter.is_avatar() ) {
+    if( critter.is_avatar() && has_effect( effect_stumbled_into_invisible ) &&
+        here.has_field_at( critter.pos_bub( here ), field_fd_last_known ) ) {
         return true;
     }
 
@@ -688,7 +693,7 @@ bool Creature::sees( const map &here, const Creature &critter ) const
 
     // Creatures underwater beneath a solid surface (walkway, ice) are hidden
     // from non-underwater observers. Underwater observers can still see each other.
-    if( !is_likely_underwater( here ) && critter.is_underwater() &&
+    if( critter.is_underwater() && !is_likely_underwater( here ) &&
         here.has_flag( ter_furn_flag::TFLAG_SWIM_UNDER, critter_pos ) ) {
         return false;
     }
@@ -789,39 +794,41 @@ bool Creature::sees( const map &here, const tripoint_bub_ms &t, bool is_avatar,
     }
 
     const tripoint_bub_ms pos = pos_bub( here );
-    const int range_cur = sight_range( here.ambient_light_at( t ) );
-    const int range_day = sight_range( default_daylight_level() );
-    const int range_night = sight_range( 0 );
-    const int range_max = std::max( range_day, range_night );
-    const int range_min = std::min( range_cur, range_max );
-    const int wanted_range = rl_dist( pos, t );
-    if( wanted_range <= range_min ||
-        ( wanted_range <= range_max &&
-          here.ambient_light_at( t ) > here.get_cache_ref( t.z() ).natural_light_level_cache ) ) {
-        int range = 0;
-        if( here.ambient_light_at( t ) > here.get_cache_ref( t.z() ).natural_light_level_cache ) {
-            range = MAX_VIEW_DISTANCE;
-        } else {
-            range = range_min;
-        }
-        if( has_effect( effect_no_sight ) ) {
-            range = 1;
-        }
-        if( range_mod > 0 ) {
-            range = std::min( range, range_mod );
-        }
-        if( is_avatar ) {
-            // Special case monster -> player visibility, forcing it to be symmetric with player vision.
-            const float player_visibility_factor = get_player_character().visibility() / 100.0f;
-            int adj_range = std::floor( range * player_visibility_factor );
-            return adj_range >= wanted_range &&
-                   here.get_cache_ref( posz() ).seen_cache[pos.x()][pos.y()] > LIGHT_TRANSPARENCY_SOLID;
-        } else {
-            return here.sees( pos, t, range );
-        }
-    } else {
+    if( is_avatar && ( !here.inbounds( pos ) ||
+                       here.get_cache_ref( posz() ).seen_cache[pos.x()][pos.y()] <=
+                       LIGHT_TRANSPARENCY_SOLID ) ) {
         return false;
     }
+
+    const int wanted_range = rl_dist( pos, t );
+    const int range_max = std::max( sight_range( default_daylight_level() ), sight_range( 0 ) );
+    if( wanted_range > range_max ) {
+        return false;
+    }
+
+    const float light = here.ambient_light_at( t );
+    int range = 0;
+    if( light > here.get_cache_ref( t.z() ).natural_light_level_cache ) {
+        range = MAX_VIEW_DISTANCE;
+    } else {
+        range = std::min( sight_range( light ), range_max );
+        if( wanted_range > range ) {
+            return false;
+        }
+    }
+    if( has_effect( effect_no_sight ) ) {
+        range = 1;
+    }
+    if( range_mod > 0 ) {
+        range = std::min( range, range_mod );
+    }
+    if( is_avatar ) {
+        // Special case monster -> player visibility, forcing it to be symmetric with player vision.
+        const float player_visibility_factor = get_player_character().visibility() / 100.0f;
+        int adj_range = std::floor( range * player_visibility_factor );
+        return adj_range >= wanted_range;
+    }
+    return here.sees( pos, t, range );
 }
 
 // Helper function to check if potential area of effect of a weapon overlaps vehicle
