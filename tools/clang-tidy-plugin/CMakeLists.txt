@@ -2,8 +2,13 @@ cmake_minimum_required(VERSION 3.20)
 include(ExternalProject)
 include(CheckCXXCompilerFlag)
 
-find_package(LLVM REQUIRED CONFIG)
-find_package(Clang REQUIRED CONFIG)
+if (CMAKE_CXX_COMPILER_ID STREQUAL Clang)
+    find_package(LLVM ${CMAKE_CXX_COMPILER_VERSION} REQUIRED CONFIG)
+    find_package(Clang ${CMAKE_CXX_COMPILER_VERSION} REQUIRED CONFIG)
+else()
+    find_package(LLVM REQUIRED CONFIG)
+    find_package(Clang REQUIRED CONFIG)
+endif()
 
 set(CMAKE_CXX_STANDARD 17)
 
@@ -72,7 +77,15 @@ else ()
     if ("${CMAKE_SYSTEM_NAME}" MATCHES "Darwin")
         target_link_options(${CataAnalyzerName} PRIVATE -undefined dynamic_lookup)
     endif ()
+    add_test(NAME plugin COMMAND ${CATA_CLANG_TIDY} --version)
+    set_tests_properties(plugin PROPERTIES
+        FAIL_REGULAR_EXPRESSION "ERROR:"
+    )
 endif ()
+
+install(TARGETS ${CataAnalyzerName} DESTINATION build/tools/clang-tidy-plugin
+    COMPONENT CataAnalyzer)
+# cmake --install build/tools/clang-tidy-plugin --prefix . --component CataAnalyzer
 
 target_include_directories(${CataAnalyzerName} SYSTEM PRIVATE
         ${LLVM_INCLUDE_DIRS} ${CLANG_INCLUDE_DIRS})

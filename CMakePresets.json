@@ -9,11 +9,9 @@
     {
       "name": "common",
       "hidden": true,
-      "environment": {
-        "CMAKE_EXPORT_COMPILE_COMMANDS": "True"
-      },
       "generator": "Ninja Multi-Config",
       "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "True",
         "CMAKE_INSTALL_MESSAGE": "NEVER",
         "LOCALIZE": "True", "TESTS": "True",
         "DYNAMIC_LINKING": "False"
@@ -108,6 +106,20 @@
       "description": "Target Linux (64-bit) with the GCC development environment."
     },
     {
+      "name": "CataAnalyzer",
+      "inherits": ["linux-x64"],
+      "binaryDir": "build/tools/clang-tidy-plugin",
+      "displayName": "Linux CataAnalyzer",
+      "description": "Custom clang-tidy for CDDA",
+      "generator": "Ninja",
+      "cacheVariables": {
+        "DYNAMIC_LINKING": "True", "LOCALIZE": "False", "BACKTRACE": "False", "CURSES": "False",
+        "CATA_CLANG_TIDY": "clang-tidy",
+        "CATA_CLANG_TIDY_PLUGIN": "ON",
+        "CATA_CLANG_TIDY_EXECUTABLE": "OFF"
+      }
+    },
+    {
       "name": "linux-tiles-sounds-x64-vcpkg",
       "inherits": ["linux-tiles-sounds-x64"],
       "displayName": "Linux Tiles Sounds x64 VCPKG",
@@ -144,6 +156,11 @@
       "configuration": "RelWithDebInfo"
     },
     {
+      "name": "CataAnalyzer",
+      "configurePreset": "CataAnalyzer",
+      "configuration": "MinSizeRel"
+    },
+    {
       "name": "linux-tiles-sounds-x64",
       "configurePreset": "linux-tiles-sounds-x64",
       "configuration":  "RelWithDebInfo"
@@ -176,6 +193,19 @@
       "name": "linux-tiles-sounds-x64",
       "configurePreset": "linux-tiles-sounds-x64",
       "configuration": "RelWithDebInfo"
+    },
+    {
+      "name": "CataAnalyzer",
+      "configurePreset": "CataAnalyzer",
+      "configuration": "MinSizeRel",
+      "environment": {
+        "LD_PRELOAD": "${sourceDir}/build/tools/clang-tidy-plugin/libCataAnalyzerPlugin.so"
+      },
+      "filter": {
+        "include": {
+          "name": "^plugin$"
+        }
+      }
     }
   ]
 }
