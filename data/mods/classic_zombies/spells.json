@@ -1,0 +1,18 @@
+[
+  {
+    "type": "SPELL",
+    "id": "classic_zombies_cold_sensitivity_spell",
+    "name": { "str": "Zombies Apply Cold Sensitivity", "//~": "NO_I18N" },
+    "description": { "str": "Lets classic zombies be slower in cold temperatures.", "//~": "NO_I18N" },
+    "flags": [ "SILENT", "NO_HANDS", "NO_LEGS", "NO_PROJECTILE", "NO_EXPLOSION_SFX", "MUST_HAVE_CLASS_TO_LEARN", "HIDDEN_SPELL" ],
+    "valid_targets": [ "self" ],
+    "max_level": 1,
+    "effect": "attack",
+    "effect_str": "eff_mind_seeing_bonus_20",
+    "shape": "blast",
+    "min_range": 0,
+    "max_range": 0,
+    "min_duration": { "math": [ "time('365 d')" ] },
+    "max_duration": { "math": [ "time('365 d')" ] }
+  }
+]

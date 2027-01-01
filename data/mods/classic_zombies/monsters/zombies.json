@@ -77,6 +77,15 @@
           "no_dmg_msg_npc": "%1$s piles on <npcname> while they're down!",
           "miss_msg_u": "",
           "miss_msg_npc": ""
+        },
+        {
+          "id": "classic_zombies_cold_sensitivity",
+          "type": "spell",
+          "spell_data": { "id": "classic_zombies_cold_sensitivity_spell", "hit_self": true },
+          "cooldown": 1,
+          "allow_no_target": true,
+          "condition": { "not": { "u_has_effect": "effect_classic_zombie_cold_slow" } },
+          "monster_message": ""
         }
       ]
     }
