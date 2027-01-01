@@ -2,7 +2,8 @@
   {
     "type": "dimension",
     "id": "default",
-    "region_layout": "default"
+    "region_layout": "default",
+    "landmarks": [ "landmark_refugee_center", "landmark_tacoma", "landmark_hub_01", "landmark_exodii" ]
   },
   {
     "type": "dimension",

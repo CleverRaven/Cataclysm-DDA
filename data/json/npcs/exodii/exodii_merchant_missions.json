@@ -102,9 +102,8 @@
     },
     "type": "mission_definition",
     "goal": "MGOAL_NULL",
-    "destination": "evac_center_18",
     "start": {
-      "assign_mission_target": { "om_terrain": "evac_center_18", "om_special": "evac_center", "reveal_radius": 4, "random": false }
+      "assign_mission_target": { "om_landmark": "landmark_refugee_center", "om_terrain": "evac_center_18", "reveal_radius": 4, "random": false }
     },
     "end": { "effect": [ { "u_add_var": "mission_completed_exodii_mission_meet_free_merchants", "value": "yes" } ] },
     "difficulty": 5,

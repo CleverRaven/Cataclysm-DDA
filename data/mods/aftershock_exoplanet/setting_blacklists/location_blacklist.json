@@ -7,18 +7,6 @@
   },
   {
     "type": "overmap_special",
-    "id": "evac_center",
-    "overmaps": [  ],
-    "occurrences": [ 0, 0 ]
-  },
-  {
-    "type": "overmap_special",
-    "id": "hub_01",
-    "overmaps": [  ],
-    "occurrences": [ 0, 0 ]
-  },
-  {
-    "type": "overmap_special",
     "id": "Hazardous Waste Sarcophagus",
     "overmaps": [  ],
     "occurrences": [ 0, 0 ]
