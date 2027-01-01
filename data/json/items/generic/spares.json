@@ -287,6 +287,18 @@
     "price_postapoc": "25 cent"
   },
   {
+    "id": "pipe_fittings_cpvc",
+    "copy-from": "spare_part",
+    "type": "ITEM",
+    "name": { "str": "set of PVC pipe fittings", "str_pl": "sets PVC pipe fittings" },
+    "description": "A loose assortment of vinyl pipe fittings - end caps, pipe junctions, and similar items.  They can be used in a variety of projects.",
+    "material": [ "vinyl" ],
+    "weight": "15 g",
+    "volume": "100 ml",
+    "price": "3 USD",
+    "price_postapoc": "2 cent"
+  },
+  {
     "id": "simple_crank",
     "copy-from": "spare_part",
     "type": "ITEM",

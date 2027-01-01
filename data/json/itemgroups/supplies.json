@@ -914,7 +914,8 @@
       [ "recharge_station", 20 ],
       [ "plunger_toilet", 75 ],
       [ "plunger_futuristic", 25 ],
-      [ "pipe_fittings", 70 ]
+      [ "pipe_fittings", 70 ],
+      { "item": "pipe_fittings_cpvc", "count": [ 6, 26 ] }
     ]
   },
   {
@@ -938,7 +939,8 @@
       { "item": "scrap_copper", "prob": 15, "count": [ 1, 12 ] },
       { "item": "plunger_toilet", "prob": 90, "count": [ 1, 2 ] },
       [ "plunger_futuristic", 50 ],
-      [ "pipe_fittings", 70 ]
+      [ "pipe_fittings", 70 ],
+      { "item": "pipe_fittings_cpvc", "count": [ 6, 26 ] }
     ]
   },
   {
