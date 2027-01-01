@@ -60,7 +60,7 @@ void wound_type::load( const JsonObject &jo, const std::string_view & )
     optional( jo, was_loaded, "severity", severity, wound_severity::MINOR );
 
     optional( jo, was_loaded, "armor_penalty", armor_penalty );
-    optional( jo, was_loaded, "mod_values", mod_values );
+    optional( jo, was_loaded, "mod_values", mod_values, json_read_reader<wound_mod_values> {} );
     optional( jo, was_loaded, "periodic_message", periodic_message );
     optional( jo, was_loaded, "wound_progression", wound_progression );
     optional( jo, was_loaded, "whitelist_flags", whitelist_flags );

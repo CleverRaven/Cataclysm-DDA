@@ -137,6 +137,10 @@ struct wound_mod_values {
     int cap_min = INT_MIN;
     int cap_max = INT_MAX;
 
+    bool operator==( const wound_mod_values &rhs ) const {
+        return type == rhs.type && vitamin == rhs.vitamin;
+    }
+
     void deserialize( const JsonObject &jo );
 };
 
