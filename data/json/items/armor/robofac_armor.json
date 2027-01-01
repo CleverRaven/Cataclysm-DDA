@@ -1238,7 +1238,7 @@
     "weight": "2500 g",
     "volume": "1900 ml",
     "price": "400000 USD",
-    "price_postapoc": "450 USD",
+    "price_postapoc": "20 USD",
     "to_hit": { "grip": "none", "length": "hand", "surface": "any", "balance": "clumsy" },
     "techniques": [ "WBLOCK_1" ],
     "material": [
@@ -1473,7 +1473,7 @@
     "weight": "512 g",
     "volume": "750 ml",
     "price": "200 USD",
-    "price_postapoc": "45 USD 50 cent",
+    "price_postapoc": "2 USD",
     "material": [
       { "type": "thermo_resin", "portion": 2 },
       { "type": "qt_steel", "portion": 1 },
@@ -1498,7 +1498,7 @@
     "weight": "512 g",
     "volume": "750 ml",
     "price": "200 USD",
-    "price_postapoc": "45 USD 50 cent",
+    "price_postapoc": "2 USD",
     "material": [
       { "type": "thermo_resin", "portion": 2 },
       { "type": "qt_steel", "portion": 1 },
@@ -1535,7 +1535,7 @@
     "weight": "512 g",
     "volume": "750 ml",
     "price": "200 USD",
-    "price_postapoc": "65 USD 50 cent",
+    "price_postapoc": "3 USD",
     "material": [
       { "type": "thermo_resin", "portion": 2 },
       { "type": "qt_steel", "portion": 1 },
@@ -1565,7 +1565,7 @@
     "weight": "512 g",
     "volume": "750 ml",
     "price": "200 USD",
-    "price_postapoc": "65 USD 50 cent",
+    "price_postapoc": "3 USD",
     "material": [
       { "type": "thermo_resin", "portion": 2 },
       { "type": "qt_steel", "portion": 1 },
