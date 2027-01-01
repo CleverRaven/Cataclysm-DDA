@@ -835,7 +835,7 @@
     "required_skills": [ [ "fabrication", 0 ] ],
     "time": "20 m",
     "qualities": [ [ { "id": "HAMMER", "level": 2 } ] ],
-    "components": [ [ [ "2x4", 4 ] ], [ [ "nails", 8, "LIST" ] ] ],
+    "components": [ [ [ "2x4", 4 ], [ "wood_panel", 1 ] ], [ [ "nails", 8, "LIST" ] ] ],
     "pre_flags": "BARRICADABLE_WINDOW",
     "post_terrain": "t_window_boarded"
   },
@@ -868,7 +868,7 @@
     "required_skills": [ [ "fabrication", 0 ] ],
     "time": "20 m",
     "qualities": [ [ { "id": "HAMMER", "level": 2 } ] ],
-    "components": [ [ [ "2x4", 4 ] ], [ [ "nails", 8, "LIST" ] ] ],
+    "components": [ [ [ "2x4", 4 ], [ "wood_panel", 1 ] ], [ [ "nails", 8, "LIST" ] ] ],
     "pre_flags": "BARRICADABLE_WINDOW_CURTAINS",
     "post_terrain": "t_window_boarded",
     "post_special": "done_window_curtains"
@@ -882,7 +882,7 @@
     "required_skills": [ [ "fabrication", 0 ] ],
     "time": "20 m",
     "qualities": [ [ { "id": "HAMMER", "level": 2 } ] ],
-    "components": [ [ [ "2x4", 4 ] ], [ [ "nails", 8, "LIST" ] ] ],
+    "components": [ [ [ "2x4", 4 ], [ "wood_panel", 1 ] ], [ [ "nails", 8, "LIST" ] ] ],
     "pre_terrain": "t_window_empty",
     "post_terrain": "t_window_boarded_noglass"
   },
@@ -895,7 +895,7 @@
     "required_skills": [ [ "fabrication", 0 ] ],
     "time": "20 m",
     "qualities": [ [ { "id": "HAMMER", "level": 2 } ] ],
-    "components": [ [ [ "2x4", 4 ] ], [ [ "nails", 8, "LIST" ] ] ],
+    "components": [ [ [ "2x4", 4 ], [ "wood_panel", 1 ] ], [ [ "nails", 8, "LIST" ] ] ],
     "pre_terrain": "t_window_frame",
     "post_terrain": "t_window_boarded_noglass"
   },
