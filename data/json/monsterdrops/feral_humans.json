@@ -209,6 +209,20 @@
   {
     "type": "item_group",
     "subtype": "collection",
+    "id": "feral_humans_death_drops_knife",
+    "entries": [
+      {
+        "distribution": [
+          { "item": "knife_large", "variant": "knife_chef", "prob": 50, "damage": [ 0, 3 ] },
+          { "item": "knife_huge", "variant": "knife_butcher", "prob": 50, "damage": [ 0, 3 ] }
+        ]
+      },
+      { "group": "default_zombie_death_drops", "prob": 100, "damage": [ 1, 3 ] }
+    ]
+  },
+  {
+    "type": "item_group",
+    "subtype": "collection",
     "id": "feral_fancy_death_drops_rapier",
     "entries": [ { "group": "rapiers", "prob": 100, "damage": [ 2, 4 ] }, { "group": "default_fancy_clothes", "prob": 100 } ]
   },

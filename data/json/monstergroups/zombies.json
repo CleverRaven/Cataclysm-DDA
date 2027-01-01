@@ -250,6 +250,7 @@
     "monsters": [
       { "monster": "mon_feral_cop", "weight": 10, "cost_multiplier": 3 },
       { "monster": "mon_feral_human_pipe", "weight": 40, "pack_size": [ 2, 3 ] },
+      { "monster": "mon_feral_knife", "weight": 70, "pack_size": [ 2, 3 ] },
       { "monster": "mon_feral_human_crowbar", "weight": 30, "pack_size": [ 2, 3 ] },
       { "monster": "mon_feral_human_axe", "weight": 10, "cost_multiplier": 2, "pack_size": [ 1, 2 ] },
       { "monster": "mon_feral_human_tool", "weight": 5, "cost_multiplier": 5 },
