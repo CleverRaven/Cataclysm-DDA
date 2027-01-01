@@ -492,6 +492,7 @@
     "subtypes": [ "TOOL" ],
     "name": { "str": "pocket watch", "str_pl": "pocket watches" },
     "description": "An old-fashioned pocket watch.  Tells the time and looks good doing it.  Can also be disassembled into some useful parts.",
+    "ascii_picture": "pocketwatch",
     "weight": "65 g",
     "volume": "25 ml",
     "price": "250 USD",

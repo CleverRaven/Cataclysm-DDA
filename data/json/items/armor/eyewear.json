@@ -214,6 +214,7 @@
     "subtypes": [ "ARMOR" ],
     "name": { "str_sp": "safety glasses" },
     "description": "A pair of plastic glasses, used in workshops, sports, chemistry labs, and many other places.  Provides great protection from damage.",
+    "ascii_picture": "glasses_safety",
     "weight": "60 g",
     "volume": "250 ml",
     "price": "10 USD",

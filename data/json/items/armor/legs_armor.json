@@ -802,6 +802,7 @@
     "category": "armor",
     "name": { "str_sp": "knee pads (pair)" },
     "description": "A pair of knee pads made of stout plastic and cloth.",
+    "ascii_picture": "knee_pads",
     "weight": "210 g",
     "volume": "1500 ml",
     "price": "25 USD",

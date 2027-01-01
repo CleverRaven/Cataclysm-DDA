@@ -409,6 +409,7 @@
         "id": "flag_boxer_shorts",
         "name": { "str_sp": "star-spangled boxer shorts" },
         "description": "This pair has been printed with the pattern of an American flag, with stars and miniature eagles embroidered at strategic positions.",
+        "ascii_picture": "flag_boxer_shorts",
         "append": true,
         "weight": 100
       },
@@ -430,6 +431,7 @@
         "id": "boxer_shorts_hearts",
         "name": { "str_sp": "heart boxer shorts" },
         "description": "A pair of boxer shorts, adorned with little <color> hearts.",
+        "ascii_picture": "boxer_shorts_hearts",
         "expand_snippets": true,
         "weight": 200
       },
@@ -444,6 +446,7 @@
         "id": "boxer_shorts_money",
         "name": { "str_sp": "money boxer shorts" },
         "description": "A pair of boxer shorts adorned with images of hundred dollar bills.",
+        "ascii_picture": "boxer_shorts_money",
         "expand_snippets": true,
         "weight": 70
       },
@@ -451,6 +454,7 @@
         "id": "boxer_shorts_animal",
         "name": { "str_sp": "animal boxer shorts" },
         "description": "A pair of boxer shorts, these are adorned with little <animals> in a pattern across the entire garment.",
+        "ascii_picture": "boxer_shorts_animal",
         "expand_snippets": true,
         "weight": 70
       },
@@ -458,6 +462,7 @@
         "id": "boxer_shorts_cartoon",
         "name": { "str_sp": "cartoon boxer shorts" },
         "description": "A pair of boxer shorts, merchandise for a famous cartoon.  It features <cartoon_blanket>.",
+        "ascii_picture": "boxer_shorts_cartoon",
         "expand_snippets": true,
         "weight": 70
       }
@@ -1149,6 +1154,7 @@
     "subtypes": [ "ARMOR" ],
     "name": { "str": "tank top" },
     "description": "A sleeveless cotton shirt.  Very easy to move in.",
+    "ascii_picture": "tank_top",
     "weight": "55 g",
     "volume": "115 ml",
     "price": "9 USD",

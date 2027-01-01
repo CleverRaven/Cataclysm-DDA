@@ -108,6 +108,7 @@
     "subtypes": [ "TOOL" ],
     "name": { "str": "radio (off)", "str_pl": "radios (off)" },
     "description": "A portable radio.  Using this radio turns it on.  It will pick up any nearby signals being broadcasted and play them audibly.",
+    "ascii_picture": "radio",
     "weight": "295 g",
     "volume": "1 L",
     "price": "10 USD",

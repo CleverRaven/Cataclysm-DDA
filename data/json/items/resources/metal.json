@@ -60,6 +60,7 @@
     "id": "cu_pipe",
     "name": { "str": "copper tubing" },
     "description": "A copper tube; too thin to be much use as a melee weapon, but will do if nothing else is available.  Useful in a few crafting recipes.",
+    "ascii_picture": "cu_pipe",
     "category": "spare_parts",
     "weight": "345 g",
     "longest_side": "60 cm",
@@ -214,6 +215,7 @@
     "category": "spare_parts",
     "name": { "str": "small mild steel sheet" },
     "description": "A small sheet of mild steel.",
+    "ascii_picture": "sheet_metal_small",
     "looks_like": "sheet_metal",
     "weight": "250 g",
     "volume": "32 ml",
@@ -470,6 +472,7 @@
     "copy-from": "steel_chunk",
     "name": { "str": "chunk of mild steel", "str_pl": "chunks of mild steel" },
     "description": "A misshapen chunk of mild steel.  Makes a decent weapon in a pinch, and is also useful for some crafting recipes.",
+    "ascii_picture": "lc_steel_chunk",
     "material": [ "lc_steel" ]
   },
   {

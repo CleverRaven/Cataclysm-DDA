@@ -109,6 +109,7 @@
     "name": { "str": "bubble wrap" },
     "category": "traps",
     "description": "A sheet of plastic covered with air-filled bubbles.  Use it to set it on the ground, creating a trap that will warn you with noise when something steps on it.",
+    "ascii_picture": "bubblewrap",
     "weight": "6 g",
     "volume": "250 ml",
     "price": "50 cent",
