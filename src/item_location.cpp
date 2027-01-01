@@ -1100,7 +1100,7 @@ void item_location::deserialize( const JsonObject &obj )
         ptr = std::make_shared<impl::item_on_map>( map_cursor( position ), idx, uid );
 
     } else if( type == "vehicle" ) {
-        vehicle *const veh = veh_pointer_or_null( here.veh_at( position ) );
+        vehicle *const veh = here.veh_at( position ).vehicle().get_ptr();
         int part = obj.get_int( "part" );
         if( veh && part >= 0 && part < veh->part_count() ) {
             ptr = std::make_shared<impl::item_on_vehicle>( vehicle_cursor( *veh, part ), idx, uid );

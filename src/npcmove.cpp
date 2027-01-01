@@ -3669,7 +3669,7 @@ static bool can_close_behind( map &here, Character &who, const tripoint_bub_ms &
     if( const optional_vpart_position vp = here.veh_at( closep ) ) {
         vehicle &veh = vp->vehicle();
         const int part = veh.next_part_to_close( vp->part_index(),
-                         veh_pointer_or_null( here.veh_at( who.pos_bub() ) ) != &veh );
+                         here.veh_at( who.pos_bub() ).vehicle() != veh );
         return part >= 0 && veh.can_close( part, who );
     }
     return here.close_door( closep, !here.is_outside( who.pos_bub() ), true );
@@ -3801,7 +3801,7 @@ void npc::move_to( const tripoint_bub_ms &pt, bool no_bashing, std::set<tripoint
     if( const optional_vpart_position vp = here.veh_at( pos ) ) {
         const optional_vpart_position ovp = here.veh_at( p );
         if( vp->vehicle().is_moving() &&
-            ( veh_pointer_or_null( ovp ) != veh_pointer_or_null( vp ) ||
+            ( ovp.vehicle() != vp.vehicle() ||
               !ovp.part_with_feature( VPFLAG_BOARDABLE, true ) ) ) {
             move_pause();
             return;

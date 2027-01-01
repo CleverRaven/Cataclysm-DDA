@@ -466,7 +466,7 @@ void Character::queue_effect( const std::string &name, const time_duration &dela
                               const time_duration &effect_duration )
 {
 #pragma GCC diagnostic push
-#if defined(__GNUC__) && !defined(__clang__) && __GNUC__ < 15
+#if defined(__GNUC__) && !defined(__clang__) && __GNUC__ < 16
 # pragma GCC diagnostic ignored "-Wmaybe-uninitialized"
 #endif
     global_variables::impl_t ctx = {

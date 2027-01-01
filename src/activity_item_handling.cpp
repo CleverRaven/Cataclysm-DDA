@@ -764,7 +764,7 @@ static bool vehicle_activity( Character &you, const tripoint_bub_ms &src_loc, in
                               vehicle_action type )
 {
     map &here = get_map();
-    vehicle *veh = veh_pointer_or_null( here.veh_at( src_loc ) );
+    optional_vehicle veh = here.veh_at( src_loc ).vehicle();
     if( !veh ) {
         return false;
     }
@@ -789,7 +789,8 @@ static bool vehicle_activity( Character &you, const tripoint_bub_ms &src_loc, in
     } else if( type == VEHICLE_REMOVE ) {
         time_to_take = vpi.removal_time( you );
     }
-    you.assign_activity( vehicle_activity_actor( type, time_to_take, veh, here.get_abs( src_loc ),
+    you.assign_activity( vehicle_activity_actor( type, time_to_take, veh.get_ptr(),
+                         here.get_abs( src_loc ),
                          tripoint_rel_ms::zero, veh->index_of_part( &vp ), vpi.id ) );
     // so , NPCs can remove the last part on a position, then there is no vehicle there anymore,
     // for someone else who stored that position at the start of their activity.
@@ -2123,7 +2124,7 @@ static activity_reason_info vehicle_work_can_do( const activity_id &, Character 
             return activity_reason_info::fail( do_activity_reason::ALREADY_WORKING );
         }
         if( guy_work_spot != tripoint_bub_ms::zero ) {
-            vehicle *other_veh = veh_pointer_or_null( here.veh_at( guy_work_spot ) );
+            optional_vehicle other_veh = here.veh_at( guy_work_spot ).vehicle();
             // working on same vehicle - store the index to check later.
             if( other_veh && other_veh == veh && guy.activity_vehicle_part_index != -1 ) {
                 already_working_indexes.push_back( guy.activity_vehicle_part_index );
@@ -2145,7 +2146,7 @@ activity_reason_info multi_vehicle_deconstruct_activity_actor::multi_activity_ca
     map &here = get_map();
 
     std::vector<int> already_working_indexes;
-    vehicle *veh = veh_pointer_or_null( here.veh_at( src_loc ) );
+    vehicle *veh = here.veh_at( src_loc ).vehicle().get_ptr();
 
     activity_reason_info common_vehicle_work = vehicle_work_can_do( act, you, src_loc,
             already_working_indexes, veh );
@@ -2217,7 +2218,7 @@ activity_reason_info multi_vehicle_repair_activity_actor::multi_activity_can_do(
     map &here = get_map();
 
     std::vector<int> already_working_indexes;
-    vehicle *veh = veh_pointer_or_null( here.veh_at( src_loc ) );
+    vehicle *veh = here.veh_at( src_loc ).vehicle().get_ptr();
 
     activity_reason_info common_vehicle_work = vehicle_work_can_do( act, you, src_loc,
             already_working_indexes, veh );
@@ -2946,7 +2947,7 @@ std::optional<requirement_id> vehicle_work_requirements( Character &you,
         reason == do_activity_reason::NEEDS_VEH_REPAIR ) {
 
         map &here = get_map();
-        const vehicle *veh = veh_pointer_or_null( here.veh_at( src_loc ) );
+        const optional_vehicle veh = here.veh_at( src_loc ).vehicle();
         // we already checked this in can_do_activity() but check again just incase.
         if( !veh ) {
             you.activity_vehicle_part_index = 1;
