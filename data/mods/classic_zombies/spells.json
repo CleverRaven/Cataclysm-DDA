@@ -8,7 +8,7 @@
     "valid_targets": [ "self" ],
     "max_level": 1,
     "effect": "attack",
-    "effect_str": "eff_mind_seeing_bonus_20",
+    "effect_str": "effect_classic_zombie_cold_slow",
     "shape": "blast",
     "min_range": 0,
     "max_range": 0,
