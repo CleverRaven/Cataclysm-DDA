@@ -1,6 +1,6 @@
 [
   {
-    "id": "rm13_armor",
+    "id": "rm13_combat_armor",
     "type": "ITEM",
     "subtypes": [ "TOOL", "ARMOR", "ARTIFACT" ],
     "category": "armor",
@@ -55,7 +55,7 @@
           {
             "id": "EOC_activate_rm13_sans_rebreather",
             "effect": [
-              { "transform_item": "rm13_armor_on", "active": true },
+              { "transform_item": "rm13_combat_armor_on", "active": true },
               {
                 "u_message": "You activate your RM13 combat armor.\nCyclonic air scrubber:          ONLINE.\nRebreather system:             <color_light_red>OFFLINE</color>.\nAcoustic dampening system:      ONLINE.\nDimensional dampening system:   ONLINE.\nThermal regulation system:      ONLINE.\nVision enhancement system:      ONLINE.\nElectro-reactive armor system:  ONLINE.\nAll systems normal."
               }
@@ -67,7 +67,7 @@
         "type": "transform",
         "menu_text": "Activate armor + rebreather (requires rebreather cartridge)",
         "msg": "You activate your RM13 combat armor.\nCyclonic air scrubber:          ONLINE.\nRebreather system:              ONLINE.\nAcoustic dampening system:      ONLINE.\nDimensional dampening system:   ONLINE.\nThermal regulation system:      ONLINE.\nVision enhancement system:      ONLINE.\nElectro-reactive armor system:  ONLINE.\nAll systems normal.",
-        "target": "rm13_armor_rebreather_on"
+        "target": "rm13_combat_armor_rebreather_on"
       }
     ],
     "warmth": 30,
@@ -135,8 +135,8 @@
     ]
   },
   {
-    "id": "rm13_armor_on",
-    "copy-from": "rm13_armor",
+    "id": "rm13_combat_armor_on",
+    "copy-from": "rm13_combat_armor",
     "type": "ITEM",
     "subtypes": [ "TOOL", "ARMOR" ],
     "name": { "str": "RM13 combat armor (on)", "str_pl": "RM13 combat armors (on)" },
@@ -167,12 +167,12 @@
     "tool_ammo": [ "battery", "rebreather_filter", "rebreather_o2_regenerator" ],
     "consumption_per_use": [ { "pocket": "battery", "qty": 1 } ],
     "turns_per_charge": 10,
-    "revert_to": "rm13_armor",
+    "revert_to": "rm13_combat_armor",
     "use_action": {
       "type": "transform",
       "menu_text": "Turn off",
       "msg": "You deactivate your RM13 combat armor.\nShutdown sequence initiated.\nShutting down.\nYour RM13 combat armor turns off.",
-      "target": "rm13_armor",
+      "target": "rm13_combat_armor",
       "need_worn": true
     },
     "environmental_protection": 10,
@@ -233,8 +233,8 @@
     ]
   },
   {
-    "id": "rm13_armor_rebreather_on",
-    "copy-from": "rm13_armor_on",
+    "id": "rm13_combat_armor_rebreather_on",
+    "copy-from": "rm13_combat_armor_on",
     "type": "ITEM",
     "subtypes": [ "TOOL", "ARMOR" ],
     "name": { "str": "RM13 combat armor (on) (rebreather)", "str_pl": "RM13 combat armors (on) (rebreather)" },
@@ -244,7 +244,7 @@
     "tool_ammo": [ "battery", "rebreather_filter", "rebreather_o2_regenerator" ],
     "consumption_per_use": [ { "pocket": "battery", "qty": 3 }, { "pocket": "rebreather", "qty": 1 } ],
     "turns_per_charge": 30,
-    "revert_to": "rm13_armor"
+    "revert_to": "rm13_combat_armor"
   },
   {
     "id": "rm13_battery",

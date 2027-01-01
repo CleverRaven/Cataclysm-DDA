@@ -112,7 +112,7 @@ static const item_category_id item_category_container( "container" );
 
 static const itype_id itype_disassembly( "disassembly" );
 static const itype_id itype_rad_badge( "rad_badge" );
-static const itype_id itype_rm13_armor( "rm13_armor" );
+static const itype_id itype_rm13_armor( "rm13_combat_armor" );
 
 static const json_character_flag json_flag_CANNIBAL( "CANNIBAL" );
 static const json_character_flag json_flag_CARNIVORE_DIET( "CARNIVORE_DIET" );

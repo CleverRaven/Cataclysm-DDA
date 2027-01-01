@@ -166,7 +166,7 @@
         "text": "My RM13 combat armor has taken some damage.  Could someone repair it for me?",
         "condition": {
           "and": [
-            { "u_has_items": { "item": "rm13_armor", "count": 1 } },
+            { "u_has_items": { "item": "rm13_combat_armor", "count": 1 } },
             { "math": [ "!has_var(u_dialogue_hub_rnd_u_project_ongoing)" ] }
           ]
         },
@@ -575,7 +575,7 @@
             "then": [
               { "npc_add_var": "rm13_reverse_engineered", "value": "yes" },
               { "set_string_var": "yes", "target_var": { "global_val": "hub01_rm13_reverse_engineered" } },
-              { "u_spawn_item": "rm13_armor" },
+              { "u_spawn_item": "rm13_combat_armor" },
               { "u_spawn_item": "rm13_battery" }
             ]
           },
@@ -694,7 +694,7 @@
         },
         "effect": [
           { "u_consume_item": "RobofacCoin", "count": 10, "popup": true },
-          { "u_consume_item": "rm13_armor", "count": 1, "popup": true },
+          { "u_consume_item": "rm13_combat_armor", "count": 1, "popup": true },
           { "u_consume_item": "rm13_battery", "count": 1, "popup": true },
           { "u_add_faction_trust": 1 },
           { "math": [ "u_timer_hub_rnd_u_waiting_on_hub = time('now') + time('14 day')" ] },
@@ -715,7 +715,7 @@
         },
         "effect": [
           { "u_consume_item": "RobofacCoin", "count": 12, "popup": true },
-          { "u_consume_item": "rm13_armor", "count": 1, "popup": true },
+          { "u_consume_item": "rm13_combat_armor", "count": 1, "popup": true },
           { "u_consume_item": "rm13_battery", "count": 1, "popup": true },
           { "u_add_faction_trust": 1 },
           { "math": [ "u_timer_hub_rnd_u_waiting_on_hub = time('now') + time('44 day')" ] },
