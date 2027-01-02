@@ -517,6 +517,8 @@
     "items": [
       [ "sweatshirt", 15 ],
       [ "hoodie", 10 ],
+      [ "sweatshirt_thin", 15 ],
+      [ "hoodie_thick", 10 ],
       [ "sweater", 10 ],
       [ "technician_shirt_gray", 5 ],
       [ "rashguard", 15 ],

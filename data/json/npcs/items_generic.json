@@ -80,6 +80,7 @@
       [ "longshirt", 20 ],
       [ "denim_shirt", 10 ],
       [ "sweatshirt", 20 ],
+      [ "sweatshirt_thin", 20 ],
       { "item": "buttonshirt", "variant": "striped", "prob": 10 },
       [ "sweater", 20 ],
       [ "jersey", 10 ]
@@ -95,6 +96,7 @@
       [ "longshirt", 20 ],
       [ "denim_shirt", 10 ],
       [ "sweatshirt", 20 ],
+      [ "sweatshirt_thin", 20 ],
       { "item": "buttonshirt", "variant": "striped", "prob": 10 },
       [ "sweater", 20 ],
       [ "jersey", 10 ],
@@ -129,6 +131,7 @@
     "items": [
       [ "null", 20 ],
       [ "hoodie", 20 ],
+      [ "hoodie_thick", 20 ],
       [ "wool_hoodie", 20 ],
       [ "jacket_light", 20 ],
       [ "jacket_leather", 20 ],

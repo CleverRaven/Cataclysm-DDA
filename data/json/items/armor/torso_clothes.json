@@ -1458,9 +1458,9 @@
     "type": "ITEM",
     "subtypes": [ "ARMOR" ],
     "name": { "str": "hoodie" },
-    "description": "A sweatshirt with a hood and a \"kangaroo pocket\" in the front for storage.",
-    "weight": "420 g",
-    "volume": "3 L",
+    "description": "A thin sweatshirt with a hood and a \"kangaroo pocket\" in the front for storage.",
+    "weight": "200 g",
+    "volume": "2500 ml",
     "price": "38 USD",
     "price_postapoc": "1 USD",
     "material": [ "cotton" ],
@@ -1469,8 +1469,8 @@
     "color": "dark_gray",
     "faults": [ { "fault_group": "fabric_cotton" } ],
     "armor": [
-      { "covers": [ "torso" ], "coverage": 95, "encumbrance": [ 6, 12 ] },
-      { "covers": [ "arm_l", "arm_r" ], "coverage": 95, "encumbrance": [ 6, 6 ] },
+      { "covers": [ "torso" ], "coverage": 95, "encumbrance": [ 3, 8 ] },
+      { "covers": [ "arm_l", "arm_r" ], "coverage": 95, "encumbrance": [ 3, 3 ] },
       {
         "covers": [
           "arm_insect_l",
@@ -1499,8 +1499,8 @@
         "moves": 80
       }
     ],
-    "warmth": 20,
-    "material_thickness": 1,
+    "warmth": 15,
+    "material_thickness": 0.5,
     "valid_mods": [ "steel_padded" ],
     "flags": [ "VARSIZE", "POCKETS", "HOOD", "OUTER", "ALLOWS_SPIDER_ARMS" ],
     "variant_type": "generic",
@@ -1642,6 +1642,40 @@
     ]
   },
   {
+    "id": "hoodie_thick",
+    "copy-from": "hoodie",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str": "thick hoodie" },
+    "description": "A thick sweatshirt with a hood and a \"kangaroo pocket\" in the front for storage, for the cold autumn months.",
+    "weight": "340 g",
+    "volume": "3800 ml",
+    "armor": [
+      { "covers": [ "torso" ], "coverage": 95, "encumbrance": [ 6, 12 ] },
+      { "covers": [ "arm_l", "arm_r" ], "coverage": 95, "encumbrance": [ 6, 6 ] },
+      {
+        "covers": [
+          "arm_insect_l",
+          "arm_insect_r",
+          "arm_insect_good_l",
+          "arm_insect_good_r",
+          "arm_arachnid_upper_l",
+          "arm_arachnid_upper_r",
+          "arm_arachnid_lower_l",
+          "arm_arachnid_lower_r",
+          "arm_arachnid_ok_upper_l",
+          "arm_arachnid_ok_upper_r",
+          "arm_arachnid_ok_lower_l",
+          "arm_arachnid_ok_lower_r"
+        ],
+        "coverage": 100,
+        "encumbrance": [ 12, 12 ]
+      }
+    ],
+    "warmth": 30,
+    "material_thickness": 1
+  },
+  {
     "id": "hoodie_cropped",
     "copy-from": "hoodie",
     "delete": { "flags": [ "POCKETS" ] },
@@ -1652,8 +1686,8 @@
     "description": "A sweatshirt with a hood, cropped to expose the stomach.",
     "proportional": { "weight": 0.75, "volume": 0.75, "warmth": 0.75 },
     "armor": [
-      { "covers": [ "torso" ], "specifically_covers": [ "torso_upper" ], "coverage": 95, "encumbrance": 4 },
-      { "covers": [ "arm_l", "arm_r" ], "coverage": 95, "encumbrance": 6 },
+      { "covers": [ "torso" ], "specifically_covers": [ "torso_upper" ], "coverage": 95, "encumbrance": 2 },
+      { "covers": [ "arm_l", "arm_r" ], "coverage": 95, "encumbrance": 3 },
       {
         "covers": [
           "arm_insect_l",
@@ -1810,6 +1844,38 @@
         "description": "This one is made to look like a cute frog."
       }
     ]
+  },
+  {
+    "id": "hoodie_cropped_thick",
+    "copy-from": "hoodie_cropped",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str": "cropped thick hoodie" },
+    "description": "A thick sweatshirt with a hood, cropped to expose the stomach.  The cold won't stop you from being fashionable.",
+    "proportional": { "weight": 2, "volume": 1.8, "warmth": 2 },
+    "armor": [
+      { "covers": [ "torso" ], "specifically_covers": [ "torso_upper" ], "coverage": 95, "encumbrance": 4 },
+      { "covers": [ "arm_l", "arm_r" ], "coverage": 95, "encumbrance": 6 },
+      {
+        "covers": [
+          "arm_insect_l",
+          "arm_insect_r",
+          "arm_insect_good_l",
+          "arm_insect_good_r",
+          "arm_arachnid_upper_l",
+          "arm_arachnid_upper_r",
+          "arm_arachnid_lower_l",
+          "arm_arachnid_lower_r",
+          "arm_arachnid_ok_upper_l",
+          "arm_arachnid_ok_upper_r",
+          "arm_arachnid_ok_lower_l",
+          "arm_arachnid_ok_lower_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 12
+      }
+    ],
+    "material_thickness": 1
   },
   {
     "id": "jersey",
@@ -2561,6 +2627,39 @@
         ],
         "coverage": 95,
         "encumbrance": 12
+      }
+    ]
+  },
+  {
+    "id": "sweatshirt_thin",
+    "copy-from": "sweatshirt",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str": "thin sweatshirt" },
+    "description": "A not so thick cotton shirt.",
+    "weight": "138 g",
+    "volume": "1800 ml",
+    "warmth": 15,
+    "material_thickness": 0.5,
+    "armor": [
+      { "encumbrance": 4, "coverage": 95, "covers": [ "torso", "arm_l", "arm_r" ] },
+      {
+        "covers": [
+          "arm_insect_l",
+          "arm_insect_r",
+          "arm_insect_good_l",
+          "arm_insect_good_r",
+          "arm_arachnid_upper_l",
+          "arm_arachnid_upper_r",
+          "arm_arachnid_lower_l",
+          "arm_arachnid_lower_r",
+          "arm_arachnid_ok_upper_l",
+          "arm_arachnid_ok_upper_r",
+          "arm_arachnid_ok_lower_l",
+          "arm_arachnid_ok_lower_r"
+        ],
+        "coverage": 95,
+        "encumbrance": 6
       }
     ]
   },

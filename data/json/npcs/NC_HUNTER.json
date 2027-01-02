@@ -22,6 +22,7 @@
     "entries": [
       { "item": "null", "prob": 20 },
       { "item": "hoodie", "prob": 20 },
+      { "item": "hoodie_thick", "prob": 20 },
       { "item": "jacket_light", "prob": 20 },
       { "item": "jacket_leather", "prob": 20 },
       { "item": "trenchcoat", "prob": 20 },

@@ -2497,6 +2497,7 @@
       [ "longshirt", 70 ],
       [ "denim_shirt", 10 ],
       [ "sweatshirt", 75 ],
+      [ "sweatshirt_thin", 75 ],
       [ "sweater", 75 ],
       [ "coat_winter", 50 ],
       [ "gloves_wool", 33 ],
@@ -2897,6 +2898,7 @@
           { "item": "denim_shirt", "prob": 5 },
           { "item": "sweater", "prob": 20 },
           { "item": "sweatshirt", "prob": 20 },
+          { "item": "sweatshirt_thin", "prob": 20 },
           { "item": "tshirt", "prob": 10 },
           { "item": "polo_shirt", "prob": 10 }
         ]
