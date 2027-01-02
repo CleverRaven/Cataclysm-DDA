@@ -2013,6 +2013,10 @@ class pair_reader : public generic_typed_reader<pair_reader<T, U>>
 {
 public:
     std::pair<T, U> get_next( const JsonValue &jv ) const {
+        return construct_pair( jv );
+    }
+
+    std::pair<T, U> construct_pair( const JsonValue &jv ) const {
         // elements of the pair to return
         T a;
         U b;
@@ -2224,6 +2228,58 @@ struct percentile_reader : public generic_typed_reader<percentile_reader> {
         double ret = jv.get_float() / 100.0;
         return bound_check( lower, upper, jv, ret );
     }
+};
+
+template<typename T, typename U = T>
+class bound_pair_reader : public pair_reader<T, U>
+{
+public:
+    T low;
+    T high;
+
+    std::pair<T, U> get_next( const JsonValue &jv ) const {
+        const std::pair<T, U> pair = this->construct_pair( jv );
+        T a = bound_check<T>( low, high, jv, pair.first );
+        U b = bound_check<U>( low, high, jv, pair.second );
+
+        if( b > a ) {
+            jv.throw_error( "second value is larger than the first one" );
+        }
+
+        return std::make_pair( a, b );
+    };
+};
+
+template<typename T, typename U = T>
+class numeric_bound_pair_reader : public bound_pair_reader<T, U>
+{
+public:
+    explicit numeric_bound_pair_reader( T low = std::numeric_limits<T>::lowest(),
+                                        T high = std::numeric_limits<T>::max() ) {
+        bound_pair_reader<T>::low = low;
+        bound_pair_reader<T>::high = high;
+    };
+};
+
+template<typename T, typename U = T, std::enable_if_t<supports_units<T>::value >* = nullptr >
+class units_bound_pair_reader : public bound_pair_reader<T, U>
+{
+public:
+    explicit units_bound_pair_reader( T low = T::min(), T high = T::max() ) {
+        bound_pair_reader<T>::low = low;
+        bound_pair_reader<T>::high = high;
+    };
+};
+
+template<typename T = time_duration, typename U = T, std::enable_if_t<supports_time<T>::value >* = nullptr >
+class time_bound_pair_reader : public bound_pair_reader<T, U>
+{
+public:
+    explicit time_bound_pair_reader( T low = 0_seconds,
+                                     T high = calendar::INDEFINITELY_LONG_DURATION ) {
+        bound_pair_reader<T>::low = low;
+        bound_pair_reader<T>::high = high;
+    };
 };
 
 struct weakpoints;
