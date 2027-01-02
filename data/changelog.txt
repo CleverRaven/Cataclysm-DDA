@@ -134,6 +134,8 @@ Added EOC to selectively advance or rewind wound timers so bionics and active tr
 ASCII dialogue portraits
 Android: store saves and mods in Android/media
 Behind Armor Blunt Trauma for characters
+Cut/stab/bash wounds use flags/timers for cleaning and bandaging
+Add more cohesion to the world map
 
 
 ## Content:
@@ -245,6 +247,8 @@ New nether monster, the Crowned Ones.
 Critical bionic wounds
 Physical & environmental bionic wounds
 ASCII portraits for AltarOS and related terminals
+Gunshot wounds and first pass wound fixes
+Add a new Nether monster: `ebon shrike`
 
 ## Interface:
 Always show clean water on top of consume menu
@@ -713,6 +717,9 @@ Can't install two seats in the same vehicle tile
 Maps that include roads should also include highways
 [Xedra Evolved] Prevent changeling advancement counter from falling below 0
 More guns spawn with appropriate 10 round magazines
+Make auto-travel work on foot again
+[DDotD] Remove fungus
+Liquid handling fixes (from #89934)
 
 ## Performance:
 can_contain: calculate pocket volume once (huge speed up in special cases)
@@ -892,6 +899,7 @@ Fix `Parameter format not correct - -Command` error
 More support for C++20
 Fixed a macro collision on CMake Windows builds
 Compile data/shaders during the Android Gradle build
+Better CMake presets
 
 
 ## I18N and A11Y:
