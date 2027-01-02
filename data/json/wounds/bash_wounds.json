@@ -520,7 +520,7 @@
     "damage_types": [ "bash" ],
     "damage_required": [ 26, 34 ],
     "pain": [ 16, 21 ],
-    "wound_progression": [ { "id": "bone_fractured_head", "chance": 50 }, { "id": "bleeding_laceration_2", "chance": 80 } ],
+    "wound_progression": [ { "id": "bone_fractured_head", "chance": 50 }, { "id": "bleeding_laceration_head_2", "chance": 80 } ],
     "progress_timer": [
       {
         "to_wound": "bruise_head_3",
@@ -683,8 +683,8 @@
     ],
     "mod_values": [
       { "type": "BLEED", "rate": "1 seconds" },
-      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -5000 },
-      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -5000 }
+      { "type": "VITAMIN", "vitamin_id": "redcells", "rate": "1 seconds", "amount": -250 },
+      { "type": "VITAMIN", "vitamin_id": "blood", "rate": "1 seconds", "amount": -250 }
     ],
     "periodic_message": { "message": "Your %s is bleeding!", "rate": "1 seconds" },
     "blacklist_flag": [ "MEND_ALL" ],
@@ -797,7 +797,7 @@
     "damage_types": [ "bash" ],
     "damage_required": [ 15, 25 ],
     "pain": [ 10, 15 ],
-    "wound_progression": [ { "id": "bruise_torso_4", "chance": 70 }, { "id": "bleeding_laceration_1", "chance": 50 } ],
+    "wound_progression": [ { "id": "bruise_torso_4", "chance": 70 }, { "id": "bleeding_laceration_torso_1", "chance": 50 } ],
     "progress_timer": [
       {
         "to_wound": "bruise_torso_2",
@@ -829,7 +829,7 @@
     "damage_types": [ "bash" ],
     "damage_required": [ 26, 34 ],
     "pain": [ 16, 21 ],
-    "wound_progression": [ { "id": "bone_fractured_torso", "chance": 50 }, { "id": "bleeding_laceration_2", "chance": 80 } ],
+    "wound_progression": [ { "id": "bone_fractured_torso", "chance": 50 }, { "id": "bleeding_laceration_torso_2", "chance": 80 } ],
     "progress_timer": [
       {
         "to_wound": "bruise_torso_3",
