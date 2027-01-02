@@ -17,5 +17,23 @@
       { "limb_score": "breathing", "modifier": 0.8, "scaling": -0.1 }
     ],
     "flags": [ "EFFECT_LIMB_SCORE_MOD" ]
+  },
+  {
+    "type": "effect_type",
+    "id": "effect_classic_zombie_cold_slow",
+    "//": "slows zombies in cold temperatures",
+    "name": [ "" ],
+    "desc": [ "" ],
+    "rating": "bad",
+    "enchantments": [
+      {
+        "condition": { "and": [ { "math": [ "fahrenheit(weather('temperature') ) < 32" ] }, { "math": [ "u_val('pos_z') >= 0" ] } ] },
+        "values": [ { "value": "SPEED", "add": { "math": [ "( (fahrenheit(weather('temperature') ) - 32 ) / 3)" ] } } ]
+      },
+      {
+        "condition": { "and": [ { "math": [ "fahrenheit(weather('temperature') ) < 0" ] }, { "math": [ "u_val('pos_z') >= 0" ] } ] },
+        "values": [ { "value": "SPEED", "add": { "math": [ "fahrenheit(weather('temperature') ) / 2" ] } } ]
+      }
+    ]
   }
 ]
