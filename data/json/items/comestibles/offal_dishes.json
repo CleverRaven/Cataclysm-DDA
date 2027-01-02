@@ -276,6 +276,7 @@
     "copy-from": "liver_cooked",
     "name": { "str_sp": "canned liver" },
     "description": "Livers preserved in a can.  Chock-full of B vitamins!",
+    "ascii_picture": "canned_liver",
     "sealed": true,
     "container": "can_food"
   },
@@ -286,6 +287,7 @@
     "copy-from": "heart_cooked",
     "name": { "str_sp": "canned heart" },
     "description": "Chunks of heart preserved in a can.",
+    "ascii_picture": "canned_heart",
     "sealed": true,
     "container": "can_food"
   },

@@ -299,6 +299,7 @@
     "calories": 152,
     "volume": "250 ml",
     "description": "Canned corn in water.  Eat up!",
+    "ascii_picture": "can_corn",
     "price": "1 USD",
     "price_postapoc": "75 cent",
     "flags": [ "EATEN_HOT" ]
@@ -786,6 +787,7 @@
     "quench": 3,
     "calories": 15,
     "description": "A simple dish made by cooking pumpkin pulp and then mashing.",
+    "ascii_picture": "cooked_pumpkin",
     "price": "50 cent",
     "price_postapoc": "30 cent",
     "sealed": true,
@@ -944,6 +946,7 @@
     "symbol": "%",
     "calories": 93,
     "description": "This mushy pile of vegetable matter was boiled and canned in an earlier life.  Better eat it before it oozes through your fingers.",
+    "ascii_picture": "veggy_canned",
     "price": "2 USD 50 cent",
     "price_postapoc": "1 USD 50 cent",
     "sealed": true,

@@ -170,6 +170,7 @@
     "name": { "str": "football" },
     "category": "other",
     "description": "An oval-shaped ball made of leather and string, it's easily thrown but does little damage.  You could take it apart into leather if you wanted.",
+    "ascii_picture": "football",
     "price": "10 USD",
     "price_postapoc": "10 cent",
     "material": [ { "type": "leather", "portion": 9 }, { "type": "rubber" } ],

@@ -623,6 +623,7 @@
     "symbol": "%",
     "name": { "str": "peanut butter spread" },
     "description": "Processed peanut butter spread.",
+    "ascii_picture": "spread_peanutbutter",
     "display_type": "BY_VOLUME",
     "//TODO": "make a container called small sealed plastic tub",
     "container": "can_food",

@@ -132,6 +132,7 @@
     "subtypes": [ "ARMOR" ],
     "name": { "str": "bikini top" },
     "description": "A simple bikini top.",
+    "ascii_picture": "bikini_top",
     "variant_type": "generic",
     "variants": [
       { "id": "generic_bikini_top", "//": "inherit name and description from item", "weight": 30 },

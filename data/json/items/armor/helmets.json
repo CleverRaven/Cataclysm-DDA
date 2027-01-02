@@ -167,6 +167,7 @@
     "category": "armor",
     "name": { "str": "army helmet" },
     "description": "A heavy helmet that provides excellent protection from all sorts of damage.  It is labeled as the advanced combat helmet.",
+    "ascii_picture": "helmet_army",
     "weight": "1383 g",
     "volume": "1750 ml",
     "longest_side": "28 cm",

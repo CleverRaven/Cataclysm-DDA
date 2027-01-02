@@ -169,6 +169,7 @@
     "subtypes": [ "ARMOR" ],
     "name": { "str": "cowboy hat" },
     "description": "Whether yer hunting varmints, fixing up the ranch, or heading into the sunset, this is the hat for the job.",
+    "ascii_picture": "cowboy_hat",
     "variant_type": "generic",
     "variants": [
       { "id": "generic_cowboy_hat", "//": "inherit name and description from item", "weight": 30 },
@@ -343,6 +344,7 @@
     "name": { "str": "baseball cap" },
     "//": "Head encumbrance stops you from wearing additional headgear.  No helmet over a ballcap, sorry.  But brimmed gear gets the anti-glare flag!",
     "description": "A cotton cap with a rounded crown, an adjustable strap, and a long visor.  It shields your eyes from the sun and provides a little bit of warmth.  Traditionally worn by baseball players.",
+    "ascii_picture": "hat_ball",
     "weight": "88 g",
     "volume": "500 ml",
     "price": "25 USD",

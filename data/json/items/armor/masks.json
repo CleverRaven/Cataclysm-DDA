@@ -5,6 +5,7 @@
     "subtypes": [ "ARMOR" ],
     "name": { "str": "balaclava" },
     "description": "A warm covering that protects the head and face from the cold.",
+    "ascii_picture": "balclava",
     "weight": "70 g",
     "volume": "250 ml",
     "price": "35 USD",

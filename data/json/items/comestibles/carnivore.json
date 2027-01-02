@@ -826,6 +826,7 @@
     "subtypes": [ "COMESTIBLE" ],
     "name": { "str_sp": "canned offal" },
     "description": "Cooked organ meat and entrails, preserved by canning.  Unappetizing, but filled with essential vitamins.",
+    "ascii_picture": "offal_canned",
     "price_postapoc": "150 cent",
     "parasites": 0,
     "container": "can_medium",
