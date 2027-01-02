@@ -42,6 +42,7 @@ struct damage_type {
     bool edged = false;
     bool env = false;
     bool material_required = false;
+    bool derive_wounds = true;
     bool was_loaded = false;
 
     // Applies damage type on-hit effects

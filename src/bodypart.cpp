@@ -492,9 +492,10 @@ void body_part_type::finalize()
             std::vector final_damage_types = wd.damage_types;
 
             // if any of loaded damage types are derived from one used in wound definition, include it into
+            // but only if derive_wounds is TRUE
             for( const damage_type &dt : damage_type::get_all() ) {
                 for( const damage_type_id &wd_dt : wd.damage_types ) {
-                    if( dt.derived_from.first == wd_dt ) {
+                    if( dt.derive_wounds && dt.derived_from.first == wd_dt ) {
                         final_damage_types.emplace_back( dt.id );
                     }
                 }
