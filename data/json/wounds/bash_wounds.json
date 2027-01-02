@@ -488,7 +488,7 @@
     "damage_types": [ "bash" ],
     "damage_required": [ 15, 25 ],
     "pain": [ 10, 15 ],
-    "wound_progression": [ { "id": "bruise_head_4", "chance": 70 }, { "id": "bleeding_laceration_1", "chance": 50 } ],
+    "wound_progression": [ { "id": "bruise_head_4", "chance": 70 }, { "id": "bleeding_laceration_head_1", "chance": 50 } ],
     "progress_timer": [
       {
         "to_wound": "bruise_2",
