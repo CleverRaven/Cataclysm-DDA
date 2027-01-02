@@ -194,7 +194,7 @@
     "time": "12 m",
     "reversible": true,
     "autolearn": true,
-    "proficiencies": [ { "proficiency": "prof_handloading" } ],
+    "proficiencies": [ { "proficiency": "prof_handloading" }, { "proficiency": "prof_bombs", "required": true } ],
     "qualities": [ { "id": "SAW_M", "level": 1 }, { "id": "GLARE", "level": 1 } ],
     "tools": [
       [
@@ -269,7 +269,7 @@
     "reversible": true,
     "autolearn": false,
     "book_learn": [ [ "manual_launcher", 4 ], [ "textbook_anarch", 5 ] ],
-    "proficiencies": [ { "proficiency": "prof_handloading" } ],
+    "proficiencies": [ { "proficiency": "prof_handloading" }, { "proficiency": "prof_bombs", "required": true } ],
     "qualities": [ { "id": "SAW_M", "level": 1 } ],
     "using": [ [ "military_explosive", 46 ], [ "explosives_casting_standard", 1 ], [ "small_gas_canister_case", 1 ] ],
     "components": [
@@ -290,7 +290,7 @@
     "reversible": true,
     "autolearn": false,
     "book_learn": [ [ "manual_launcher", 4 ], [ "textbook_anarch", 5 ] ],
-    "proficiencies": [ { "proficiency": "prof_handloading" } ],
+    "proficiencies": [ { "proficiency": "prof_handloading" }, { "proficiency": "prof_bombs", "required": true } ],
     "qualities": [ { "id": "SAW_M", "level": 1 } ],
     "using": [ [ "military_explosive", 92 ], [ "explosives_casting_standard", 1 ] ],
     "components": [
@@ -310,7 +310,7 @@
     "difficulty": 5,
     "time": "30 m",
     "book_learn": [ [ "manual_launcher", 4 ], [ "textbook_anarch", 5 ] ],
-    "proficiencies": [ { "proficiency": "prof_handloading" } ],
+    "proficiencies": [ { "proficiency": "prof_handloading" }, { "proficiency": "prof_bombs", "required": true } ],
     "using": [ [ "military_explosive", 87 ], [ "explosives_casting_standard", 1 ] ],
     "qualities": [ { "id": "SAW_M", "level": 1 }, { "id": "DRILL", "level": 2 } ],
     "components": [ [ [ "pipe", 1 ] ], [ [ "pipe_fittings", 2 ] ], [ [ "delay_fuze", 1 ] ] ],
@@ -321,7 +321,7 @@
     "copy-from": "military_explosive_pipebomb",
     "type": "recipe",
     "book_learn": [ [ "manual_launcher", 4 ], [ "textbook_anarch", 5 ] ],
-    "proficiencies": [ { "proficiency": "prof_handloading" } ],
+    "proficiencies": [ { "proficiency": "prof_handloading" }, { "proficiency": "prof_bombs", "required": true } ],
     "using": [ [ "military_explosive", 87 ], [ "explosives_casting_standard", 1 ] ],
     "qualities": [ { "id": "CUT", "level": 1 } ],
     "components": [ [ [ "pipe_cpvc", 1 ] ], [ [ "pipe_fittings_cpvc", 2 ] ], [ [ "delay_fuze", 1 ] ] ],
@@ -338,7 +338,7 @@
     "time": "15 m",
     "reversible": true,
     "book_learn": [ [ "manual_launcher", 4 ], [ "textbook_anarch", 5 ] ],
-    "proficiencies": [ { "proficiency": "prof_handloading" } ],
+    "proficiencies": [ { "proficiency": "prof_handloading" }, { "proficiency": "prof_bombs", "required": true } ],
     "using": [ [ "military_explosive", 697 ], [ "explosives_casting_standard", 1 ] ],
     "qualities": [ { "id": "SAW_M", "level": 1 } ],
     "components": [
@@ -360,7 +360,7 @@
     "time": "2 h",
     "reversible": true,
     "book_learn": [ [ "manual_launcher", 7 ], [ "textbook_anarch", 8 ] ],
-    "proficiencies": [ { "proficiency": "prof_handloading" } ],
+    "proficiencies": [ { "proficiency": "prof_handloading" }, { "proficiency": "prof_bombs", "required": true } ],
     "using": [ [ "explosives_casting_standard", 5 ], [ "military_explosive", 10000 ] ],
     "components": [
       [ [ "fuse", 19 ] ],
@@ -380,7 +380,7 @@
     "time": "2 h",
     "reversible": true,
     "book_learn": [ [ "manual_launcher", 7 ], [ "textbook_anarch", 8 ] ],
-    "proficiencies": [ { "proficiency": "prof_handloading" } ],
+    "proficiencies": [ { "proficiency": "prof_handloading" }, { "proficiency": "prof_bombs", "required": true } ],
     "using": [ [ "explosives_casting_standard", 10 ], [ "military_explosive", 20000 ] ],
     "components": [
       [ [ "fuse", 19 ] ],
@@ -400,7 +400,7 @@
     "time": "5 m",
     "reversible": true,
     "autolearn": true,
-    "proficiencies": [ { "proficiency": "prof_handloading" } ],
+    "proficiencies": [ { "proficiency": "prof_handloading" }, { "proficiency": "prof_bombs", "required": true } ],
     "qualities": [ { "id": "SAW_M", "level": 1 } ],
     "using": [ [ "stable_explosive", 14 ], [ "volatile_explosive", 1 ] ],
     "components": [
@@ -421,7 +421,7 @@
     "time": "7 m",
     "reversible": true,
     "autolearn": true,
-    "proficiencies": [ { "proficiency": "prof_handloading" } ],
+    "proficiencies": [ { "proficiency": "prof_handloading" }, { "proficiency": "prof_bombs", "required": true } ],
     "qualities": [ { "id": "SAW_M", "level": 1 } ],
     "using": [ [ "stable_explosive", 29 ], [ "volatile_explosive", 1 ] ],
     "components": [
@@ -442,7 +442,7 @@
     "difficulty": 1,
     "time": "20 m",
     "autolearn": true,
-    "proficiencies": [ { "proficiency": "prof_handloading" } ],
+    "proficiencies": [ { "proficiency": "prof_handloading" }, { "proficiency": "prof_bombs", "required": true } ],
     "qualities": [ { "id": "SAW_M", "level": 1 }, { "id": "DRILL", "level": 2 } ],
     "using": [ [ "stable_explosive", 25 ], [ "volatile_explosive", 1 ] ],
     "tools": [ [ [ "pliers", -1 ] ] ],
@@ -496,7 +496,7 @@
     "reversible": true,
     "autolearn": true,
     "book_learn": [ [ "manual_launcher", 4 ], [ "textbook_anarch", 5 ] ],
-    "proficiencies": [ { "proficiency": "prof_handloading" } ],
+    "proficiencies": [ { "proficiency": "prof_handloading" }, { "proficiency": "prof_bombs", "required": true } ],
     "using": [ [ "stable_explosive", 226 ], [ "volatile_explosive", 6 ] ],
     "qualities": [ { "id": "SAW_M", "level": 1 } ],
     "components": [
@@ -518,7 +518,7 @@
     "reversible": true,
     "autolearn": true,
     "book_learn": [ [ "manual_launcher", 4 ], [ "textbook_anarch", 5 ] ],
-    "proficiencies": [ { "proficiency": "prof_handloading" } ],
+    "proficiencies": [ { "proficiency": "prof_handloading" }, { "proficiency": "prof_bombs", "required": true } ],
     "using": [ [ "stable_explosive", 253 ], [ "volatile_explosive", 6 ] ],
     "qualities": [ { "id": "SAW_M", "level": 1 } ],
     "components": [ [ [ "fuse", 4 ] ], [ [ "glue_strong", 4 ], [ "duct_tape", 10 ], [ "cordage", 1, "LIST" ] ], [ [ "jug_plastic", 1 ] ] ]
@@ -534,7 +534,7 @@
     "time": "30 m",
     "reversible": true,
     "book_learn": [ [ "manual_launcher", 7 ], [ "textbook_anarch", 8 ] ],
-    "proficiencies": [ { "proficiency": "prof_handloading" } ],
+    "proficiencies": [ { "proficiency": "prof_handloading" }, { "proficiency": "prof_bombs", "required": true } ],
     "using": [ [ "volatile_explosive", 86 ], [ "stable_explosive", 3354 ] ],
     "components": [ [ [ "fuse", 20 ] ], [ [ "glue_strong", 4 ], [ "duct_tape", 10 ], [ "cordage", 1, "LIST" ] ], [ [ "keg_steel", 1 ] ] ]
   },
@@ -549,7 +549,7 @@
     "time": "1 h",
     "reversible": true,
     "book_learn": [ [ "manual_launcher", 7 ], [ "textbook_anarch", 8 ] ],
-    "proficiencies": [ { "proficiency": "prof_handloading" } ],
+    "proficiencies": [ { "proficiency": "prof_handloading" }, { "proficiency": "prof_bombs", "required": true } ],
     "using": [ [ "volatile_explosive", 173 ], [ "stable_explosive", 6747 ] ],
     "components": [ [ [ "fuse", 20 ] ], [ [ "glue_strong", 4 ], [ "duct_tape", 10 ], [ "cordage", 1, "LIST" ] ], [ [ "30gal_drum", 1 ] ] ]
   }
