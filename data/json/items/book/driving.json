@@ -6,6 +6,7 @@
     "category": "manuals",
     "name": { "str": "AAA Guide", "str_pl": "copies of AAA Guide" },
     "description": "A tourist-centric guide to points of interest throughout the country.  Though it focuses on the north-central US, the driving sections contain some practical tips on proper driving techniques.",
+    "ascii_picture": "textbook_anarch",
     "variants": [
       {
         "id": "decoy_anarch",
@@ -52,6 +53,7 @@
     "category": "manuals",
     "name": { "str": "Top Gear magazine" },
     "description": "Lots of articles about cars and driving techniques.",
+    "ascii_picture": "mag_cars",
     "variants": [
       {
         "id": "mag_cars",
@@ -130,6 +132,7 @@
     "category": "manuals",
     "name": { "str": "The Rules of the Road", "str_pl": "copies of The Rules of the Road" },
     "description": "A thick textbook for beginning drivers.  It contains chapters on laws, safe vehicle operation, and defensive driving concepts.",
+    "ascii_picture": "manual_driving",
     "variants": [
       {
         "id": "manual_driving",
@@ -184,6 +187,7 @@
     "category": "manuals",
     "name": { "str": "AAA Guide", "str_pl": "copies of AAA Guide" },
     "description": "A tourist-centric guide to points of interest throughout the country.  This particular copy is apparently the Anonymous Anarchist's Annual: the cover conceals a wealth of ways to help stick it to The Man, along with plenty of advice for avoiding police.",
+    "ascii_picture": "textbook_anarch",
     "variants": [
       {
         "id": "textbook_anarch",

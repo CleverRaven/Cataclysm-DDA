@@ -62,6 +62,7 @@
     "subtypes": [ "BOOK" ],
     "name": { "str": "standpipe maintenance log" },
     "description": "This binder details the scheduled maintenance for several plumbing systems throughout the facility.",
+    "ascii_picture": "decoy_elfa",
     "weight": "400 g",
     "volume": "750 ml",
     "price": "4 USD",

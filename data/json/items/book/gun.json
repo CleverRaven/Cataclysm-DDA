@@ -6,6 +6,7 @@
     "category": "manuals",
     "name": { "str": "Guns n Ammo", "str_pl": "issues of Guns n Ammo" },
     "description": "Reviews of firearms, and various useful tips about their use.",
+    "ascii_picture": "mag_guns",
     "variants": [
       {
         "id": "mag_guns",
@@ -58,6 +59,7 @@
     "category": "manuals",
     "name": { "str": "The Gun Owner's Handbook", "str_pl": "copies of The Gun Owner's Handbook" },
     "description": "A thick soft-cover book that claims to be a complete guide to safely operating, maintaining, and repairing firearms.",
+    "ascii_picture": "manual_gun",
     "variants": [
       {
         "id": "manual_gun",
@@ -125,6 +127,7 @@
     "category": "manuals",
     "name": { "str": "Pocket Guide to Firearm Safety", "str_pl": "copies of Pocket Guide to Firearm Safety" },
     "description": "This pocket-sized leather-bound guide to firearm safety combines a wealth of concise information with simple to follow instructions and easy to read illustrations.",
+    "ascii_picture": "pocket_firearms",
     "weight": "226 g",
     "volume": "250 ml",
     "price": "40 USD",
@@ -147,6 +150,7 @@
       "str_pl": "copies of Ballistics: Theory, Design, and Application"
     },
     "description": "This hefty, hardbound textbook is written in obtuse, complex language.  If you already knew a bit about engineering and fabrication, it might be a useful reference on gunsmithing and design, but without that knowledge it'd be better used to prop up a table.",
+    "ascii_picture": "text_gunsmith",
     "variants": [
       {
         "id": "text_gunsmith",

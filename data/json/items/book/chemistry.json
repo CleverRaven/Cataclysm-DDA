@@ -6,6 +6,7 @@
     "category": "manuals",
     "name": { "str": "Advanced Physical Chemistry", "str_pl": "copies of Advanced Physical Chemistry" },
     "description": "A university-level textbook on advanced principles of physical chemistry and all its branches: thermochemistry, electrochemistry, solid-state chemistry, photochemistry, quantum chemistry et cetera.",
+    "ascii_picture": "adv_chemistry",
     "variants": [
       {
         "id": "adv_chemistry",
@@ -67,6 +68,7 @@
     "category": "manuals",
     "name": { "str": "The Modern Tanner", "str_pl": "copies of The Modern Tanner" },
     "description": "An in-depth and easy to read guide that details a very modern take on the ancient art of leather tanning.",
+    "ascii_picture": "modern_tanner",
     "variants": [
       {
         "id": "modern_tanner",
@@ -119,6 +121,7 @@
     "category": "manuals",
     "name": { "str": "PE050 \"Alpha\": Preliminary Report", "str_pl": "copies of PE050 \"Alpha\": Preliminary Report" },
     "description": "This sheaf of papers--dated two weeks before all this started--describes some new chemical formula, and its effects on human subjects.  It's stamped \"APPROVED\"…",
+    "ascii_picture": "recipe_alpha",
     "weight": "50 g",
     "volume": "500 ml",
     "price": "1 kUSD 250 USD",
@@ -140,6 +143,7 @@
     "category": "manuals",
     "name": { "str": "lab journal-Dionne", "str_pl": "lab journals-Dionne" },
     "description": "This team logbook details several varieties of mutagenic experiments, focusing on those derived from various Earth fauna.  The team seems quite enthusiastic--if not eager--about their results.",
+    "ascii_picture": "recipe_animal",
     "weight": "500 g",
     "volume": "600 ml",
     "price": "500 USD",
@@ -161,6 +165,7 @@
     "category": "manuals",
     "name": { "str": "PE065 \"Chimera\": Best Practices", "str_pl": "copies of PE065 \"Chimera\": Best Practices" },
     "description": "This sheaf of papers describes a new chemical formula in detail and supplies instructions for its use as some sort of… crowd-control catalyst?  That can't be right…",
+    "ascii_picture": "recipe_chimera",
     "weight": "50 g",
     "volume": "500 ml",
     "price": "1 kUSD 250 USD",
@@ -182,6 +187,7 @@
     "category": "manuals",
     "name": { "str": "lab journal-Smythe", "str_pl": "lab journals-Smythe" },
     "description": "This team logbook details several varieties of mutagenic experiments, focusing on those derived from flesh contaminated with XE037.  The results look promising but the procurement methods seem awfully vague…",
+    "ascii_picture": "recipe_creepy",
     "weight": "400 g",
     "volume": "500 ml",
     "price": "500 USD",
@@ -203,6 +209,7 @@
     "category": "manuals",
     "name": { "str": "standpipe maintenance log" },
     "description": "This binder details the scheduled maintenance for several plumbing systems throughout the facility.  However, some of the log sheets seem to be filled with… a chemical formula?",
+    "ascii_picture": "recipe_elfa",
     "weight": "400 g",
     "volume": "750 ml",
     "price": "4 USD",
@@ -223,6 +230,7 @@
     "category": "manuals",
     "name": { "str": "chemical reference-CLASSIFIED", "str_pl": "chemical references-CLASSIFIED" },
     "description": "This somewhat technical binder has several intimidating security warnings on the cover, yet guarantees unauthorized readers \"permanent employment, for life\".  It contains useful information on \"basic\" chemical projects like methamphetamine and heroin, along with briefing on things called \"XE037\" and \"PE012\".",
+    "ascii_picture": "recipe_labchem",
     "weight": "2000 g",
     "volume": "2 L",
     "price": "640 USD",
@@ -244,6 +252,7 @@
     "category": "manuals",
     "name": { "str": "lab journal-x-|xp", "str_pl": "lab journals-x-|xp" },
     "description": "This damaged team logbook lacks (deliberately?) any identifying information, but still contains useful information on several types of mutagen and their development.",
+    "ascii_picture": "recipe_maiar",
     "weight": "400 g",
     "volume": "500 ml",
     "price": "500 USD",
@@ -268,6 +277,7 @@
       "str_pl": "copies of PE023 \"Medical\": Application and Findings"
     },
     "description": "This binder of highly technical papers describes some new chemical formula, and its effects on human subjects.  It's stamped \"APPROVED\"…",
+    "ascii_picture": "recipe_medicalmut",
     "weight": "1450 g",
     "volume": "1750 ml",
     "price": "620 USD",
@@ -290,6 +300,7 @@
     "category": "manuals",
     "name": { "str": "PE070 \"Raptor\": Proposal", "str_pl": "copies of PE070 \"Raptor\": Proposal" },
     "description": "This sheaf of papers is a highly speculative proposal for focusing \"PE065\".  Scribbled notes throughout seem to think that it might work, but that there's no time.",
+    "ascii_picture": "recipe_raptor",
     "weight": "50 g",
     "volume": "500 ml",
     "price": "1 kUSD 250 USD",
@@ -310,6 +321,7 @@
     "category": "manuals",
     "name": { "str": "Best Practices for Compound Delivery", "str_pl": "copies of Best Practices for Compound Delivery" },
     "description": "This internal manual details several varieties of mutagenic experiments, as well as describing the protocols used to concentrate mutagens for quicker results.  The authors recommend that researchers ensure that their subjects are well-fed and in good health, as the concentrated serums draw heavily on subjects' bodies.",
+    "ascii_picture": "recipe_serum",
     "weight": "500 g",
     "volume": "600 ml",
     "price": "500 USD",
@@ -400,6 +412,7 @@
     "category": "manuals",
     "name": { "str": "The Essential Oil Enthusiasts Handbook", "str_pl": "copies of The Essential Oil Enthusiasts Handbook" },
     "description": "A heavy hardback book explaining the process of essential oil making, with schematics for the equipment to do it.  Good luck, and don't blow yourself up!",
+    "ascii_picture": "textbook_extraction",
     "variants": [
       {
         "id": "textbook_extraction",
@@ -443,6 +456,7 @@
     "category": "manuals",
     "name": { "str": "Art and Science of Chemical Warfare", "str_pl": "copies of Art and Science of Chemical Warfare" },
     "description": "This in-depth and technical text covers the design, development, dissemination of, and defenses against various chemical weapons throughout the centuries.  The photographs the author chose make it a difficult read at times, though the information is top-notch.",
+    "ascii_picture": "textbook_gaswarfare",
     "weight": "854 g",
     "volume": "1500 ml",
     "price": "4 USD",
@@ -467,6 +481,7 @@
       "str_pl": "copies of Chemistry for Kids: Awesome Science Experiments that Really Work"
     },
     "description": "A book with comprehensive and accurate step-by-step illustrated instructions for many scientific experiments, for young researchers and anyone else who wants to delve into the amazing world of chemistry.",
+    "ascii_picture": "basic_chemistry",
     "variants": [
       {
         "id": "basic_chemistry",
@@ -529,6 +544,7 @@
     "category": "manuals",
     "name": { "str": "Catalytic Cracking at Home for Solarpunks", "str_pl": "copies of Catalytic Cracking at Home for Solarpunks" },
     "description": "A colorful textbook that proclaims to teach one how to bootstrap kerosene and diesel production from waste products.  Despite the hip title, the information contained within is highly advanced and technical.",
+    "ascii_picture": "catalytic_cracking_handbook",
     "variants": [
       {
         "id": "catalytic_cracking_handbook",
@@ -580,6 +596,7 @@
     "category": "manuals",
     "name": { "str": "Biodiesel: Renewable Fuel Resource", "str_pl": "copies of Biodiesel: Renewable Fuel Resource" },
     "description": "A large textbook for college students about biodiesel.",
+    "ascii_picture": "textbook_biodiesel",
     "variants": [
       {
         "id": "textbook_biodiesel",
