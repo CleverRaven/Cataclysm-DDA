@@ -150,7 +150,7 @@
     "id": "prof_bombs",
     "category": "prof_gunmaking",
     "name": { "str": "Bomb making" },
-    "description": "You know how to turn a few pipes or cans into an explosive and not explode yoursef in the process.",
+    "description": "You know how to turn a few pipes, cans or jugs into an explosive and not explode yoursef in the process.",
     "can_learn": true,
     "default_time_multiplier": 2,
     "default_skill_penalty": 2,
