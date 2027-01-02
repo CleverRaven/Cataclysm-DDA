@@ -80,7 +80,11 @@
                 "bone_broken_healing_partial",
                 "bone_broken_healing_bad",
                 "bone_broken_healed_partial",
-                "bone_broken_healed_bad"
+                "bone_broken_healed_bad",
+                "bone_fractured_torso",
+                "bone_broken_torso",
+                "bone_fractured_head",
+                "bone_broken_head"
               ],
               "bodypart": { "context_val": "bodypart" }
             },
@@ -93,7 +97,11 @@
                   "bone_broken_healing_partial",
                   "bone_broken_healing_bad",
                   "bone_broken_healed_partial",
-                  "bone_broken_healed_bad"
+                  "bone_broken_healed_bad",
+                  "bone_fractured_torso",
+                  "bone_broken_torso",
+                  "bone_fractured_head",
+                  "bone_broken_head"
                 ]
               },
               { "u_add_wound": { "context_val": "bodypart" }, "wound_id": "bone_broken_healing_locutus" },

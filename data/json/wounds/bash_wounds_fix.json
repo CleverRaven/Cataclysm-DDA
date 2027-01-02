@@ -1,9 +1,69 @@
 [
   {
+    "id": "bleeding_laceration_1_pressure_fix",
+    "copy-from": "bleed_wound_2_pressure",
+    "type": "wound_fix",
+    "name": "Apply hand pressure to torn skin",
+    "description": "Apply pressure to the torn skin and stop the bleeding.  This would be more effective with absorbent materials, like bandages.",
+    "wounds_removed": [ "bleeding_laceration_1" ],
+    "wounds_added": [ "laceration_1" ],
+    "success_msg": "You apply pressure, and the flow of blood stops."
+  },
+  {
+    "id": "bleeding_laceration_2_pressure_fix",
+    "copy-from": "bleed_wound_3_pressure",
+    "type": "wound_fix",
+    "name": "Apply hand pressure to badly torn skin",
+    "description": "Apply pressure to the badly torn skin and stop the bleeding.  This would be more effective with absorbent materials, like bandages.",
+    "wounds_removed": [ "bleeding_laceration_2" ],
+    "wounds_added": [ "laceration_2" ],
+    "success_msg": "You apply pressure, and the flow of blood stops."
+  },
+  {
+    "id": "bleeding_laceration_head_1_pressure_fix",
+    "copy-from": "bleed_wound_2_pressure",
+    "type": "wound_fix",
+    "name": "Apply hand pressure to torn skin",
+    "description": "Apply pressure to the torn skin and stop the bleeding.  This would be more effective with absorbent materials, like bandages.",
+    "wounds_removed": [ "bleeding_laceration_head_1" ],
+    "wounds_added": [ "laceration_head_1" ],
+    "success_msg": "You apply pressure, and the flow of blood stops."
+  },
+  {
+    "id": "bleeding_laceration_head_2_pressure_fix",
+    "copy-from": "bleed_wound_3_pressure",
+    "type": "wound_fix",
+    "name": "Apply hand pressure to badly torn skin",
+    "description": "Apply pressure to the badly torn skin and stop the bleeding.  This would be more effective with absorbent materials, like bandages.",
+    "wounds_removed": [ "bleeding_laceration_head_2" ],
+    "wounds_added": [ "laceration_head_2" ],
+    "success_msg": "You apply pressure, and the flow of blood stops."
+  },
+  {
+    "id": "bleeding_laceration_torso_1_pressure_fix",
+    "copy-from": "bleed_wound_2_pressure",
+    "type": "wound_fix",
+    "name": "Apply hand pressure to torn skin",
+    "description": "Apply pressure to the torn skin and stop the bleeding.  This would be more effective with absorbent materials, like bandages.",
+    "wounds_removed": [ "bleeding_laceration_torso_1" ],
+    "wounds_added": [ "laceration_torso_1" ],
+    "success_msg": "You apply pressure, and the flow of blood stops."
+  },
+  {
+    "id": "bleeding_laceration_torso_2_pressure_fix",
+    "copy-from": "bleed_wound_3_pressure",
+    "type": "wound_fix",
+    "name": "Apply hand pressure to badly torn skin",
+    "description": "Apply pressure to the badly torn skin and stop the bleeding.  This would be more effective with absorbent materials, like bandages.",
+    "wounds_removed": [ "bleeding_laceration_torso_2" ],
+    "wounds_added": [ "laceration_torso_2" ],
+    "success_msg": "You apply pressure, and the flow of blood stops."
+  },
+  {
     "id": "bleed_laceration_1_fix",
     "copy-from": "bleed_wound_2",
     "type": "wound_fix",
-    "name": "Staunch bleeding torn skin",
+    "name": "Staunch bleeding torn skin (bandages and gauze)",
     "description": "Use an absorbant material to apply pressure to your torn skin and stop the bleeding.",
     "wounds_removed": [ "bleeding_laceration_1" ],
     "wounds_added": [ "laceration_1" ],
@@ -13,10 +73,170 @@
     "id": "bleed_laceration_2_fix",
     "copy-from": "bleed_wound_3",
     "type": "wound_fix",
-    "name": "Staunch bleeding badly torn skin",
+    "name": "Staunch bleeding badly torn skin (bandages and gauze)",
     "description": "Use an absorbant material to apply pressure to your badly torn skin and stop the bleeding.",
     "wounds_removed": [ "bleeding_laceration_2" ],
     "wounds_added": [ "laceration_2" ],
+    "success_msg": "You apply pressure, and the flow of blood from the badly torn skin stops."
+  },
+  {
+    "id": "bleed_laceration_head_1_fix",
+    "copy-from": "bleed_wound_2",
+    "type": "wound_fix",
+    "name": "Staunch bleeding torn skin (bandages and gauze)",
+    "description": "Use an absorbant material to apply pressure to your torn skin and stop the bleeding.",
+    "wounds_removed": [ "bleeding_laceration_head_1" ],
+    "wounds_added": [ "laceration_head_1" ],
+    "success_msg": "You apply pressure, and the flow of blood from the torn skin stops."
+  },
+  {
+    "id": "bleed_laceration_head_2_fix",
+    "copy-from": "bleed_wound_3",
+    "type": "wound_fix",
+    "name": "Staunch bleeding badly torn skin (bandages and gauze)",
+    "description": "Use an absorbant material to apply pressure to your badly torn skin and stop the bleeding.",
+    "wounds_removed": [ "bleeding_laceration_head_2" ],
+    "wounds_added": [ "laceration_head_2" ],
+    "success_msg": "You apply pressure, and the flow of blood from the badly torn skin stops."
+  },
+  {
+    "id": "bleed_laceration_torso_1_fix",
+    "copy-from": "bleed_wound_2",
+    "type": "wound_fix",
+    "name": "Staunch bleeding torn skin (bandages and gauze)",
+    "description": "Use an absorbant material to apply pressure to your torn skin and stop the bleeding.",
+    "wounds_removed": [ "bleeding_laceration_torso_1" ],
+    "wounds_added": [ "laceration_torso_1" ],
+    "success_msg": "You apply pressure, and the flow of blood from the torn skin stops."
+  },
+  {
+    "id": "bleed_laceration_torso_2_fix",
+    "copy-from": "bleed_wound_3",
+    "type": "wound_fix",
+    "name": "Staunch bleeding badly torn skin (bandages and gauze)",
+    "description": "Use an absorbant material to apply pressure to your badly torn skin and stop the bleeding.",
+    "wounds_removed": [ "bleeding_laceration_torso_2" ],
+    "wounds_added": [ "laceration_torso_2" ],
+    "success_msg": "You apply pressure, and the flow of blood from the badly torn skin stops."
+  },
+  {
+    "id": "bleed_laceration_1_alternate_fix",
+    "copy-from": "bleed_wound_2_alternate",
+    "type": "wound_fix",
+    "name": "Staunch bleeding torn skin (fewer bandages, more gauze)",
+    "description": "Use an absorbant material to apply pressure to your torn skin and stop the bleeding.",
+    "wounds_removed": [ "bleeding_laceration_1" ],
+    "wounds_added": [ "laceration_1" ],
+    "success_msg": "You apply pressure, and the flow of blood from the torn skin stops."
+  },
+  {
+    "id": "bleed_laceration_2_alternate_fix",
+    "copy-from": "bleed_wound_3_alternate",
+    "type": "wound_fix",
+    "name": "Staunch bleeding badly torn skin (fewer bandages, more gauze)",
+    "description": "Use an absorbant material to apply pressure to your badly torn skin and stop the bleeding.",
+    "wounds_removed": [ "bleeding_laceration_2" ],
+    "wounds_added": [ "laceration_2" ],
+    "success_msg": "You apply pressure, and the flow of blood from the badly torn skin stops."
+  },
+  {
+    "id": "bleed_laceration_head_1_alternate_fix",
+    "copy-from": "bleed_wound_2_alternate",
+    "type": "wound_fix",
+    "name": "Staunch bleeding torn skin (fewer bandages, more gauze)",
+    "description": "Use an absorbant material to apply pressure to your torn skin and stop the bleeding.",
+    "wounds_removed": [ "bleeding_laceration_head_1" ],
+    "wounds_added": [ "laceration_head_1" ],
+    "success_msg": "You apply pressure, and the flow of blood from the torn skin stops."
+  },
+  {
+    "id": "bleed_laceration_head_2_alternate_fix",
+    "copy-from": "bleed_wound_3_alternate",
+    "type": "wound_fix",
+    "name": "Staunch bleeding badly torn skin (fewer bandages, more gauze)",
+    "description": "Use an absorbant material to apply pressure to your badly torn skin and stop the bleeding.",
+    "wounds_removed": [ "bleeding_laceration_head_2" ],
+    "wounds_added": [ "laceration_head_2" ],
+    "success_msg": "You apply pressure, and the flow of blood from the badly torn skin stops."
+  },
+  {
+    "id": "bleed_laceration_torso_1_alternate_fix",
+    "copy-from": "bleed_wound_2_alternate",
+    "type": "wound_fix",
+    "name": "Staunch bleeding torn skin (fewer bandages, more gauze)",
+    "description": "Use an absorbant material to apply pressure to your torn skin and stop the bleeding.",
+    "wounds_removed": [ "bleeding_laceration_torso_1" ],
+    "wounds_added": [ "laceration_torso_1" ],
+    "success_msg": "You apply pressure, and the flow of blood from the torn skin stops."
+  },
+  {
+    "id": "bleed_laceration_torso_2_alternate_fix",
+    "copy-from": "bleed_wound_3_alternate",
+    "type": "wound_fix",
+    "name": "Staunch bleeding badly torn skin (fewer bandages, more gauze)",
+    "description": "Use an absorbant material to apply pressure to your badly torn skin and stop the bleeding.",
+    "wounds_removed": [ "bleeding_laceration_torso_2" ],
+    "wounds_added": [ "laceration_torso_2" ],
+    "success_msg": "You apply pressure, and the flow of blood from the badly torn skin stops."
+  },
+  {
+    "id": "bleed_laceration_1_bandages_fix",
+    "copy-from": "bleed_wound_2_bandages",
+    "type": "wound_fix",
+    "name": "Staunch bleeding torn skin (only bandages)",
+    "description": "Use bandages to apply pressure to your torn skin and stop the bleeding.",
+    "wounds_removed": [ "bleeding_laceration_1" ],
+    "wounds_added": [ "laceration_1" ],
+    "success_msg": "You apply pressure, and the flow of blood from the torn skin stops."
+  },
+  {
+    "id": "bleed_laceration_2_bandages_fix",
+    "copy-from": "bleed_wound_3_bandages",
+    "type": "wound_fix",
+    "name": "Staunch bleeding badly torn skin (only bandages)",
+    "description": "Use bandages to apply pressure to your badly torn skin and stop the bleeding.",
+    "wounds_removed": [ "bleeding_laceration_2" ],
+    "wounds_added": [ "laceration_2" ],
+    "success_msg": "You apply pressure, and the flow of blood from the badly torn skin stops."
+  },
+  {
+    "id": "bleed_laceration_head_1_bandages_fix",
+    "copy-from": "bleed_wound_2_bandages",
+    "type": "wound_fix",
+    "name": "Staunch bleeding torn skin (only bandages)",
+    "description": "Use bandages to apply pressure to your torn skin and stop the bleeding.",
+    "wounds_removed": [ "bleeding_laceration_head_1" ],
+    "wounds_added": [ "laceration_head_1" ],
+    "success_msg": "You apply pressure, and the flow of blood from the torn skin stops."
+  },
+  {
+    "id": "bleed_laceration_head_2_bandages_fix",
+    "copy-from": "bleed_wound_3_bandages",
+    "type": "wound_fix",
+    "name": "Staunch bleeding badly torn skin (only bandages)",
+    "description": "Use bandages to apply pressure to your badly torn skin and stop the bleeding.",
+    "wounds_removed": [ "bleeding_laceration_head_2" ],
+    "wounds_added": [ "laceration_head_2" ],
+    "success_msg": "You apply pressure, and the flow of blood from the badly torn skin stops."
+  },
+  {
+    "id": "bleed_laceration_torso_1_bandages_fix",
+    "copy-from": "bleed_wound_2_bandages",
+    "type": "wound_fix",
+    "name": "Staunch bleeding torn skin (only bandages)",
+    "description": "Use bandages to apply pressure to your torn skin and stop the bleeding.",
+    "wounds_removed": [ "bleeding_laceration_torso_1" ],
+    "wounds_added": [ "laceration_torso_1" ],
+    "success_msg": "You apply pressure, and the flow of blood from the torn skin stops."
+  },
+  {
+    "id": "bleed_laceration_torso_2_bandages_fix",
+    "copy-from": "bleed_wound_3_bandages",
+    "type": "wound_fix",
+    "name": "Staunch bleeding badly torn skin (only bandages)",
+    "description": "Use bandages to apply pressure to your badly torn skin and stop the bleeding.",
+    "wounds_removed": [ "bleeding_laceration_torso_2" ],
+    "wounds_added": [ "laceration_torso_2" ],
     "success_msg": "You apply pressure, and the flow of blood from the badly torn skin stops."
   },
   {
@@ -25,7 +245,7 @@
     "type": "wound_fix",
     "name": "Clean torn skin (no bandage)",
     "description": "Clean the area around the torn skin - and the wound itself, if needed.  Skipping a bandage will only temporarily reduce infection risks.  You will have to reclean and bandage it to promote healing and stave off infection.",
-    "wounds_applicable": [ "laceration_1" ],
+    "wounds_applicable": [ "laceration_1", "laceration_head_1", "laceration_torso_1" ],
     "timers_added": [
       {
         "time": [ "11 hours", "13 hours" ],
@@ -41,7 +261,7 @@
     "type": "wound_fix",
     "name": "Clean badly torn skin",
     "description": "Clean the area around the badly torn skin - and the wound itself, if needed.  Skipping a bandage will only temporarily reduce infection risks.  You will have to reclean and bandage it to promote healing and stave off infection.",
-    "wounds_applicable": [ "laceration_2" ],
+    "wounds_applicable": [ "laceration_2", "laceration_head_2", "laceration_torso_1" ],
     "timers_added": [
       {
         "time": [ "11 hours", "13 hours" ],
@@ -57,7 +277,7 @@
     "type": "wound_fix",
     "name": "Clean and bandage torn skin",
     "description": "Clean and bandage the torn skin, promoting healing and staving off infection.  The bandage will need to be changed in a day or two.",
-    "wounds_applicable": [ "laceration_1" ],
+    "wounds_applicable": [ "laceration_1", "laceration_head_1", "laceration_torso_1" ],
     "timers_added": [
       {
         "time": [ "1 days", "2 days" ],
@@ -74,7 +294,7 @@
     "type": "wound_fix",
     "name": "Clean and bandage badly torn skin",
     "description": "Clean and bandage the badly torn skin, promoting healing and staving off infection.  The bandage will need to be changed in a day or two.",
-    "wounds_applicable": [ "laceration_2" ],
+    "wounds_applicable": [ "laceration_2", "laceration_head_2", "laceration_torso_2" ],
     "timers_added": [
       {
         "time": [ "1 days", "2 days" ],
@@ -84,5 +304,45 @@
       }
     ],
     "success_msg": "You clean and wrap a bandage around your badly torn skin."
+  },
+  {
+    "id": "bleeding_laceration_1_emergency_fix",
+    "copy-from": "bleed_wound_emergency",
+    "type": "wound_fix",
+    "name": "Apply emergency bandage to torn skin",
+    "description": "Apply an emergency bandage to the torn skin to stop the bleeding.  The bleeding will still take time to stop.",
+    "wounds_removed": [ "bleeding_laceration_1" ],
+    "wounds_added": [ "emergency_laceration_1" ],
+    "success_msg": "You apply the emergency bandage.  The bleeding should stop soon."
+  },
+  {
+    "id": "bleeding_laceration_2_emergency_fix",
+    "copy-from": "bleed_wound_emergency",
+    "type": "wound_fix",
+    "name": "Apply emergency bandage to torn skin",
+    "description": "Apply an emergency bandage to the torn skin to stop the bleeding.  The bleeding will still take time to stop.",
+    "wounds_removed": [ "bleeding_laceration_2" ],
+    "wounds_added": [ "emergency_laceration_2" ],
+    "success_msg": "You apply the emergency bandage.  The bleeding should stop soon."
+  },
+  {
+    "id": "bleeding_laceration_torso_1_emergency_fix",
+    "copy-from": "bleed_wound_emergency",
+    "type": "wound_fix",
+    "name": "Apply emergency bandage to torn skin",
+    "description": "Apply an emergency bandage to the torn skin to stop the bleeding.  The bleeding will still take time to stop.",
+    "wounds_removed": [ "bleeding_laceration_torso_1" ],
+    "wounds_added": [ "emergency_laceration_torso_1" ],
+    "success_msg": "You apply the emergency bandage.  The bleeding should stop soon."
+  },
+  {
+    "id": "bleeding_laceration_2_emergency_fix",
+    "copy-from": "bleed_wound_emergency",
+    "type": "wound_fix",
+    "name": "Apply emergency bandage to torn skin",
+    "description": "Apply an emergency bandage to the torn skin to stop the bleeding.  The bleeding will still take time to stop.",
+    "wounds_removed": [ "bleeding_laceration_torso_2" ],
+    "wounds_added": [ "emergency_laceration_torso_2" ],
+    "success_msg": "You apply the emergency bandage.  The bleeding should stop soon."
   }
 ]
